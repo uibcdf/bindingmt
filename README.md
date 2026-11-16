@@ -31,6 +31,12 @@ scientific producers retain their names, bytes and original evidence scope.
 
 ## Start here
 
+Development is currently paused at a **local-only checkpoint** following the
+maintainer's GitHub account suspension. Read the
+[restart checkpoint](devguide/checkpoints/2026-11-15_github_suspension.md) before
+continuing work. It records the unfinished increment, verified evidence and
+pending checks; origin/GitHub interaction awaits explicit resumption.
+
 For the current native site/interface APIs, follow the
 [runnable BindingSite-to-BindingInterface example](examples/site_interface/README.md).
 It includes a frozen three-structure input, real MolSysMT contact/burial
@@ -42,6 +48,11 @@ For a previously saved TopoMT PISA analysis, see the
 [preserved-interface example](examples/preserved_interface/README.md): retain the
 original evidence, project reported contact atoms and inspect the saved footprint
 later with the normal core dependencies.
+
+To turn observed contact members into an explicit new regional hypothesis, use
+the [draft footprint-to-BindingSite example](examples/footprint_site/README.md).
+This local implementation's final receiving is paused and unpublished. It keeps
+the original observation and requires your claim and interpretation reason.
 
 Use the [short prepared-input quickstart](QUICKSTART.md) for execution, score
 inspection, saving, restoration and audit through the public API. The current

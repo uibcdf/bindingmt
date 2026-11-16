@@ -69,7 +69,7 @@ class BindingSite(_InterfaceRecordIO):
         _require(
             experimental is True,
             'experimental',
-            'Opt in to experimental site 0.1/0.2/0.3/0.4.',
+            'Opt in to experimental site 0.1 through 0.5.',
         )
         snapshot = json_copy(record, 'record')
         validate(snapshot)
@@ -338,6 +338,11 @@ class BindingSite(_InterfaceRecordIO):
     @property
     def site_id(self):
         return self.record_id
+
+    @property
+    def footprint_origin(self):
+        """Return detached original contact evidence/interpretation, when supplied."""
+        return self.to_dict().get('footprint_origin')
 
     @classmethod
     def _from_geometry(
@@ -731,6 +736,12 @@ class BindingSite(_InterfaceRecordIO):
             }
         if molecular and 'selection' in payload:
             report['selection_capture'] = payload['selection']
+        if record['format_version'] == '0.5':
+            from bindingmt._private.site_footprint import origin_summary
+
+            report['footprint_origin'] = origin_summary(record['footprint_origin'])
+            report['annotation_count'] = report['evidence_count']
+            report['evidence_count'] += 1
         return report
 
     def describe(self):

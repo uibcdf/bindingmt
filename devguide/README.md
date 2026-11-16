@@ -1,5 +1,22 @@
 # BindingMT Development Guide
 
+## Current checkpoint: maintainer pause — 2026-11-15
+
+**Development is paused; this checkpoint is local only and unpublished.** Read
+the [resumption checkpoint](checkpoints/2026-11-15_github_suspension.md) first.
+The maintainer reports a GitHub account suspension: do not contact origin or
+GitHub, retry credentials, publish changes or resume calculations until an
+explicit resumption instruction. Older dated next actions below are historical.
+
+The unfinished [contact-footprint interpretation](binding_site_footprint_interpretation.md)
+is preserved with experimental Site 0.5, exact source/input identities and frozen
+evidence. Current source controls pass **347 cases per normal/pm-fs policy** and
+**447 native application cases with ordinary units**. Final pm/fs applications,
+current SDK-staged support, final cold reading and literal examples remain
+pending. Neither complete #111/#112 plan is finished. The checkpoint records the
+environment, retained failed attempts, custody and ordered restart actions;
+remote issue synchronization/CI remains deferred.
+
 ### Original H5MSM default IO received — 2026-11-15
 
 [The finite #73/#256 report](validation/h5msm_default_client_receiving_2026-11-15.md)

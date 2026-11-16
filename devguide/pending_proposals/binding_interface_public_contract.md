@@ -1,5 +1,5 @@
 ---
-summary: Deliver finite optional saved-PISA intake and exact independent reported-contact footprints; retain pending consumer/shared gates.
+summary: Preserve delivered native and optional interface profiles plus the incomplete local footprint-to-Site bridge during the maintainer pause.
 issue: uibcdf/bindingmt#112
 status: active
 opened: 2026-11-12
@@ -13,6 +13,27 @@ supersedes: []
 ---
 
 # Binding-interface characterization: reviewed design and implementation plan
+
+## Current disposition — maintainer pause, 2026-11-15
+
+The [local-only checkpoint](../checkpoints/2026-11-15_github_suspension.md)
+controls resumption. Section 14's optional convenience now has a real local
+`ContactFootprint.to_binding_site` implementation. It preserves complete native/
+reported Footprint 0.1/0.2 evidence in an explicit new Site 0.5 hypothesis, with
+original source indices/structure and unknown binding support. It is no renewed
+contact finding or implicit functional-site inference.
+
+**347 core cases pass per normal/pm-fs policy**, including 63 new cases;
+**447 native application cases pass with ordinary units**, with four original
+shape warnings. Final pm/fs application, current SDK pair, final cold reader and
+literal examples remain pending. The frozen producer, earlier/failed attempts
+and exact sources remain separately recorded. No new owner case/adoption or
+provider fix is claimed; the published T0/T1/native/H-R2 evidence stays intact.
+
+The parent remains last-known `active`; development is **paused**, local and
+unpublished. Remote synchronization is deferred under the explicit instruction:
+no origin/GitHub interaction until the maintainer resumes work. Full #112/#111
+and broader owner/consumer/shared/installed/public gates remain incomplete.
 
 ## What
 

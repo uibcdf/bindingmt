@@ -208,15 +208,16 @@ def validate(record):
             'derivation',
             'extensions',
             'producer',
-        },
+        }
+        | ({'footprint_origin'} if record.get('format_version') == '0.5' else set()),
         'record',
     )
     _require(
         record['format'] == 'bindingmt.binding_site'
-        and record['format_version'] in ('0.1', '0.2', '0.3', '0.4')
+        and record['format_version'] in ('0.1', '0.2', '0.3', '0.4', '0.5')
         and record['experimental'] is True,
         'format_version',
-        'Explicit experimental bindingmt.binding_site version 0.1, 0.2, 0.3 or 0.4 is required.',
+        'Explicit experimental bindingmt.binding_site version 0.1 through 0.5 is required.',
     )
     _require(
         text(record['record_id']), 'record_id', 'Declare a nonempty record identity.'
@@ -241,9 +242,9 @@ def validate(record):
         'Admit one source view or an unevaluated definition.',
     )
     _require(
-        record['format_version'] not in ('0.2', '0.3', '0.4') or len(views) == 1,
+        record['format_version'] not in ('0.2', '0.3', '0.4', '0.5') or len(views) == 1,
         'views',
-        'Experimental 0.2/0.3/0.4 requires one explicit membership or geometry view.',
+        'Experimental 0.2 through 0.5 requires one explicit membership or geometry view.',
     )
     for view in views:
         keys(view, {'key', 'kind', 'role', 'scope', 'payload'}, 'view')
@@ -255,7 +256,7 @@ def validate(record):
         _require(
             (record['format_version'] == '0.1' and view['kind'] == 'residue_annotation')
             or (
-                record['format_version'] in ('0.2', '0.4')
+                record['format_version'] in ('0.2', '0.4', '0.5')
                 and view['kind'] == 'molecular_membership'
             )
             or (
@@ -429,7 +430,8 @@ def validate(record):
     _require(
         (
             bool(parents)
-            and derivation['kind'] in ('definition_revision', 'evidence_addition')
+            and derivation['kind']
+            in ('definition_revision', 'evidence_addition', 'footprint_interpretation')
             and text(derivation['reason'])
         )
         or (
@@ -460,6 +462,16 @@ def validate(record):
         'producer',
         'Preserve the original declaration writer identity.',
     )
+    _require(
+        derivation['kind'] != 'footprint_interpretation'
+        or record['format_version'] == '0.5',
+        'derivation',
+        'A direct contact-footprint interpretation requires experimental Site 0.5.',
+    )
+    if record['format_version'] == '0.5':
+        from bindingmt._private.site_footprint import validate_origin
+
+        validate_origin(record)
     _require(
         record['content_sha256'] == _digest(record),
         'content_sha256',

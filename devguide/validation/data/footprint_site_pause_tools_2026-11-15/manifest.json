@@ -1,0 +1,47 @@
+{
+  "schema": "bindingmt.local-pause-resumption-tools@1",
+  "state": "local-only maintainer pause; prepared tooling, not new execution",
+  "primary_manifest_sha256": "0eeb28ef7ead8e989594985d58dd6e59c4f5e0abdf084cec709464f6a9b97f6a",
+  "files": [
+    {
+      "path": "tooling/topomt-proposal-a13b9b2.md.gz",
+      "original_path": "tooling/topomt-proposal-a13b9b2.md",
+      "bytes": 13898,
+      "sha256": "d3bd9979708191b6d51761ad91a616084571c3aa3b31315a5b8a8afb6e1a2d5e",
+      "decoded_bytes": 38637,
+      "decoded_sha256": "464efaa47451120db1c10b5348411f2303b7da6ea2926158d87603941fde02d2"
+    },
+    {
+      "path": "tooling/topomt-proposal-0400821.md.gz",
+      "original_path": "tooling/topomt-proposal-0400821.md",
+      "bytes": 14412,
+      "sha256": "85d8e2566c4f76fdda269542724d56c49abc7a0e23eaf674abe94b0a5b3b376c",
+      "decoded_bytes": 40318,
+      "decoded_sha256": "6d779e5b63309358e452fe9e88ad802beb11591839bf44cb0354f6f4d63b07e1"
+    },
+    {
+      "path": "tooling/resource_guard.py.gz",
+      "original_path": "tooling/resource_guard.py",
+      "bytes": 5262,
+      "sha256": "e17fb7351872e2cff79c592bce2b2b785488aa77e40e187381f71e1c12d94a41",
+      "decoded_bytes": 19121,
+      "decoded_sha256": "3663659769ae4cddabd4edc8e351558fe900b568f195496ffd0a07e6f0c65c2d"
+    },
+    {
+      "path": "custody/pause-evidence-receipt.json.gz",
+      "original_path": "custody/pause-evidence-receipt.json",
+      "bytes": 194,
+      "sha256": "5ce84db5d82c5f136d0dd33dd54c24985c11c90355d8c0f0fb978ec24c47f664",
+      "decoded_bytes": 234,
+      "decoded_sha256": "246869bd598bb03d36eaa32524a6c4019f860f542efc59f2f9fdbf1e1be41e86"
+    },
+    {
+      "path": "custody/resource-outcome.json.gz",
+      "original_path": "custody/resource-outcome.json",
+      "bytes": 317,
+      "sha256": "5221427695e52ebf0bf72914ef303c9f5e26a37dfb9af9913387f04656a86757",
+      "decoded_bytes": 551,
+      "decoded_sha256": "dbe8becc22cd44b92b8b1f52e43eb2ccdcb39c9e6a99ff3f05dafcd5ebb0de90"
+    }
+  ]
+}

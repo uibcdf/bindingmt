@@ -20,12 +20,19 @@ do not override the chosen frame. [Exact correction and scope](archive/interface
 
 ## Choose an operation
 
+The footprint-to-Site 0.5 row describes a **local, unpublished implementation**
+whose final receiving is paused. Other rows retain their separately scoped
+delivery evidence. The [maintainer-pause checkpoint](checkpoints/2026-11-15_github_suspension.md)
+controls resumption; no origin/GitHub operations or further development are
+authorized during the pause.
+
 | Need | Public route | Work performed |
 | --- | --- | --- |
 | Calculate native Cartesian contacts | `calculate_interface_contacts` -> `BindingInterface`; `project_footprint` -> `ContactFootprint` | Use public MolSysMT selection/inspection/maps/contact/distance operations; retain exact atom/group witnesses and independent positive/empty footprint persistence. Explicit cutoff/structure/source and a bounded dense profile are required. |
 | Declare/preserve an interface question | `characterize_interface` → `BindingInterface` | Compose caller-declared participants/analysis outcomes; inspect/copy/revise and exclusively save/read experimental core JSON. No molecular or provider execution. |
 | Preserve an original PISA analysis | `BindingInterface.from_topomt` | Explicit optional public-owner intake; preserve original completed/zero/failed/unknown evidence, attribution and typed measurements in experimental Interface 0.6. |
 | Project reported contact atoms | `BindingInterface.project_reported_footprint` → `ContactFootprint`; `check_context` | Recover/check the unchanged complete original native source through TopoMT and MolSysMT; preserve exact participant/group contributors and historical correspondence in experimental Footprint 0.2. |
+| Interpret observed contact members as a candidate site | `ContactFootprint.to_binding_site` → `BindingSite` | Explicit source/claim/reason; preserve complete nonempty Footprint 0.1/0.2 evidence and its source structure in new experimental Site 0.5, with unknown binding support/state transport and no molecular work. |
 | Read saved observations | `DockingPose.from_dict`, `DockingResult.from_dict`, `DockingOutcome.from_dict` | Validate and restore records without reconstructing a molecular problem or running an engine. |
 | Inspect available evidence | `audit_pose`, `audit_result`, `verify_captured_inputs` | Cross-check supplied mappings/captured bytes offline. An internally consistent record is not authenticated provenance or chemical validation. |
 | Change a result's order | `DockingResult.rank_by` | Stable ordering of existing scores, with ranking history; no new score or search. |
@@ -92,6 +99,16 @@ names. The current summarizer has its own identity and earns no originating
 measurement credit. See the [#113 evidence](archive/redocking_summary_receiving_controls.md).
 
 ## BindingSite declarations and elementary geometry
+
+The locally implemented `ContactFootprint.to_binding_site(source=..., claim=...,
+reason=..., name=None)` interprets nonempty observed members as a new Site 0.5
+hypothesis. It retains the complete original footprint as required
+`footprint_origin`, original source indices/structure and explicit caller
+interpretation; source chemical-state transport and binding support remain
+unknown. Reading/interpreting performs no molecular lookup. Its
+[finite contract](binding_site_footprint_interpretation.md) distinguishes the
+passing source controls from final SDK/application/reader/example checks still
+pending at the pause. Earlier Site profiles remain unchanged.
 
 The [first site profile](binding_site_data_core.md) delivers
 `BindingSite.from_residues(source=..., address_space="author_residue", residues=...)`

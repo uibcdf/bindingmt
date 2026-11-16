@@ -1,5 +1,21 @@
 # Roadmap
 
+## Current work order: paused by the maintainer — 2026-11-15
+
+The [local-only pause checkpoint](checkpoints/2026-11-15_github_suspension.md)
+controls this roadmap until explicit resumption. The reported GitHub suspension
+means **no origin/GitHub interaction or publication**; preserve the local commit,
+shared environment, original records and human migration directory. No scientific
+or development work automatically resumes. Older next actions are deferred.
+
+The optional explicit footprint-to-Site bridge is implemented locally as Site
+0.5, with original contact provenance and unknown binding support. Its final
+source selection passes 347 cases under each unit policy; ordinary native
+applications pass 447 cases. Current pm/fs applications, final SDK support pair,
+final cold reader and literal examples are pending. Both full #111/#112 plans
+remain incomplete, including their separate owner/consumer gates. On resumption,
+finish this finite receiving before publication or selecting the next increment.
+
 ## Original H5MSM default IO received — 2026-11-15
 
 [The finite #73/#256 report](validation/h5msm_default_client_receiving_2026-11-15.md)

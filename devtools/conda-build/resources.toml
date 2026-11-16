@@ -3,6 +3,7 @@ version_file = "site-packages/bindingmt/_version.py"
 import_name = "bindingmt"
 required_paths = [
   "site-packages/bindingmt/__init__.py",
+  "site-packages/bindingmt/_private/site_footprint.py",
   "site-packages/bindingmt/provider_interfaces.py",
   "site-packages/bindingmt/_private/interface_topomt.py",
   "site-packages/bindingmt/_private/interface_reported_contacts.py",
@@ -3571,3 +3572,68 @@ sha256 = "b927e058c108db288be141e4d282ce6f93ee704a9e32c5942bbdd8bd36e95c82"
 source = "tests/data/interface_topomt_records/20261115/manifest.json"
 target = "tests/data/interface_topomt_records/20261115/manifest.json"
 sha256 = "dc7043a55684fd659b56f5ac1169620625b5e629e270d1b68f97dfb63655d3cc"
+
+[[installed_tests.support.files]]
+source = "bmt_test_support/footprint_site_case.py"
+target = "bmt_test_support/footprint_site_case.py"
+sha256 = "b8753589fff61bd81002a4f061ad773a4732856d831d58ea938d24182ab5b554"
+
+[[installed_tests.support.files]]
+source = "bmt_test_support/build_footprint_site_records.py"
+target = "bmt_test_support/build_footprint_site_records.py"
+sha256 = "8bfa3080a9f0e48977f3d553573755be4660da44a69d714f22db82863e387acf"
+
+[[installed_tests.support.files]]
+source = "tests/data/site_footprint_compat/20261115/F-mapped.json"
+target = "tests/data/site_footprint_compat/20261115/F-mapped.json"
+sha256 = "412fb502b82e401d27a18dbbadfcefc4ecd7e31e10a3057b1f74f508a9a9518c"
+
+[[installed_tests.support.files]]
+source = "tests/data/site_footprint_compat/20261115/F-native.json"
+target = "tests/data/site_footprint_compat/20261115/F-native.json"
+sha256 = "0a5396f0b7258d72820af0cd4ba8975e5edc2832e266c2240ff79322d9dbe8af"
+
+[[installed_tests.support.files]]
+source = "tests/data/site_footprint_compat/20261115/I-mapped.json"
+target = "tests/data/site_footprint_compat/20261115/I-mapped.json"
+sha256 = "fab7535ce4ef2d135d6aa4aa8b706cffcc5945c541620c9657962de290ab6f18"
+
+[[installed_tests.support.files]]
+source = "tests/data/site_footprint_compat/20261115/I-native.json"
+target = "tests/data/site_footprint_compat/20261115/I-native.json"
+sha256 = "48936bbd2c9c34afe8c6bcac1b65a7748b905fbc924502928b81a4b50da5d0a6"
+
+[[installed_tests.support.files]]
+source = "tests/data/site_footprint_compat/20261115/S-mapped.json"
+target = "tests/data/site_footprint_compat/20261115/S-mapped.json"
+sha256 = "9c217e4369988424e95ab49827ea91beefcb159e267ad2fb7d4f7507297259cf"
+
+[[installed_tests.support.files]]
+source = "tests/data/site_footprint_compat/20261115/S-native.json"
+target = "tests/data/site_footprint_compat/20261115/S-native.json"
+sha256 = "dfaa9ad9ff1eafcb1fbb69d79aa876697fd39427f65b7bf6bf0c9a1fb6781158"
+
+[[installed_tests.support.files]]
+source = "tests/data/site_footprint_compat/20261115/S-reported-A.json"
+target = "tests/data/site_footprint_compat/20261115/S-reported-A.json"
+sha256 = "243393c2b379c75c4508a98bde52171b53b7fb33a1811a36097ae6c659fc753d"
+
+[[installed_tests.support.files]]
+source = "tests/data/site_footprint_compat/20261115/S-reported-B.json"
+target = "tests/data/site_footprint_compat/20261115/S-reported-B.json"
+sha256 = "bab4818bf0592f77d02603d3ddedec379411fd6bd0f1c1e14acbc72ceb67fa0a"
+
+[[installed_tests.support.files]]
+source = "tests/data/site_footprint_compat/20261115/S-reported-mixed.json"
+target = "tests/data/site_footprint_compat/20261115/S-reported-mixed.json"
+sha256 = "5e555d169eab3eeda55d802fd2b3d60d2b8274fd98b26697c60b1754e5dbe81e"
+
+[[installed_tests.support.files]]
+source = "tests/data/site_footprint_compat/20261115/S-revised.json"
+target = "tests/data/site_footprint_compat/20261115/S-revised.json"
+sha256 = "3430bbc803daf2427264b86fb9daf99eb921dee299ba13f753f8b07c45accaa6"
+
+[[installed_tests.support.files]]
+source = "tests/data/site_footprint_compat/20261115/manifest.json"
+target = "tests/data/site_footprint_compat/20261115/manifest.json"
+sha256 = "88c199f7c790c00624330b7af2bad0741520fe813271b1eaee6203e244dc8514"

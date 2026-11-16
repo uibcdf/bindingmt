@@ -1,0 +1,77 @@
+{
+  "schema": "bindingmt.offline-pause-closeout@1",
+  "owner_issues": [
+    "uibcdf/bindingmt#111",
+    "uibcdf/bindingmt#112",
+    "uibcdf/bindingmt#50"
+  ],
+  "scope": "Local static/documentation/resource/custody checks; no remote, scientific, installed, prepared-example or final pending qualification execution.",
+  "source_base": "a17e6f35d8e3112a01a86f0a4b436de2f0e3665a",
+  "source_state": "editable working tree; later documentation closeout edits receive the final workspace/export checks separately",
+  "attempt": ".molsyssuite/footprint-site-20261115/pause-workspace-final",
+  "checks": [
+    {
+      "check": "ruff",
+      "exit_code": 0
+    },
+    {
+      "check": "format",
+      "exit_code": 0
+    },
+    {
+      "check": "indexes",
+      "exit_code": 0
+    },
+    {
+      "check": "proposal",
+      "exit_code": 0
+    },
+    {
+      "check": "resources",
+      "exit_code": 0
+    },
+    {
+      "check": "contract",
+      "exit_code": 0
+    }
+  ],
+  "resource": {
+    "process_started": true,
+    "exit_code": 0,
+    "resource_interruption": null,
+    "termination_signal": null,
+    "elapsed_seconds": 2.2565343249589205,
+    "minimum_available_bytes": 43282837504,
+    "sampled_peak_group_rss_bytes": 70656000,
+    "samples": 22,
+    "policy": {
+      "cpu": 6,
+      "nice": 10,
+      "workers": 1,
+      "available_reserve_bytes": 13958643712,
+      "group_rss_limit_bytes": 536870912,
+      "address_space_bytes": 2147483648,
+      "cpu_seconds": 45,
+      "wall_seconds": 180
+    },
+    "remaining_live_owned_pids": [],
+    "group_terminal": true
+  },
+  "outputs": {
+    "ruff": "All checks passed!\n",
+    "format": "338 files already formatted\n",
+    "indexes": "Generated report indexes are current.\n",
+    "proposal": "{\"scope\": \"Documentation syntax, references, catalogue transcription, content digests and one synthetic shared quantity handshake only; no proposed API/schema, method accuracy or scientific qualification.\", \"shared_quantity_units_checked\": [\"nm\", \"pm\"], \"python_sketches_parsed\": 39, \"json_fragments_parsed\": 2, \"relative_targets_checked\": 1337, \"json_specimens_and_manifest_parsed\": 4, \"native_catalogue_ids_matched\": 17, \"proposal_catalogue_edition\": 2, \"review_source_sections_mapped\": 15, \"review_control_rows_retained\": 17}\nCurrent T/H/P work order, exact owner destinations and implemented-versus-pending scope checks pass.\n{\"pause_state\": \"paused\", \"immutable_members_verified\": 178, \"source_helper_and_corpus_hashes_verified\": true, \"scope\": \"Offline custody/static checks only; no remote, molecular or prepared example execution.\"}\n",
+    "resources": "{\"build_number\": 0, \"package\": \"bindingmt\", \"route\": \"staged\", \"version\": \"0.0.0\"}\n",
+    "contract": "Conda publication contract passed (administrative evidence only).\n"
+  },
+  "tool_sha256": {
+    "bounded.py": "514083d1b313f4134f312a9368ac6f2db2f0a6162ef32414cb394500a2659c46",
+    "gates.py": "885817b1354c542186c22915c245183c3c41d6c061ae04c2b4f9f2248bcf7403",
+    "review_docs.py": "30e174d3fdf11abd8054ef2a82049705777062ae9735389e62198b24d30aa2be",
+    "export.py": "fdb9589a7359b835d6d4569999f0f0e1d0dda8e08eaa208b2dfdcdb28f0d4633"
+  },
+  "final_local_export_receipt": ".molsyssuite/footprint-site-20261115/pause-committed-export/receipt.json",
+  "final_local_export_disposition": "Performed only after the local checkpoint commit; exact commit/outcome are retained separately there. No scientific or remote evidence is inferred from it.",
+  "remote_actions": "none; explicitly prohibited throughout pause"
+}

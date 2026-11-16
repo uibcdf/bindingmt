@@ -1,5 +1,24 @@
 # New-machine development handoff
 
+## Start here: local maintainer-pause checkpoint — 2026-11-15
+
+**Work is paused until an explicit maintainer instruction. Do not interact with
+origin/GitHub.** Read the [complete pause checkpoint](checkpoints/2026-11-15_github_suspension.md)
+and [machine-readable ledger](checkpoints/2026-11-15_github_suspension.json) before
+using older restart instructions. They preserve the unfinished footprint-to-Site
+0.5 implementation, exact runtime/input/native identities, immutable evidence,
+known failures, pending receiving and the ordered restart route. Cached
+`origin/main` at `a17e6f3` is last-known state, not a fresh remote observation.
+
+The local source currently has 347 passing core cases under each unit policy
+and 447 passing native applications with ordinary units. Final pm/fs application,
+current SDK pair, cold reader and literal snippets remain pending. No own
+scientific process/subagent remains active. Retain raw task custody at
+`.molsyssuite/footprint-site-20261115/` (review 2026-11-22, no automatic deletion),
+the borrowed Conda prefix, sibling changes and the human untracked migration
+directory. No installation, native rebuild, tag, release or remote CI is part of
+this closeout. The new checkpoint commit is local only; never infer a push.
+
 ## Original H5MSM default IO received — 2026-11-15
 
 [The finite #73/#256 report](validation/h5msm_default_client_receiving_2026-11-15.md)

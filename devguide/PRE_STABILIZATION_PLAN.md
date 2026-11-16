@@ -1,5 +1,23 @@
 # Core and Extended delivery before stabilization
 
+## Current stabilization checkpoint: paused — 2026-11-15
+
+The [maintainer-pause checkpoint](checkpoints/2026-11-15_github_suspension.md)
+is the controlling work order. Development and scientific qualification are
+paused; do not contact origin/GitHub or publish until explicitly resumed.
+This local-only checkpoint preserves an unfinished footprint-to-Site 0.5
+increment. **347 source cases pass per normal/pm-fs policy; 447 native application
+cases pass with ordinary units.** Final pm/fs application, current SDK support,
+cold-reader and literal-example checks remain pending, separately listed with
+source/input hashes and retained earlier evidence.
+
+This is no completion of #111/#112, stabilization, exact-commit installed/public
+qualification or new tag/release. The existing 0.1.0 tag and earlier scoped
+acceptances remain unchanged. Missing remote gates stay missing. After explicit
+resumption, finish finite local receiving, review owner inputs and synchronize
+the owning records under the restored publication authority. Historical next
+actions below do not override the pause.
+
 ## Original H5MSM default IO received — 2026-11-15
 
 [The finite #73/#256 report](validation/h5msm_default_client_receiving_2026-11-15.md)

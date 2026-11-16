@@ -2,7 +2,13 @@
 
 Owner: [BindingMT #112](https://github.com/uibcdf/bindingmt/issues/112).
 Recorded and reviewed: 2026-11-12. Work-plan revision **4**.
-Status: **native contact/surface/ionic and H-R2 source profiles delivered; participant frame/state selection corrected; consumer/shared receiving pending**.
+Status: **paused by the maintainer; native/optional T0/T1 source profiles retained; local footprint-to-Site bridge final receiving and broader consumer/shared work incomplete**.
+
+The [2026-11-15 pause checkpoint](checkpoints/2026-11-15_github_suspension.md)
+is the controlling work order until explicit resumption. Do not interact with
+origin/GitHub or continue development/scientific qualification. Earlier dated
+authorization, pending owner requests and next actions remain historical.
+
 This plan turns the [reviewed second design](binding_interface_design.md) into
 bounded, independently useful implementation and receiving increments. It is
 the interface counterpart of the [BindingSite work plan](binding_site_implementation_plan.md),
@@ -1259,6 +1265,15 @@ real emitted/public saved readback; a handwritten expected payload is no proof
 of actual export or calculation. These consumer cases do not delay D1/D2/N1.
 
 ## 14. Relationship to BindingSite and local reusable work
+
+At the local pause, the optional convenience below is implemented as
+`ContactFootprint.to_binding_site`, with real Site 0.5 origin semantics and 63
+new controls. The [finite contract](binding_site_footprint_interpretation.md)
+records the completed 347-case core selections under both policies and ordinary
+447-case native application selection, plus remaining final SDK/pm-fs application/
+cold-reader/literal-example receiving. It is **local only, unpublished and
+incomplete**, with unknown binding support; it closes no full #111/#112 gate.
+The separate earlier T0/T1 source delivery remains qualified at its own source.
 
 Both #111 and #112 preserve context, quantities, immutable references and safe
 persistence. Reuse existing owned helpers where they actually fit. A small local
