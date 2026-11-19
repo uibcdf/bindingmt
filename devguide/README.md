@@ -1,5 +1,8 @@
 # BindingMT Development Guide
 
+[Issue tracking](ISSUE_TRACKING.md) records the internal tracker,
+GitHub issue mappings and recovery status.
+
 ## Policy 1.6.0 source review completed — 2026-11-17
 
 [#121's archived review](archive/latest_policy_1_6_0.md) receives both actual
