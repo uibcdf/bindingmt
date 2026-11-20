@@ -1,0 +1,29 @@
+{
+  "source": "/fast_data/home/liliana/repos@uibcdf/bindingmt",
+  "source_head": "916e3c5ec16f84a2f0886bdd8d2da0e66ec492ed",
+  "approved_paths": [
+    ".molsyssuite/e4-evidence-fix-20261107/cargo-target",
+    ".molsyssuite/e4-evidence-fix-20261107/cargo-home/registry",
+    "devtools/frontend/node_modules",
+    "build",
+    ".pytest_cache",
+    ".ruff_cache"
+  ],
+  "estimated_reclaimable_bytes": 1461223424,
+  "free_bytes_before": 10965110784,
+  "removed": [
+    "/fast_data/home/liliana/repos@uibcdf/bindingmt/.molsyssuite/e4-evidence-fix-20261107/cargo-target",
+    "/fast_data/home/liliana/repos@uibcdf/bindingmt/.molsyssuite/e4-evidence-fix-20261107/cargo-home/registry",
+    "/fast_data/home/liliana/repos@uibcdf/bindingmt/devtools/frontend/node_modules",
+    "/fast_data/home/liliana/repos@uibcdf/bindingmt/build",
+    "/fast_data/home/liliana/repos@uibcdf/bindingmt/.pytest_cache",
+    "/fast_data/home/liliana/repos@uibcdf/bindingmt/.ruff_cache"
+  ],
+  "diagnostics_archive": "/fast_data/home/liliana/repos@MolI/bindingmt/.molsyssuite/old-cache-cleanup-20261120/preserved-cache-diagnostics.tar.gz",
+  "diagnostics_sha256": "10133133ff7e48c0b52a534a298144b463c1a112d4311efbdfc60e634cfc00d4",
+  "free_bytes_after": 12426317824,
+  "global_free_space_change_bytes": 1461207040,
+  "remaining_approved_paths": [],
+  "source_head_after": "916e3c5ec16f84a2f0886bdd8d2da0e66ec492ed",
+  "tracked_changes_after": []
+}

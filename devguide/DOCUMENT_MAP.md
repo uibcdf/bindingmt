@@ -1,5 +1,16 @@
 # Document Map
 
+## Current work state: maintainer pause — 2026-11-20
+
+**Development is paused.** Begin with the [current pause checkpoint](checkpoints/2026-11-20_pause.md)
+and its four-point closeout ledger. The Forgejo recovery and current
+`MolI_dev@3.14` environment are retained; the reviewed old-cache cleanup is
+complete. Resume only on explicit maintainer instruction. GitHub remains
+prohibited, and pending Site/Interface scientific receiving is not a completed
+plan. Versioned work is synchronized to private Forgejo at closeout; raw
+auxiliaries and the locally excluded human migration payload remain outside Git.
+The older dated next actions below are historical.
+
 Current work uses **Forgejo only** and the maintainer-selected `MolI_dev@3.14`
 workspace. Begin with the [2026-11-19 continuity checkpoint](checkpoints/2026-11-19_forgejo_continuity.md)
 and [internal recovery issue](https://git.uibcdf.org/MolI/bindingmt/issues/40).
@@ -31,6 +42,7 @@ making a bounded contribution.
 
 | Document | Primary question |
 | --- | --- |
+| [checkpoints/2026-11-20_pause.md](checkpoints/2026-11-20_pause.md) | Are the checkpoint, local files, reviewed cache cleanup and clean Forgejo publication ready for the maintainer pause, and what starts after explicit resumption? |
 | [checkpoints/2026-11-19_forgejo_continuity.md](checkpoints/2026-11-19_forgejo_continuity.md) | Which histories and auxiliary files were recovered, which environment imports this checkout, and what remains before further scientific development? |
 | [archive/latest_policy_1_6_0.md](archive/latest_policy_1_6_0.md) | Which two actual callers receive #121/1.6.0, which resource controls execute, and which hosted/product gates remain pending? |
 | [checkpoints/2026-11-15_github_suspension.md](checkpoints/2026-11-15_github_suspension.md) | What is saved locally, what passed or remains incomplete, what must stay untouched, and how do we resume after the maintainer lifts the pause? |

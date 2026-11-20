@@ -1,13 +1,12 @@
 # Explicit contact-footprint interpretation as a BindingSite
 
 Owners: BindingMT #111 and #112. Admission: 2026-11-15, before implementation.
-Status: **development source recovered in Forgejo; final qualification incomplete**.
+Status: **development source preserved; final qualification paused by the maintainer**.
 
-The [continuity checkpoint](checkpoints/2026-11-19_forgejo_continuity.md)
-controls current internal work in `MolI_dev@3.14`. The maintainer has resumed
-through Forgejo; GitHub remains unavailable. The original 2026-11-15 pause and
-its counts below remain historical evidence. Merging the original commit and
-receiving its files is not new scientific qualification or full-plan completion.
+The [20 November pause checkpoint](checkpoints/2026-11-20_pause.md) controls
+current execution. Recovery through Forgejo is complete; final scientific
+receiving remains pending in `MolI_dev@3.14`. Preserve all original observations
+and resume only on explicit maintainer instruction. GitHub remains prohibited.
 
 ## Accepted workflow and boundaries
 

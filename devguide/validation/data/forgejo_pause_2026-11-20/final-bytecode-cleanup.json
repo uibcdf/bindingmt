@@ -1,0 +1,8 @@
+{
+  "source": "/fast_data/home/liliana/repos@uibcdf/bindingmt",
+  "candidate": "devtools/__pycache__",
+  "removed": true,
+  "reason": "Only remaining top-level development bytecode cache; no scientific evidence or frozen migration payload.",
+  "allocated_bytes": 90112,
+  "regular_files": 3
+}

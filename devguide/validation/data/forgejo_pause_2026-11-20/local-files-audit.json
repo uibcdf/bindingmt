@@ -1,0 +1,36 @@
+{
+  "files_verified_size_time": 283337,
+  "logical_bytes": 15706988931,
+  "symlinks_verified": 1035,
+  "sha256_files": 2842,
+  "sha256_logical_bytes": 290467440,
+  "runtime_files_identical": 73,
+  "excluded_generated_version_stamp": true,
+  "mismatches": [],
+  "runtime_changes_against_recovered_source": [],
+  "roots": {
+    ".molsyssuite": {
+      "files": 282649,
+      "bytes": 15480418008,
+      "symlinks": 1035,
+      "sha256_files": 2154
+    },
+    "dockingmt-migration-2026-11-06": {
+      "files": 688,
+      "bytes": 226570923,
+      "symlinks": 0,
+      "sha256_files": 688
+    }
+  },
+  "elapsed_seconds": 38.410011985106394,
+  "source_preserved": true,
+  "digest_scope": "All current footprint task files, both qualified SDKs and the historical migration payload; size/time/link checks cover all copied files. RSYNC verifies transferred file content. Generated caches excluded by the copy policy.",
+  "critical_files_rechecked": 2842,
+  "legacy_artifacts_rechecked": 69,
+  "frontend_retained": {
+    "regular_files": 1844,
+    "symlinks": 2
+  },
+  "removed_old_cache_paths_absent": true,
+  "migration_payload_locally_ignored": true
+}

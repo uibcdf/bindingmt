@@ -6,8 +6,8 @@ Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 
 ### Active (2)
 
-- [`binding_interface_public_contract.md`](binding_interface_public_contract.md) — [#112](https://github.com/uibcdf/bindingmt/issues/112) — Continue the recovered Forgejo source and development workspace while retaining incomplete footprint-to-Site and owner qualification. *(active, reproduced)*
-- [`binding_site_public_contract.md`](binding_site_public_contract.md) — [#111](https://github.com/uibcdf/bindingmt/issues/111) — Continue the recovered Forgejo source and development workspace while retaining incomplete footprint-to-Site and owner qualification. *(active, reproduced)*
+- [`binding_interface_public_contract.md`](binding_interface_public_contract.md) — [#112](https://github.com/uibcdf/bindingmt/issues/112) — Preserve recovered source and incomplete final qualification during the maintainer pause after Forgejo recovery and cache cleanup. *(active, reproduced)*
+- [`binding_site_public_contract.md`](binding_site_public_contract.md) — [#111](https://github.com/uibcdf/bindingmt/issues/111) — Preserve recovered source and incomplete final qualification during the maintainer pause after Forgejo recovery and cache cleanup. *(active, reproduced)*
 
 ### Partial (15)
 

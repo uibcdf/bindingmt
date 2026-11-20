@@ -1,0 +1,213 @@
+{
+  "schema": "bindingmt.maintainer-pause@1",
+  "recorded_utc": "2026-11-20T17:15:27.493420+00:00",
+  "state": "paused by explicit maintainer instruction; only requested closeout/publication then stop",
+  "source_base": "77ae9f6c52f56d12e7ebcafdf7aaf276daaf5e27",
+  "github_operations": "prohibited; none performed",
+  "resumption": "Explicit maintainer instruction required; status questions permit their own read-only inspection, not automatic development.",
+  "required_files": {
+    "files_verified_size_time": 283337,
+    "logical_bytes": 15706988931,
+    "symlinks_verified": 1035,
+    "sha256_files": 2842,
+    "sha256_logical_bytes": 290467440,
+    "runtime_files_identical": 73,
+    "excluded_generated_version_stamp": true,
+    "mismatches": [],
+    "runtime_changes_against_recovered_source": [],
+    "roots": {
+      ".molsyssuite": {
+        "files": 282649,
+        "bytes": 15480418008,
+        "symlinks": 1035,
+        "sha256_files": 2154
+      },
+      "dockingmt-migration-2026-11-06": {
+        "files": 688,
+        "bytes": 226570923,
+        "symlinks": 0,
+        "sha256_files": 688
+      }
+    },
+    "elapsed_seconds": 38.410011985106394,
+    "source_preserved": true,
+    "digest_scope": "All current footprint task files, both qualified SDKs and the historical migration payload; size/time/link checks cover all copied files. RSYNC verifies transferred file content. Generated caches excluded by the copy policy.",
+    "critical_files_rechecked": 2842,
+    "legacy_artifacts_rechecked": 69,
+    "frontend_retained": {
+      "regular_files": 1844,
+      "symlinks": 2
+    },
+    "removed_old_cache_paths_absent": true,
+    "migration_payload_locally_ignored": true
+  },
+  "source_preservation_scope": "Tracked source, original scientific/custody records and human payload remain; seven specifically approved regenerable directories were removed from the old clone.",
+  "cleanup": {
+    "source": "/fast_data/home/liliana/repos@uibcdf/bindingmt",
+    "source_head": "916e3c5ec16f84a2f0886bdd8d2da0e66ec492ed",
+    "approved_paths": [
+      ".molsyssuite/e4-evidence-fix-20261107/cargo-target",
+      ".molsyssuite/e4-evidence-fix-20261107/cargo-home/registry",
+      "devtools/frontend/node_modules",
+      "build",
+      ".pytest_cache",
+      ".ruff_cache"
+    ],
+    "estimated_reclaimable_bytes": 1461223424,
+    "free_bytes_before": 10965110784,
+    "removed": [
+      "/fast_data/home/liliana/repos@uibcdf/bindingmt/.molsyssuite/e4-evidence-fix-20261107/cargo-target",
+      "/fast_data/home/liliana/repos@uibcdf/bindingmt/.molsyssuite/e4-evidence-fix-20261107/cargo-home/registry",
+      "/fast_data/home/liliana/repos@uibcdf/bindingmt/devtools/frontend/node_modules",
+      "/fast_data/home/liliana/repos@uibcdf/bindingmt/build",
+      "/fast_data/home/liliana/repos@uibcdf/bindingmt/.pytest_cache",
+      "/fast_data/home/liliana/repos@uibcdf/bindingmt/.ruff_cache"
+    ],
+    "diagnostics_archive": "/fast_data/home/liliana/repos@MolI/bindingmt/.molsyssuite/old-cache-cleanup-20261120/preserved-cache-diagnostics.tar.gz",
+    "diagnostics_sha256": "10133133ff7e48c0b52a534a298144b463c1a112d4311efbdfc60e634cfc00d4",
+    "free_bytes_after": 12426317824,
+    "global_free_space_change_bytes": 1461207040,
+    "remaining_approved_paths": [],
+    "source_head_after": "916e3c5ec16f84a2f0886bdd8d2da0e66ec492ed",
+    "tracked_changes_after": []
+  },
+  "additional_bytecode_cleanup": {
+    "source": "/fast_data/home/liliana/repos@uibcdf/bindingmt",
+    "candidate": "devtools/__pycache__",
+    "removed": true,
+    "reason": "Only remaining top-level development bytecode cache; no scientific evidence or frozen migration payload.",
+    "allocated_bytes": 90112,
+    "regular_files": 3
+  },
+  "cleanup_scope_completed": "All six approved regenerable targets plus remaining top-level devtools bytecode cache are absent; not a declaration that the entire retained old clone is disposable.",
+  "old_clone_retained_for": [
+    "original Git and evidence custody",
+    "legacy environment still importing the old checkout",
+    "human migration payload and scientific artifacts"
+  ],
+  "environment": {
+    "python": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+    "version": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+    "imports": [
+      {
+        "name": "bindingmt",
+        "path": "/fast_data/home/liliana/repos@MolI/bindingmt/bindingmt/__init__.py",
+        "commit_before_recovery_commit": "77ae9f6c52f56d12e7ebcafdf7aaf276daaf5e27",
+        "module_version": "0.1.0+68.gb2bf853"
+      },
+      {
+        "name": "molsysmt",
+        "path": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/__init__.py",
+        "commit_before_recovery_commit": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+        "module_version": "0.23.0+1045.gbe9aadc06"
+      },
+      {
+        "name": "pyunitwizard",
+        "path": "/fast_data/home/liliana/repos@MolI/pyunitwizard/pyunitwizard/__init__.py",
+        "commit_before_recovery_commit": "4b68ca4e2ed2457903f9f8f78fe73694b262f2bd",
+        "module_version": "0.29.5+5.g4b68ca4"
+      },
+      {
+        "name": "argdigest",
+        "path": "/fast_data/home/liliana/repos@MolI/argdigest/argdigest/__init__.py",
+        "commit_before_recovery_commit": "39e10ff11b7f688fb675496d4d378f4e534ac068",
+        "module_version": "0.17.1+10.g39e10ff"
+      },
+      {
+        "name": "smonitor",
+        "path": "/fast_data/home/liliana/repos@MolI/smonitor/smonitor/__init__.py",
+        "commit_before_recovery_commit": "0319f6539f03987ebec13c3f01bf59de63f2719a",
+        "module_version": "0.23.0+7.g0319f65"
+      },
+      {
+        "name": "depdigest",
+        "path": "/fast_data/home/liliana/repos@MolI/depdigest/depdigest/__init__.py",
+        "commit_before_recovery_commit": "60179c1f94c81045902557d1ca9599d4827160b8",
+        "module_version": "0.15.2+7.g60179c1"
+      },
+      {
+        "name": "pytest_receptor",
+        "path": "/fast_data/home/liliana/repos@MolI/pytest-receptor/pytest_receptor/__init__.py",
+        "commit_before_recovery_commit": "4687c72789df43b695d7cdfeff9ce32e2c6ea62b",
+        "module_version": "1.2.3+6.g4687c72"
+      }
+    ],
+    "native_observation": {
+      "path": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/_rust.abi3.so",
+      "sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+      "mapped_not_deleted": true,
+      "matches_original_footprint_receiving_native": false,
+      "source_build_authenticity": "unassessed; this identifies loaded bytes only"
+    },
+    "pip_check": {
+      "exit_code": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": "WARNING: The directory '/fast_data/home/liliana/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\n"
+    },
+    "scope": "Current workspace module imports and installed metadata closure only; no native computation, rebuild or scientific qualification."
+  },
+  "environment_resource": {
+    "process_started": true,
+    "exit_code": 0,
+    "resource_interruption": null,
+    "termination_signal": null,
+    "elapsed_seconds": 1.7399611028376967,
+    "minimum_available_bytes": 46912962560,
+    "sampled_peak_group_rss_bytes": 158965760,
+    "samples": 17,
+    "policy": {
+      "cpu": 6,
+      "nice": 10,
+      "workers": 1,
+      "available_reserve_bytes": 13958643712,
+      "group_rss_limit_bytes": 536870912,
+      "address_space_bytes": 2147483648,
+      "cpu_seconds": 120,
+      "wall_seconds": 600
+    },
+    "remaining_live_owned_pids": [],
+    "group_terminal": true
+  },
+  "file_audit_resource": {
+    "process_started": true,
+    "exit_code": 0,
+    "resource_interruption": null,
+    "termination_signal": null,
+    "elapsed_seconds": 39.601807557977736,
+    "minimum_available_bytes": 46645661696,
+    "sampled_peak_group_rss_bytes": 89063424,
+    "samples": 387,
+    "policy": {
+      "cpu": 6,
+      "nice": 10,
+      "workers": 1,
+      "available_reserve_bytes": 13958643712,
+      "group_rss_limit_bytes": 536870912,
+      "address_space_bytes": 2147483648,
+      "cpu_seconds": 120,
+      "wall_seconds": 600
+    },
+    "remaining_live_owned_pids": [],
+    "group_terminal": true
+  },
+  "evidence_manifest": "devguide/validation/data/forgejo_pause_2026-11-20/manifest.json",
+  "evidence_manifest_sha256": "c329731bfb152ba8051c1fb5b74e63544dea01e8f53a853a294e4040bc77f84b",
+  "evidence_manifest_files": 9,
+  "local_exclude_rule": "/dockingmt-migration-2026-11-06/",
+  "local_exclude_file": ".git/info/exclude",
+  "publication_boundary": "All version-controlled source/docs/evidence go to private Forgejo. Raw .molsyssuite, node_modules, generated installation state and human payload intentionally stay local and ignored; they are not remotely backed up by Git.",
+  "pause_gate": "Require clean git status and live Forgejo/local main equality after the final closeout commit; exact result is stored in the task publication-receipt.json and Forgejo #40 follow-up.",
+  "pending_feature_receiving": [
+    "Admit current provider/source/native combination before adapting old 2dbcf13d guards",
+    "complete pm/fs native applications",
+    "final 63-case official SDK pair",
+    "final independent cold reader",
+    "both literal examples"
+  ],
+  "scope": "No source implementation, scientific calculation, installation, dependency change, native build, package, tag or manual CI.",
+  "raw_custody": ".molsyssuite/forgejo-pause-20261120",
+  "custody_review": "2026-11-27; review only, no automatic deletion while paused",
+  "final_workspace_receipt": ".molsyssuite/forgejo-pause-20261120/workspace-final/checks.json",
+  "committed_export_receipt": ".molsyssuite/forgejo-pause-20261120/committed-export/receipt.json",
+  "publication_receipt": ".molsyssuite/forgejo-pause-20261120/publication-receipt.json"
+}

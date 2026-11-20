@@ -1,0 +1,31 @@
+{
+  "source_commit": "77ae9f6c52f56d12e7ebcafdf7aaf276daaf5e27",
+  "checks": [
+    {
+      "check": "ruff",
+      "exit_code": 0
+    },
+    {
+      "check": "format",
+      "exit_code": 0
+    },
+    {
+      "check": "indexes",
+      "exit_code": 0
+    },
+    {
+      "check": "resources",
+      "exit_code": 0
+    },
+    {
+      "check": "contract",
+      "exit_code": 0
+    },
+    {
+      "check": "documentation-custody",
+      "exit_code": 0
+    }
+  ],
+  "export_retired": true,
+  "scope": "Fresh committed-source documentation/resources checks only; no runtime or scientific qualification."
+}

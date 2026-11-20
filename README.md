@@ -31,6 +31,11 @@ scientific producers retain their names, bytes and original evidence scope.
 
 ## Start here
 
+Maintainer development is **paused after recovery and cleanup**. The
+[20 November checkpoint](devguide/checkpoints/2026-11-20_pause.md) records the
+verified local files, `MolI_dev@3.14`, publication state and remaining work.
+Resume development only on explicit instruction; GitHub remains unavailable.
+
 Internal development now uses [private Forgejo](https://git.uibcdf.org/MolI/bindingmt)
 and the maintainer-selected `MolI_dev@3.14` workspace. The
 [continuity checkpoint](devguide/checkpoints/2026-11-19_forgejo_continuity.md)

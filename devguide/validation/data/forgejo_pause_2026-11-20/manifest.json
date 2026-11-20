@@ -1,0 +1,52 @@
+{
+  "schema": "bindingmt.forgejo-maintainer-pause-evidence@1",
+  "owner_context": "https://git.uibcdf.org/MolI/bindingmt/issues/40",
+  "scope": "Current file/custody and environment inspection, approved old-cache deletion receipts and preserved diagnostics. No scientific receiving or new installed/public claim. Old 77ae9f6 export receipt retains its exact source; the new containing-commit export is performed at closeout.",
+  "files": [
+    {
+      "path": "cache-cleanup-receipt.json",
+      "bytes": 1417,
+      "sha256": "47c766697f938a63823f44143d130ad09ecd73c9b5dd7ac7bb3967abfbf23ecd"
+    },
+    {
+      "path": "cache-cleanup-plan.json",
+      "bytes": 2372,
+      "sha256": "e6631af5cdcbd8425ea970a433f8cea385a89d9c7ac8615336c39f196823a0c0"
+    },
+    {
+      "path": "cache-diagnostics.tar.gz",
+      "bytes": 57561,
+      "sha256": "10133133ff7e48c0b52a534a298144b463c1a112d4311efbdfc60e634cfc00d4"
+    },
+    {
+      "path": "final-bytecode-cleanup.json",
+      "bytes": 293,
+      "sha256": "7ee06ffd6548b82fdf43c3495f785739071594b42ea9d79df68a691417eff0b9"
+    },
+    {
+      "path": "current-environment.json",
+      "bytes": 2875,
+      "sha256": "090f55f2d4136d3a6c60dfcceb24f0058476b4460b9d82bc90defbbc114180b3"
+    },
+    {
+      "path": "environment-resource.json",
+      "bytes": 554,
+      "sha256": "fa7777bec6e649a14490b7fbc3aa66d6fa951300cd10087adfe6b3a8b6687efc"
+    },
+    {
+      "path": "local-files-audit.json",
+      "bytes": 1147,
+      "sha256": "8de36bd0281e94e5b1efcb9c4b5179637fbd49a88c9930ddf09683a3ad7103c5"
+    },
+    {
+      "path": "audit-resource.json",
+      "bytes": 554,
+      "sha256": "1f3e6a1a249aaf8be067725575712e774665764f12b69cfdd38649104c9ca1c4"
+    },
+    {
+      "path": "recovery-export-receipt.json",
+      "bytes": 597,
+      "sha256": "f68bb81c931d09f9fe358ca405608d976a7129a70a4b4c867c098181d1cdc0d4"
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Forgejo development continuity — 2026-11-19
 
+Current execution is controlled by the [20 November maintainer pause](2026-11-20_pause.md).
+The recovery facts below retain their original date and scope; the later approved
+cache cleanup is recorded separately.
+
 Owner: [MolI/bindingmt#40](https://git.uibcdf.org/MolI/bindingmt/issues/40).
 State: internal work resumed by the maintainer; GitHub access remains prohibited.
 The [machine-readable recovery receipt](2026-11-19_forgejo_continuity.json)

@@ -1,0 +1,61 @@
+{
+  "time_utc": "2026-11-20T17:03:48.301744+00:00",
+  "source": "/fast_data/home/liliana/repos@uibcdf/bindingmt",
+  "source_head": "916e3c5ec16f84a2f0886bdd8d2da0e66ec492ed",
+  "approved_scope": "Six regenerable candidates listed to the maintainer; no code, Git database, evidence, migration payload, shared environment or package artifacts.",
+  "candidates": [
+    {
+      "path": "/fast_data/home/liliana/repos@uibcdf/bindingmt/.molsyssuite/e4-evidence-fix-20261107/cargo-target",
+      "regular_files": 1309,
+      "logical_bytes": 1303410323,
+      "latest_mtime": 1794086215.169152,
+      "open_file_probe_exit": 1,
+      "open_file_probe_stderr": ""
+    },
+    {
+      "path": "/fast_data/home/liliana/repos@uibcdf/bindingmt/.molsyssuite/e4-evidence-fix-20261107/cargo-home/registry",
+      "regular_files": 7860,
+      "logical_bytes": 224763277,
+      "latest_mtime": 1793987370.2323308,
+      "open_file_probe_exit": 1,
+      "open_file_probe_stderr": ""
+    },
+    {
+      "path": "/fast_data/home/liliana/repos@uibcdf/bindingmt/devtools/frontend/node_modules",
+      "regular_files": 1844,
+      "logical_bytes": 21585744,
+      "latest_mtime": 1794081545.8903651,
+      "open_file_probe_exit": 1,
+      "open_file_probe_stderr": ""
+    },
+    {
+      "path": "/fast_data/home/liliana/repos@uibcdf/bindingmt/build",
+      "regular_files": 67,
+      "logical_bytes": 476674,
+      "latest_mtime": 1794436791.1495478,
+      "open_file_probe_exit": 1,
+      "open_file_probe_stderr": ""
+    },
+    {
+      "path": "/fast_data/home/liliana/repos@uibcdf/bindingmt/.pytest_cache",
+      "regular_files": 6,
+      "logical_bytes": 270359,
+      "latest_mtime": 1794803587.4938774,
+      "open_file_probe_exit": 1,
+      "open_file_probe_stderr": ""
+    },
+    {
+      "path": "/fast_data/home/liliana/repos@uibcdf/bindingmt/.ruff_cache",
+      "regular_files": 119,
+      "logical_bytes": 127610,
+      "latest_mtime": 1794805118.2720654,
+      "open_file_probe_exit": 1,
+      "open_file_probe_stderr": ""
+    }
+  ],
+  "estimated_reclaimable_bytes": 1461223424,
+  "diagnostic_files_to_preserve": 207,
+  "diagnostic_bytes": 390819,
+  "cargo_locks_acquired": 4,
+  "process_visibility": "No open file observed by lsof; unrelated mqueue/hugetlbfs warnings retained. Cargo build/cache locks acquired nonblocking. This is no proof about inaccessible process namespaces."
+}

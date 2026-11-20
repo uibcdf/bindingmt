@@ -2,14 +2,13 @@
 
 Owner: [BindingMT #112](https://github.com/uibcdf/bindingmt/issues/112).
 Recorded and reviewed: 2026-11-12. Work-plan revision **4**.
-Status: **internal work resumed in Forgejo; previously delivered profiles retained; footprint-to-Site final qualification and wider owner/consumer work remain incomplete**.
+Status: **paused by the maintainer after Forgejo recovery; delivered profiles retained; final footprint-to-Site and broader owner/consumer qualification incomplete**.
 
-The [2026-11-19 continuity checkpoint](checkpoints/2026-11-19_forgejo_continuity.md)
-now controls internal work under the maintainer's explicit resumption. Use
-Forgejo and `MolI_dev@3.14`; do not contact GitHub. The old pause checkpoint and
-its original evidence remain historical. Recovering source/custody is not new
-scientific, SDK, installed or full-plan receiving. The next feature work is the
-previously listed final qualification, after this workspace handoff.
+The [2026-11-20 pause checkpoint](checkpoints/2026-11-20_pause.md) now controls
+execution. The maintainer requests a pause after verified migration/cleanup
+and Forgejo publication. Preserve the original source/evidence and complete
+pending receiving only after explicit resumption. Use `MolI_dev@3.14` then;
+GitHub remains prohibited. Historical next actions below do not lift the pause.
 
 This plan turns the [reviewed second design](binding_interface_design.md) into
 bounded, independently useful implementation and receiving increments. It is

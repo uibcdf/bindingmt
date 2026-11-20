@@ -1,5 +1,16 @@
 # Core and Extended delivery before stabilization
 
+## Current work state: maintainer pause — 2026-11-20
+
+**Development is paused.** Begin with the [current pause checkpoint](checkpoints/2026-11-20_pause.md)
+and its four-point closeout ledger. The Forgejo recovery and current
+`MolI_dev@3.14` environment are retained; the reviewed old-cache cleanup is
+complete. Resume only on explicit maintainer instruction. GitHub remains
+prohibited, and pending Site/Interface scientific receiving is not a completed
+plan. Versioned work is synchronized to private Forgejo at closeout; raw
+auxiliaries and the locally excluded human migration payload remain outside Git.
+The older dated next actions below are historical.
+
 ## Current checkpoint: internal work in Forgejo — 2026-11-19
 
 The maintainer resumes this workspace through private Forgejo while the LMMV

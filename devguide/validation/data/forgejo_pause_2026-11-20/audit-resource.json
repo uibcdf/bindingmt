@@ -1,0 +1,22 @@
+{
+  "process_started": true,
+  "exit_code": 0,
+  "resource_interruption": null,
+  "termination_signal": null,
+  "elapsed_seconds": 39.601807557977736,
+  "minimum_available_bytes": 46645661696,
+  "sampled_peak_group_rss_bytes": 89063424,
+  "samples": 387,
+  "policy": {
+    "cpu": 6,
+    "nice": 10,
+    "workers": 1,
+    "available_reserve_bytes": 13958643712,
+    "group_rss_limit_bytes": 536870912,
+    "address_space_bytes": 2147483648,
+    "cpu_seconds": 120,
+    "wall_seconds": 600
+  },
+  "remaining_live_owned_pids": [],
+  "group_terminal": true
+}

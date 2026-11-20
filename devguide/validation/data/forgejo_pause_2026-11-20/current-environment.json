@@ -1,0 +1,61 @@
+{
+  "python": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+  "version": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+  "imports": [
+    {
+      "name": "bindingmt",
+      "path": "/fast_data/home/liliana/repos@MolI/bindingmt/bindingmt/__init__.py",
+      "commit_before_recovery_commit": "77ae9f6c52f56d12e7ebcafdf7aaf276daaf5e27",
+      "module_version": "0.1.0+68.gb2bf853"
+    },
+    {
+      "name": "molsysmt",
+      "path": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/__init__.py",
+      "commit_before_recovery_commit": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+      "module_version": "0.23.0+1045.gbe9aadc06"
+    },
+    {
+      "name": "pyunitwizard",
+      "path": "/fast_data/home/liliana/repos@MolI/pyunitwizard/pyunitwizard/__init__.py",
+      "commit_before_recovery_commit": "4b68ca4e2ed2457903f9f8f78fe73694b262f2bd",
+      "module_version": "0.29.5+5.g4b68ca4"
+    },
+    {
+      "name": "argdigest",
+      "path": "/fast_data/home/liliana/repos@MolI/argdigest/argdigest/__init__.py",
+      "commit_before_recovery_commit": "39e10ff11b7f688fb675496d4d378f4e534ac068",
+      "module_version": "0.17.1+10.g39e10ff"
+    },
+    {
+      "name": "smonitor",
+      "path": "/fast_data/home/liliana/repos@MolI/smonitor/smonitor/__init__.py",
+      "commit_before_recovery_commit": "0319f6539f03987ebec13c3f01bf59de63f2719a",
+      "module_version": "0.23.0+7.g0319f65"
+    },
+    {
+      "name": "depdigest",
+      "path": "/fast_data/home/liliana/repos@MolI/depdigest/depdigest/__init__.py",
+      "commit_before_recovery_commit": "60179c1f94c81045902557d1ca9599d4827160b8",
+      "module_version": "0.15.2+7.g60179c1"
+    },
+    {
+      "name": "pytest_receptor",
+      "path": "/fast_data/home/liliana/repos@MolI/pytest-receptor/pytest_receptor/__init__.py",
+      "commit_before_recovery_commit": "4687c72789df43b695d7cdfeff9ce32e2c6ea62b",
+      "module_version": "1.2.3+6.g4687c72"
+    }
+  ],
+  "native_observation": {
+    "path": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/_rust.abi3.so",
+    "sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "mapped_not_deleted": true,
+    "matches_original_footprint_receiving_native": false,
+    "source_build_authenticity": "unassessed; this identifies loaded bytes only"
+  },
+  "pip_check": {
+    "exit_code": 0,
+    "stdout": "No broken requirements found.\n",
+    "stderr": "WARNING: The directory '/fast_data/home/liliana/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\n"
+  },
+  "scope": "Current workspace module imports and installed metadata closure only; no native computation, rebuild or scientific qualification."
+}
