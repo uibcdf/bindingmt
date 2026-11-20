@@ -90,10 +90,27 @@ Use `pytest-receptor` (`--receptor=llm` locally) for compact test reports, and
 `gh-run-receptor` (`gh run-receptor inspect RUN_ID --receptor=llm`) to inspect
 remote workflow runs.
 
-Routine development uses the Conda environment `molsyssuite@uibcdf_3.14`
+Routine development uses the maintainer-selected Conda environment `MolI_dev@3.14`
 (Python 3.14); the required source range is Python 3.11 to 3.14.
 Install this checkout in that environment with `python -m pip install --no-deps
 --editable .`, and run the local gates with its interpreter and tools.
+
+## Internal Git hosting and recovered workspace
+
+Use private Forgejo at `https://git.uibcdf.org/MolI/bindingmt` for current
+internal Git, issues and pull requests. Follow the canonical
+[MolI-git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md),
+available locally at `../MolI-git/MOLI_GIT_GUIDE.md`. Check the actual push URL
+before publishing. GitHub operations remain prohibited while the maintainer's
+account suspension persists; earlier GitHub push authority does not permit them.
+Use `fj -H git.uibcdf.org` for daily work and the Forgejo API for automation.
+
+Read `devguide/ISSUE_TRACKING.md` for imported issue correspondence. Keep
+historical GitHub numbers/producer records unchanged; new internal references
+use complete Forgejo URLs. The continuity checkpoint at
+`devguide/checkpoints/2026-11-19_forgejo_continuity.md` supersedes the old
+all-origin pause for internal work. Preserve the old checkout, raw custody and
+human migration files. Existing Conda installations need no automatic reinstall.
 
 ## Maintainer-directed development checkpoints
 

@@ -2,7 +2,15 @@
 
 Owner: [BindingMT #111](https://github.com/uibcdf/bindingmt/issues/111).
 Recorded: 2026-11-11. Work-plan revision **2, reviewed**.
-Status: **admitted M1 and first native C1/C2/M2 source/control profile received; MolSysMT #756 identity received; native sphere/axis-aligned placement received; transformed/ensemble/owner receiving remain pending**.
+Status: **internal work resumed in Forgejo; previously delivered profiles retained; footprint-to-Site final qualification and wider owner/consumer work remain incomplete**.
+
+The [2026-11-19 continuity checkpoint](checkpoints/2026-11-19_forgejo_continuity.md)
+now controls internal work under the maintainer's explicit resumption. Use
+Forgejo and `MolI_dev@3.14`; do not contact GitHub. The old pause checkpoint and
+its original evidence remain historical. Recovering source/custody is not new
+scientific, SDK, installed or full-plan receiving. The next feature work is the
+previously listed final qualification, after this workspace handoff.
+
 This plan turns the [audited design](binding_site_design.md) and its
 [worked handoffs](binding_site_review.md) into independently reviewable increments.
 It records work order and acceptance; only the dated delivered profiles below are implemented.
@@ -694,6 +702,21 @@ preparation, binding campaign, GPU/model acquisition or new affinity/free-energy
 calculation is commissioned by this implementation plan.
 
 ## 16. Next actionable checkpoint
+
+**Paused, local only.** The [controlling checkpoint](checkpoints/2026-11-15_github_suspension.md)
+preserves the explicit [footprint interpretation](binding_site_footprint_interpretation.md)
+selected after the owner-input checkpoint below. The optional bridge admitted
+in #112 section 14 now exists locally: actual observed source members, explicit
+source/claim/reason, required original contact record and unknown binding support
+in Site 0.5. Core receiving passes 347 cases per normal/pm-fs policy, including
+63 new controls; ordinary native application receiving passes 447 cases with
+four original shape warnings. Final pm/fs application, current SDK pair, final
+cold reader and literal example receiving remain pending. Resume this finite
+qualification first once explicitly instructed; do not publish or start an
+owner-dependent substitute during the pause. This is no completion of #111.
+
+The following table retains the last published owner-input work order. Its
+0.1–0.4 delivered core remains intact; the new 0.5 bridge is local and partial.
 
 The [copyable Site-to-interface walkthrough](../examples/site_interface/README.md)
 is delivered under [#118](archive/site_interface_walkthrough.md), using the

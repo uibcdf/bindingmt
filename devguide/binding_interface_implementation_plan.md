@@ -2,7 +2,15 @@
 
 Owner: [BindingMT #112](https://github.com/uibcdf/bindingmt/issues/112).
 Recorded and reviewed: 2026-11-12. Work-plan revision **4**.
-Status: **native contact/surface/ionic and H-R2 source profiles delivered; participant frame/state selection corrected; consumer/shared receiving pending**.
+Status: **internal work resumed in Forgejo; previously delivered profiles retained; footprint-to-Site final qualification and wider owner/consumer work remain incomplete**.
+
+The [2026-11-19 continuity checkpoint](checkpoints/2026-11-19_forgejo_continuity.md)
+now controls internal work under the maintainer's explicit resumption. Use
+Forgejo and `MolI_dev@3.14`; do not contact GitHub. The old pause checkpoint and
+its original evidence remain historical. Recovering source/custody is not new
+scientific, SDK, installed or full-plan receiving. The next feature work is the
+previously listed final qualification, after this workspace handoff.
+
 This plan turns the [reviewed second design](binding_interface_design.md) into
 bounded, independently useful implementation and receiving increments. It is
 the interface counterpart of the [BindingSite work plan](binding_site_implementation_plan.md),
@@ -1259,6 +1267,15 @@ real emitted/public saved readback; a handwritten expected payload is no proof
 of actual export or calculation. These consumer cases do not delay D1/D2/N1.
 
 ## 14. Relationship to BindingSite and local reusable work
+
+At the local pause, the optional convenience below is implemented as
+`ContactFootprint.to_binding_site`, with real Site 0.5 origin semantics and 63
+new controls. The [finite contract](binding_site_footprint_interpretation.md)
+records the completed 347-case core selections under both policies and ordinary
+447-case native application selection, plus remaining final SDK/pm-fs application/
+cold-reader/literal-example receiving. It is **local only, unpublished and
+incomplete**, with unknown binding support; it closes no full #111/#112 gate.
+The separate earlier T0/T1 source delivery remains qualified at its own source.
 
 Both #111 and #112 preserve context, quantities, immutable references and safe
 persistence. Reuse existing owned helpers where they actually fit. A small local

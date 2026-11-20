@@ -1,5 +1,19 @@
 # Document Map
 
+Current work uses **Forgejo only** and the maintainer-selected `MolI_dev@3.14`
+workspace. Begin with the [2026-11-19 continuity checkpoint](checkpoints/2026-11-19_forgejo_continuity.md)
+and [internal recovery issue](https://git.uibcdf.org/MolI/bindingmt/issues/40).
+The dated suspension checkpoint and its evidence remain historical; their
+all-origin pause no longer blocks authorized internal Forgejo work. GitHub
+access remains forbidden. Full Site/Interface qualification is still incomplete.
+
+**Current controlling state: paused, local only.** Begin with the
+[maintainer-pause checkpoint](checkpoints/2026-11-15_github_suspension.md) and
+its [machine ledger](checkpoints/2026-11-15_github_suspension.json). No origin or
+GitHub operations, scientific qualification or development resumes until the
+maintainer explicitly lifts the pause. Other "current" entries below retain
+their last delivered scope; their next actions are deferred.
+
 Current storage-only handoff: [default H5MSM #73/#256 receiving](validation/h5msm_default_client_receiving_2026-11-15.md),
 with unchanged earlier P5/P6 acceptance and separate final-pair/public gates.
 
@@ -17,7 +31,11 @@ making a bounded contribution.
 
 | Document | Primary question |
 | --- | --- |
+| [checkpoints/2026-11-19_forgejo_continuity.md](checkpoints/2026-11-19_forgejo_continuity.md) | Which histories and auxiliary files were recovered, which environment imports this checkout, and what remains before further scientific development? |
 | [archive/latest_policy_1_6_0.md](archive/latest_policy_1_6_0.md) | Which two actual callers receive #121/1.6.0, which resource controls execute, and which hosted/product gates remain pending? |
+| [checkpoints/2026-11-15_github_suspension.md](checkpoints/2026-11-15_github_suspension.md) | What is saved locally, what passed or remains incomplete, what must stay untouched, and how do we resume after the maintainer lifts the pause? |
+| [binding_site_footprint_interpretation.md](binding_site_footprint_interpretation.md) | Which explicit footprint-to-Site 0.5 hypothesis is implemented locally, and which final receiving remains paused? |
+| [../examples/footprint_site/README.md](../examples/footprint_site/README.md) | What is the draft user route for explicitly interpreting observed contacts, with unknown binding support and retained original evidence? |
 | [archive/latest_policy_adoption.md](archive/latest_policy_adoption.md) | Which actual callers/guide receive #119/#201, which independent pins stay frozen, and which local versus hosted/adoption evidence remains distinct? |
 | [archive/contact_record_options.md](archive/contact_record_options.md) | How do saved contact/footprint readers reject malformed operation options with structured errors, preserve resource failures and qualify the exact 268-case source/172-case staged scope? |
 | [../examples/site_interface/README.md](../examples/site_interface/README.md) | How do I copy/run the current native Site/region/contact/burial workflow and read its history without molecular input? |

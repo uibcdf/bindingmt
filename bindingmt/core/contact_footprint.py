@@ -129,6 +129,21 @@ class ContactFootprint(_InterfaceRecordIO):
             'current_assessment': 'not_performed',
         }
 
+    @signal(tags=['api', 'site', 'interpretation'])
+    @arg_digest(config='bindingmt._argdigest')
+    def to_binding_site(self, *, source, claim, reason, name=None):
+        """Declare a new hypothesis over nonempty observed source members.
+
+        Source ownership, claim and reason are explicit caller declarations.
+        Original footprint evidence stays intact in experimental Site 0.5;
+        binding support is unknown and no present molecular applicability is
+        inferred. Source-state transport is unassessed. See
+        ``devguide/binding_site_footprint_interpretation.md``.
+        """
+        from bindingmt._private.site_footprint import interpret
+
+        return interpret(self, source=source, claim=claim, reason=reason, name=name)
+
     @signal(tags=['api', 'interface', 'context'])
     @arg_digest(config='bindingmt._argdigest')
     def check_context(self, molecular_system, *, bundle_file):

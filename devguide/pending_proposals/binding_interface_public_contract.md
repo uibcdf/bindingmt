@@ -1,5 +1,5 @@
 ---
-summary: Deliver finite optional saved-PISA intake and exact independent reported-contact footprints; retain pending consumer/shared gates.
+summary: Continue the recovered Forgejo source and development workspace while retaining incomplete footprint-to-Site and owner qualification.
 issue: uibcdf/bindingmt#112
 status: active
 opened: 2026-11-12
@@ -13,6 +13,43 @@ supersedes: []
 ---
 
 # Binding-interface characterization: reviewed design and implementation plan
+
+## Current continuity disposition — 2026-11-19
+
+The maintainer resumes internal work through Forgejo and the existing
+`MolI_dev@3.14` editable workspace. The [new continuity checkpoint](../checkpoints/2026-11-19_forgejo_continuity.md)
+supersedes the earlier all-origin pause; GitHub access remains prohibited.
+[Forgejo recovery #40](https://git.uibcdf.org/MolI/bindingmt/issues/40) owns the
+history/custody handoff. Original #111/#112 evidence and missing foreign inputs
+retain their original identities and scope; their inaccessible GitHub parent
+records are not recreated or declared synchronized by this recovery.
+
+The original footprint-to-Site commit is merged without changing runtime or
+scientific input bytes. Old 347/347/447 source results remain historical;
+current-environment/static recovery checks do not replace its pending final
+SDK, pm/fs native application, cold-reader or literal-example receiving. This
+proposal stays active and neither complete implementation plan is finished.
+
+## Current disposition — maintainer pause, 2026-11-15
+
+The [local-only checkpoint](../checkpoints/2026-11-15_github_suspension.md)
+controls resumption. Section 14's optional convenience now has a real local
+`ContactFootprint.to_binding_site` implementation. It preserves complete native/
+reported Footprint 0.1/0.2 evidence in an explicit new Site 0.5 hypothesis, with
+original source indices/structure and unknown binding support. It is no renewed
+contact finding or implicit functional-site inference.
+
+**347 core cases pass per normal/pm-fs policy**, including 63 new cases;
+**447 native application cases pass with ordinary units**, with four original
+shape warnings. Final pm/fs application, current SDK pair, final cold reader and
+literal examples remain pending. The frozen producer, earlier/failed attempts
+and exact sources remain separately recorded. No new owner case/adoption or
+provider fix is claimed; the published T0/T1/native/H-R2 evidence stays intact.
+
+The parent remains last-known `active`; development is **paused**, local and
+unpublished. Remote synchronization is deferred under the explicit instruction:
+no origin/GitHub interaction until the maintainer resumes work. Full #112/#111
+and broader owner/consumer/shared/installed/public gates remain incomplete.
 
 ## What
 

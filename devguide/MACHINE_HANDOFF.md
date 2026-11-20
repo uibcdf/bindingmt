@@ -1,5 +1,28 @@
 # New-machine development handoff
 
+## Current checkpoint: internal work in Forgejo — 2026-11-19
+
+The maintainer resumes this workspace through private Forgejo while the LMMV
+GitHub suspension continues. Read the [continuity checkpoint](checkpoints/2026-11-19_forgejo_continuity.md)
+first. **Use Forgejo only; do not contact GitHub.** It supersedes the earlier
+all-origin pause for authorized internal work and preserves the original pause
+receipts as historical evidence.
+
+The recovery combines original local commit `916e3c5` with the three existing
+Forgejo commits through `b2bf853`, retaining policy 1.6.0, issue correspondence
+and scientific producer identities. The maintainer-selected environment is
+**`MolI_dev@3.14`** (Python 3.14.10); neutral-directory imports resolve BindingMT
+and the checked siblings to `repos@MolI`. No installation or native rebuild is
+needed. Ignored development custody and the original migration payload are
+received separately from Git. The [internal recovery issue](https://git.uibcdf.org/MolI/bindingmt/issues/40)
+owns this handoff; inaccessible historical #111/#112/#50 remain unrecovered.
+
+The footprint-to-Site implementation is retained, with final qualification
+still incomplete. Previous 347/347/447 results retain their original source,
+environment and unit scope; they are not fresh results in the new environment.
+Next finish its pending finite receiving before claiming either full plan
+complete. Historical next actions below do not override this checkpoint.
+
 ## Policy 1.6.0 source review completed — 2026-11-17
 
 [#121's archived review](archive/latest_policy_1_6_0.md) receives both actual
@@ -25,6 +48,24 @@ fresh committed-export results are returned to #121 and central #201/#197.
 Next resume the first ready finite owner case under the existing site/interface
 plans; this administrative review does not complete those plans or broaden gates.
 
+## Start here: local maintainer-pause checkpoint — 2026-11-15
+
+**Work is paused until an explicit maintainer instruction. Do not interact with
+origin/GitHub.** Read the [complete pause checkpoint](checkpoints/2026-11-15_github_suspension.md)
+and [machine-readable ledger](checkpoints/2026-11-15_github_suspension.json) before
+using older restart instructions. They preserve the unfinished footprint-to-Site
+0.5 implementation, exact runtime/input/native identities, immutable evidence,
+known failures, pending receiving and the ordered restart route. Cached
+`origin/main` at `a17e6f3` is last-known state, not a fresh remote observation.
+
+The local source currently has 347 passing core cases under each unit policy
+and 447 passing native applications with ordinary units. Final pm/fs application,
+current SDK pair, cold reader and literal snippets remain pending. No own
+scientific process/subagent remains active. Retain raw task custody at
+`.molsyssuite/footprint-site-20261115/` (review 2026-11-22, no automatic deletion),
+the borrowed Conda prefix, sibling changes and the human untracked migration
+directory. No installation, native rebuild, tag, release or remote CI is part of
+this closeout. The new checkpoint commit is local only; never infer a push.
 
 ## Original H5MSM default IO received — 2026-11-15
 

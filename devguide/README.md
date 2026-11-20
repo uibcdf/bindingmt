@@ -1,5 +1,28 @@
 # BindingMT Development Guide
 
+## Current checkpoint: internal work in Forgejo — 2026-11-19
+
+The maintainer resumes this workspace through private Forgejo while the LMMV
+GitHub suspension continues. Read the [continuity checkpoint](checkpoints/2026-11-19_forgejo_continuity.md)
+first. **Use Forgejo only; do not contact GitHub.** It supersedes the earlier
+all-origin pause for authorized internal work and preserves the original pause
+receipts as historical evidence.
+
+The recovery combines original local commit `916e3c5` with the three existing
+Forgejo commits through `b2bf853`, retaining policy 1.6.0, issue correspondence
+and scientific producer identities. The maintainer-selected environment is
+**`MolI_dev@3.14`** (Python 3.14.10); neutral-directory imports resolve BindingMT
+and the checked siblings to `repos@MolI`. No installation or native rebuild is
+needed. Ignored development custody and the original migration payload are
+received separately from Git. The [internal recovery issue](https://git.uibcdf.org/MolI/bindingmt/issues/40)
+owns this handoff; inaccessible historical #111/#112/#50 remain unrecovered.
+
+The footprint-to-Site implementation is retained, with final qualification
+still incomplete. Previous 347/347/447 results retain their original source,
+environment and unit scope; they are not fresh results in the new environment.
+Next finish its pending finite receiving before claiming either full plan
+complete. Historical next actions below do not override this checkpoint.
+
 [Issue tracking](ISSUE_TRACKING.md) records the internal tracker,
 GitHub issue mappings and recovery status.
 
@@ -28,6 +51,22 @@ fresh committed-export results are returned to #121 and central #201/#197.
 Next resume the first ready finite owner case under the existing site/interface
 plans; this administrative review does not complete those plans or broaden gates.
 
+## Current checkpoint: maintainer pause — 2026-11-15
+
+**Development is paused; this checkpoint is local only and unpublished.** Read
+the [resumption checkpoint](checkpoints/2026-11-15_github_suspension.md) first.
+The maintainer reports a GitHub account suspension: do not contact origin or
+GitHub, retry credentials, publish changes or resume calculations until an
+explicit resumption instruction. Older dated next actions below are historical.
+
+The unfinished [contact-footprint interpretation](binding_site_footprint_interpretation.md)
+is preserved with experimental Site 0.5, exact source/input identities and frozen
+evidence. Current source controls pass **347 cases per normal/pm-fs policy** and
+**447 native application cases with ordinary units**. Final pm/fs applications,
+current SDK-staged support, final cold reading and literal examples remain
+pending. Neither complete #111/#112 plan is finished. The checkpoint records the
+environment, retained failed attempts, custody and ordered restart actions;
+remote issue synchronization/CI remains deferred.
 
 ### Original H5MSM default IO received — 2026-11-15
 

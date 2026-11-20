@@ -6,6 +6,16 @@ historical references. Cite internal work as `MolI/bindingmt#number` or use the
 full Forgejo URL. Retain `uibcdf/bindingmt#number` in existing source records.
 Numbers cited in the imported source text retain their GitHub meaning.
 
+## Local workspace recovery — 2026-11-19
+
+[Forgejo #40](https://git.uibcdf.org/MolI/bindingmt/issues/40) tracks the later
+recovery of unpublished local source and development files. The
+[continuity checkpoint](checkpoints/2026-11-19_forgejo_continuity.md) records its
+scope and actual environment. This is new internal work, not a recovered
+GitHub issue or a replacement for inaccessible #111/#112/#50. The import counts
+and historical mapping below retain their original 2026-11-19 snapshot. No
+GitHub acquisition or guessed renumbering accompanies workspace recovery.
+
 ## GitHub to Forgejo
 
 The 2026-11-19 export yielded **39 internal issues** (9

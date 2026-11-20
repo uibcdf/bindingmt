@@ -31,6 +31,12 @@ scientific producers retain their names, bytes and original evidence scope.
 
 ## Start here
 
+Internal development now uses [private Forgejo](https://git.uibcdf.org/MolI/bindingmt)
+and the maintainer-selected `MolI_dev@3.14` workspace. The
+[continuity checkpoint](devguide/checkpoints/2026-11-19_forgejo_continuity.md)
+records the recovered local work, development custody and pending qualification.
+GitHub access remains suspended; historical public references retain their origin.
+
 For the current native site/interface APIs, follow the
 [runnable BindingSite-to-BindingInterface example](examples/site_interface/README.md).
 It includes a frozen three-structure input, real MolSysMT contact/burial
@@ -42,6 +48,11 @@ For a previously saved TopoMT PISA analysis, see the
 [preserved-interface example](examples/preserved_interface/README.md): retain the
 original evidence, project reported contact atoms and inspect the saved footprint
 later with the normal core dependencies.
+
+To turn observed contact members into an explicit new regional hypothesis, use
+the [draft footprint-to-BindingSite example](examples/footprint_site/README.md).
+This development implementation's final receiving remains incomplete. It keeps
+the original observation and requires your claim and interpretation reason.
 
 Use the [short prepared-input quickstart](QUICKSTART.md) for execution, score
 inspection, saving, restoration and audit through the public API. The current
@@ -478,7 +489,7 @@ not establish a published package or clean public installation. See
 
 ## Development
 
-Routine development uses `molsyssuite@uibcdf_3.14` (Python 3.14); the required source range is Python 3.11 to 3.14.
+Routine development uses `MolI_dev@3.14` (Python 3.14); the required source range is Python 3.11 to 3.14.
 Qualification and public delivery remain tracked in [#30](https://github.com/uibcdf/bindingmt/issues/30);
 the badge retains the previously verified range until admission.
 

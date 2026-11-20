@@ -1,5 +1,28 @@
 # Roadmap
 
+## Current checkpoint: internal work in Forgejo — 2026-11-19
+
+The maintainer resumes this workspace through private Forgejo while the LMMV
+GitHub suspension continues. Read the [continuity checkpoint](checkpoints/2026-11-19_forgejo_continuity.md)
+first. **Use Forgejo only; do not contact GitHub.** It supersedes the earlier
+all-origin pause for authorized internal work and preserves the original pause
+receipts as historical evidence.
+
+The recovery combines original local commit `916e3c5` with the three existing
+Forgejo commits through `b2bf853`, retaining policy 1.6.0, issue correspondence
+and scientific producer identities. The maintainer-selected environment is
+**`MolI_dev@3.14`** (Python 3.14.10); neutral-directory imports resolve BindingMT
+and the checked siblings to `repos@MolI`. No installation or native rebuild is
+needed. Ignored development custody and the original migration payload are
+received separately from Git. The [internal recovery issue](https://git.uibcdf.org/MolI/bindingmt/issues/40)
+owns this handoff; inaccessible historical #111/#112/#50 remain unrecovered.
+
+The footprint-to-Site implementation is retained, with final qualification
+still incomplete. Previous 347/347/447 results retain their original source,
+environment and unit scope; they are not fresh results in the new environment.
+Next finish its pending finite receiving before claiming either full plan
+complete. Historical next actions below do not override this checkpoint.
+
 ## Policy 1.6.0 source review completed — 2026-11-17
 
 [#121's archived review](archive/latest_policy_1_6_0.md) receives both actual
@@ -25,6 +48,21 @@ fresh committed-export results are returned to #121 and central #201/#197.
 Next resume the first ready finite owner case under the existing site/interface
 plans; this administrative review does not complete those plans or broaden gates.
 
+## Current work order: paused by the maintainer — 2026-11-15
+
+The [local-only pause checkpoint](checkpoints/2026-11-15_github_suspension.md)
+controls this roadmap until explicit resumption. The reported GitHub suspension
+means **no origin/GitHub interaction or publication**; preserve the local commit,
+shared environment, original records and human migration directory. No scientific
+or development work automatically resumes. Older next actions are deferred.
+
+The optional explicit footprint-to-Site bridge is implemented locally as Site
+0.5, with original contact provenance and unknown binding support. Its final
+source selection passes 347 cases under each unit policy; ordinary native
+applications pass 447 cases. Current pm/fs applications, final SDK support pair,
+final cold reader and literal examples are pending. Both full #111/#112 plans
+remain incomplete, including their separate owner/consumer gates. On resumption,
+finish this finite receiving before publication or selecting the next increment.
 
 ## Original H5MSM default IO received — 2026-11-15
 

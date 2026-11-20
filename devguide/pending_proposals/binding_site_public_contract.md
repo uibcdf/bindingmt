@@ -1,5 +1,5 @@
 ---
-summary: Track published finite T/H/P owner requests and the corrected current work order; retain delivered native profiles and pending shared receiving.
+summary: Continue the recovered Forgejo source and development workspace while retaining incomplete footprint-to-Site and owner qualification.
 issue: uibcdf/bindingmt#111
 status: active
 opened: 2026-11-11
@@ -13,6 +13,43 @@ supersedes: []
 ---
 
 # Binding-site public contract: audited design and reviewed implementation plan
+
+## Current continuity disposition — 2026-11-19
+
+The maintainer resumes internal work through Forgejo and the existing
+`MolI_dev@3.14` editable workspace. The [new continuity checkpoint](../checkpoints/2026-11-19_forgejo_continuity.md)
+supersedes the earlier all-origin pause; GitHub access remains prohibited.
+[Forgejo recovery #40](https://git.uibcdf.org/MolI/bindingmt/issues/40) owns the
+history/custody handoff. Original #111/#112 evidence and missing foreign inputs
+retain their original identities and scope; their inaccessible GitHub parent
+records are not recreated or declared synchronized by this recovery.
+
+The original footprint-to-Site commit is merged without changing runtime or
+scientific input bytes. Old 347/347/447 source results remain historical;
+current-environment/static recovery checks do not replace its pending final
+SDK, pm/fs native application, cold-reader or literal-example receiving. This
+proposal stays active and neither complete implementation plan is finished.
+
+## Current disposition — maintainer pause, 2026-11-15
+
+The [local-only checkpoint](../checkpoints/2026-11-15_github_suspension.md)
+controls resumption. The explicit [contact-footprint interpretation](../binding_site_footprint_interpretation.md)
+is implemented locally, with original source members/structure, required original
+observations and caller interpretation, unknown source-state transport/binding
+support, immutable revision and experimental Site 0.5. It does no molecular work
+while interpreting/reading and admits no empty or contradictory origin.
+
+Current core receiving passes **347 cases per normal/pm-fs policy**, including
+63 new cases; ordinary native application receiving passes **447 cases**, with
+four original shape warnings. Final pm/fs application, current SDK pair, final
+cold reader and literal examples remain pending. Earlier staged 62-case and
+18-read evidence precedes the final refinements, as the checkpoint records.
+Frozen producer identities/records, failures and runtime/input hashes are kept.
+
+This report remains `active` for the last-known open parent issue; execution is
+**paused by the maintainer**, not closed or remotely synchronized. No origin or
+GitHub interaction/publication is permitted until explicit resumption. Existing
+owner/ensemble/shared/consumer and installed/public/platform gates remain open.
 
 ## What
 

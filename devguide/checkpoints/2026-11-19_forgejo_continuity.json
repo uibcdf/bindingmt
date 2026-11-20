@@ -1,0 +1,369 @@
+{
+  "schema": "bindingmt.forgejo-workspace-continuity@1",
+  "recorded_utc": "2026-11-20T02:53:07.732050+00:00",
+  "owner_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/40",
+  "state": "recovery verified; ready for internal Forgejo continuation; final feature qualification remains incomplete",
+  "github_operations": "prohibited; none performed",
+  "checkout": "/fast_data/home/liliana/repos@MolI/bindingmt",
+  "source_checkout": "/fast_data/home/liliana/repos@uibcdf/bindingmt",
+  "old_source_head": "916e3c5ec16f84a2f0886bdd8d2da0e66ec492ed",
+  "common_base": "a17e6f35d8e3112a01a86f0a4b436de2f0e3665a",
+  "forgejo_initial_head": "b2bf853ce63d5112787de8839e5bafba8da391d1",
+  "history_strategy": "Merge without rebase/reset/force; preserve both original histories. Five documentation conflicts retain both dated contributions.",
+  "forgejo_observation": {
+    "full_name": "MolI/bindingmt",
+    "private": true,
+    "mirror": false,
+    "default_branch": "main",
+    "ssh_url": "ssh://git@git.uibcdf.org:2222/MolI/bindingmt.git",
+    "html_url": "https://git.uibcdf.org/MolI/bindingmt",
+    "has_actions": true,
+    "archived": false,
+    "topics": [
+      "main-member",
+      "molsyssuite-component",
+      "scientific-tool"
+    ],
+    "push_mirror_count": 0,
+    "issues_received": 39,
+    "issue_pages": 1
+  },
+  "moli_git_source": "009a1553c99fc7b43b62eea6a185bedaeefa5b1b",
+  "environment": {
+    "python": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+    "version": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+    "import_origins": {
+      "bindingmt": "/fast_data/home/liliana/repos@MolI/bindingmt/bindingmt/__init__.py",
+      "molsysmt": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/__init__.py",
+      "pyunitwizard": "/fast_data/home/liliana/repos@MolI/pyunitwizard/pyunitwizard/__init__.py",
+      "argdigest": "/fast_data/home/liliana/repos@MolI/argdigest/argdigest/__init__.py",
+      "smonitor": "/fast_data/home/liliana/repos@MolI/smonitor/smonitor/__init__.py",
+      "depdigest": "/fast_data/home/liliana/repos@MolI/depdigest/depdigest/__init__.py",
+      "pytest": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/lib/python3.14/site-packages/pytest/__init__.py",
+      "pytest_receptor": "/fast_data/home/liliana/repos@MolI/pytest-receptor/pytest_receptor/__init__.py"
+    }
+  },
+  "actual_import_and_dependency_check": {
+    "python": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+    "version": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+    "imports": [
+      {
+        "name": "bindingmt",
+        "path": "/fast_data/home/liliana/repos@MolI/bindingmt/bindingmt/__init__.py",
+        "commit_before_recovery_commit": "b2bf853ce63d5112787de8839e5bafba8da391d1",
+        "module_version": "0.1.0+68.gb2bf853"
+      },
+      {
+        "name": "molsysmt",
+        "path": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/__init__.py",
+        "commit_before_recovery_commit": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+        "module_version": "0.23.0+1045.gbe9aadc06"
+      },
+      {
+        "name": "pyunitwizard",
+        "path": "/fast_data/home/liliana/repos@MolI/pyunitwizard/pyunitwizard/__init__.py",
+        "commit_before_recovery_commit": "4b68ca4e2ed2457903f9f8f78fe73694b262f2bd",
+        "module_version": "0.29.5+5.g4b68ca4"
+      },
+      {
+        "name": "argdigest",
+        "path": "/fast_data/home/liliana/repos@MolI/argdigest/argdigest/__init__.py",
+        "commit_before_recovery_commit": "39e10ff11b7f688fb675496d4d378f4e534ac068",
+        "module_version": "0.17.1+10.g39e10ff"
+      },
+      {
+        "name": "smonitor",
+        "path": "/fast_data/home/liliana/repos@MolI/smonitor/smonitor/__init__.py",
+        "commit_before_recovery_commit": "0319f6539f03987ebec13c3f01bf59de63f2719a",
+        "module_version": "0.23.0+7.g0319f65"
+      },
+      {
+        "name": "depdigest",
+        "path": "/fast_data/home/liliana/repos@MolI/depdigest/depdigest/__init__.py",
+        "commit_before_recovery_commit": "60179c1f94c81045902557d1ca9599d4827160b8",
+        "module_version": "0.15.2+7.g60179c1"
+      },
+      {
+        "name": "pytest_receptor",
+        "path": "/fast_data/home/liliana/repos@MolI/pytest-receptor/pytest_receptor/__init__.py",
+        "commit_before_recovery_commit": "4687c72789df43b695d7cdfeff9ce32e2c6ea62b",
+        "module_version": "1.2.3+6.g4687c72"
+      }
+    ],
+    "pip_check": {
+      "exit_code": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": "WARNING: The directory '/fast_data/home/liliana/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\n"
+    },
+    "scope": "Current workspace module imports and installed metadata closure only; no native computation, rebuild or scientific qualification."
+  },
+  "environment_resource": {
+    "process_started": true,
+    "exit_code": 0,
+    "resource_interruption": null,
+    "termination_signal": null,
+    "elapsed_seconds": 2.6686987481079996,
+    "minimum_available_bytes": 47072276480,
+    "sampled_peak_group_rss_bytes": 99233792,
+    "samples": 26,
+    "policy": {
+      "cpu": 6,
+      "nice": 10,
+      "workers": 1,
+      "available_reserve_bytes": 13958643712,
+      "group_rss_limit_bytes": 536870912,
+      "address_space_bytes": 2147483648,
+      "cpu_seconds": 120,
+      "wall_seconds": 600
+    },
+    "remaining_live_owned_pids": [],
+    "group_terminal": true
+  },
+  "copy": {
+    "source": "/fast_data/home/liliana/repos@uibcdf/bindingmt",
+    "destination": "/fast_data/home/liliana/repos@MolI/bindingmt",
+    "policy": {
+      "cpu": 6,
+      "nice": 10,
+      "io_class": "idle",
+      "workers": 1,
+      "available_reserve_bytes": 13958643712,
+      "storage_reserve_bytes": 16106127360,
+      "group_rss_limit_bytes": 536870912,
+      "address_space_bytes": 1073741824,
+      "child_cpu_seconds": 300,
+      "wall_seconds": 1800
+    },
+    "exclusions": [
+      "__pycache__/",
+      ".pytest_cache/",
+      ".ruff_cache/",
+      "e4-evidence-fix-20261107/cargo-target/",
+      "e4-evidence-fix-20261107/cargo-home/registry/",
+      "e4-evidence-fix-20261107/cargo-home/git/"
+    ],
+    "operations": [
+      {
+        "name": ".molsyssuite",
+        "exit_code": 0,
+        "interruption": null,
+        "log": ".molsyssuite-rsync.log"
+      },
+      {
+        "name": "migration-payload",
+        "exit_code": 0,
+        "interruption": null,
+        "log": "migration-payload-rsync.log"
+      },
+      {
+        "name": "frontend-dependencies",
+        "exit_code": 0,
+        "interruption": null,
+        "log": "frontend-dependencies-rsync.log"
+      },
+      {
+        "name": "legacy-build",
+        "exit_code": 0,
+        "interruption": null,
+        "log": "legacy-build-rsync.log"
+      },
+      {
+        "name": "legacy-dist",
+        "exit_code": 0,
+        "interruption": null,
+        "log": "legacy-dist-rsync.log"
+      }
+    ],
+    "state": "complete",
+    "current": "legacy-dist",
+    "minimum_available_bytes": 44608561152,
+    "sampled_peak_rss_bytes": 67477504,
+    "elapsed_seconds": 780.381131456932,
+    "storage_available_bytes": 16183447552
+  },
+  "copy_closeout_observation": {
+    "observed_utc": "2026-11-20T02:50:45.529186+00:00",
+    "copy_state": "complete; all five serial rsync operations exited 0",
+    "signal_attempt": "No matching owned process remained; no signals were delivered. The completed original copy receipt is preserved.",
+    "causality_correction": "The nested Git metadata hypothesis was not supported: measured copied nested Git databases total only 22191587 bytes. Bulk rsync transferred 15480418008 bytes. Subsequent global free-space decline is outside the measured copy amount and remains unattributed.",
+    "further_bulk_copy": "none; no cleanup or source deletion performed",
+    "free_storage_bytes_at_observation": 11443920896,
+    "next_operations": "Read-only/additive static checks only; committed-source scratch uses tmpfs /tmp."
+  },
+  "verification": {
+    "files_verified_size_time": 285181,
+    "logical_bytes": 15728574675,
+    "symlinks_verified": 1037,
+    "sha256_files": 2842,
+    "sha256_logical_bytes": 290467440,
+    "runtime_files_identical": 73,
+    "excluded_generated_version_stamp": true,
+    "mismatches": [],
+    "runtime_changes_against_recovered_source": [],
+    "roots": {
+      ".molsyssuite": {
+        "files": 282649,
+        "bytes": 15480418008,
+        "symlinks": 1035,
+        "sha256_files": 2154
+      },
+      "dockingmt-migration-2026-11-06": {
+        "files": 688,
+        "bytes": 226570923,
+        "symlinks": 0,
+        "sha256_files": 688
+      },
+      "devtools/frontend/node_modules": {
+        "files": 1844,
+        "bytes": 21585744,
+        "symlinks": 2,
+        "sha256_files": 0
+      }
+    },
+    "elapsed_seconds": 53.249653183156624,
+    "source_preserved": true,
+    "digest_scope": "All current footprint task files, both qualified SDKs and the historical migration payload; size/time/link checks cover all copied files. RSYNC verifies transferred file content. Generated caches excluded by the copy policy."
+  },
+  "verification_resource": {
+    "process_started": true,
+    "exit_code": 0,
+    "resource_interruption": null,
+    "termination_signal": null,
+    "elapsed_seconds": 53.39677696721628,
+    "minimum_available_bytes": 46949412864,
+    "sampled_peak_group_rss_bytes": 22908928,
+    "samples": 522,
+    "policy": {
+      "cpu": 6,
+      "nice": 10,
+      "workers": 1,
+      "available_reserve_bytes": 13958643712,
+      "group_rss_limit_bytes": 536870912,
+      "address_space_bytes": 2147483648,
+      "cpu_seconds": 120,
+      "wall_seconds": 600
+    },
+    "remaining_live_owned_pids": [],
+    "group_terminal": true
+  },
+  "administrative_tests": {
+    "command": [
+      "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+      "-m",
+      "pytest",
+      "--receptor=llm",
+      "--junitxml=/fast_data/home/liliana/repos@MolI/bindingmt/.molsyssuite/forgejo-continuity-20261119/admin-current/junit.xml",
+      "tests/test_governance_baseline.py",
+      "tests/test_reporting_protocol.py",
+      "devtools/tests/test_test_support_boundaries.py"
+    ],
+    "exit_code": 0,
+    "scope": "Existing governance/report-index/unshipped-helper-boundary tests only; no scientific/installed/full-suite qualification.",
+    "result": "9 passed",
+    "resource": {
+      "process_started": true,
+      "exit_code": 0,
+      "resource_interruption": null,
+      "termination_signal": null,
+      "elapsed_seconds": 21.77980254893191,
+      "minimum_available_bytes": 47030415360,
+      "sampled_peak_group_rss_bytes": 84348928,
+      "samples": 212,
+      "policy": {
+        "cpu": 6,
+        "nice": 10,
+        "workers": 1,
+        "available_reserve_bytes": 13958643712,
+        "group_rss_limit_bytes": 536870912,
+        "address_space_bytes": 2147483648,
+        "cpu_seconds": 120,
+        "wall_seconds": 600
+      },
+      "remaining_live_owned_pids": [],
+      "group_terminal": true
+    }
+  },
+  "retained_failed_attempt": {
+    "name": "verify-files",
+    "scope": "Task helper initially used the bounded attempt cwd as project root; refused before any comparison. Corrected helper uses BINDINGMT_GATE_ROOT; distinct verify-files-02 passes. Original failed log retained.",
+    "resource_interruption": false
+  },
+  "qualified_sdks": {
+    "publication-sdk": "95f693be10c9205ab9b912cb53453710a207bf45",
+    "sdk": "738fe8dd731abb99dac421b0bb2acc8564110180"
+  },
+  "original_generated_stamp": "New checkout _version.py and installed metadata preserved; observed b2bf853 label is not a live merged-source identity. Old generated labels are not copied over it.",
+  "pending_scientific_qualification": [
+    "pm/fs complete native applications",
+    "final 63-case official SDK-staged module under both policies",
+    "final independent cold reader",
+    "both literal examples",
+    "current exact provider/native/units receiving before feature completion"
+  ],
+  "raw_custody": ".molsyssuite/forgejo-continuity-20261119",
+  "custody_review": "2026-11-26; review only, never automatic deletion",
+  "committed_export_receipt": ".molsyssuite/forgejo-continuity-20261119/committed-export/receipt.json",
+  "ci_release_scope": "No hosted/manual CI, release, package, tag, installation, native build or scientific rerun.",
+  "local_static_gates": {
+    "checks": [
+      {
+        "check": "ruff",
+        "exit_code": 0
+      },
+      {
+        "check": "format",
+        "exit_code": 0
+      },
+      {
+        "check": "indexes",
+        "exit_code": 0
+      },
+      {
+        "check": "resources",
+        "exit_code": 0
+      },
+      {
+        "check": "contract",
+        "exit_code": 0
+      },
+      {
+        "check": "documentation-custody",
+        "exit_code": 0
+      }
+    ],
+    "resource": {
+      "process_started": true,
+      "exit_code": 0,
+      "resource_interruption": null,
+      "termination_signal": null,
+      "elapsed_seconds": 3.6068033028859645,
+      "minimum_available_bytes": 46811648000,
+      "sampled_peak_group_rss_bytes": 56770560,
+      "samples": 35,
+      "policy": {
+        "cpu": 6,
+        "nice": 10,
+        "workers": 1,
+        "available_reserve_bytes": 13958643712,
+        "group_rss_limit_bytes": 536870912,
+        "address_space_bytes": 2147483648,
+        "cpu_seconds": 120,
+        "wall_seconds": 600
+      },
+      "remaining_live_owned_pids": [],
+      "group_terminal": true
+    },
+    "scope": "Ruff/format/index/resource/contract/documentation-custody checks only; final workspace/export repeats follow final documentation edits."
+  },
+  "retained_legacy_generated_files": {
+    "sha256_files": 69,
+    "scope": "All 69 original root build/dist files retained at task-local legacy-generated paths, independently SHA-256 verified."
+  },
+  "evidence_archive": {
+    "manifest": "devguide/validation/data/forgejo_continuity_2026-11-19/manifest.json",
+    "sha256": "74b9a1dfabd6f652a421fc919e59b837e1ffc7fbb7023ec2948073631d6390b3",
+    "members": 57,
+    "stored_bytes": 166194
+  },
+  "pending_scientific_qualification_note": "The nine administrative tests, seven current imports and pip metadata check do not replace any pending scientific receiving."
+}
