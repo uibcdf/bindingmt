@@ -494,6 +494,10 @@ not establish a published package or clean public installation. See
 
 ## Development
 
+The [old checkout has been retired](devguide/checkpoints/2026-11-20_retired_checkout.md)
+with maintainer approval. Its required data and historical Git contexts are
+retained here; the development pause remains in force.
+
 Routine development uses `MolI_dev@3.14` (Python 3.14); the required source range is Python 3.11 to 3.14.
 Qualification and public delivery remain tracked in [#30](https://github.com/uibcdf/bindingmt/issues/30);
 the badge retains the previously verified range until admission.

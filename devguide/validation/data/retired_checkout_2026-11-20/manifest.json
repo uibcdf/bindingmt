@@ -1,0 +1,91 @@
+{
+  "schema": "bindingmt.retired-checkout-evidence@1",
+  "owner_context": "https://git.uibcdf.org/MolI/bindingmt/issues/40",
+  "scope": "Explicitly authorized old-checkout retirement, original/new transport metadata and source-independent postchecks. No scientific calculation or feature qualification. The retained historical Git database itself remains local, outside Git.",
+  "files": [
+    {
+      "path": "inventory.json.gz",
+      "bytes": 12743,
+      "sha256": "53ebe6331c10af9c890fc99deeeff0a88ad2dcb777fc22c748b31e74317ecfcf",
+      "decoded_bytes": 384007,
+      "decoded_sha256": "2795192e0b971cf8d70d5f69abec8bb7c2686f47a59e7b4a4e8f6bd7e85b05c3"
+    },
+    {
+      "path": "preparation-receipt.json.gz",
+      "bytes": 11068,
+      "sha256": "558f8163e20963634ae32fe4b70808b86fd8086a1648ccea71d86db17103491f",
+      "decoded_bytes": 253008,
+      "decoded_sha256": "d489bdd92b40a2e40cf392c12469aa516664bee2c34ebb1204d17880efd87036"
+    },
+    {
+      "path": "receipt.json.gz",
+      "bytes": 597,
+      "sha256": "adc62a0d5bad2b902c1bfeb0f6b6cc3afe2353eb3d3d7178ef319d49c0e749c0",
+      "decoded_bytes": 1145,
+      "decoded_sha256": "83006338bb0f1e3c014400f966c92e4af78b530f4b2733cb7fa98266ea40b3fc"
+    },
+    {
+      "path": "deletion-receipt.json.gz",
+      "bytes": 339,
+      "sha256": "d83f38836c3c21c12f838c42abe4e120b8107d91b0e3a4d6e640033d2be8fac6",
+      "decoded_bytes": 489,
+      "decoded_sha256": "7d4377412ae4ddb5345612f3f4a423a692c0c498afd9709366393543db7ef71f"
+    },
+    {
+      "path": "postcheck-receipt.json.gz",
+      "bytes": 941,
+      "sha256": "3854f1a2c4e492f758137226aa0aa3b88a439ef78fdb32c2282d4c13223562df",
+      "decoded_bytes": 2884,
+      "decoded_sha256": "864f783666f5262f5c96bdd797f2e1fd8f023110c669bc559ac31a82cf16ba69"
+    },
+    {
+      "path": "prepare.py.gz",
+      "bytes": 1916,
+      "sha256": "9f30d4cc06dc5a43d3829febb2871ca8e915ccd82bbbf5da6ee064358fc72f2d",
+      "decoded_bytes": 5637,
+      "decoded_sha256": "f92e0056d77b4f619c5174b59253ec48835c06dba7e6dc3e2f9031dca9802628"
+    },
+    {
+      "path": "delete_old.py.gz",
+      "bytes": 1073,
+      "sha256": "0b59eb882ac4dffd34ef1a5036014ccacf66f1bf8850201d372a530dcbc763d9",
+      "decoded_bytes": 2316,
+      "decoded_sha256": "a2d920318e085a6a9475eb5de6f34ec369d5c149e0c02f1a7b6b6f4528d09dd1"
+    },
+    {
+      "path": "postcheck.py.gz",
+      "bytes": 1212,
+      "sha256": "77b8e83d4cdaa0ef737269bd5b2cddbae763c37ee3aec75623a5bd75753c1423",
+      "decoded_bytes": 2661,
+      "decoded_sha256": "ce39b42b843b41b0ceead652bd2470b778419f6e364b0631494b64850c6d49a6"
+    },
+    {
+      "path": "predelete-audit/resource-outcome.json.gz",
+      "bytes": 317,
+      "sha256": "73a906186b41efc2dc73f434ab66b18ef6b9280f820280c34a604e6f4c64b89c",
+      "decoded_bytes": 553,
+      "decoded_sha256": "95d6c6e430b28db3344c33e17bd8afe9b80c5452442bffb26f3625f936de4a54"
+    },
+    {
+      "path": "prepare-retirement/resource-outcome.json.gz",
+      "bytes": 314,
+      "sha256": "a46042ff7e25e314b3688b06a18764169259c95280ba5a394168509ece064667",
+      "decoded_bytes": 553,
+      "decoded_sha256": "8bb48b9fa9d363856e0a51092812ab479b6a9c46fb090d52887f13bd6e77c0a2"
+    },
+    {
+      "path": "delete-retired-worktree/resource-outcome.json.gz",
+      "bytes": 314,
+      "sha256": "33e5e5200c172fa75a8eb15d508a6c1159c7db531d59391f59a5b80675dde6e0",
+      "decoded_bytes": 553,
+      "decoded_sha256": "4341555d7c6cb2dd5caa2b6dcfcbaec502fc204de202c2aa745e4a68f9a3a8b1"
+    },
+    {
+      "path": "postdelete-checks/resource-outcome.json.gz",
+      "bytes": 315,
+      "sha256": "a854bf9c50b8011c5d444629dbcc27177b2bd916b5d7ef9f6a52484dbd8d4da9",
+      "decoded_bytes": 554,
+      "decoded_sha256": "033177a92d74b0bc3cf63e00ea4064079eebfa8c862e9141f60307e94bf4a0f7"
+    }
+  ]
+}

@@ -1,5 +1,13 @@
 # Core and Extended delivery before stabilization
 
+## Old checkout retired — 2026-11-20
+
+The maintainer has authorized and completed removal of `~/repos@uibcdf/bindingmt`.
+The [retirement checkpoint](checkpoints/2026-11-20_retired_checkout.md) supersedes
+earlier retain-old-source directions. Required data and referenced Git history
+remain here; `MolI_dev@3.14` continues to work. Development remains paused and
+GitHub remains prohibited. Historical receipts keep their original paths.
+
 ## Current work state: maintainer pause — 2026-11-20
 
 **Development is paused.** Begin with the [current pause checkpoint](checkpoints/2026-11-20_pause.md)

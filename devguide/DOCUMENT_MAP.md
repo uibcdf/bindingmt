@@ -1,5 +1,13 @@
 # Document Map
 
+## Old checkout retired — 2026-11-20
+
+The maintainer has authorized and completed removal of `~/repos@uibcdf/bindingmt`.
+The [retirement checkpoint](checkpoints/2026-11-20_retired_checkout.md) supersedes
+earlier retain-old-source directions. Required data and referenced Git history
+remain here; `MolI_dev@3.14` continues to work. Development remains paused and
+GitHub remains prohibited. Historical receipts keep their original paths.
+
 ## Current work state: maintainer pause — 2026-11-20
 
 **Development is paused.** Begin with the [current pause checkpoint](checkpoints/2026-11-20_pause.md)
@@ -42,6 +50,7 @@ making a bounded contribution.
 
 | Document | Primary question |
 | --- | --- |
+| [checkpoints/2026-11-20_retired_checkout.md](checkpoints/2026-11-20_retired_checkout.md) | Why is the old checkout gone, where is required historical Git data retained, and which source-independent checks support resumption? |
 | [checkpoints/2026-11-20_pause.md](checkpoints/2026-11-20_pause.md) | Are the checkpoint, local files, reviewed cache cleanup and clean Forgejo publication ready for the maintainer pause, and what starts after explicit resumption? |
 | [checkpoints/2026-11-19_forgejo_continuity.md](checkpoints/2026-11-19_forgejo_continuity.md) | Which histories and auxiliary files were recovered, which environment imports this checkout, and what remains before further scientific development? |
 | [archive/latest_policy_1_6_0.md](archive/latest_policy_1_6_0.md) | Which two actual callers receive #121/1.6.0, which resource controls execute, and which hosted/product gates remain pending? |

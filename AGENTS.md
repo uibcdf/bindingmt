@@ -109,8 +109,13 @@ Read `devguide/ISSUE_TRACKING.md` for imported issue correspondence. Keep
 historical GitHub numbers/producer records unchanged; new internal references
 use complete Forgejo URLs. The continuity checkpoint at
 `devguide/checkpoints/2026-11-19_forgejo_continuity.md` supersedes the old
-all-origin pause for internal work. Preserve the old checkout, raw custody and
-human migration files. Existing Conda installations need no automatic reinstall.
+all-origin pause for internal work. The maintainer subsequently authorized
+retirement of the old checkout and accepted its legacy editable installation
+becoming unusable. Follow `devguide/checkpoints/2026-11-20_retired_checkout.md`:
+preserve the recovered data, human payload and referenced historical Git database
+inside the current clone. Do not recreate the old directory or prune that database
+while its historical borrowers/worktrees remain dependent. Current development
+uses `MolI_dev@3.14`; existing Conda prefixes need no automatic reinstall or removal.
 
 ## Maintainer-directed development checkpoints
 

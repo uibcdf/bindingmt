@@ -1,0 +1,140 @@
+{
+  "schema": "bindingmt.retired-checkout@1",
+  "recorded_utc": "2026-11-20T18:10:55.352408+00:00",
+  "owner_context": "https://git.uibcdf.org/MolI/bindingmt/issues/40",
+  "authorization": "Maintainer explicitly authorizes deleting the old checkout and accepts its retired legacy editable environment becoming unusable.",
+  "development_state": "paused; only this retirement closeout is authorized",
+  "github_operations": "prohibited; none performed",
+  "source_base": "7255ac7998991d1732ccecd0726b29acb1208292",
+  "old_checkout": "/fast_data/home/liliana/repos@uibcdf/bindingmt",
+  "old_checkout_deleted": true,
+  "observed_global_free_bytes_change": 16959733760,
+  "retained_git_database": "/fast_data/home/liliana/repos@MolI/bindingmt/.molsyssuite/retire-old-clone-20261120/legacy-history.git",
+  "retained_refs": [
+    "916e3c5ec16f84a2f0886bdd8d2da0e66ec492ed refs/heads/main",
+    "a17e6f35d8e3112a01a86f0a4b436de2f0e3665a refs/remotes/origin/HEAD",
+    "a17e6f35d8e3112a01a86f0a4b436de2f0e3665a refs/remotes/origin/main",
+    "79740b4ce373c8d98da6f1c9f5633456381f73fa refs/remotes/origin/receiving/chemical-states-molsysmt-255",
+    "ac91b224768cd04074171009667198c4eabc5638 refs/remotes/origin/review/python-ecosystem-policy-adoption",
+    "1030a29025914e01dff09e5fc606ec73b90f4cd9 refs/tags/0.1.0"
+  ],
+  "git_administration_repairs": 5,
+  "relative_symlink_repairs": 684,
+  "deletion": {
+    "target": "/fast_data/home/liliana/repos@uibcdf/bindingmt",
+    "scope": "Entire old BindingMT working tree only. Historical Git database and generated install metadata already retained inside current clone. Legacy Conda prefix and sibling repositories untouched.",
+    "free_bytes_before": 85356572672,
+    "critical_sha256_files_verified_before": 2842,
+    "permission_repairs": [],
+    "deleted": true,
+    "free_bytes_after": 102316306432,
+    "observed_global_free_bytes_change": 16959733760
+  },
+  "postchecks": {
+    "old_checkout_absent": true,
+    "regular_critical_files_unchanged": 2842,
+    "runtime_files_unchanged": 73,
+    "archived_build_dist_files_unchanged": 69,
+    "historical_git_checks": [
+      {
+        "worktree": "/fast_data/home/liliana/repos@MolI/bindingmt",
+        "exit_code": 0,
+        "head": "7255ac7998991d1732ccecd0726b29acb1208292"
+      },
+      {
+        "worktree": "/fast_data/home/liliana/repos@MolI/bindingmt",
+        "exit_code": 0,
+        "head": "7255ac7998991d1732ccecd0726b29acb1208292"
+      },
+      {
+        "worktree": "/fast_data/home/liliana/repos@MolI/bindingmt/.molsyssuite/installed-allocation-fixes-20261110/wheel-harness",
+        "exit_code": 0,
+        "head": "37a61e61db40f386a4ad031ecd14d578441f61ce"
+      },
+      {
+        "worktree": "/fast_data/home/liliana/repos@MolI/bindingmt/.molsyssuite/installed-reconstruction-20261109/harness",
+        "exit_code": 0,
+        "head": "bba53f602c2e30a5817808bda303c0f736405651"
+      },
+      {
+        "worktree": "/fast_data/home/liliana/repos@MolI/bindingmt/.molsyssuite/installed-reconstruction-20261109/wheel-harness",
+        "exit_code": 0,
+        "head": "aeae47d50c5e90687c2558437cb22cf8f271ce85"
+      },
+      {
+        "worktree": "/fast_data/home/liliana/repos@MolI/bindingmt/.molsyssuite/e4-view-installed-20261107/candidate-source",
+        "exit_code": 0,
+        "head": "2ef82d25e34266d1b504464dc238e8863a9dade0"
+      },
+      {
+        "worktree": "/fast_data/home/liliana/repos@MolI/bindingmt/.molsyssuite/e4-pose-binding-installed-20261107/candidate-source",
+        "exit_code": 0,
+        "head": "cfff3866d511e7f1d202e3e03dd8c54a38963dc2"
+      }
+    ],
+    "relative_symlinks_valid": 684,
+    "current_imports": {
+      "bindingmt": "/fast_data/home/liliana/repos@MolI/bindingmt/bindingmt/__init__.py",
+      "molsysmt": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/__init__.py",
+      "pyunitwizard": "/fast_data/home/liliana/repos@MolI/pyunitwizard/pyunitwizard/__init__.py",
+      "argdigest": "/fast_data/home/liliana/repos@MolI/argdigest/argdigest/__init__.py",
+      "smonitor": "/fast_data/home/liliana/repos@MolI/smonitor/smonitor/__init__.py",
+      "depdigest": "/fast_data/home/liliana/repos@MolI/depdigest/depdigest/__init__.py",
+      "pytest_receptor": "/fast_data/home/liliana/repos@MolI/pytest-receptor/pytest_receptor/__init__.py"
+    },
+    "viewer_addon": "/fast_data/home/liliana/repos@MolI/bindingmt/molsysviewer_bindingmt/__init__.py",
+    "pip_check": {
+      "exit_code": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": "WARNING: The directory '/fast_data/home/liliana/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\n"
+    },
+    "scope": "Local data, Git and environment inspection only; no scientific calculation or feature receiving."
+  },
+  "predelete_file_comparison": {
+    "files_verified_size_time": 283337,
+    "logical_bytes": 15706988931,
+    "symlinks_verified": 1035,
+    "sha256_files": 2842,
+    "sha256_logical_bytes": 290467440,
+    "runtime_files_identical": 73,
+    "excluded_generated_version_stamp": true,
+    "mismatches": [],
+    "runtime_changes_against_recovered_source": [],
+    "roots": {
+      ".molsyssuite": {
+        "files": 282649,
+        "bytes": 15480418008,
+        "symlinks": 1035,
+        "sha256_files": 2154
+      },
+      "dockingmt-migration-2026-11-06": {
+        "files": 688,
+        "bytes": 226570923,
+        "symlinks": 0,
+        "sha256_files": 688
+      }
+    },
+    "elapsed_seconds": 44.0669157798402,
+    "source_preserved": true,
+    "digest_scope": "All current footprint task files, both qualified SDKs and the historical migration payload; size/time/link checks cover all copied files. RSYNC verifies transferred file content. Generated caches excluded by the copy policy.",
+    "critical_files_rechecked": 2842,
+    "legacy_artifacts_rechecked": 69,
+    "frontend_retained": {
+      "regular_files": 1844,
+      "symlinks": 2
+    },
+    "removed_old_cache_paths_absent": true,
+    "migration_payload_locally_ignored": true
+  },
+  "evidence_manifest": "devguide/validation/data/retired_checkout_2026-11-20/manifest.json",
+  "evidence_manifest_sha256": "a183e70bcfd815448e9635cde789470a4ffdae7ee125c4b09c9cf8450509a701",
+  "evidence_members": 12,
+  "retention": "Historical Git database remains required by three harness object borrowers and two linked worktrees; no pruning until independently preserved/dissociated or explicitly retired.",
+  "legacy_installation": "Old Conda prefix is untouched, no longer used for development; its BindingMT editable source path is intentionally removed.",
+  "current_environment": "MolI_dev@3.14; imports, addon discovery and pip check pass after removal",
+  "scientific_scope": "No original regular scientific data, producer identity or runtime source was rewritten; historical path strings remain provenance. No scientific receiving/rebuild/new release.",
+  "raw_custody": ".molsyssuite/retire-old-clone-20261120",
+  "review": "2026-11-27, not automatic deletion; required historical object database is not disposable task scratch",
+  "final_export_receipt": ".molsyssuite/retire-old-clone-20261120/committed-export/receipt.json",
+  "publication_receipt": ".molsyssuite/retire-old-clone-20261120/publication-receipt.json"
+}
