@@ -706,6 +706,10 @@ calculation is commissioned by this implementation plan.
 receiving and links the three provider continuations. See the
 [recovered history and live issue map](checkpoints/2026-11-23_github_recovery_followups.md).
 
+The [current saved TopoMT reader check](binding_site_topomt_receiving.md#current-reader-check-in-forgejo-development--2026-11-23)
+qualifies replay on the Forgejo development composition. The next increment
+uses the first owner case with an exact input and dated disposition.
+
 The [23 November checkpoint](checkpoints/2026-11-23_footprint_site.md) completes local
 qualification of the [footprint interpretation](binding_site_footprint_interpretation.md)
 in `MolI_dev@3.14`. The experimental Site 0.5 declaration preserves original

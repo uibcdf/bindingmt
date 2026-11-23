@@ -6,6 +6,36 @@ Profile review: 2026-11-14; public-reader readiness: 2026-11-15.
 policies. Owner admission remains [TopoMT #199](https://github.com/uibcdf/topomt/issues/199);
 the BindingMT adapter and complete T0/T1 workflow remain unimplemented.**
 
+## Current reader check in Forgejo development — 2026-11-23
+
+TopoMT [Forgejo #73](https://git.uibcdf.org/MolI/topomt/issues/73) is the live
+owner handoff. The authenticated issue check found no replies there or on
+PharmacophoreMT #86 and PeptideMT #15. TopoMT remains the first candidate to
+receive because its original source and bundle are ready. The four owner
+dispositions in #73 govern the adapter and first application.
+
+The retained public-reader check passed in `MolI_dev@3.14` against TopoMT
+`4e204c99e60a4c1da7cbe77a1b5571cb47d0230a` and MolSysMT
+`be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. With both nm/ps and pm/fs,
+public load/save/load recovered `pocketeer:0` and `pocketeer:1` with 84 and
+109 source members. The record summaries match the 15 November receipt
+under both policies. Each policy also refused a copy changed outside the
+first record's membership with the expected coordinate-context error.
+The original inputs and observed runtime trees were identical before and
+after. The mapped native SHA-256 is
+`baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce`.
+
+The [receipt](checkpoints/2026-11-23_topomt_readiness_receipt.json) records
+exact import origins, source status, registry observations and the bounded
+execution. The check took 6.2 s with one CPU and a sampled peak below
+308 MiB. The copied inputs retired and all owned processes ended. This is
+saved-reader qualification for the observed development composition.
+Owner adoption, adapter implementation and packaged receiving remain pending.
+
+The independent [mapping namespace move](https://git.uibcdf.org/MolI/bindingmt/issues/41)
+also awaits delivery. The observed MolSysMT revision still exposes the
+root and basic aliases and has no new element.atom export for the operation.
+
 This makes the input request in the [implementation plan](binding_site_implementation_plan.md#10-t-one-complete-saved-topomt-receiving-workflow)
 concrete. It follows [TopoMT's reviewed offer](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6814170065).
 It does not freeze the proposed shared profile or qualify native DFND, every

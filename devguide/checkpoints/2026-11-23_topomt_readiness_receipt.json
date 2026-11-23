@@ -1,0 +1,185 @@
+{
+  "scope": "Public saved-file reader readiness in the development environment; owner profile admission remains pending.",
+  "issue_observation_utc": "2026-11-23T23:20:28.439038+00:00",
+  "issues": [
+    {
+      "url": "https://git.uibcdf.org/MolI/bindingmt/issues/41",
+      "state": "open",
+      "comment_count": 0
+    },
+    {
+      "url": "https://git.uibcdf.org/MolI/bindingmt/issues/43",
+      "state": "open",
+      "comment_count": 0
+    },
+    {
+      "url": "https://git.uibcdf.org/MolI/bindingmt/issues/44",
+      "state": "open",
+      "comment_count": 0
+    },
+    {
+      "url": "https://git.uibcdf.org/MolI/topomt/issues/73",
+      "state": "open",
+      "comment_count": 0
+    },
+    {
+      "url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/86",
+      "state": "open",
+      "comment_count": 0
+    },
+    {
+      "url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/87",
+      "state": "open",
+      "comment_count": 0
+    },
+    {
+      "url": "https://git.uibcdf.org/MolI/peptidemt/issues/15",
+      "state": "open",
+      "comment_count": 0
+    }
+  ],
+  "source_states": {
+    "bindingmt": {
+      "head": "f4277f8488d4c1c6b21aefed9865104ec002b45c",
+      "python_source_manifest_sha256": "6086a246200ad40f79cbdb7f839675f162a38df288fd192ca3cadf82ca0b423d",
+      "tracked_worktree_status": []
+    },
+    "topomt": {
+      "head": "4e204c99e60a4c1da7cbe77a1b5571cb47d0230a",
+      "python_source_manifest_sha256": "578029acdf26eb99f95292049f35439217ffe625f45996e734b555bb4c7ad5bc",
+      "tracked_worktree_status": [
+        " M topomt/_version.py"
+      ]
+    },
+    "molsysmt": {
+      "head": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+      "python_source_manifest_sha256": "929fd5e58952be047010999b5623bdbfb9176e7de2aa50b8731af817b35facc4",
+      "tracked_worktree_status": []
+    },
+    "pyunitwizard": {
+      "head": "4b68ca4e2ed2457903f9f8f78fe73694b262f2bd",
+      "python_source_manifest_sha256": "346b41516611eb054344154e931cac1da9474050e5a31239b7e3c48fc69f0e63",
+      "tracked_worktree_status": []
+    },
+    "argdigest": {
+      "head": "39e10ff11b7f688fb675496d4d378f4e534ac068",
+      "python_source_manifest_sha256": "a914141ab24a145b6f344f25092bb124f49fff2fedca119af3274950327cb4dd",
+      "tracked_worktree_status": []
+    },
+    "smonitor": {
+      "head": "0319f6539f03987ebec13c3f01bf59de63f2719a",
+      "python_source_manifest_sha256": "9bbf595766aa72221cc7e0a552e4c9e0691618a89d2d51011960ac4783af7043",
+      "tracked_worktree_status": []
+    },
+    "depdigest": {
+      "head": "60179c1f94c81045902557d1ca9599d4827160b8",
+      "python_source_manifest_sha256": "8efdce6bd3689628dfb1eec97960b05165ab756a5361555a5e8f9d33fe4dba60",
+      "tracked_worktree_status": []
+    },
+    "ackredit": {
+      "head": "7b4814d2811a1e8e084db0dcd43056cc933617d3",
+      "python_source_manifest_sha256": "6608df046351bbefe3cf85e1771437ddac567ed169363e27d08bced52204748d",
+      "tracked_worktree_status": []
+    }
+  },
+  "actual_import_origins": {
+    "topomt": "/fast_data/home/liliana/repos@MolI/topomt/topomt/__init__.py",
+    "molsysmt": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/__init__.py",
+    "pyunitwizard": "/fast_data/home/liliana/repos@MolI/pyunitwizard/pyunitwizard/__init__.py",
+    "argdigest": "/fast_data/home/liliana/repos@MolI/argdigest/argdigest/__init__.py",
+    "smonitor": "/fast_data/home/liliana/repos@MolI/smonitor/smonitor/__init__.py",
+    "depdigest": "/fast_data/home/liliana/repos@MolI/depdigest/depdigest/__init__.py"
+  },
+  "native_binary": {
+    "path": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/_rust.abi3.so",
+    "sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "actual_mapped_path_verified": true
+  },
+  "source_snapshot_sha256": "6a0fc1e82721cfecae242628e9223fde7686c6176c9ebf9c20d6e37d090d9ecd",
+  "source_inputs_unchanged": true,
+  "archive_sha256": "a795eb8778f861ddff39e1cfc86284b87c6c819b1b53b788ffb33865a413f1cb",
+  "executed_program_sha256": "56536dd0e5352954a04cd7914b3ec31a64204107f880db810b5120d3ccae7a67",
+  "historical_result_sha256": "cde6a55052967d67e2a7e567deee8d06a2762f9081d5ec5ffb41b11433e895ac",
+  "policy_receipts_match_historical": true,
+  "policies": [
+    {
+      "standard_units": [
+        "nm",
+        "ps"
+      ],
+      "source_atoms": 745,
+      "source_structures": 2,
+      "original_run_id": "22ee8bc47f7e6a64a6193955dd92c93b981fe3aecc34714a9d4f8cc589d24e82",
+      "attribution": null,
+      "records": [
+        {
+          "id": "pocketeer:0",
+          "role": "pocket_residue_atoms",
+          "members": 84
+        },
+        {
+          "id": "pocketeer:1",
+          "role": "pocket_residue_atoms",
+          "members": 109
+        }
+      ],
+      "changed_context_refusal": {
+        "exception": "ValueError",
+        "message": "Source coordinates disagree with the saved context.",
+        "changed_detector_input_outside_membership": 45
+      }
+    },
+    {
+      "standard_units": [
+        "pm",
+        "fs"
+      ],
+      "source_atoms": 745,
+      "source_structures": 2,
+      "original_run_id": "22ee8bc47f7e6a64a6193955dd92c93b981fe3aecc34714a9d4f8cc589d24e82",
+      "attribution": null,
+      "records": [
+        {
+          "id": "pocketeer:0",
+          "role": "pocket_residue_atoms",
+          "members": 84
+        },
+        {
+          "id": "pocketeer:1",
+          "role": "pocket_residue_atoms",
+          "members": 109
+        }
+      ],
+      "changed_context_refusal": {
+        "exception": "ValueError",
+        "message": "Source coordinates disagree with the saved context.",
+        "changed_detector_input_outside_membership": 45
+      }
+    }
+  ],
+  "blocked_engine_process_network_attempts": [],
+  "temporary_inputs_retired": true,
+  "resource_outcome": {
+    "process_started": true,
+    "exit_code": 0,
+    "resource_interruption": null,
+    "termination_signal": null,
+    "elapsed_seconds": 6.146453836001456,
+    "minimum_available_bytes": 54113341440,
+    "sampled_peak_group_rss_bytes": 321986560,
+    "samples": 60,
+    "policy": {
+      "cpu": 6,
+      "nice": 10,
+      "workers": 1,
+      "available_reserve_bytes": 13958643712,
+      "group_rss_limit_bytes": 536870912,
+      "address_space_bytes": 2147483648,
+      "cpu_seconds": 45,
+      "wall_seconds": 180
+    },
+    "remaining_live_owned_pids": [],
+    "group_terminal": true
+  },
+  "local_logs": ".molsyssuite/owner-resume-20261123"
+}

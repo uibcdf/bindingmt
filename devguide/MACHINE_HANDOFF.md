@@ -18,6 +18,10 @@ The [GitHub recovery continuations](checkpoints/2026-11-23_github_recovery_follo
 link the verified extended archive and the live issues for #111, #112 and
 the related owner requests.
 
+The [current TopoMT reader check](binding_site_topomt_receiving.md#current-reader-check-in-forgejo-development--2026-11-23)
+reproduces the saved observations under both unit policies. The owner
+dispositions in TopoMT #73 govern the next Site receiving increment.
+
 ## Old checkout retired — 2026-11-20
 
 The maintainer has authorized and completed removal of `~/repos@uibcdf/bindingmt`.
