@@ -702,6 +702,10 @@ calculation is commissioned by this implementation plan.
 
 ## 16. Next actionable checkpoint
 
+[BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43) tracks present
+receiving and links the three provider continuations. See the
+[recovered history and live issue map](checkpoints/2026-11-23_github_recovery_followups.md).
+
 The [23 November checkpoint](checkpoints/2026-11-23_footprint_site.md) completes local
 qualification of the [footprint interpretation](binding_site_footprint_interpretation.md)
 in `MolI_dev@3.14`. The experimental Site 0.5 declaration preserves original

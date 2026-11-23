@@ -1,5 +1,9 @@
 # GitHub recovery pilot — 2026-11-23
 
+The [follow-up checkpoint](2026-11-23_github_recovery_followups.md) records
+the six current Forgejo issues and the additional archived texts. The
+pilot evidence below retains its original scope.
+
 The [private Forgejo archive](https://git.uibcdf.org/MolI/bindingmt/src/commit/e0f4c8380d43c8c51f4bdd48b1f6718a6b4515b2)
 contains 53 recovered records. It provides both design threads and the related
 owner requests as readable text, with their original URLs and available

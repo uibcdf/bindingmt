@@ -14,9 +14,9 @@ qualifies rejection of known footprint and interface identities in Site
 revisions and annotations. Resume owner receiving when the exact input and
 its owner's disposition are available.
 
-The [GitHub recovery pilot](checkpoints/2026-11-23_github_recovery_pilot.md)
-links the verified private archive for #111 and #112 and records the current
-next decision for each owner request.
+The [GitHub recovery continuations](checkpoints/2026-11-23_github_recovery_followups.md)
+link the verified extended archive and the live issues for #111, #112 and
+the related owner requests.
 
 ## Old checkout retired — 2026-11-20
 

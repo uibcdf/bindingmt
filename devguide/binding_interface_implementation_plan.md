@@ -1382,6 +1382,10 @@ This plan triggers no manual remote CI, tag or release.
 
 ## 17. Next actionable checkpoint
 
+[BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44) tracks present
+consumer receiving. The [recovered history and live issue map](checkpoints/2026-11-23_github_recovery_followups.md)
+record the provider continuations and evidence used to resume the work.
+
 The [footprint-to-Site bridge](checkpoints/2026-11-23_footprint_site.md) has completed
 its pending local checks, including both unit policies. The interface owner
 and consumer items below retain their separate acceptance criteria.

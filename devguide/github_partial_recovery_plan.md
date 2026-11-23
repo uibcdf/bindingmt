@@ -117,9 +117,8 @@ original migration inventory with the verified additions.
 ## Current state
 
 The [pilot checkpoint](checkpoints/2026-11-23_github_recovery_pilot.md) indexes
-the delivered private Forgejo archive, the recorded decisions and the
-remaining owner inputs. The archive contains 53 recovered records and was
-verified through the Forgejo contents API. The original text without a current
-work item is available through its archive link. The first expansion shortlist
-is ready for review by PharmacophoreMT. The full reconciliation remains tied
-to verified return of GitHub access.
+the recorded decisions and original 53 recovered records. The
+[follow-up checkpoint](checkpoints/2026-11-23_github_recovery_followups.md)
+links six live Forgejo issues and the 432 additional texts verified through
+the Forgejo contents API. Active continuation now uses the linked owner
+issues. Formal reconciliation remains tied to verified return of GitHub access.

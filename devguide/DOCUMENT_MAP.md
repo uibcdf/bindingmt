@@ -1,7 +1,7 @@
 # Document Map
 
-The [GitHub recovery pilot](checkpoints/2026-11-23_github_recovery_pilot.md)
-gives the route to the private archive and current owner decisions. The
+The [GitHub recovery continuations](checkpoints/2026-11-23_github_recovery_followups.md)
+link the extended private archive and current owner issues. The
 [interim plan](github_partial_recovery_plan.md) covers reconciliation through
 MolI-git.
 
