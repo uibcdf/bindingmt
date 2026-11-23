@@ -1,0 +1,587 @@
+{
+  "schema": "bindingmt.footprint-site-resumption-evidence@1",
+  "scope": "Bounded source and SDK-staged receiving, independent saved-record reading and literal example execution",
+  "source_sha256": "095bb879e4caa659e8a23b6eeda25a861641df692e7699a56d7e6d2b6c467178",
+  "source_commits": {
+    "bindingmt": "ae509a6fbcf74ec5e2fecd27ba40b2d695909e84",
+    "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "pyunitwizard": "4b68ca4e2ed2457903f9f8f78fe73694b262f2bd",
+    "argdigest": "39e10ff11b7f688fb675496d4d378f4e534ac068",
+    "smonitor": "0319f6539f03987ebec13c3f01bf59de63f2719a",
+    "depdigest": "60179c1f94c81045902557d1ca9599d4827160b8",
+    "pytest_receptor": "4687c72789df43b695d7cdfeff9ce32e2c6ea62b"
+  },
+  "molsysmt_native": {
+    "path": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/_rust.abi3.so",
+    "sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce"
+  },
+  "runtime_versions": {
+    "numpy": "2.5.5",
+    "pint": "0.26.2",
+    "packaging": "26.3",
+    "unyt": "3.2.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pytest": "9.2.0"
+  },
+  "sdk_commit": "95f693be10c9205ab9b912cb53453710a207bf45",
+  "example_original_document_sha256": "be59eaff40cc07d3435a78c7e55dea24a3591e18428d063248e95444e596ed23",
+  "example_python_block_sha256s": [
+    "c1cab0c5e36d51f9c1bde66d215e48394a024beb6621efbdc6f677f5ccd576e7",
+    "41c3489e1d9878b68e0d511869e07132d3ebeca72b81c512d9e13967027fa7e9"
+  ],
+  "cases": {
+    "native-smoke-pmfs": {
+      "failure_before_test_execution": "Unyt absent from the base workspace",
+      "exit_code": 1
+    },
+    "sdk-normal": {
+      "failure_before_test_execution": "Relative path to the historical source snapshot helper",
+      "exit_code": 1
+    },
+    "native-smoke-pmfs-02": {
+      "check": "source test",
+      "count": 4,
+      "mode": "source",
+      "arguments": [
+        "pmfs",
+        "tests/test_site_footprint.py::test_actual_native_original_source_axis_and_direct_parent"
+      ],
+      "interpreter": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+      "source_snapshot_sha256": "095bb879e4caa659e8a23b6eeda25a861641df692e7699a56d7e6d2b6c467178",
+      "source_inputs_unchanged": true,
+      "native_binary_mapped": true,
+      "exit_code": 0
+    },
+    "native-application-pmfs": {
+      "check": "source test",
+      "count": 447,
+      "mode": "source",
+      "arguments": [
+        "pmfs",
+        "tests/test_site_selection.py",
+        "tests/test_site_region.py",
+        "tests/test_site_application.py",
+        "tests/test_site_domain_geometry.py",
+        "tests/test_site_interface_walkthrough.py"
+      ],
+      "interpreter": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+      "source_snapshot_sha256": "095bb879e4caa659e8a23b6eeda25a861641df692e7699a56d7e6d2b6c467178",
+      "source_inputs_unchanged": true,
+      "native_binary_mapped": true,
+      "exit_code": 0
+    },
+    "sdk-normal-02": {
+      "check": "SDK-staged test",
+      "count": 63,
+      "mode": "support",
+      "arguments": [
+        "normal"
+      ],
+      "interpreter": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+      "source_snapshot_sha256": "095bb879e4caa659e8a23b6eeda25a861641df692e7699a56d7e6d2b6c467178",
+      "original_program_sha256": "095b975495bd11f9e87bc68b0921791de5442209f54a33f14cd95daf8561d21d",
+      "adapted_program_sha256": "74e70aa54fcc80014691746c5e05fd4b56d2f75fe03c038601a3d330cdf4b769",
+      "source_inputs_unchanged": true,
+      "native_binary_mapped": true,
+      "exit_code": 0
+    },
+    "sdk-pmfs-02": {
+      "check": "SDK-staged test",
+      "count": 63,
+      "mode": "support",
+      "arguments": [
+        "pmfs"
+      ],
+      "interpreter": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+      "source_snapshot_sha256": "095bb879e4caa659e8a23b6eeda25a861641df692e7699a56d7e6d2b6c467178",
+      "original_program_sha256": "095b975495bd11f9e87bc68b0921791de5442209f54a33f14cd95daf8561d21d",
+      "adapted_program_sha256": "74e70aa54fcc80014691746c5e05fd4b56d2f75fe03c038601a3d330cdf4b769",
+      "source_inputs_unchanged": true,
+      "native_binary_mapped": true,
+      "exit_code": 0
+    },
+    "cold-reader": {
+      "check": "record read",
+      "count": 18,
+      "mode": "cold",
+      "arguments": [],
+      "interpreter": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+      "source_snapshot_sha256": "095bb879e4caa659e8a23b6eeda25a861641df692e7699a56d7e6d2b6c467178",
+      "original_program_sha256": "9736dc6801aa9fc01a4ce09b51a7db942bb115925a7d98fafc82a5d7f4398a53",
+      "source_inputs_unchanged": true,
+      "native_binary_mapped": true,
+      "exit_code": 0
+    },
+    "literal-examples": {
+      "check": "literal snippet execution",
+      "count": 4,
+      "mode": "example",
+      "arguments": [],
+      "interpreter": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+      "source_snapshot_sha256": "095bb879e4caa659e8a23b6eeda25a861641df692e7699a56d7e6d2b6c467178",
+      "original_program_sha256": "13dea4c955a646e47f4bdb1d84b3f11fa88395295ed7c11eb20adbcbd01a809a",
+      "source_inputs_unchanged": true,
+      "native_binary_mapped": false,
+      "exit_code": 0
+    }
+  },
+  "files": [
+    {
+      "path": "source-before.json.gz",
+      "original_path": "source-before.json",
+      "bytes": 164026,
+      "sha256": "eca8036a2d3329468360b7f609d8abcbcc6dcd1256a327ed44808562124de031",
+      "decoded_bytes": 445523,
+      "decoded_sha256": "095bb879e4caa659e8a23b6eeda25a861641df692e7699a56d7e6d2b6c467178"
+    },
+    {
+      "path": "quantity-overlay.json.gz",
+      "original_path": "quantity-overlay.json",
+      "bytes": 77050,
+      "sha256": "4b6a8264fb84b5dae4f008f97b34b8dd60e4ab4da3e102bf4abe0b1b659d784a",
+      "decoded_bytes": 194675,
+      "decoded_sha256": "e3648e2b835988ab6c67b3eead43ed20b53ec0fd09728de63f312e3c6f4fb314"
+    },
+    {
+      "path": "bounded.py.gz",
+      "original_path": "bounded.py",
+      "bytes": 1296,
+      "sha256": "15fcb81c21069c21b7d6926508047c6d91f94184685eb9ab85e3f4ce4deb680f",
+      "decoded_bytes": 2552,
+      "decoded_sha256": "514083d1b313f4134f312a9368ac6f2db2f0a6162ef32414cb394500a2659c46"
+    },
+    {
+      "path": "bounded-app.py.gz",
+      "original_path": "bounded-app.py",
+      "bytes": 1347,
+      "sha256": "4bf73c4e9e8f795cc6dd536ecd4a2f59175d84ca7801d3664b68bba463f3e9f3",
+      "decoded_bytes": 2759,
+      "decoded_sha256": "a37b9f0285ba86c64685a9bd468f92612966e2a98799a188d24bee5f92f1e5c7"
+    },
+    {
+      "path": "historical-tooling/software.py.gz",
+      "original_path": "historical-tooling/software.py",
+      "bytes": 1208,
+      "sha256": "4054268a2ff622af3bb67c70c9f423014682d962c974b10006c94b85dffb9180",
+      "decoded_bytes": 2503,
+      "decoded_sha256": "13d73f594222d0d6cdcfc1c25d69cdc78fae0ab4c4ab0b0215694a497b0a74bb"
+    },
+    {
+      "path": "historical-tooling/support.py.gz",
+      "original_path": "historical-tooling/support.py",
+      "bytes": 1265,
+      "sha256": "8fed7fcf3d5c1638d6a4a40fea477f40352d243aa1aea98427f568bef13ffc6e",
+      "decoded_bytes": 2549,
+      "decoded_sha256": "095b975495bd11f9e87bc68b0921791de5442209f54a33f14cd95daf8561d21d"
+    },
+    {
+      "path": "historical-tooling/cold.py.gz",
+      "original_path": "historical-tooling/cold.py",
+      "bytes": 1642,
+      "sha256": "3de54cb2bcf9c59841a3baa45ca5b20c67d21a666733131237f4819890bfe916",
+      "decoded_bytes": 3436,
+      "decoded_sha256": "9736dc6801aa9fc01a4ce09b51a7db942bb115925a7d98fafc82a5d7f4398a53"
+    },
+    {
+      "path": "historical-tooling/example.py.gz",
+      "original_path": "historical-tooling/example.py",
+      "bytes": 952,
+      "sha256": "8442518e401e0ff60d37372dac18e9ac0436d3bb2ddae2e782fbd29774bcaba0",
+      "decoded_bytes": 1747,
+      "decoded_sha256": "13dea4c955a646e47f4bdb1d84b3f11fa88395295ed7c11eb20adbcbd01a809a"
+    },
+    {
+      "path": "native-smoke-pmfs/registration.json.gz",
+      "original_path": "native-smoke-pmfs/registration.json",
+      "bytes": 297,
+      "sha256": "d56d29c6478d3bff99ffef8efd669da1e53830a694abd490efde6d6e1d6d271d",
+      "decoded_bytes": 461,
+      "decoded_sha256": "ecc54ce97d3f7c40cab4f5152a2fe57a11c4d3965b331ae851cf42d4ea9abea1"
+    },
+    {
+      "path": "native-smoke-pmfs/stdout.log.gz",
+      "original_path": "native-smoke-pmfs/stdout.log",
+      "bytes": 20,
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "decoded_bytes": 0,
+      "decoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-smoke-pmfs/stderr.log.gz",
+      "original_path": "native-smoke-pmfs/stderr.log",
+      "bytes": 546,
+      "sha256": "168d60b93a534e9129875282e38c27204639c14caa07c875e224f26a062a3752",
+      "decoded_bytes": 1408,
+      "decoded_sha256": "72b029191d7994159b0b2f81ea566f2a0db77a3e5819afa203f9f01ddf298abb"
+    },
+    {
+      "path": "native-smoke-pmfs/resource-outcome.json.gz",
+      "original_path": "native-smoke-pmfs/resource-outcome.json",
+      "bytes": 316,
+      "sha256": "706e059a9748e856957c8c86a6294692bd058575536b7f0bdb36b61ce3dd4f5b",
+      "decoded_bytes": 551,
+      "decoded_sha256": "1a7ae4cde69efc1209b2c42072fb57be8354c224a41db9a3b14bf98366e5a1fa"
+    },
+    {
+      "path": "programs/154eec7f110e625be841d8eda9732136992fab4131e92e40dc2a32e951fd7016.py.gz",
+      "original_path": "programs/154eec7f110e625be841d8eda9732136992fab4131e92e40dc2a32e951fd7016.py",
+      "bytes": 1791,
+      "sha256": "c452f0041ea580181a660e15c380ae0064c0b813e0d93cf161e7c48a78e8a2c6",
+      "decoded_bytes": 4200,
+      "decoded_sha256": "154eec7f110e625be841d8eda9732136992fab4131e92e40dc2a32e951fd7016"
+    },
+    {
+      "path": "sdk-normal/registration.json.gz",
+      "original_path": "sdk-normal/registration.json",
+      "bytes": 294,
+      "sha256": "4e6175fb48888e58cfdd1353b6643bcf675f3239cc2d662dd6734509d88018a6",
+      "decoded_bytes": 461,
+      "decoded_sha256": "2fe3e12cbe3f353c33769dadda04e8f0a069798908161da2c6a2bd1acb818ac1"
+    },
+    {
+      "path": "sdk-normal/stdout.log.gz",
+      "original_path": "sdk-normal/stdout.log",
+      "bytes": 20,
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "decoded_bytes": 0,
+      "decoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sdk-normal/stderr.log.gz",
+      "original_path": "sdk-normal/stderr.log",
+      "bytes": 567,
+      "sha256": "b6ce7516f5a75c98e9e97783cfeb8dcc929720845444ae4bb1d6f553fe352f86",
+      "decoded_bytes": 1412,
+      "decoded_sha256": "b4f27cc1ce48ca1a824945f2b5e80100f493f24d4396e9cbfe307b822e2c38b4"
+    },
+    {
+      "path": "sdk-normal/resource-outcome.json.gz",
+      "original_path": "sdk-normal/resource-outcome.json",
+      "bytes": 314,
+      "sha256": "6f3b7fdd13b4d89023d23b326b9d477871c17a1c16f019d1b79a335ebc9a1926",
+      "decoded_bytes": 552,
+      "decoded_sha256": "07a4aae59d222a030f268282e7c96843cf872ce65b7c3084ed40aba6bed8543a"
+    },
+    {
+      "path": "programs/7ea7b7cea862dc80876bede05c86099afd727cd4c6dfbb9cfa5a6a5003c29ff0.py.gz",
+      "original_path": "programs/7ea7b7cea862dc80876bede05c86099afd727cd4c6dfbb9cfa5a6a5003c29ff0.py",
+      "bytes": 2016,
+      "sha256": "e565ef24a605d42a912bc063050c522465194355162db837b0e4641cd5bd81cc",
+      "decoded_bytes": 4959,
+      "decoded_sha256": "7ea7b7cea862dc80876bede05c86099afd727cd4c6dfbb9cfa5a6a5003c29ff0"
+    },
+    {
+      "path": "native-smoke-pmfs-02/registration.json.gz",
+      "original_path": "native-smoke-pmfs-02/registration.json",
+      "bytes": 296,
+      "sha256": "4bc6554546436b1134d411ebd88d1a7a1c19581e0d3e72224671744767452d03",
+      "decoded_bytes": 461,
+      "decoded_sha256": "0fe8bf803b59f4d0a028f975ca5f15349949bff97482ead8c08581d98d67a799"
+    },
+    {
+      "path": "native-smoke-pmfs-02/stdout.log.gz",
+      "original_path": "native-smoke-pmfs-02/stdout.log",
+      "bytes": 50,
+      "sha256": "1b1ce749537e169ee33e1f6b5d1f36231d0c22efe5fbbbf9107cfca6ceb2a023",
+      "decoded_bytes": 32,
+      "decoded_sha256": "8a41686f35aedefd63c5a8caf80889542a19f84dfb98a44df5f5de7d8396b872"
+    },
+    {
+      "path": "native-smoke-pmfs-02/stderr.log.gz",
+      "original_path": "native-smoke-pmfs-02/stderr.log",
+      "bytes": 20,
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "decoded_bytes": 0,
+      "decoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-smoke-pmfs-02/resource-outcome.json.gz",
+      "original_path": "native-smoke-pmfs-02/resource-outcome.json",
+      "bytes": 317,
+      "sha256": "595f798cdfb0d23c9ddb3eb78305538077fb0712ae95d7800c6beeeccf201e09",
+      "decoded_bytes": 552,
+      "decoded_sha256": "883cbbb47176a888d3eeebc4474f21f9a603acd54eabc94e7cd400ae3944d09f"
+    },
+    {
+      "path": "native-smoke-pmfs-02/run-receipt.json.gz",
+      "original_path": "native-smoke-pmfs-02/run-receipt.json",
+      "bytes": 298,
+      "sha256": "e2827df59c5b3716e3b5b383a84260484c3c18966e9d301baa251ecf832b8b6b",
+      "decoded_bytes": 417,
+      "decoded_sha256": "3252f2198a60aadb9c93ba252f1504d83ee1b1b716363126adb82334b2412005"
+    },
+    {
+      "path": "native-application-pmfs/registration.json.gz",
+      "original_path": "native-application-pmfs/registration.json",
+      "bytes": 293,
+      "sha256": "9230c8f01abf2a71bd7b7eff5aeb036ba2cd4e5dc846c88b26a84dfae57f65a1",
+      "decoded_bytes": 461,
+      "decoded_sha256": "9677f4f5167ec70afd16a327ea07952d90465650d9bda9d678925fb875f97a47"
+    },
+    {
+      "path": "native-application-pmfs/stdout.log.gz",
+      "original_path": "native-application-pmfs/stdout.log",
+      "bytes": 171,
+      "sha256": "12344aff98eacaa8788e9385bba4576c1dd4c65291260197fbc0a66a4725173d",
+      "decoded_bytes": 199,
+      "decoded_sha256": "b5fdd717813aff3e423df6598f33e615f21347c72b35d31a6e546f0e028249b6"
+    },
+    {
+      "path": "native-application-pmfs/stderr.log.gz",
+      "original_path": "native-application-pmfs/stderr.log",
+      "bytes": 60,
+      "sha256": "78da3580477fa1d70f1ea7502045f5fac2685e4fc512ed243caaf0dede9d58ed",
+      "decoded_bytes": 53,
+      "decoded_sha256": "469efd5cc9ca7d6812a396e117f2f2912fcf134c5732846bee29aad17c877dea"
+    },
+    {
+      "path": "native-application-pmfs/resource-outcome.json.gz",
+      "original_path": "native-application-pmfs/resource-outcome.json",
+      "bytes": 316,
+      "sha256": "dbea7d871209c9c402ab8806feea36371f40b85e2bd49d3eb314da772fd2010e",
+      "decoded_bytes": 554,
+      "decoded_sha256": "8926f936e536f003e7df5844d9851e618c038e8b289a633a30e6591b02a2e355"
+    },
+    {
+      "path": "native-application-pmfs/run-receipt.json.gz",
+      "original_path": "native-application-pmfs/run-receipt.json",
+      "bytes": 308,
+      "sha256": "c5937b39983017ed995f2efa7875fea2152d83c60a86217d86f3dcac0680d663",
+      "decoded_bytes": 519,
+      "decoded_sha256": "3b076e9572c406ea90ef3f63943fdc628bd8a2c3dcfc99ac1d4a8ec63b00e8a6"
+    },
+    {
+      "path": "sdk-normal-02/registration.json.gz",
+      "original_path": "sdk-normal-02/registration.json",
+      "bytes": 295,
+      "sha256": "79f7715eae787a636d8fbae982f6d3b7dd196a6aca30c289232dc73f6cc0e6f9",
+      "decoded_bytes": 461,
+      "decoded_sha256": "55508a9bcce2ab78964a9375145607a59cc20fafd191eb8c1f96fff582e62868"
+    },
+    {
+      "path": "sdk-normal-02/stdout.log.gz",
+      "original_path": "sdk-normal-02/stdout.log",
+      "bytes": 137,
+      "sha256": "abbb588370d2f473d03d1404e5edb4372faf0a170102db9c30e037066490d6ed",
+      "decoded_bytes": 149,
+      "decoded_sha256": "cc422bc9b7a6f2b2c109fcd912f9d81637a930c1458fa349726e7ec9a47ae541"
+    },
+    {
+      "path": "sdk-normal-02/stderr.log.gz",
+      "original_path": "sdk-normal-02/stderr.log",
+      "bytes": 20,
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "decoded_bytes": 0,
+      "decoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sdk-normal-02/resource-outcome.json.gz",
+      "original_path": "sdk-normal-02/resource-outcome.json",
+      "bytes": 316,
+      "sha256": "c8ac9d8a0c12c90c26b436cc8b83c62caa3395941b27824b7ea6e7e9b7d76c85",
+      "decoded_bytes": 553,
+      "decoded_sha256": "9ab2190a855da17175eaf64395c56149990a4106bc3b25de885a4a3191a549a1"
+    },
+    {
+      "path": "programs/969a36a9e725c0f43f963543e9993f2be3a9d5c3371bcb8ee1531c811152a5ca.py.gz",
+      "original_path": "programs/969a36a9e725c0f43f963543e9993f2be3a9d5c3371bcb8ee1531c811152a5ca.py",
+      "bytes": 2130,
+      "sha256": "fda9f607219d60c66a39bc80099277a559db07797a19d606238fcbbfde2cd4b1",
+      "decoded_bytes": 5398,
+      "decoded_sha256": "969a36a9e725c0f43f963543e9993f2be3a9d5c3371bcb8ee1531c811152a5ca"
+    },
+    {
+      "path": "sdk-normal-02/run-receipt.json.gz",
+      "original_path": "sdk-normal-02/run-receipt.json",
+      "bytes": 357,
+      "sha256": "5415b8aaa9c026d92aed94cb3b14c709984c1c4d3b1bc5d48bfeabc119533d01",
+      "decoded_bytes": 518,
+      "decoded_sha256": "d3c26624f1f763b5883d0322c6b0e119af5f4863add1a7e2b5b443917f0ca8f2"
+    },
+    {
+      "path": "sdk-normal-02/support-launcher.py.gz",
+      "original_path": "sdk-normal-02/support-launcher.py",
+      "bytes": 1259,
+      "sha256": "5e28bc37bc62519d19ee25c9923b2671d4c81b4be59bb2b0bebd3239d27d78f3",
+      "decoded_bytes": 2555,
+      "decoded_sha256": "74e70aa54fcc80014691746c5e05fd4b56d2f75fe03c038601a3d330cdf4b769"
+    },
+    {
+      "path": "sdk-normal-02/support-receipt.json.gz",
+      "original_path": "sdk-normal-02/support-receipt.json",
+      "bytes": 42142,
+      "sha256": "1330fe6defe3158e90c824a4d854e4089e1329730199101756372969472ca593",
+      "decoded_bytes": 218363,
+      "decoded_sha256": "3c819eaafbf99d588599dcf60346ba682acb899137ba9de4ba5124dd867ee171"
+    },
+    {
+      "path": "sdk-normal-02/source-before.json.gz",
+      "original_path": "sdk-normal-02/source-before.json",
+      "bytes": 160940,
+      "sha256": "8b5ba512fb9355f61a3b9fdda1beeea262e751ac1288e97ec7fd50ec2850fb1b",
+      "decoded_bytes": 437746,
+      "decoded_sha256": "92b3b27393e834cb69f18022fcf34494d6efd0052162ff081ec734898c7873ef"
+    },
+    {
+      "path": "sdk-pmfs-02/registration.json.gz",
+      "original_path": "sdk-pmfs-02/registration.json",
+      "bytes": 295,
+      "sha256": "34dc95751004139efcc5dbc43ed70b38a270e35aa1633cebab530dad9a5022de",
+      "decoded_bytes": 461,
+      "decoded_sha256": "22424dff6cc5dd5656a7e051120676e1fcdfa03eb06cc55010a3054db3c162fe"
+    },
+    {
+      "path": "sdk-pmfs-02/stdout.log.gz",
+      "original_path": "sdk-pmfs-02/stdout.log",
+      "bytes": 137,
+      "sha256": "dd4a000339bc9b84ded673293a759fc93dafdfe713f17ef22ad135c1f288a6bb",
+      "decoded_bytes": 149,
+      "decoded_sha256": "13d8049bfa0c881487fe152e9ccb952ef0a5e7443d371bdd791736855613ba91"
+    },
+    {
+      "path": "sdk-pmfs-02/stderr.log.gz",
+      "original_path": "sdk-pmfs-02/stderr.log",
+      "bytes": 20,
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "decoded_bytes": 0,
+      "decoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sdk-pmfs-02/resource-outcome.json.gz",
+      "original_path": "sdk-pmfs-02/resource-outcome.json",
+      "bytes": 317,
+      "sha256": "1139b944fe516c8606a32af06adc1d625c62e43c7a393b52cc1c1fbd6b87e4e5",
+      "decoded_bytes": 554,
+      "decoded_sha256": "3c20dbddf0a0a64002a5953faea10aeb8e0b6b380b3e8988f71845afe3bb24c8"
+    },
+    {
+      "path": "sdk-pmfs-02/run-receipt.json.gz",
+      "original_path": "sdk-pmfs-02/run-receipt.json",
+      "bytes": 356,
+      "sha256": "2e77c684f0fd1e3754e6618c0b2c6598e8456e423b6e38fcb6fe1b3c10eb809e",
+      "decoded_bytes": 516,
+      "decoded_sha256": "d0319ea9f20d7789bdf5c3289ac06383c6f318944217b055609113b54cadc029"
+    },
+    {
+      "path": "sdk-pmfs-02/support-launcher.py.gz",
+      "original_path": "sdk-pmfs-02/support-launcher.py",
+      "bytes": 1259,
+      "sha256": "5e28bc37bc62519d19ee25c9923b2671d4c81b4be59bb2b0bebd3239d27d78f3",
+      "decoded_bytes": 2555,
+      "decoded_sha256": "74e70aa54fcc80014691746c5e05fd4b56d2f75fe03c038601a3d330cdf4b769"
+    },
+    {
+      "path": "sdk-pmfs-02/support-receipt.json.gz",
+      "original_path": "sdk-pmfs-02/support-receipt.json",
+      "bytes": 42141,
+      "sha256": "2077b076f7852fea5140670e193165e42ba89dbb92ae822922d89277d3fbe1f1",
+      "decoded_bytes": 218363,
+      "decoded_sha256": "67af5d2ff2783589f70544fc36e1151e8483ee36fb65670516b15dfba6d9adcf"
+    },
+    {
+      "path": "sdk-pmfs-02/source-before.json.gz",
+      "original_path": "sdk-pmfs-02/source-before.json",
+      "bytes": 160940,
+      "sha256": "8b5ba512fb9355f61a3b9fdda1beeea262e751ac1288e97ec7fd50ec2850fb1b",
+      "decoded_bytes": 437746,
+      "decoded_sha256": "92b3b27393e834cb69f18022fcf34494d6efd0052162ff081ec734898c7873ef"
+    },
+    {
+      "path": "cold-reader/registration.json.gz",
+      "original_path": "cold-reader/registration.json",
+      "bytes": 297,
+      "sha256": "03b6f4a98ece23a70fdeefcfbf81403944c4a318b55654084c59a81a155fee10",
+      "decoded_bytes": 461,
+      "decoded_sha256": "262dec551c298fd848d4b4cc58f1eb022076ffa76f04eb6d61c4fe37d2e376dd"
+    },
+    {
+      "path": "cold-reader/stdout.log.gz",
+      "original_path": "cold-reader/stdout.log",
+      "bytes": 113,
+      "sha256": "dd700c36da3e69e0c1d7bc5f2180f795df679db3aafc31ab401ada6d941d4420",
+      "decoded_bytes": 108,
+      "decoded_sha256": "5dee9b27ef26cbde0ed8c9807a148e37f0fe341490a1fd11772330fd198dfe21"
+    },
+    {
+      "path": "cold-reader/stderr.log.gz",
+      "original_path": "cold-reader/stderr.log",
+      "bytes": 20,
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "decoded_bytes": 0,
+      "decoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cold-reader/resource-outcome.json.gz",
+      "original_path": "cold-reader/resource-outcome.json",
+      "bytes": 315,
+      "sha256": "f33e8ae1e1ea716196128e3a3df8870edf428137b9fe48eac248e9ee428b56f8",
+      "decoded_bytes": 552,
+      "decoded_sha256": "c21a62c48ad24b73c7c0264e41da68e6f1edb711f6e8b240a34f245a0dbb3ee9"
+    },
+    {
+      "path": "cold-reader/run-receipt.json.gz",
+      "original_path": "cold-reader/run-receipt.json",
+      "bytes": 296,
+      "sha256": "fae305307b8e69d4f1a7b15d42d3f729637d4e9bf53e11f598a2fa6c1c9b4a4c",
+      "decoded_bytes": 403,
+      "decoded_sha256": "bf0d91dda2f5a517fbdb9b7328a8449027f7ccf696768ebd08262b85291fac92"
+    },
+    {
+      "path": "cold-reader/receipt.json.gz",
+      "original_path": "cold-reader/receipt.json",
+      "bytes": 636,
+      "sha256": "7a0b48f939443b9a213e143509d741835eed05d556a1388e4f1ed44048e61561",
+      "decoded_bytes": 4052,
+      "decoded_sha256": "1de59c1f90afc17d6c96388579b673ed23a4776113b5f4e0fc5bb6a8e5af169f"
+    },
+    {
+      "path": "literal-examples/registration.json.gz",
+      "original_path": "literal-examples/registration.json",
+      "bytes": 295,
+      "sha256": "b6a68c2d55ec43d19335df433dfd8fd193dad9a9c430a653ae5afa251462c959",
+      "decoded_bytes": 461,
+      "decoded_sha256": "f34c18c70ebc9199ab884a48c4306ceedcca25f46b3d5b132bc5a69d647c91fe"
+    },
+    {
+      "path": "literal-examples/stdout.log.gz",
+      "original_path": "literal-examples/stdout.log",
+      "bytes": 183,
+      "sha256": "15152022cad64d48f6e572378e2cbd3e302e5e7c9e53c00f00c5075e63fb195e",
+      "decoded_bytes": 688,
+      "decoded_sha256": "631be3e5e750c40c002ff25598c8d65b3538d3da80a01f3397a47069a0b3d9cb"
+    },
+    {
+      "path": "literal-examples/stderr.log.gz",
+      "original_path": "literal-examples/stderr.log",
+      "bytes": 20,
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "decoded_bytes": 0,
+      "decoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "literal-examples/resource-outcome.json.gz",
+      "original_path": "literal-examples/resource-outcome.json",
+      "bytes": 317,
+      "sha256": "478deaede2d5d5ffea076941127f36351888217908b7240fe7db3cff7743598d",
+      "decoded_bytes": 551,
+      "decoded_sha256": "2097074f40fb9799be5cd567c1c3fdd199a49b95be1c53858f1693b4f6507946"
+    },
+    {
+      "path": "literal-examples/run-receipt.json.gz",
+      "original_path": "literal-examples/run-receipt.json",
+      "bytes": 302,
+      "sha256": "cfcab151118c65a005b5700638a3f60b38c2e576432119c9371836886ece64b1",
+      "decoded_bytes": 407,
+      "decoded_sha256": "bbd7326cd9776e6c3e1cd0892f30764431defa362400c236528888a5f192dbc9"
+    },
+    {
+      "path": "literal-examples/receipt.json.gz",
+      "original_path": "literal-examples/receipt.json",
+      "bytes": 237,
+      "sha256": "71a565324697de3eebd1c0f85ce0f4fa372b5604647f6e546dc5ff69c0dcf499",
+      "decoded_bytes": 331,
+      "decoded_sha256": "6e2a2e11f14df1f14c7adffae39f91873e2a02bbdc846dc6b9edefa80974d3a8"
+    }
+  ]
+}

@@ -1,5 +1,14 @@
 # New-machine development handoff
 
+## Footprint-to-BindingSite qualification — 2026-11-23
+
+Development resumed in `MolI_dev@3.14`. The experimental footprint-to-Site
+workflow passes the pending local checks: 447 native application cases with
+pm/fs, 63 SDK-staged cases per unit policy, 18 cold reads, and both public
+example snippets under both policies. See the [current checkpoint](checkpoints/2026-11-23_footprint_site.md)
+for the current binary, isolated quantity backend and validation evidence.
+Both implementation plans retain their independent owner and adoption gates.
+
 ## Old checkout retired — 2026-11-20
 
 The maintainer has authorized and completed removal of `~/repos@uibcdf/bindingmt`.
@@ -8,7 +17,7 @@ earlier retain-old-source directions. Required data and referenced Git history
 remain here; `MolI_dev@3.14` continues to work. Development remains paused and
 GitHub remains prohibited. Historical receipts keep their original paths.
 
-## Current work state: maintainer pause — 2026-11-20
+## Historical maintainer pause — 2026-11-20
 
 **Development is paused.** Begin with the [current pause checkpoint](checkpoints/2026-11-20_pause.md)
 and its four-point closeout ledger. The Forgejo recovery and current

@@ -2,13 +2,13 @@
 
 Owner: [BindingMT #112](https://github.com/uibcdf/bindingmt/issues/112).
 Recorded and reviewed: 2026-11-12. Work-plan revision **4**.
-Status: **paused by the maintainer after Forgejo recovery; delivered profiles retained; final footprint-to-Site and broader owner/consumer qualification incomplete**.
+Status: **resumed in Forgejo. Local footprint-to-Site 0.5 qualification complete. Owner and consumer profiles remain open.**
 
-The [2026-11-20 pause checkpoint](checkpoints/2026-11-20_pause.md) now controls
-execution. The maintainer requests a pause after verified migration/cleanup
-and Forgejo publication. Preserve the original source/evidence and complete
-pending receiving only after explicit resumption. Use `MolI_dev@3.14` then;
-GitHub remains prohibited. Historical next actions below do not lift the pause.
+The [23 November validation checkpoint](checkpoints/2026-11-23_footprint_site.md)
+records source and SDK tests, cold reads and example execution. The first
+available finite owner case is the next increment. The earlier pause receipts
+retain their observed sources and dates.
+
 
 This plan turns the [reviewed second design](binding_interface_design.md) into
 bounded, independently useful implementation and receiving increments. It is
@@ -1381,6 +1381,10 @@ new scientific profiles; #195 coordinates their exercised shared agreements.
 This plan triggers no manual remote CI, tag or release.
 
 ## 17. Next actionable checkpoint
+
+The [footprint-to-Site bridge](checkpoints/2026-11-23_footprint_site.md) has completed
+its pending local checks, including both unit policies. The interface owner
+and consumer items below retain their separate acceptance criteria.
 
 The [copyable Site-to-interface walkthrough](../examples/site_interface/README.md)
 is delivered under [#118](archive/site_interface_walkthrough.md), using the

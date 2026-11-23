@@ -1,5 +1,5 @@
 ---
-summary: Preserve recovered source and incomplete final qualification during the maintainer pause after Forgejo recovery and cache cleanup.
+summary: Local footprint-to-Site 0.5 qualification complete in the Forgejo workspace; independent owner and consumer receiving pending.
 issue: uibcdf/bindingmt#112
 status: active
 opened: 2026-11-12
@@ -14,7 +14,14 @@ supersedes: []
 
 # Binding-interface characterization: reviewed design and implementation plan
 
-## Current execution state — maintainer pause, 2026-11-20
+## 23 November qualification
+
+The [current checkpoint](../checkpoints/2026-11-23_footprint_site.md) records passing
+applications under pm/fs, SDK selections under both policies, cold reads and
+literal examples. This completes the bounded local footprint-to-Site
+qualification. The plan's owner-specific and downstream receiving stays open.
+
+## Historical execution state — maintainer pause, 2026-11-20
 
 The [current pause checkpoint](../checkpoints/2026-11-20_pause.md) supersedes
 previous execution directions. Recovery/custody and the reviewed cache cleanup

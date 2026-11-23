@@ -1,12 +1,13 @@
 # Explicit contact-footprint interpretation as a BindingSite
 
 Owners: BindingMT #111 and #112. Admission: 2026-11-15, before implementation.
-Status: **development source preserved; final qualification paused by the maintainer**.
+Status: **local source and SDK qualification complete in MolI_dev@3.14**.
 
-The [20 November pause checkpoint](checkpoints/2026-11-20_pause.md) controls
-current execution. Recovery through Forgejo is complete; final scientific
-receiving remains pending in `MolI_dev@3.14`. Preserve all original observations
-and resume only on explicit maintainer instruction. GitHub remains prohibited.
+The [23 November validation checkpoint](checkpoints/2026-11-23_footprint_site.md) records
+447 pm/fs application passes, 63 SDK-staged cases under each policy, 18 cold
+reads and both literal examples under both policies. The historical section
+below retains its original source, binary, outcomes and limits. Independent
+owner, installed-package and public receiving keep their own evidence.
 
 ## Accepted workflow and boundaries
 

@@ -1,10 +1,8 @@
 # From observed contacts to an explicit site hypothesis
 
-**Draft for the recovered development increment.** Final qualification remains
-incomplete. Both literal snippets below are prepared but **not yet executed**;
-original source-test passes are separate evidence. See the
-[continuity checkpoint](../../devguide/checkpoints/2026-11-19_forgejo_continuity.md)
-for current Forgejo work and the new workspace. GitHub access remains prohibited.
+Both Python snippets passed with Pint under nm/ps and pm/fs in
+`MolI_dev@3.14`. This workflow uses the experimental Site 0.5 format.
+[Validation checkpoint](../../devguide/checkpoints/2026-11-23_footprint_site.md)
 
 A contact footprint records atoms observed under a particular criterion. You can
 explicitly interpret those atoms as a new candidate binding region while retaining

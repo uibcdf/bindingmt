@@ -20,10 +20,9 @@ do not override the chosen frame. [Exact correction and scope](archive/interface
 
 ## Choose an operation
 
-The footprint-to-Site 0.5 row describes a recovered **development implementation**
-whose final receiving remains incomplete. Other rows retain their separate
-delivery evidence. The [continuity checkpoint](checkpoints/2026-11-19_forgejo_continuity.md)
-controls current Forgejo work in `MolI_dev@3.14`; GitHub access remains prohibited.
+The experimental footprint-to-Site 0.5 route has completed its local
+application, staged SDK, cold-reader and example checks in `MolI_dev@3.14`.
+See the [validation checkpoint](checkpoints/2026-11-23_footprint_site.md) for the evidence and scope.
 
 | Need | Public route | Work performed |
 | --- | --- | --- |
@@ -106,8 +105,8 @@ hypothesis. It retains the complete original footprint as required
 interpretation; source chemical-state transport and binding support remain
 unknown. Reading/interpreting performs no molecular lookup. Its
 [finite contract](binding_site_footprint_interpretation.md) distinguishes the
-passing source controls from final SDK/application/reader/example checks still
-pending at the pause. Earlier Site profiles remain unchanged.
+historical source controls from the later application, SDK, reader and
+example checks. Earlier Site profiles remain unchanged.
 
 The [first site profile](binding_site_data_core.md) delivers
 `BindingSite.from_residues(source=..., address_space="author_residue", residues=...)`
