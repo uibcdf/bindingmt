@@ -1,0 +1,163 @@
+# Related historical owner records
+
+## topomt/issues/199#issuecomment-6890512588
+
+Published text with readback. [Original record](https://github.com/uibcdf/topomt/issues/199#issuecomment-6890512588)
+
+The executed readiness account is now published at BindingMT [fc4e8d9](https://github.com/uibcdf/bindingmt/commit/fc4e8d9d6af531e959f5aa541211dbf14276da06) (`[skip ci]`): [full public-reader profile, quantities/context controls, exact sources and limits](https://github.com/uibcdf/bindingmt/blob/fc4e8d9d6af531e959f5aa541211dbf14276da06/devguide/binding_site_topomt_receiving.md#executed-public-reader-readiness--2026-11-15).
+
+Four successful public source-bound recoveries and two expected contradictory-context refusals pass across nm/ps and pm/fs. The complete final process additionally binds actual development import origins and mapped MolSysMT native SHA-256 `2dbcf13d148cb3ae13a5908707fcdd61c75a2de5027e50c566ce07de81bdb038`. Peak RSS is below 310 MiB with no resource interruption. Final reader source is published TopoMT `c83ab219c205a89a74ef8a8b6778fb10a89a371f`; its runtime package bytes match the earlier c972b13d inspection, and the generated-version edit is preserved. Every final before/after snapshot agrees.
+
+This receives public-reader readiness, without implementing the BindingMT adapter or claiming T0/T1/shared/consumer acceptance. Historical absent attribution remains absent. The four finite owner dispositions in the issue body are still requested; no new original engine execution is needed. Private exact programs/source/resource/origin/replay/publication receipts retain BindingMT #50 custody, review 2026-11-22.
+
+---
+
+## topomt/issues/199
+
+Published text with readback. [Original record](https://github.com/uibcdf/topomt/issues/199)
+
+BindingMT is continuing the accepted BindingSite work in [bindingmt#111](https://github.com/uibcdf/bindingmt/issues/111), following [TopoMT's reviewed saved-record offer](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6814170065).
+
+**Please give a finite owner disposition on one exact saved source/bundle and the first supported consumer view/application.** This is an input/profile agreement, not a reported numerical defect, a request for a new detector/kernel, or a new preparation/provider execution.
+
+[Detailed candidate, byte identities and planned T0/T1 controls](https://github.com/uibcdf/bindingmt/blob/8ebca138486f374d6530431c0486ef4f7c36039c/devguide/binding_site_topomt_receiving.md); [consumer implementation plan](https://github.com/uibcdf/bindingmt/blob/8ebca138486f374d6530431c0486ef4f7c36039c/devguide/binding_site_implementation_plan.md#10-t-one-complete-saved-topomt-receiving-workflow).
+
+## Exact proposed input
+
+TopoMT source inspected: `c972b13d91d19ac763f1f0ce0ae75ebf3712ae0b`.
+
+Reuse your [committed Pocketeer evidence archive](https://github.com/uibcdf/topomt/blob/c972b13d91d19ac763f1f0ce0ae75ebf3712ae0b/devguide/pocketeer/evidence/pocketeer_saved_output_public_receptor_20261106.zip), also selected by `tests/test_saved_provider_workflows.py::_archived_pocketeer`.
+
+- Outer SHA-256: `a795eb8778f861ddff39e1cfc86284b87c6c819b1b53b788ffb33865a413f1cb`.
+- `structural-control/source.h5msm`: `6312e2b0b3c25f08df22302f380c4cd52dfdf98a8becb3d2796515b91e2d0ca8`.
+- `structural-control/original.zip`: `3b926b3f780ced981b1e5b17d060aa65b9b292b2ac9063837dbc9092123df042`.
+- Original run: `22ee8bc47f7e6a64a6193955dd92c93b981fe3aecc34714a9d4f8cc589d24e82`.
+- Full source: 745 atoms/two structures; saved frame 1/reference state 0. Preserve the reversed 744-atom request, sorted source selection and 638-entry filtered provider axis as distinct original facts. Preserve distribution_version 0.4.0 and the separate saved version 0.3.0.
+
+## Executed client readiness, without an adapter
+
+The public `topomt.load_provider_output(bundle, molecular_system=full_source)` and public save/recover route succeed under nm/ps and pm/fs on the current development composition. No original engine import, process launch or network call is permitted during selected recovery. Original run/record identity, rich fields, quantity/geometry values and source bytes are preserved. Physical floating replay uses 8 binary64 epsilons relative, zero absolute tolerance; artifacts/metadata/run identity remain exact.
+
+The first recovered record is `pocketeer:0`, kind `pocket`, role `pocket_residue_atoms`, with **84 source members**. Its distinct public geometries contain 84 member points, **32 sphere-defining lining points**, and **44 alpha spheres**. The second record is `pocketeer:1` with 109 members. We will not relabel full residue membership as lining, infer a closed volume, or treat a box as the original provider support.
+
+Changing selected detector-input atom 45, outside the first record's exported membership, causes the public reader to reject the contradictory source under both policies. Original source and saved bytes remain unchanged. This is readiness evidence, not owner admission or a current-finding guarantee from a member excerpt.
+
+Historical `output.attribution` is **None** in this exact archive. We preserve that absence and invent no original bibliography or new execution credit.
+
+Actual executed reader source: TopoMT `c83ab219c205a89a74ef8a8b6778fb10a89a371f`; its runtime package bytes match the earlier c972b13d inspection. The final cell has matching before/after source snapshots. Actual composition: MolSysMT `6deb0200cd7e384128eded46caaf751a57e65bc6`, unchanged native SHA-256 `2dbcf13d148cb3ae13a5908707fcdd61c75a2de5027e50c566ce07de81bdb038`; existing support providers remain pinned as in BindingMT's linked receiving. TopoMT's tracked generated-version edit is preserved. No source update by BindingMT, installation, build or native replacement occurs. The serial CPU6/nice10/one-worker final probe peaks below 310 MiB, with monitored 13 GiB reserve and no resource interruption. The consumer checkpoint will publish the exact readiness account; raw receipts remain under BindingMT #50 custody.
+
+## Requested owner decisions and completion
+
+1. Confirm this exact pair and supported current reader source, or supply an appropriate replacement with published paths/hashes.
+2. Confirm the public record/role/source-index interpretation above and the scope of source-context verification/caller preconditions.
+3. Confirm an explicit first **fixed-member enclosure** of `pocketeer:0.atom_indices`, with declared padding and `assurance_scope="placed_geometry"`. It encloses those 84 molecular positions, without claiming complete sphere/pocket support or current finding applicability. Agree another view if needed before the adapter is implemented.
+4. Confirm preservation of original measurements/definitions, geometry availability and historical absent attribution for this first case. If positive bibliography preservation needs an attributed case, provide covering saved evidence; do not require a new original run merely to populate provenance.
+
+An explicit accepted/unsupported/deferred disposition for each item, with an exact input/reader reference, completes this finite request. BindingMT owns T0 adapter implementation and T1 public workflow/readback afterward; actual shared/consumer adoption retains separate evidence. Native DFND, PISA/BindingInterface, PharmacophoreMT handoffs, general provider fidelity, installed/platform/final-pair gates and release/publication stay outside this issue.
+
+
+---
+
+## pharmacophoremt/issues/226
+
+Published text with readback. [Original record](https://github.com/uibcdf/pharmacophoremt/issues/226)
+
+BindingMT is continuing Case H of [bindingmt#111](https://github.com/uibcdf/bindingmt/issues/111), following [PharmacophoreMT's reviewed offer](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6814401915).
+
+**Please supply or identify one small owner-supported region-to-receptor-pharmacophore case, with exact published files, expected outcomes and the recognition policy.** The [reviewed H work order](https://github.com/uibcdf/bindingmt/blob/36d88d35111054e9344c23beefae433bfd0cc34d/devguide/binding_site_implementation_plan.md#11-h-one-bounded-native-pharmacophoremt-receiving-workflow) and [worked design](https://github.com/uibcdf/bindingmt/blob/36d88d35111054e9344c23beefae433bfd0cc34d/devguide/binding_site_review.md#5-case-h-direct-native-pharmacophore-handoff-and-saved-association) give the original acceptance scope. The worked design contains proposed calls; it is not a claim that the complete H adapter/association profile already exists.
+
+BindingMT now delivers native membership declarations, MolSysMT-backed region projection and source/local structure/state maps. Its bounded projection is distinct from a search box. The supplied case should exercise:
+
+`saved prepared MolSys → selected BindingSite membership → explicit recognition context → native feature capture → explicitly retained receptor projections → native H save/read → saved S0/H/S1 association`.
+
+## Requested finite input and policy
+
+1. **Source and region.** An immutable native MolSys/H5MSM file, producer/reader commits and SHA-256, source atom/group axes, one selected structure and its known chemical state. Give the regional membership/role separately. Stay within the current whole-source capture limits (256 atoms, 64 features, 2 MiB sealed observation), or explicitly identify any changed owner-qualified profile. Selecting fewer atoms must not bypass the source limit.
+2. **Boundary-crossing recognition.** Include a complete chemical participant intersected only partly by the regional membership. Declare the owner-supported expansion, omission or refusal policy; chemical recognition and hydrogen/charge/state requirements remain owner-controlled. Supply exact recognition selections, requested feature families, retained feature/projection specifications and unit-bearing choices. Expanded recognition must not silently expand the original binding claim or turn every regional feature into an essential site.
+3. **Independent expected results.** State expected source/local membership, feature/selected-projection identities, positive versus evaluated-empty/uncovered/unsupported outcomes and relevant source/state/map refusals. Provide or identify a public MolSysMT nonidentity-map control and its expected transport, or explicitly defer that part. Known-empty membership and unavailable mapping must remain distinct.
+4. **Persistence and native semantics.** Name the supported native capture/inventory/hypothesis save/read routes and their limits. Preserve original attribution, parameters, quantities, directions/tolerances, omissions and enumeration limits. Separate owner-native essential-zero-weight and exclusion-veto fixtures may be reused if appropriate; do not imply new receptor-constructor options. Missing native artifacts should leave an unresolved reference, with no recognition or automatic fetching on BindingSite read.
+
+The four-ion **observed-participant** H0/H1 package for BindingInterface is valuable separate evidence. It does not by itself settle this **regional receptor/complementary-projection** workflow. Existing fixtures and saved outputs may be reused with an explicit owner disposition; no new scientific campaign is requested.
+
+Please mark each item **supplied / unsupported / deferred**, with exact references and a revisit condition for deferral. BindingMT owns its selected association representation and actual client receiving after the input/policy is agreed. A data-only S0/H/S1 association, native artifact decoding, source applicability and actual consumer adoption retain distinct evidence.
+
+PyUnitWizard #156 and PharmacophoreMT #202 keep their separately reported charge/unyt and angle-policy scopes. An initial qualified Pint route need not wait for unrelated backend work, but should retain the exact complete unit policy and all unsupported branches. No registry repair, alternative matcher or molecular fallback is proposed.
+
+This is a finite owner handoff, not a general shared-schema freeze or an assertion of a provider numerical defect. General molecular operations/maps remain MolSysMT-owned, chemical recognition and pharmacophoric semantics remain PharmacophoreMT-owned, and binding-domain interpretation/association remain BindingMT-owned.
+
+
+---
+
+## peptidemt/issues/60#issuecomment-6897985228
+
+Published text with readback. [Original record](https://github.com/uibcdf/peptidemt/issues/60#issuecomment-6897985228)
+
+A finite clarification for the **BindingSite P** branch of [bindingmt#111](https://github.com/uibcdf/bindingmt/issues/111), alongside this issue's existing BindingInterface P1/P2/P3 requests:
+
+Please identify one small owner-supported **supplied-site / independently constructed absent-site** pair and the actual public request/export seam. [The reviewed P work order](https://github.com/uibcdf/bindingmt/blob/36d88d35111054e9344c23beefae433bfd0cc34d/devguide/binding_site_implementation_plan.md#12-p-supplied-site-and-independent-absent-site-consumer-controls) retains PeptideMT's authority over permitted information; BindingMT should not choose that scientific policy.
+
+For each request, please specify:
+
+1. Exact source/structure/state, independently admitted primary molecular inputs and any supplied regional prior; source/index maps and expected effective membership or geometry.
+2. Permitted versus prohibited information origins: primary input, supplied prior, candidate-derived observations and evaluation-only reference. Keep the reference and preceding supplied-site request available while constructing the absent-site request independently.
+3. The real public export/library/service call and inspectable effective arguments/files, with expected requested → resolved → exported/submitted observations and refusals. An absent-site flag alone does not establish that localization cues stayed out of the payload.
+4. Any independent global-domain policy required by the absent-site protocol, and which execution/enforcement properties remain unassessed. A fixed input listing does not prove internal scientific influence.
+
+Please supply published input/expected-output references and hashes, or mark this finite case **unsupported/deferred** with its owner/revisit condition. Existing small synthetic/saved cases may be reused; no new prediction/docking campaign or target-specific scientific settings are requested.
+
+BindingMT's native membership/region and bounded search-box profiles are now implemented, with original/local frame/state checks. The consumer pair and actual export receiving remain pending. This request does not turn the earlier Interface P1/P2/P3 offer or BindingMT's software controls into PeptideMT adoption; they keep their separate acceptance. General molecular maps remain MolSysMT-owned.
+
+
+---
+
+## peptidemt/issues/60
+
+Capture. [Original record](https://github.com/uibcdf/peptidemt/issues/60)
+
+BindingMT is continuing the accepted P branch of [BindingMT #112](https://github.com/uibcdf/bindingmt/issues/112), following [PeptideMT's P1/P2/P3 offer](https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6838743888). Native contacts/footprints, SASA/burial, ionic H0/H1 and H-R2 source workflows are implemented; [JSON ordering #114](https://github.com/uibcdf/bindingmt/issues/114) is resolved.
+
+**Request:** publish a small owner-supported receiving package, with an immutable source link, exact file hashes and independently stated expected outcomes. Small synthetic/saved inputs suffice; no prediction, preparation/docking campaign or target-specific scientific configuration is requested.
+
+1. **P1 — original and derived contexts:** native MolSys/H5MSM records plus the existing public construction/export seam, original/derived identity, retained/removed/generated maps, moved-existing members, omissions/chemical representation and original confidence attribution. Identify dependent observations requiring reassessment and a separately scoped unaffected reference. Distinguish missing reevaluation from successful zero.
+2. **P2 — sequence/source/local correspondence:** a nonidentity extraction/capping/reordering example, owner-produced molecular maps, sequence-relative positions and original chain/residue addresses. Explicitly distinguish chemical role from generation history; a generated H on a core residue is not a cap, and a generated cap is not a new sequence position or deposited residue.
+3. **P3 — complete-system contribution views:** complete admitted chemistry/participants/occluders; explicit core/terminal atom/group subsets; independent sums where additive; selection, coverage, denominator and disjoint/overlap policy. Reporting must preserve the full calculation and keep a covalently attached cap in its participant.
+
+Please identify each case as supplied, unsupported or explicitly deferred with owner/revisit condition. Bind the native records, expected observations/refusals and actual public export/result calls. Positive/empty/unavailable outcomes and saved readback remain distinct. This is a finite client handoff, not a new shared schema.
+
+Current BindingMT boundaries: contact/surface maps require each selected atom to have an original source identity; full derivative-local identity can be declared separately, but generated members cannot be assigned invented parent indices. Sequence interpretation is not implemented by BindingMT. Current SASA/burial uses the selected A-union-B environment; an external occluder is not automatically retained. These are admission decisions to settle against the supplied case, not permission to crop chemistry or claim missing support.
+
+K/N permitted-input and comparison obligations remain separate and require the actual PeptideMT request/export seam; no fake payload will be treated as executed consumer adoption. Shared agreement stays under [MolSysSuite #195](https://github.com/uibcdf/molsyssuite/issues/195). BindingMT owns its implementation/qualification, MolSysMT molecular construction/maps and PeptideMT sequence semantics/consumer adoption.
+
+---
+
+## topomt/issues/198#issuecomment-6838949146
+
+Published text with readback. [Original record](https://github.com/uibcdf/topomt/issues/198#issuecomment-6838949146)
+
+**BindingMT consumer feedback: regional physicochemistry and complementary scope**
+
+We reviewed the [scoped proposal at `0400821`](https://github.com/uibcdf/topomt/blob/04008217e6a568213c05d037ebeb6d543ca24803/devguide/pending_proposals/topographic_physicochemistry.md) and support its scope and staged direction. Characterizing the chemistry presented by an identified pocket, wall, channel or supported interface is a useful standalone TopoMT capability, including before selecting a binding partner.
+
+The complementary responsibilities are clear:
+
+- **MolSysMT:** molecular chemistry, effective states, annotations/classifications, correspondence and reusable molecular tools.
+- **TopoMT:** regional observations, spatial distributions and reductions conditioned on its actual topographic supports.
+- **BindingMT:** characterization of a specified association, reusing qualified regional observations and adding binding-specific calculations, comparisons and interpretation.
+
+The scientific question, measured population and support define the context. Descriptor names do not assign exclusive ownership. Shared definitions should use reusable owner tools. Reusing an existing result additionally requires compatible inputs, parameters and applicability.
+
+**For the selected first consumer profile, we propose agreeing the following receiving requirements:**
+
+1. **Support and correspondence.** Preserve exact owner-result/support references, source occurrences and original/local atom, group and structure maps. Preserve owner ordering and every contributor; source-sorted derived membership keeps its local-index vector aligned. BindingMT references owner observations without creating an independently editable regional registry.
+2. **Scientific meaning.** Retain the effective state, classification/charge model or hydrophobicity scale, applicable radius/probe/environment policy, quantities, method/resource versions and requested/evaluated coverage. Atom-count, unique-residue and area-weighted descriptors keep their own populations, weights and denominators. Whole-atom SASA does not establish regional wall-facing area; residue-scale approximations do not establish atom-specific recognition.
+3. **Spatial detail and outcomes.** Preserve distributions when claimed: equal global fractions may describe different chemical layouts. Unrequested analysis, unknown chemistry, unavailable support, partial coverage, undefined normalization, unsupported capability, failure and a completed evaluated-empty result remain distinguishable. Preserve valid geometry when chemical annotation is unavailable.
+4. **Lifecycle and public data.** Public inspection, detached copy and save/read preserve quantities, coverage, provenance and original attribution without calculation or new originating-method credit on reading. Saved checks retain their original scope; a new use checks the facts required by its profile. Annotation-only changes leave the geometric classification intact when its dependencies are unchanged; atom/radius/probe/coordinate changes reassess affected geometry and uses.
+
+These are per-profile agreements, with irrelevant fields marked as such. They do not require every descriptor, region-facing area method or spatial-patch representation before a useful first mapped annotation slice. Exact public calls, fields and remaining caller preconditions should be closed through [MolSysSuite #195](https://github.com/uibcdf/molsyssuite/issues/195). Regional chemical annotations retain separate guarantees from native pharmacophoric models and affinity predictions; PharmacophoreMT keeps its native hypothesis and matching semantics.
+
+A useful first handoff would be **one agreed molecular source/structure/state, one supported regional observation, then BindingMT composition, inspection and independent public saved readback**, linking the original regional context to the binding question without retargeting it to a partner or occupied-complex context. Source/map identity, contribution preservation and the chosen positive/empty/unknown cases should be checked through actual public outputs. Authored map/annotation controls test reduction and correspondence; actual chemical receiving needs its separately admitted molecular evidence. Mixed chemical atoms within one residue and equal fractions with different spatial layouts are particularly useful controls when their descriptor profiles are selected.
+
+This clarification is already incorporated in our [fourth implementation-plan revision](https://github.com/uibcdf/bindingmt/blob/a3d84764672849cb9517802eb9640fa5860b7a02/devguide/binding_interface_implementation_plan.md), its [detailed review](https://github.com/uibcdf/bindingmt/blob/a3d84764672849cb9517802eb9640fa5860b7a02/devguide/binding_interface_plan_review.md), and the [published #112 contribution](https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6838157823).
+
+Our initial native contact and SASA/burial milestones remain independent of this optional integration. TopoMT's standalone regional analysis likewise requires no BindingMT dependency. This response records BindingMT's support and proposed consumer requirements; implementation, scientific receiving and shared adoption retain their own evidence.
+

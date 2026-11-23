@@ -1,0 +1,150 @@
+## Design and implementation work plan
+
+**Detailed work plan recorded before runtime changes:** [BindingSite implementation and work plan](https://github.com/uibcdf/bindingmt/blob/5694f55c98056cf017924fed4349f1006c686b1c/devguide/binding_site_implementation_plan.md). It records decisions, dependencies, owners, P0/B/C/T/H/P increments, exit criteria and execution/checkpoint discipline.
+
+**Maintained proposal — audited revision 2:** [Full design](https://github.com/uibcdf/bindingmt/blob/5694f55c98056cf017924fed4349f1006c686b1c/devguide/binding_site_design.md), [request-by-request audit and worked handoffs](https://github.com/uibcdf/bindingmt/blob/5694f55c98056cf017924fed4349f1006c686b1c/devguide/binding_site_review.md), [synthetic review specimens](https://github.com/uibcdf/bindingmt/blob/5694f55c98056cf017924fed4349f1006c686b1c/devguide/examples/binding_site_review/manifest.json).
+
+The three follow-up reviews are favorable at design level. P0 coordination is next; runtime implementation and executed consumer receiving remain pending. The public assurance mechanism is still a proposed profile decision, not a new callable or shared schema freeze.
+
+[Work-plan checkpoint and exact-source documentation verification](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6815202242). [Audited revision-2 delivery](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6813017207). Immutable comparison baselines: [first draft](https://github.com/uibcdf/bindingmt/blob/0ab5102e9221f42894a22dc27a0ee4570923d8d9/devguide/binding_site_design.md), [initial second draft](https://github.com/uibcdf/bindingmt/blob/54cfab985fd79c9e10922d412b068048412f1d0a/devguide/binding_site_design.md), [audited review baseline](https://github.com/uibcdf/bindingmt/blob/c299cd5cfacd737f785d65814da026f63bdbb777/devguide/binding_site_design.md).
+
+---
+
+## Request and resulting behavior
+
+Please **design and implement a provider-neutral binding-site catalogue and a reusable public BindingMT contract/API**, usable directly by researchers and by MolSysMT, TopoMT, PharmacophoreMT, PeptideMT and other consumers.
+
+A researcher should be able to declare a binding-region hypothesis using the information actually available—atoms, residues/groups, a sphere, a box or an owner-provided topographic representation—and inspect its molecular context, scientific definition, evidence and limitations. Consumers should exchange and apply these declarations without inventing incompatible meanings of “binding site” or silently turning membership into mandatory contacts.
+
+The investigator requests this owner implementation issue. **BindingMT should lead the binding-domain scientific specification and implementation; cross-component review and MolSysSuite agreement/adoption remain explicit deliverables.** The entry names and detailed API below are proposals for that review, not a frozen schema or a declaration that other components have already adopted it. Resolve consequential semantics before implementation, then deliver a small, useful public increment.
+
+## Existing context and related work
+
+- BindingMT's expanded binding domain was accepted under [#108](https://github.com/uibcdf/bindingmt/issues/108#issuecomment-6806848616). Repository renaming alone does not qualify new scientific capabilities or installed artifacts.
+- Existing [search-domain provenance #55](https://github.com/uibcdf/bindingmt/issues/55) and the published [`SearchDomain`/`BoxRegion` source](https://github.com/uibcdf/bindingmt/blob/877ee687e07ec02e00ea610f563d3634eaf58811/dockingmt/core/search_domain.py) already preserve selection-derived geometry. Reuse that behavior; a search domain is one application of site information.
+- [HADDOCK3 #109](https://github.com/uibcdf/bindingmt/issues/109) and [Boltz-2 #110](https://github.com/uibcdf/bindingmt/issues/110) are concrete future consumers. Their provider implementation/qualification remains separately owned work.
+- TopoMT [#59](https://github.com/uibcdf/topomt/issues/59) establishes its [accepted support/identity/classification/evaluation contract](https://github.com/uibcdf/topomt/blob/a26d0dfd5aa0bb5a5ddee1cff9a347be03e74120/devguide/topography_conceptual_contract.md). Reuse it rather than introduce competing geometry semantics. Contextual contact/occupancy work is already tracked in [TopoMT #62](https://github.com/uibcdf/topomt/issues/62); predicted-site provider receiving includes [#139](https://github.com/uibcdf/topomt/issues/139).
+- MolSysMT owns molecular identity, chemistry, selection, correspondence and general geometry/interactions; see its [interaction-analysis contract](https://github.com/uibcdf/molsysmt/blob/aee7aa65da56e896d1cb2d655bf73736f6453a43/devguide/interactions_api.md).
+- PharmacophoreMT's [`InteractionSite`](https://github.com/uibcdf/pharmacophoremt/blob/9d83a50402078c55ecf9864fa563e5c683a2d052/pharmacophoremt/interaction_site/interaction_site.py) is a local pharmacophoric feature. Receptor-feature hypothesis generation and scientific workflow qualification are tracked in [#87](https://github.com/uibcdf/pharmacophoremt/issues/87) and [#103](https://github.com/uibcdf/pharmacophoremt/issues/103).
+- [PeptideMT #33](https://github.com/uibcdf/peptidemt/issues/33) supplies a consumer question: fixed-partner MDM2–p53 preparation, with two separate structural tests, first with a declared site and later without supplied site information. It motivates requirements; it must not define a target-specific public API.
+
+## Scientific distinctions to preserve
+
+Define the catalogue for **binding sites / binding-region hypotheses**, not every software object named `site`.
+
+1. **Binding site:** a molecular region associated, or hypothesized to be associated, with recognition/association in a declared context. Evidence may be experimental, annotated, computed or hypothetical. A partner or partner class may be unknown.
+2. **Pocket/cavity/groove:** a topographic finding with an owner-defined support and classification. A predicted pocket is not automatically evidence of biological binding; a binding patch need not be a cavity.
+3. **Interface:** partner- and state-dependent association/contact/surface characterization, potentially involving several supports. Geometric contacts, buried surface and energetic importance are different observations.
+4. **Search domain:** where a protocol explores; **guidance:** information that biases exploration; **restraint/constraint:** an explicit requirement or penalty. Their actual enforcement must be disclosed.
+5. **Pharmacophore:** a chemical/steric recognition hypothesis with features, directions, tolerances and exclusions. Preserve PharmacophoreMT's existing feature semantics.
+
+Keep structural quality, provider confidence, topographic/ligandability scores and binding-affinity evidence distinct. Do not attach a universal binding probability to a site or promote a geometric contact into an experimental energetic hotspot.
+
+## Proposed representation catalogue
+
+Use `site_by_*` as working catalogue notation. Here “by” means **represented by**. The owner may choose consistent public factories such as `binding_site.from_residues(...)`; exact namespaces/classes/aliases require review.
+
+| Proposed entry | Available information | Necessary qualification |
+| --- | --- | --- |
+| `site_by_atoms` | Molecular atom membership | Source correspondence and role: contacted, lining, delimiting or selected atoms. Membership alone does not recover a volume |
+| `site_by_residues` | Protein residue membership | Entity/chain, source numbering/insertion codes, mapping and inclusion criterion. Expansion to heavy atoms, side chains or all atoms is a separate policy |
+| `site_by_groups` | General molecular-group membership | Reuse MolSysMT vocabulary; support mixed/non-protein systems without a second topology model |
+| `site_by_sphere` | Center and positive radius | Explicit units, coordinate reference and distance convention; center derivation is recorded |
+| `site_by_box` | Center/bounds, three extents and axes | Distinguish full lengths/half widths, orientation, padding and reference structure |
+| `site_by_points` | Point set with optional provider data | Points do not establish an interior; any radius/kernel/interpolation is explicit |
+| `site_by_surface` | Recoverable surface patch | Declare representation/support and orientation where meaningful; a patch is not necessarily closed |
+| `site_by_volume` | Recoverable spatial region | Explicit inside/boundary convention, molecular exclusion, radii/probe, numerical representation and accuracy/capabilities |
+
+Define these entries and their capability/status clearly. Start with the smallest useful public profile: atom/residue/group membership and explicit sphere/box declarations, plus faithful references to richer owner outputs where supported. The catalogue should distinguish implemented, representable, recoverable and unsupported operations. Listing a rich representation does not require implementing every geometry algorithm or fabricating conversions before the first delivery.
+
+Allow multiple linked views, overlapping sites, extended peptide grooves and composite/disjoint regions. A box-only hypothesis need not invent residue membership; a sequence annotation need not invent coordinates.
+
+## Separate view, defining criterion/provenance and application
+
+The contract must preserve three independent facts:
+
+- **Representation:** the available atom/residue/group or geometric view.
+- **Definition/origin:** annotation, observed contacts, surface burial, topographic finding, predicted ligandability or manual hypothesis, with its exact evidence/criterion.
+- **Application:** annotation, search domain, soft guidance, restraint/constraint or evaluation reference, including strength/enforcement.
+
+These are not necessarily exclusive origin labels: a curated annotation may cite a contact calculation. Preserve that derivation chain. A residue set from a permissive contact rule and one selected as a broad search patch are not equivalent merely because they have the same container type.
+
+For contact-derived definitions, record both participants/atom populations, atom/radius/chemical criteria, exact inequality, units, PBC and atom-to-group aggregation. Surface-burial definitions retain their method, radii/probe and per-partner versus total-area convention. Topographic/predicted sites retain their original provider definitions. **There is no universal `binding_site_cutoff`:** contact distance, selection radius, probe radius, box padding, pharmacophore tolerance, restraint distance and evaluation threshold remain distinct parameters.
+
+Derivation names such as `site_from_contacts` or `site_from_topography`, if useful, must remain distinguishable from view names. Reuse the owning calculation instead of adding a parallel contact/pocket engine in BindingMT.
+
+## Public data, identity and lifecycle obligations
+
+Agree a lightweight scientific contract before freezing classes or serialization:
+
+- Preserve source annotation/feature identity separately from the contextual site occurrence and any cross-structure correspondence. Equal centers, atom sets or display IDs do not prove equivalent sites.
+- Identify molecular source/snapshot, participants, assembly/symmetry, structure and chemical state. Preserve source IDs alongside computational atom/group indices, selection syntax and actual resolved coverage. Do not confuse source residue numbers with model-relative indices.
+- Preserve coordinate reference/alignment, units through PyUnitWizard, original provider quantities and each available view's support/membership role.
+- Retain producer/method/provider/model/version, parameters, evidence, uncertainty when supplied, and derivation history. Unknown, evaluated-empty, unsupported and failed remain distinguishable.
+- Receive incomplete declarations explicitly. Missing coordinates, atoms, mapping or geometry must not become fabricated data or silently computed empty results.
+- Keep molecular sources and native provider outputs unchanged. Generated/removed atoms and partial-chemistry completion require explicit correspondence; new atoms do not silently inherit native confidence or membership.
+- Define safe copying, source immutability, coordinate transforms, remapping and invalidation after molecular edits. Across structures/ensembles, retain contextual occurrences and declared correspondence rather than assume constant membership.
+- Provide faithful save/read or an owner-supported portable representation with an explicit version/compatibility policy. Replaying a record must not require original engines, weights, GPU or live molecular providers when its saved data suffice; unresolved capabilities remain explicit.
+- Avoid a mandatory dependency cycle: TopoMT must remain able to report a pocket without importing BindingMT. Reuse owner objects/references and supported interchange; this issue does not prescribe a new shared package or universal inheritance tree.
+
+## Provider projections and consumer behavior
+
+Expose inspectable projections/applications with the original declaration retained:
+
+- Residues → atoms: declared expansion, map, missing/generated atoms and roles.
+- Atoms/points → box: algorithm, selected structure/state, orientation/padding and extra included space.
+- Topographic support → domain: exact geometry versus enclosing approximation, exclusions and unavailable capabilities.
+- Region → HADDOCK information: reviewed active/passive interpretation and actual ambiguous restraints. Lining membership alone does not make every residue an obligatory contact.
+- Region → Boltz `pocket`: chain/sequence-relative mappings, explicit contact-distance and forcing semantics. A broad region and a per-residue contact requirement may supply different priors.
+- Receptor information → pharmacophore: consume PharmacophoreMT hypotheses, preserving complementary features, directions/tolerances, exclusions and omissions.
+
+The catalogue should support these boundaries; actual HADDOCK3/Boltz-2 adapters remain #109/#110 deliverables. No selected provider is excluded solely because it supports fewer views or reduced chemistry. Offer justified explicit approximations; if a required meaning cannot be expressed, report that specific request as unsupported instead of silently dropping or strengthening it.
+
+## Ownership and harmonization deliverables
+
+| Responsibility | Owner |
+| --- | --- |
+| Binding-domain catalogue, scientific declaration/application contract and public API | BindingMT leads |
+| Molecular identity/chemistry, generic annotation/selections/maps/transforms/contacts and molecular surface observables | MolSysMT |
+| Topographic support/classification, provider pocket/site geometry and feature-specific evaluation | TopoMT |
+| Pharmacophoric feature/hypothesis semantics | PharmacophoreMT |
+| Scientific question, permitted information, eligibility/selection and interpretation | Consuming researcher/component; PeptideMT is one consumer |
+| Shared compatibility agreement, owner boundaries and coordinated adoption | MolSysSuite |
+
+Please obtain review from the affected owners and register the shared agreement/adoption route in MolSysSuite, checking existing issues first. Keep one authoritative definition per concern and link it; avoid competing copied catalogues. Creating this issue does not itself establish suite-wide consensus or authorize unreviewed changes to sibling APIs. Component relationship labels identify the concrete dependencies/reviewers; no individual assignee or release deadline is imposed.
+
+## Staged delivery and acceptance
+
+1. **Scientific/API decision:** document the vocabulary, catalogue entries, minimal profile, identity/mapping rules, partial/unknown behavior, projection semantics and unresolved decisions. Obtain owner review before freezing cross-component meanings.
+2. **Small public implementation:** deliver the agreed data-only declaration/inspection and saved-record profile, composing existing owner tools. Preserve current search-domain and saved-result behavior; do not turn every catalogue concept into an empty framework class.
+3. **Consumer examples and qualification:** provide public examples independent of PeptideMT and a source-pinned consumer handoff. Exercise the actual public boundary and faithful replay, with explicit supported/unsupported capabilities and no original engine requirement for data-only use.
+4. **Coordinated adoption:** link central agreement and owner-specific migrations/tests, with published source/artifact identities and remaining limits. An owner test is not proof of adoption by every consumer.
+
+Acceptance should include independently interpretable cases:
+
+- [ ] A residue/group annotation with incomplete or absent 3D mapping survives inspection/replay honestly.
+- [ ] Atom/residue/group views retain roles, order/correspondence, source numbering and chemical/structure context through copy/save/read without mutating inputs.
+- [ ] Sphere/box declarations enforce unit/dimension/extent rules; equivalent units and compatible rigid transforms preserve the declared geometry.
+- [ ] Expanding membership or enclosing a region reports its policy, derivation and information loss; no hidden binding cutoff or contact requirement appears.
+- [ ] Flat/extended/composite patches are supported by declared views without invented cavities; equal lining atoms do not imply equal spatial support.
+- [ ] Unknown, unsupported, failed and evaluated-empty remain distinct; unsupported requests produce actionable diagnostics and preserve the original declaration.
+- [ ] Molecular/coordinate/state changes remap or invalidate dependent views explicitly; ambiguous source/model numbering is handled without guessing.
+- [ ] Public saved-record reading works in a fresh process without optional engines/weights/GPU/network and preserves original provenance rather than crediting a new calculation.
+- [ ] A provider projection that would strengthen a broad patch into mandatory contacts is explicit and reviewable; an unavailable capability is not silently discarded.
+- [ ] Existing search-domain/result compatibility is retained, and documentation distinguishes definition, implementation, owner qualification and consumer adoption.
+
+MDM2–p53 is a useful consumer illustration: a supplied receptor-region declaration must be separable from withheld reference peptide coordinates, and a later no-supplied-site configuration must not inherit its derived box/pocket/restraints. This issue chooses **no MDM2 residue list, distance, chemical preparation or sampling/evaluation threshold**. A known reference is not an independent benchmark.
+
+## Scope limits
+
+This requests owner design and implementation of the catalogue/public contract. It does not commission engine installation, weight acquisition, neural/GPU execution, binder generation, new affinity/free-energy calculations, scientific campaigns, package releases or modification of previously accepted evidence. Full implementations of all specialized geometry methods and all future provider projections are not prerequisites for the bounded initial profile. Review important scientific/architectural changes under the owners' normal governance.
+
+## Primary terminology and software references
+
+- [IUPAC binding site B00649](https://goldbook.iupac.org/terms/view/B00649): functional molecular recognition region, without a universal sphere or distance cutoff.
+- [PDBx/mmCIF `struct_site_gen`](https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Categories/struct_site_gen.html) and [UniProtKB BINDING annotations](https://web.expasy.org/docs/userman.html): structural/sequence membership and evidence.
+- [P2Rank original paper](https://doi.org/10.1186/s13321-018-0285-8): predicted ligandable surface-point clusters, distinct from a universal closed pocket.
+- [IUPAC pharmacophore 11485](https://goldbook.iupac.org/terms/view/11485): chemical/steric feature hypotheses.
+- [HADDOCK active/passive semantics](https://www.bonvinlab.org/haddock-restraints/active_passive.html) and [pinned Boltz pocket/contact/template contract](https://github.com/jwohlwend/boltz/blob/b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc/docs/prediction.md): different provider-specific uses of site information that need faithful translation.
+
+All references are public. No private inventories, native receipts, attachments or host details are part of this request.

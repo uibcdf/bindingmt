@@ -1,0 +1,553 @@
+{
+  "records": [
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111",
+      "body_sha256": "74144e9439737652604f4bfc5b20c89b1bf16718363e10b22316dfb29bea27d5",
+      "source": ".molsyssuite/topomt-case-111-20261115/publication.json",
+      "source_field": "issue111_body",
+      "evidence": "readback of saved issue body",
+      "author": "LMMV",
+      "dates": null,
+      "parent": null,
+      "earlier_capture": {
+        "original_url": "https://github.com/uibcdf/bindingmt/issues/111",
+        "body_sha256": "470af5aa110f43b87ee6dc0bd308bb01744aaf9cb012b35045b267becb1dcffa",
+        "source": ".molsyssuite/binding-site-plan-review-111-20261111/public-inputs.json",
+        "source_field": "issue/body",
+        "evidence": "capture",
+        "author": "LMMV",
+        "dates": {
+          "created_at": "2026-11-11T21:53:27Z",
+          "updated_at": "2026-11-12T05:07:05Z"
+        },
+        "parent": null
+      }
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6809934713",
+      "body_sha256": "b94c87e1e7462374c3300e0e9c48b9c2be6db5773a21a61729c7aafd7542cad3",
+      "source": ".molsyssuite/binding-site-plan-review-111-20261111/public-inputs.json",
+      "source_field": "comments/0/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6811981030",
+      "body_sha256": "657def46388ededaca66db7925cf2a673bc094628da07583be42881d4e0d798e",
+      "source": ".molsyssuite/binding-site-plan-review-111-20261111/public-inputs.json",
+      "source_field": "comments/1/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6812006751",
+      "body_sha256": "22e9ee89d329361511d3e81e01e1806e37c26dad34481d3ab34d732a3924e497",
+      "source": ".molsyssuite/binding-site-plan-review-111-20261111/public-inputs.json",
+      "source_field": "comments/2/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6812012062",
+      "body_sha256": "c5cf24ad0495cdb37477d43b6b29df8fdf16b18978fa2a2e7ff7bf474a8b8c54",
+      "source": ".molsyssuite/binding-site-plan-review-111-20261111/public-inputs.json",
+      "source_field": "comments/3/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6813017207",
+      "body_sha256": "7a51af195564b46cb71cdb538dc957909091e85c0cf73985339b096b4986468a",
+      "source": ".molsyssuite/binding-site-plan-review-111-20261111/public-inputs.json",
+      "source_field": "comments/4/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6814170065",
+      "body_sha256": "e2b5f1dbfd84b5eee239792fca5fba5608a1a14f8953d020d9f63908a65615a0",
+      "source": ".molsyssuite/binding-site-plan-review-111-20261111/public-inputs.json",
+      "source_field": "comments/5/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6814181022",
+      "body_sha256": "3c52f97361aef41d49c58e8c359356d5c529ddc80d61326f778e0446037136c6",
+      "source": ".molsyssuite/binding-site-plan-review-111-20261111/public-inputs.json",
+      "source_field": "comments/6/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6814401915",
+      "body_sha256": "81551d2d97fdd06f2972bf075fc52aee8e5a400ce0a8d8bf8a701e2de1c36576",
+      "source": ".molsyssuite/binding-site-plan-review-111-20261111/public-inputs.json",
+      "source_field": "comments/7/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6815202242",
+      "body_sha256": "1deb398dbaa642b00cf26bffb7d19775f26f87e05095074e69cd0586fbfa2857",
+      "source": ".molsyssuite/binding-site-plan-review-111-20261111/public-inputs.json",
+      "source_field": "comments/8/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112",
+      "body_sha256": "53a67c63a005b24d14e10b67fce74b33e36305328c2667671454fc1ee2c2cad5",
+      "source": ".molsyssuite/binding-interface-collaborator-disposition-112-20261112/public-inputs.json",
+      "source_field": "issue/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": {
+        "created_at": "2026-11-12T02:22:43Z",
+        "updated_at": "2026-11-12T23:18:18Z"
+      },
+      "parent": null
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6812846154",
+      "body_sha256": "70af7ad9342f3eb75c1f1268d588af3f8efc8a80a9c105bf247d0bf4f15fbe45",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/0/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6813153779",
+      "body_sha256": "e8a7d2d88cf328ef61a70a8f44e0c9abd16f7556b24180a49ddcd3672b2dc984",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/1/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6814109974",
+      "body_sha256": "0dcbf1e2eac4b8c971e00dc636fcea2a43ce5a22524ecf1ab283d6ae13444d64",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/2/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6816657863",
+      "body_sha256": "17248793c5fdc012d4c5570e4172c557879562447581cf066babef2e22b8a210",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/3/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6816948272",
+      "body_sha256": "ab9541267d1f491a19731286fdd6c1bd3c2a25f3d0ee5b7e70acafb410cead7c",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/4/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6817022945",
+      "body_sha256": "8bc00cff570081ec8534f1edad0fa9b656b4a6fab10a71c98aab96ae15f2bcaf",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/5/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6817091832",
+      "body_sha256": "a68337f5498a7b1f6361d7f0c83ffd08e74fe675dfe35085ae08d3add80e9815",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/6/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6834362774",
+      "body_sha256": "08277763ef9ae9be26eaccbf7b698121e7000c12a43439556508fd583b35f067",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/7/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6834704067",
+      "body_sha256": "e7f5ca20045f84b688dd0a4dc7d3b8c083bf5e6fcf3c74ddb0ba60cacf68ca52",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/8/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6834726114",
+      "body_sha256": "e52a98003db20418bfb9344631bb5c80da2dbb00dcc1eea503ffc83b1020abb2",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/9/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6834795711",
+      "body_sha256": "08b08c12ba41ef5163155cb382a6a53ab7dc0747365e129a0c87cd2b2c4604e2",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/10/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6835526379",
+      "body_sha256": "5716912c258a8d02c0daa7c7bdf06ae891f40fdf173c43e671ca3ac9de76394f",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/11/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6836773833",
+      "body_sha256": "c06e081176d9e1fb929ba57092d45d3ecfa14adca5461bb624d27443a1039b97",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/12/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6837860911",
+      "body_sha256": "fff450bb63e896d63242fbe91fe9b64bbdae657277e823e5c32ce3f65acb85b6",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/13/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6838151949",
+      "body_sha256": "191aa226cc6c7d89d70046d89b8b2c32ef4049e9245207989d51de1a3434feee",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/14/body",
+      "evidence": "capture",
+      "author": "dprada",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6838157823",
+      "body_sha256": "d2b6b4d0a65e8ac8c38a03c697072ee86ff74a488b5686b3d172beff16f5498d",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/15/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6838235640",
+      "body_sha256": "e39b1c86d563b1cf743c8c579fa77cd9f7afcf973da8d1d16ca3d573f1e83d66",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/16/body",
+      "evidence": "capture",
+      "author": "dprada",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6838729596",
+      "body_sha256": "f18a18cce3243f1a493ff73d7a612844f7b4cd358f2172015259afef82a3ede1",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/17/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6838730972",
+      "body_sha256": "a26c3bc41e0c832a121662b1feaa299876402b6ba5a16d062578e082050f283f",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/18/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6838743888",
+      "body_sha256": "9118404c18dd1a203af1ab5cf095cc5a36aff7f0749b7f395644ca4fd7c3102a",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/19/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6842068716",
+      "body_sha256": "50511273e3db7c733c2d9dae7456785af695e15c99c6f37768b2f74991e53afc",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/20/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6843839412",
+      "body_sha256": "229ab8ba9f09a971aea75b48ec871d2aec1f8d68406400e6c453d3b32a3d151e",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/bmt112-comments.json",
+      "source_field": "comments/21/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6890505404",
+      "body_sha256": "fbae809455b1103f2ebc003b7ae2094f58f1b76673ceae8942df1b716f234baa",
+      "source": ".molsyssuite/topomt-case-111-20261115/publication.json",
+      "source_field": "comments/0/body",
+      "evidence": "published text with readback",
+      "author": null,
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/topomt/issues/199#issuecomment-6890512588",
+      "body_sha256": "bed94d9319551dded02fedb339bef585515fc722ed4881eaa2da05f21512a9d0",
+      "source": ".molsyssuite/topomt-case-111-20261115/publication.json",
+      "source_field": "comments/2/body",
+      "evidence": "published text with readback",
+      "author": null,
+      "dates": null,
+      "parent": "https://github.com/uibcdf/topomt/issues/199"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/topomt/issues/199",
+      "body_sha256": "fa981dde83c1f59bd5f261f96ad1fc727a3f19b906b585760f488f91d8f77cec",
+      "source": ".molsyssuite/topomt-case-111-20261115/publication.json",
+      "source_field": "new_provider_issue/body",
+      "evidence": "published text with readback",
+      "author": null,
+      "dates": null,
+      "parent": null
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6860014295",
+      "body_sha256": "c44eaf6d68101a0645aaa65439343e0c28d0d90327dca8621cec7a2d9171c8dc",
+      "source": ".molsyssuite/site-data-core-111-20261113/publication.json",
+      "source_field": "notices/111/body",
+      "evidence": "published text with readback",
+      "author": null,
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6866772852",
+      "body_sha256": "3962b8126e550056f15ac870aa3edc699762db655f523533d89413359554a378",
+      "source": ".molsyssuite/site-membership-111-20261113/publication.json",
+      "source_field": "notices/111/body",
+      "evidence": "published text with readback",
+      "author": null,
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6870944575",
+      "body_sha256": "dedfff5b20b8f0abff1e5020bb3b0f05d1a27889499baeaf6aa0d106fa04928e",
+      "source": ".molsyssuite/site-geometry-111-20261113/publication.json",
+      "source_field": "issue_111_notice/body",
+      "evidence": "published text with readback",
+      "author": null,
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6871355757",
+      "body_sha256": "64f2aa425a96b76dfeb6e282615d23f7ee4d74fffcb2106bb20f4638b948757e",
+      "source": ".molsyssuite/site-domain-geometry-111-20261113/publication.json",
+      "source_field": "notices/111/body",
+      "evidence": "published text with readback",
+      "author": null,
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6885260262",
+      "body_sha256": "09289bae40bc7828598f7435458127d1bde932c94d93b8c3207c573bc2a67d63",
+      "source": ".molsyssuite/site-region-111-20261114/bindingmt-111-comment.md",
+      "source_field": null,
+      "evidence": "published text with readback",
+      "author": null,
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6885605893",
+      "body_sha256": "9f3a482629ab389bde2fd2bd2c1cc64f38c5662c7b7f8a111c8750119f31c678",
+      "source": ".molsyssuite/site-selection-111-20261114/bindingmt-111-comment.md",
+      "source_field": null,
+      "evidence": "published text with readback",
+      "author": null,
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6886638703",
+      "body_sha256": "351e60ba42e378fb3129d01efa2dd429b9c6dc5fbb993153074921c984eddb70",
+      "source": ".molsyssuite/site-application-111-20261114/publication.json",
+      "source_field": "comments/0/body",
+      "evidence": "published text with readback",
+      "author": null,
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6889109982",
+      "body_sha256": "64ebf0c54423347b34de688f0d5dc57cc9698b133ae6abf044815c0d3fe97a5b",
+      "source": ".molsyssuite/selection-resource-756-20261114/publication.json",
+      "source_field": "comments/0/body",
+      "evidence": "published text with readback",
+      "author": null,
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6891077597",
+      "body_sha256": "3840006b4d9cf9a182e039f2bf9392f16aa08e9f944b8bbc0b5d76eb9bcecb6f",
+      "source": ".molsyssuite/geometry-placement-111-20261115/bindingmt-111-delivery.md",
+      "source_field": null,
+      "evidence": "published text with readback",
+      "author": null,
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6897521021",
+      "body_sha256": "625dd833b3518312a79c9edd6321953e86fd09ecd8c7032c86a7a0679477308d",
+      "source": ".molsyssuite/native-site-admission-111-20261115/bindingmt-111-delivery.md",
+      "source_field": null,
+      "evidence": "published text with readback",
+      "author": null,
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6898085113",
+      "body_sha256": "b0ec20d785a5bbd48d95dc10710f423d3b49358f3463baf40835fdd5d5cc041c",
+      "source": ".molsyssuite/site-owner-handoffs-111-20261115/bindingmt-111-delivery.md",
+      "source_field": null,
+      "evidence": "published text with readback",
+      "author": null,
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/111"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/226",
+      "body_sha256": "47a0ff15341f8267c0ab26fc34940c7e888f819cda69de772b40fcbc7b96f011",
+      "source": ".molsyssuite/site-owner-handoffs-111-20261115/pharmacophoremt-issue-draft.md",
+      "source_field": null,
+      "evidence": "published text with readback",
+      "author": null,
+      "dates": null,
+      "parent": null
+    },
+    {
+      "original_url": "https://github.com/uibcdf/peptidemt/issues/60#issuecomment-6897985228",
+      "body_sha256": "f2a89cdf0d6a8c8a1a4962211efabf869e49fe1295b94c84855b20bb045fb438",
+      "source": ".molsyssuite/site-owner-handoffs-111-20261115/peptidemt-60-comment-draft.md",
+      "source_field": null,
+      "evidence": "published text with readback",
+      "author": null,
+      "dates": null,
+      "parent": "https://github.com/uibcdf/peptidemt/issues/60"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/peptidemt/issues/60",
+      "body_sha256": "0d9df230fa71ccf0f243ed1031189b30052a3413c0cef51b7631ec96f50ed621",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/peptidemt-issue-publication.json",
+      "source_field": "readback/issue/body",
+      "evidence": "capture",
+      "author": "LMMV",
+      "dates": {
+        "created_at": "2026-11-13T06:46:00Z",
+        "updated_at": "2026-11-13T06:46:00Z"
+      },
+      "parent": null
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6846417600",
+      "body_sha256": "a00179f476fdfb7d580b0e40dc1bbfb9ef41a5f42cec9348502ec17b3623f77d",
+      "source": ".molsyssuite/interface-p-and-summary-112-113-20261113/public-receipts.json",
+      "source_field": "notices_and_closure/binding112/body",
+      "evidence": "published text with readback",
+      "author": null,
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6899120283",
+      "body_sha256": "560c4640afd8b353a013219837927288e34da78e075679e09d39c76e55e86505",
+      "source": ".molsyssuite/interface-selection-context-112-20261115/112-delivery.md",
+      "source_field": null,
+      "evidence": "published text with readback",
+      "author": null,
+      "dates": null,
+      "parent": "https://github.com/uibcdf/bindingmt/issues/112"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/topomt/issues/198#issuecomment-6838949146",
+      "body_sha256": "3dc74821b587aa4e533a490e983f7370194cc6a200099c292f161415ea23b1f4",
+      "source": ".molsyssuite/bindingmt-topomt-198-consumer-response-20261112/publication.json",
+      "source_field": "comment",
+      "evidence": "published text with readback",
+      "author": null,
+      "dates": null,
+      "parent": "https://github.com/uibcdf/topomt/issues/198"
+    }
+  ]
+}

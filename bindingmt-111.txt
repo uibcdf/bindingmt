@@ -1,0 +1,925 @@
+# BindingMT #111
+
+[Original issue](https://github.com/uibcdf/bindingmt/issues/111)
+
+The preserved issue body and 21 captured or confirmed comments follow.
+
+## Current delivered profile and next owner step — 2026-11-15
+
+[Public saved TopoMT reader readiness and finite input agreement](https://github.com/uibcdf/bindingmt/blob/fc4e8d9d6af531e959f5aa541211dbf14276da06/devguide/binding_site_topomt_receiving.md), [maintained implementation plan](https://github.com/uibcdf/bindingmt/blob/fc4e8d9d6af531e959f5aa541211dbf14276da06/devguide/binding_site_implementation_plan.md), and [delivery comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6890505404).
+
+The exact Pocketeer source/bundle now passes public MolSysMT load → TopoMT recovery → save → recovery under nm/ps and pm/fs. Four successful recoveries preserve original identity, rich fields, geometry/quantities and source bytes; two expected refusals reject changed detector input outside exported membership. `pocketeer:0` has 84 residue-member atoms, distinct from 32 sphere-defining lining points and 44 alpha spheres. Historical absent attribution stays explicit.
+
+[TopoMT #199](https://github.com/uibcdf/topomt/issues/199) owns the four finite input/view/context/attribution dispositions, published with explicit maintainer authorization. **Next receive those dispositions, then admit and implement T0.** The BindingMT adapter and complete T0/T1 workflow are still unimplemented. Reader readiness is not owner admission, a new binding finding or shared/consumer adoption.
+
+The earlier bounded native C1/C2/M2 profile remains delivered: fixed membership and explicit-padded enclosing boxes, actual original/normalized input checks and final staged-payload admission. [MolSysMT #756 receiving](https://github.com/uibcdf/bindingmt/blob/fc4e8d9d6af531e959f5aa541211dbf14276da06/devguide/binding_site_selection.md#provider-resource-correction-received--2026-11-14) retains its original 1118 selected cases per unit policy at exact source 6deb0200. Its subsequent owner acknowledgement is public-source/blob review, not replay of private receipts.
+
+The new reader check uses published TopoMT c83ab219 (runtime unchanged from c972b13d), MolSysMT 6deb0200 and the unchanged actual/mapped native 2dbcf13d. Final source snapshots are stable; original temporary files retire. Six workspace and fresh committed-export checks pass, export retired. No new original engine execution or resource interruption occurs. Earlier heavy holds remain preserved.
+
+Richer placed/addressed/ensemble/stronger-finding, H/P/shared/consumer/full-suite/hosted/installed/public/platform/native-engine/final-pair gates remain separate. #111 stays open; source tag 0.1.0 and package state remain unchanged. No remote CI pass is claimed. The historical design/work-plan baseline below retains its original scope.
+
+## Design and implementation work plan
+
+**Detailed work plan — reviewed version 2, before runtime changes:** [BindingSite implementation and work plan](https://github.com/uibcdf/bindingmt/blob/268eec8086a3c67d66dd37bf7e3d644e5eae74e3/devguide/binding_site_implementation_plan.md). It records operation-specific prerequisites, explicit selection/TopoMT adapter work, structural and check/use controls, M1/M2/M3 milestones and first-profile closeout.
+
+**Maintained proposal — audited revision 2:** [Full design](https://github.com/uibcdf/bindingmt/blob/268eec8086a3c67d66dd37bf7e3d644e5eae74e3/devguide/binding_site_design.md), [request-by-request audit and worked handoffs](https://github.com/uibcdf/bindingmt/blob/268eec8086a3c67d66dd37bf7e3d644e5eae74e3/devguide/binding_site_review.md), [synthetic review specimens](https://github.com/uibcdf/bindingmt/blob/268eec8086a3c67d66dd37bf7e3d644e5eae74e3/devguide/examples/binding_site_review/manifest.json).
+
+The three follow-up reviews are favorable at design level. Next close P0a's minimal local data contract and deliver the first B1/B2 declaration/replay slice; molecular/shared coordination and offered consumer inputs apply to their respective operations. Runtime implementation and executed receiving remain pending. The public assurance mechanism remains a proposed profile decision, not a new callable or shared schema freeze.
+
+[Reviewed work-plan checkpoint and exact-source documentation verification](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6815202242). [Audited revision-2 delivery](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6813017207). Immutable comparison baselines: [first design](https://github.com/uibcdf/bindingmt/blob/0ab5102e9221f42894a22dc27a0ee4570923d8d9/devguide/binding_site_design.md), [initial second draft](https://github.com/uibcdf/bindingmt/blob/54cfab985fd79c9e10922d412b068048412f1d0a/devguide/binding_site_design.md), [audited review](https://github.com/uibcdf/bindingmt/blob/c299cd5cfacd737f785d65814da026f63bdbb777/devguide/binding_site_design.md), [initial work plan](https://github.com/uibcdf/bindingmt/blob/5694f55c98056cf017924fed4349f1006c686b1c/devguide/binding_site_implementation_plan.md).
+
+---
+
+## Request and resulting behavior
+
+Please **design and implement a provider-neutral binding-site catalogue and a reusable public BindingMT contract/API**, usable directly by researchers and by MolSysMT, TopoMT, PharmacophoreMT, PeptideMT and other consumers.
+
+A researcher should be able to declare a binding-region hypothesis using the information actually available—atoms, residues/groups, a sphere, a box or an owner-provided topographic representation—and inspect its molecular context, scientific definition, evidence and limitations. Consumers should exchange and apply these declarations without inventing incompatible meanings of “binding site” or silently turning membership into mandatory contacts.
+
+The investigator requests this owner implementation issue. **BindingMT should lead the binding-domain scientific specification and implementation; cross-component review and MolSysSuite agreement/adoption remain explicit deliverables.** The entry names and detailed API below are proposals for that review, not a frozen schema or a declaration that other components have already adopted it. Resolve consequential semantics before implementation, then deliver a small, useful public increment.
+
+## Existing context and related work
+
+- BindingMT's expanded binding domain was accepted under [#108](https://github.com/uibcdf/bindingmt/issues/108#issuecomment-6806848616). Repository renaming alone does not qualify new scientific capabilities or installed artifacts.
+- Existing [search-domain provenance #55](https://github.com/uibcdf/bindingmt/issues/55) and the published [`SearchDomain`/`BoxRegion` source](https://github.com/uibcdf/bindingmt/blob/877ee687e07ec02e00ea610f563d3634eaf58811/dockingmt/core/search_domain.py) already preserve selection-derived geometry. Reuse that behavior; a search domain is one application of site information.
+- [HADDOCK3 #109](https://github.com/uibcdf/bindingmt/issues/109) and [Boltz-2 #110](https://github.com/uibcdf/bindingmt/issues/110) are concrete future consumers. Their provider implementation/qualification remains separately owned work.
+- TopoMT [#59](https://github.com/uibcdf/topomt/issues/59) establishes its [accepted support/identity/classification/evaluation contract](https://github.com/uibcdf/topomt/blob/a26d0dfd5aa0bb5a5ddee1cff9a347be03e74120/devguide/topography_conceptual_contract.md). Reuse it rather than introduce competing geometry semantics. Contextual contact/occupancy work is already tracked in [TopoMT #62](https://github.com/uibcdf/topomt/issues/62); predicted-site provider receiving includes [#139](https://github.com/uibcdf/topomt/issues/139).
+- MolSysMT owns molecular identity, chemistry, selection, correspondence and general geometry/interactions; see its [interaction-analysis contract](https://github.com/uibcdf/molsysmt/blob/aee7aa65da56e896d1cb2d655bf73736f6453a43/devguide/interactions_api.md).
+- PharmacophoreMT's [`InteractionSite`](https://github.com/uibcdf/pharmacophoremt/blob/9d83a50402078c55ecf9864fa563e5c683a2d052/pharmacophoremt/interaction_site/interaction_site.py) is a local pharmacophoric feature. Receptor-feature hypothesis generation and scientific workflow qualification are tracked in [#87](https://github.com/uibcdf/pharmacophoremt/issues/87) and [#103](https://github.com/uibcdf/pharmacophoremt/issues/103).
+- [PeptideMT #33](https://github.com/uibcdf/peptidemt/issues/33) supplies a consumer question: fixed-partner MDM2–p53 preparation, with two separate structural tests, first with a declared site and later without supplied site information. It motivates requirements; it must not define a target-specific public API.
+
+## Scientific distinctions to preserve
+
+Define the catalogue for **binding sites / binding-region hypotheses**, not every software object named `site`.
+
+1. **Binding site:** a molecular region associated, or hypothesized to be associated, with recognition/association in a declared context. Evidence may be experimental, annotated, computed or hypothetical. A partner or partner class may be unknown.
+2. **Pocket/cavity/groove:** a topographic finding with an owner-defined support and classification. A predicted pocket is not automatically evidence of biological binding; a binding patch need not be a cavity.
+3. **Interface:** partner- and state-dependent association/contact/surface characterization, potentially involving several supports. Geometric contacts, buried surface and energetic importance are different observations.
+4. **Search domain:** where a protocol explores; **guidance:** information that biases exploration; **restraint/constraint:** an explicit requirement or penalty. Their actual enforcement must be disclosed.
+5. **Pharmacophore:** a chemical/steric recognition hypothesis with features, directions, tolerances and exclusions. Preserve PharmacophoreMT's existing feature semantics.
+
+Keep structural quality, provider confidence, topographic/ligandability scores and binding-affinity evidence distinct. Do not attach a universal binding probability to a site or promote a geometric contact into an experimental energetic hotspot.
+
+## Proposed representation catalogue
+
+Use `site_by_*` as working catalogue notation. Here “by” means **represented by**. The owner may choose consistent public factories such as `binding_site.from_residues(...)`; exact namespaces/classes/aliases require review.
+
+| Proposed entry | Available information | Necessary qualification |
+| --- | --- | --- |
+| `site_by_atoms` | Molecular atom membership | Source correspondence and role: contacted, lining, delimiting or selected atoms. Membership alone does not recover a volume |
+| `site_by_residues` | Protein residue membership | Entity/chain, source numbering/insertion codes, mapping and inclusion criterion. Expansion to heavy atoms, side chains or all atoms is a separate policy |
+| `site_by_groups` | General molecular-group membership | Reuse MolSysMT vocabulary; support mixed/non-protein systems without a second topology model |
+| `site_by_sphere` | Center and positive radius | Explicit units, coordinate reference and distance convention; center derivation is recorded |
+| `site_by_box` | Center/bounds, three extents and axes | Distinguish full lengths/half widths, orientation, padding and reference structure |
+| `site_by_points` | Point set with optional provider data | Points do not establish an interior; any radius/kernel/interpolation is explicit |
+| `site_by_surface` | Recoverable surface patch | Declare representation/support and orientation where meaningful; a patch is not necessarily closed |
+| `site_by_volume` | Recoverable spatial region | Explicit inside/boundary convention, molecular exclusion, radii/probe, numerical representation and accuracy/capabilities |
+
+Define these entries and their capability/status clearly. Start with the smallest useful public profile: atom/residue/group membership and explicit sphere/box declarations, plus faithful references to richer owner outputs where supported. The catalogue should distinguish implemented, representable, recoverable and unsupported operations. Listing a rich representation does not require implementing every geometry algorithm or fabricating conversions before the first delivery.
+
+Allow multiple linked views, overlapping sites, extended peptide grooves and composite/disjoint regions. A box-only hypothesis need not invent residue membership; a sequence annotation need not invent coordinates.
+
+## Separate view, defining criterion/provenance and application
+
+The contract must preserve three independent facts:
+
+- **Representation:** the available atom/residue/group or geometric view.
+- **Definition/origin:** annotation, observed contacts, surface burial, topographic finding, predicted ligandability or manual hypothesis, with its exact evidence/criterion.
+- **Application:** annotation, search domain, soft guidance, restraint/constraint or evaluation reference, including strength/enforcement.
+
+These are not necessarily exclusive origin labels: a curated annotation may cite a contact calculation. Preserve that derivation chain. A residue set from a permissive contact rule and one selected as a broad search patch are not equivalent merely because they have the same container type.
+
+For contact-derived definitions, record both participants/atom populations, atom/radius/chemical criteria, exact inequality, units, PBC and atom-to-group aggregation. Surface-burial definitions retain their method, radii/probe and per-partner versus total-area convention. Topographic/predicted sites retain their original provider definitions. **There is no universal `binding_site_cutoff`:** contact distance, selection radius, probe radius, box padding, pharmacophore tolerance, restraint distance and evaluation threshold remain distinct parameters.
+
+Derivation names such as `site_from_contacts` or `site_from_topography`, if useful, must remain distinguishable from view names. Reuse the owning calculation instead of adding a parallel contact/pocket engine in BindingMT.
+
+## Public data, identity and lifecycle obligations
+
+Agree a lightweight scientific contract before freezing classes or serialization:
+
+- Preserve source annotation/feature identity separately from the contextual site occurrence and any cross-structure correspondence. Equal centers, atom sets or display IDs do not prove equivalent sites.
+- Identify molecular source/snapshot, participants, assembly/symmetry, structure and chemical state. Preserve source IDs alongside computational atom/group indices, selection syntax and actual resolved coverage. Do not confuse source residue numbers with model-relative indices.
+- Preserve coordinate reference/alignment, units through PyUnitWizard, original provider quantities and each available view's support/membership role.
+- Retain producer/method/provider/model/version, parameters, evidence, uncertainty when supplied, and derivation history. Unknown, evaluated-empty, unsupported and failed remain distinguishable.
+- Receive incomplete declarations explicitly. Missing coordinates, atoms, mapping or geometry must not become fabricated data or silently computed empty results.
+- Keep molecular sources and native provider outputs unchanged. Generated/removed atoms and partial-chemistry completion require explicit correspondence; new atoms do not silently inherit native confidence or membership.
+- Define safe copying, source immutability, coordinate transforms, remapping and invalidation after molecular edits. Across structures/ensembles, retain contextual occurrences and declared correspondence rather than assume constant membership.
+- Provide faithful save/read or an owner-supported portable representation with an explicit version/compatibility policy. Replaying a record must not require original engines, weights, GPU or live molecular providers when its saved data suffice; unresolved capabilities remain explicit.
+- Avoid a mandatory dependency cycle: TopoMT must remain able to report a pocket without importing BindingMT. Reuse owner objects/references and supported interchange; this issue does not prescribe a new shared package or universal inheritance tree.
+
+## Provider projections and consumer behavior
+
+Expose inspectable projections/applications with the original declaration retained:
+
+- Residues → atoms: declared expansion, map, missing/generated atoms and roles.
+- Atoms/points → box: algorithm, selected structure/state, orientation/padding and extra included space.
+- Topographic support → domain: exact geometry versus enclosing approximation, exclusions and unavailable capabilities.
+- Region → HADDOCK information: reviewed active/passive interpretation and actual ambiguous restraints. Lining membership alone does not make every residue an obligatory contact.
+- Region → Boltz `pocket`: chain/sequence-relative mappings, explicit contact-distance and forcing semantics. A broad region and a per-residue contact requirement may supply different priors.
+- Receptor information → pharmacophore: consume PharmacophoreMT hypotheses, preserving complementary features, directions/tolerances, exclusions and omissions.
+
+The catalogue should support these boundaries; actual HADDOCK3/Boltz-2 adapters remain #109/#110 deliverables. No selected provider is excluded solely because it supports fewer views or reduced chemistry. Offer justified explicit approximations; if a required meaning cannot be expressed, report that specific request as unsupported instead of silently dropping or strengthening it.
+
+## Ownership and harmonization deliverables
+
+| Responsibility | Owner |
+| --- | --- |
+| Binding-domain catalogue, scientific declaration/application contract and public API | BindingMT leads |
+| Molecular identity/chemistry, generic annotation/selections/maps/transforms/contacts and molecular surface observables | MolSysMT |
+| Topographic support/classification, provider pocket/site geometry and feature-specific evaluation | TopoMT |
+| Pharmacophoric feature/hypothesis semantics | PharmacophoreMT |
+| Scientific question, permitted information, eligibility/selection and interpretation | Consuming researcher/component; PeptideMT is one consumer |
+| Shared compatibility agreement, owner boundaries and coordinated adoption | MolSysSuite |
+
+Please obtain review from the affected owners and register the shared agreement/adoption route in MolSysSuite, checking existing issues first. Keep one authoritative definition per concern and link it; avoid competing copied catalogues. Creating this issue does not itself establish suite-wide consensus or authorize unreviewed changes to sibling APIs. Component relationship labels identify the concrete dependencies/reviewers; no individual assignee or release deadline is imposed.
+
+## Staged delivery and acceptance
+
+1. **Scientific/API decision:** document the vocabulary, catalogue entries, minimal profile, identity/mapping rules, partial/unknown behavior, projection semantics and unresolved decisions. Obtain owner review before freezing cross-component meanings.
+2. **Small public implementation:** deliver the agreed data-only declaration/inspection and saved-record profile, composing existing owner tools. Preserve current search-domain and saved-result behavior; do not turn every catalogue concept into an empty framework class.
+3. **Consumer examples and qualification:** provide public examples independent of PeptideMT and a source-pinned consumer handoff. Exercise the actual public boundary and faithful replay, with explicit supported/unsupported capabilities and no original engine requirement for data-only use.
+4. **Coordinated adoption:** link central agreement and owner-specific migrations/tests, with published source/artifact identities and remaining limits. An owner test is not proof of adoption by every consumer.
+
+Acceptance should include independently interpretable cases:
+
+- [ ] A residue/group annotation with incomplete or absent 3D mapping survives inspection/replay honestly.
+- [ ] Atom/residue/group views retain roles, order/correspondence, source numbering and chemical/structure context through copy/save/read without mutating inputs.
+- [ ] Sphere/box declarations enforce unit/dimension/extent rules; equivalent units and compatible rigid transforms preserve the declared geometry.
+- [ ] Expanding membership or enclosing a region reports its policy, derivation and information loss; no hidden binding cutoff or contact requirement appears.
+- [ ] Flat/extended/composite patches are supported by declared views without invented cavities; equal lining atoms do not imply equal spatial support.
+- [ ] Unknown, unsupported, failed and evaluated-empty remain distinct; unsupported requests produce actionable diagnostics and preserve the original declaration.
+- [ ] Molecular/coordinate/state changes remap or invalidate dependent views explicitly; ambiguous source/model numbering is handled without guessing.
+- [ ] Public saved-record reading works in a fresh process without optional engines/weights/GPU/network and preserves original provenance rather than crediting a new calculation.
+- [ ] A provider projection that would strengthen a broad patch into mandatory contacts is explicit and reviewable; an unavailable capability is not silently discarded.
+- [ ] Existing search-domain/result compatibility is retained, and documentation distinguishes definition, implementation, owner qualification and consumer adoption.
+
+MDM2–p53 is a useful consumer illustration: a supplied receptor-region declaration must be separable from withheld reference peptide coordinates, and a later no-supplied-site configuration must not inherit its derived box/pocket/restraints. This issue chooses **no MDM2 residue list, distance, chemical preparation or sampling/evaluation threshold**. A known reference is not an independent benchmark.
+
+## Scope limits
+
+This requests owner design and implementation of the catalogue/public contract. It does not commission engine installation, weight acquisition, neural/GPU execution, binder generation, new affinity/free-energy calculations, scientific campaigns, package releases or modification of previously accepted evidence. Full implementations of all specialized geometry methods and all future provider projections are not prerequisites for the bounded initial profile. Review important scientific/architectural changes under the owners' normal governance.
+
+## Primary terminology and software references
+
+- [IUPAC binding site B00649](https://goldbook.iupac.org/terms/view/B00649): functional molecular recognition region, without a universal sphere or distance cutoff.
+- [PDBx/mmCIF `struct_site_gen`](https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Categories/struct_site_gen.html) and [UniProtKB BINDING annotations](https://web.expasy.org/docs/userman.html): structural/sequence membership and evidence.
+- [P2Rank original paper](https://doi.org/10.1186/s13321-018-0285-8): predicted ligandable surface-point clusters, distinct from a universal closed pocket.
+- [IUPAC pharmacophore 11485](https://goldbook.iupac.org/terms/view/11485): chemical/steric feature hypotheses.
+- [HADDOCK active/passive semantics](https://www.bonvinlab.org/haddock-restraints/active_passive.html) and [pinned Boltz pocket/contact/template contract](https://github.com/jwohlwend/boltz/blob/b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc/docs/prediction.md): different provider-specific uses of site information that need faithful translation.
+
+All references are public. No private inventories, native receipts, attachments or host details are part of this request.
+
+
+---
+
+## Comment 6809934713
+
+LMMV · capture.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6809934713)
+
+Maintainer-requested **design before implementation** is delivered at [0ab5102](https://github.com/uibcdf/bindingmt/commit/0ab5102e9221f42894a22dc27a0ee4570923d8d9).
+
+- [Full review draft](https://github.com/uibcdf/bindingmt/blob/0ab5102e9221f42894a22dc27a0ee4570923d8d9/devguide/binding_site_design.md), [active owning record](https://github.com/uibcdf/bindingmt/blob/0ab5102e9221f42894a22dc27a0ee4570923d8d9/devguide/pending_proposals/binding_site_public_contract.md).
+- Proposes one immutable contextual BindingSite; separate representation, definition/evidence and application planes; source-addressed/partial membership, scoped context guarantees, a portable record and explicit capability/lifecycle behavior.
+- The ordinary application returns the existing BoxRegion with a separately validated nested site-derivation profile, preserving provenance through ordinary problem/result persistence. Existing box recipes keep their own contract.
+- Defines a bounded first profile, Python signature sketches, record outline, unknown/empty/unsupported distinctions, unit/maps/transform controls, owner handoffs and maintainer decisions. TopoMT's current ProviderRecord/run boundary is distinguished from its future public model; PharmacophoreMT semantics and PeptideMT permitted-information policy remain owned.
+- Records inspected immutable source baselines and local/remote limitations. No live provider, scientific or browser qualification follows from those inspections.
+
+Only documentation changed. Ruff, formatting, report indexes, shared resource validation and the Conda contract pass in the workspace and a fresh export of the exact committed source; that export is retired. No runtime API/schema implementation, sibling change, engine/model/native build, scientific run or manual remote CI occurred. The commit uses [skip ci]; remote evidence is not claimed.
+
+Next: **maintainer review of the proposed design**, then the affected-owner/shared-meaning review and bounded core/application/consumer increments. Proposed names/schema are not frozen, other components have not adopted them, and #111 remains open for its implementation acceptance.
+
+---
+
+## Comment 6811981030
+
+LMMV · capture.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6811981030)
+
+This contribution comes from the development of [PeptideMT](https://github.com/uibcdf/peptidemt), as a consumer of BindingMT and the shared MolSysSuite contracts.
+
+We reviewed the [complete design at `0ab5102`](https://github.com/uibcdf/bindingmt/blob/0ab5102e9221f42894a22dc27a0ee4570923d8d9/devguide/binding_site_design.md) from PeptideMT’s consumer perspective. **Our assessment is favorable: the proposed architecture and staged scope provide a strong basis for a reusable binding-site contract.**
+
+We particularly support:
+
+- One immutable contextual `BindingSite`, with multiple explicitly related views.
+- Separation of representation, scientific definition/evidence and application.
+- Explicit partial/unknown states, scoped guarantees and traceable derivations.
+- Preservation of molecular, topographic and pharmacophore ownership.
+- Portable records and a useful initial application through existing `BoxRegion`, while keeping site declarations independent of search domains.
+
+We recommend retaining this direction and clarifying the following points as the corresponding profiles are defined and implemented. Several develop questions already recognized in the draft.
+
+1. **Complete the ordinary public API example for scientific definition and evidence.**
+
+   The record describes these fields, but the factory examples mainly demonstrate membership and geometry. Please add a complete example that supplies a known criterion and attributed evidence, inspects the resulting claim, saves/reads it and revises its interpretation immutably.
+
+   Evidence should remain associated with the relevant claim, participants and views. Adding a geometric view must not silently strengthen biological support.
+
+   The exact constructor or derivation spelling is an owner decision. Consumers should have an ordinary public route without manually assembling the entire versioned record. The default manual hypothesis with unknown support remains appropriate when evidence is absent.
+
+2. **Close the molecular-context handshake for each application that needs it.**
+
+   We support `require_match` as the ordinary default and the explicitly recorded, narrowly scoped `declared_frame` alternative.
+
+   Please specify the MolSysMT-supported descriptors and checks through matching, missing-proof and contradictory examples. A compact synthetic case should cover source numbering, insertion codes or gaps, extraction/reordering, explicit group-to-atom expansion and generated atoms/groups.
+
+   Expose **requested → resolved → actually used membership**, preserving unresolved entries and causes. An explicitly partial application must disclose its effective coverage and changed meaning.
+
+   This should not make complete molecular verification a prerequisite for coordinate-free declaration, inspection or replay. Partial mappings and supported reduced chemical representations remain legitimate declarations; applicability depends on the particular operation. Generated atoms must not automatically inherit source membership, evidence or confidence.
+
+3. **Make the information actually consumed auditable.**
+
+   The draft correctly leaves permitted-information policy with PeptideMT. We suggest a concrete consumer control containing both admitted site information and an evaluation-only reference.
+
+   The supplied-site request should consume only its admitted views/entries. A separate absent-site request should inherit none of their localization cues. Inspect the effective application/export payload, rather than only a top-level absence flag.
+
+   Evaluation evidence may remain recoverable for provenance without entering generation inputs. This requires a clear application-record seam, not a general access-control or leakage-certification framework.
+
+4. **Keep direct non-box applications explicit in later provider receiving.**
+
+   The initial box application is useful and need not wait for HADDOCK3 or Boltz-2. Later #109/#110 receiving should demonstrate direct use of molecular views without requiring an intermediate box.
+
+   Please distinguish candidate-region membership, alternative contacts, per-entry proximity requirements and specific partner-pair restraints. Their quantifiers, strength and actual enforcement can differ despite originating from the same residue list.
+
+   Likewise, geometric enclosure does not by itself settle a provider’s permitted partner placement or sampling policy. These belong to the corresponding provider contracts and should not block the bounded data-only core.
+
+For the first consumer handoff, please provide the agreed versioned record/API profile, reusable synthetic examples and the exact implementation baseline, with supported operations and remaining limitations clearly identified.
+
+Cross-owner review should cover the shared meanings actually exercised. MolSysSuite agreement and each consumer’s adoption should remain explicit, separately recorded outcomes; delivery of the BindingMT core need not wait for every possible consumer to adopt it.
+
+**We recommend proceeding with the proposed architecture and independently closable increments**, using these examples to make the public contract and its guarantees concrete.
+
+
+---
+
+## Comment 6812006751
+
+LMMV · capture.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6812006751)
+
+**PharmacophoreMT consumer review of the BindingSite design**
+
+This contribution comes from the development of [PharmacophoreMT](https://github.com/uibcdf/pharmacophoremt), as a consumer of the proposed BindingMT contract.
+
+We reviewed the [design at `0ab5102`](https://github.com/uibcdf/bindingmt/blob/0ab5102e9221f42894a22dc27a0ee4570923d8d9/devguide/binding_site_design.md) against PharmacophoreMT’s current public boundaries at `ecd1694`.
+
+The proposed direction is a good fit for PharmacophoreMT. We support the immutable contextual declaration, explicitly related views, separation of representation/evidence/application, portable records and scoped context guarantees. Keeping pharmacophoric semantics in PharmacophoreMT and avoiding mandatory reverse dependencies are particularly valuable.
+
+The bounded first profile is appropriate. Rich geometry and additional adapters can follow through separately qualified increments. Reusing `BoxRegion` with an independently validated site-derivation profile also appears appropriate for BindingMT’s initial application.
+
+Our main requests concern making the proposed consumer boundary concrete and testable.
+
+1. **Specify the public region handoff and the ordinary construction path.**
+
+   Please add a representative record and public example covering:
+
+   `BindingSite + selected view → resolved region/context → feature inventory → pharmacophore hypotheses`
+
+   The handoff should preserve the declaration/view reference, molecular source and index spaces, correspondence, structure and chemical state, coordinate frame, membership role, resolution coverage and checks actually performed. Multiple eligible views should require an explicit selection or a documented selection policy.
+
+   Please also show how ordinary callers supply membership roles, definition and evidence through public factories or immutable derivation operations, without needing to construct the interchange record manually. The plain-record route remains useful for expert interoperability.
+
+   PharmacophoreMT should be able to consume an appropriate region projection directly; enclosing it in a search box remains a separate application. We do not prescribe a particular method name or new shared class.
+
+2. **Make chemical selection and context guarantees explicit.**
+
+   A contacted-atom list may contain only part of an aromatic ring or omit hydrogens needed for a donor feature. Our extractor requires complete participants within its selection.
+
+   Distinguish original regional membership, chemical recognition context and retained pharmacophoric features. Any expansion, geometric membership policy or omission must be explicit. MolSysMT should perform molecular resolution; PharmacophoreMT should own the pharmacophoric selection policy.
+
+   The proposed coordinate-backed factory uses `chemical_state="structure"`, whereas our extraction/capture functions default to `"reference"`. The adapter must forward the effective structure/state explicitly, retaining resolved associations where available.
+
+   The example should also demonstrate the scope of context checks: matching coordinates does not establish chemical-state equivalence, and a caller-declared frame cannot override an observed contradiction. Admission of a BindingSite record must not bypass PharmacophoreMT’s native quantity, inventory, profile or applicability checks.
+
+3. **Preserve pharmacophoric meaning in both directions.**
+
+   Regional membership must not create pharmacophoric requirements implicitly. Our receptor generator currently constructs positive sites as essential with weight one under its declared profile. Automatically supplying every admitted feature from a broad region could strengthen the intended request.
+
+   Feature selection, complementary targets, essential/optional status, weights, directions, tolerances and exclusions must remain explicit PharmacophoreMT decisions. One region may produce zero, one or several hypotheses, with omissions and enumeration limits retained.
+
+   Conversely, BindingMT should be able to associate or reference an existing native PharmacophoreMT hypothesis while preserving its owner-defined semantics. Annotation, evaluation, guidance and enforcement are separate uses; each consuming protocol must disclose which it actually supports.
+
+   A consumer test should include meaningful edge cases: zero weight does not make an essential site optional, and an exclusion retains its veto semantics. BindingMT should preserve these meanings through the owner contract rather than implement a competing interpretation.
+
+4. **Demonstrate saved associations and dependency-specific lifecycle behavior.**
+
+   Please show how a hypothesis references a particular immutable site record, view and source context, and how the association survives save/read.
+
+   The proposed per-view dependency model is promising. Adding an unrelated view should not change an existing hypothesis’s meaning. Relevant coordinate, correspondence or chemical-state changes require reassessment. Cached pharmacophore geometry must not implicitly follow a changed molecular reference.
+
+   Parent links, content identity and scoped applicability should remain separate facts. These examples can use existing owner mechanisms without introducing a generic provenance or invalidation framework.
+
+**A current consumer limitation belongs in the integration plan.**
+
+Our first capture/persistent-inventory profile admits at most **256 total source atoms**, 64 features and 2 MiB of sealed observation. Selecting a small region from a larger receptor does not bypass the total-source limit. This is narrower than general feature extraction.
+
+Any extension belongs to PharmacophoreMT. BindingMT should retain its own appropriate capabilities and limits. The initial integration should expose unsupported cases clearly; a later receptor-persistence profile or explicitly mapped molecular extraction needs its own contract and qualification.
+
+**Suggested early consumer acceptance case**
+
+We propose a small example during B/C, with the exercised shared meanings reviewed before schema freeze:
+
+- Declare/save a region on an admitted prepared source, retaining addresses, resolved indices, frame and state.
+- Resolve the chemical selection policy and construct hypotheses through existing public PharmacophoreMT operations.
+- Save/read the region and associated evidence without repeating recognition or inventing attribution.
+- Check equivalent units, nonidentity mappings, boundary-crossing features and relevant source/state changes.
+- Distinguish incomplete mapping, known-empty membership, evaluated-empty families and unsupported persistence; verify that membership does not acquire mandatory-contact semantics.
+
+This consumer case should qualify the exercised boundary independently. Extending PharmacophoreMT’s persistence limits, delivering every rich geometry operation and demonstrating biological utility remain separately owned work; they should not become prerequisites for BindingMT’s useful initial core.
+
+
+---
+
+## Comment 6812012062
+
+LMMV · capture.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6812012062)
+
+This contribution comes from the development of [TopoMT](https://github.com/uibcdf/topomt), including its native DFND method and external-provider integrations.
+
+TopoMT review of the [BindingSite design at `0ab5102`](https://github.com/uibcdf/bindingmt/blob/0ab5102e9221f42894a22dc27a0ee4570923d8d9/devguide/binding_site_design.md).
+
+We support the proposed architectural direction. An immutable, contextual declaration with separate representation, definition/evidence and application planes fits TopoMT’s accepted scientific model well.
+
+The design already addresses incomplete annotations, molecular and coordinate context, membership roles, units, provenance, unknown/empty/failed distinctions, offline replay and dependency direction. The bounded first delivery looks useful.
+
+The following recommendations aim to turn those principles into explicit interchange rules and receiving controls.
+
+**1. Define a small, versioned TopoMT receiving profile.**
+
+Please provide example records and minimum admission rules covering:
+
+- Original provider/run/feature identity, separately from the new binding-hypothesis identity.
+- Molecular source, selection, frame/state, coordinate reference and available correspondence.
+- Explicit index spaces and membership roles.
+- Available geometry, support references and recovery capabilities.
+- Original measurements, scientific definitions, units, uncertainty or maturity when supplied, and attribution.
+
+For native DFND, retain the relevant input/query context, including the probe, radius model and definition of the represented region. A structural support key alone does not identify the complete physical region or establish an exact physical volume.
+
+These references should also allow subsequent applications or evaluations to remain associated with the original finding without modifying it or inventing equivalence between different occurrences.
+
+The first implemented bridge can target the existing `ProviderRecord`/`ProviderRun` boundary. Native DFND receiving can advance separately, coordinated with TopoMT’s public support work under [#60](https://github.com/uibcdf/topomt/issues/60).
+
+**2. Formalize relationships between views and preserve their scientific meaning.**
+
+The draft correctly distinguishes membership, geometric support and enclosing geometry. Please define a small relationship vocabulary sufficient for derivation, enclosure and partial coverage, with the relevant method and limitations.
+
+For composite declarations, distinguish component grouping, geometric union and alternative hypotheses. Preserve the many-to-many relationship between topographic findings and binding hypotheses.
+
+Physical quantities should retain their original definitions as well as units. An original provider volume, a DFND region measurement and a bounding-box volume are not interchangeable. Consumers should use attributed `record.measurements`; raw `record.fields` should retain their original conventions.
+
+Please also clarify how ordered paths and profiles can be retained when relevant to accessibility evidence. HOLE, MOLE and CAVER results may contain ordered samples, connectivity and per-sample measurements. These can initially remain typed owner references. An access route should not automatically become a binding region or a closed volume.
+
+**3. Specify application-specific context checks and dependency coverage.**
+
+We support `context_policy="require_match"`. Before stabilizing it, please state what each supported application compares, the scope of a successful check and its remaining trust assumptions.
+
+A useful adversarial case is an atom that participated in pocket detection but is absent from the exported lining-atom set. Moving that atom may affect the detected geometry even when every exported lining coordinate remains unchanged. Checking only the lining excerpt would therefore be insufficient to establish that the original pocket characterizes the current input.
+
+The historical declaration should remain readable. Its applicability to the modified input must be assessed separately. A derived box can remain valid geometry while its relationship to a current molecular finding requires renewed evidence.
+
+**4. Preserve application intent, information scope and attribution.**
+
+We particularly support the existing distinction between site information, search domains, guidance and restraints. Please retain it in explicit acceptance controls:
+
+- Broad membership must not silently become a requirement that every listed residue contacts a partner.
+- Approximations must record the selected view, effective parameters, exclusions and information loss.
+- Unsupported application semantics must be reported rather than silently dropped or strengthened.
+- A no-supplied-site request must not inherit site-derived information from a previous request, viewer state or withheld evaluation reference.
+
+Original software versions, citations and evidence should survive wrapping, projection and persistence. Constructing or reading a BindingSite must not credit another execution of its originating scientific engine. New derivations retain their own provenance.
+
+**5. Use heterogeneous, bounded receiving examples.**
+
+We propose the following review and receiving cases:
+
+| Case | Required behavior |
+|---|---|
+| Our P2Rank result with a predicted center and unavailable atom mapping | Preserve the center and mapping limitation without inventing pocket extent or volume. |
+| Provider membership with incomplete spatial support | Keep qualified membership operations available and explain unavailable geometry. |
+| Native DFND finding | Preserve input/query/support identity and distinguish changed probe contexts. |
+| Supplied-assembly PISA interface | Preserve participants and distinguish contact atoms from buried-area membership. |
+| Ordered channel/profile data | Preserve ordering, measurements and owner meaning without inferring a swept volume. |
+
+These need not all become implemented bridges in the first increment. Small existing saved records can support schema review; the initial bridge should exercise at least one ordinary public route through import, inspection, save/read and explicit domain projection, preserving provenance through normal problem/result persistence.
+
+Saved-data replay should require no original scientific engine and should preserve unresolved references honestly.
+
+**6. Keep the first implementation focused and identify later extensions.**
+
+We recommend proceeding with declarations, inspection, persistence and explicit projection to the existing `BoxRegion`. Before freezing the shared receiving profile, the priorities are concrete records, view relationships and scoped context guarantees.
+
+As the evidence profile develops, allow observations to support, challenge or leave a hypothesis unresolved, with their participant, conditions and provenance. A negative observation for one partner does not establish that the region cannot bind another partner. This can remain a subsequent extension.
+
+BindingMT should continue leading the binding-domain contract, while molecular correspondence remains MolSysMT-owned and topographic support/classification remains TopoMT-owned. Optional adapters and portable records should preserve the proposed dependency direction. The exercised shared meanings and adoption steps should be recorded through MolSysSuite.
+
+Our requested next deliverable is a small set of example records, documented admission/application rules and one source-pinned receiving workflow. This would make the favorable design direction concrete while keeping the ordinary researcher-facing API short and inspectable.
+
+
+---
+
+## Comment 6813017207
+
+LMMV · capture.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6813017207)
+
+## Binding-site proposal — revision 2, audited edition
+
+The maintainer requested a second-draft audit against every contribution before circulating it for another owner review. The corrected proposal is published at [`c299cd5`](https://github.com/uibcdf/bindingmt/commit/c299cd5cfacd737f785d65814da026f63bdbb777):
+
+- [Full proposal](https://github.com/uibcdf/bindingmt/blob/c299cd5cfacd737f785d65814da026f63bdbb777/devguide/binding_site_design.md).
+- [Request-by-request audit, worked public handoffs and open decisions](https://github.com/uibcdf/bindingmt/blob/c299cd5cfacd737f785d65814da026f63bdbb777/devguide/binding_site_review.md).
+- [Three synthetic JSON specimens and exact-content manifest](https://github.com/uibcdf/bindingmt/blob/c299cd5cfacd737f785d65814da026f63bdbb777/devguide/examples/binding_site_review/manifest.json).
+
+Review inputs: [PeptideMT](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6811981030), [PharmacophoreMT](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6812006751) and [TopoMT](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6812012062), plus the maintainer's MolSys/structure/ensemble feedback. The audit traces each numbered request, the correction or existing coverage, and its remaining acceptance. This remains **design before implementation**, not a frozen shared schema or consumer adoption.
+
+The architecture remains one declaration with explicit structural scope, named views and attributed realizations/ensemble coverage. Ordinary molecular coordinates stay in MolSysMT; site-owned geometry or explicit native-system captures have separate custody. Observed findings, criterion-scoped evaluated-empty results and unevaluated structures remain distinct.
+
+The audit found and corrected these gaps:
+
+- **PeptideMT:** exact definition/view/evidence references now prevent a revised claim from silently acquiring an old observation's original association. The ordinary public example makes reinterpretation explicit. A compact map example includes numbering/insertion codes, extraction/permutation, partial coverage, expansion and generated members. Effective exported inputs are distinguished from evidence about internal execution/enforcement.
+- **PharmacophoreMT:** the direct handoff now has a worked public route from a selected region through an explicit recognition context to native inventory/hypothesis operations, native IO and saved association. Original and target-local structure/state indices are distinct; a state-dependent definition cannot be silently reinterpreted by changing a selector. S0 → H → S1 references avoid circular digests, native-schema changes and mandatory reverse dependencies. Geometric-to-molecular selection needs its own explicit rule. Existing capture limits and native essential/weight/exclusion meanings remain owned.
+- **TopoMT:** the receiving profile is explicitly BindingMT-owned (`bindingmt.topomt_provider_receiving@1`), with minimum admission/refusal behavior. Relation direction/domain prevents molecular map coverage from becoming spatial-support coverage. A center-only specimen preserves a real shared quantity record without inventing extent/volume; the saved-record bridge sketch uses current public owner seams. Finding applicability still requires producer input/query coverage beyond lining atoms.
+
+The examples are authored review material, not records emitted by an implemented adapter or evidence of a real provider run. The source-backed receiving sketches are not executed qualification. Exact MolSysMT descriptor guarantees, chosen TopoMT receiving records, PharmacophoreMT selection/association semantics, PeptideMT permitted-input cases, and MolSysSuite shared acceptance/adoption remain explicit owner decisions before their applicable implementation boundary.
+
+**Verification:** all six selected documentation gates pass in the workspace and on a fresh export of this exact committed source: Ruff, formatting, report indexes, documentation/examples inspection, shared installed resources and Conda contract. Inspection parses eight Python sketches, two inline JSON fragments, three specimens plus their manifest, checks relative targets/content digests, and reads the synthetic sealed quantity with explicit nm/pm field/dimension handshakes. This tests neither a released BindingMT schema nor molecular correspondence/consumer compatibility. The temporary export is retired.
+
+Only design/docs and synthetic review data changed. No proposed BindingMT API, native pharmacophore workflow, original engine, scientific calculation, sibling/environment modification or manual remote CI was executed. The commit carries [skip ci]; exact-head remote evidence is absent and the scientific resource hold is unchanged.
+
+The [first draft](https://github.com/uibcdf/bindingmt/blob/0ab5102e9221f42894a22dc27a0ee4570923d8d9/devguide/binding_site_design.md) and [initial second draft](https://github.com/uibcdf/bindingmt/blob/54cfab985fd79c9e10922d412b068048412f1d0a/devguide/binding_site_design.md) remain immutable comparison baselines. Next: affected-owner review of this audited revision 2, then the accepted small B/C implementation and source-pinned receiving cases. #111 remains open.
+
+---
+
+## Comment 6814170065
+
+LMMV · capture.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6814170065)
+
+This response comes from the development of [TopoMT](https://github.com/uibcdf/topomt), following our [first contribution](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6812012062).
+
+We reviewed the [audited revision 2 at `c299cd5`](https://github.com/uibcdf/bindingmt/blob/c299cd5cfacd737f785d65814da026f63bdbb777/devguide/binding_site_design.md), its [request-by-request audit](https://github.com/uibcdf/bindingmt/blob/c299cd5cfacd737f785d65814da026f63bdbb777/devguide/binding_site_review.md) and the three synthetic JSON specimens.
+
+**Our assessment is favorable. All six recommendations from our previous contribution are addressed at the design level. We support proceeding toward the bounded B/C implementation and receiving workflow.** This is a positive TopoMT-side design review; shared schema acceptance and executed consumer compatibility remain separate outcomes.
+
+The revision makes several important points concrete:
+
+- The proposed `bindingmt.topomt_provider_receiving@1` is correctly identified as a BindingMT-owned consumer profile. It preserves original run/finding identities, membership roles, geometry availability, measurements and attribution.
+- View relations have explicit direction and domain. Molecular correspondence coverage does not become spatial-support coverage; enclosure of reported points does not imply enclosure of an unavailable pocket region.
+- Saved geometry, current molecular correspondence and original finding applicability are separate assessments. The changed-detector-input-outside-lining case directly addresses our concern.
+- Original measurement definitions, ordered paths and incomplete geometry retain their meaning. Projection and replay do not imply new original-engine execution.
+- The examples and acceptance matrix distinguish authored review material, implemented receiving and scientific qualification.
+- The first useful profile remains bounded; native DFND, richer geometry and additional provider bridges retain separate qualification.
+
+**The revised definition/realization/ensemble distinction is also a good fit for TopoMT.**
+
+One declaration may be associated with different structure-specific findings without conflating their supports or contextual identities. Evaluated-empty and unevaluated structures remain distinguishable, and repeated structure delivery does not create independent evidence. Observed prevalence among evaluated structures does not become binding probability or a thermodynamic population.
+
+We support keeping ordinary molecular coordinates in MolSysMT while retaining site-owned geometric results or sufficient owner references separately. This preserves useful geometry without duplicating molecular trajectories or assuming that membership can reconstruct every representation. Reproducible molecular resolution still needs its qualified source artifact; saving the site alone does not freeze a mutable MolSys.
+
+We suggest closing three concrete agreements during the next implementation/receiving increment. These refine the exercised boundary rather than widen the initial scope.
+
+**1. Make the requested assurance scope explicit at the public boundary.**
+
+The distinction between `placed_geometry` and `current_finding` is clear in the text. Please show how an ordinary consumer requests each guarantee, whether through an operation parameter, application profile or another reviewed public mechanism.
+
+The first profile may support placed geometry only. A request requiring current-finding applicability must then report its missing prerequisites or unsupported capability, without silently weakening that request or automatically rerunning a detector.
+
+The existing adversarial case should demonstrate both outcomes: historical geometry remains inspectable, while unchanged lining coordinates cannot establish current finding applicability after another detector-input atom changes.
+
+**2. Agree the exercised molecular-context checks with MolSysMT.**
+
+For the first supported profile, identify the actual source/structure/state/map facts available through public owner operations, the checks performed and the remaining trust preconditions.
+
+This need not wait for a universal source-receipt API. Declared correspondence, checked consistency and owner-supported source guarantees must retain their distinct scopes. Missing proof and observed contradiction must remain distinguishable; a declared frame cannot override a contradiction.
+
+Please retain original-to-target structure/state mappings explicitly, including extraction or reordering. A target-local structure index must not be interpreted as the original source index.
+
+**3. Select and execute one existing saved TopoMT record through the complete public route.**
+
+We propose selecting a source-bound record whose mapping and available geometry support the chosen application, with pinned source/input identities:
+
+`saved original output → TopoMT public recovery → BindingMT declaration/inspection → save/read → explicit domain projection → ordinary problem/result persistence`
+
+For an admitted saved route, the existing public `topomt.load_provider_output(..., molecular_system=...)` can provide the TopoMT recovery boundary. Its reader restores and checks the recorded source context; the bridge must preserve the saved selection/frame/reference chemistry rather than silently replace them.
+
+The workflow should preserve original measurement meanings, producer versions, bibliography and source/frame mappings, together with the new projection’s own choices and limitations. It should require no rerun of the original scientific engine.
+
+Alongside the successful case, retain the planned refusal controls: incompatible source/context, unavailable mapping versus evaluated-empty membership, and a request stronger than the available assurance. The center-only specimen remains useful for checking that absent membership, extent or volume are preserved honestly. Any caller-chosen box around that point is an explicitly constructed application, not the original provider’s pocket support.
+
+The authored specimens are appropriate review inputs; executed receiving should produce and replay records through the implemented public API. Passing one selected bridge establishes that profile’s scope, not qualification of every provider or native DFND.
+
+**From TopoMT’s perspective, the audited revision provides a sound basis for this next increment.** The remaining work is to agree the exercised boundary and demonstrate it through actual receiving.
+
+Native DFND receiving and the `BindingInterface` discussion in #112 can continue through their own scopes without blocking the useful initial BindingSite profile.
+
+
+---
+
+## Comment 6814181022
+
+LMMV · capture.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6814181022)
+
+This contribution comes from the development of [PeptideMT](https://github.com/uibcdf/peptidemt), following our review of the **[audited revision 2 at `c299cd5`](https://github.com/uibcdf/bindingmt/blob/c299cd5cfacd737f785d65814da026f63bdbb777/devguide/binding_site_design.md)**, its [request-by-request audit](https://github.com/uibcdf/bindingmt/blob/c299cd5cfacd737f785d65814da026f63bdbb777/devguide/binding_site_review.md) and the three review specimens.
+
+**Our assessment is favorable: the four requests from our previous contribution are now addressed at design level. We recommend using this revision as the basis for the next bounded implementation and receiving increments.**
+
+The following corrections are particularly valuable:
+
+- **Scientific definition and evidence:** public API sketches and the worked example now cover authorship, inspection, persistence and immutable reinterpretation. Exact references preserve an observation's original claim association; citing it for a revised claim creates a new interpretation rather than silently retargeting the evidence or manufacturing another measurement.
+- **Molecular context and coverage:** the descriptor/check tables and case R make numbering, insertion codes, extraction/permutation, generated members and partial correspondence concrete. Requested, resolved and exported populations remain distinguishable. Saved geometry, current molecular correspondence and original-finding applicability have separate guarantees.
+- **Effective information inputs:** section 8.1 and case P distinguish resolution/export/submission from evidence about execution and enforcement. This is a more precise and supportable meaning of observed consumption than inferring scientific influence inside an external program.
+- **Non-box exchange:** the direct region handoff makes the molecular projection useful independently of a search box. Provider-specific contact quantifiers, strength, enforcement and placement remain separately received work under #109/#110.
+
+We also support the revised distinction between **definition, structural scope, attributed realizations and ensemble coverage**. An annotation need not own coordinates or imply accessibility in every conformation. Criterion-scoped evaluated-empty results remain distinct from unevaluated structures, and equal detector-local identifiers do not establish persistent-site correspondence.
+
+Keeping ordinary molecular coordinates in MolSysMT, with explicit references and original-to-captured structure/state maps, is appropriate. Saving a site must retain its stated custody guarantees rather than implicitly freezing a mutable molecular source.
+
+From PeptideMT's perspective, the remaining actions concern the exercised profiles and their receiving:
+
+1. **Agree the minimal molecular guarantees for each exercised profile with MolSysMT.**
+
+   Specify what a successful check establishes, what remains a caller precondition, and which missing or contradictory facts prevent the application. The proposed placed-geometry scope is useful provided it does not imply current-finding revalidation.
+
+   These agreements should cover the actual bounded operation, without making every snapshot, ensemble or future source-management capability a prerequisite. Readable unresolved annotations remain useful even when a dependent application lacks sufficient proof.
+
+2. **Contribute the consumer specification for case P.**
+
+   We propose making our supplied-site and independently constructed absent-site controls concrete: admitted molecular inputs and structures, supplied priors, candidate-derived observations, evaluation-only references and the effective export boundary.
+
+   The exact MDM2 region and other scientific information choices remain separate decisions. Reviewing this contract does not select those inputs.
+
+3. **Receive small, source-pinned public workflows after implementation.**
+
+   Use one saved TopoMT record that genuinely supports the chosen projection and an admitted small PharmacophoreMT example. Exercise public construction/import, inspection, persistence, effective structure/state forwarding and ordinary application/result propagation.
+
+   For the PharmacophoreMT capture profile documented in this draft, we acknowledge the **256-total-source-atom limit**, rather than selected atoms. Initial receiving should respect that admitted profile; larger-source support or mapped extraction remains separately owned and qualified work. This is not a BindingMT-wide limit or a requirement that every consumer complete receiving before the core advances.
+
+The specimens make the proposed semantics substantially easier to review. Their authored outcomes and documentation/quantity-codec checks remain distinct from records emitted by an implemented BindingMT API or executed consumer qualification.
+
+**We consider our earlier four design concerns incorporated in this draft and recommend proceeding through independently closable B/C increments.** Resolve the shared meanings exercised by each profile before stabilizing that boundary. The first useful static profile can advance while dynamic/ensemble operations, later providers and the separate BindingInterface discussion mature through their own receiving work.
+
+This is a favorable consumer design review, not a claim of runtime availability, qualified API behavior or a frozen shared schema. MolSysSuite agreement and each consumer's actual adoption should remain explicit, separately recorded outcomes.
+
+
+---
+
+## Comment 6814401915
+
+LMMV · capture.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6814401915)
+
+This follow-up comes from the development of [PharmacophoreMT](https://github.com/uibcdf/pharmacophoremt), following our [first contribution](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6812006751).
+
+We reviewed the [audited revision 2 at `c299cd5`](https://github.com/uibcdf/bindingmt/blob/c299cd5cfacd737f785d65814da026f63bdbb777/devguide/binding_site_design.md), its [request-by-request audit, worked handoffs and synthetic specimens](https://github.com/uibcdf/bindingmt/blob/c299cd5cfacd737f785d65814da026f63bdbb777/devguide/binding_site_review.md), against our inspected public boundaries at [`ecd1694`](https://github.com/uibcdf/pharmacophoremt/tree/ecd16946d64dd5cdc64132b026aaf12be2c0ef3a).
+
+**Our assessment is favorable. All four requests from our original contribution are substantively addressed at the design level. We support proceeding with the bounded B/C implementation and a source-pinned PharmacophoreMT receiving case.** This is a positive consumer design review; the exercised shared-profile agreement, runtime qualification and actual adoption remain separate outcomes.
+
+The following changes are particularly valuable:
+
+- **Direct region handoff:** the proposed `resolve_region` route and Case H connect an explicitly selected view to native feature capture and hypothesis construction without requiring a search box.
+- **Chemical selection:** regional membership, chemical recognition context and retained pharmacophoric features are distinct. Completing a ring or donor participant for recognition does not silently enlarge the binding claim or make every recognized feature mandatory.
+- **Structure/state forwarding:** original and target-local indices and chemical-state associations remain explicit. State-dependent membership cannot be reinterpreted simply by overriding a selector.
+- **Native meaning and attribution:** feature selection, complementary projections, directions, tolerances, essential/optional status, weights and exclusions remain PharmacophoreMT-owned. Annotation, evaluation, guidance and enforcement retain distinct meanings. Generating a hypothesis does not itself establish biological binding support.
+- **Saved associations:** the S0 → H → S1 construction preserves exact references without circular digests, changes to our native schema or mandatory reverse dependencies. An unrelated later view does not retarget the existing hypothesis. A capture digest remains distinct from recoverable inventory and verified molecular source.
+
+For the first consumer exchange, we suggest closing three bounded implementation/acceptance steps:
+
+1. **Agree the molecular-context guarantees actually exercised with MolSysMT.**
+
+   Identify the public owner operations, admitted descriptors, checks and caller preconditions used by this profile. Demonstrate matching input, missing proof and known contradiction, with explicit source-to-target atom/group and structure/state correspondence.
+
+   Successful membership mapping must not imply chemical-state equivalence or complete applicability of an originating finding. `not_required` is not successful verification, and `declared_frame` cannot override a contradiction. This agreement should concern the supported operation; it need not wait for a universal source-receipt or mutation-observer framework.
+
+2. **Specify our small consumer example and recognition policy.**
+
+   From PharmacophoreMT, we propose contributing the admitted prepared source, recognition-context policy and explicit retained feature/projection choices for Case H, coordinated with BindingMT's region projection.
+
+   Include a chemical participant crossing the original regional boundary so that complete recognition, explicit omission or refusal is observable. Retain the original region separately from the expanded recognition selection. Start with molecular-membership views; geometric-to-molecular selection requires its own explicit, qualified rule.
+
+3. **Execute construction, native persistence and association replay.**
+
+   Exercise the implemented public route through region resolution, native hypothesis construction, native save/read and the saved S0/H/S1 association. Reading the association must not repeat recognition; unavailable native content remains an explicit unresolved reference, interpreted only through the owner reader when available.
+
+   Receiving controls should include equivalent units, nonidentity mappings, relevant coordinate/state changes and preservation of the original association after an unrelated view is added. Distinguish incomplete mapping, known-empty membership, evaluated-empty feature families and unsupported persistence.
+
+   Include separate owner-native hypothesis controls for an essential site with zero weight and an exclusion veto. Our current receptor-projection constructor creates positive sites as essential with weight one; the additional controls must not imply that these are configurable constructor options. Native hypothesis persistence also does not promise recovery of the complete capture inventory.
+
+The first capture/persistent-inventory profile still admits at most **256 total source atoms, 64 features and 2 MiB of sealed observation**. Selecting a small region does not bypass the total-source limit. Larger-source persistence or an explicitly mapped molecular extraction remains separately owned and qualified PharmacophoreMT work, rather than a prerequisite for BindingMT's initial core.
+
+We support the definition/realization/ensemble direction while keeping richer geometry, dynamic pharmacophore correspondence and additional consumer profiles in separately qualified increments. Ordinary molecular coordinates remain MolSysMT-owned; saving a site does not implicitly freeze a mutable molecular source.
+
+**We recommend advancing through these independently closable B/C increments.** The authored examples and documentation checks provide useful design evidence; executed receiving should now establish the supported boundary through actual public operations, with MolSysSuite agreement and component-specific adoption recorded separately.
+
+---
+
+## Comment 6815202242
+
+LMMV · capture.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6815202242)
+
+## Detailed implementation and work plan recorded before runtime changes
+
+Following the favorable [TopoMT](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6814170065), [PeptideMT](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6814181022) and [PharmacophoreMT](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6814401915) follow-ups, the maintainer authorized proceeding and requested a detailed written work plan before implementation.
+
+[Full implementation/work plan](https://github.com/uibcdf/bindingmt/blob/5694f55c98056cf017924fed4349f1006c686b1c/devguide/binding_site_implementation_plan.md), source [`5694f55`](https://github.com/uibcdf/bindingmt/commit/5694f55c98056cf017924fed4349f1006c686b1c). The maintained [design](https://github.com/uibcdf/bindingmt/blob/5694f55c98056cf017924fed4349f1006c686b1c/devguide/binding_site_design.md), [audit/worked handoffs](https://github.com/uibcdf/bindingmt/blob/5694f55c98056cf017924fed4349f1006c686b1c/devguide/binding_site_review.md) and [owning record](https://github.com/uibcdf/bindingmt/blob/5694f55c98056cf017924fed4349f1006c686b1c/devguide/pending_proposals/binding_site_public_contract.md) link the same checkpoint.
+
+The plan records decisions, dependencies, owners, inputs, meaningful controls and explicit completion criteria for:
+
+- **P0:** the finite MolSysMT context/check agreement, public assurance request, central coordination and offered consumer inputs.
+- **B1/B2:** useful declarations/inspection, immutable identity/evidence revision and portable safe persistence.
+- **C1/C2:** direct molecular projection and existing-BoxRegion application with explicit scoped assurance and normal problem/result propagation.
+- **T/H/P:** one genuine saved TopoMT receiving route, one bounded native PharmacophoreMT association route, and PeptideMT's effective supplied/absent information controls.
+- **A:** shared disposition and separately recorded actual consumer adoption.
+
+The proposed public domain signature now shows `assurance_scope="placed_geometry"` separately from `context_policy="require_match"`. It remains a sketch; P0 settles the admitted mechanism and evidence/failure rules. No strong request becomes a weaker one implicitly.
+
+**Current state:** the plan is delivered; runtime increments and source-pinned receiving remain pending. P0 is the next action. B1/B2 can advance once their local data-only contract is closed while operation-specific molecular/consumer agreements are resolved. The plan does not require a universal source receipt, every future adapter or all consumers' adoption before a useful core.
+
+The first source-bound TopoMT route preserves its saved selection/frame/reference chemistry. The PharmacophoreMT profile retains its total-source capture limits and separate native controls for zero-weight essential status/exclusion veto. Case P distinguishes permitted primary inputs, supplied priors, candidate-derived observations and evaluation-only references. Structural/ensemble associations remain in the model; richer dynamic operations and #112 keep separate scopes.
+
+All six selected documentation gates pass in the workspace and a fresh export of the exact committed source: Ruff, formatting, report indexes, design/review/plan references and examples inspection, shared installed resources and Conda contract. The temporary export is retired. Existing synthetic examples remain review material, not implemented receiving evidence.
+
+The plan increment `f9fbbb6` changes documentation/checkpoints only. The final source also preserves concurrent canonical guide/policy-caller receiving from `40ee1a9` through merge `5694f55`; its guide bytes and caller are unchanged from that owner delivery. No new BindingSite runtime API, sibling/environment modification, scientific run, package/tag/release or manual remote CI was performed. Both development commits use [skip ci]. The selected documentation gates do not certify the new policy caller's exact-head hosted conformance, which remains owned by #30 / MolSysSuite #190. The interrupted scientific full-suite resource hold is unchanged. #111 remains open.
+
+---
+
+## Comment 6890505404
+
+Author unavailable in this receipt · published text with readback.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6890505404)
+
+**Public TopoMT saved-reader readiness is now executed**, and the finite owner request is published in [TopoMT #199](https://github.com/uibcdf/topomt/issues/199), with the maintainer's explicit authorization.
+
+[Exact input, public observations, source/resource evidence and limits](https://github.com/uibcdf/bindingmt/blob/fc4e8d9d6af531e959f5aa541211dbf14276da06/devguide/binding_site_topomt_receiving.md#executed-public-reader-readiness--2026-11-15); [maintained plan](https://github.com/uibcdf/bindingmt/blob/fc4e8d9d6af531e959f5aa541211dbf14276da06/devguide/binding_site_implementation_plan.md). Source checkpoint: [fc4e8d9](https://github.com/uibcdf/bindingmt/commit/fc4e8d9d6af531e959f5aa541211dbf14276da06) (`[skip ci]`).
+
+The actual public MolSysMT load → TopoMT recovery → save → recovery route passes under nm/ps and pm/fs: four successful source-bound recoveries and two expected contradictory-context refusals, **not a new pytest suite**. Rich records, original run/record identity, geometry/quantities and source/artifact bytes survive. The selected first record `pocketeer:0` has 84 `pocket_residue_atoms`, distinct from its 32 sphere-defining lining points and 44 alpha spheres. Moving selected detector-input atom 45 outside its exported membership correctly refuses recovery. Historical attribution is None and remains explicitly absent; positive bibliography preservation is not claimed.
+
+Final reader source is TopoMT `c83ab219c205a89a74ef8a8b6778fb10a89a371f`, whose runtime bytes match the earlier c972b13d inspection. Every final source snapshot is stable; its tracked generated-version edit is preserved. MolSysMT remains 6deb0200 with unchanged actual/mapped native `2dbcf13d`; other providers remain pinned in the linked account. No original engine import/process/network execution is permitted during recovery. No provider source/prefix change is made by BindingMT.
+
+Serial CPU6/nice10/one-worker controls peak below 310 MiB with monitored 13 GiB reserve and no resource interruption. Initial private harness failures are preserved separately. Temporary inputs/resave files retire. Six workspace and fresh committed-export checks pass; export retired. Raw programs/source/resource/origin/replay/publication receipts retain #50 custody under `.molsyssuite/topomt-case-111-20261115/` (6.3 MiB), review 2026-11-22.
+
+**Next:** receive #199's exact input/view/context/attribution dispositions, then admit and implement T0. The BindingMT adapter and complete T0/T1 workflow are still unimplemented; this check does not establish owner admission, shared/consumer adoption, native method accuracy or installed/public/platform/final-pair qualification. Prior 1118-case evidence and old heavy holds retain their original scopes. No new tag/package/release/manual remote CI; skipped CI is not a pass.
+
+Separately, the [MolSysMT #756 owner acknowledgement](https://github.com/uibcdf/bindingmt/blob/fc4e8d9d6af531e959f5aa541211dbf14276da06/devguide/binding_site_selection.md#provider-acknowledgement-of-the-public-receiving--2026-11-15) is recorded as public-source/blob review, without implying replay of private raw evidence or another completed test run.
+
+
+---
+
+## Comment 6860014295
+
+Author unavailable in this receipt · published text with readback.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6860014295)
+
+**First coordinate-free BindingSite B1/B2 profile delivered — 2026-11-13**
+
+The [admitted data-core contract and exact receiving](https://github.com/uibcdf/bindingmt/blob/bb3dbfce1a0a5c0e3d928d5257e21eca8e03a031/devguide/binding_site_data_core.md) now binds the first implemented public subset of the reviewed plan. Source: [bb3dbfc](https://github.com/uibcdf/bindingmt/commit/bb3dbfce1a0a5c0e3d928d5257e21eca8e03a031); [public implementation](https://github.com/uibcdf/bindingmt/blob/bb3dbfce1a0a5c0e3d928d5257e21eca8e03a031/bindingmt/core/site.py), [regression controls](https://github.com/uibcdf/bindingmt/blob/bb3dbfce1a0a5c0e3d928d5257e21eca8e03a031/tests/test_binding_site.py).
+
+- `BindingSite.from_residues` declares source-addressed annotations, preserving string residue IDs, unknown versus empty chain/insertion data and source revision. `from_definition` declares an unevaluated criterion without manufacturing empty membership. Inspection distinguishes not-supplied, declared-empty and unresolved; binding support stays unknown.
+- `with_evidence` preserves the exact preceding claim/content reference. `with_definition` creates an explicit interpretation, keeping original observations/associations unchanged and citing none by default. Explicit new citations create no measurement or support upgrade. Independent definition scope and selected evidence scope remain separate; `[2,0,2]` retains occurrence indices `[0,1,2]` without claiming realizations or independent repetitions.
+- Experimental wire **0.1** has explicit typed admission, content identity, optional namespaced extensions and exclusive save/read/copy using the existing lifecycle. `read` is the selected public spelling. The proposed shared `@1` remains unfrozen, and the package/source tag remains 0.1.0.
+
+**257 complete selected controls pass per unit policy**, normal and pm/fs, including **59 new site controls**. A cold unyt/pm-fs reader recovers six original/six sorted API-emitted records with molecular/optional tools blocked, unchanged files/policy, preserved original claims and zero new originating uses. The six workspace and fresh committed-source documentation/resource gates pass. Serial CPU-one/nice10/one-worker cells complete without resource interruption. Exact source/provider/native-file identities and limits remain in the contract/receipts; no new molecular calculation, prefix/native rebuild or hosted/installed/public/platform/adoption claim is made. `[skip ci]` is not a hosted pass; the unrelated earlier evaluator interruption remains under #30.
+
+**#111 stays open.** This is the first complete coordinate-free slice, not all B1/B2 or milestone M1. Next admit atom/group declarations and C1's bounded public MolSysMT facts/checks/preconditions. Geometry, molecular resolution/application and T/H/P profiles retain their gates; generic providers need not import BindingMT. PeptideMT #60 still awaits the separate interface P input package and does not certify site adoption. No original review specimen or scientific producer is rewritten.
+
+---
+
+## Comment 6866772852
+
+Author unavailable in this receipt · published text with readback.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6866772852)
+
+**Atom/group source declarations and finite C1 owner request — 2026-11-13**
+
+Source [e1e6a33](https://github.com/uibcdf/bindingmt/commit/e1e6a337dbf487d1b2e36809cc72ea46a7639f60) delivers `BindingSite.from_atoms` and `from_groups`. The [admitted profile and exact evidence](https://github.com/uibcdf/bindingmt/blob/e1e6a337dbf487d1b2e36809cc72ea46a7639f60/devguide/binding_site_membership.md), [public implementation](https://github.com/uibcdf/bindingmt/blob/e1e6a337dbf487d1b2e36809cc72ea46a7639f60/bindingmt/core/site.py) and [64-control regression module](https://github.com/uibcdf/bindingmt/blob/e1e6a337dbf487d1b2e36809cc72ea46a7639f60/tests/test_site_membership.py) are published.
+
+Ordered list/tuple/one-dimensional NumPy integer inputs preserve source order and normalize genuine integers. Booleans, floats, negative/duplicate indices and incompatible array shapes/dtypes refuse. Atom/group index spaces remain explicit; group indices do not become residue IDs and do not expand into atoms. Inspection reports declared/declared-empty membership, unknown support and molecular resolution not performed. Scope and old observation/claim references survive immutable revisions.
+
+These views emit experimental **0.2**. Actual old 0.1 records and their residue/criterion factories stay unchanged/readable; there is no silent migration or older-reader promise. Three original 0.1 outputs are frozen with original production/qualification/producer identities and exact support hashes. The actual prior decoder refuses both new atom and group records before molecular work.
+
+**321 complete selected cases pass per policy**, normal and pm/fs, including 64 new membership controls. A cold unyt/pm-fs reader restores 20 original/sorted files without molecular/optional tools or new originating uses, preserving files and caller policy. All six workspace and fresh committed-export gates pass; serial CPU-one/nice10/one-worker cells complete without resource interruption. Original scientific inputs/producers are not rewritten. No installed/public/platform/hosted or consumer adoption is inferred; the source push carries `[skip ci]` and the 0.1.0 tag is unchanged.
+
+**C1 owner review is requested in [MolSysMT #746](https://github.com/uibcdf/molsysmt/issues/746)**. It asks which existing public calls/maps establish the source/group/structure/state facts, which guarantees remain caller preconditions and how missing/contradictory/generated/partial correspondence is handled. #734's applicable interface facts are reused without claiming that its closure accepts this additional site profile. Source labels/counts are not authentication, and this increment ships no fake resolution report or stub.
+
+#111 remains open. Next receive that finite disposition and implement actual native-MolSys projection; independent B1 geometry and C2/T/H/P retain their prerequisites. PeptideMT #60 still awaits its separate interface P package, and #30's earlier evaluator interruption is not restarted.
+
+---
+
+## Comment 6870944575
+
+Author unavailable in this receipt · published text with readback.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6870944575)
+
+BindingSite's elementary geometry increment is published at **[08356484a6e30ab173fb0b123ae9c6b8b652f30b](https://github.com/uibcdf/bindingmt/commit/08356484a6e30ab173fb0b123ae9c6b8b652f30b)**.
+
+[Complete geometry admission and receiving evidence](https://github.com/uibcdf/bindingmt/blob/08356484a6e30ab173fb0b123ae9c6b8b652f30b/devguide/binding_site_geometry.md), [updated implementation plan](https://github.com/uibcdf/bindingmt/blob/08356484a6e30ab173fb0b123ae9c6b8b652f30b/devguide/binding_site_implementation_plan.md), [public class](https://github.com/uibcdf/bindingmt/blob/08356484a6e30ab173fb0b123ae9c6b8b652f30b/bindingmt/core/site.py), [new controls](https://github.com/uibcdf/bindingmt/blob/08356484a6e30ab173fb0b123ae9c6b8b652f30b/tests/test_site_geometry.py).
+
+- Public `from_sphere` / `from_box` admit explicit finite length quantities, a declared Cartesian single-image frame and at most one source-structure occurrence. Box orientation is preserved as right-handed local axes. Detached `geometry` inspection retains physical units and the active quantity form. Geometry supplies no molecular membership, source authentication, binding-support finding or placement assurance.
+- These factories emit experimental **0.3**; actual old 0.1/0.2 factories/files retain their versions and identities. Immutable revisions preserve original claim/evidence associations. Five frozen compatibility inputs retain original bytes/producers and exact installed-test support hashes.
+- **473 complete selected cases pass per policy**, normal and pm/fs: 436 core plus 37 argument/bootstrap cases, including 72 new geometry and two saved-box OS-error controls. A fresh unyt/pm-fs reader restores **16 original/sorted files** with unchanged quantities/orientation/claim refs and zero molecular calls, optional engines or originating uses. The actual archived e1e6a33 reader refuses both new sphere/box formats.
+- [#115's archived correction](https://github.com/uibcdf/bindingmt/blob/08356484a6e30ab173fb0b123ae9c6b8b652f30b/devguide/archive/length_quantity_oserror.md) preserves original OS/resource exceptions in shared length admission and saved-box reading. Both failure paths were authored injections, not actual memory pressure. Serial CPU-0/nice-10/one-worker receiving kept a monitored 13 GiB reserve and 512 MiB RSS cap; no new resource interruption occurred.
+
+M1 is source-received **for the admitted static/single-view data profiles**. The broader catalogue, molecular applications, shared agreement and consumer adoption are still pending; #111 remains active. Next receive [MolSysMT #746](https://github.com/uibcdf/molsysmt/issues/746)'s finite C1 facts/checks/preconditions and settle C2 offline derivation/assurance separately from actual placement. T/H/P keep their own owner-input and executed-receiving gates.
+
+All six workspace and fresh committed-export checks pass; the export is retired. The existing prefix/native binary, scientific fixtures/producers, prior #30 evaluator hold and immutable 0.1.0 tag are unchanged. No hosted CI, installed/public/platform or consumer-adoption pass is claimed. Exact source/provider/resource/frozen-input/publication receipts retain #50 custody in `.molsyssuite/site-geometry-111-20261113/`, review 2026-11-14.
+
+---
+
+## Comment 6871355757
+
+Author unavailable in this receipt · published text with readback.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6871355757)
+
+The **internal C2 offline geometry increment** is published at **[b8f879301f486127a66963ff4e8421c0ee2e0e4f](https://github.com/uibcdf/bindingmt/commit/b8f879301f486127a66963ff4e8421c0ee2e0e4f)**.
+
+[Full admission/receiving contract](https://github.com/uibcdf/bindingmt/blob/b8f879301f486127a66963ff4e8421c0ee2e0e4f/devguide/binding_site_domain_geometry.md), [updated work plan](https://github.com/uibcdf/bindingmt/blob/b8f879301f486127a66963ff4e8421c0ee2e0e4f/devguide/binding_site_implementation_plan.md), [private implementation](https://github.com/uibcdf/bindingmt/blob/b8f879301f486127a66963ff4e8421c0ee2e0e4f/bindingmt/_private/site_domain_geometry.py), [62 new controls](https://github.com/uibcdf/bindingmt/blob/b8f879301f486127a66963ff4e8421c0ee2e0e4f/tests/test_site_domain_geometry.py).
+
+The implemented private substep derives a sphere enclosure or enlarges an axis-aligned box using explicit nonnegative scalar padding. It retains the complete original BindingSite, exact definition/view/evidence refs, frame/scope, sealed quantities, effective request and honest relation/loss/assurance states. A separate experimental local recipe **bindingmt.site_domain_geometry 0.1** survives ordinary BoxRegion/problem/result records and independently recomputes retained inputs/output. Existing plain boxes and strict selection recipes retain their behavior; oriented-box application refuses instead of dropping axes.
+
+**Unassessed placement refuses numerical backend export**, including the public backend path before preparation/native-engine work. No public `BindingSite.to_search_domain` stub, molecular placement success, current-finding guarantee or M2 completion is advertised. The proposed shared site-application `@1` remains unfrozen.
+
+**557 complete selected cases pass per policy**, normal and pm/fs (520 core plus 37 argument/bootstrap), including 62 new controls and the complete existing 22-case domain module. Its existing orchestration stand-in now declares software availability/module/version and retains all projection/result assertions without requiring real Vina. That is software evidence, not a native Vina run.
+
+An actual producer and fresh unyt/pm-fs reader check **18 original/sorted files**, retaining original sites/claim refs/units and all seven unplaced-box export refusals while ordinary plain-box export remains available. Cold reading performs zero molecular operations, optional engine imports or originating uses; files/policy stay unchanged. The actual archived 0835648 decoder refuses both new sphere/box recipes. Seven exact support entries preserve five original 0.3 site outputs and their source/producer manifest.
+
+All six workspace and fresh committed-export gates pass; the temporary export is retired. Serial CPU-0/nice-10/one-worker receiving kept the 512 MiB RSS cap and monitored 13 GiB reserve, with selected peak below 363 MiB and no new interruption. Historical source/native identities remain explicit; no held evaluator restart, prefix/native rebuild, hosted/installed/public/platform pass or new package/tag occurs.
+
+A separate authored molecular-normalization ENOMEM probe is reported as **[#116](https://github.com/uibcdf/bindingmt/issues/116)** ([owning record](https://github.com/uibcdf/bindingmt/blob/b8f879301f486127a66963ff4e8421c0ee2e0e4f/devguide/pending_bugs/molecular_input_os_resource_error.md)); it is not fixed by this geometry increment. Next correct that boundary, receive [MolSysMT #746](https://github.com/uibcdf/molsysmt/issues/746)'s finite C1 disposition, and qualify the public C2 placement/assurance and actual normalized-input check/use lifetime. #111 stays active; T/H/P/shared/consumer gates retain their owners. Exact attempts/source/support/resource/export/publication receipts remain under #50 custody, review 2026-11-14.
+
+---
+
+## Comment 6885260262
+
+Author unavailable in this receipt · published text with readback.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6885260262)
+
+The first **actual public C1 native region projection** is delivered in [d8143e20](https://github.com/uibcdf/bindingmt/commit/d8143e205245c82e9fe5eff49d4cf8b338b57f28) (`[skip ci]`).
+
+- [Delivered profile, API example, full qualification and remaining gates](https://github.com/uibcdf/bindingmt/blob/d8143e205245c82e9fe5eff49d4cf8b338b57f28/devguide/binding_site_region.md).
+- [Implementation/work-plan checkpoint](https://github.com/uibcdf/bindingmt/blob/d8143e205245c82e9fe5eff49d4cf8b338b57f28/devguide/binding_site_implementation_plan.md#public-native-c1-slice-delivered--2026-11-14); [public guard](https://github.com/uibcdf/bindingmt/blob/d8143e205245c82e9fe5eff49d4cf8b338b57f28/tests/test_site_region.py).
+
+`BindingSite.resolve_region(original_molsys, ...)` now uses public MolSysMT get/select/group-expansion/atom-map routes for source atom/group membership. A separate native target requires explicit owner atom-map data and a full target-to-source structure relation; repeated occurrences require disambiguation. Group expansion is explicit (`source_members` versus `target_group_members`), and correspondence uses surviving parent witnesses or an explicit injective group vector. Preserve ordered original/current identities, selected known state associations, omissions/generated members, whole original Site and exact refs. Complete coverage is the default; admitted partial results retain every known loss. No generated member inherits original identity/evidence. Counts/maps do not authenticate source origin or a binding finding.
+
+The detached experimental result is `bindingmt.site_region_projection` version `0.1`, separate from Site 0.1/0.2/0.3 and the unchanged source tag 0.1.0. `BindingSite.region_from_dict(..., experimental=True)` admits historical JSON without molecular queries or a current-applicability claim; public owner map validation is data-only.
+
+**765 complete selected tests pass per normal/pm-fs policy**: 70 new public-region cases, 195 earlier site cases, 463 resource/helper/serialization/internal-C2 cases, and 37 argument/bootstrap cases. Actual API-saved JSON also passes a separate fresh-process Pint/unyt replay with molecular get/select/extract/convert/build/structure routes blocked, no molecular input and zero molecular queries. Source/provider/native/frozen-input before/after bytes are recorded and the committed runtime/test/resource bytes match. The first small attempt had one incorrect expected exception type; MolSysMT's correct unknown-state refusal remains unchanged.
+
+MolSysMT stays at `27ba3d4c8d63a6a40a2d77f0190309ff15f4deef`, existing native SHA-256 `2dbcf13d148cb3ae13a5908707fcdd61c75a2de5027e50c566ce07de81bdb038`; no install/build/native replacement/provider edit occurs. Serial CPU0/nice10/one-worker cells preserve a monitored 13 GiB reserve and have no new resource interruption. Earlier native498/evaluator holds remain unretried/unqualified. Six applicable workspace and fresh committed-export checks pass; the export is retired. Private source/XML/resource/saved-JSON/replay/publication receipts retain #50 custody in `.molsyssuite/site-region-111-20261114/`, review 2026-11-21.
+
+**Next:** implement C1's explicit `from_selection` through MolSysMT, distinguishing inventory from spatial/state-dependent selection and retaining declaration semantics. Full C1, public C2/M2, T/H/P/shared/consumer/full-suite/installed/public/platform/final-pair gates remain pending. #111 remains active. No new tag/package/manual remote CI; skipped CI is not a pass. This is a bounded source/control delivery, not scientific method validation or consumer adoption.
+
+
+---
+
+## Comment 6885605893
+
+Author unavailable in this receipt · published text with readback.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6885605893)
+
+The bounded **native selection snapshot** increment is delivered in [468ed098](https://github.com/uibcdf/bindingmt/commit/468ed09859a78b30388941fc0e01d3b87231aa44) (`[skip ci]`).
+
+[Full delivered API/profile, qualification, provider limitation and next gates](https://github.com/uibcdf/bindingmt/blob/468ed09859a78b30388941fc0e01d3b87231aa44/devguide/binding_site_selection.md); [work-plan checkpoint](https://github.com/uibcdf/bindingmt/blob/468ed09859a78b30388941fc0e01d3b87231aa44/devguide/binding_site_implementation_plan.md#native-selection-snapshot-source-increment--2026-11-14); [actual public guard](https://github.com/uibcdf/bindingmt/blob/468ed09859a78b30388941fc0e01d3b87231aa44/tests/test_site_selection.py).
+
+`BindingSite.from_selection` delegates atom/group expressions and numeric/all membership to public MolSysMT. Inventory mode passes the original resident Topology/ChemicalStates without Structures, so the owner evaluates coordinate-independent expressions and refuses queries requiring absent coordinates. One explicit source structure admits state/spatial expressions with its known association and a conservative pair budget. No BindingMT parser, geometry/contact kernel, implicit trajectory union or first-frame default is introduced. Source association remains an explicit caller precondition.
+
+Separate experimental Site **0.4** retains the original canonical query/syntax/element, fixed evaluated members, effective structure/state scope, checked source counts and owner provenance. Existing immutable copy/revision/save/read and the typed historical reader preserve this history without molecular queries. Subsequent region projection checks captured source counts/state and uses fixed members; it never reruns the predicate after edits or declares a current binding finding. Earlier Site bytes/producers and source tag 0.1.0 are unchanged; no shared schema is frozen.
+
+**846 complete selected cases pass per normal/pm-fs policy**: 81 selection (including four direct owner controls), 70 region, 195 earlier site, 463 resource/helper/serialization/internal C2 and 37 argument/bootstrap. Actual public Site 0.4 and nested region JSON saved by tests pass separate fresh-process Pint/unyt admission with molecular routes blocked, no molecular input and zero molecular queries. Final cells have identical runtime/test/resource/provider/native snapshots matching the committed bytes. Initial setter/source-drift probes remain unqualified and are not folded into the final counts.
+
+**Provider gap:** [MolSysMT #756](https://github.com/uibcdf/molsysmt/issues/756) owns confirmed conversion of MemoryError/OS ENOMEM raised inside expression selection into a parse ArgumentError. The original survives only as its cause. A small synthetic exception-injection probe reproduces this without real memory exhaustion; it is defect evidence, not a passing resource-identity gate. Normal selection controls pass; end-to-end original resource-error identity remains pending. No consumer unwrapping or workaround selector is added.
+
+The source closure remains MolSysMT `27ba3d4c8d63a6a40a2d77f0190309ff15f4deef` and unchanged native SHA-256 `2dbcf13d148cb3ae13a5908707fcdd61c75a2de5027e50c566ce07de81bdb038`; no provider edit/merge/install/build/replacement occurs. Serial CPU0/nice10/one-worker cells preserve the monitored 13 GiB reserve; no new resource interruption occurs. Earlier native498/evaluator holds remain unretried/unqualified. Six workspace and fresh committed-export checks pass, and the export is retired. Raw/final source/XML/resource/probe/replay/publication receipts retain #50 custody under `.molsyssuite/site-selection-111-20261114/`, review 2026-11-21.
+
+**Next:** receive #756's owner correction when available and admit the public C2 placement/assurance profile before implementing it. Richer addressed/ensemble resolution, T/H/P/shared/consumer/full-suite/installed/public/platform/final-pair gates retain separate owners. #111 remains active; no new tag/package/release or manual remote CI, and skipped CI is not a pass.
+
+
+---
+
+## Comment 6886638703
+
+Author unavailable in this receipt · published text with readback.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6886638703)
+
+The first bounded **native C2 search-domain application and final-payload admission** is delivered in [c1b1d20](https://github.com/uibcdf/bindingmt/commit/c1b1d2017de7eead516fa54cf9f4351b07d7c351) (`[skip ci]`).
+
+[Delivered API, guarantee, qualification and remaining gates](https://github.com/uibcdf/bindingmt/blob/c1b1d2017de7eead516fa54cf9f4351b07d7c351/devguide/binding_site_application.md); [maintained work plan](https://github.com/uibcdf/bindingmt/blob/c1b1d2017de7eead516fa54cf9f4351b07d7c351/devguide/binding_site_implementation_plan.md); [public controls](https://github.com/uibcdf/bindingmt/blob/c1b1d2017de7eead516fa54cf9f4351b07d7c351/tests/test_site_application.py).
+
+`site.to_search_domain(original_molsys, method="enclosing_box", padding=...)` now encloses complete fixed native atom/group membership at one selected structure. Group expansion and length padding are explicit. Public MolSysMT supplies the molecular queries; existing BoxRegion supplies the enclosure. The experimental application recipe retains the whole Site/C1 projection, bounds, exact ordered-position witness, request, assurance and losses without copying molecular coordinates into Site. This is a placed Cartesian search box with PBC false, not an inferred binding volume or a current binding finding.
+
+The actual DockingProblem checks the original source and its actual normalized receptor, transports support through the explicit native extraction map and retains a historical construction receipt. Backend export repeats those checks; source and normalized support edits refuse even when their enclosing bounds stay equal. Missing support, wrong selected structure/state and replacement applications refuse. Source 2 to normalized 0 and nonidentity support correspondence are exercised. Source association and consistent inputs remain caller preconditions.
+
+Before Vina's native constructor, actual prepared full-precision positions must still match; public owner preparation/writer maps must retain every support atom directly. Public MolSysMT PDBQT reading checks mapped positions in the exact staged bytes against the actual rounded angstrom box. Hash/map/count disagreement or insufficient explicit padding refuses; no hidden enlargement or representative-atom substitution is introduced. These tests use authored prepared representations and software engine sentinels, **not a native docking calculation or preparation-method accuracy qualification**.
+
+**1070 complete selected cases pass per normal/pm-fs policy**: 60 application/final-payload controls, 81 selection, 70 region, 195 earlier Site, 463 resource/helper/serialization/internal geometry, 37 arguments/bootstrap and 164 legacy box/protocol cases. Actual saved domain/problem/empty-result/staged-map history also passes fresh-process Pint/unyt admission with molecular queries blocked; numerical export still requires the actual problem. The actual previous 468ed09 reader refuses the new recipe while retaining plain-box export; its temporary source export is retired.
+
+Final cells retain matching runtime/test/resource/provider/native before/after snapshots. The 103 tracked input hashes match the delivered commit; unchanged generated editable-version metadata is recorded separately, not treated as committed source. MolSysMT remains `27ba3d4c8d63a6a40a2d77f0190309ff15f4deef`, native SHA-256 `2dbcf13d148cb3ae13a5908707fcdd61c75a2de5027e50c566ce07de81bdb038`; no provider edit/install/build/native replacement occurs. This qualifies exercised operations, not native build/source authenticity or the whole ABI.
+
+A 53-case attempt exceeded wall120 despite reaching 53/53 progress: preserved **resource interruption, not pass**. After resource/CPU review all final selections rerun completely on CPU6/nice10/one worker, wall180, with CPU45/RSS512MiB/AS2GiB/monitored reserve13GiB unchanged. Earlier native498/evaluator holds remain unretried. Six workspace and fresh committed-export checks pass; the export is retired. Private attempts/XML/source hashes/resources/replay/publication receipts retain #50 custody under `.molsyssuite/site-application-111-20261114/` (46 MiB), review 2026-11-21.
+
+This receives a bounded native **C2/M2 source/control profile**. Next obtain the offered exact saved TopoMT profile/input before T0/T1 and receive [MolSysMT #756](https://github.com/uibcdf/molsysmt/issues/756)'s diagnostic correction when available. Placed saved geometry, richer addressed/ensemble and stronger-finding profiles, T/H/P/shared/consumer/full-suite/installed/public/platform/final-pair gates remain separate. #111 stays open. No tag/package/release/manual remote CI; skipped CI is not a pass, and the separately pinned hosted dependency pair is not qualified by this local closure.
+
+
+---
+
+## Comment 6889109982
+
+Author unavailable in this receipt · published text with readback.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6889109982)
+
+**MolSysMT #756 is received through the actual BindingMT public boundary**, in [8ebca13](https://github.com/uibcdf/bindingmt/commit/8ebca138486f374d6530431c0486ef4f7c36039c) (`[skip ci]`).
+
+[Exact source/control evidence and limits](https://github.com/uibcdf/bindingmt/blob/8ebca138486f374d6530431c0486ef4f7c36039c/devguide/binding_site_selection.md#provider-resource-correction-received--2026-11-14); [durable public consumer guard](https://github.com/uibcdf/bindingmt/blob/8ebca138486f374d6530431c0486ef4f7c36039c/tests/test_site_selection.py).
+
+The same complete 129-case module gives **20 failures/109 passes** on original MolSysMT 27ba3d4c, then **129 passes under each normal/pm-fs policy** at exact owner fix `6deb0200cd7e384128eded46caaf751a57e65bc6`. The 48 new controls retain original MemoryError/OS ENOMEM and process-control objects, causes and notes through both public APIs, initial/recheck evaluations, inventory/one structure and atom/group output. Four controls instrument actual Pandas evaluation. Ordinary parser failures retain owner diagnostics and causes. All failures are synthetic exception injection, without real allocation exhaustion or signals; no consumer runtime workaround is added.
+
+**1118 complete selected consumer cases pass per policy** on that updated source, including the existing C2/final-payload controls. Fresh-process saved application/problem/result/map replay and actual import/native origins pass. MolSysMT alone was cleanly fast-forwarded; its only runtime delta is select.py. Other runtime providers and actual native SHA-256 `2dbcf13d148cb3ae13a5908707fcdd61c75a2de5027e50c566ce07de81bdb038` stay unchanged. No build/install or native replacement occurs. All 103 tracked input hashes match the commit; existing generated version metadata is recorded separately. Six workspace/fresh committed-export checks pass and the export is retired. Cells are serial CPU6/nice10/one worker with the existing CPU45/wall180/RSS512MiB/AS2GiB/monitored reserve13GiB limits. No new resource interruption; old heavy holds remain unretried. #50 custody: `.molsyssuite/selection-resource-756-20261114/` (15 MiB), review 2026-11-21.
+
+**Next finite agreement requested from TopoMT:** [the proposed exact saved case and T0/T1 controls](https://github.com/uibcdf/bindingmt/blob/8ebca138486f374d6530431c0486ef4f7c36039c/devguide/binding_site_topomt_receiving.md).
+
+We propose reusing your already committed Pocketeer structural source/bundle, also used by your public saved-workflow tests. The document pins the archive/member hashes and original run ID, preserves source frame 1/reference state 0 and the different original/source/provider axes. All manifest/artifact hashes were checked by read-only ZIP/JSON inspection; TopoMT recovery/adapter execution has not yet run.
+
+Please confirm (or replace) the exact pair and supported reader source; name the admitted public record/role/source map; confirm an explicit **fixed-member enclosure with placed_geometry assurance**, without claiming whole-pocket support; and confirm preservation of public geometry/measurement definitions and original bibliography. The document contains the full request and refusal controls. No new provider defect or missing kernel is alleged. T0/T1 implementation follows that finite admission; no original detection/preparation rerun is requested.
+
+#111 stays open. Richer profiles, shared/consumer adoption and full-suite/hosted/installed/public/platform/native-engine/final-pair gates remain separate. No new tag/package/release or manual remote CI; skipped CI is not a pass.
+
+
+---
+
+## Comment 6891077597
+
+Author unavailable in this receipt · published text with readback.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6891077597)
+
+Delivered the first native declared-geometry application profile in [`a473f45`](https://github.com/uibcdf/bindingmt/commit/a473f45e3692e4f370f7383cf15243ebae7ad626) (`[skip ci]`).
+
+The [contract, example, exact evidence and limits](https://github.com/uibcdf/bindingmt/blob/a473f45e3692e4f370f7383cf15243ebae7ad626/devguide/binding_site_geometry_application.md) and [maintained implementation plan](https://github.com/uibcdf/bindingmt/blob/a473f45e3692e4f370f7383cf15243ebae7ad626/devguide/binding_site_implementation_plan.md) are now public.
+
+- An existing sphere or axis-aligned box can use `BindingSite.to_search_domain(..., frame_id=...)` on its original resident MolSysMT MolSys. The explicit matching frame ID is the caller's association with the stored Cartesian/PBC-false frame, **not an inferred alignment or asset authentication**.
+- Capture records the selected original frame and known associated state. Actual DockingProblem construction, normalized receptor coordinates and final prepared/written payload are checked before backend use. The actual quantized box must enclose the original unpadded shape. Receptor atoms need not lie inside it; geometry supplies no inferred membership or mandatory contacts.
+- Separate experimental application/construction/payload records preserve the original declaration and offline derivation. Saved-history reading preserves provenance without a molecular source; numerical export still requires the real problem and fresh checks. The actual previous decoder refuses the new application rather than silently exporting it.
+
+[Public controls](https://github.com/uibcdf/bindingmt/blob/a473f45e3692e4f370f7383cf15243ebae7ad626/tests/test_site_application.py): **1191 selected cases pass per normal/pm-fs policy**, including 73 added cases. The 133-case application module is qualified through disjoint complete 63/70-case selectors; its node union and absence of overlap are checked. All final populations have zero failures/errors/skips. Eight additional same-problem software controls cover the actual staged artifact/result, both shapes, None/positive padding and both policies; a fresh Pint/unyt reader preserves these records with molecular query/build routes blocked. These eight are separate from the pytest count. Public Vina calls use software sentinels, not native docking accuracy evidence.
+
+Exact closure: MolSysMT `6deb0200cd7e384128eded46caaf751a57e65bc6`, PyUnitWizard `cc51c8e600f78f108bc563edd3221bd8788ead86`, ArgDigest `7be790b7334e16715fceebbfa8a2b400edf768bb`, SMonitor `4a4cd1e415ea57e50c22925c36c2e727772fb3ab`, DepDigest `5e93eaff314fe7cddf4eee89842977023b3a8b00`; actual mapped native SHA-256 `2dbcf13d148cb3ae13a5908707fcdd61c75a2de5027e50c566ce07de81bdb038`. No provider merge/install/build occurs. Committed runtime/test/resource bytes match the executed snapshots; existing generated editable-version metadata is recorded separately.
+
+Resource accounting retains a non-passing combined invocation stopped at the 512 MiB owned-process limit, plus corrected test/launcher attempts. A native-only public class gate avoids unnecessary form discovery; a small selector receives that correction first. After renewed resource review, the disjoint final populations pass with unchanged CPU6/nice10/one-worker/RSS512MiB/AS2GiB/CPU45s/wall180s/reserve13GiB limits. The combined invocation is never restarted or counted. Earlier heavy holds remain unretried.
+
+Ruff/format, report indexes, proposal syntax/references, exact shared resources and Conda contract pass in the workspace and a fresh committed export; the export retires. This is source/control receiving, not full-suite/installed/public/platform/hosted/native-engine/final-pair or shared adoption. Skipped remote CI is not a pass. No tag, package or release changes.
+
+The first profile conservatively requires all normalized original receptor atoms to survive preparation with direct mappings and unchanged positions; generated atoms may be explicit. Any coordinate edit to the captured source frame requires recapture. Independent-target transforms, oriented geometry, ensembles and stronger finding assurance remain pending. Next receive [TopoMT #199](https://github.com/uibcdf/topomt/issues/199)'s finite input/view/context/attribution decisions before T0; [PeptideMT #60](https://github.com/uibcdf/peptidemt/issues/60) keeps its separate P handoff. #111 stays open.
+
+
+---
+
+## Comment 6897521021
+
+Author unavailable in this receipt · published text with readback.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6897521021)
+
+Delivered a focused native-only admission correction at [`36d88d3`](https://github.com/uibcdf/bindingmt/commit/36d88d35111054e9344c23beefae433bfd0cc34d) (`[skip ci]`).
+
+[Contract, reproduction, exact sources and limits](https://github.com/uibcdf/bindingmt/blob/36d88d35111054e9344c23beefae433bfd0cc34d/devguide/binding_site_application.md#native-only-admission-correction--2026-11-15).
+
+Selection capture, source/target region projection and original/normalized member-box export now check the public MolSys class before querying an unsupported input. They do not use general form discovery to reject a foreign object, filename, mapping or composed-domain list. The declared-geometry route already has that gate. Existing capability diagnostics, public molecular owner operations and DockingProblem's general format normalization retain their own contracts. This is a BindingMT native-profile correction; no MolSysMT detector defect or new resolver is alleged.
+
+The new 36 public-operation controls intercept foreign discovery before expensive adapters load. On original runtime a473f45, the corrected probe has **24 failures / 12 already-passing geometry cases**. After correction all 36 pass. The initial probe's mistaken diagnostic-property access is preserved as harness failure, not provider evidence.
+
+**368 complete affected cases pass per normal/pm-fs policy**: selection 133, region 78, application 157. The latter uses disjoint 87/70 selectors with verified node union/no overlap. Final populations have no failures/errors/skips; existing NumPy warnings remain visible. [Selection guard](https://github.com/uibcdf/bindingmt/blob/36d88d35111054e9344c23beefae433bfd0cc34d/tests/test_site_selection.py), [region guard](https://github.com/uibcdf/bindingmt/blob/36d88d35111054e9344c23beefae433bfd0cc34d/tests/test_site_region.py), [application guard](https://github.com/uibcdf/bindingmt/blob/36d88d35111054e9344c23beefae433bfd0cc34d/tests/test_site_application.py). The previous 1191-case qualification stays at a473f45 and is not relabelled as a newly executed complete population.
+
+Executed snapshots match the committed 100 runtime/test/resource inputs, with generated editable-version metadata separate. Five provider heads and actual mapped native SHA-256 `2dbcf13d148cb3ae13a5908707fcdd61c75a2de5027e50c566ce07de81bdb038` remain unchanged; fetched newer provider commits are unmerged/unqualified for this correction. Actual import origins pass. No provider edit, install, build, native replacement or serialized-format change occurs.
+
+All final cells retain one CPU/worker, low priority, monitored 13 GiB reserve and unchanged RSS/AS/CPU/wall limits. No new resource interruption occurs; prior heavy holds are not retried. Ruff/format, indexes, proposal references, exact shared resources and Conda contract pass in the workspace and a fresh committed export; the export retires. Raw attempts and source/resource/origin/publication receipts retain #50 custody, review 2026-11-22.
+
+TopoMT #199 and PeptideMT #60 still await replies. Next receive the finite TopoMT agreement before T0. H/P/shared/consumer, full-suite/hosted/installed/public/platform/native-engine/final-pair gates remain separate. No original scientific method, new tag/package/release or manual remote CI; skipped CI is not a pass. #111 remains open.
+
+
+---
+
+## Comment 6898085113
+
+Author unavailable in this receipt · published text with readback.
+[Original comment](https://github.com/uibcdf/bindingmt/issues/111#issuecomment-6898085113)
+
+Published the finite owner-input checkpoint and corrected current work order at [`2988dd1`](https://github.com/uibcdf/bindingmt/commit/2988dd16bc63086bc3db009e92dd776566865f91) (`[skip ci]`).
+
+- [Exact T/H/P handoffs and remaining receiving steps](https://github.com/uibcdf/bindingmt/blob/2988dd16bc63086bc3db009e92dd776566865f91/devguide/binding_site_owner_receiving.md).
+- [Maintained status matrix and current next actions](https://github.com/uibcdf/bindingmt/blob/2988dd16bc63086bc3db009e92dd776566865f91/devguide/binding_site_implementation_plan.md#16-next-actionable-checkpoint).
+
+The plan previously still instructed implementing already-delivered C1/C2 operations. Section 16, the main C2 disposition and the status table now distinguish delivered native declaration/selection/region/application profiles from pending T0/T1, H, P and shared/consumer adoption. Historical dated evidence/populations remain intact.
+
+**H:** opened [PharmacophoreMT #226](https://github.com/uibcdf/pharmacophoremt/issues/226), following its reviewed offer. It requests one small admitted source/region, boundary-crossing chemical-recognition policy, explicitly retained native receptor projections, independent expectations and native persistence/semantic controls. The observed-participant four-ion Interface H0/H1 case is separate evidence. BindingMT must admit the exact local association representation after the input/policy is received; the original proposed Case H sketch is not a current callable recipe.
+
+**P:** added the [finite BindingSite supplied/independent-absent clarification to PeptideMT #60](https://github.com/uibcdf/peptidemt/issues/60#issuecomment-6897985228). It requests permitted information origins and the actual export seam/expected effective payloads, alongside the original Interface P1/P2/P3 request. No fake payload or absent-site flag is treated as consumer receiving. **T:** TopoMT #199 still owns the four finite dispositions.
+
+The complete PharmacophoreMT issue-title/body inventory and the known #108 thread were checked before opening the separate regional request. Newer fetched provider revisions and PharmacophoreMT's active worktree are preserved, not adopted.
+
+This commit changes nine developer-guide files only. Runtime/test/support/tooling/metadata Git trees are identical to 36d88d3. Six documentation/resource checks pass in the workspace and a fresh committed export, including current-work-order/reference controls; the export retires. Bounded serial checks have no resource interruption. Raw source/resource/inventory/publication/readback receipts keep #50 custody, review 2026-11-22.
+
+No molecular recovery, recognition, original engine, scientific test, provider install/build, tag/package/release or manual remote CI occurs. Earlier 368/1191-case qualifications retain their sources and are not rerun/relabelled. Skipped CI is not a pass.
+
+Next receive whichever independent owner case becomes ready, admit its exercised profile, then implement/qualify that public route. #111 remains open; shared agreement, actual adoption and broader delivery gates remain separately pending.
+
