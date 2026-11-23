@@ -1,0 +1,116 @@
+
+================================================================
+https://github.com/uibcdf/pharmacophoremt/issues/224
+issue · Expose explicit feature-pair evaluation control with mandatory scientific admission
+Captured author: LMMV
+Created: 2026-11-15T16:10:07Z
+Updated: 2026-11-15T16:35:25Z
+
+Continue partial #6 at 4f0136434f79a4e19a860ce1aaf47cd485ede9d4 after #222/#223. Add keyword-only skip_digestion=False to screening.evaluate_feature_correspondence and its scoped closed definition-owned ArgDigest contract. Preserve public re-export, existing shared digesters/standardizer, signal/attribution decorators and independent default admission at placement/refinement callers.
+
+Before enabling bypass, retain scientific authority for injective nonnegative representable feature pairs and finite positive length/[0,180]-degree tolerances, including evaluated-empty input. Reuse the existing PHMT value validators as mandatory native checks at the operation boundary; keep the remainder of the geometry body AST-equal. Existing native inventory, required donor/normal geometry and inventory-range guards remain. No new matching/search/fitting, molecular algorithm, tolerance policy or performance claim.
+
+Receive literal-True versus NumPy control behavior, invalid-control/closed-signature refusal, pair identity/order/range/overflow/injectivity, physical tolerance refusal even for empty evaluation, directed donor versus unoriented aromatic-axis geometry, inclusive boundaries, mixed-kind invalid results and vacuous completed-empty meaning. Use independent scalar expected values plus actual generated cached nm/pm feature inventories, immutable input/source quantities and real application-owned Ackredit sessions/captures crediting only reached pair evaluation. No molecular reads/fits during cached evaluation.
+
+Receive relevant existing geometry/placement/refinement/source consumers and the same case sets from one exact committed private wheel outside checkout; verify payload/body/import origins, actual immutable SDK support staging/journals/checking/retirement, strict owned docs and relevant governance/Ruff. Preserve original baseline/guard/output identities and reuse unchanged administrative/distribution evidence with original producer/scope.
+
+Shared workstation execution remains serial CPU19/one backend thread, nice19/idleIO, finite DATA/CPU/wall, own-family RSS/reserve/swap/PSI monitoring, no reservation/aggregate allocation/shared-prefix change. Broader #6 and full supported source/installed/public/platform/biological/scale gates remain separate under #9/#10/#23. No new tag, publisher, full remote matrix, benchmark or stopped #148/#165 work.
+
+================================================================
+https://github.com/uibcdf/pharmacophoremt/issues/225
+issue · Expose rigid-placement digestion control with native budget and mapping preflight
+Captured author: LMMV
+Created: 2026-11-15T16:51:10Z
+Updated: 2026-11-15T16:51:10Z
+
+Continue partial #6 at 1677a4604bc6dddc1c6353180a869f7f310866ce after #224. Add keyword-only skip_digestion=False to screening.get_rigid_feature_placements and its scoped closed definition-owned ArgDigest contract. Preserve public re-export, shared value digesters/standardizer, signal/attribution decorators and independent default child admission; no blind bypass forwarding.
+
+Before enabling bypass, reuse the existing PHMT correspondence, minimum-match, fit/matrix-budget and physical-tolerance validators as mandatory native admission, including empty requests. Check the existing scheduled-fit bound before inventory acquisition; preserve its exception/stage/resource semantics. The remaining placement body and both shared source/fit helpers should stay AST-equal. Keep native alignment ownership of cached selection/frame/state, chemistry, range, finite/noncollinear anchors and provider fit. Source feature identity must remain invariant after extraction; no local fitting fallback.
+
+Receive closed/required admission and actual literal-True/NumPy behavior; invalid or exhausted budgets and malformed later mappings refuse before molecular work. Preserve duplicate alternatives and proposal order, checked seed geometry plus full-inventory match threshold, complete supplied-mapping scope, genuine empty placement versus failure, original provider exceptions and source/report detachment. Use actual proper fits under nm/pm, declared source selection/frame/state, cached and extraction routes, independent expected coordinates/counts and application-owned Ackredit sessions/captures. Verify child calls receive no skip control.
+
+Receive relevant placement/strategy/consensus/refinement and shared-contract controls in bounded serial source/exact-owned groups. Freeze one source, authenticate the exact private wheel/payload/runtime bodies/import origins outside checkout, actual immutable SDK staging/journals/checking/retirement, strict owned docs and relevant governance/Ruff. Preserve original baseline/prototype/guard/output identities and unchanged administrative/distribution evidence with its producer/scope.
+
+This is one bounded public-API increment, not full #6/source/installed/public/platform/biological/scale qualification. Original #224 unsplit receptor-pilot CPU stop retains #9 ownership; do not restart it or stopped #148/#165 here. One CPU/backend thread, low CPU/I/O priority, finite DATA/CPU/wall, own-family/reserve/swap/PSI monitoring, no reservation/shared-prefix/floor/native rebuild/new tag/publisher/full remote matrix/benchmark.
+
+================================================================
+https://github.com/uibcdf/pharmacophoremt/pull/7
+pull request · Review Python ecosystem policy adoption (#6)
+Captured author: LMMV
+Created: 2026-09-27T18:36:10Z
+Updated: 2026-09-27T20:51:28Z
+
+## Summary
+
+Record the independent Python ecosystem policy reviews under #6 and uibcdf/molsyssuite#56. The support-library review is partial: SMonitor catalog rendering remains open in #2, SMonitor is imported directly without a declared runtime requirement, and the optional MolSysViewer path still needs DepDigest-backed handling and a focused absence test.
+
+The developer-tool review is adopted on inspected source and hosted evidence: both test environments pin Pytest Receptor 0.6.0, CI uses `--receptor=ci`, and exact-source run 36310571253 passed all six jobs. Published GH Run Receptor 1.0.0 inspected that run and policy run 36310571699 successfully. The report keeps the remaining member work explicit.
+
+## Verification
+
+- Inspected source `7df2496b1341527a0ae504e29ffd267fd43194dd` and its CI configuration.
+- `gh run-receptor inspect 36310571253 --repo uibcdf/pharmacophoremt --receptor=llm` — PASS, 6/6 jobs.
+- `gh run-receptor inspect 36310571699 --repo uibcdf/pharmacophoremt --receptor=llm` — PASS, 1/1 job.
+
+This is a documentation and review change. Implementation and regression tests for the support-library gaps remain under #6 and #2.
+
+
+================================================================
+https://github.com/uibcdf/pharmacophoremt/pull/40
+pull request · Restore native CI dependencies on Python 3.11/3.12
+Captured author: LMMV
+Created: 2026-10-07T05:47:27Z
+Updated: 2026-10-07T06:07:08Z
+
+The current native CI fails on Linux/macOS Python 3.11/3.12 because their environment omits OpenMM: legacy PDB loading retains declared edges, and the ERα input audit observes zero ligand bonds instead of 4096. The same environments omit Beartype and disable runtime type checks.
+
+Align their scientific dependencies and channels with the successful Python 3.13 environment. Retain the exact suite source pins, interpreter/reporting-tool differences and complete scientific test selection. Add a workflow-aware regression guard requiring OpenMM/Beartype and dependency parity across all supported environments.
+
+Validation: the new guard failed before the fix; seven CI route/recovery tests, the original failing ERα audit, Ruff lint/format and reporting/index checks pass locally with Python 3.14. Full hosted eight-cell qualification is pending.
+
+Refs #23. Existing failing run: https://github.com/uibcdf/pharmacophoremt/actions/runs/37544983404.
+
+
+================================================================
+https://github.com/uibcdf/pharmacophoremt/pull/70
+pull request · Receive MolSysMT chemical-state graph tools and source contracts
+Captured author: dprada
+Created: 2026-10-30T23:47:34Z
+Updated: 2026-11-03T17:57:36Z
+
+The maintained ERalpha diagnostic still called `msm.topology.get_substructure_matches`, which is removed by the MolSysMT chemical-domain cutover. This candidate calls `msm.chemical_states.get_substructure_matches` on the same graph, preserving profiles, SMARTS, geometry, state selection, maps, units and provenance.
+
+Controlled source routes select MolSysMT **9fb77c3583b44dda31c0466348369de137301df9** and compatible Viewer **ca7ebea60d530a7a0c65cb4d0ccea7b4288f3352**. DepDigest moves to **13cc73780a7cb645546ae3f396177f98b86a8792** because the old 0.13.0 source cannot satisfy the new provider's >=0.15.1 floor; other support inputs remain unchanged. Workflow/source-input hashes reflect reviewed exact-pin changes, and the installed-test-support manifest carries the changed helper's actual checksum. No test selection or scientific command is weakened.
+
+Validation: the **same 22 baseline node selections** give **16 passed / 6 setup errors** on the original consumer against the new provider. With the one-line namespace fix they give **22 passed / zero failures, errors or skips** (315.23 seconds). Independent geometry, state, preparation identity, persistence/history/maps and nondefault-unit expectations are unchanged. Ten existing b_factor-drop warnings remain visible. All 227 compared package/helper/test Python files in this PR match the qualified source proposal. Whole-tree Ruff, the three reporting tests, generated index check and immutable-SDK declared dependency audit pass. Local context is Python 3.14.7/Pandas 2.3.3 with the existing development backend, **not** a full-suite, installed or four-platform certificate.
+
+### Owner acceptance
+
+- [ ] Track provider [MolSysMT #526](https://github.com/uibcdf/molsysmt/issues/526) before freezing the final provider pin: its complete Pandas 3.1 source gate has six failures, despite passing registered scientific cases. The corrected provider source must be received/qualified separately; scoped client passes do not clear that gate.
+- [ ] Review the draft and complete exact-source CI / any broader receiving cases before integration.
+- [ ] Qualify the actual installed/public pair under #23; justify the actual published runtime minimum before a release. No nonexistent provider version is declared by this source handoff.
+- [ ] Record adopted consumer/provider identities and settle #69 when its own acceptance is complete.
+
+The receiving contract preserves the dated pre-cutover baseline and explicitly separates this candidate from historical scientific evidence. Diego requested an owner-reviewed PR; original checkouts and main remain unchanged. No scientific profile, dataset, release, package publication or addon policy is changed.
+
+Refs #69, uibcdf/molsysmt#255 and uibcdf/molsyssuite#155. **Do not auto-close #69 on merge**: its broader qualification remains owner work.
+
+
+================================================================
+https://github.com/uibcdf/pharmacophoremt/pull/127
+pull request · Add chemical-library and pharmacophore-tool research registries
+Captured author: LMMV
+Created: 2026-11-06T22:50:38Z
+Updated: 2026-11-07T00:11:52Z
+
+The new Chemical libraries and Pharmacophore tools categories need consistent proposals, source-specific study records and durable decisions. This adds both intake forms and maintainer guides, the public-library proposal, the tool-study proposal, and a primary-source comparison of nine software ecosystems covering ten tool records.
+
+The study distinguishes source collections, prepared molecular variants, reusable search assets, runs and grouped results. Product guidance now records the maintainer's requirements: powerful capabilities with evidence, intuitive guided use, a deep coherent public API, and quality ahead of delivery speed. Incremental scanning, indexing, API names and engine/default choices remain design candidates.
+
+Live registries: [17 chemical-library records and index](https://github.com/uibcdf/pharmacophoremt/discussions/109), [10 tool-study records and index](https://github.com/uibcdf/pharmacophoremt/discussions/129). Related work: #108 and #128. Neither broader issue is closed by source publication.
+
+Validation: both YAML forms parse with seven unique fields/four required fields each; all 3 reporting and 18 archive tests, generated-index checks, targeted Ruff lint/format and whitespace checks pass. Checked 184 local document targets and 101 targets against the proposed branch overlay. Exact remote bodies/categories and index links were verified for the new index and 10 tool records; the original library records retain their earlier verification.
+
+Scope: 13 files at `0620ac3e1966cb427db85760d29bcedf7bf689c0`. The README receives only two registry-navigation rows; prior uncommitted BRD4 work remains outside this branch. No runtime API, connector, chemical-data acquisition, molecule preparation, competitor execution, benchmark or new score is included.
+
+Draft pending normal review and exact-head hosted gates. GitHub enables category forms from the default branch, so adoption and live form rendering remain pending. Both public indexes already provide usable text templates.

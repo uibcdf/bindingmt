@@ -1,0 +1,386 @@
+
+================================================================
+https://github.com/uibcdf/dockingmt/issues/33
+issue · Validate native MolSysMT SDF/PDBQT integration and define the chemical preparation profile
+Captured author: dprada
+Created: 2026-10-03T09:08:59Z
+Updated: 2026-11-06T07:44:32Z
+
+## Declared profile and current-composition admission — 2026-10-29
+
+[Published profile](https://github.com/uibcdf/dockingmt/blob/12b536046f6dc5fa9bd823d1f974be540037d225/devguide/validation/preparation_profile.md), DMT-043 and [indexed evidence](https://github.com/uibcdf/dockingmt/blob/12b536046f6dc5fa9bd823d1f974be540037d225/devguide/validation/data/preparation_profile_2026-10-29/manifest.json). Documentation/evidence head **12b536046f6dc5fa9bd823d1f974be540037d225**; runtime and ordinary wheel remain the original **8d40870724e21cf579ce4d5289d46b5d8a5aaa1c**, with all 58 runtime file hashes unchanged. The wheel was not rebuilt or relabelled.
+
+The [separately registered control](https://github.com/uibcdf/dockingmt/issues/33#issuecomment-6501548627) passes on the unchanged 3PTB hypothesis: receptor 2,011 atoms, rigid/flexible ligand 13 atoms each, named charges/types, conserved +6/+1 e projection, native input parsing and actual native export/map/readback for both ligands. A pm/fs repeat preserves exact payloads/backend boxes and caller policy. All **44** frozen historical/source/authority files remain unchanged. **Zero native searches, energy evaluations or generated poses**; reader input is the actual export, not new Vina output. Four expected warnings retain the explicitly allowed occupancy/B-factor loss. Receipt SHA-256 `d1b8c434a68dbb5eb869511a09bea5360982af01234eb62e767c4afe87efbaf3`.
+
+A separate ordinary-installed selection passes **108 tests**, zero skips, 63.79 s, 35 warnings; 24 administrative and five governance cases pass separately. Seven synchronized guides and 214 relative links verify. An initial guard selection named two nonexistent modules and was refused before pytest; only the corrected selection qualifies. The scientific producer/registration did not change.
+
+**Remaining scientific ownership:** the original zero/name-heuristic mechanisms in #5 are corrected and its defect record is now closed. Its outstanding **scientific preparation/scoring-model acceptance stays explicitly here**: declared fixed-state/format coverage and historical one-case recovery do not establish experimental protonation, environmental H refinement, affinity or broader model accuracy. Assessments remain `unassessed`. Any broader claim needs its own registered question and informative reference/negative controls; this admission authorizes no new search. Remaining external/partial/multiple-state reader profiles stay #49/#33 and uibcdf/molsysmt#521; disconnected single-ROOT handling stays uibcdf/molsysmt#214.
+
+Exact documentation-head [CI 40907435829](https://github.com/uibcdf/dockingmt/actions/runs/40907435829), attempt 1, is **completed/success**: all seven jobs, **1,301 tests per Python 3.11–3.14**, zero test skips, 318 warnings per lane, ordinary installed/context/dependency-closure checks and actual coverage upload. Full terminal captures verify all steps and expected conditional skips. Suite seconds: 3.11 640.94; 3.12 623.56; 3.13 590.74; 3.14 566.30. Policy 40907436525 and publication governance 40907436151 pass; no publisher remains pending. The previous 1,301-case matrix remains the separate runtime qualification, not a relabelled new run. Visible C4/C6 remains #52; public delivery stays #30/#47. This broader issue remains partial.
+
+## Earlier checkpoints retained
+
+## Domain-provenance follow-up — 2026-10-28
+
+[#55 is completed](https://github.com/uibcdf/dockingmt/issues/55) at `8d40870724e21cf579ce4d5289d46b5d8a5aaa1c`: optional selection/redocking derivation is preserved through serialization and linked to the backend projection, with public MolSysMT resolving molecular data. [Maintained contract](https://github.com/uibcdf/dockingmt/blob/8d40870724e21cf579ce4d5289d46b5d8a5aaa1c/devguide/validation/domain_derivation.md).
+
+Source and ordinary-installed selections each pass 188 tests. [Exact-head CI](https://github.com/uibcdf/dockingmt/actions/runs/40803254460) passes all seven jobs and **1,301 tests per Python 3.11–3.14**, zero test skips, installed/context/closure gates and actual coverage upload. Policy and publication governance also pass. Original human/scientific producers and provider pins remain unchanged; no public package is published.
+
+This broader issue remains partial. Next work concerns the bounded preparation/scoring profile (#5/#33) and general prepared-source/decision provenance (#4). Visible C4/C6 remains deferred under #52. The earlier audit below retains its original runtime/evidence scope; its missing-domain-record observation has now been resolved by #55.
+
+## Current representation and scientific-profile acceptance — 2026-10-28
+
+[Nonvisual Core MVP audit](https://github.com/uibcdf/dockingmt/blob/aa2f317c132e255470b0512649c3691c56364ed9/devguide/validation/core_mvp_audit_2026-10-28.md) at documentation/evidence head `aa2f317c132e255470b0512649c3691c56364ed9`; inspected runtime remains `c9c8196`. All 32 C0–C5 criteria have evidence, limits and owning follow-up. Original 24-search/167-pose and five-pose human records retain their bytes, producers and different provider composition. Six existing ordinary-installed controls pass (36 explicitly deselected, zero skips); the frozen receiving guard forbids new preparation, maps, scoring and searches. All 16 human manifest members, submitted-byte hashes and score/state bindings verify. No new scientific experiment, runtime/dependency change, visual acceptance or public publication is made.
+
+Current `c9c8196` consumes named chemistry, both-role H reduction/charge transfer, preparation-map composition, native PDBQT writing and complete single-state pose reading through public MolSysMT. Provider #226 remains delivered for complete sources; partial/reference validation is proposed in MolSysMT #521. Multiple-state/input-profile qualification and the complete-disconnected single-ROOT writer restriction (#214) remain explicit. Do not implement the missing general molecular reader downstream.
+
+This issue remains partial for the explicit supported chemical/representation profile and scientific limits. Historical human execution is not a new current-composition experiment; register any needed new admission/control before executing it. #4 owns general prepared-source provenance, #5 the bounded model/scoring acceptance, and completed #55 the resolved nonvisual domain-derivation gap. Visible C4/C6 remain deferred under #52. That audit follow-up is now complete; the remaining local work is the supported preparation/provenance profile.
+
+Exact documentation-head [CI 40771841699](https://github.com/uibcdf/dockingmt/actions/runs/40771841699), policy 40771842081 and publication governance 40771842548 are now completed/success: 1,279 tests per Python 3.11–3.14, zero test skips, all seven CI jobs, executed installed/context/closure gates and actual coverage upload. [Verified terminal recovery](https://github.com/uibcdf/dockingmt/issues/28#issuecomment-6485389513). The original c9c8196 ordinary-file/scientific producers remain distinct.
+
+[Completed audit/local checks and explicit hosted recovery](https://github.com/uibcdf/dockingmt/issues/28#issuecomment-6481188377). The audit documentation and its terminal hosted evidence are complete; the earlier pending closeout is preserved as historical.
+
+## Historical opening specification retained
+
+## What
+
+Begin DockingMT integration tests and profile review of the experimental MolSysMT native SDF/PDBQT adapters delivered on `main` at `eb0549b50` (SDF/CIP continuation: `f70bb3314`). This is a consumer acceptance task, not a claim that general chemical preparation is complete.
+
+Provider ownership: uibcdf/molsysmt#214 (PDBQT), uibcdf/molsysmt#215 (SDF). Existing DockingMT #3 remains the earlier coordination pointer; #5 owns unsafe/provisional preparation, #6 explicit torsions, and #17 torsion policy.
+
+## How: start with already prepared inputs
+
+1. Test the pinned Vina examples already curated in DockingMT: 1IEP, 1S63, and both 5X72 stereoisomers, plus the 1IEP rigid receptor. Record source commit/checksums, installed provider versions, actual exercised paths, mappings, units and tolerances. These published preparations are comparison inputs, not independent chemical ground truth.
+2. Exercise public file/string/native conversion, source immutability, coordinates, charges, AutoDock labels, source serial IDs versus atom indices, ligand ROOT/BRANCH/TORSDOF, and Vina receptor/ligand parser acceptance. Compare branch bonds and fragment partitions, not only counts or chosen root orientation.
+3. Compare the public `msm.topology.get_rigid_fragments` explicit-cut result with the current temporary torsion bridge. Remove duplicated provider operations only after equivalent consumer tests pass; root orientation and active-torsion selection remain docking choices.
+4. Report unsupported valid dialects and provider defects in MolSysMT with a minimal input and explicit expected behavior. Review whether the present profile covers the actual DockingMT routes.
+
+### Implemented boundary
+
+- Forms: `file:sdf`, `file:pdbqt`, and explicit `string:pdbqt_text` (prefix `pdbqt_text:`). Strip that prefix before sending text to an external engine expecting raw PDBQT.
+- PDBQT reads one rigid receptor or one ligand tree. Every present H is retained. Only BRANCH edges are known; native connectivity stays partial and orders/formal charges/aromaticity are not invented. Charges and labels are stored in native MolecularMechanics, distinct from chemical element `atom_type`.
+- Ligand-to-MolSys requires explicit `discard_torsion_tree=True`. First retain the detached declared tree via `molsysmt.form.file_pdbqt.get_torsion_tree(path)`. MolSys has no native torsion-tree store. Native output requires explicit `typing_scheme='autodock4'`, supplied labels/charges and, for ligand layout, the matching tree. `torsion_tree=None` writes rigid-receptor layout, not a ROOT-only ligand. Trees bind source atom IDs and indices; subsets need explicit remapping.
+- SDF is one-record V2000/V3000. Native default parsing is toolkit independent; supported tetrahedral/double-bond interpretation requires explicit `stereo_engine='rdkit'`. SD properties need explicit `discard_properties=True` for native projection; strict conversion still reports/rejects that loss. Enhanced/query stereo, ensembles and unsupported chemistry fail explicitly.
+- Both writers validate before destination mutation and use explicit angstrom output independent of session units. Conversion reports expose known losses. H5MSM 0.5 does not persist MolecularMechanics charges/types.
+
+Minimal prepared-ligand smoke (no chemical assignment):
+
+```python
+import molsysmt as msm
+from molsysmt.form.file_pdbqt import get_torsion_tree
+
+tree = get_torsion_tree(prepared_ligand_path)
+molsys = msm.convert(prepared_ligand_path, to_form='molsysmt.MolSys',
+                     discard_torsion_tree=True)
+text = msm.convert(molsys, to_form='string:pdbqt_text',
+                   typing_scheme='autodock4', torsion_tree=tree)
+raw_pdbqt = text[len('pdbqt_text:'):]
+```
+
+## Chemical preparation: requirements and next integration slice
+
+Please review the minimum receptor/ligand profile against provider tasks: readiness #217, receptor coverage #218, explicit chemical templates #298, fixed-state H addition #300, named charges #221, chemical AutoDock typing #222, lossy atom/charge projection #223, and chemical torsion eligibility #224 (all in uibcdf/molsysmt). Reuse these general tools from MolSysMT; DockingMT owns selected states, docking-specific policy and Vina execution.
+
+Distinguish ligand and receptor charge/type coverage. Current serialization neither assigns charges/types nor merges nonpolar H or chooses active torsions. Preserve the existing safe default/provisional opt-in until a supported preparation route is independently tested. In particular, 1S63 has a reference-only H and an aryl–nitrile branch absent from RDKit Strict, while 5X72 probes stereochemistry; do not hide these differences through index guessing or equal-count checks.
+
+## Acceptance
+
+- A recorded supported-profile decision, executed end-to-end public paths and targeted regressions for real inputs, including malformed/unsupported controls and a non-default unit policy.
+- Traceable atom maps for reordered/retained/added/omitted atoms; charge aggregation checked when a merging profile is implemented.
+- Explicit provider gaps and phased removal conditions for temporary parsing/writing/fragment/typing operations; no premature claim that #5 is resolved.
+- Keep chemical-quality validation separate from format parity and Vina parser acceptance. Share feedback through this issue and provider-owned defects.
+
+Documentation: [native PDBQT cookbook](https://github.com/uibcdf/molsysmt/blob/eb0549b50/docs/content/user/cookbook/native_pdbqt.md), [native SDF cookbook](https://github.com/uibcdf/molsysmt/blob/eb0549b50/docs/content/user/cookbook/native_sdf.md).
+
+
+================================================================
+https://github.com/uibcdf/dockingmt/issues/49
+issue · Retire remaining consumer implementations of general molecular operations
+Captured author: LMMV
+Created: 2026-10-10T06:07:07Z
+Updated: 2026-11-06T18:35:05Z
+
+## Complete-source pose reader adopted — 2026-10-28
+
+Current source **`c9c819688a8ff9a9d662af842ef2c82627ceb8b3`** retains one actual prepared export view/final payload/completed map through Vina and calls public MolSysMT `form.string_pdbqt_text.read_poses` for a single complete source chemical state. The result retains its written atom axis, original source keys and Vina numeric-output consistency. Provider errors never invoke local parsing. [Maintained contract and explicit remaining profiles](https://github.com/uibcdf/dockingmt/blob/c9c819688a8ff9a9d662af842ef2c82627ceb8b3/devguide/validation/prepared_pose_reading.md).
+
+Corrected source selection: **209 passed**, 151.77 s, zero skips, including 15 new reader cases and the extended read-only resource guard across nm/angstrom/pm. An additional 18-case reader/resource selection and 29 administrative cases pass; counts overlap. The discovered existing round-trip comparison defect and its red diagnostic are recorded [here](https://github.com/uibcdf/dockingmt/issues/49#issuecomment-6479623097). Compare prepared coordinates directly in the public getter's unit; no tolerance is introduced and actual edits still require independent copying.
+
+A new ordinary wheel is normally built/installed from this exact producer: `dockingmt-0.0.0+205.gc9c8196-py3-none-any.whl`, 125,480 bytes, SHA-256 **`a50dc311fc31f201653324bde219d44d29cb0e572025c219652aa3209a33baac`**. All 58 runtime files match source/wheel/new installed prefix; the seven relevant MolSysMT files and original native binary retain their qualified identity. MolSysMT remains `e395e52646dab2ecb480d3d67aa7254be99b8524`; sibling pins and shared environment are unchanged.
+
+The ordinary-installed candidate passes **209 cases**, 155.04 s, zero skips, with consumer/add-on origins verified in the same process and a clean dependency closure. Three synthetic before/after controls retain identical actual input bytes, scores/ranks and correspondence metadata; coordinate differences are at most `4.440892098500626e-16 angstrom` from unit conversion, checked at `atol=1e-12`, `rtol=0` (not bit-identical coordinates).
+
+**Terminally verified:** full local source **1,279 passed**, and [CI 40762563652](https://github.com/uibcdf/dockingmt/actions/runs/40762563652) passes **1,279 tests per Python 3.11–3.14**, zero test skips, all seven jobs, installed/context/dependency-closure checks and actual coverage upload. Exact [policy 40762564022](https://github.com/uibcdf/dockingmt/actions/runs/40762564022) and [publication governance 40762564191](https://github.com/uibcdf/dockingmt/actions/runs/40762564191) also pass. [Terminal receipt, exact new ordinary artifact, diagnostics and scope](https://github.com/uibcdf/dockingmt/issues/49#issuecomment-6480128177).
+
+External/unmapped, partial and multiple-state profiles retain an explicit preselected legacy verifier; a later complete-source refusal cannot switch profiles. [MolSysMT #521](https://github.com/uibcdf/molsysmt/issues/521) proposes the uncovered partial/reference validation tool without inventing chemistry; delivered #226 remains complete-source evidence. Review/removal remains #49/#33, **2026-11-04**. The known complete disconnected single-ROOT writer restriction stays under MolSysMT #214. Broader #49/#33/#5, deferred HTML/C6 #52 and public delivery #30/#47 remain open; original scientific populations/artifacts keep their bytes/producers.
+
+## Production writers delegated — corrected 2026-10-28
+
+Current source **`7954cb2cbd4c4012291f1db59de7a3834a4e3293`** delegates both writers and AutoDock element decoding to public MolSysMT. [Maintained implementation/compatibility record](https://github.com/uibcdf/dockingmt/blob/7954cb2cbd4c4012291f1db59de7a3834a4e3293/devguide/validation/prepared_writer_consumption.md). Unchanged native data exports read-only without copying unrelated caller resources; explicit changed coordinates/charges/types require an independent provider copy and public invalidation. Source-free construction remains a composition of public tools. The actual export map checks the declared written axis; engine pose parsing remains next.
+
+Initial `19637d7` is **not a fully passing checkpoint**: its full local suite and all four hosted source lanes record 1,253 passes / eight failures. Four identify unnecessary copying during read-only export; four are a full-H preparation spy applied incorrectly to reduced-graph writer validation. The corrected runtime preserves caller resource behavior, and the spy now observes preparation only while retaining every original identity/tree/geometry assertion. Original initial logs, source and wheel remain immutable diagnostics.
+
+The correction passes **212 source cases** and **212 ordinary-installed cases**, zero skips, including 16 new guards; counts overlap. New ordinary wheel: producer `7954cb2cbd4c4012291f1db59de7a3834a4e3293`, `dockingmt-0.0.0+204.g7954cb2-py3-none-any.whl`, 124,289 bytes, SHA-256 **`4cae4f34b61a9c4f26a4ed463ba8b327fe29e86838b2f588b122311bc370c382`**. All 58 runtime files match source/wheel/install. Four corrected source/installed preparations exactly match the initial native-writer payloads, values and maps; meaningful original legacy fields/trees/attribution remain equivalent. Old artifacts retain original producers and hashes. MolSysMT stays at qualified `e395e52646`, with no provider/shared-environment change.
+
+Native provenance/whitespace and receptor END intentionally change current bytes. A known complete disconnected ligand graph refuses the single-ROOT profile before Vina; parent typing remains checked, and [MolSysMT #214](https://github.com/uibcdf/molsysmt/issues/214#issuecomment-6478224407) owns the broader profile question. There is no graph erasure, map rebinding, format patcher or serializer fallback.
+
+**Terminally verified:** full local source **1,262 passed**, and [CI 40756756245](https://github.com/uibcdf/dockingmt/actions/runs/40756756245) passes **1,262 tests per Python 3.11–3.14**, zero test skips, all seven jobs, ordinary installed/context/dependency-closure checks and actual coverage upload. Exact policy 40756756654 and publication governance 40756757243 also pass. [Terminal receipt, exact ordinary artifact and preserved initial failures](https://github.com/uibcdf/dockingmt/issues/49#issuecomment-6479183193). Next carry the actual prepared view/final bytes/completed map through the engine and adopt public known-source reading. #49/#33/#5, public delivery #30/#47 and deferred HTML/C6 #52 retain their remaining scope.
+
+## PDBQT presentation receiving — 2026-10-28
+
+Published DockingMT checkpoint [`fe9a48bb27f171dfb2b0b6fac90d1a5063f99dce`](https://github.com/uibcdf/dockingmt/commit/fe9a48bb27f171dfb2b0b6fac90d1a5063f99dce) receives the public output-presentation/caller-REMARK contract delivered at MolSysMT `e395e52646dab2ecb480d3d67aa7254be99b8524`. [Maintained receiving, evidence and next boundary](https://github.com/uibcdf/dockingmt/blob/fe9a48bb27f171dfb2b0b6fac90d1a5063f99dce/devguide/validation/pdbqt_presentation_receiving.md). This supersedes the earlier extension-undelivered observation, without changing the production writers/parser.
+
+Actual consumer checks pass: **15 new controls**, **66 ordinary-installed cases**, and **1,246 full local source tests**, zero skips; overlapping counts are separate. Original source IDs/hierarchy, prepared fields, declared ROOT/branches, native and caller attribution, final-byte hashes and preparation/export/pose maps are received, including the 1,615-atom 181L receptor and a real flexible Vina software control. The unchanged ordinary consumer wheel retains producer `fe8ad1351b8661b43957132236715115d495d795` and SHA `962ce548821ee37a7b2cf986280de720ad39c989059da2dc3daa2c95c7ade05e`; all 57 runtime files match. Source workflows/inventory select the exact new provider, retaining compatible ArgDigest/Viewer pins. This is source/installed integration, not public artifact or chemical admission.
+
+Exact-head [CI 40736040372](https://github.com/uibcdf/dockingmt/actions/runs/40736040372) is now terminally verified: **1,246 passing tests per Python 3.11–3.14**, zero skips, all seven jobs, ordinary installed/source-context/dependency-closure checks and actual coverage upload. Policy 40736041310 and publication governance 40736041472 also pass at this source. The dated terminal comment records complete native evidence and scope; prior pending observations remain historical. Next retire covered production writers through the received public composition, explicitly resolve source-free prepared-object production, then adopt the reader for actual completed maps/payloads. Broader #49/#33/#5 acceptance stays partial; HTML/C6 and public delivery retain existing deferrals.
+
+## What
+
+Retire DockingMT's remaining implementations of general molecular operations and consume the public tools owned by MolSysMT. The maintainer reaffirmed this boundary on 2026-10-10: an uncovered reusable molecular operation must be proposed in MolSysMT, rather than implemented in DockingMT. Apply the same ownership rule to pharmacophoric operations in PharmacophoreMT.
+
+This is a bounded consumer migration, linked to #5, #28 and #33. Provider work remains owned by the existing issues below. It does not authorize sibling source edits or a new chemistry implementation in DockingMT.
+
+## Inspected state and authority — original 2026-10-10 review
+
+- DockingMT implementation inspected at `b793075e8a06bea6d8704eb0db24239b16671e57`.
+- Suite governance inspected at `de01c5f55e9dcafca8e67f4eb36be38d4c4ea476`, including modular reusable tools, cross-component feedback and repository ownership. MOLI inspected at `6ebbf4b064f12f6d53204ef41b4cbad22ebf6395`, including its guide, component registry and Architecture 1.0 ecosystem boundary. MOLI governs the platform boundary; MolSysSuite owns member governance and providers own implementation.
+- MolSysMT checkout is `8ae160fc93ed5bc815bcc24b37c2875ba735623d`; fetched `origin/main` is `970fd28e374f3dda58eda0a5ab259bbdf7629402`. Read-only source inspection includes the remote implementation, not merely the checkout's older version.
+- Executed consumer profile remains the qualified source `5bd893c85fe8d211663b2b1f865f5f1d2c382a90`, Python 3.14.7 and Vina 1.2.7. Inspection of newer source does not establish its runtime compatibility or authorize a dependency upgrade.
+- Refreshed suite inventory preserves all sibling worktrees, including human changes in PharmacophoreMT, TopoMT, ElastNetMT and OpenCASTP, and behind checkouts. No sibling source, environment or native extension was changed.
+
+## Actual delegation already present
+
+`DockingProblem` normalizes, selects and extracts through `msm.convert/select/extract`. Preparation consumes public stored chemistry/coverage and delegates explicitly requested H addition, partial charges and AutoDock types through `msm.build.add_missing_hydrogens/assign_partial_charges/assign_autodock_atom_types`. Torsion chemistry and fragment partition use `msm.topology.get_rotatable_bonds/get_rigid_fragments`. Pose reconstruction uses `msm.copy/extract/set`; positional RMSD uses `msm.structure.get_rmsd`. Scientific controls call public dihedral setters, fitting, translation and distance tools. These are actual call paths, not an architectural inference from dependency declarations.
+
+DockingMT retains docking protocol choices, explicitly selected cuts/ROOT orientation, engine execution, score semantics, ranking, result accounting and provenance. Public provider validation and failures must continue to propagate; general chemistry must not be recovered through implicit consumer fallbacks.
+
+## Remaining consumer duplicates and migration ownership
+
+| Current operation | Evidence in DockingMT | Owner and next action |
+| --- | --- | --- |
+| Named chemical typing (delegated) | Consumer atom classifiers were removed in the accepted required-named-typing migration. | Public MolSysMT assignments or an explicit named provider stage are required in both roles; no model is selected automatically. See `devguide/validation/required_named_typing.md`. #5 retains scientific chemical-readiness acceptance. |
+| H omission and full-precision charge transfer (both roles delegated) | `prepare_ligand` delegates at `16ff157e5b9d5b816e2315c650e0ff66c84329e9`; `prepare_receptor` now delegates at `489d0c2e2e3f0097ffa5579060d601de4d396195`. Both consume the actual provider-reduced system, aggregate native charges/virtual-H state and detached original/derived assignments. Both local H-parent/charge-aggregation loops are removed. | Public `msm.build.merge_nonpolar_hydrogens` at qualified source `3502232d802ee2927f6b6f5d19f0ae045777ecb5` owns eligibility, parent validation, transfer and inventory updates. Unknown merged-parent inventory rejects before Vina without repair under both provisional policies. Declared 181L: 2,603 source atoms → 1,615 prepared, 988 H merged, original protein wire byte-identical. MolSysMT #223 is delivered; native writer/reader integration remains separate; preparation stage-map composition is now delegated as described below. See `devguide/validation/receptor_projection.md` and the terminal handoff below. |
+| Preparation correspondence composition (delegated) | `finish_stage_maps` now calls public `msm.compose_atom_maps` with actual completed H-addition/projection reports at `fe8ad1351b8661b43957132236715115d495d795`. Local correspondence lookup and no-H identity construction are removed. | Qualified MolSysMT `3502232d8` owns direct/representative maps, generation/merge semantics and report validation. Both roles preserve legacy selected-input maps, `None` absence and PDBQT traversal; detached `preparation_workflow.atom_map` retains the native record. Legacy written order is not a completed export map or payload binding. See `devguide/validation/preparation_atom_maps.md`; eight pre-change failures, 57 focused and 363 broader source passes, with ordinary installed/exact-head receipts below. |
+| Molecular PDBQT serialization (delegated 2026-10-28) | Both prepared writers call the public native converter at `7954cb2cbd4c4012291f1db59de7a3834a4e3293`; local ATOM/ROOT/BRANCH serializers and AutoDock-element dictionary are removed. Source-free construction uses public native/setter/decoder tools; source-backed read-only export preserves IDs, assignments and unrelated caller resources. Actual completed maps validate written order. | Qualified MolSysMT `e395e52646dab2ecb480d3d67aa7254be99b8524` owns serialization, presentation and attribution. [Terminal consumer evidence](https://github.com/uibcdf/dockingmt/issues/49#issuecomment-6479183193) verifies 1,262 tests per Python 3.11–3.14 and the new ordinary installed artifact. Native formatting/END changes are explicit; complete disconnected single-ROOT ligand refusal remains the provider-owned profile question in MolSysMT #214. See `devguide/validation/prepared_writer_consumption.md`. |
+| PDBQT pose parsing and reconstruction (complete-source production delegated) | At `c9c8196`, Vina staging retains one actual export view/map/final payload and invokes public known-source reading for one complete chemical state. Native reports preserve export/output hashes, and DockingPose keeps its written axis, source keys and engine-specific numeric coherence. | MolSysMT #226 owns delivered complete-source reading. External/unmapped, incomplete-chemistry and multiple-state profiles retain the explicit existing verifier, selected before execution with no reader-error fallback. MolSysMT #521 proposes reusable partial/reference validation; #49/#33 retain review 2026-11-04 and provider-qualified removal. See `devguide/validation/prepared_pose_reading.md`. |
+| Selected-graph connectivity (delegated 2026-10-23) | The local retained-component traversal was removed in `173319a71b17b70bc6d13ecc68eb413edfd08640`. | Public `msm.topology.get_covalent_blocks` receives retained source indices, `chemical_state="structure"`, `structure_indices=0`. Delivered uibcdf/molsysmt#348 is already in qualified provider `128a0bbb94e6804f5663e58a45313c77de1cc30d`. Assigned/induced-subset, nonmonotonic and provider-refusal controls protect the route; the former 2027-01-06 traversal exception is retired. See the dated terminal handoff below. |
+| Source-free reconstruction (delegated) | Rigid source-free ligand/receptor conversion uses public PDBQT conversion and precision-restoring public setters. Flexible source-free ligand reconstruction now also calls public `msm.permute_atoms` on the declared inverse traversal at `45e721bf7c56bdbf1c3ed6acfe539fed203d1155`. The local PDB builder, duplicate-name rewriting, group truncation and unused temporary-file helper are removed. | Qualified provider source `3502232d802ee2927f6b6f5d19f0ae045777ecb5` delivers #369. Preserve representable PDBQT labels/partial chemistry and original prepared coordinate/Q precision; infer no absent bond/order/state or old experimental IDs. Native source-backed copy/set remains unchanged. See `devguide/validation/flexible_reconstruction.md` and the terminal handoff below. |
+| Viewer complex frame assembly (delegated) | `build_docking_complex_system` calls public `msm.merge` for every frame and public `msm.append_structures`; the old coordinate concatenation is removed. | Static-receptor pairing and pose order remain DockingMT protocol choices. Actual provider calls, later-failure propagation and source immutability have consumer guards; mechanics composition fixes are included in the qualified provider source. See `devguide/pending_proposals/retire_general_molecular_operations.md`. |
+
+## Reference bridges and independent verification
+
+The original unversioned 5X72 heavy-only SDF references still enter some developer workflows through `Chem.SDMolSupplier` followed by public MolSysMT conversion. This is an explicitly tracked reference bridge under MolSysMT uibcdf/molsysmt#215; its consumer evidence is already reported there. The native H-bearing 5X72 route uses public `msm.convert` with explicit stereo/property-loss choices. Do not add another reader or silently normalize the original files. Qualify provider admission before replacing the bridge; preserve historical producer/source bytes.
+
+Finite NumPy distances, dihedral checks and proper-fit checks in developer controls independently verify public MolSysMT outputs. They are not molecular transformations used instead of the provider, and must not become a second reusable geometry API. The pending seven-point translation control calls `msm.structure.translate` for all 39 atoms, public distances and public RMSD. Its original 112 evaluations and producer were preserved; it has not yet been admitted as a completed/tested repository change.
+
+## PharmacophoreMT boundary
+
+Read-only inspection finds public feature extraction, feature correspondence/evaluation and rigid pharmacophore placement tools in PharmacophoreMT. DockingMT currently implements no pharmacophore perception, feature matcher or pharmacophore pose evaluator. Simple saved-input pair-distance summaries do not classify hydrogen bonds, hydrophobic sites or pharmacophoric interactions. Therefore no new missing PharmacophoreMT capability is established by this review and no speculative issue or dependency is warranted. The first accepted feature-guided scoring/filtering workflow must call its public tools and file any actual missing contract in that provider.
+
+## Ordered acceptance
+
+1. Retain qualified compatible MolSysMT `e395e52646dab2ecb480d3d67aa7254be99b8524`, including delivered permutation, canonical form-owned readers and output presentation. Its source, ordinary installed candidate and exact-head gates remain distinct from public file/pair admission. Original earlier artifacts and provider revisions retain their identities.
+2. Retire available consumer duplicates: molecular writers, fallback construction and coordinate composition. Select the explicit compatibility policy for heuristic typing separately, preserving safe failure and original scientific evidence.
+3. Receive the already delivered provider tools under uibcdf/molsysmt#223, uibcdf/molsysmt#226 and uibcdf/molsysmt#348 at an explicitly qualified revision. Connectivity, H projection/charge transfer in both roles, source-free reconstruction and preparation stage-map composition are delegated; finish mapped native writing/reading with actual public calls and behavioral consumer tests. Later provider namespace/stage composition changes require separate receiving evidence. Provider maintainers own implementation and prioritization.
+4. Keep protocol interpretation, search/score execution and provenance in DockingMT. Preserve declared units, index spaces, named preparation attribution, original input/producer bytes, unsupported-input failures and source immutability in each migration.
+5. Close this issue only when the reviewed general operations are delegated or have a current bounded owner-linked exception with a removal condition. Passing current consumer tests alone is not architectural acceptance or chemical validation.
+
+The original review made no runtime edits; subsequent migrations are recorded above and in the dated comments. Existing provider issues cover the discovered needs; do not create duplicates for the same themes.
+
+
+================================================================
+https://github.com/uibcdf/dockingmt/issues/73
+issue · Consolidate intermediate versioned milestones toward DockingMT 1.0.0
+Captured author: LMMV
+Created: 2026-11-05T22:30:18Z
+Updated: 2026-11-07T23:10:10Z
+
+## E5 representative reconstruction received — 2026-11-07
+
+[Published checkpoint](https://github.com/uibcdf/dockingmt/commit/9977317bfdbff60ee783043c5445f5b3e9719920) and [current resumption route](https://github.com/uibcdf/dockingmt/blob/9977317bfdbff60ee783043c5445f5b3e9719920/devguide/MACHINE_HANDOFF.md#e5-complete-installed-reconstruction-checkpoint--2026-11-07) retain the complete accepted Core C0–C6 + Extended E1–E5/scientific/public/stabilization objective. **The full goal remains active and completion unproven.**
+
+[#83 is resolved/archived](https://github.com/uibcdf/dockingmt/blob/9977317bfdbff60ee783043c5445f5b3e9719920/devguide/archive/qualify_independent_installed_reproduction.md#bounded-acceptance-and-resolution--2026-11-07) for the original representative stored1IEP workflow: fresh complete producer and independent normal/pm-fs receiver pairs pass with one reference/three control poses, zero observed numerical drift, all original strict identities/tolerances, twelve pre-native refusals, twelve post-run version refusals, source/prefix/caller nonmutation and complete support retirement. Detached175-member reading/21-member companion and the [six-criterion missing-information audit](https://github.com/uibcdf/dockingmt/blob/9977317bfdbff60ee783043c5445f5b3e9719920/devguide/validation/data/e5_timed_replay_acceptance_2026-11-07.json) receive every original criterion.
+
+Six new native entries/returns are accepted in three whole scientific cells; ten cumulative entries include the four older interrupted entries, whose outcomes remain failed. One existing case and zero new independent molecular complexes; external chemistry, general deterministic replay and independent-panel accuracy are not inferred. All groups terminal; this scientific campaign is complete and further stages are gated off.
+
+Thirteen final local/overlay and three fresh committed-export checks pass over214 exact blobs plus the archived report move. Source/runtime/helper implementations are unchanged; no repeated source-test count is claimed. Direct commit/push includes [skip ci]; no manual CI and no hosted exact-head PASS. Current Core/Extended maps, plans, report indexes and handoff are synchronized.
+
+**Next:** refresh #33's preserved scientific-panel source/terminal admission against provider#556/#557/#558 before new molecular calls, exact artifact/maps and a registered finite selection. E3#604 remains open; #642 has no new artifact handoff and construction stays held after its memory stop; actual browser/comm/canvas stays held. Public/minor/platform qualification, remaining Core/E3/E4, independent panel and later stabilization retain their complete scope. Custody#50 review2026-11-14; original migration untouched.
+
+### Earlier checkpoint history (preserved)
+
+## E5 exact admission and interrupted native qualification — 2026-11-07
+
+[Published checkpoint](https://github.com/uibcdf/dockingmt/commit/51ed3dd39e169f0b59d48797788cddd37ec9f14d) and [resumption route](https://github.com/uibcdf/dockingmt/blob/51ed3dd39e169f0b59d48797788cddd37ec9f14d/devguide/MACHINE_HANDOFF.md#e5-native-admission-and-interrupted-receiving-checkpoint--2026-11-07) preserve the complete accepted Core C0–C6 + Extended E1–E5/scientific/public/stabilization objective. The goal remains active; completion is unproven.
+
+E5#83 receives three exact source-free artifact/support installations. Two whole native producer attempts are resource-interrupted and remain unaccepted: four search entries, three native returns, **zero whole scientific passes**. Adverse/normal/pm-fs selections remain unexecuted. All owned groups are terminal without RSS/headroom stop. The86-member interrupted archive and21-member detached-reader companion preserve outcomes without claiming scientific acceptance. Actual routine metadata later gains one documentation dependency, separately inventoried without modifying the original scientific candidate.
+
+Thirteen final local/overlay checks plus three fresh committed-export checks pass over117 exact files. Direct commit/push includes [skip ci]; no manual CI or new source tests, no runtime/helper implementation changes. Hosted exact-head evidence remains missing under#28.
+
+Next measure native versus administrative phase CPU/wall time without new search, then register a complete fresh bounded campaign including the four prior entries. Remaining budget is insufficient for six fresh producer/normal/pm-fs searches. Do not combine interrupted outputs into a PASS. #83 stays partial; #642 construction, E3#604 and actual browser/comm/canvas holds stay in force. Custody#50 review2026-11-14. Public/minor/platform and independent molecular-panel acceptance remain separate and unproven.
+
+### Earlier checkpoint history (preserved)
+
+## E5 installed-attribution progress — 2026-11-07
+
+[Published checkpoint](https://github.com/uibcdf/dockingmt/commit/08324fe2f72ee8afb5be3874700fc789c374aee8) and [resumption route](https://github.com/uibcdf/dockingmt/blob/08324fe2f72ee8afb5be3874700fc789c374aee8/devguide/MACHINE_HANDOFF.md#e5-installed-attribution-checkpoint--2026-11-07). **The complete Core C0–C6 + Extended E1–E5/scientific/independent/public/stabilization objective remains active and unproven.**
+
+#83's concrete installed-helper Git defect is fixed without changing scientific behavior or strict replay checks. Twenty-four source cases and actual isolated shared-support attribution (two contexts/four calls) pass, with all resources retired and zero molecular operations/Vina imports/searches. One unshipped helper SHA changes; runtime/core/addon/provider pins and historical fixtures/producers do not. Source/data inspection identifies the original input bytes and old tolerances; the September manifest pair is not located in the bounded scope and is not reconstructed from a narrative.
+
+**Next full-workflow work:** admit/freeze the separately identified current 1IEP reference/control producer and independent normal/pm-fs receivers plus complete adverse matrix, then spend their prospectively registered six native searches. Seal full manifests and every outcome under actual new producer identities, preserving all original scientific and missing-information limits. Metadata/record checks alone do not accept E5. [Recipe/evidence](https://github.com/uibcdf/dockingmt/blob/08324fe2f72ee8afb5be3874700fc789c374aee8/devguide/validation/e5_installed_replay_2026-11-07.md) and [six-criterion owner](https://github.com/uibcdf/dockingmt/blob/08324fe2f72ee8afb5be3874700fc789c374aee8/devguide/pending_proposals/qualify_independent_installed_reproduction.md).
+
+Thirteen final local plus three fresh actual-committed-export checks pass on 167 exact checkpoint files; no manual CI, #28 exact-head hosted evidence missing under `[skip ci]`. Original migration untouched/untracked. #642 native construction remains held after its RSS stop pending an owner-built exact artifact; E3 #604 and live browser/comm/canvas #52/#60 keep their separate holds. Earlier E1/E2 bounded resolutions and E4 installed populations keep their actual scopes. No release/tag/public artifact, broader scientific acceptance or whole-goal completion follows here; ordinary pre-1.0 releases retain DMT-048.
+
+---
+
+## Current full-goal checkpoint — 2026-11-07
+
+[Published checkpoint](https://github.com/uibcdf/dockingmt/commit/eb499001b6f673962694b94b94f57bf7534cf8d6) and [current resumption route](https://github.com/uibcdf/dockingmt/blob/eb499001b6f673962694b94b94f57bf7534cf8d6/devguide/MACHINE_HANDOFF.md#provider-fix-and-independent-continuation-checkpoint--2026-11-07). **Active; complete Core C0–C6 + Extended E1–E5, scientific qualification, independent reproduction, public installation and stabilization remain unproven.** Prospective functional 0.5.0 and ordinary pre-1.0 releases retain DMT-048; no mandatory 0.9.0 endpoint, tag or publication follows here.
+
+Bounded E1 #78 and E2 #81 remain resolved with their original limits. E3 #79 remains provider-blocked by MolSysMT #604. E4 #80 now has actual installed binding/view/coverage evidence and a five-criterion audit; actual canvas #52/#60 remains under the maintainer's scheduling hold. MolSysMT #642 is source-fixed at 4d8af6c, but exact native construction for client receiving stops at the owned 1 GiB RSS limit. Three construction interruptions are preserved; no candidate/scientific case is accepted and no automatic rebuild follows. Request an exact owner-built artifact separately.
+
+**Next unblocked requirement: E5 #83.** It owns current source-free installed reconstruction of the existing resolved #16 1IEP reference/control replay. First inspect exact records, current replay, unshipped installed support and original physical-unit tolerances, then register the full finite candidate/native/metric/adverse selection. Reuse existing supported APIs and qualified artifacts without mixing the held new-provider composition. A record-only reader cannot accept a whole reconstructed workflow; external chemistry and scientific/public limits stay explicit.
+
+[Full maintained plan](https://github.com/uibcdf/dockingmt/blob/eb499001b6f673962694b94b94f57bf7534cf8d6/devguide/PRE_STABILIZATION_PLAN.md) and [E5 owner/acceptance](https://github.com/uibcdf/dockingmt/blob/eb499001b6f673962694b94b94f57bf7534cf8d6/devguide/pending_proposals/qualify_independent_installed_reproduction.md) keep every original requirement. Thirteen applicable local plus three fresh committed-export checks pass for this 75-file checkpoint; no runtime/helper/provider-pin/shared-environment change or new scientific calculation occurs. No manual CI; #28 hosted evidence remains missing under `[skip ci]`. Original migration files stay untouched/untracked. Full objective remains active.
+
+---
+
+## Active development checkpoint — 2026-11-07
+
+The complete Core C0–C6 plus Extended E1–E5 objective remains active and unproven. The maintainer has resumed implementation and requires every increment to update devguide as a usable checkpoint: actual implementation/evidence, limits, owner/status, applicable checks and missing remote evidence, and the next concrete action.
+
+[DMT-048](https://github.com/uibcdf/dockingmt/blob/250db027c3cd3950d6864477aaccedcd20afa0ee/devguide/DECISIONS.md#dmt-048--let-pre-10-versions-follow-verified-progress) records the maintainer's version clarification. Functional completion remains a prospective pre-stable milestone; stabilization can use as many ordinary `0.x.0` releases as actual progress needs. There is no mandatory `0.9.0` endpoint; `0.23.0` is illustrative, not a selected version/candidate. All Core/Extended, scientific, reproducibility and public-delivery obligations and the fixed private 0.1.0 candidate remain unchanged.
+
+[#78 is resolved](https://github.com/uibcdf/dockingmt/issues/78) for its bounded complete-source rigid13 public rescoring/comparison workflow, preserving the failed original generator and all producer identities. This does not accept all E1 or the complete product. The next independent increment is #81's actual distinct-ligand source/state/preparation admission and explicit study-level comparison, before new native execution.
+
+The [maintained full plan](https://github.com/uibcdf/dockingmt/blob/250db027c3cd3950d6864477aaccedcd20afa0ee/devguide/PRE_STABILIZATION_PLAN.md), [version milestones](https://github.com/uibcdf/dockingmt/blob/250db027c3cd3950d6864477aaccedcd20afa0ee/devguide/RELEASE_MILESTONES.md) and [current resumption checkpoint](https://github.com/uibcdf/dockingmt/blob/250db027c3cd3950d6864477aaccedcd20afa0ee/devguide/MACHINE_HANDOFF.md#current-development-checkpoint--2026-11-07) are published at 250db027c3cd3950d6864477aaccedcd20afa0ee. Current local receiving passes 55 comparison/lifecycle tests and the applicable source/document/resource checks, including a fresh committed export. Remote CI is not dispatched; missing exact-head evidence remains #28 under the maintainer's `[skip ci]` instruction. Public #30/#47, independent science and separate E4/live-visual holds retain their scope. No tag, Release, public package or native calculation is created by this checkpoint.
+
+---
+
+## Earlier dated planning and observations (preserved)
+
+## Active pre-stabilization objective — 2026-11-06
+
+The maintainer requests the **complete Core C0–C6 plus Extended E1–E5 outcome in an appropriate 0.x.0 release**, retaining 1.0.0 for after stabilization. The existing ladder's prospective **0.5.0** is the functional-completion target; 0.9.0 stabilization and 1.0.0 remain later gates. This does not reduce the previously accepted scope.
+
+[DMT-046](https://github.com/uibcdf/dockingmt/blob/2a2168d4b7ccd382f0cd4ac0e9e6f78009d71979/devguide/DECISIONS.md#dmt-046--deliver-the-complete-functional-objective-before-stabilization), the [full requirement/evidence plan](https://github.com/uibcdf/dockingmt/blob/2a2168d4b7ccd382f0cd4ac0e9e6f78009d71979/devguide/PRE_STABILIZATION_PLAN.md) and [milestones](https://github.com/uibcdf/dockingmt/blob/2a2168d4b7ccd382f0cd4ac0e9e6f78009d71979/devguide/RELEASE_MILESTONES.md) are published at **2a2168d4b7ccd382f0cd4ac0e9e6f78009d71979**. Completion requires the declared workflows, scientific/reproducibility evidence, usable documented API/records, actual public Conda delivery/support and applicable visible acceptance. Planning and passing selected helper tests cannot complete this goal.
+
+[#78's partial reference-evidence slice](https://github.com/uibcdf/dockingmt/issues/78#issuecomment-6680488044) passes 157 scoped source / 108 private installed checks, with a separate two-call native software control. E1 comparison/representative execution remains open. Molecular capabilities are requested from MolSysMT #599/#447; the maintainer explicitly reaffirms provider ownership and that issue route. Provider-supported compositions must be considered before new APIs; no molecular fallback is added here.
+
+The overall goal remains **active and unproven**. Fixed private 0.1.0 candidate `905abc9698cf9d4add78a52d57dab707859a148d` and original producers retain their identities. No new tag, Release, public package or suite announcement is created by this delivery. Existing live-visual scheduling and unrelated central-handoff deferrals retain their state; exact-head hosted receiving stays #28.
+
+---
+
+## Accepted 1.0 scope — 2026-11-05
+
+After reviewing the requested comparison, the maintainer explicitly selects **Core plus Extended MVP for DockingMT 1.0.0**. Both **C0–C6 and E1–E5** are mandatory within the declared scientific scope, together with reproducible public delivery, applicable platform/minor qualification and stable documented API/records. Existing APIs/software tests do not automatically accept whole workflows.
+
+The decision is published at **905abc9698cf9d4add78a52d57dab707859a148d** as [DMT-045](https://github.com/uibcdf/dockingmt/blob/905abc9698cf9d4add78a52d57dab707859a148d/devguide/DECISIONS.md#dmt-045--require-core-and-extended-mvp-for-100), with synchronized [MVP](https://github.com/uibcdf/dockingmt/blob/905abc9698cf9d4add78a52d57dab707859a148d/devguide/MVP.md), [release ladder](https://github.com/uibcdf/dockingmt/blob/905abc9698cf9d4add78a52d57dab707859a148d/devguide/RELEASE_MILESTONES.md), roadmap, comparison, Core-status context and local report.
+
+The ladder adds prospective **0.5.0 for accepted Extended workflows**, before 0.9.0 stabilization and 1.0.0. Scope selection is complete; actual intermediate identities/candidates/tags and delivery remain prospective. This issue stays partial for the first concrete version/candidate consolidation, not for an unanswered Core/Extended choice.
+
+Reuse current scoring, ranking, batch and evaluation APIs. Scope missing comparison/clustering, interaction and independent-reproducibility workflows before implementation; reusable molecular tools remain MolSysMT-owned and specialized tools retain their providers. Advanced engines, broad ensembles and receptor-flexibility horizons are not added implicitly. Existing provider-issue and live-visual deferrals remain in force.
+
+---
+
+## Original planning request (preserved)
+
+The maintainer requests a concrete ladder of intermediate version tags toward 1.0.0, independently of whether the first public Conda package is ready today.
+
+Read-only baseline at 37e3771a6540d66992f799e500fdb82e221377dd: no remote tags or GitHub Releases are observed. The existing roadmap tracks scientific/software/public/visual work but does not assign prospective release milestones.
+
+Deliver a maintained milestone plan linked from the roadmap. Separate a reproducible source baseline, exact public Conda compatibility/delivery, whole-Core acceptance, bounded scientific qualification, API/documentation stabilization and 1.0.0. Use canonical X.Y.Z identities, explicit evidence/limits and existing issue ownership; do not equate a source tag, GitHub Release or package upload with scientific acceptance. Numeric versions are prospective until an exact candidate and route are selected.
+
+Review current tag/version parsers and publisher triggers: the Conda wrapper runs on GitHub release publication, not merely a tag push. Source-only releases still require their release-specific MolSysSuite notice; the maintainer's package-plus-release announcement remains due when both exist. Existing other-repository deferrals remain in force; no actual tag/release/package/notice is created by planning.
+
+Coordinate current public dependency receiving in #30/#47 and exact-source CI in #28. Preserve molecular ownership in MolSysMT and do not implement a local fallback. Acceptance: reviewable release ladder and first-tag readiness checklist, current availability/CI disposition linked, exact release identities and durable records remain truthful. This issue tracks milestone consolidation; individual package/scientific/visual delivery gates retain their owners.
+
+================================================================
+https://github.com/uibcdf/dockingmt/issues/78
+issue · Qualify same-state multi-pose rescoring with explicit comparison evidence
+Captured author: LMMV
+Created: 2026-11-06T06:23:08Z
+Updated: 2026-11-06T08:20:17Z
+
+## Accepted workflow and target
+
+The maintainer requests the complete Core-plus-Extended objective in an appropriate 0.x.0 release before stabilization, retaining molecular-tool ownership in MolSysMT. The existing ladder's 0.5.0 is the prospective functional target; 0.9.0 stabilization and 1.0.0 stable release remain later gates under #73. This issue owns the concrete E1 follow-up after #75–#77.
+
+Evaluate several existing poses of the same explicitly selected ligand state against one rigid receptor state with separately named Vina/Vinardo methods; preserve original docking scores, exact submitted inputs/maps and every evaluation. Audit stored results and select a ranking under an explicit, scientifically justified comparison contract. A small representative execution must be registered with its actual preparation, input population, controls, resource budget and limits before native work.
+
+## Verified current boundaries
+
+At 530a4cff5d18bb4283d07d22cc1e68298ddb8aac, score requires an already prepared input matching the supplied pose; it does not reconstruct it. Score contexts include exact partner input hashes, and rank_by conservatively requires identical definitions/contexts/state IDs. Different conformation bytes are not interchangeable chemical identity evidence. Do not remove hashes or relabel declarations to force comparison.
+
+The adapter calls native Vina.score() without an explicit unbound energy. Vina 1.2.7's score() computes the current conformation's intramolecular reference before passing it to score(double), which subtracts that reference in the Vina/Vinardo total; its returned eighth component is retained. Sources: https://github.com/forlilab/AutoDock-Vina/blob/v1.2.7/src/lib/vina.cpp and https://github.com/forlilab/AutoDock-Vina/blob/v1.2.7/build/python/vina/vina.py . A per-conformation reference must be distinguished from the common best-pose reference used by docking results before claiming equivalent ranking meaning.
+
+MolSysMT current fetched main is ed09f64539a5af6c1dbe9bd352c7ef65dcd4a7a6, separately from DockingMT's qualified runtime pin 00abb958f. Public compare/get/set/convert, chemical_states.get_atom_correspondences, PDBQT read/write/maps and #521/#447 must be reviewed before requesting missing general tools. Sibling local worktrees are preserved; no provider pin changes or new-source runtime qualification follows from static inspection.
+
+## Work and acceptance
+
+1. Record explicit native reference semantics in new scoring evidence, crosscheck declared evidence against the recorded native component and preserve legacy observations/producer identities. Any reference-policy extension needs its own documented quantities, defaults and compatibility decision.
+2. Request missing reusable molecular projection/identity evidence in MolSysMT, cross-link and receive owner-supported operations with informative controls. No local PDBQT coordinate rewriter, molecular graph comparison/fingerprint, atom matcher or missing-atom repair in DockingMT.
+3. Define comparison admission from supported molecular evidence plus common receptor/method/version/state/preparation/grid/weights/reference policy, retaining every actual pose input hash. Different methods/states/unknown evidence receive explicit separate/refused dispositions.
+4. Execute and store the bounded native/installed workflow with positive and adverse controls, explicit denominator/precision, original scores and ranking history, detached JSON audit and full provenance. No automatic new stochastic campaign or broad scientific-accuracy claim.
+5. Keep public dependency/platform delivery, scientific-panel admission, live canvas acceptance and final 0.5.0 release evidence separately owned. Local work stays serial, one logical CPU/low priority, native workers limited and RAM reserve monitored; prefer hosted broad regression.
+
+This issue remains incomplete until the representative E1 workflow and its comparison policy are actually qualified. Planning, provider requests and a scoring-evidence slice alone cannot close it.
+
+================================================================
+https://github.com/uibcdf/dockingmt/issues/78#issuecomment-6678684885
+issue comment · Title absent from capture
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+Molecular prerequisites have owning provider routes: uibcdf/molsysmt#599 asks for an existing supported composition or reusable prepared-PDBQT conformation projection, with input/output maps, invariants and explicit partial/precision/format-metadata handling. Existing uibcdf/molsysmt#447 now carries DockingMT's same-state identity/comparison-evidence use case and component:dockingmt label. Neither request delegates score/ranking policy to the molecular provider or authorizes a downstream molecular fallback.
+
+The first independent DockingMT implementation slice will make the existing native current-conformation reference policy explicit in newly emitted scoring evidence and crosscheck that declaration against the eighth native component. It will preserve legacy reports/fixtures, public signatures and strict rank_by admission. This is backend-specific result semantics, not molecular characterization or a new energy calculation. It does not complete E1: provider receiving and the actual representative comparison workflow remain required.
+
+================================================================
+https://github.com/uibcdf/dockingmt/issues/78#issuecomment-6679255611
+issue comment · Title absent from capture
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+Bounded installed native receiving prescription — before execution.
+
+Use the unchanged captured receptor/ligand bytes, declared box and state-control labels from devguide/validation/data/audit/minimal_scored_pose.json (SHA-256 970f516aadc19d6e5df8b5f7e930a7c8b7c239ab603f4e9f6d74769beb095723). They are the existing deliberately overlapping two-atom software control, with unassessed preparation; no new independent complex, chemistry or recovery hypothesis is introduced.
+
+Run exactly two public fixed-pose evaluations, Vina then named Vinardo on the retained first pose, using the new private reader wheel 8bc74aa122a41eb4b9514f901a3c747c32a6d685ce428139c7ad8cb07b3c4908 from implementation 49a7729866d0ac59f6801e68188a570ab1a1afa0 in the already created Python 3.12 borrowing receiver. One CPU/native worker, low priority, monitored RAM reserve and a bounded timeout; stop only owned work if necessary and do not auto-restart after headroom interruption. No search, optimization, new preparation, molecular repair, ranking or viewer. Existing adapter molecular reads remain public MolSysMT calls.
+
+Acceptance: ordinary-installed core/provenance and exact payload match before/after; native/backend/provider identities recorded; all 16 components and two histories survive independent JSON roundtrip; each new reference quantity/policy binds its reported eighth component; standalone/collection audits have the expected consistent/incomplete scope without contradictions. Preserve actual captures/input hashes, original fixture and prior observations. Store a separate new producer/receiving record, failures/warnings and post-payload/pip checks. No old producer is relabelled.
+
+This is an installed native integration control for the record change, separate from the completed 155 source / 106 record-only installed selections. It does not complete the multi-pose E1 workflow, establish molecular identity/affinity, reproduce an unrounded internal energy or qualify public Conda/the supported platform matrix.
+
+================================================================
+https://github.com/uibcdf/dockingmt/issues/78#issuecomment-6679566108
+issue comment · Title absent from capture
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+Additional malformed-input control found in the unreleased reference slice: at implementation 49a7729, replacing the new reference policy or component score-name field with a two-element NumPy array in an already loaded mapping makes audit_pose raise ValueError from ambiguous equality, instead of returning an inconsistent report. Ordinary saved JSON/string controls and the two native integrations already pass; this exposes a missing type guard for malformed in-memory declarations, not a molecular/backend failure.
+
+I am adding explicit nonempty-string admission for those known declaration fields and two regression cases. The 49a7729 wheel/native observations remain frozen; the refinement will have its own source/artifact/receiving identity. Native output emission is unchanged, so the existing two-call producer will be received by the refined auditor rather than relabelled or recomputed.
+
+================================================================
+https://github.com/uibcdf/dockingmt/issues/78#issuecomment-6680488044
+issue comment · Title absent from capture
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+## Partial reference-evidence delivery — 2026-11-06
+
+Published at **2a2168d4b7ccd382f0cd4ac0e9e6f78009d71979**: [contract/receiving](https://github.com/uibcdf/dockingmt/blob/2a2168d4b7ccd382f0cd4ac0e9e6f78009d71979/devguide/validation/scoring_reference.md), [current report](https://github.com/uibcdf/dockingmt/blob/2a2168d4b7ccd382f0cd4ac0e9e6f78009d71979/devguide/pending_proposals/qualify_same_state_rescoring.md).
+
+- Emitter source `49a7729` records the executed native-current-conformation reference policy and returned eighth component. Reader refinement `36c526c` rejects nonscalar policy/component declarations as inconsistent, preserving canonical legacy reports and strict ranking.
+- Final scoped receiving passes **157 source / 108 private installed tests**. Initial failed guard, exploratory development-tool run and unreleased-reader diagnostics remain recorded. Published Receptor 1.2.2 is used without changing the shared environment; one installed SMonitor rewrite warning is retained.
+- A separate **two-call Vina/Vinardo native software control**, prescribed before execution, produces 16 values/two histories. Producer remains `49a7729`, wheel SHA-256 `8bc74aa122a41eb4b9514f901a3c747c32a6d685ce428139c7ad8cb07b3c4908`. The refined reader's wheel `247afd4f5745a8d3bdcf0960981fee8e18f3af8c78cc4d0517cd074813f7b386` receives those unchanged observations with identical reports and **zero new native calls**.
+- Both private receivers pass pip check and preserve all original base payloads/metadata. The routine workspace has separate known external-package closure conflicts; its source result is not clean-closure qualification.
+
+The four distinct [receipts/data](https://github.com/uibcdf/dockingmt/blob/2a2168d4b7ccd382f0cd4ac0e9e6f78009d71979/devguide/validation/data/scoring_reference_2026-11-06/) bind actual sources/artifacts, inputs, tools, native provenance and resource scope. This deliberately overlapping, unassessed-preparation software fixture is **not** a representative multi-pose E1 study, chemical validation or scientific-accuracy result.
+
+MolSysMT [#599](https://github.com/uibcdf/molsysmt/issues/599) owns supported prepared-conformation projection; [#447](https://github.com/uibcdf/molsysmt/issues/447) owns reusable identity/equivalence evidence. Existing supported public compositions may satisfy those requests. No molecular rewriter, matcher/fingerprint, repair or relaxed comparison is implemented here. #78 remains **open/partial** for provider receiving, comparison policy and representative E1 execution; the complete 0.5.0 objective remains active under #73.

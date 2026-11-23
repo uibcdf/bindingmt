@@ -1,0 +1,261 @@
+
+================================================================
+https://github.com/uibcdf/topomt/issues/139
+issue · Add P2Rank 2.5.1 CLI predicted sites and portable original-result recovery
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+Part of #135.
+
+P2Rank 2.5.1 original CLI, typed CSV scores/probabilities, reported centers and declared surface-atom/residue membership. Expose predicted sites separately from geometric pockets; no synthetic generality or biological binding claim. Use explicit worker and Java heap/CPU limits, preserve complete original artifacts and portable source-bound recovery.
+
+Use registered MolSysMT, ArgDigest, DepDigest, SMonitor and PyUnitWizard boundaries. Implement tests first for valid/empty/malformed outputs, lazy availability, selected-executable identity, source selection/frame/chemistry, unit-policy independence and recovery without the engine. Validate against a small direct upstream execution before claiming live original support. Source evidence, installed-package gates and full qualification remain distinct. Keep this independently closable from the other providers and exhaustive fidelity #19.
+
+## Bounded source outcome — 2026-11-07
+
+Original MIT P2Rank 2.5.1 executes with Java 21 and bounded workers/heap. The retained 1AKD control preserves five predicted sites, raw CSVs, scores, probabilities, centers and original labels, and recovers without Java/P2Rank execution. Predicted sites remain distinct from geometric pockets and biological binding evidence. Unqualified source atom mapping is explicitly None; web automation and broader descriptor fidelity are outside this source route.
+
+Published TopoMT source: `ebeabb570434c01842b650258bafa43c0086b5df`. [Executed checkpoint and scope](https://github.com/uibcdf/topomt/blob/ebeabb570434c01842b650258bafa43c0086b5df/devguide/original_provider_expansion_checkpoint.md); [archived owning record](https://github.com/uibcdf/topomt/blob/ebeabb570434c01842b650258bafa43c0086b5df/devguide/archive/original_p2rank_provider.md).
+
+Validation: 193 selected TopoMT tests passed, including the designated pyKVFinder nonempty/empty original-source gates; a final 25-case geometry/source/report recheck passed. Ruff passes repository-wide, the scoped mypy check passes 34 files, and the complete documentation build has the same 12 baseline warnings. Execution was serial and resource-limited; the full suite, installed TopoMT delivery, support matrix and exhaustive fidelity were not substituted by these checks.
+
+Direct commits/pushes use the principal-maintainer authorization and [skip ci]. Remote required checks remain unexecuted for this increment; #16/#58/#81 retain recovery/qualification ownership. The existing #101 installed handoff, #19 fidelity program and CASTp service limitations remain separate. Durable guard: `tests/test_new_provider_evidence.py::test_original_cli_evidence_reconstructs_without_engine` (all four captured originals under two unit policies).
+
+================================================================
+https://github.com/uibcdf/topomt/issues/140
+issue · Integrate original MOLE 2.5 local execution and source-bound result recovery
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+## Maintainer priority — 2026-11-08
+
+The principal maintainer emphasized that incorporating MOLE is particularly valuable. The completed four-engine source batch #135 did not include MOLE: it remains a researched candidate. Track its local integration separately, reusing the [MOLE resource discussion](https://github.com/uibcdf/topomt/discussions/105) and the existing [method comparison](https://github.com/uibcdf/topomt/blob/main/devguide/DFND/mole_comparison_2026_11_07.md).
+
+## Inspected state and first prerequisite
+
+- The clean consultation checkout `sb-ncbr/MOLE@e0df21c35a1116d712e5a09094aae62e130f698c` matches the remote main inspected on 2026-11-08. Its projects target legacy .NET Framework 4.6.1.
+- The newer clean reference `sb-ncbr/webchemistry@fe0e84582a6bd42bc69224fd3a3022bf5c51cec3` matches remote master inspected on the same date. Its maintained README, MOLE server project and Dockerfile provide an original MOLE 2.5 build with the **.NET 10 SDK**, including WebChemistry project references. Prefer assessing this maintained official route before attempting a legacy framework port. Pin the exact source and retain the distinction between these trees and any live MOLEonline deployment.
+- No `dotnet` command was found on the tool PATH or in the checked system, user-local and active Conda prefix locations. No build, original engine execution, coordinate submission or integration qualification has been performed in this follow-up. Verify/install an isolated suitable SDK through the maintainer's environment-management route before an original-execution gate.
+
+## Implementation and acceptance
+
+1. Establish a reproducible, resource-limited Linux build of the original maintained engine. Audit exact source/dependency licences and acquire all required assets; retain compiler, executable identity and original usage/help. Do not change scientific kernels to obtain an integration result.
+2. Implement an optional local CLI route using the existing MolSysMT preparation/source/selection/frame/chemistry and TopoMT original-provider contracts. Use ArgDigest, DepDigest, SMonitor and explicit PyUnitWizard conversions at their respective boundaries. Check and execute the same selected command. Keep MOLEonline server automation outside this local milestone.
+3. Preserve original configuration, submitted coordinates/mappings, logs, raw outputs and executable/version evidence. Expose channel/other supported original result kinds and descriptors faithfully, retaining their original scientific meanings; do not infer closed volumes or DFND semantic admission from names.
+4. Add test-first success, valid-empty, malformed/partial output, missing dependency, command failure, incompatible source and non-default quantity-policy controls. The inspected legacy CLI catches exceptions without setting a failure exit code; review the selected maintained version and require trustworthy original completion/output postconditions rather than assuming exit zero establishes success.
+5. Execute a small original local example under conservative shared-resource limits, compare the adapter with its original outputs and preserve an immutable original capture with engine-independent reconstruction. Document the exact accepted protocol and supported controls.
+
+This is proposed integration work, not a claim of an implemented or executed provider. Installed/public TopoMT qualification (#101/#16), exhaustive descriptor fidelity (#19), full CI recovery (#58/#81) and native DFND scientific validation remain separate. Any provider molecular smoke input is an integration control, not an expansion of native DFND protein characterization; preserve the synthetic-first study direction.
+
+## Active source work — 2026-11-08
+
+The maintainer installed .NET SDK 10.0.114/runtime 10.0.14. The unchanged pinned Webchemistry source compiled successfully in an isolated task copy with one CPU, serial MSBuild, disabled persistent build servers, a 1 GiB managed heap cap and 6 GiB address-space cap. Build wall time 32.66 seconds; peak RSS 218180 KiB. The original distributed 1TQN example completed in 2.18 seconds: 14 tunnels, 9 cavity records and 6 void records. These counts are MOLE observations, not independent scientific truth. Adapter development and test-first source/argument/parser/recovery gates are now active. No local reference checkout was updated and no hosted service received coordinates.
+
+## Completed bounded source milestone — 2026-11-08
+
+Published implementation `fdeabcd46f3c00eee375ea46c521e482c25246d6` and documentation/report commit `a7df75cbfbfa93e13508069bf4b80e8512c3af0a` are on main. The remote head and six implementation, capture and documentation blob identities were independently verified after the push.
+
+MOLE 2.5.26.10.26 now has optional original CLI execution and source-bound engine-independent recovery through `get_provider_output(method='mole')` and `load_provider_output`. It preserves distinct original channel/cavity collections, the three original radius profiles, cavity facet vertices/topology, original descriptors/configuration/logs and source context. Tetrahedral cavity volume is named and defined explicitly; it is not reinterpreted as solvent-excluded free volume. All 260 archived original source files remain byte-identical after compilation.
+
+Frozen controls include original-default 1AKD (2 tunnels, 5 cavities, 8 voids), an actually completed empty high-threshold decomposition, and the official 1TQN example with pores enabled (14 tunnels, 3 pores, 4 merged pores, 9 cavities and 6 voids). Direct original invocations agree with the adapter's channel/cavity data. The original maintained CLI's failure exit status, failed-run retention, missing dependency, invalid/malformed/partial output, unit policies and source mismatch have focused controls.
+
+Validation: **236 selected source tests passed in 82.60 s, with no skips**, including 43 MOLE cases, previous-provider regressions and actual pyKVFinder source gates. One CPU and explicit limits were retained; maximum RSS 488288 KiB. Repository-wide Ruff passes (538 Python files formatted); scoped mypy passes 15 source/test files. Complete Sphinx HTML builds with the same 12 existing baseline warnings and no new warnings. Report indexes and the two lifecycle tests pass after archival.
+
+[Maintained source checkpoint](https://github.com/uibcdf/topomt/blob/a7df75cbfbfa93e13508069bf4b80e8512c3af0a/devguide/mole/source_checkpoint.md) · [Archived report](https://github.com/uibcdf/topomt/blob/a7df75cbfbfa93e13508069bf4b80e8512c3af0a/devguide/archive/original_mole_provider.md) · [Public option guide](https://github.com/uibcdf/topomt/blob/a7df75cbfbfa93e13508069bf4b80e8512c3af0a/docs/content/user/original_local_providers.md#mole).
+
+Durable guard: `tests/test_mole_evidence.py::test_original_mole_evidence_reconstructs_without_engine` reconstructs all three original captures under two quantity policies without subprocesses and checks the supported geometry/measurements against original fields.
+
+Principal-maintainer direct commits/pushes carry [skip ci]. GitHub reported bypassing the PR/expected-required-check rules under that authorized route; remote CI and coverage were not executed or claimed. The pre-existing human version-file edit remains untouched and excluded, and these editable-workspace checks are not an exact clean installed-candidate qualification. Installed/public TopoMT, exhaustive fidelity and full suite/matrix/coverage remain #101/#16/#19/#58/#81. Native DFND stays synthetic-first; these molecular inputs are technical integration controls, not BenchLab protein studies.
+
+================================================================
+https://github.com/uibcdf/topomt/issues/141
+issue · Add a source-audited original-method comparison notebook for the regular tetrahedron
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+## Selected continuation — 2026-11-08
+
+After completing the optional original-provider integrations (#135, #140), resume BenchLab at its first synthetic case. The independent `system.ipynb` and native `dfnd.ipynb` stages are delivered under #134; the separate `comparisons.ipynb` stage remains pending. Preserve their frozen inputs, references, observations and historical notebook bytes.
+
+## Scope and scientific question
+
+Study what the original tools actually receive, assume and report for the frozen four-ball tetrahedron before interpreting agreement or absence. PDB coordinates are rounded and do not encode the explicitly selected 1.7 angstrom atomic radii. Audit each selected original route's actual input, atom/radius rules, probes, output definitions and size/depth/reporting controls. Different radius models and method parameters must not be silently treated as the same DFND experiment.
+
+Add a clean-kernel comparison notebook with reviewed original evidence and a versioned observation manifest. Ordinary execution should read/recover frozen evidence without requiring original executables or contacting services. Separate current bounded local executions, dated historical observations, methods not selected for this geometric question, absence, original failure, valid-empty and pending server outcomes. Reuse rather than rerun the existing original evidence when its scope is retained; do not submit new coordinates to CASTp services.
+
+Initially assess the newly available pyKVFinder, GHECOM, CAVER and MOLE original local routes. A learned protein binding-site predictor such as P2Rank does not provide independent geometric truth for four dummy carbon balls. Any additional settings or matched-model experiment must be declared before its execution; retain unmodified default outcomes. Do not tune settings to produce agreement or call native superiority from input rejection, filtered output, different radius models or unmatched scientific quantities.
+
+## Acceptance
+
+- Independently verify the existing native reference guards and preserve input/reference checksums.
+- Freeze the comparison protocol and input adaptations before new original executions. Execute sequentially with explicit worker, timeout, memory and grid bounds after checking shared resources/scheduler.
+- Retain exact source/executable versions, effective radius evidence where available, actual submitted bytes, original output/configuration or honest diagnostic receipts.
+- Distinguish default runs and any justified sensitivity controls. Counts/volumes of different objects are not a common accuracy score.
+- Produce the executed `comparisons.ipynb`, standalone reviewed figure(s), original bundles and quantity-aware report, with tests protecting evidence integrity, units, statuses and engine-free notebook recovery. Render the public documentation and maintain the case/navigation/checkpoint records.
+
+This is one bounded synthetic-case comparison stage, not a full benchmark or completion of the 73-case catalogue. Native DFND algorithm changes require a separately reproduced and understood defect; solvent-volume precision #75 and the broader independent reference panel #76 remain open. Installed/public package qualification, live-service availability and native protein characterization remain separate.
+
+================================================================
+https://github.com/uibcdf/topomt/issues/142
+issue · Mark rejected original-provider results as failed in retained receipts
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+During the frozen regular_tetrahedron comparison protocol (#141), pyKVFinder finished writing inconsistent grid/descriptors and CAVER returned without the mandatory profiles. TopoMT correctly rejected both, but the attached ProviderExecutionError.run retained execution_status=completed because capture preceded result validation.
+
+Change the shared original-local orchestration so rejected results retain every original artifact and source context with execution_status=failed and an explicit result-validation failure stage. Preserve the original process receipt and distinguish process completion from accepted scientific output. Engine-free recovery must refuse the failed bundle.
+
+Add analytical workflow regression tests across the admitted local providers, including preserved auxiliary inputs. This does not change a scientific kernel, accept invalid output, or reinterpret previous frozen receipts. Existing molecular qualification remains bounded. Related observed runs will be documented in the first BenchLab comparison notebook.
+
+================================================================
+https://github.com/uibcdf/topomt/issues/143
+issue · Audit effective GHECOM and CAVER atom radii in the tetrahedron study
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+Follow up the explicitly unresolved DUM/C radius assignments in the regular_tetrahedron comparison (#141), without changing any frozen input, native reference, original observation or completed comparison notebook.
+
+Inspect exact retained original revisions/bytes, declare a small serial input-parsing audit before execution, and verify actual atom assignment using original GHECOM output and CAVER public original reader APIs. If useful, make an explicitly separate atom-name-alignment diagnostic; preserve original names/coordinates and all receipts. Do not repeat full detector computations, tune settings to match DFND or modify upstream scientific code.
+
+Acceptance: a versioned quantity-aware effective-radius audit with original evidence, hashes, engine-free guards and a short public follow-up page. Explain the independent geometric implications and limits, preserving older unknown-at-the-time records. The shared source/installed/full-matrix gates, upstream pyKVFinder #223, native volume precision #75 and the broader panel #76 remain separate. This is a bounded first-case audit before returning to the certified closed-shell/native sequence.
+
+================================================================
+https://github.com/uibcdf/topomt/issues/144
+issue · Split the closed-shell BenchLab study into independent system and DFND notebooks
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+Continue the synthetic-first BenchLab sequence after the tetrahedron input-model audit #143. Preserve the current closed_shell/index.ipynb byte-for-byte as historical.ipynb and retain every original input/provider/server/reference artifact.
+
+Deliver a short case index plus independently executable system.ipynb and dfnd.ipynb. The system stage uses the unchanged 72-ball input, independent convex-hull face coverage, a free-center test and explicit volume-definition bounds. Freeze references/protocol before fresh native execution. Add an independently verified small-probe straight-ray escape witness and a large-probe sufficient full-hull coverage bound; keep the old 0.2 Å coverage result explicitly inconclusive rather than pretending that a failed sufficient certificate proves a leak. The new small-probe query is an explicitly separate reference extension, not a modification of the frozen input.
+
+The DFND stage compares raw/public results to those justified claims, retains global-count and solvent-volume limits, inspects the existing probe sweep and demonstrates reporting filtering. If a justified witness contradicts the implementation, report/reproduce that separately before treating the case as passing. No original third-party execution or server request occurs in either notebook.
+
+Acceptance: two fresh-kernel executed notebooks with reviewed figures and quantity-aware reference/observation records; independent geometry guards, rigid-motion and unit-policy checks, preserved-history/navigation checks and a rendered documentation build. This bounded study does not complete #75/#76, the full synthetic phase, proteins or installed/matrix delivery gates.
+
+================================================================
+https://github.com/uibcdf/topomt/issues/145
+issue · Add a source-derived shell-opening BenchLab unit with independent access controls
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+Continue the selected synthetic sequence after #144 using an explicitly derived variant of the frozen 72-ball closed shell. Remove only the six atoms in a 35-degree positive-Y polar cap, preserving every retained full-precision coordinate/radius and parent atom identity. Do not call a generator again or overwrite an existing case.
+
+Freeze the new 66-ball input, parent mapping, native query/protocol and independent references before observing DFND. Geometry preflight gives +Y ray clearance 1.819726 Å (positive access witness for probe 1.4 Å), a covered-hull/free-origin certificate at probe 3 Å and a full-hull coverage bound at 5 Å. Compare the original closed parent and opened child at the same 1.4 Å probe; origin-containing supports and contact geometry must remain explicit. One deleted cap or one positive ray does not independently prove exactly one physical mouth.
+
+Deliver a short case index, independent system/DFND notebooks, reviewed figures, quantity-aware references/observations, actual local-to-parent atom correspondence and meaningful provenance/geometry/rigid-motion/unit-policy/native guards. No third-party or server executions, protein characterization, reference-fitting to native labels or global count/volume-accuracy claims are part of this slice. If a positive witness contradicts the native result, reproduce and track the defect before claiming agreement. Existing source, full/matrix/installed gates and #75/#76 retain their separate scopes.
+
+================================================================
+https://github.com/uibcdf/topomt/issues/146
+issue · Audit frozen BenchLab cases through the public Topography registry before extending the sequence
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+The maintainer asks to remain with regular_tetrahedron, closed_shell and shell_with_opening and extract more scientific and public-API evidence before adding a tube. Existing independent/native notebooks establish bounded controls, but their raw dictionaries and compatibility buckets do not by themselves validate those exact cases end to end in Topography.
+
+Deliver a bounded public-receiving audit through get_topography(method='dfnd') using the frozen full-precision coordinates, actual explicit radius verification, existing probes/query, and parent atom mapping for the opened shell. Preserve all prior scientific artifact/notebook bytes. Inspect raw signature, typed native classification, public Python class/type/shape/dimensionality, type/shape registry lookups, Mouth parent/child relations, units, source/support correspondence, reporting suppression, and valid empty outputs. Distinguish a kernel family from morphological refinement and numerical threshold confidence from scientific validation.
+
+Write meaningful regression guards first, then execute the small original public path sequentially with one CPU and conservative limits. Add reviewable versioned records and case-local documentation; use independent reference truth at its stated scope. Any observed defect receives a focused reproduction and owning issue rather than silently revising expected science.
+
+Record the new three-case deepening priority in the active checkpoint and durable repository instructions. Establish an explicit list of unresolved questions and acceptance evidence for volume/uncertainty (#75), access/boundary/mouth connectivity and the independent panel (#76), and incomplete public support adoption (#60); the broader work remains in those owners. Do not close those gates merely on this audit. No new geometry, provider/server execution, installed-package/full-matrix qualification or biological claim belongs to this slice.
+
+================================================================
+https://github.com/uibcdf/topomt/issues/147
+issue · Register DFND length argument validation in the public Topography dispatcher
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+During #146's actual public receiving of the three frozen BenchLab cases, get_topography(method='dfnd', epsilon=..., residence_tolerance=..., permeability_tolerance=...) emits DigestNotDigestedWarning for each of these three explicit length arguments. The native DFND configuration still validates/normalizes downstream, and the initial geometry/catalog/relations controls pass; this is an incomplete public admission boundary rather than evidence of wrong geometry.
+
+Reproduction: run tests/test_benchlab_public_topography.py through the shared Python 3.14 workspace. The first receiving check produced 72 warnings, grouped as 24 occurrences for each argument. None has a registered value digester in topomt._private.arg_digestion.argument.
+
+Add the missing length value contracts using ArgDigest and PyUnitWizard, preserve legacy bare-number angstrom semantics and explicit quantity conversion under different unit policies, allow the existing finite nonnegative/zero domain, and produce argument-specific diagnostics for invalid input. Do not suppress warnings or bypass digestion. Add a failing public-route regression first; confirm native physical/support results remain unchanged. No new geometry, algorithm, dependency or optional-engine change is needed.
+
+================================================================
+https://github.com/uibcdf/topomt/issues/148
+issue · Certify the frozen closed shell at probe 0.2 Å with a convex-ball wall cover
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+The maintainer asks to deepen the first three BenchLab examples and resolve their open questions before advancing. #144's conservative whole-face circumcover reference was inconclusive at the historical 0.2 Å anchor; that does not mean closure is physically undecidable for this fixed input.
+
+An independent small preflight (no DFND import/call in its geometric calculation) subdivides original hull faces by dyadic midpoint subdivision, accepting a leaf only when all three vertices lie inside one original atom ball expanded by 0.2 Å with a 1e-6 Å safety margin. A ball is convex, so it covers that entire leaf. A complete prefix-free four-way partition of every original hull face certifies the entire wall. The fixed origin remains free and strictly interior, proving an enclosed origin-containing component.
+
+Preflight: 140 original faces, 1336 visited nodes, 1037 accepted leaves, maximum depth 5, no unresolved/unprocessed leaf under depth limit 8 and node limit 20000. This is retrospective reference strengthening: the historical native void label was already known. It is not a blind test, reference-fitting, new input or an exact global cavity/volume claim.
+
+Freeze a versioned protocol and independently checkable certificate on unchanged coordinates/radii. Tests first: verify every reconstructed triangle against its covering atom, validate complete nonoverlapping subdivision trees, reject a removed leaf or wrong covering atom, and verify origin clearance/hull containment under explicit units. Preserve all prior notebooks/artifacts and their originally inconclusive sufficient bounds. Update current case navigation with the stronger reference, compare the existing 0.2 Å native/public result at its justified scope, and link partial progress to #76. No scientific kernel/provider/server or new geometry work.
+
+================================================================
+https://github.com/uibcdf/topomt/issues/181
+issue · Title absent from capture
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+## What
+
+At source `b07a20e`, the frozen #178 straight tube with a 2.5 Å probe has three native wet components and four public objects (`OpenConcavity`, `Mouth`, `Groove`, `Mouth`). An independent conservative ball-cover bound proves that no strict all-atom free probe center exists anywhere in its finite convex hull: every hull point is within 4.083579632239034 Å of an actual atom center, below the expanded radius 4.38 Å by 0.296420367760966 Å.
+
+## Interpretation and scope
+
+This is a demonstrated disagreement between local-candidate reporting and the all-atom free-set reference, **not yet a diagnosed local capacity solver error**. Current residence/gate definitions use four/three local atom obstacles; a successful candidate is explicitly not an all-atom certificate. Determine which geometric supports/witnesses and public promotion/qualification produce these observations before changing any operator or interpreting them as physical voids/channels. Keep finite-carrier support, free-center volume and globally accessible space distinct.
+
+Input SHA-256 `2c389178d86bc2eb3cbbfd97e12aa14d70a71acb8759c1cb3061c2ef1a67a4b2`; 81 argon balls with full-precision Å coordinates/radii, `flag_only`, `with_connectors`, zero physical tolerances, epsilon 1e-6 Å. Evidence: `docs/content/benchlab/synthetic/straight_tube_narrow_dense/artifacts/straight_tube_narrow_dense_v1/{input.json,protocol.json,reference_v2_certificate.json,reference_v2_verification.json,native_protocol.json,native_observations.json}`. No comparator/protein run or global optimal-path claim.
+
+## Acceptance
+
+Retain the actual-public negative-control target in `tests/test_tube_study.py` and the original observations. Diagnose responsible tetrahedra/capacities, nonlocal exclusions, degenerate-cell behavior and public supports; state an explicit policy decision separating declared local candidates from physical/all-atom qualified features. Any algorithm/API correction must be test-first, unit/map/reuse safe, reviewed in the matching DFND book chapters, and verified on the same frozen controls without weakening references. Reconcile card/hub/lifecycle, case and report before closing. Keep #60/#76 broader work separate.
+
+Owning report: `devguide/pending_proposals/dfnd_tube_all_atom_receiving.md`. Until diagnosis/qualification, this is a `needs_review` finding and cannot support a general DFND failure or paper claim.
+
+Naming maintenance (#182, 2026-11-10): the current independently referenced input is `straight_tube_narrow_dense`; its wider catalog counterpart is `straight_tube_wide_sparse`. Current links use descriptive paths. Original scientific input/reference/native bytes and source scopes are unchanged; #180/#181 remain open. This changes no scientific finding state.
+
+================================================================
+https://github.com/uibcdf/topomt/issues/187
+issue · Title absent from capture
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+## Explicit follow-up — 2026-11-11
+
+The maintainer requests establishing `dumbbell` first (#186), followed by a joint review of the initial BenchLab collection: regular tetrahedron, closed shell, shell with opening, narrow/dense straight tube, wide/sparse straight tube and dumbbell. This is scheduled follow-up, not authorization to label existing unresolved outcomes fixed.
+
+## Review scope
+
+Reconcile frozen inputs/radii/units and independent reference scope with actual raw/typed/public results, physical boundaries and attachments, all-atom versus local candidates, communication/separation, chamber/throat hierarchy, public relations and recoverable supports. Audit threshold interpretation and measurement availability, readable notebooks/hosted pages/complete downloads, attribution provenance and current finding lifecycles. Keep old evidence and source scopes. Reuse specific scientific owners #180/#181/#184/#76 and broader source/support #60/#16; create independently closable issues for new concrete findings rather than hiding them in Discussions or this coordination issue. #185's new-capture serializer correction does not repair historical records.
+
+## Completion
+
+Produce a traceable cross-case disposition: established results, remaining failures/unknowns, exact owning issues, proposed correction order and meaningful acceptance guards. Reconcile corrected limitations through cards/hub/lifecycle/case/report. Do not silently change inputs, retune queries, erase failures or claim original-comparator superiority, full installed/platform qualification or protein validation.
+
+Local coordination report: `devguide/pending_proposals/benchlab_six_case_review.md`. Start after #186 unit establishment; the earlier tube-first scheduling gate is superseded by this explicit maintainer direction.
+
+================================================================
+https://github.com/uibcdf/topomt/issues/188
+issue · Title absent from capture
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+## Observation from #186
+
+`tests/test_dfnd_pathological.py::test_known_failure_more_features_appear_at_a_larger_probe` and `devguide/DFND/pathological_systems.md` treat an increase from two significant native domains at 1.4 Å to five at 2.0 Å as inherently spurious because larger probes supposedly cannot find more features. That implication is not valid for connected-component counts: nested shrinking free sets can fragment.
+
+The newly frozen independent dumbbell reference (input SHA-256 `2c53c3ecadc0077fd2a709f51d9193fdeb22854d6e703b4f73611eb758732f63`) proves one enclosed region connecting two named chamber anchors at 1.4 Å, and distinct enclosed regions containing those anchors at 2.2 Å, using a complete all-atom wall cover, continuous path and covered separator. Source `17a4c9a521c89a64efb12ba339161e15c85d4ce0` maps those anchors to one public Void and then two. This supports physical fragmentation, but does **not** establish whether all five domains at 2.0 Å are physical or spurious.
+
+## Follow-up
+
+During the six-case review #187, separate free-set inclusion from component/catalog counts, identify the original five domains/supports and use independent references before diagnosing overfragmentation. Correct misleading test/doc formulations without erasing original observations or changing scientific operators to impose count monotonicity. Mark the historical diagnosis needs_review now; do not reuse it as a current paper limitation.
+
+Local report: `devguide/pending_proposals/dfnd_component_count_diagnosis.md`. No general scientific fix or exact global physical component count is claimed.

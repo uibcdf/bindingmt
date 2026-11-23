@@ -1,0 +1,1530 @@
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/9
+discussion · Tools and models — catalogue and discovery
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:56:18Z
+
+This is the permanent conversation for discovering and comparing tools,
+models and computational methods relevant to PeptideMT.
+
+The [versioned catalogue](https://github.com/uibcdf/peptidemt/blob/main/devguide/tools_catalog.md)
+maintains navigation and stewardship. Start with the
+[source survey](https://github.com/uibcdf/peptidemt/blob/main/devguide/generative_resource_survey.md),
+then follow the [AMP](https://github.com/uibcdf/peptidemt/discussions/10) and
+[CPP](https://github.com/uibcdf/peptidemt/discussions/11) conversations.
+
+Resources are nonexclusive and can contribute several roles or functions. Share
+official sources, what they could contribute, context and open questions. Unknown
+licence, runtime, assets or applicability remain unknown until investigated.
+Catalogue membership does not imply integration or approval to execute a model.
+
+Concrete defects, integrations and qualification phases use owning issues;
+maintained conclusions and scientific decisions link back to the conversation.
+PeptideMT's maintainers own triage under the shared Discussions policy.
+Related data and benchmark resources belong in Datasets and Benchmarks; papers
+that merit their own scientific discussion belong in Literature and Resources. Cross-link
+related conversations rather than copying their technical histories.
+
+Related conversations: [AMP tools](https://github.com/uibcdf/peptidemt/discussions/10) · [CPP tools](https://github.com/uibcdf/peptidemt/discussions/11) · [Datasets and benchmarks](https://github.com/uibcdf/peptidemt/discussions/12) · [Reading list](https://github.com/uibcdf/peptidemt/discussions/13).
+
+
+## Initial resource cards
+
+The first maintained set contains seven [AMP cards](https://github.com/uibcdf/peptidemt/blob/main/devguide/amp_resource_cards.md), six [CPP tool/workflow records and CPPsite3 data](https://github.com/uibcdf/peptidemt/blob/main/devguide/cpp_resource_survey.md).
+
+Use the [AMP index](https://github.com/uibcdf/peptidemt/discussions/10), [CPP index](https://github.com/uibcdf/peptidemt/discussions/11) and [data index](https://github.com/uibcdf/peptidemt/discussions/12) to reach each resource conversation. These are discovery records; existing Macrel acceptance and HydrAMP commissioning retain their separate scope.
+
+
+## Resource navigation by labels
+
+The catalogue uses one maintained discussion per resource, grouped into three resource-type categories. Families and computational roles are independent labels. This entry and the existing family/data/reading indexes remain optional navigation guides.
+
+- By family: [AMP resources](https://github.com/search?q=repo%3Auibcdf%2Fpeptidemt+label%3A%22family%3Aamp%22&type=discussions) · [CPP resources](https://github.com/search?q=repo%3Auibcdf%2Fpeptidemt+label%3A%22family%3Acpp%22&type=discussions).
+- By role: [Generation resources](https://github.com/search?q=repo%3Auibcdf%2Fpeptidemt+label%3A%22role%3Ageneration%22&type=discussions) · [Prediction/scoring resources](https://github.com/search?q=repo%3Auibcdf%2Fpeptidemt+label%3A%22role%3Aprediction%22&type=discussions) · [Search/optimization resources](https://github.com/search?q=repo%3Auibcdf%2Fpeptidemt+label%3A%22role%3Asearch%22&type=discussions).
+- By resource type: [Models and tools](https://github.com/search?q=repo%3Auibcdf%2Fpeptidemt+category%3A%22Models+and+Tools%22&type=discussions) · [Datasets and benchmarks](https://github.com/search?q=repo%3Auibcdf%2Fpeptidemt+category%3A%22Datasets+and+Benchmarks%22&type=discussions) · [Literature and resources](https://github.com/search?q=repo%3Auibcdf%2Fpeptidemt+category%3A%22Literature+and+Resources%22&type=discussions).
+
+Labels describe source-supported scope and the reviewed operation; they do not certify an installed route, scientific acceptance, potency or delivery. General resources can have no family label. Several family labels can coexist where supported. Versions/checkpoints remain in the same resource conversation and its versioned technical records. Existing discussion numbers, URLs and history are preserved.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/10
+discussion · AMP — generators, predictors and evaluation resources
+Captured author: LMMV
+Created: unknown
+Updated: 2026-10-29T23:19:02Z
+
+Collect and compare resources relevant to antimicrobial peptide design and
+assessment here. The [source survey](https://github.com/uibcdf/peptidemt/blob/main/devguide/generative_resource_survey.md)
+provides the initial nonexclusive inventory, including HydrAMP, PLUM, OmegAMP,
+ARCADIAMP and AMP-Designer, with their separate source/runtime/asset limitations.
+
+Distinguish generative priors/conditions, native internal scoring, external
+assessment, selection, MIC context, hemolysis/toxicity and experimental evidence.
+Species conditioning is different from binding a named protein. Link new sources
+and explain the scientific or operational question; measured results and full
+qualification records remain in the versioned guide and their owning issues.
+
+Related conversations: [Tools catalogue](https://github.com/uibcdf/peptidemt/discussions/9) · [CPP tools](https://github.com/uibcdf/peptidemt/discussions/11) · [Datasets and benchmarks](https://github.com/uibcdf/peptidemt/discussions/12) · [Reading list](https://github.com/uibcdf/peptidemt/discussions/13).
+
+
+## Initial AMP resource cards
+
+- [Macrel](https://github.com/uibcdf/peptidemt/discussions/14)
+- [HydrAMP](https://github.com/uibcdf/peptidemt/discussions/15)
+- [PLUM](https://github.com/uibcdf/peptidemt/discussions/16)
+- [OmegAMP](https://github.com/uibcdf/peptidemt/discussions/17)
+- [ARCADIAMP](https://github.com/uibcdf/peptidemt/discussions/18)
+- [AMP-Designer](https://github.com/uibcdf/peptidemt/discussions/19)
+- [PepDiffusion](https://github.com/uibcdf/peptidemt/discussions/20)
+
+[Maintained cards](https://github.com/uibcdf/peptidemt/blob/main/devguide/amp_resource_cards.md) reuse the original exact qualification/source evidence. Macrel is an evaluator; the other six are separately tracked generation candidates. This is not a cross-paper performance ranking.
+
+
+## Filtered AMP resource views
+
+- [AMP resources](https://github.com/search?q=repo%3Auibcdf%2Fpeptidemt+label%3A%22family%3Aamp%22&type=discussions).
+- [AMP generation](https://github.com/search?q=repo%3Auibcdf%2Fpeptidemt+label%3A%22family%3Aamp%22+label%3A%22role%3Ageneration%22&type=discussions).
+- [AMP prediction/scoring](https://github.com/search?q=repo%3Auibcdf%2Fpeptidemt+label%3A%22family%3Aamp%22+label%3A%22role%3Aprediction%22&type=discussions).
+
+This discussion remains a family guide/comparison entry. Individual resource cards carry the labels and retain their own replies and source evidence; discovery notes can remain comments. Labels do not extend Macrel acceptance or authorize generator execution.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/11
+discussion · CPP — tools, evidence and research questions
+Captured author: LMMV
+Created: unknown
+Updated: 2026-10-30T15:04:45Z
+
+Collect sources for cell-penetrating peptide design and assessment here. The
+first bounded CPP tool survey is now available in the maintained source record below. Initial context is available
+in the [family guide](https://github.com/uibcdf/peptidemt/blob/main/devguide/functional_families.md)
+and [CPP project guides](https://github.com/uibcdf/peptidemt/blob/main/devguide/cpp_guided_projects.md).
+
+For each source, explain whether the endpoint concerns uptake, cytosolic delivery,
+endosomal escape, cargo/context dependence or another defined observation. Link
+code, models/data and primary studies when available. Keep predictor, generator,
+workflow and benchmark roles distinct. Tools can also appear in other family
+indexes, through links to a shared resource conversation rather than duplicate
+technical records. Nothing here establishes an already qualified CPP capability.
+
+Related conversations: [Tools catalogue](https://github.com/uibcdf/peptidemt/discussions/9) · [AMP tools](https://github.com/uibcdf/peptidemt/discussions/10) · [Datasets and benchmarks](https://github.com/uibcdf/peptidemt/discussions/12) · [Reading list](https://github.com/uibcdf/peptidemt/discussions/13).
+
+
+## Initial CPP resource cards
+
+- [CPP_Design](https://github.com/uibcdf/peptidemt/discussions/21)
+- [LightCPPgen](https://github.com/uibcdf/peptidemt/discussions/22)
+- [MLCPP 2.0](https://github.com/uibcdf/peptidemt/discussions/23)
+- [pLM4CPPs](https://github.com/uibcdf/peptidemt/discussions/24)
+- [CPPpred-En](https://github.com/uibcdf/peptidemt/discussions/25)
+- [ELP–EEP discovery](https://github.com/uibcdf/peptidemt/discussions/26)
+- [CPPsite3: data resource](https://github.com/uibcdf/peptidemt/discussions/27)
+
+The [bounded source survey](https://github.com/uibcdf/peptidemt/blob/main/devguide/cpp_resource_survey.md) distinguishes generation/optimization, CPP classification, uptake, endosomal escape, formulation-dependent delivery and data. It records source/asset/runtime/preprocessing limits; no CPP model has been installed or run by this survey.
+
+
+## Filtered CPP resource views
+
+- [CPP resources](https://github.com/search?q=repo%3Auibcdf%2Fpeptidemt+label%3A%22family%3Acpp%22&type=discussions).
+- [CPP models and tools](https://github.com/search?q=repo%3Auibcdf%2Fpeptidemt+category%3A%22Models+and+Tools%22+label%3A%22family%3Acpp%22&type=discussions).
+- [CPP prediction/scoring](https://github.com/search?q=repo%3Auibcdf%2Fpeptidemt+label%3A%22family%3Acpp%22+label%3A%22role%3Aprediction%22&type=discussions).
+- [CPP datasets and benchmarks](https://github.com/search?q=repo%3Auibcdf%2Fpeptidemt+category%3A%22Datasets+and+Benchmarks%22+label%3A%22family%3Acpp%22&type=discussions).
+
+This discussion remains a family guide/comparison entry. Individual resource cards carry the labels and retain their own replies and source evidence. CPP classification, uptake, escape and productive delivery remain distinct; a CPP label is navigation, not evidence of cytosolic access.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/12
+discussion · Datasets and benchmarks — catalogue and evaluation questions
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-03T19:24:42Z
+
+Collect and discuss data sources and evaluation benchmarks relevant to peptide
+design and assessment here. Start with the existing
+[functional-family and data review](https://github.com/uibcdf/peptidemt/blob/main/devguide/functional_families.md)
+and the [scientific-resource catalogue](https://github.com/uibcdf/peptidemt/blob/main/devguide/tools_catalog.md).
+These source reviews are not newly executed benchmarks.
+
+Link the official resource and version or access date when known. Explain the
+measured or predicted endpoint, assay/organism/cell and chemical context, source
+provenance, reuse conditions and relevant controls or negative data. For proposed
+comparisons, discuss partitions, similarity/duplicate controls, possible training
+overlap, metrics and reproducibility. Unknowns and untested concerns are welcome.
+
+Maintained evidence and conclusions stay in the relevant versioned guide, linked
+both ways. Concrete curation, implementation and qualification work uses owning
+issues. Cross-link related tool and reading conversations; inclusion does not
+approve a dataset, establish a fair comparison or authorize a scientific run.
+
+Related conversations: [Tools catalogue](https://github.com/uibcdf/peptidemt/discussions/9) · [AMP tools](https://github.com/uibcdf/peptidemt/discussions/10) · [CPP tools](https://github.com/uibcdf/peptidemt/discussions/11) · [Reading list](https://github.com/uibcdf/peptidemt/discussions/13).
+
+
+## Initial CPP data leads
+
+- [CPPsite3 annotations and provenance](https://github.com/uibcdf/peptidemt/discussions/27): preserve chemistry, assay, cell/cargo, uptake and localization context; reconcile dated sequence totals before acquisition.
+- [MLCPP 2.0](https://github.com/uibcdf/peptidemt/discussions/23): separate CPP-class and uptake-layer training/independent dataset links are documented.
+
+The [CPP survey](https://github.com/uibcdf/peptidemt/blob/main/devguide/cpp_resource_survey.md) records these as data leads. No dataset has been downloaded, frozen or established as an independent benchmark here.
+
+
+## Dataset navigation
+
+Use [Datasets and benchmarks](https://github.com/search?q=repo%3Auibcdf%2Fpeptidemt+category%3A%22Datasets+and+Benchmarks%22&type=discussions) for the resource-type category and [CPP datasets and benchmarks](https://github.com/search?q=repo%3Auibcdf%2Fpeptidemt+category%3A%22Datasets+and+Benchmarks%22+label%3A%22family%3Acpp%22&type=discussions) for the currently labelled CPP data record. Future dataset conversations can carry several supported family labels without being copied between categories.
+
+This index remains a guide. Data versions, annotation/assay/chemistry context, reuse conditions and overlap/negative-data limitations stay in each resource's technical record. A family tag does not establish benchmark independence or scientific qualification.
+
+
+## Peptide design challenges — watchlist
+
+Use this section to retain design competitions and prospective evaluation opportunities for later review. New actively reviewed events receive one resource conversation in **Datasets and Benchmarks**, with source-supported family labels; short early leads can remain comments here. We do not need another category or a separate coordinating discussion.
+
+| Challenge | Family | Review state |
+| --- | --- | --- |
+| [AMP Challenge 2027 — protocol and participation review](https://github.com/uibcdf/peptidemt/discussions/31) | AMP | Source reviewed 2026-11-03; monitor official dates/final rules. No registration or participation commitment. |
+
+For each lead, retain organizer/official source and edition, checked status/deadlines, assay/family and chemical scope, expected outputs/novelty controls, reproducibility and model/data disclosure terms, costs/access questions and a reason to revisit. Unknowns stay explicit. This watchlist records opportunities; joining a challenge, contacting organizers, executing generators or committing public assets needs a separate investigator decision.
+
+The [OmegAMP conversation #17](https://github.com/uibcdf/peptidemt/discussions/17) remains its existing model record. Challenge inclusion neither qualifies it nor replaces current HydrAMP work. Maintained local watchlist: `devguide/peptide_design_challenges.md` (working-tree record, not yet published to main); the linked event conversation supplies the self-contained public review.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/13
+discussion · Reading list — papers and scientific questions
+Captured author: LMMV
+Created: unknown
+Updated: 2026-10-30T15:04:47Z
+
+Collect papers and reviews that inform peptide research and PeptideMT development
+here. Existing starting points are the
+[literature review](https://github.com/uibcdf/peptidemt/blob/main/devguide/literature.md),
+[functional-family review](https://github.com/uibcdf/peptidemt/blob/main/devguide/functional_families.md)
+and [CPP project guides](https://github.com/uibcdf/peptidemt/blob/main/devguide/cpp_guided_projects.md).
+
+For a new reading, link the primary publication or preprint, explain why it
+matters, summarize the relevant findings and identify limitations or questions.
+Distinguish source-reported results, our interpretations and independently
+reproduced evidence. A citation alone is not PeptideMT scientific validation.
+
+Papers that only document an existing tool or dataset can be referenced in that
+conversation. Open a separate reading thread when its methods, biological
+meaning or evidence merit discussion. Maintained conclusions link to the relevant
+versioned guide; actionable work and decisions retain their owning records.
+
+Related conversations: [Tools catalogue](https://github.com/uibcdf/peptidemt/discussions/9) · [AMP tools](https://github.com/uibcdf/peptidemt/discussions/10) · [CPP tools](https://github.com/uibcdf/peptidemt/discussions/11) · [Datasets and benchmarks](https://github.com/uibcdf/peptidemt/discussions/12).
+
+
+## Initial CPP methodological readings
+
+- [LightCPPgen, 2025](https://www.sciencedirect.com/science/article/pii/S0924857925001669): explainable CPP scoring and genetic optimization; discuss source-label optimization versus biological delivery evidence. [Tool conversation](https://github.com/uibcdf/peptidemt/discussions/22).
+- [MLCPP 2.0, 2022](https://www.sciencedirect.com/science/article/pii/S002228362200184X): distinguish CPP classification from uptake efficiency and inspect dataset construction. [Resource conversation](https://github.com/uibcdf/peptidemt/discussions/23).
+- [ELP–EEP study, 2025](https://www.nature.com/articles/s41587-025-02664-2): formulation/cargo-dependent endosomal escape and cytosolic delivery. [Workflow conversation](https://github.com/uibcdf/peptidemt/discussions/26).
+
+These are primary-source reading leads, not PeptideMT experimental reproductions. Maintained source observations and remaining questions are in the [CPP survey](https://github.com/uibcdf/peptidemt/blob/main/devguide/cpp_resource_survey.md).
+
+
+## Reading-resource navigation
+
+Use [Literature and resources](https://github.com/search?q=repo%3Auibcdf%2Fpeptidemt+category%3A%22Literature+and+Resources%22&type=discussions). Dedicated paper/review/guide conversations can receive supported family labels; citations documenting an existing tool can stay with that tool.
+
+This entry remains a general reading guide. Labels are assigned to whole discussions, not individual comments or papers merely cited inside a mixed thread. Maintained findings remain in the versioned scientific guides.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/14
+discussion · Macrel — AMP and hemolysis assessment
+Captured author: LMMV
+Created: unknown
+Updated: 2026-10-29T19:23:31Z
+
+Permanent discovery and stewardship conversation.
+
+- **Role:** optional AMP and adverse-hemolysis evaluator, not a generator.
+- **Source:** [1.6.1 source](https://github.com/BigDataBiology/macrel/tree/190462605913844dca74b184869755609fbb20b2).
+- **Readiness:** the exact Linux CPU bundle is accepted under D37. The original
+  PeptideMT numerical producer is `7a299d1a9e1b264c2f872e94d35b76d67c548a0a`;
+  preserve its environment, artifact hashes and direct-native evidence.
+- **Limits:** only unchanged admitted sequence views; no assay-level AMP potency,
+  universal calibrated probability, CPP activity or cytosolic-delivery claim.
+  Chemistry, leading-M handling and the two selectors retain D35/M1–M8.
+- **Maintained evidence/question:** [acceptance](https://github.com/uibcdf/peptidemt/blob/main/devguide/increment_1_review.md) and
+  [qualification](https://github.com/uibcdf/peptidemt/blob/main/devguide/w3_assessment.md). How should later independent evaluators
+  complement this bounded resource without erasing conflicting observations?
+
+Maintained technical record: [Macrel](https://github.com/uibcdf/peptidemt/blob/main/devguide/amp_resource_cards.md#macrel).
+
+Related indexes: [tools catalogue](https://github.com/uibcdf/peptidemt/discussions/9) · [AMP](https://github.com/uibcdf/peptidemt/discussions/10)
+
+Catalogue inclusion adds no execution or integration authority. Concrete defects and implementation work retain their owning issues.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/15
+discussion · HydrAMP — conditional AMP generation
+Captured author: LMMV
+Created: unknown
+Updated: 2026-10-29T19:23:33Z
+
+Permanent discovery and stewardship conversation.
+
+- **Role:** AMP/low-MIC-conditioned de novo generation; analogue generation is
+  a separate native operation.
+- **Source:** [frozen source](https://github.com/szczurek-lab/hydramp/tree/6590d2f4c2963f25d30669052a4c4a857e0e7279).
+- **Readiness:** D38 commissions bounded preparation/qualification, not scientific
+  acceptance. Source and starter assets were acquired earlier; runtime closure
+  remains partial under [#8](https://github.com/uibcdf/peptidemt/issues/8).
+- **Limits:** original Python 3.8/TensorFlow 2.2/Keras 2.3 dependencies; unresolved
+  original modlAMP/mysql acquisition. A modern fork and new multi-family training
+  are distinct, uncommissioned research directions.
+- **Maintained evidence/question:** [work record](https://github.com/uibcdf/peptidemt/blob/main/devguide/pending_proposals/qualify_hydramp_increment_2.md).
+  Can the native bounded reference be qualified, preserving its weights and
+  scientific meaning, before considering a separately tested modernization?
+
+Maintained technical record: [HydrAMP](https://github.com/uibcdf/peptidemt/blob/main/devguide/amp_resource_cards.md#hydramp).
+
+Related indexes: [tools catalogue](https://github.com/uibcdf/peptidemt/discussions/9) · [AMP](https://github.com/uibcdf/peptidemt/discussions/10)
+
+Catalogue inclusion adds no execution or integration authority. Concrete defects and implementation work retain their owning issues.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/16
+discussion · PLUM — conditional and prototype-guided AMP generation
+Captured author: LMMV
+Created: unknown
+Updated: 2026-10-29T19:23:34Z
+
+Permanent discovery and stewardship conversation.
+
+- **Role:** AMP/non-AMP and length-conditioned VAE, with separate prototype guidance.
+- **Source:** [frozen source](https://github.com/priyamayur/PLUM/tree/650fdae718f8e761deb2c96ff428766854d050a3).
+- **Readiness:** source inspected; MIT code; named generative checkpoint files and
+  a CPU route observed. No PeptideMT installed or scientific qualification.
+- **Limits:** README declares Python >=3.12, but unpinned dependencies include
+  frameworks outside generation. Exact Python 3.14 closure, artifact identity and
+  native length/training-match rejection behavior remain to qualify.
+- **Maintained evidence/question:** [survey](https://github.com/uibcdf/peptidemt/blob/main/devguide/generative_resource_survey.md).
+  Does its conditional/prototype route supply useful complementary proposals
+  under an independently qualified minimal environment?
+
+Maintained technical record: [PLUM](https://github.com/uibcdf/peptidemt/blob/main/devguide/amp_resource_cards.md#plum).
+
+Related indexes: [tools catalogue](https://github.com/uibcdf/peptidemt/discussions/9) · [AMP](https://github.com/uibcdf/peptidemt/discussions/10)
+
+Catalogue inclusion adds no execution or integration authority. Concrete defects and implementation work retain their owning issues.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/17
+discussion · OmegAMP — diffusion and motif/property controls
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-03T19:24:41Z
+
+Permanent discovery and stewardship conversation.
+
+- **Role:** diffusion generation with de novo/analogue/motif routes and explicit
+  length, charge and hydrophobicity controls.
+- **Source:** [frozen source](https://github.com/szczurek-lab/OmegAMP/tree/20b691b5b6f74ef86bc83f34d5610e30cd456c96).
+- **Readiness:** source inspected; MIT code; Python >=3.11 manifest and externally
+  linked generator/embedding assets. Assets and execution remain unqualified.
+- **Limits:** its unconditional strategy still fixes the AMP condition; property
+  controls do not constitute arbitrary protein-target conditioning. Exact
+  scikit-learn and remaining dependencies need a tested Python 3.14 route.
+- **Maintained evidence/question:** [survey](https://github.com/uibcdf/peptidemt/blob/main/devguide/generative_resource_survey.md).
+  Are native motif/property controls scientifically useful and operationally
+  bounded for a future sequence-design commission?
+
+Maintained technical record: [OmegAMP](https://github.com/uibcdf/peptidemt/blob/main/devguide/amp_resource_cards.md#omegamp).
+
+Related indexes: [tools catalogue](https://github.com/uibcdf/peptidemt/discussions/9) · [AMP](https://github.com/uibcdf/peptidemt/discussions/10)
+
+Catalogue inclusion adds no execution or integration authority. Concrete defects and implementation work retain their owning issues.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/18
+discussion · ARCADIAMP — AMP diffusion generation
+Captured author: LMMV
+Created: unknown
+Updated: 2026-10-29T19:23:38Z
+
+Permanent discovery and stewardship conversation.
+
+- **Role:** EvoDiff-D3PM-based AMP generation, separate from classifier/novelty screening.
+- **Source:** [frozen source](https://github.com/IBPA/ARCADIAMP/tree/70448c14a176399640a26095782e870b7204c338).
+- **Readiness:** source inspected; Apache-2.0 code; named model archives, documented
+  CPU inference and Python 3.11.9 guidance. No installed PeptideMT qualification.
+- **Limits:** qualify generator assets/base dependencies and CPU cost separately
+  from the notebook's screening cascade. Reported study outcomes do not transfer
+  to newly generated PeptideMT candidates.
+- **Maintained evidence/question:** [survey](https://github.com/uibcdf/peptidemt/blob/main/devguide/generative_resource_survey.md).
+  Can a bounded native generator call be received independently of the complete
+  screening pipeline and its internal selection policy?
+
+Maintained technical record: [ARCADIAMP](https://github.com/uibcdf/peptidemt/blob/main/devguide/amp_resource_cards.md#arcadiamp).
+
+Related indexes: [tools catalogue](https://github.com/uibcdf/peptidemt/discussions/9) · [AMP](https://github.com/uibcdf/peptidemt/discussions/10)
+
+Catalogue inclusion adds no execution or integration authority. Concrete defects and implementation work retain their owning issues.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/19
+discussion · AMP-Designer — language-model AMP generation
+Captured author: LMMV
+Created: unknown
+Updated: 2026-10-29T19:23:39Z
+
+Permanent discovery and stewardship conversation.
+
+- **Role:** GPT-based AMP-enriched generation; separate distillation and MIC predictors.
+- **Source:** [frozen source](https://github.com/jkwang93/AMP-Designer/tree/07d455dd6eb7ef61fe03b85732966caa32bf3dc4).
+- **Readiness:** source inspected; MIT code and externally linked weights. Its
+  Python >=3.8 statement is not an exact Python 3.8 requirement.
+- **Limits:** older SciPy pins and the rest of the stack need a real Python 3.14
+  route; config/tokenizer/model identities remain to receive. The example CLI
+  hardcodes paths and 100 batches, unsuitable as an inherited execution budget.
+- **Maintained evidence/question:** [survey](https://github.com/uibcdf/peptidemt/blob/main/devguide/generative_resource_survey.md).
+  Which native callable permits bounded generation with explicit sampling and
+  complete artifact provenance?
+
+Maintained technical record: [AMP-Designer](https://github.com/uibcdf/peptidemt/blob/main/devguide/amp_resource_cards.md#amp-designer).
+
+Related indexes: [tools catalogue](https://github.com/uibcdf/peptidemt/discussions/9) · [AMP](https://github.com/uibcdf/peptidemt/discussions/10)
+
+Catalogue inclusion adds no execution or integration authority. Concrete defects and implementation work retain their owning issues.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/20
+discussion · PepDiffusion — latent-diffusion AMP generation
+Captured author: LMMV
+Created: unknown
+Updated: 2026-10-29T19:23:41Z
+
+Permanent discovery and stewardship conversation.
+
+- **Role:** transformer VAE and latent diffusion for AMP sequence proposals.
+- **Source:** [frozen source](https://github.com/Wangyj2023/PepDiffusion/tree/6570dddaf1cac6b5210202bb135d876bebcf6d12).
+- **Readiness:** source inspected; no installed PeptideMT qualification.
+- **Limits:** README specifies Python 3.8.18/PyTorch 1.13.1, GPU-oriented examples
+  and explicit checkpoint paths. Publication recency does not establish a current
+  runtime, usable CPU route, artifact completeness or permission to redistribute.
+- **Maintained evidence/question:** [survey](https://github.com/uibcdf/peptidemt/blob/main/devguide/generative_resource_survey.md).
+  What distinct scientific contribution would justify its own environment,
+  asset/terms review and execution qualification?
+
+Maintained technical record: [PepDiffusion](https://github.com/uibcdf/peptidemt/blob/main/devguide/amp_resource_cards.md#pepdiffusion).
+
+Related indexes: [tools catalogue](https://github.com/uibcdf/peptidemt/discussions/9) · [AMP](https://github.com/uibcdf/peptidemt/discussions/10)
+
+Catalogue inclusion adds no execution or integration authority. Concrete defects and implementation work retain their owning issues.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/21
+discussion · CPP_Design — CPP generation and optimization research
+Captured author: LMMV
+Created: unknown
+Updated: 2026-10-29T19:23:42Z
+
+Permanent discovery and stewardship conversation.
+
+- **Role:** EvoDiff fine-tuning/generation and CPP assessment within a separate
+  closed-loop optimization study.
+- **Source:** [reused frozen source](https://github.com/IoriYamahata/CPP_Design/tree/9e8e5afb66dc66c951af27bf64eef23f2806f6b3)
+  and [primary paper](https://pubs.acs.org/doi/10.1021/acs.jcim.6c01267).
+- **Observed route/assets:** Python 3.9/CUDA recipe; fine-tuned state/classifier
+  files visible. Base EvoDiff assets may be obtained by native code.
+- **Limits/question:** source/artifact terms, complete base/adapter identity and
+  a bounded CPU route remain unresolved. The earlier tree contained no license
+  file. Determine the usable native generation boundary separately from the
+  study's target/selectivity/optimization claims and computational assays.
+  No such closed-loop or target-conditioned execution is commissioned here.
+
+Maintained technical record: [CPP_Design](https://github.com/uibcdf/peptidemt/blob/main/devguide/cpp_resource_survey.md#cpp_design).
+
+Related indexes: [tools catalogue](https://github.com/uibcdf/peptidemt/discussions/9) · [CPP](https://github.com/uibcdf/peptidemt/discussions/11)
+
+Catalogue inclusion adds no execution or integration authority. Concrete defects and implementation work retain their owning issues.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/22
+discussion · LightCPPgen — CPP scoring and genetic optimization
+Captured author: LMMV
+Created: unknown
+Updated: 2026-10-29T19:23:44Z
+
+Permanent discovery and stewardship conversation.
+
+- **Role:** LightGBM CPP scoring plus genetic optimization with sequence-similarity
+  and anomaly criteria; useful as a search/redesign candidate, not a generic
+  target-conditioned generator.
+- **Source:** [frozen source](https://github.com/gabribg88/LightCPPgen/tree/4834b0744bb70126e165968bfd110d252eead66a)
+  and [published study](https://www.sciencedirect.com/science/article/pii/S0924857925001669).
+- **Observed route/assets:** CLI has separate `score`/`optimize` subcommands;
+  `models/LightCPP_20.pickle` is listed. The native fast featurizer uses the
+  published 20-feature contract; the CLI checks feature-name compatibility.
+- **Limits/question:** paper reproduction recommends Python 3.9 with old exact
+  pins. README claims MIT, but no license file was found in the frozen tree;
+  the recommended `requirements-optimizer.txt` is also absent. Resolve the
+  minimal dependency/terms route and validate native scoring before adopting
+  optimization. Changing feature subsets requires a matching featurizer.
+  The [existing model-access issue](https://github.com/gabribg88/LightCPPgen/issues/1)
+  is historical context, not proof of current artifact completeness.
+
+Maintained technical record: [LightCPPgen](https://github.com/uibcdf/peptidemt/blob/main/devguide/cpp_resource_survey.md#lightcppgen).
+
+Related indexes: [tools catalogue](https://github.com/uibcdf/peptidemt/discussions/9) · [CPP](https://github.com/uibcdf/peptidemt/discussions/11)
+
+Catalogue inclusion adds no execution or integration authority. Concrete defects and implementation work retain their owning issues.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/23
+discussion · MLCPP 2.0 — CPP classification and uptake efficiency
+Captured author: LMMV
+Created: unknown
+Updated: 2026-10-29T19:23:46Z
+
+Permanent discovery and stewardship conversation.
+
+- **Role:** two distinct predictions: CPP class and uptake efficiency among
+  sequences called CPP. Neither output alone establishes cytosolic delivery.
+- **Primary sources:** [official server](https://balalab-skku.org/mlcpp2/),
+  [output help](https://balalab-skku.org/mlcpp2/help/),
+  [dataset page](https://balalab-skku.org/mlcpp2/download/) and
+  [2022 study](https://www.sciencedirect.com/science/article/pii/S002228362200184X).
+- **Observed availability:** public input/help pages and separate layer-1/layer-2
+  training/independent dataset links. No sequences were submitted.
+- **Limits/question:** this survey establishes no local redistributable runtime,
+  stable service API or exact downloaded dataset. Negative construction, pooled
+  source overlap and the native uptake definition need review before comparison.
+  A web form is not an installed, reproducible provider qualification.
+
+Maintained technical record: [MLCPP 2.0](https://github.com/uibcdf/peptidemt/blob/main/devguide/cpp_resource_survey.md#mlcpp-20).
+
+Related indexes: [tools catalogue](https://github.com/uibcdf/peptidemt/discussions/9) · [CPP](https://github.com/uibcdf/peptidemt/discussions/11)
+
+Catalogue inclusion adds no execution or integration authority. Concrete defects and implementation work retain their owning issues.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/24
+discussion · pLM4CPPs — embedding-based CPP classification
+Captured author: LMMV
+Created: unknown
+Updated: 2026-10-29T19:23:48Z
+
+Permanent discovery and stewardship conversation.
+
+- **Role:** CPP classification using protein-language-model embeddings and CNNs.
+- **Source:** [frozen source](https://github.com/drkumarnandan/pLM4CPPs/tree/2d648806c241f1dc64d9e4ff9d9f4baeb28a5d1f)
+  and [author-hosted primary paper](https://www.grains.k-state.edu/research/ccl/files/publication_pdf/2025_JCIM_Nandan_PLM%20CPPs.pdf)
+  (DOI `10.1021/acs.jcim.4c01338`). MIT code is present.
+- **Observed route/assets:** embedding notebooks, datasets and HDF5 model names;
+  some listed files are only 133–134 bytes. Metadata does not establish complete
+  received assets or the exact embedding/scaler/CNN combination.
+- **Limits/question:** the README inference example fits `StandardScaler` to
+  the new prediction batch. Mathematically, a singleton batch becomes an all-zero
+  standardized embedding, and changing batch composition can change normalized
+  inputs. This is an unexecuted source-level concern, not a reproduced model
+  failure. Recover the actual training preprocessing before any qualification.
+  Existing [local/web discrepancy #1](https://github.com/drkumarnandan/pLM4CPPs/issues/1)
+  and [padding/pooling report #2](https://github.com/drkumarnandan/pLM4CPPs/issues/2)
+  remain upstream reports, not independently proven causes of each other.
+
+Maintained technical record: [pLM4CPPs](https://github.com/uibcdf/peptidemt/blob/main/devguide/cpp_resource_survey.md#plm4cpps).
+
+Related indexes: [tools catalogue](https://github.com/uibcdf/peptidemt/discussions/9) · [CPP](https://github.com/uibcdf/peptidemt/discussions/11)
+
+Catalogue inclusion adds no execution or integration authority. Concrete defects and implementation work retain their owning issues.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/25
+discussion · CPPpred-En — ensemble CPP classification
+Captured author: LMMV
+Created: unknown
+Updated: 2026-10-29T19:23:49Z
+
+Permanent discovery and stewardship conversation.
+
+- **Role:** CPP classifier combining conventional descriptors, PLM features and
+  an ensemble of classical models; not a generator or uptake-efficiency estimator.
+- **Source:** [frozen source](https://github.com/YE-MJ/CPPpred-En/tree/339eed196edd2e62a97c8bc0b1f0458f86e5f34d).
+  Associated study DOI: `10.1016/j.compbiomed.2025.110590`.
+- **Observed route/assets:** precomputed-feature benchmark scripts and named
+  selected classifier weights for CPP924 and MLCPP datasets. README recommends
+  Python 3.9.20; requirements pin old scientific libraries and CUDA packages.
+- **Limits/question:** no license file was found. Test scripts using prepared
+  features do not establish a complete arbitrary-sequence inference route.
+  Receive feature extraction/base PLMs, feature ordering, scalers and ensemble
+  weights together; inspect data overlap before claiming independent agreement
+  with MLCPP or pLM4CPPs. No Python 3.14 or installed CPU support is established.
+
+Maintained technical record: [CPPpred-En](https://github.com/uibcdf/peptidemt/blob/main/devguide/cpp_resource_survey.md#cpppred-en).
+
+Related indexes: [tools catalogue](https://github.com/uibcdf/peptidemt/discussions/9) · [CPP](https://github.com/uibcdf/peptidemt/discussions/11)
+
+Catalogue inclusion adds no execution or integration authority. Concrete defects and implementation work retain their owning issues.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/26
+discussion · ELP–EEP discovery — endosomal-escape peptide screening
+Captured author: LMMV
+Created: unknown
+Updated: 2026-10-29T19:23:51Z
+
+Permanent discovery and stewardship conversation.
+
+- **Role:** regression-driven screening/design of endosomolytic peptides in an
+  elastin-like-polypeptide nanoparticle delivery context.
+- **Source:** [frozen source](https://github.com/sayoeweje/elp-eep-discovery/tree/bf48ecf09cef7aec49cd020fbf087a5d5b122d4e)
+  and [primary study](https://www.nature.com/articles/s41587-025-02664-2).
+- **Observed route/assets:** MIT code, training/screen spreadsheet names and a
+  script that fits regression models and screens helical peptide combinations.
+  README recommends a Python 3.7 environment and Biopython 1.78; the script
+  imports legacy `Bio.SubsMat`.
+- **Limits/question:** this is a formulation- and cargo-dependent workflow, not
+  a universal free-peptide cytosolic-access classifier or a ready inference
+  service. It supplies a relevant endpoint/reference and data lead. Review
+  primary assay context, training cost and input provenance before reuse; do
+  not convert reported delivery results into PeptideMT experimental evidence.
+
+Maintained technical record: [ELP–EEP discovery](https://github.com/uibcdf/peptidemt/blob/main/devguide/cpp_resource_survey.md#elpeep-discovery).
+
+Related indexes: [tools catalogue](https://github.com/uibcdf/peptidemt/discussions/9) · [CPP](https://github.com/uibcdf/peptidemt/discussions/11)
+
+Catalogue inclusion adds no execution or integration authority. Concrete defects and implementation work retain their owning issues.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/27
+discussion · CPPsite3 — CPP annotations and data provenance
+Captured author: LMMV
+Created: unknown
+Updated: 2026-10-29T19:23:52Z
+
+Permanent discovery and stewardship conversation.
+
+- **Role:** experimentally annotated CPP database, not a predictor or generator.
+- **Primary sources:** [home](https://webs.iiitd.edu.in/raghava/cppsite3/),
+  [API documentation](https://webs.iiitd.edu.in/raghava/cppsite3/api.php),
+  [downloads](https://webs.iiitd.edu.in/raghava/cppsite3/downloads.php) and
+  [database paper](https://www.sciencedirect.com/science/article/pii/S1359644625001345).
+- **Observed availability:** API documentation describes chemistry, chirality,
+  termini, cell/cargo, uptake and localization fields. Natural/non-natural
+  sequence and structure download links are visible; no dataset was downloaded.
+- **Limits/question:** the home page reports about 4,143 unique sequences, while
+  the paper highlights report 4,285. These are distinct dated source statements,
+  not an independently counted dataset. Reconcile versions/count units and terms
+  before acquisition. Preserve assay context, repeated observations and chemical
+  forms; annotation of entry does not guarantee endosomal escape or cytosolic
+  delivery. Experimental positives do not automatically supply measured negatives
+  or an independent benchmark against models trained on earlier CPPsite releases.
+
+Maintained technical record: [CPPsite3: data resource](https://github.com/uibcdf/peptidemt/blob/main/devguide/cpp_resource_survey.md#cppsite3-data-resource).
+
+Related indexes: [tools catalogue](https://github.com/uibcdf/peptidemt/discussions/9) · [CPP](https://github.com/uibcdf/peptidemt/discussions/11) · [datasets and benchmarks](https://github.com/uibcdf/peptidemt/discussions/12)
+
+Catalogue inclusion adds no execution or integration authority. Concrete defects and implementation work retain their owning issues.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/31
+discussion · AMP Challenge 2027 — design benchmark and participation review
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-03T19:24:05Z
+
+Permanent discovery and participation-review conversation. **Status: watchlist; no participation commitment.** Reviewed 2026-11-03.
+
+## Official source and purpose
+
+[AMP Challenge 2027](https://github.com/szczurek-lab/amp-challenge-2027/tree/5c8a5d8e2551c8cf572d3d3bfcfe7633b109d91e), inspected commit `5c8a5d8e2551c8cf572d3d3bfcfe7633b109d91e`, describes a generative antimicrobial-peptide competition covering clinically relevant bacteria, including resistant ESKAPE pathogens.
+
+The [README](https://github.com/szczurek-lab/amp-challenge-2027/blob/5c8a5d8e2551c8cf572d3d3bfcfe7633b109d91e/README.md) currently requests:
+
+- A **50,000-sequence unique library** and **ranked top 100**, with method, training/external data, filters and ranking documented.
+- Canonical 20-amino-acid, linear sequences **8–50 residues with free termini**; no amidation or other chemical modifications.
+- No full-library exact overlap with its antibacterial reference; top-100 Levenshtein ratio must be at most **0.8** against that reference. This is a novelty rule, not measured activity.
+- A minimum benchmark route permitting a private model/code repository with organizer access. The full/co-authorship-eligibility route additionally asks for public permissively licensed code/weights/docs, disclosed/released training data, `uv.lock`, a defined Python version and reproducible default `uv run generate`. Eligibility is not a guarantee of authorship.
+
+## Evidence and limits
+
+The [validator](https://github.com/szczurek-lab/amp-challenge-2027/blob/5c8a5d8e2551c8cf572d3d3bfcfe7633b109d91e/scripts/verify_submission.py) installs and executes a submission twice, then checks structure, reference overlap/similarity and output-byte repeatability. We have **not run it**. Passing those checks would not establish antimicrobial efficacy, chemical termini or disclosure rights.
+
+The [example generator](https://github.com/szczurek-lab/amp-challenge-2027/blob/5c8a5d8e2551c8cf572d3d3bfcfe7633b109d91e/src/amp_challenge_2027/generate.py) samples K/P strings and ranks by input position. It is an operational template, not a biological performance baseline. Repository code is BSD-3-Clause; separate competition, model and data obligations need review.
+
+The linked [Kaggle page](https://www.kaggle.com/competitions/amp-challenge) did not expose readable rules/calendar during this review. **Current deadlines, final assay/scoring protocol and participation status are not independently confirmed.** The repository's proposal PDF was not reviewed; its filename does not establish formal conference acceptance.
+
+## Questions before considering participation
+
+Confirm official dates/eligibility; organism and assay endpoints; experimental budget and costs; model/training/reference independence; and IP, public-data/weights and publication commitments. Check free-termini chemistry explicitly: original HydrAMP descriptor conventions must not silently establish that interpretation. A challenge-specific generation/filtering/ranking workflow needs its own scientific review and resource budget.
+
+Revisit when final rules/calendar appear or investigators commission a participation assessment. No organizer contact, registration, model/data download, inference, training or submission follows from this entry.
+
+Navigation: [Datasets and Benchmarks index/watchlist #12](https://github.com/uibcdf/peptidemt/discussions/12) · [AMP resources #10](https://github.com/uibcdf/peptidemt/discussions/10) · [OmegAMP #17](https://github.com/uibcdf/peptidemt/discussions/17).
+
+Maintained local review: `devguide/peptide_design_challenges.md`; exact source inventory: `devguide/evidence/scientific_resources_intake_20261103.json`. These working-tree records are not yet published to main; this post supplies the public source links and review independently. Catalogue inclusion does not change D35–D40, authorize a provider or commit PeptideMT to participation.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/39
+discussion · RFdiffusion — target-conditioned backbone generation
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:52:39Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Generate structural backbones subject to target, motif or site constraints; sequence assignment and refolding are separate stages. Flexible-peptide and RFpeptides examples are documented, with task-specific model/profile choices.
+
+**Official sources.** [Official source](https://github.com/RosettaCommons/RFdiffusion/tree/86507b6538f51fce57b5a72477165f03999ed7ae) · [Primary paper](https://doi.org/10.1038/s41586-023-06415-8).
+
+**Evidence and limitations.** General protein-binder results do not establish accuracy or binding for short, flexible linear peptides. Preserve training/interface exposure and permitted site information; a known reference is not an independent prospective benchmark.
+
+**Availability and conditions.** BSD source notice covers referenced weights. Exact checkpoint, SE(3)/DGL/CUDA environment, sampling and case-specific RAM/VRAM/time remain to receive. Source examples and hardware compatibility are not local qualification.
+
+**Disposition and revisit condition.** Complementary structure-first generation candidate. Revisit for one explicit peptide profile with received molecular maps, sequence-assignment stage and bounded resources.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/binder_model_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/40
+discussion · BindCraft — peptide and protein binder generation
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:54:58Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Target-guided sequence/structure design using AlphaFold optimization, ProteinMPNN redesign and structural filtering. BindCraft2 is a separately reviewed implementation with additional modalities and different terms.
+
+**Official sources.** [Original implementation](https://github.com/martinpacesa/BindCraft/tree/7713aa0d0d351e4117a8befeb8541f3a8ebd3368) · [Short-peptide MDM2 study](https://doi.org/10.1021/acschembio.5c00774) · [BindCraft2 comparison](https://github.com/PacesaLab/BindCraft2/tree/8c1a858fdc1bfc94c60846ff11a0d01c9aa44136).
+
+**Evidence and limitations.** The MDM2 study provides directly relevant short-peptide experimental evidence. Labelled screening specimens, unlabelled competition specimens, assay endpoints and predicted complex models remain distinct; no experimental designed-complex pose or exact reproduction is received here.
+
+**Availability and conditions.** Original code is MIT; AF2 parameters and PyRosetta/dependency terms are separate. The original README recommends 32 GB GPU memory for larger complexes; small-case fit is unmeasured. BC2 is source-available/hosting-restricted and its automatic workers need explicit caps.
+
+**Disposition and revisit condition.** Priority scientific/provider review for a finite short-peptide case. Revisit after exact chemistry, target view, sampling, native filters, artifact terms and one-worker resource profile are reviewed.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/binder_model_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/41
+discussion · ProteinMPNN — sequence design on supplied backbones
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:55:02Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Assign sequences to a supplied backbone/complex with explicit designed versus fixed chains/positions. A supporting inverse-folding component, rather than a standalone binding-site search or complex predictor.
+
+**Official sources.** [Official source](https://github.com/dauparas/ProteinMPNN/tree/8907e6671bfbfc92303b5f79c4b5e6ce47cdef57) · [Primary paper](https://doi.org/10.1126/science.add2187).
+
+**Evidence and limitations.** Sequence likelihood and structural compatibility do not establish experimental affinity, binding specificity or an improved peptide. Backbone provenance and information supplied by the receptor must be declared.
+
+**Availability and conditions.** MIT repository with several weight variants; the official runner has CUDA and CPU routes. Receive the selected artifact, environment, chain/position maps and actual resource footprint; do not assume all variants are equivalent.
+
+**Disposition and revisit condition.** Practical supporting candidate for a reviewed structure-first generator or fixed-backbone redesign question. Revisit once an admitted backbone and exact sequence-design contract exist.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/binder_model_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/42
+discussion · AlphaFold2 / Multimer — fixed-sequence structure and complex prediction
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:55:06Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Predict structures and complexes from fixed sequences with declared MSAs/templates. Gradient-based sequence design in tools such as BindCraft is a separate use of these models.
+
+**Official sources.** [Official AlphaFold source](https://github.com/google-deepmind/alphafold/tree/c77e5d2a8961d1a353632c462914ff0a32a950f6) · [ColabFold](https://github.com/sokrypton/ColabFold/tree/eb061aa6706959fdffe15e86d27ca08083d6ed8d) · [Peptide-specific training/MSA benchmark](https://doi.org/10.1002/pro.70331).
+
+**Evidence and limitations.** Peptide-specific studies support investigation while showing training-site/MSA dependence. pLDDT, PAE and ipTM are confidence outputs, not measured affinity. Exposed holo-assisted cases qualify technical transport, not generalization.
+
+**Availability and conditions.** AF2 code Apache-2.0, parameters CC-BY-4.0; ColabFold code MIT. Exact model version, MSA/template rights, exclusions and acquisition need receiving. Local MSA databases can exceed modest-node RAM/storage; service submission is a separate choice.
+
+**Disposition and revisit condition.** Priority conditional fixed-sequence pose candidate. Revisit after molecular representation, receptor-only information, exact model/MSA profile and a bounded numerical/resource prescription are agreed.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/complex_prediction_infrastructure_review_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/43
+discussion · BoltzGen — all-atom binder generation and peptide protocols
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:55:10Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Target/geometry-conditioned all-atom binder generation with peptide-oriented protocols and downstream inverse-folding, refolding and filtering.
+
+**Official sources.** [Official source](https://github.com/HannesStark/boltzgen/tree/6472b44e8072187e6eaa51271ae6838245206013) · [Received preprint version](https://pmc.ncbi.nlm.nih.gov/articles/PMC12697729/) · [Current refolding integration](https://github.com/HannesStark/boltzgen/blob/6472b44e8072187e6eaa51271ae6838245206013/docs/esmfold2.md).
+
+**Evidence and limitations.** Received preprint evidence includes linear and disulfide peptide experiments. Different binder modalities, paper versions and current pipeline revisions must remain separate; broad protein-binder successes are not universal short-peptide affinity evidence.
+
+**Availability and conditions.** MIT code/weight statement does not settle every dependency. Current source adds SolubleMPNN and a separately received ESMFold2 CUDA/BF16 runtime. Generator-only feasibility does not qualify the whole pipeline; download sizes are not peak VRAM.
+
+**Disposition and revisit condition.** Scientifically relevant second-stage peptide candidate. Revisit after exact peptide modality, full stage identities/terms, chemistry and measured bounded resource fit are received.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/binder_model_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/44
+discussion · RFdiffusion2 — atomic motif and enzyme-scaffold generation
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:55:15Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Generate scaffolds around atomic/catalytic motifs, including unindexed motif constraints; sequence fitting and structure checking are additional operations.
+
+**Official sources.** [Official source](https://github.com/RosettaCommons/RFdiffusion2/tree/d365cbf4db3958814a9f8e4f6f94fa309dfebc2b) · [Official scope guidance](https://rosettacommons.github.io/RFdiffusion2/) · [Primary paper](https://doi.org/10.1038/s41592-025-02975-x).
+
+**Evidence and limitations.** Enzyme/active-site results concern a different question from short linear peptide binding. Official documentation recommends original RFdiffusion for binder design.
+
+**Availability and conditions.** BSD-3-Clause source. README reports a design-stage demo on RTX 2060; this is published example hardware, not local measurement or a full-pipeline guarantee. Downstream LigandMPNN/Chai-1 and exact weights/container terms have independent gates.
+
+**Disposition and revisit condition.** Keep as a scoped research resource, with lower priority for the current peptide question. Revisit if an atomic-motif/scaffolding question is explicitly commissioned.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/binder_model_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/45
+discussion · RFdiffusion3 — atom-level constrained biomolecular generation
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:55:18Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Generate biomolecular structures with richer atom/motif/target constraints. RFD3 generation and RF3 structure prediction are distinct models and operations.
+
+**Official sources.** [Official RFD3 source](https://github.com/RosettaCommons/foundry/tree/0d0b0ba44fab7ca76aa4b625c014ce5964c7d284/models/rfd3) · [Inference options](https://github.com/RosettaCommons/foundry/blob/0d0b0ba44fab7ca76aa4b625c014ce5964c7d284/models/rfd3/docs/input.md) · [Execution compatibility](https://github.com/RosettaCommons/foundry/blob/0d0b0ba44fab7ca76aa4b625c014ce5964c7d284/models/rfd3/docs/inference_acceleration.md).
+
+**Evidence and limitations.** Atom-level and general protein-design capability does not establish short-linear-peptide binding, arbitrary chemistry support or calibrated affinity.
+
+**Availability and conditions.** Foundry BSD-3-Clause explicitly covers source/referenced weights; dependency/kernel and optional HBPLUS conditions remain separate. Native-Torch and low-memory paths are documented; current Torch/AtomWorks, precision, checkpoint and case footprint still need receiving.
+
+**Disposition and revisit condition.** Conditional specialist generation candidate. Revisit when a concrete peptide input/chemistry profile and full downstream sequence/refolding contract can be assessed without assuming new GPUs are mandatory or sufficient.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/binder_model_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/46
+discussion · AlphaProteo — protein-binder design and access limitations
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:55:22Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Design protein binders to target structures and specified regions.
+
+**Official sources.** [Primary model report](https://arxiv.org/abs/2409.08022) · [Official announcement](https://deepmind.google/blog/alphaproteo-generates-novel-proteins-for-biology-and-health-research/) · [Public input-preparation repository](https://github.com/google-deepmind/ap_trusted_testers/tree/64e334f0ecdcf1e8dc86af4b0768ff87549ea3d1).
+
+**Evidence and limitations.** Reported protein-binder experimental results warrant landscape review; they do not qualify short flexible peptide generation or an MDM2 affinity evaluator in PeptideMT.
+
+**Availability and conditions.** The inspected archived public repository contains trusted-tester input preparation, not a received local generator/weight bundle. Its notebook/software licences do not grant rights to absent model assets. No service access, target submission or contact has been made.
+
+**Disposition and revisit condition.** Access-dependent watch-list resource. Revisit when an actual permissible executable/weight route becomes available; hardware upgrades alone do not supply that missing access.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/binder_model_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/47
+discussion · BoltzDesign1 — Boltz-based binder optimization
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:55:26Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Generate/optimize molecular binder candidates using a Boltz-based pipeline and additional sequence/assessment stages. This is distinct from BoltzGen.
+
+**Official sources.** [Official source](https://github.com/yehlincho/BoltzDesign1/tree/31aeedd7f187ba88dd9e92514070aee13381cb93) · [Primary preprint](https://doi.org/10.1101/2025.04.06.647261).
+
+**Evidence and limitations.** Generation losses, distograms and predicted complexes do not establish measured affinity. No comparable independently received short-peptide MDM2 evidence is claimed here.
+
+**Availability and conditions.** README claims MIT but the referenced root LICENSE file was not supplied by the inspected listing/path; complete terms remain to receive. The documented pipeline includes additional MPNN/AF3 and optional PyRosetta components. CUDA/CPU selection is not measured resource suitability.
+
+**Disposition and revisit condition.** Exploratory optimization candidate. Revisit after source-fork/checkpoint identity, licence closure, independent assessment and full-pipeline bounded resources are resolved.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/binder_model_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/48
+discussion · Chroma — programmable protein structure and sequence generation
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:55:30Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Generate protein structures/sequences under composable constraints, with additional fixed-backbone sequence and side-chain operations.
+
+**Official sources.** [Official source](https://github.com/generatebio/chroma/tree/501f474a7e99ff3b359eb93f988665024c4e1493) · [Primary paper](https://doi.org/10.1038/s41586-023-06728-8).
+
+**Evidence and limitations.** General protein-generation and structural validation do not establish short-peptide target binding. Any proposed conditioner must preserve its actual scientific meaning.
+
+**Availability and conditions.** Apache-2.0 code; weights require a key and separate academic/nonprofit parameter terms. No registration/download/contact occurred. Exact model, compatible environment and peptide-case RAM/VRAM/runtime remain unknown.
+
+**Disposition and revisit condition.** Secondary general-generation candidate. Revisit when a distinct peptide-specific question and permissible weight access justify comparison with directly relevant peptide methods.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/binder_model_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/49
+discussion · RFantibody — framework-conditioned antibody and VHH design
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:55:34Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Design antibody/VHH CDRs in framework and antigen context, combining RFdiffusion, sequence assignment and structure checking.
+
+**Official sources.** [Official source](https://github.com/RosettaCommons/RFantibody/tree/947fd3dde58947b4fa64b38e79b744223974d53a) · [Primary study](https://doi.org/10.1038/s41586-025-09721-5).
+
+**Evidence and limitations.** Antibody experimental/structural evidence supports this modality. A CDR functioning within its framework is not proof the isolated sequence is a free peptide binder.
+
+**Availability and conditions.** MIT notice explicitly covers source/referenced weights; CUDA/DGL/container, data and stage identities still need receiving. No small-case memory or runtime qualification has been performed.
+
+**Disposition and revisit condition.** Separate antibody-modality research branch. Revisit only with an explicitly reviewed antibody question, framework/epitope contract and bounded full-pipeline prescription.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/binder_model_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/50
+discussion · DiffAb — antibody CDR generation and structure prediction
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:55:37Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Generate/optimize CDR sequence and structure in antigen–antibody context, with separate fixed-sequence structure and fixed-backbone sequence modes.
+
+**Official sources.** [Official source](https://github.com/luost26/diffab/tree/c3e2966601bf8025025ab87717b31b08fdd4834e) · [Primary preprint](https://doi.org/10.1101/2022.07.10.499510).
+
+**Evidence and limitations.** Antibody-specific results and scaffold assumptions do not transfer to free linear peptide design or generic complex docking.
+
+**Availability and conditions.** Archived Apache-2.0 source with public weight links; actual weight/data terms remain separate. Legacy CUDA environment and optional HDOCK, PyRosetta/Ray stages require exact isolated receiving.
+
+**Disposition and revisit condition.** Historical/specialist antibody comparator. Revisit for a separately approved antibody-mode question with a maintained, permissible and bounded executable profile.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/binder_model_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/51
+discussion · PepMLM — target-sequence-conditioned linear peptide generation
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:55:41Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Generate linear peptide sequences from target sequence context through masked language modelling; separate structure/experimental assessment is still needed.
+
+**Official sources.** [Official source](https://github.com/programmablebio/pepmlm/tree/3169c4920f8c383948e0a5d3a7c8f87e5e7d2436) · [Published paper](https://doi.org/10.1038/s41587-025-02761-2) · [Current 650M model record](https://huggingface.co/ChatterjeeLab/PepMLM-650M).
+
+**Evidence and limitations.** Binding/functional experiments merit review, with free-peptide and fusion-mediated outcomes kept distinct. Perplexity and cofolding confidence are not calibrated Kd or general target specificity.
+
+**Availability and conditions.** Current 650M HF metadata labels MIT, whereas an older received preprint described academic-only use; freeze actual artifact/revision and terms. Raw FP32 parameter storage is only an arithmetic lower component of memory, not peak VRAM. Context length, sampling and scoring costs remain unmeasured.
+
+**Disposition and revisit condition.** Priority sequence-only receiving candidate, initially the 650M variant. Revisit after target view, tokenizer/length policy, exact assets and bounded generation/assessment are specified.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/peptide_specialist_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/52
+discussion · PepPrCLIP — peptide generation and contrastive prioritization
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:55:46Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Generate peptide candidates through ESM-derived perturbations, then prioritize them against target sequence using a contrastive discriminator.
+
+**Official sources.** [Accessible author source](https://github.com/SuhaasBhat/PepPrCLIP/tree/b64e14ec80be9d153f48303f9c4ccdf980277567) · [Primary paper](https://doi.org/10.1126/sciadv.adr8638).
+
+**Evidence and limitations.** Primary study includes inhibitory-peptide and fusion experimental outcomes. CLIP compatibility, computational ipTM comparisons and experimental activity are separate endpoints; generator/discriminator ancestry and data exposure matter.
+
+**Availability and conditions.** The author repository is accessible while former programmablebio paths returned 404. Exact embedding/generator/discriminator assets, licence continuity, library identity and runtime/memory still need receiving; notebook availability does not qualify a complete bundle.
+
+**Disposition and revisit condition.** Useful sequence-generation/ranking comparator. Revisit when the full candidate-library and model identities and their native score/use conditions are received.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/peptide_specialist_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/53
+discussion · EvoBind2 — sequence and structure optimization of peptide binders
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:55:50Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Optimize peptide sequence and structural hypotheses from target sequence information, with separate AF-Multimer checking; linear and cyclic routes are distinct.
+
+**Official sources.** [Official source](https://github.com/patrickbryant1/EvoBind/tree/e8f77170d65dd079f29c35cc74e5d98a453f88a2) · [Primary study](https://doi.org/10.1038/s42004-025-01601-3).
+
+**Evidence and limitations.** SPR supports finite short-peptide examples. Initial single-target/fusion-construct limitations and failed/selected outcomes constrain generalization. Agreement among related AF-derived models is not independent proof of binding or transferable affinity calibration.
+
+**Availability and conditions.** Protocol CC-BY-NC-4.0, AF2 code Apache-2.0 and AF2 parameters CC-BY-4.0. Repeated model evaluations, MSA acquisition, exact JAX/CUDA composition and resource footprint need receiving.
+
+**Disposition and revisit condition.** High scientific-priority short-peptide candidate. Revisit with a finite linear profile, explicit optimization/assessment call limits and independent endpoint/selection policy.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/peptide_specialist_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/54
+discussion · DiffPepBuilder — peptide sequence–structure co-design
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:55:54Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Generate peptide sequence/structure proposals from receptor and binding-site information, with optional disulfide stabilization. DiffPepDock in the same repository is a different fixed-sequence operation/checkpoint.
+
+**Official sources.** [Official source](https://github.com/YuzheWangPKU/DiffPepBuilder/tree/c19eb4f0cd2419d3bcc116184c0868243b6c4169) · [Primary preprint version](https://arxiv.org/abs/2405.00128v2) · [Generator checkpoint metadata](https://zenodo.org/records/12794439).
+
+**Evidence and limitations.** Received paper describes computational recovery of known binders, new-target studies and MD; these are not prospective experimental validation of the new proposals. Synthetic-interface training/exposure must be audited.
+
+**Availability and conditions.** MIT code; generator weight deposit CC-BY-4.0. Published defaults include extensive multi-GPU sampling and disulfide construction; these are neither minimum hardware requirements nor an admitted linear single-sample profile.
+
+**Disposition and revisit condition.** Priority peptide-structural candidate for review. Revisit after receptor-only priors, linear/disulfide chemistry, exact checkpoint/environment and bounded generation/postprocessing are specified.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/peptide_specialist_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/55
+discussion · RFpeptides — target-directed macrocyclic peptide design
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:55:57Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Generate macrocyclic peptide backbones conditioned on protein targets/sites, with explicit downstream sequence, closure/refinement and assessment stages.
+
+**Official sources.** [Primary paper](https://doi.org/10.1038/s41589-025-01929-w) · [Archived protocol](https://doi.org/10.5281/zenodo.15264344) · [Current RFdiffusion implementation](https://github.com/RosettaCommons/RFdiffusion/tree/86507b6538f51fce57b5a72477165f03999ed7ae).
+
+**Evidence and limitations.** Prospective binding and crystal structures are strong modality-specific evidence. They do not qualify unrelated linear peptides, arbitrary cyclizations or additional pharmacological properties.
+
+**Availability and conditions.** Current RFdiffusion BSD notice covers referenced weights, while exact archived/current protocol, chemistry, dependency and dataset identities remain separate receiving. Published examples do not establish local model fit.
+
+**Disposition and revisit condition.** Strong candidate for a future macrocycle branch. Revisit only with explicit cyclic molecular/chemical admission and a bounded independent evaluation; the existing linear reference is not automatically extended.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/peptide_specialist_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/56
+discussion · PepGLAD — peptide co-design and fixed-sequence conformation generation
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:56:01Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Two separately documented operations: receptor-site-conditioned peptide sequence/structure co-design, and conformation generation for a supplied peptide sequence.
+
+**Official sources.** [Official source](https://github.com/THUNLP-MT/PepGLAD/tree/bad015ca50c312a89482adb5220c3d907f13df5c) · [Primary paper](https://proceedings.neurips.cc/paper_files/paper/2024/hash/88ad9774ffcb7a272457e9396f793a07-Abstract-Conference.html) · [Released checkpoints](https://github.com/THUNLP-MT/PepGLAD/releases/tag/v1.0).
+
+**Evidence and limitations.** Peptide-specific computational benchmarks are useful; energies and benchmark success are not experimental affinity. Native-contact pocket examples must not leak evaluation-only peptide information into a new pilot.
+
+**Availability and conditions.** MIT code; actual checkpoint/data terms and native mapping need receiving. A small release archive and single-GPU API are encouraging, not peak-memory proof. Main and newer beta environments/chemistry parsing capabilities must remain distinct.
+
+**Disposition and revisit condition.** Priority specialist receiving candidate, including a possible DockingMT-owned fixed-sequence pose profile. Revisit after exact mode/checkpoint, chemistry, permitted pocket inputs and bounded resources are agreed.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/peptide_specialist_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/57
+discussion · PepFlow — receptor-conditioned full-atom peptide design
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:56:05Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Receptor-pocket-conditioned sequence/structure generation with partial tasks such as fixed-backbone sequence assignment and side-chain packing. This record refers specifically to Li et al.'s ICML 2024 model.
+
+**Official sources.** [Official source](https://github.com/Ced3-han/PepFlowww/tree/16e0d267c2dbd96cdacbe5ac07c4dada0d61169b) · [Primary paper](https://arxiv.org/abs/2406.00735).
+
+**Evidence and limitations.** Relevant peptide computational benchmarks; no prospective experimental binding qualification is received here. Different checkpoint datasets can change training/interface exposure and benchmark independence.
+
+**Availability and conditions.** MIT code with linked weight/data assets; actual artifact terms, preprocessing, mappings and environment need receiving. Advertised checkpoint disk sizes are not peak VRAM. Source recommends different benchmark and broader-data models.
+
+**Disposition and revisit condition.** Useful structural research comparator alongside PepGLAD. Revisit when the exact checkpoint, allowed receptor-site information and faithful native output/resource profile are received.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/peptide_specialist_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/58
+discussion · BOND-PEP — retrieval-conditioned peptide sequence generation
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:56:09Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Retrieve target-relevant peptide exemplars and use bipartite evidence alignment to condition sequence decoding. This evidence graph is not a molecular-topology operation.
+
+**Official sources.** [Primary paper](https://doi.org/10.1002/advs.77125) · [Cited data deposit](https://doi.org/10.5281/zenodo.19841318).
+
+**Evidence and limitations.** Reported improvement is reference-beating AF-Multimer ipTM, not measured affinity or an observed binding hit rate. Audit both training and retrieval-library exposure rather than relying solely on a held-out target split.
+
+**Availability and conditions.** Inspected deposit metadata lists embedding-array shards plus README/manifest, with MIT metadata. An identified complete inference program and generator checkpoint were not received from those materials. No arrays/model assets were downloaded or loaded.
+
+**Disposition and revisit condition.** Promising research/watch-list candidate. Revisit when a permissible reproducible inference/checkpoint bundle and independent endpoint/exposure assessment are available.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/peptide_specialist_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/59
+discussion · PepTune — SMILES peptide generation with multiobjective tree guidance
+Captured author: LMMV
+Created: unknown
+Updated: 2026-11-11T04:56:14Z
+
+Reviewed: **2026-11-10**. Status: **discovery/review candidate; no PeptideMT adoption or execution qualification**.
+
+**Role and relevance.** Generate peptide SMILES through discrete diffusion with Monte Carlo tree guidance over several learned property objectives.
+
+**Official sources.** [Official source](https://github.com/sophtang/PepTune/tree/ce4daf00ade848cca7007b04b70ae9fe54ed2268) · [Primary ICML paper](https://proceedings.mlr.press/v267/tang25n.html).
+
+**Evidence and limitations.** Optimized affinity, permeability, hemolysis or other model rewards remain predictions; optimizing them does not establish experimental binding, cellular delivery or safety. Reward domains, dependence and exploitation risk need explicit assessment.
+
+**Availability and conditions.** Current code Apache-2.0; linked generator/scorer/data assets have separate unreceived terms and identities. Multiple scorers and branching search require complete call/resource accounting; training precision is not an inference-footprint guarantee.
+
+**Disposition and revisit condition.** Future modified-chemistry/multiobjective research branch. Revisit with an approved molecular domain, qualified evaluator semantics and a bounded selection/search contract; no accepted AMP/CPP capability is inherited.
+
+**Related records.** [Published catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) · [Scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Detailed working review: `devguide/peptide_specialist_shortlist_2026_11_10.md` (local; source publication pending).
+
+Catalogue membership and role labels do not authorize installation, model/GPU execution, new chemistry or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/62
+discussion · CellPPD classification and high/low-uptake datasets — data, provenance and access
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+<!-- peptidemt-catalogue-2026-11-15:cellppd_sets -->
+
+## Catalogue review — 2026-11-15
+
+**Resource and question.** Original CPP classification and separate uptake-efficiency benchmark collections.
+
+**Availability, terms and runtime.** Official article/site or repository metadata is readable; complete corpus receiving, version-specific reuse terms and an admitted evaluation split are not established.
+
+**Evidence and limitations.** The main 708/708 task uses random SwissProt negatives. Other tasks include 187 high/187 random and 187 high/187 low CPPs; low CPP uptake is not non-CPP. The old task name CPPsite3 is not the modern database. Experimental-negative compilations are separate linked resources.
+
+**Data semantics.** Record counts, literal sequences, complete chemical entities and experiments are different units. Preserve source accessions/version, termini/chirality/modifications and assay context. Missing annotation, other-function peptides, random background and low-uptake CPP are not interchangeable experimental negatives.
+
+**Related tools to inspect.** CPP2Vec, CellPPD, StackCPPred, CPP_Design. Exact use/splits are method-specific; reuse is not independent evidence. Reciprocal resource links are added after native publication readback.
+
+**Primary sources.** [Dataset page](https://webs.iiitd.edu.in/raghava/cellppd/dataset.php) · [Original Methods](https://doi.org/10.1186/1479-5876-11-74)
+
+**Disposition.** Documentary catalogue record. Source-backed candidate/reference or explicitly incomplete lead; runtime, data and scientific acceptance remain distinct.
+
+**Stewardship.** From [PeptideMT](https://github.com/uibcdf/peptidemt), under [scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Existing Discussion history remains intact; dated frozen observations are not claims that every upstream main revision is unchanged. Molecular preparation/identity belongs to MolSysMT; binding/pose providers belong to BindingMT; PeptideMT owns peptide questions and interpretation.
+
+This catalogue update includes no installation, model/embedding/weight acquisition or loading, predictions, training, calibration, GPU use or benchmark execution. Searchable-database design and additional predictor implementation are deferred to later investigator discussion.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/63
+discussion · Sanders 2011b experimental-negative compilation — data, provenance and access
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+<!-- peptidemt-catalogue-2026-11-15:sanders -->
+
+## Catalogue review — 2026-11-15
+
+**Resource and question.** Accessible CellPPD plain-text release: 111 positive / 34 negative rows. Reported experimental-negative leads for source/assay review.
+
+**Availability, terms and runtime.** Actual text lists received and hashed. A readable sequence list is not a complete chemical/assay dossier; source-specific data and article terms remain separate.
+
+**Evidence and limitations.** The primary study separates measured nonpenetrating examples from random/background sequences and resampled negatives; TP13 changes outcome between cell systems. Across the four releases, 93 negative rows contain only 43 distinct raw sequence strings. Known training exposure and context conflicts prevent automatic independent-cohort adoption.
+
+**Data semantics.** Record counts, literal sequences, complete chemical entities and experiments are different units. Preserve source accessions/version, termini/chirality/modifications and assay context. Missing annotation, other-function peptides, random background and low-uptake CPP are not interchangeable experimental negatives.
+
+**Related tools to inspect.** CellPPD. Exact use/splits are method-specific; reuse is not independent evidence. Reciprocal resource links are added after native publication readback.
+
+**Primary sources.** [Release index](https://webs.iiitd.edu.in/raghava/cellppd/dataset.php) · [Primary source](https://doi.org/10.1371/journal.pcbi.1002101)
+
+**Disposition.** Documentary catalogue record. Source-backed candidate/reference or explicitly incomplete lead; runtime, data and scientific acceptance remain distinct.
+
+**Stewardship.** From [PeptideMT](https://github.com/uibcdf/peptidemt), under [scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Existing Discussion history remains intact; dated frozen observations are not claims that every upstream main revision is unchanged. Molecular preparation/identity belongs to MolSysMT; binding/pose providers belong to BindingMT; PeptideMT owns peptide questions and interpretation.
+
+This catalogue update includes no installation, model/embedding/weight acquisition or loading, predictions, training, calibration, GPU use or benchmark execution. Searchable-database design and additional predictor implementation are deferred to later investigator discussion.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/64
+discussion · Dobchev 2010 CPP benchmark release — data, provenance and access
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+<!-- peptidemt-catalogue-2026-11-15:dobchev -->
+
+## Catalogue review — 2026-11-15
+
+**Resource and question.** Accessible CellPPD plain-text release: 74 positive / 24 negative rows. Reported experimental-negative leads for source/assay review.
+
+**Availability, terms and runtime.** Actual text lists received and hashed. A readable sequence list is not a complete chemical/assay dossier; source-specific data and article terms remain separate.
+
+**Evidence and limitations.** Three literal strings appear in both released classes. The paper describes 101 peptides versus 98 released rows; the discrepancy is unresolved. Across the four releases, 93 negative rows contain only 43 distinct raw sequence strings. Known training exposure and context conflicts prevent automatic independent-cohort adoption.
+
+**Data semantics.** Record counts, literal sequences, complete chemical entities and experiments are different units. Preserve source accessions/version, termini/chirality/modifications and assay context. Missing annotation, other-function peptides, random background and low-uptake CPP are not interchangeable experimental negatives.
+
+**Related tools to inspect.** CellPPD. Exact use/splits are method-specific; reuse is not independent evidence. Reciprocal resource links are added after native publication readback.
+
+**Primary sources.** [Release index](https://webs.iiitd.edu.in/raghava/cellppd/dataset.php) · [Primary source](https://doi.org/10.2174/157340910791202478)
+
+**Disposition.** Documentary catalogue record. Source-backed candidate/reference or explicitly incomplete lead; runtime, data and scientific acceptance remain distinct.
+
+**Stewardship.** From [PeptideMT](https://github.com/uibcdf/peptidemt), under [scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Existing Discussion history remains intact; dated frozen observations are not claims that every upstream main revision is unchanged. Molecular preparation/identity belongs to MolSysMT; binding/pose providers belong to BindingMT; PeptideMT owns peptide questions and interpretation.
+
+This catalogue update includes no installation, model/embedding/weight acquisition or loading, predictions, training, calibration, GPU use or benchmark execution. Searchable-database design and additional predictor implementation are deferred to later investigator discussion.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/65
+discussion · Hansen 2008 CPP benchmark release — data, provenance and access
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+<!-- peptidemt-catalogue-2026-11-15:hansen -->
+
+## Catalogue review — 2026-11-15
+
+**Resource and question.** Accessible CellPPD plain-text release: 66 positive / 19 negative rows. Reported experimental-negative leads for source/assay review.
+
+**Availability, terms and runtime.** Actual text lists received and hashed. A readable sequence list is not a complete chemical/assay dossier; source-specific data and article terms remain separate.
+
+**Evidence and limitations.** A historical compilation needs row-specific original assays and chemistry, not just a citation to the compilation. Across the four releases, 93 negative rows contain only 43 distinct raw sequence strings. Known training exposure and context conflicts prevent automatic independent-cohort adoption.
+
+**Data semantics.** Record counts, literal sequences, complete chemical entities and experiments are different units. Preserve source accessions/version, termini/chirality/modifications and assay context. Missing annotation, other-function peptides, random background and low-uptake CPP are not interchangeable experimental negatives.
+
+**Related tools to inspect.** CellPPD. Exact use/splits are method-specific; reuse is not independent evidence. Reciprocal resource links are added after native publication readback.
+
+**Primary sources.** [Release index](https://webs.iiitd.edu.in/raghava/cellppd/dataset.php) · [Primary source](https://doi.org/10.1016/j.addr.2007.09.003)
+
+**Disposition.** Documentary catalogue record. Source-backed candidate/reference or explicitly incomplete lead; runtime, data and scientific acceptance remain distinct.
+
+**Stewardship.** From [PeptideMT](https://github.com/uibcdf/peptidemt), under [scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Existing Discussion history remains intact; dated frozen observations are not claims that every upstream main revision is unchanged. Molecular preparation/identity belongs to MolSysMT; binding/pose providers belong to BindingMT; PeptideMT owns peptide questions and interpretation.
+
+This catalogue update includes no installation, model/embedding/weight acquisition or loading, predictions, training, calibration, GPU use or benchmark execution. Searchable-database design and additional predictor implementation are deferred to later investigator discussion.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/66
+discussion · Hällbrink 2005 CPP benchmark release — data, provenance and access
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+<!-- peptidemt-catalogue-2026-11-15:hallbrink -->
+
+## Catalogue review — 2026-11-15
+
+**Resource and question.** Accessible CellPPD plain-text release: 53 positive / 16 negative rows. Reported experimental-negative leads for source/assay review.
+
+**Availability, terms and runtime.** Actual text lists received and hashed. A readable sequence list is not a complete chemical/assay dossier; source-specific data and article terms remain separate.
+
+**Evidence and limitations.** Primary abstract/licence inspected; full article and row-specific complete evidence are unreceived. Article terms include CC BY-NC 2.0. Across the four releases, 93 negative rows contain only 43 distinct raw sequence strings. Known training exposure and context conflicts prevent automatic independent-cohort adoption.
+
+**Data semantics.** Record counts, literal sequences, complete chemical entities and experiments are different units. Preserve source accessions/version, termini/chirality/modifications and assay context. Missing annotation, other-function peptides, random background and low-uptake CPP are not interchangeable experimental negatives.
+
+**Related tools to inspect.** CellPPD. Exact use/splits are method-specific; reuse is not independent evidence. Reciprocal resource links are added after native publication readback.
+
+**Primary sources.** [Release index](https://webs.iiitd.edu.in/raghava/cellppd/dataset.php) · [Primary source](https://doi.org/10.1007/s10989-005-9393-1)
+
+**Disposition.** Documentary catalogue record. Source-backed candidate/reference or explicitly incomplete lead; runtime, data and scientific acceptance remain distinct.
+
+**Stewardship.** From [PeptideMT](https://github.com/uibcdf/peptidemt), under [scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Existing Discussion history remains intact; dated frozen observations are not claims that every upstream main revision is unchanged. Molecular preparation/identity belongs to MolSysMT; binding/pose providers belong to BindingMT; PeptideMT owns peptide questions and interpretation.
+
+This catalogue update includes no installation, model/embedding/weight acquisition or loading, predictions, training, calibration, GPU use or benchmark execution. Searchable-database design and additional predictor implementation are deferred to later investigator discussion.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/67
+discussion · MLCPP2.0 layer-specific training and evaluation data — data, provenance and access
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+<!-- peptidemt-catalogue-2026-11-15:mlcpp_data -->
+
+## Catalogue review — 2026-11-15
+
+**Resource and question.** Layer 1 published FASTA has 573/573 training and 157/2,184 independent header classes. Layer 2 is a separate conditional high/low-uptake task.
+
+**Availability, terms and runtime.** Layer 1 text received; Layer 2 download links observed only. Explicit originating-data licence unverified.
+
+**Evidence and limitations.** Official Layer 1 bytes equal LightCPPgen copies; Perseu independent.fasta has the same Git blob. LightCPPgen separate independent target CSV differs from one FASTA header: Negative_1464 is target 1. No relabelling, metric reproduction or proof of universal experimental negatives follows.
+
+**Data semantics.** Record counts, literal sequences, complete chemical entities and experiments are different units. Preserve source accessions/version, termini/chirality/modifications and assay context. Missing annotation, other-function peptides, random background and low-uptake CPP are not interchangeable experimental negatives.
+
+**Related tools to inspect.** PerseuCPP, GraphCPP, CPP2Vec, LightCPPgen, MLCPP 2.0, CPPpred-En. Exact use/splits are method-specific; reuse is not independent evidence. Reciprocal resource links are added after native publication readback.
+
+**Primary sources.** [Official downloads](https://balalab-skku.org/mlcpp2/download/) · [Primary paper](https://doi.org/10.1016/j.jmb.2022.167604) · [LightCPPgen copies](https://github.com/gabribg88/LightCPPgen/tree/4834b0744bb70126e165968bfd110d252eead66a/data)
+
+**Disposition.** Documentary catalogue record. Source-backed candidate/reference or explicitly incomplete lead; runtime, data and scientific acceptance remain distinct.
+
+**Stewardship.** From [PeptideMT](https://github.com/uibcdf/peptidemt), under [scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Existing Discussion history remains intact; dated frozen observations are not claims that every upstream main revision is unchanged. Molecular preparation/identity belongs to MolSysMT; binding/pose providers belong to BindingMT; PeptideMT owns peptide questions and interpretation.
+
+This catalogue update includes no installation, model/embedding/weight acquisition or loading, predictions, training, calibration, GPU use or benchmark execution. Searchable-database design and additional predictor implementation are deferred to later investigator discussion.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/68
+discussion · PerseuCPP published training and validation collections — data, provenance and access
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+<!-- peptidemt-catalogue-2026-11-15:perseu_data -->
+
+## Catalogue review — 2026-11-15
+
+**Resource and question.** Pinned first-layer matrix has 1,934 records with 967/967 labels and 837 columns including sequence/label. Four received validation files cover CPP924 and MLCPP2-labelled subsets.
+
+**Availability, terms and runtime.** Five text files received at the pinned revision; exact binary fit lineage, originating-data redistribution terms and some assay mappings remain incomplete.
+
+**Evidence and limitations.** Negatives are not all experimentally validated. The CPP924 validation copies contain 85 positive/98 negative rows, not the complete original benchmark; MLCPP copies have 157/2,184. One negative CSV is headerless. Published matrix presence is not an exact fitted-artifact build manifest. Efficiency High/Low is a different endpoint.
+
+**Data semantics.** Record counts, literal sequences, complete chemical entities and experiments are different units. Preserve source accessions/version, termini/chirality/modifications and assay context. Missing annotation, other-function peptides, random background and low-uptake CPP are not interchangeable experimental negatives.
+
+**Related tools to inspect.** PerseuCPP. Exact use/splits are method-specific; reuse is not independent evidence. Reciprocal resource links are added after native publication readback.
+
+**Primary sources.** [Pinned data](https://github.com/goalmeida05/PERSEU/tree/e838b63fdb8125ac155048e75ef7df00b03e059b/Datasets) · [Final paper](https://doi.org/10.1093/bioadv/vbaf213)
+
+**Disposition.** Documentary catalogue record. Source-backed candidate/reference or explicitly incomplete lead; runtime, data and scientific acceptance remain distinct.
+
+**Stewardship.** From [PeptideMT](https://github.com/uibcdf/peptidemt), under [scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Existing Discussion history remains intact; dated frozen observations are not claims that every upstream main revision is unchanged. Molecular preparation/identity belongs to MolSysMT; binding/pose providers belong to BindingMT; PeptideMT owns peptide questions and interpretation.
+
+This catalogue update includes no installation, model/embedding/weight acquisition or loading, predictions, training, calibration, GPU use or benchmark execution. Searchable-database design and additional predictor implementation are deferred to later investigator discussion.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/69
+discussion · CPP924 / SkipCPP-Pred benchmark — data, provenance and access
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+<!-- peptidemt-catalogue-2026-11-15:cpp924 -->
+
+## Catalogue review — 2026-11-15
+
+**Resource and question.** A 462-positive/462-negative classification benchmark, with many derivative copies in later predictors.
+
+**Availability, terms and runtime.** Official article/site or repository metadata is readable; complete corpus receiving, version-specific reuse terms and an admitted evaluation split are not established.
+
+**Evidence and limitations.** Negatives were randomly generated and length-matched, rather than experimentally measured nonpenetration. Distinguish full original data from processed validation subsets; reuse does not create independent tests.
+
+**Data semantics.** Record counts, literal sequences, complete chemical entities and experiments are different units. Preserve source accessions/version, termini/chirality/modifications and assay context. Missing annotation, other-function peptides, random background and low-uptake CPP are not interchangeable experimental negatives.
+
+**Related tools to inspect.** PerseuCPP, StackCPPred, CPPpred-En. Exact use/splits are method-specific; reuse is not independent evidence. Reciprocal resource links are added after native publication readback.
+
+**Primary sources.** [Original Methods](https://doi.org/10.1186/s12864-017-4128-1) · [Provider copies](https://github.com/Excelsior511/StackCPPred)
+
+**Disposition.** Documentary catalogue record. Source-backed candidate/reference or explicitly incomplete lead; runtime, data and scientific acceptance remain distinct.
+
+**Stewardship.** From [PeptideMT](https://github.com/uibcdf/peptidemt), under [scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Existing Discussion history remains intact; dated frozen observations are not claims that every upstream main revision is unchanged. Molecular preparation/identity belongs to MolSysMT; binding/pose providers belong to BindingMT; PeptideMT owns peptide questions and interpretation.
+
+This catalogue update includes no installation, model/embedding/weight acquisition or loading, predictions, training, calibration, GPU use or benchmark execution. Searchable-database design and additional predictor implementation are deferred to later investigator discussion.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/70
+discussion · KELM CPP benchmark lineage — data, provenance and access
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+<!-- peptidemt-catalogue-2026-11-15:kelm -->
+
+## Catalogue review — 2026-11-15
+
+**Resource and question.** Historical CPP training/test data reused by later sequence predictors.
+
+**Availability, terms and runtime.** Official article/site or repository metadata is readable; complete corpus receiving, version-specific reuse terms and an admitted evaluation split are not established.
+
+**Evidence and limitations.** Negative lineage mixes legacy nonpenetrating examples and assumed background/other bioactive peptides. Exact original release, transformation and terms need receiving; do not present all labels as measured non-CPP or duplicate its reuse as new evidence.
+
+**Data semantics.** Record counts, literal sequences, complete chemical entities and experiments are different units. Preserve source accessions/version, termini/chirality/modifications and assay context. Missing annotation, other-function peptides, random background and low-uptake CPP are not interchangeable experimental negatives.
+
+**Related tools to inspect.** CPP2Vec, pLM4CPPs. Exact use/splits are method-specific; reuse is not independent evidence. Reciprocal resource links are added after native publication readback.
+
+**Primary sources.** [Accessible derivative data directories](https://github.com/SSvolou/CPP2Vec/tree/49c8f058ca6d8b95b1fc005ad7d38fda281ed3df/Data) · [CPP2Vec dataset discussion](https://doi.org/10.1371/journal.pcbi.1014118)
+
+**Disposition.** Documentary catalogue record. Source-backed candidate/reference or explicitly incomplete lead; runtime, data and scientific acceptance remain distinct.
+
+**Stewardship.** From [PeptideMT](https://github.com/uibcdf/peptidemt), under [scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Existing Discussion history remains intact; dated frozen observations are not claims that every upstream main revision is unchanged. Molecular preparation/identity belongs to MolSysMT; binding/pose providers belong to BindingMT; PeptideMT owns peptide questions and interpretation.
+
+This catalogue update includes no installation, model/embedding/weight acquisition or loading, predictions, training, calibration, GPU use or benchmark execution. Searchable-database design and additional predictor implementation are deferred to later investigator discussion.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/9#discussioncomment-19534961
+discussion comment · Title absent from capture
+Captured author: LMMV
+Created: 2026-11-11T04:56:17Z
+Updated: unknown
+
+## Target-directed and peptide-binder candidate intake — 2026-11-10
+
+The investigator-requested review adds the two named candidate lists as individual **Models and Tools** records. This is discovery and scientific/provider review, not adoption or execution qualification.
+
+### General backbone, inverse-folding and complex/binder tools
+
+- [RFdiffusion](https://github.com/uibcdf/peptidemt/discussions/39)
+- [BindCraft](https://github.com/uibcdf/peptidemt/discussions/40)
+- [ProteinMPNN](https://github.com/uibcdf/peptidemt/discussions/41)
+- [AlphaFold2 / Multimer](https://github.com/uibcdf/peptidemt/discussions/42)
+- [BoltzGen](https://github.com/uibcdf/peptidemt/discussions/43)
+- [RFdiffusion2](https://github.com/uibcdf/peptidemt/discussions/44)
+- [RFdiffusion3](https://github.com/uibcdf/peptidemt/discussions/45)
+- [AlphaProteo](https://github.com/uibcdf/peptidemt/discussions/46)
+- [BoltzDesign1](https://github.com/uibcdf/peptidemt/discussions/47)
+- [Chroma](https://github.com/uibcdf/peptidemt/discussions/48)
+- [RFantibody](https://github.com/uibcdf/peptidemt/discussions/49)
+- [DiffAb](https://github.com/uibcdf/peptidemt/discussions/50)
+
+### Peptide-specialist candidates
+
+- [PepMLM](https://github.com/uibcdf/peptidemt/discussions/51)
+- [PepPrCLIP](https://github.com/uibcdf/peptidemt/discussions/52)
+- [EvoBind2](https://github.com/uibcdf/peptidemt/discussions/53)
+- [DiffPepBuilder](https://github.com/uibcdf/peptidemt/discussions/54)
+- [RFpeptides](https://github.com/uibcdf/peptidemt/discussions/55)
+- [PepGLAD](https://github.com/uibcdf/peptidemt/discussions/56)
+- [PepFlow (Li et al., ICML 2024)](https://github.com/uibcdf/peptidemt/discussions/57)
+- [BOND-PEP](https://github.com/uibcdf/peptidemt/discussions/58)
+- [PepTune](https://github.com/uibcdf/peptidemt/discussions/59)
+
+**Reading the roles:** backbone generation, inverse folding, fixed-sequence complex prediction, sequence-only generation, macrocycles and antibody design answer different questions. Existing role labels describe source-supported operations; no new family/category vocabulary is introduced. Internal scores and cofolding confidence are not experimental affinity.
+
+**Priorities for review:** fixed-sequence pose receiving remains separate from generation. BindCraft/EvoBind2 provide relevant short-peptide experimental context; PepMLM-650M is a practical sequence-only candidate; PepGLAD or DiffPepBuilder provides a structural specialist. RFpeptides macrocycles, PepTune chemistry/multiobjective search, antibody modalities and access-dependent tools retain their specific gates.
+
+**Stewardship:** use the existing [catalogue](https://github.com/uibcdf/peptidemt/blob/359b778293a6dfcc9ef3f8f8e85a5ee038f63d0e/devguide/tools_catalog.md) and [scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Maintained working records: `devguide/binder_model_shortlist_2026_11_10.md` and `devguide/peptide_specialist_shortlist_2026_11_10.md` (local; source publication pending). Cards are self-contained and link primary public sources. No host inventory, private native receipts, model/data attachments or private scientific outputs accompany this intake.
+
+Molecular preparation/maps belong to MolSysMT; docking/complex-prediction providers to DockingMT; peptide scientific intent, orchestration, selection and interpretation to PeptideMT. This intake authorizes no installation, weight acquisition, new chemistry, model/GPU execution or scientific acceptance.
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/17#discussioncomment-19381855
+discussion comment · Title absent from capture
+Captured author: LMMV
+Created: 2026-11-03T19:24:40Z
+Updated: unknown
+
+## Follow-up source review — 2026-11-03
+
+OmegAMP was already catalogued here; this update preserves the same resource identity. Current main still resolves to [`20b691b5b6f74ef86bc83f34d5610e30cd456c96`](https://github.com/szczurek-lab/OmegAMP/tree/20b691b5b6f74ef86bc83f34d5610e30cd456c96), the commit inspected in the initial survey.
+
+The [native inference guide](https://github.com/szczurek-lab/OmegAMP/blob/20b691b5b6f74ef86bc83f34d5610e30cd456c96/README-Inference.md) documents de novo, analogue, motif and combined generation, with length/charge/Eisenberg hydrophobicity controls, plus a separate prediction CLI. These are complementary options to HydrAMP/PLUM, not a measured ranking or proof of a qualified provider. The unconditional label still fixes AMP membership; property control is not arbitrary protein-target conditioning.
+
+The [manifest](https://github.com/szczurek-lab/OmegAMP/blob/20b691b5b6f74ef86bc83f34d5610e30cd456c96/pyproject.toml) declares Python >=3.11 (README recommends 3.11), PyTorch/Lightning and exact scikit-learn 1.7 / XGBoost 2.0.3. `torch ~= 2.2` is a compatibility range, not an exact 2.2 pin. No Python 3.14 dependency closure or CPU/RAM qualification has been performed.
+
+The [loader](https://github.com/szczurek-lab/OmegAMP/blob/20b691b5b6f74ef86bc83f34d5610e30cd456c96/project/config.py) prepares a data module and training-stage setup before loading the model. The [sampling entry point](https://github.com/szczurek-lab/OmegAMP/blob/20b691b5b6f74ef86bc83f34d5610e30cd456c96/project/scripts/inference/generate_samples.py) contains a hardcoded 1,000-step schedule and defaults to an unspecified seed. Output count alone is not a bounded neural-call budget, and a seed parameter is not tested reproducibility. FASTA-driven modes follow file entry counts rather than the requested sample count.
+
+MIT code is verified; the README's Drive checkpoint/embedding bytes and asset-specific permissions remain unverified. No weights/data acquisition, installation or model execution occurred. The cited TMLR/OpenReview paper could not be independently read here because of browser verification; no biological success claim is imported.
+
+Future qualification should pin assets/terms, actual initialization/preprocessing, chemistry/property meanings, output/provenance contracts and an explicit host/call envelope. The new [challenge watchlist in #12](https://github.com/uibcdf/peptidemt/discussions/12) provides a separate place to consider future evaluation opportunities; it does not commission OmegAMP integration or replace current HydrAMP qualification.
+
+Maintained local review: `devguide/omegamp_review.md`, with the shared source-intake receipt. These records remain in the working tree; this update provides self-contained public evidence links. Existing `family:amp` / `role:generation` classification is retained. No scientific acceptance or participation commitment follows.
+
+
+================================================================
+https://github.com/uibcdf/peptidemt/discussions/27#discussioncomment-19645461
+discussion comment · Title absent from capture
+Captured author: unknown
+Created: unknown
+Updated: unknown
+
+<!-- peptidemt-catalogue-2026-11-15:cppsite -->
+
+## Catalogue review — 2026-11-15
+
+**Resource and question.** Literature-derived CPP observations with source, chemistry, cell/cargo and uptake context. Received CPPsite3 CSV: 6,788 records and 4,285 distinct literal sequence strings, not that many independently tested chemical entities.
+
+**Availability, terms and runtime.** Pinned CSV bytes/counts received; repository and Zenodo metadata declare MIT. Archived ZIP and live API operation are unreceived. Earlier releases are ancestry, not new independent cohorts.
+
+**Evidence and limitations.** No curated binary non-CPP field is present in the received CSV. Preserve repeated chemistry/conditions; low uptake is not universal non-CPP. The old CellPPD subset called CPPsite3 is a different high/low-uptake task. Home-page and frozen-file counts differ; counts above identify the frozen file.
+
+**Data semantics.** Record counts, literal sequences, complete chemical entities and experiments are different units. Preserve source accessions/version, termini/chirality/modifications and assay context. Missing annotation, other-function peptides, random background and low-uptake CPP are not interchangeable experimental negatives.
+
+**Related tools to inspect.** PerseuCPP, CellPPD, PractiCPP. Exact use/splits are method-specific; reuse is not independent evidence. Reciprocal resource links are added after native publication readback.
+
+**Primary sources.** [Database](https://webs.iiitd.edu.in/raghava/cppsite3/) · [Pinned CPPsite3 CSV](https://github.com/raghavagps/CPPsite3/blob/f6cccf8b316720c43fbcbeee172c3db8fc512b35/cppsite3_main1.csv) · [Earlier CPPsite2 paper](https://doi.org/10.1093/nar/gkv1266) · [CPPsite3 paper](https://doi.org/10.1016/j.drudis.2025.104421) · [Versioned deposit](https://doi.org/10.5281/zenodo.20065423)
+
+**Disposition.** Documentary catalogue record. Source-backed candidate/reference or explicitly incomplete lead; runtime, data and scientific acceptance remain distinct.
+
+**Stewardship.** From [PeptideMT](https://github.com/uibcdf/peptidemt), under [scientific preparation #33](https://github.com/uibcdf/peptidemt/issues/33). Existing Discussion history remains intact; dated frozen observations are not claims that every upstream main revision is unchanged. Molecular preparation/identity belongs to MolSysMT; binding/pose providers belong to BindingMT; PeptideMT owns peptide questions and interpretation.
+
+This catalogue update includes no installation, model/embedding/weight acquisition or loading, predictions, training, calibration, GPU use or benchmark execution. Searchable-database design and additional predictor implementation are deferred to later investigator discussion.
+

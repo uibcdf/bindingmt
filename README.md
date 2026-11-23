@@ -20,3 +20,5 @@ publication receipts named in the manifest. Coverage of later edits and replies
 is incomplete. For example, a publication receipt records the later walkthrough
 comments 6900940070 and 6900940898 in #111 and #112. Their bodies are unavailable
 in that receipt.
+
+[Additional recovered texts](additional/README.md) are available by original repository and URL.

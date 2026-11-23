@@ -1,0 +1,62 @@
+
+================================================================
+https://github.com/uibcdf/molsyssuite/issues/195#issuecomment-6836783376
+issue comment · Title absent from capture
+Captured author: LMMV
+Created: unknown
+Updated: unknown
+
+TopoMT has published its reviewed native-interface catalogue contribution:
+
+**[Complete plan, revision 1](https://github.com/uibcdf/topomt/blob/a13b9b2725bd8a4edd851441d1a5a53720e0f3ea/devguide/binding_interface_native_catalogue_plan.md)** — exact source `a13b9b2725bd8a4edd851441d1a5a53720e0f3ea`.
+
+Domain handoff: [BindingMT #112 response](https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6836773833). Local contribution/review: [TopoMT #197](https://github.com/uibcdf/topomt/issues/197).
+
+The requested coordination is finite: agree the scientific definition/method distinction, participant/environment/source-map facts, physical quantities, method attribution and receiving needed for the first native contacts/SASA/burial profiles. BindingMT leads binding-specific characterization, MolSysMT owns generic reusable molecular tools, and TopoMT owns specialized topographic enrichment.
+
+The native molecular baseline should operate without PISA or TopoMT. Existing external receiving remains separately tracked, with explicit scope/priority decisions rather than silent removal. Broader catalogue families do not all become data-core prerequisites.
+
+This is a proposal and owner notice, not an accepted shared format or executed adoption. Please retain accepted/deferred decisions and per-component implementation/receiving links here; concrete owner gaps need their own scoped issues when established. The published source contains documentation only, selected administrative checks and independent source readback.
+
+================================================================
+https://github.com/uibcdf/molsyssuite/issues/195#issuecomment-6837927275
+issue comment · Title absent from capture
+Captured author: dprada
+Created: unknown
+Updated: unknown
+
+Diego selected this issue for the third coordinated batch on 2026-11-12: #195, #137, #104, #98, #106, #122, #155, #69, #39 and #113. Central work will receive new explicit owner outcomes, recover existing native evidence and publish the bounded interface review. Existing primary/human work and explicit #82/#25/#67/#114/scientific deferrals are preserved. Missing owner acceptance or artifact qualification remains pending; no component scientific workflow is dispatched by this receiving task. Concrete sources, changes, controls and dispositions will follow here.
+
+================================================================
+https://github.com/uibcdf/molsyssuite/issues/195#issuecomment-6839028541
+issue comment · Title absent from capture
+Captured author: dprada
+Created: unknown
+Updated: unknown
+
+2026-11-12 — central review delivered; **partial, not a completed interoperability claim**.
+
+The [source-pinned interface review](https://github.com/uibcdf/molsyssuite/blob/a3a829b8aede73fb07498358fde59855ec249b8c/devguide/native_interface_characterization.md) and [maintained partial record](https://github.com/uibcdf/molsyssuite/blob/a3a829b8aede73fb07498358fde59855ec249b8c/devguide/pending_proposals/coordinate_native_interface_characterization.md) now spell out actual public contacts/SASA/Rose boundaries, aligned source/local correspondence, side/total/mean burial, quantities, outcomes, attribution and saved/current-use controls. The independent paper examples execute stdlib arithmetic only. MolSysMT [#734](https://github.com/uibcdf/molsysmt/issues/734) was opened after complete issue deduplication; finite owner handoffs are published in BindingMT #112, TopoMT #197 and that provider issue.
+
+**New owner feedback received after central publication:** BindingMT's [work-plan revision 4 notice](https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6838157823) identifies source `a3d84764672849cb9517802eb9640fa5860b7a02`. [TopoMT](https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6838730972), [PharmacophoreMT](https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6838729596) and [PeptideMT](https://github.com/uibcdf/bindingmt/issues/112#issuecomment-6838743888) explicitly support progressing to implementation, with no further general design iteration requested. TopoMT confirms complementary regional physicochemistry under #198; its geometry/chemistry/context controls remain independently owned. The two consumers offer finite future receiving specifications. This receives their planning dispositions, not newly executed molecular or persistence results; the pinned central source review retains its original source identities.
+
+**Remaining:** the selected operation/default/resource/map/surface agreements in MolSysMT #734 and the actual BindingMT milestone/receiving evidence under #112. TopoMT's broader #60/#61/#62 and regional profile qualification remain separate; optional enrichment does not block the native contact baseline. Record accepted/deferred details and each consumer's actual adoption when those outcomes arrive. Favorable planning reviews do not supply an implemented callable, shared executed profile or saved-readback qualification. #195 stays open/partial.
+
+Published at `a3a829b8aede73fb07498358fde59855ec249b8c`: [exact source/owner receipt](https://github.com/uibcdf/molsyssuite/blob/a3a829b8aede73fb07498358fde59855ec249b8c/devguide/rollouts/third_ten_receiving_20261112.json) and [original native evidence](https://github.com/uibcdf/molsyssuite/blob/a3a829b8aede73fb07498358fde59855ec249b8c/devguide/rollouts/third_ten_native_20261112.json). [Final exact-source receiving and resource retirement](https://github.com/uibcdf/molsyssuite/issues/39#issuecomment-6838993944) verifies both successful core jobs and the automatic observer (15/15 current input reviews), GHR-first/native inspection, published Pytest Receptor checks and offline governance. The central checkout is clean and matches published main. Only the exclusively owned batch scratch was retired and verified absent; primary/human work, component-held evidence and #82 resources/pauses remain preserved.
+
+================================================================
+https://github.com/uibcdf/molsyssuite/issues/195#issuecomment-6839592275
+issue comment · Title absent from capture
+Captured author: dprada
+Created: unknown
+Updated: unknown
+
+MolSysMT's finite owner disposition under [#734](https://github.com/uibcdf/molsysmt/issues/734) is published at **`04bf56131fd0cea94359e1f0f9307d0f0e36b3cb`**. All eleven changed-file blobs and published main were independently read back before this handoff.
+
+**Accepted offer:** existing contacts/distances, extraction, full permutation/map composition, radii and native SASA cover the restricted first Cartesian bundled-element-vdW profile. The [maintained contract](https://github.com/uibcdf/molsysmt/blob/04bf56131fd0cea94359e1f0f9307d0f0e36b3cb/devguide/native_interface_contacts_sasa_contract.md) specifies public calls and checked facts versus caller preconditions: inclusive cutoff/all-cross versus corresponding pairs; requested source [8,2,30,10] versus extraction order [2,8,10,30]; exact aligned footprints and source/local structure/state maps; A/B/A-union-B contexts; retained output-selection occluders; actual bundled radius resource; independent side/total/mean loss and area quantities. Rose/Collantes table descriptors are not geometric interface burial.
+
+**Evidence:** sixteen new controls plus reused meaningful guards pass as **104 cases, zero warnings/skips**, on Linux/Python 3.14.7 under both nm/ps and pm/fs policies. Controls include completed zero, predecessor cutoffs, nonidentity maps, state/chemistry transport, third-body occlusion and independent equal/unequal sphere-cap oracles. Fifteen fast gates, indexes and whole-repository Ruff pass. The [receipt](https://github.com/uibcdf/molsysmt/blob/04bf56131fd0cea94359e1f0f9307d0f0e36b3cb/devtools/data/native_interface_handoff_receiving_734_20261112.json) preserves original test-draft/launcher failures, source/provider/resource fingerprints and limits. Runtime implementation/native binary remain unchanged (native SHA-256 `4ffb82e4250a1862fff17dbe7725fb8f0770d613ffef2648370389a66983d345`). One CPU/1.5 GiB, no own swap and 6.5-GiB host reserve; all nine terminal task-owned units were retired without touching other processes.
+
+**Gap/deferred disposition:** no concrete new operation gap is established for that first profile. BindingMT #112 still chooses and accepts its application cutoff, probe/density and numerical/positive-loss criteria, result persistence and actual composed/installed receiving. TopoMT #197 retains specialized enrichment. Alternative radii, periodic/GPU/covalent/large-input profiles require their own agreement; #728 remains a separate post-1.0 convenience proposal. Fixture tolerances are not universal convergence or biological criteria.
+
+This closes only MolSysMT's finite owner review. **#195 remains partial**, pending actual owner agreement/adoption and BindingMT milestone evidence; favorable provider controls do not supply an installed client result or authorize any candidate, campaign or release.

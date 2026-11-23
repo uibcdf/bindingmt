@@ -1,0 +1,184 @@
+
+================================================================
+https://github.com/uibcdf/molsysmt/issues/556
+issue · CIF to native conversion drops per-site occupancy from the primary structure
+Captured author: LMMV
+Created: 2026-11-04T17:17:38Z
+Updated: 2026-11-05T19:02:32Z
+
+## Observed behavior
+
+During DockingMT source admission (uibcdf/dockingmt#33), the public CIF -> native MolSys -> occupancy route returns `None` for both 1HSG and 1STP, while the corresponding PDB route preserves occupancy arrays. No molecular reader or repair is implemented downstream.
+
+Minimal reproduction using only public MolSysMT operations:
+
+```python
+import molsysmt as msm
+
+msm.form.file_cif.download("1STP", output_filename="1STP.cif")
+source = msm.convert("1STP.cif")
+occupancy = msm.get(source, element="atom", structure_indices=0,
+                    occupancy=True, get_missing_bonds=False)
+print(occupancy)  # None in the observed route
+```
+
+The CIF native observation has 1,001 atoms/206 groups/one structure. The independently acquired PDB observation has the same counts and a returned occupancy array containing 930 values of 1.0 and 71 non-unit values (minimum 0.42). These different file representations are observations of the same entry, not a qualified one-to-one atom correspondence.
+
+Acquired 1STP CIF SHA-256: `36be77b9722ebb9f603b27bf16cbc30057f87ab9923a2d2adab0eadbdb30c30f`.
+Acquired 1STP PDB SHA-256: `6fbb3d5c324e717fe7284703426e74ea58191431720daab1b2faa0bbb6430f30`.
+
+## Source evidence and limits
+
+At [reviewed source 00abb958](https://github.com/uibcdf/molsysmt/blob/00abb958fb93649131d5ce5fe5e12e90cf4900e9/molsysmt/form/mmcif_PdbxContainers_DataContainer/to_molsysmt_MolSys.py), the converter reads atom-site occupancy and uses it to select alternate sites, but its final `structures.append(...)` does not pass occupancy. The inspected file is unchanged at fetched source `8b6e6d10ef0eb1ed9b738081e24fbadbca2a6e03`; this static comparison is not execution/qualification of that newer composition. Source inspection supports the suspected cause; the measured observation remains the earlier installed route.
+
+## Requested outcome
+
+Preserve available per-site occupancy through public CIF conversion with the native structure/atom axes and explicit missing-value behavior. Review canonical-site reduction, selected/repeated structure axes and alternate-location arrays together; do not attach an unfiltered raw occupancy vector to a reduced atom axis. Add independent public reader regression controls with non-unit, missing and alternate-site occupancies. Preserve source identity/coordinates and distinguish this metadata from chemical readiness.
+
+This is provider-owned molecular reading/metadata preservation. DockingMT will keep this field unassessed on the affected CIF route; it will not parse atom_site itself or copy arrays positionally from PDB to CIF. API/source correction, published delivery and downstream receiving remain separate. This report does not request an additional docking/plausibility feature or set release priority.
+
+================================================================
+https://github.com/uibcdf/molsysmt/issues/557
+issue · Provide a public CCD component-to-chemical-template route with retained atom identity
+Captured author: LMMV
+Created: 2026-11-04T17:41:47Z
+Updated: 2026-11-06T18:33:50Z
+
+## Consumer need and inspected boundary
+
+DockingMT's two-candidate source admission needs reusable, explicit chemical templates for MK1 in 1HSG and BTN in 1STP, without downstream CIF parsing or direct RDKit chemistry. Consumer owners: uibcdf/dockingmt#33 and #49. [Published source-inspection evidence](https://github.com/uibcdf/dockingmt/blob/d2079282e3fda0783f7c9e7aa4101111c94f8964/devguide/validation/scientific_panel_admission_2026-11-04.md).
+
+Public MolSysMT operations observe 45/16 non-H ligand atoms and 49/17 incident bonds. Existing entry-CIF conversion supplies bond orders but not complete formal-charge, atom-stereo, aromatic/H declarations or a complete-state claim. RCSB CCD summaries contain explicit reference chemistry/descriptors for [MK1](https://www.rcsb.org/ligand/MK1) and [BTN](https://www.rcsb.org/ligand/BTN); both are neutral reference components, which does not establish their bound protonation.
+
+Existing `physchem.assess_chemical_template/apply_chemical_template` and `get_peptide_chemical_template` already own application and peptide construction. The inspected exported routes and `form` inventory at source `00abb958fb93649131d5ce5fe5e12e90cf4900e9` and fetched `8b6e6d10ef0eb1ed9b738081e24fbadbca2a6e03` do not establish a public CCD component-to-template contract. The provider's EST fixture curation script explicitly describes itself as case-specific, not a generic CCD parser or production matcher. `chemical_states.get_atom_correspondences` intentionally requires complete declared chemical context; it cannot simply fill the missing source chemistry to obtain its own prerequisites.
+
+This is a capability/contract request, not a numerical defect or a request to reinterpret existing entry-reader outputs. Please identify an existing supported composition if one already covers it.
+
+## Requested reusable outcome
+
+- Accept caller-supplied exact CCD/component bytes or an explicitly selected supported acquisition route. Retain component ID, source revision/acquisition identity, hashes, attribution and exact source atom/bond axes/names. Do not require downloading the whole CCD.
+- Construct a coordinate-free template with declared elements, charges, bond orders/aromatic representation, H inventory and stereo under a named policy. Do not substitute CCD ideal/model coordinates for the observed pose or run minimization/conformer generation.
+- Expose applicability, conflicts and unsupported/missing values. Review CCD atom stereo versus named canonical descriptors explicitly: the provider's existing EST control already records a disagreement. No universal copying of labels or silently filling every unassigned atom as achiral/unspecified.
+- Preserve source atom identity so explicit template application can use a validated exhaustive map to the observed component. If a new reusable correspondence composition is needed for incomplete observed chemistry, own it here with clear ambiguity/refusal semantics. Do not infer a unique chemical map from equal counts, raw array position or element-only proximity.
+- Keep the chosen CCD reference state separate from caller-requested protonation/tautomer changes. No default experimental pH, state prediction, hidden neutralization, H placement or repair. Reuse the existing template assessment/application and graph/CIP tools.
+- Qualify full-H and heavy-only use, non-unit formal-charge policy where applicable, atom-name/axis permutations, symmetric or ambiguous maps, missing/duplicate sites, stereo conflicts, partial inputs, units and source immutability. MK1/BTN are concrete consumer controls, not the whole supported chemistry claim.
+
+## Ownership and scheduling
+
+This general reading/chemical-characterization capability belongs in MolSysMT and can be reused by DockingMT, PharmacophoreMT and other consumers. DockingMT will retain the pending template boundary instead of implementing a CCD parser, chemistry transfer loop or generic matcher. Owner chooses API, methods, priority and delivery; this proposal adds no initial-1.0 gate or implementation commitment.
+
+Related but distinct: #298 explicit template application, #304 PDB connectivity policy, #310 complete-context correspondence, #368 legacy database-generator imports, #555 read-only plausibility and #556 occupancy preservation. No provider source, pin or environment is modified by this report.
+
+================================================================
+https://github.com/uibcdf/molsysmt/issues/558
+issue · Expose native terminal-completion atom maps and operation-scoped generation evidence
+Captured author: LMMV
+Created: 2026-11-04T17:53:35Z
+Updated: 2026-11-04T17:56:52Z
+
+## Observed consumer need
+
+DockingMT needs provider-owned atom correspondence and generation evidence before using terminal completion in a reproducible preparation workflow. Consumer ownership: uibcdf/dockingmt#33/#49; [environment and OXT prerequisite](https://github.com/uibcdf/dockingmt/blob/78eef90c781f3eea7e7951a35b275dcdb91baf49/devguide/validation/scientific_panel_environment_2026-11-04.md).
+
+A bounded public-API control reads the frozen 1HSG PDB with `get_missing_bonds=False`, extracts amino-acid groups and calls native terminal completion once. The control output is deliberately **not an admitted docking receptor**; it selects no experimental protonation, ligand template or docking result.
+
+```python
+import molsysmt as msm
+source = msm.convert('1HSG.pdb', get_missing_bonds=False)
+protein = msm.extract(source, selection='group_type=="amino acid"')
+completed = msm.build.add_missing_terminal_cappings(
+    protein, N_terminal=None, C_terminal=None, pH=7.4,
+    keep_ids=True, engine='MolSysMT')
+print(msm.get(protein, n_atoms=True))    # 1514
+print(msm.get(completed, n_atoms=True))  # 1516
+print(msm.get(completed, selection='atom_name=="OXT"', atom_index=True))
+# [757, 1515]
+```
+
+The numerical pH is an explicit tool parameter, not a claim about the experiment. No H atoms were generated in this observed heavy-only input. Missing terminal reports identify groups 98/197 before and are empty after. Source and protein-input snapshots remain unchanged. The returned system has two new OXT atoms and two stored bonds; complete protein chemistry remains unassigned.
+
+## Missing public reconstruction evidence
+
+- The public result is a `molsysmt.MolSys`, without a completion report/map.
+- Old atom-ID prefix order changes: additions are placed in group order, so downstream positional identity is unsafe. Source inspection shows an internal `old_to_new` map during native atom expansion.
+- Public preparation history before/after contains only the earlier PDB connectivity operation; no new terminal-completion envelope is added. That older operation-scoped record is valid history and must not be rewritten as if produced by completion.
+- `StructuralAttributeDropWarning` reports dropped `b_factor` and `occupancy`. A reusable report should retain the actual attribute policy/loss disposition, not fabricate values for new atoms.
+
+Inspected source context: `00abb958fb93649131d5ce5fe5e12e90cf4900e9`. The relevant native placer/completion files are unchanged at separately fetched `5f3af9374f2bf4ce9c3598450e22d43ca14509ae`; newer complete-runtime qualification is not claimed. Acquired original PDB SHA-256: `d430675c358060808ef614002cfdcfcfa824714d89f1240adf5749d2ba60fed2`.
+
+## Requested contract, subject to owner review
+
+Please identify an existing supported route or expose detached native reconstruction evidence, initially for terminal completion and the actual substeps it invokes:
+
+1. Preserve the current public return behavior; an optional report/result route can supply the completed system plus exact old/new source-index map, generated-atom indices, parent bonds and per-step map composition. Do not require consumer matching by IDs/names/coordinates.
+2. Record actual generated coordinates' method/template provenance, units, selected state/structures, operation parameters, preserved source identity, attribute losses and explicitly unassessed chemistry/geometry. Geometry generation is not chemical-state assignment.
+3. Append a new operation-scoped preparation-history record without rewriting earlier records. Use existing map/history and `add_terminal_atoms` report conventions where applicable.
+4. Qualify multichain insertions/reordering, zero-addition, multiple substeps, selections/frames, preserved observed geometry through the returned map, missing/unsupported fields, warnings/failure and source immutability. Do not infer scientific plausibility merely from terminal completeness.
+
+This requests reusable molecular-reconstruction provenance, not a new docking validator or an assertion that the observed OXT geometry is wrong. Related #223 concerns lossy export maps, #369 explicit permutations, #300 fixed-state H generation and #341 bounded repair scope. CCD templates #557 and CIF occupancy #556 stay separate. DockingMT retains its diagnostic record and will not implement a reconstruction matcher or copy the provider's private map. The owner decides priority/API/delivery; this adds no initial-1.0 release gate.
+
+================================================================
+https://github.com/uibcdf/molsysmt/issues/734
+issue · Review contacts and SASA handoff for native BindingMT interfaces
+Captured author: dprada
+Created: 2026-11-12T22:50:57Z
+Updated: 2026-11-13T00:02:31Z
+
+What — Review the finite MolSysMT contract needed by BindingMT's first native interface contacts and SASA/burial profiles, coordinated under uibcdf/molsyssuite#195. BindingMT #112 leads the characterization; TopoMT #197 supplies the published catalogue proposal.
+
+Inspected source — `ff25f120243319ca9515009b4971e24a2eb0dc22`, public `structure.get_contacts`, `physchem.get_sasa` and `physchem.get_area_buried`. The [TopoMT proposal](https://github.com/uibcdf/topomt/blob/a13b9b2725bd8a4edd851441d1a5a53720e0f3ea/devguide/binding_interface_native_catalogue_plan.md) and BindingMT [design/plan](https://github.com/uibcdf/bindingmt/blob/d69315dfebc49ddd8c2da1999955edc078fd8893/devguide/binding_interface_implementation_plan.md) are source-pinned. Complete native issue acquisition (652 issues, eight pages, PRs excluded) found no open task with this finite cross-component review scope; #624, #530 and #473 retain their separate contracts.
+
+Requested owner disposition:
+
+1. Confirm the selected public contact/distance calls for two resolved nonempty disjoint atom populations in one Cartesian structure. Record cutoff equality, all-cross-pairs versus corresponding-pairs semantics, original/local atom and structure maps, effective state/frame and the actual checked facts versus caller preconditions. The synthetic source order [8,2,30,10] must preserve source-sorted footprints [2,8]/[10,30] with aligned local maps [1,0]/[3,2].
+2. Confirm an owner-supported construction/extraction route for fixed-coordinate A, B and A-union-B SASA contexts, with exact source maps, chemistry and radius assignments. Output selection alone preserves all input occluders. The inspected native route obtains vdw radii internally; bind its actual resource/profile and identify any concrete missing operation before proposing a new helper. Rose reference `get_area_buried` is a different descriptor, not an alleged defect or geometric burial API.
+3. Identify the admitted probe/sampling/periodic/CPU and numerical acceptance boundaries, quantity output contracts and available meaningful guards. Contact and surface milestones can receive independently. Public source presence, owner source qualification and BindingMT composed/installed receiving remain separate.
+
+The central review will be published as `devguide/native_interface_characterization.md` in MolSysSuite with the actual operation distinctions and independent control expectations. Please return the bounded accepted/deferred/gap disposition, exact source and reusable existing evidence to #195. This is owner contract review; no new molecular kernel, provider floor, scientific campaign or full-suite-per-push requirement is commissioned. Broader TopoMT enrichment and BindingMT result/API/defaults remain with those owners.
+
+================================================================
+https://github.com/uibcdf/molsysmt/issues/734#issuecomment-6838238446
+issue comment · Title absent from capture
+Captured author: dprada
+Created: unknown
+Updated: unknown
+
+Central #195 review published at `af6bf75a2337d8a8bb7bf7137bb6f461098b1763`: [finite interface review](https://github.com/uibcdf/molsyssuite/blob/af6bf75a2337d8a8bb7bf7137bb6f461098b1763/devguide/native_interface_characterization.md), [source and owner-input receipt](https://github.com/uibcdf/molsyssuite/blob/af6bf75a2337d8a8bb7bf7137bb6f461098b1763/devguide/rollouts/third_ten_receiving_20261112.json).
+
+The three finite public-call/map/radius requests are now linked to the published central review. Existing qualified operations and source evidence can supply a bounded disposition; identify a concrete gap only for an actually selected operation. This requests no new scientific campaign.
+
+The review records actual source facts, explicit independent control expectations and pending acceptance separately: contact equality and pairs-input/output semantics; SASA selection versus occluder environment; actual vdW radius route; Rose table versus geometric burial; both side losses/total/mean; source-sorted footprints with aligned nonidentity local indices; quantity, outcome, attribution and saved/current-use distinctions. The paper controls are stdlib arithmetic only, not molecular receiving. Existing source/API presence and favorable design review are not relabeled as executed adoption.
+
+MolSysMT #734, BindingMT #112 and TopoMT #197 are the finite owner routes. #195 remains partial for explicit profile agreements and actual receiving. No component code, scientific dispatch, shared prefix, immutable package or guide copy is changed by this handoff.
+
+================================================================
+https://github.com/uibcdf/molsysmt/issues/734#issuecomment-6839590931
+issue comment · Title absent from capture
+Captured author: dprada
+Created: unknown
+Updated: unknown
+
+Triaged and completed on Linux / Python 3.14.7 at published source `04bf56131fd0cea94359e1f0f9307d0f0e36b3cb`.
+
+What — Existing public operations cover the restricted first Cartesian contacts and bundled-element-vdW SASA profile; no concrete new general operation is needed.
+How — The [owner contract](https://github.com/uibcdf/molsysmt/blob/04bf56131fd0cea94359e1f0f9307d0f0e36b3cb/devguide/native_interface_contacts_sasa_contract.md) fixes the calls, actual maps/radius resource, occluder behavior, units and numerical scope. Sixteen new controls plus existing meaningful guards pass as 104 source cases, without warnings or skips. Fifteen fast governance gates and whole-repository Ruff pass.
+Why — Pair-output format is distinct from corresponding-pair mode; extraction sorts retained atoms; output selection retains all SASA occluders; both side losses require independent calculation. These distinctions matter to safe consumer composition.
+Record — [Archived owner review](https://github.com/uibcdf/molsysmt/blob/04bf56131fd0cea94359e1f0f9307d0f0e36b3cb/devguide/archive/resolved_proposals/native_interface_contacts_and_sasa_owner_review.md); [exact receiving receipt](https://github.com/uibcdf/molsysmt/blob/04bf56131fd0cea94359e1f0f9307d0f0e36b3cb/devtools/data/native_interface_handoff_receiving_734_20261112.json).
+
+Accepted: the bounded existing-operation offer, including source footprints [2,8]/[10,30] aligned with local [1,0]/[3,2], structure 2 → local 0 and retained chemical-state association. Deferred to the relevant profiles/owners: application cutoff/probe/sampling defaults, convergence and positive-burial criteria, alternate radius/PBC/GPU/covalent/large profiles, result persistence and actual composed/installed receiving. The numerical examples do not prescribe scientific application defaults.
+
+The native binary is unchanged (`4ffb82e4250a1862fff17dbe7725fb8f0770d613ffef2648370389a66983d345`); the selected runtime remains the previously frozen controlled composition. This is not BindingMT or TopoMT installed acceptance, a full-source certificate, or permission for a release. Only the finite MolSysMT owner review closes; MolSysSuite #195 and client obligations remain independently owned.
+
+================================================================
+https://github.com/uibcdf/molsysmt/issues/734#issuecomment-6839593923
+issue comment · Title absent from capture
+Captured author: dprada
+Created: unknown
+Updated: unknown
+
+Decision — 04bf56131fd0cea94359e1f0f9307d0f0e36b3cb — test: receive native contacts and SASA interface handoff [skip ci]
+
+For users — Existing public operations cover the restricted Cartesian contacts and bundled-element-vdW SASA profile, with explicit maps, occluders, units and application preconditions; client qualification remains separate.
+Guard  — tests/physchem/get_sasa/test_native_interface_handoff.py
+Rules  — devguide/native_interface_contacts_sasa_contract.md
+Record — devguide/archive/resolved_proposals/native_interface_contacts_and_sasa_owner_review.md
