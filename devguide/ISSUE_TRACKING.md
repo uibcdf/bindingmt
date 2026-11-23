@@ -6,6 +6,12 @@ historical references. Cite internal work as `MolI/bindingmt#number` or use the
 full Forgejo URL. Retain `uibcdf/bindingmt#number` in existing source records.
 Numbers cited in the imported source text retain their GitHub meaning.
 
+The [recovery pilot checkpoint](checkpoints/2026-11-23_github_recovery_pilot.md)
+links the private text archive and the current decisions for BindingMT #111
+and #112. The [interim plan](github_partial_recovery_plan.md) covers further
+review and eventual reconciliation. The migration tables below retain the
+original import snapshot.
+
 [Forgejo #42](https://git.uibcdf.org/MolI/bindingmt/issues/42) owns the Site 0.5
 lineage correction. Its scope and results are in the
 [local checkpoint](checkpoints/2026-11-23_site_origin_lineage.md).

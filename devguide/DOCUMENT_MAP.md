@@ -1,5 +1,10 @@
 # Document Map
 
+The [GitHub recovery pilot](checkpoints/2026-11-23_github_recovery_pilot.md)
+gives the route to the private archive and current owner decisions. The
+[interim plan](github_partial_recovery_plan.md) covers reconciliation through
+MolI-git.
+
 ## Footprint-to-BindingSite qualification — 2026-11-23
 
 Development resumed in `MolI_dev@3.14`. The experimental footprint-to-Site

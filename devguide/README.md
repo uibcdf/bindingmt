@@ -14,6 +14,10 @@ qualifies rejection of known footprint and interface identities in Site
 revisions and annotations. Resume owner receiving when the exact input and
 its owner's disposition are available.
 
+The [GitHub recovery pilot](checkpoints/2026-11-23_github_recovery_pilot.md)
+links the verified private archive for #111 and #112 and records the current
+next decision for each owner request.
+
 ## Old checkout retired — 2026-11-20
 
 The maintainer has authorized and completed removal of `~/repos@uibcdf/bindingmt`.
