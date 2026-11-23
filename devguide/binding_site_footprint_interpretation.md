@@ -49,6 +49,11 @@ intermediate Site objects. The first criterion explicitly records exact observed
 source membership and the footprint reference. Existing public definition/evidence
 revisions retain that original footprint/interpretation while using their normal
 immediate Site parent. `copy`, save/read and JSON-key reorder preserve meaning.
+The Site ID must differ from the IDs of the original footprint and its source
+interface. Both known IDs are invalid as immediate Site revision parents or
+annotation definition references. These checks use the embedded origin and
+leave references to other records subject to the normal offline validation.
+See the [lineage regression checkpoint](checkpoints/2026-11-23_site_origin_lineage.md).
 Versions 0.1–0.4 retain their fields/readers; the real previous reader must reject
 0.5. No implicit migration or shared schema freeze occurs.
 

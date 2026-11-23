@@ -1386,6 +1386,10 @@ The [footprint-to-Site bridge](checkpoints/2026-11-23_footprint_site.md) has com
 its pending local checks, including both unit policies. The interface owner
 and consumer items below retain their separate acceptance criteria.
 
+The [Site 0.5 lineage checkpoint](checkpoints/2026-11-23_site_origin_lineage.md)
+verifies that the source interface remains a distinct record when the observed
+footprint is interpreted as a Site and the resulting Site is edited.
+
 The [copyable Site-to-interface walkthrough](../examples/site_interface/README.md)
 is delivered under [#118](archive/site_interface_walkthrough.md), using the
 existing native APIs without adding an orchestration facade. Its frozen

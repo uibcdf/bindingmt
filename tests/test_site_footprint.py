@@ -14,8 +14,14 @@ from argdigest import UnknownArgumentError
 
 import bindingmt as bmt
 from bindingmt._private.interface_records import _digest
+from bmt_test_support import footprint_site_case
 from bmt_test_support.footprint_site_case import declare, native_footprint
 from bmt_test_support.pisa_case import RECORDS, verify_records
+
+SITE_RECORDS = (
+    Path(footprint_site_case.__file__).resolve().parents[1]
+    / 'tests/data/site_footprint_compat/20261115'
+)
 
 
 def forbidden(*args, **kwargs):
@@ -328,22 +334,16 @@ def test_larger_unqualified_origin_is_refused_without_losing_it():
 def test_frozen_actual_site_records_read_with_exact_original_origin(
     label, form, units, monkeypatch, tmp_path
 ):
-    from bmt_test_support import footprint_site_case
-
-    data = (
-        Path(footprint_site_case.__file__).resolve().parents[1]
-        / 'tests/data/site_footprint_compat/20261115'
-    )
-    expected = json.loads((data / f'S-{label}.json').read_text())
+    expected = json.loads((SITE_RECORDS / f'S-{label}.json').read_text())
     with puw.context(default_form=form, default_parser='pint', standard_units=units):
         policy = puw.configure.report()
         block_execution(monkeypatch)
-        site = bmt.BindingSite.read(data / f'S-{label}.json', experimental=True)
+        site = bmt.BindingSite.read(SITE_RECORDS / f'S-{label}.json', experimental=True)
         assert site.to_dict() == expected == site.copy().to_dict()
         if label in ('native', 'mapped'):
             assert site.views[0]['payload']['source_indices'] == [2]
             assert site.footprint_origin['record'] == json.loads(
-                (data / f'F-{label}.json').read_text()
+                (SITE_RECORDS / f'F-{label}.json').read_text()
             )
         else:
             original_label = 'mixed' if label == 'revised' else label.split('-', 1)[1]
@@ -381,3 +381,73 @@ def test_revised_site_cannot_reuse_its_original_footprint_identity():
     record['content_sha256'] = _digest(record)
     with pytest.raises(bmt.exceptions.ArgumentError):
         bmt.BindingSite.from_dict(record, experimental=True)
+
+
+@pytest.mark.parametrize(
+    'site_file,interface_path',
+    [
+        ('S-native.json', SITE_RECORDS / 'I-native.json'),
+        ('S-reported-A.json', RECORDS / 'I-positive.json'),
+    ],
+)
+@pytest.mark.parametrize('ancestor_kind', ['footprint', 'interface'])
+@pytest.mark.parametrize(
+    'operation,field',
+    [
+        ('interpretation', 'record_id'),
+        ('revision', 'record_id'),
+        ('annotation', 'record_id'),
+        ('revision', 'derivation'),
+        ('annotation', 'derivation'),
+        ('annotation', 'evidence'),
+    ],
+)
+def test_site_05_rejects_known_non_site_lineage(
+    site_file, interface_path, ancestor_kind, operation, field, monkeypatch
+):
+    site = bmt.BindingSite.read(SITE_RECORDS / site_file, experimental=True)
+    reference_fields = ('record_id', 'content_sha256')
+    footprint = site.footprint_origin['record']
+    interface = json.loads(interface_path.read_text())
+    assert interface['record_id'] == footprint['parent_record_id']
+    ancestor = footprint if ancestor_kind == 'footprint' else interface
+    reference = {key: ancestor[key] for key in reference_fields}
+    if operation == 'revision':
+        site = site.with_definition(
+            claim='Revised interpretation',
+            criterion={'kind': 'caller_interpretation'},
+            reason='Reassess the same contact evidence',
+        )
+    elif operation == 'annotation':
+        site = site.with_evidence(
+            key='note',
+            source={'owner': 'caller', 'id': 'note'},
+            observation={'text': 'An independent annotation'},
+            attribution={'author': 'caller'},
+        )
+
+    block_execution(monkeypatch)
+    record = site.to_dict()
+    restored = bmt.BindingSite.from_dict(record, experimental=True)
+    assert restored.to_dict() == record
+    if field == 'record_id':
+        record['record_id'] = ancestor['record_id']
+    elif field == 'derivation':
+        record['derivation']['parents'] = [reference]
+    else:
+        record['evidence'][0]['original_claim_ref'] = {
+            **reference,
+            'definition_key': 'definition',
+        }
+    # An existing self-reference check takes precedence on the first interpretation.
+    invalid_field = (
+        'reference'
+        if record['derivation']['parents'][0]['record_id'] == record['record_id']
+        else field
+    )
+    record['content_sha256'] = _digest(record)
+    before = deepcopy(record)
+    with pytest.raises(bmt.exceptions.ArgumentError) as caught:
+        bmt.BindingSite.from_dict(record, experimental=True)
+    assert caught.value.extra['arg_name'] == invalid_field
+    assert record == before

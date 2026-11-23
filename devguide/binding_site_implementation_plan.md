@@ -708,6 +708,10 @@ in `MolI_dev@3.14`. The experimental Site 0.5 declaration preserves original
 source membership, structure scope and complete observation under an explicit
 caller interpretation. The next increment is the first ready owner case below.
 
+The [Site 0.5 lineage checkpoint](checkpoints/2026-11-23_site_origin_lineage.md)
+records validation that known footprint and interface identities cannot stand
+for the Site or its definition history.
+
 The [copyable Site-to-interface walkthrough](../examples/site_interface/README.md)
 is delivered under [#118](archive/site_interface_walkthrough.md), using the
 existing native APIs without adding an orchestration facade. Its frozen

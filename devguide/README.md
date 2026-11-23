@@ -9,6 +9,11 @@ example snippets under both policies. See the [current checkpoint](checkpoints/2
 for the current binary, isolated quantity backend and validation evidence.
 Both implementation plans retain their independent owner and adoption gates.
 
+The [Site 0.5 lineage checkpoint](checkpoints/2026-11-23_site_origin_lineage.md)
+qualifies rejection of known footprint and interface identities in Site
+revisions and annotations. Resume owner receiving when the exact input and
+its owner's disposition are available.
+
 ## Old checkout retired — 2026-11-20
 
 The maintainer has authorized and completed removal of `~/repos@uibcdf/bindingmt`.

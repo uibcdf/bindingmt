@@ -51,10 +51,11 @@ def validate_origin(record):
     footprint = ContactFootprint.from_dict(
         origin['record'], experimental=True
     ).to_dict()
+    origin_record_ids = {footprint['record_id'], footprint['parent_record_id']}
     _require(
-        record['record_id'] != footprint['record_id'],
+        record['record_id'] not in origin_record_ids,
         'record_id',
-        'The new Site must retain a distinct identity from its original footprint.',
+        'The Site must retain a distinct identity from its original footprint and interface.',
     )
     payload = footprint['footprint']
     _require(
@@ -97,6 +98,20 @@ def validate_origin(record):
             'footprint_origin',
             'The first declaration must retain its exact footprint parent and explicit original interpretation.',
         )
+    else:
+        _require(
+            derivation['parents'][0]['record_id'] not in origin_record_ids,
+            'derivation',
+            'A Site revision must retain a Site parent distinct from its footprint and interface.',
+        )
+    _require(
+        all(
+            annotation['original_claim_ref']['record_id'] not in origin_record_ids
+            for annotation in record['evidence']
+        ),
+        'evidence',
+        'An annotation must reference a Site definition distinct from its footprint and interface.',
+    )
 
 
 def interpret(footprint, *, source, claim, reason, name):
