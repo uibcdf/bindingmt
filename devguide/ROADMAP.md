@@ -1,5 +1,9 @@
 # Roadmap
 
+The [saved TopoMT Interface scope check](checkpoints/2026-11-24_topomt_interface_scope.md)
+qualifies the 0.6 reader for original declarations and question revisions.
+The next Site or Interface provider case follows its existing receiving issue.
+
 The [shared unit policy check](checkpoints/2026-11-24_unit_policy_receiving.md)
 qualifies both BindingMT and MolSysMT import orders under the shared Pint baseline
 and existing application policies. Continue Site and Interface work with Pint

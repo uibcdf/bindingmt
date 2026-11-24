@@ -1,5 +1,9 @@
 # New-machine development handoff
 
+The [saved TopoMT Interface scope check](checkpoints/2026-11-24_topomt_interface_scope.md)
+records the reproduction, source and staged tests under nm/ps and pm/fs.
+Use the existing receiving issues for the next exact provider input.
+
 The [shared unit policy check](checkpoints/2026-11-24_unit_policy_receiving.md)
 records the two import orders, exact provider sources and isolated unyt overlay
 used for the 14 passing `MolI_dev@3.14` checks. Continue with the shared Pint

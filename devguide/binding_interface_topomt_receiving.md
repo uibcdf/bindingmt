@@ -59,6 +59,11 @@ are caller declarations, separately retained from the finding's original two
 participants. Unsupported stronger assurance remains explicit. Retained hashes
 identify content and do not authenticate a source or a finding.
 
+The reader verifies that the displayed participants, group order and contexts
+agree with the BindingMT declaration stored at intake. A revision can change
+the question and keeps that scope. The [saved scope check](checkpoints/2026-11-24_topomt_interface_scope.md)
+covers all four retained outcomes and reports inconsistent scope during read.
+
 ## T1 selected continuation
 
 Implement the plan's exact `other-bonds`/`h-bonds` endpoint union, both participant

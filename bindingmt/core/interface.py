@@ -406,13 +406,21 @@ def _validate(record):
     for name, analysis in record['analyses'].items():
         _require(_text(name), 'analyses', 'Use nonempty local analysis names.')
         _analysis(analysis, record['format_version'])
-        if analysis['authority'] in ('bindingmt_calculated', 'molsysmt_native'):
+        if analysis['authority'] in (
+            'bindingmt_calculated',
+            'molsysmt_native',
+            'topomt_preserved',
+        ):
             original = analysis['original_claim']
             for field in ('participants', 'grouping', 'contexts'):
+                # JSON comparison preserves number/boolean types and array order.
+                displayed = json_copy(record[field], field)
+                recorded = json_copy(original[field], field)
                 _require(
-                    record[field] == original[field],
+                    json.dumps(displayed, sort_keys=True)
+                    == json.dumps(recorded, sort_keys=True),
                     field,
-                    'Preserve the original molecular scope of the native interface evidence.',
+                    'Preserve the participants, grouping and contexts recorded with the analysis.',
                 )
     native_count = sum(
         a['authority'] == 'bindingmt_calculated' for a in record['analyses'].values()

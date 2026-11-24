@@ -1390,6 +1390,11 @@ The [native scope checkpoint](checkpoints/2026-11-23_native_interface_scope.md)
 qualifies saved contact, burial and ionic records against contradictory displayed
 participants, group order and contexts.
 
+The [TopoMT scope checkpoint](checkpoints/2026-11-24_topomt_interface_scope.md)
+covers the same three fields in saved 0.6 declarations, including question
+revisions and all four retained outcomes. The recorded finding and its live
+correspondence checks retain their separate contracts.
+
 The [shared unit policy check](checkpoints/2026-11-24_unit_policy_receiving.md)
 qualifies BindingMT and MolSysMT bootstrap in both import orders. Continue H0/H1
 with the shared Pint baseline while PyUnitWizard #85 owns the pending unyt

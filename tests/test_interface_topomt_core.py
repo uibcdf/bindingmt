@@ -165,6 +165,48 @@ def test_reversed_or_sorted_json_keeps_meaningful_order_and_original_digests(
             ]
 
 
+@pytest.mark.parametrize('name', [name for name in FILES if name.startswith('I-')])
+@pytest.mark.parametrize('field', ['participants', 'grouping', 'contexts'])
+@pytest.mark.parametrize('revised', [False, True], ids=['initial', 'revised'])
+def test_saved_topomt_scope_matches_original_claim(name, field, revised, tmp_path):
+    interface = read(name)
+    original_analyses = interface.analyses
+    if revised:
+        interface = interface.revise(
+            question={'kind': 'association', 'description': 'Refine the question'},
+            reason='Keep the original observation and its scope',
+        )
+    valid = interface.to_dict()
+    assert interface.analyses == original_analyses
+    assert bmt.BindingInterface.from_dict(valid, experimental=True).to_dict() == valid
+
+    altered = interface.to_dict()
+    if field == 'participants':
+        altered[field]['A']['source_id'] = 'different-source'
+    elif field == 'grouping':
+        altered[field].reverse()
+    else:
+        altered[field]['different-context'] = {'source_id': 'different-source'}
+    altered['content_sha256'] = _digest(altered)
+    path = tmp_path / name
+    path.write_text(json.dumps(altered))
+
+    with pytest.raises(bmt.exceptions.ArgumentError) as caught:
+        read(name, path)
+    assert caught.value.extra['arg_name'] == field
+
+
+@pytest.mark.parametrize('replacement', [False, 0.0], ids=['boolean', 'float'])
+def test_saved_topomt_scope_preserves_exact_index_type(replacement):
+    altered = read('I-positive.json').to_dict()
+    altered['participants']['A']['source_atom_indices'][0] = replacement
+    altered['content_sha256'] = _digest(altered)
+
+    with pytest.raises(bmt.exceptions.ArgumentError) as caught:
+        bmt.BindingInterface.from_dict(altered, experimental=True)
+    assert caught.value.extra['arg_name'] == 'participants'
+
+
 @pytest.mark.parametrize(
     'mutation',
     [
