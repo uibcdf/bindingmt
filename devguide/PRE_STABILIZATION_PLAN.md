@@ -1,5 +1,10 @@
 # Core and Extended delivery before stabilization
 
+The [shared unit policy check](checkpoints/2026-11-24_unit_policy_receiving.md)
+covers the shared Pint baseline and preservation of an active pm/fs policy
+across both import orders. The unyt ionic construction control stays with
+PyUnitWizard #85.
+
 ## Footprint-to-BindingSite qualification — 2026-11-23
 
 Development resumed in `MolI_dev@3.14`. The experimental footprint-to-Site

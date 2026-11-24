@@ -1390,6 +1390,11 @@ The [native scope checkpoint](checkpoints/2026-11-23_native_interface_scope.md)
 qualifies saved contact, burial and ionic records against contradictory displayed
 participants, group order and contexts.
 
+The [shared unit policy check](checkpoints/2026-11-24_unit_policy_receiving.md)
+qualifies BindingMT and MolSysMT bootstrap in both import orders. Continue H0/H1
+with the shared Pint baseline while PyUnitWizard #85 owns the pending unyt
+elementary-charge construction control.
+
 The [footprint-to-Site bridge](checkpoints/2026-11-23_footprint_site.md) has completed
 its pending local checks, including both unit policies. The interface owner
 and consumer items below retain their separate acceptance criteria.

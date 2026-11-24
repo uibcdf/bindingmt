@@ -1,5 +1,10 @@
 # New-machine development handoff
 
+The [shared unit policy check](checkpoints/2026-11-24_unit_policy_receiving.md)
+records the two import orders, exact provider sources and isolated unyt overlay
+used for the 14 passing `MolI_dev@3.14` checks. Continue with the shared Pint
+default and rerun ionic construction on a supported PyUnitWizard #85 fix.
+
 ## Footprint-to-BindingSite qualification — 2026-11-23
 
 Development resumed in `MolI_dev@3.14`. The experimental footprint-to-Site

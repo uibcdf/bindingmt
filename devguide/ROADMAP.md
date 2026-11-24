@@ -1,5 +1,10 @@
 # Roadmap
 
+The [shared unit policy check](checkpoints/2026-11-24_unit_policy_receiving.md)
+qualifies both BindingMT and MolSysMT import orders under the shared Pint baseline
+and existing application policies. Continue Site and Interface work with Pint
+as the default. PyUnitWizard #85 tracks unyt elementary-charge construction.
+
 ## Footprint-to-BindingSite qualification — 2026-11-23
 
 Development resumed in `MolI_dev@3.14`. The experimental footprint-to-Site

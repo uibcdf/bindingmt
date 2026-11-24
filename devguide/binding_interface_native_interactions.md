@@ -228,6 +228,10 @@ is not installed/public/platform, broad chemistry or the held full scientific su
 
 ## Next owner actions
 
+Continue the delivered native profile with the suite's ordinary Pint baseline.
+The [shared unit policy check](checkpoints/2026-11-24_unit_policy_receiving.md)
+qualifies bootstrap and distance conversion with an active unyt policy.
+
 Receive a supported correction through
 [PyUnitWizard Forgejo #85](https://git.uibcdf.org/MolI/pyunitwizard/issues/85#issuecomment-11063),
 which carries the isolated reproduction of historical #156. Then rerun the strict unyt
