@@ -1,5 +1,10 @@
 # Roadmap
 
+The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
+delivers the exact #73 adapter, historical readback and native enclosure.
+The final prepared payload and remaining independent owner profiles retain
+their respective receiving steps.
+
 The [viewer panel shutdown checkpoint](checkpoints/2026-11-24_viewer_panel_shutdown.md)
 delivers the Python lifecycle correction for mounted saved-result panels. The
 deferred browser observations remain in the saved-result explorer work.

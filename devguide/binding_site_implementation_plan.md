@@ -482,10 +482,11 @@ needs no TopoMT or original engine. Unsupported
 geometry/map operations remain explicit; the first adapter is not a plugin
 framework, new topographic engine or mandatory reverse dependency.
 
-The [exact Pocketeer source/bundle candidate](binding_site_topomt_receiving.md)
-now has public-reader readiness under both unit policies. This is not adapter
-receiving or owner admission; obtain [TopoMT #199](https://github.com/uibcdf/topomt/issues/199)'s
-finite dispositions before implementing the adapter.
+The [exact Pocketeer source/bundle case](binding_site_topomt_receiving.md)
+has the four owner dispositions in [TopoMT #73](https://git.uibcdf.org/MolI/topomt/issues/73)
+and public adapter and enclosure evidence under both unit policies. The
+[consumer checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
+records the delivered T0 and native source portion of T1.
 
 **T0 exit:** an admitted public record is imported, inspected and saved/read
 without owner-output mutation or new engine credit; center-only/unavailable-map
@@ -746,7 +747,7 @@ retain their historical populations, sources and original next actions.
 | M1 / B1-B2 | Static membership, criterion and sphere/box declarations; fixed selection snapshots; inspection, immutable interpretation and experimental 0.1-0.4 persistence. | Keep broader multi-view/ensemble operations separate from the admitted static core. |
 | C1 | [Native region projection](binding_site_region.md), [selection capture](binding_site_selection.md), original/local maps and MolSysMT #746/#750/#756 receiving. | Use the delivered public methods for each admitted profile; richer addressed and chemical/finding guarantees need their own facts. |
 | C2 / M2 | [Member enclosures](binding_site_application.md), [original-frame sphere/axis-aligned placement](binding_site_geometry_application.md), actual problem/payload checks and saved history. | Independent transforms, oriented geometry, partial prepared-frame retention, ensembles and stronger assurance remain future profiles. |
-| T0/T1 | [Exact saved reader readiness](binding_site_topomt_receiving.md); no BindingMT import adapter yet. | Receive the four dispositions in [TopoMT #73](https://git.uibcdf.org/MolI/topomt/issues/73), then admit and implement T0 and qualify T1. |
+| T0/T1 | [Saved pocket intake and native enclosure](checkpoints/2026-11-24_topomt_site_application.md) received under both unit policies. | Continue the final prepared payload and shared/consumer receiving on the admitted profile. |
 | H | Reviewed regional recognition/association scope; no accepted native Case H package yet. | Receive [PharmacophoreMT #86](https://git.uibcdf.org/MolI/pharmacophoremt/issues/86), admit the exact local association profile, then qualify the owner-native workflow and saved association. |
 | P | Reviewed supplied/absent information regimes; no actual consumer export receiving. | Receive [PeptideMT #15's BindingSite case](https://git.uibcdf.org/MolI/peptidemt/issues/15), then test the real effective export boundary under its policy. |
 | P0s / A / M3 | Component design reviews exist; full exercised shared agreement and T/H/P adoption are not established. | Retain exact owner/shared dispositions and separately record each consumer's actual implementation/receiving/adoption. |

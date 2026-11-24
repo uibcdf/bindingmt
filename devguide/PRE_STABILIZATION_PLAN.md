@@ -1,5 +1,9 @@
 # Core and Extended delivery before stabilization
 
+The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
+qualifies the admitted saved pocket's native enclosure, frame transport and
+problem persistence. Exact prepared payload and broader adoption stay in the plan.
+
 The [viewer panel shutdown checkpoint](checkpoints/2026-11-24_viewer_panel_shutdown.md)
 qualifies explicit close and interpreter exit in the editable Viewer composition.
 The real browser/comm/canvas observation retains its separate gate.

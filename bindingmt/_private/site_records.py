@@ -191,6 +191,8 @@ def reference(value, current_id, *, definition=False):
 
 
 def validate(record):
+    version = record.get('format_version')
+    origin_fields = {'0.5': {'footprint_origin'}, '0.6': {'topomt_origin'}}
     keys(
         record,
         {
@@ -209,15 +211,15 @@ def validate(record):
             'extensions',
             'producer',
         }
-        | ({'footprint_origin'} if record.get('format_version') == '0.5' else set()),
+        | (origin_fields.get(version, set()) if isinstance(version, str) else set()),
         'record',
     )
     _require(
         record['format'] == 'bindingmt.binding_site'
-        and record['format_version'] in ('0.1', '0.2', '0.3', '0.4', '0.5')
+        and version in ('0.1', '0.2', '0.3', '0.4', '0.5', '0.6')
         and record['experimental'] is True,
         'format_version',
-        'Explicit experimental bindingmt.binding_site version 0.1 through 0.5 is required.',
+        'Explicit experimental bindingmt.binding_site version 0.1 through 0.6 is required.',
     )
     _require(
         text(record['record_id']), 'record_id', 'Declare a nonempty record identity.'
@@ -242,9 +244,9 @@ def validate(record):
         'Admit one source view or an unevaluated definition.',
     )
     _require(
-        record['format_version'] not in ('0.2', '0.3', '0.4', '0.5') or len(views) == 1,
+        version == '0.1' or len(views) == 1,
         'views',
-        'Experimental 0.2 through 0.5 requires one explicit membership or geometry view.',
+        'Experimental 0.2 through 0.6 requires one explicit membership or geometry view.',
     )
     for view in views:
         keys(view, {'key', 'kind', 'role', 'scope', 'payload'}, 'view')
@@ -256,14 +258,14 @@ def validate(record):
         _require(
             (record['format_version'] == '0.1' and view['kind'] == 'residue_annotation')
             or (
-                record['format_version'] in ('0.2', '0.4', '0.5')
+                version in ('0.2', '0.4', '0.5', '0.6')
                 and view['kind'] == 'molecular_membership'
             )
             or (
                 record['format_version'] == '0.3' and view['kind'] in ('sphere', 'box')
             ),
             'format_version',
-            'Residues require 0.1, declared membership 0.2, geometry 0.3 and selected membership 0.4.',
+            'Use the membership or geometry kind admitted by this version.',
         )
         _require(
             view['key']
@@ -470,6 +472,10 @@ def validate(record):
     )
     if record['format_version'] == '0.5':
         from bindingmt._private.site_footprint import validate_origin
+
+        validate_origin(record)
+    elif version == '0.6':
+        from bindingmt._private.site_topomt import validate_origin
 
         validate_origin(record)
     _require(

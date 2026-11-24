@@ -2,9 +2,65 @@
 
 Owner: [BindingMT #111](https://github.com/uibcdf/bindingmt/issues/111).
 Profile review: 2026-11-14; public-reader readiness: 2026-11-15.
-**Public saved recovery/resave and changed-context refusal pass under both unit
-policies. Owner admission remains [TopoMT #199](https://github.com/uibcdf/topomt/issues/199);
-the BindingMT adapter and complete T0/T1 workflow remain unimplemented.**
+**TopoMT admitted the original case. BindingMT now integrates its saved output
+and qualifies the fixed-member application in the development source.**
+
+## Admitted source and consumer contract — 2026-11-24
+
+[TopoMT #73](https://git.uibcdf.org/MolI/topomt/issues/73) supplied all four
+dispositions for the exact original `pocketeer:0` case. The
+[owner report](https://git.uibcdf.org/MolI/topomt/src/commit/04e71ad0a09f8352d8d3b2e051146a2481477a82/devguide/archive/bindingmt_saved_pocketeer_receiving.md)
+admits the original source and bundle, the 84 residue members, the 32 distinct
+lining positions, 44 alpha spheres, a fixed-member enclosure on source frame 1
+and reference state 0, and explicit absence of original attribution.
+
+`BindingSite.from_topomt(output, finding_id=..., source=..., claim=..., reason=...)`
+accepts the admitted public source-bound Pocketeer library result. The caller
+names the molecular source and interpretation. Experimental Site 0.6 keeps its
+fixed member declaration and a separate detached original observation with
+run/artifact identities, maps, attributed measurements and named geometries.
+Its older record profiles keep their existing wire. The input data use the
+owner's public loader. Readback and inspection use the BindingMT record alone.
+
+For fresh `to_search_domain`, supply the native original source, explicit
+padding and the original `bundle_file`. The adapter reuses the public TopoMT
+reader to verify the complete source and checks the recovered observation
+against the saved record. The existing member enclosure handles geometry and
+its ordinary source/normalized-receptor checks. The enclosure concerns atom
+positions with `placed_geometry` assurance. A generator, a support surface,
+binding applicability and model ranking have separate meanings and evidence.
+
+```python
+import bindingmt as bmt
+import molsysmt as msm
+import topomt as tmt
+
+source = msm.h5msm.read('source.h5msm')
+output = tmt.load_provider_output('original.zip', molecular_system=source)
+site = bmt.BindingSite.from_topomt(
+    output,
+    finding_id='pocketeer:0',
+    source={'owner': 'my-project', 'id': 'original-source'},
+    claim='Candidate region around the reported residue members',
+    reason='Interpret the original reported members as a fixed region',
+)
+site.save('site.json')
+site = bmt.BindingSite.read('site.json', experimental=True)
+box = site.to_search_domain(
+    source, method='enclosing_box', padding='0.1 nm', bundle_file='original.zip'
+)
+```
+
+The detached `site.topomt_origin` preserves the three named geometries and
+their definitions, explicit nanometer geometry, original measured units,
+residue mask, detector/source defining-atom maps and attribution. The box path
+applies the existing native resource bounds before owner recovery. It brackets
+geometry capture with public saved-source checks against the original run.
+Keep the molecular source and bundle consistent throughout the call. The
+admitted `pocketeer:0` box uses the 84 fixed residue-member positions.
+
+See the [consumer checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
+for the exact observed application, propagation and limits.
 
 ## Current reader check in Forgejo development — 2026-11-23
 
@@ -248,9 +304,9 @@ evidence and never resumes the earlier native498/evaluator holds. Shared
 agreement, actual consumer adoption and installed/public/platform/native-engine
 qualification retain their independent owners.
 
-Next: obtain the four owner dispositions above in [TopoMT #199](https://github.com/uibcdf/topomt/issues/199),
-linked to BindingMT #111, then admit and implement
-the selected T0 slice. No provider defect or new missing kernel is alleged by
-this input request. The original read-only inspection retains its prior #50 custody under
+The four historical requests now have a supplied disposition in
+[TopoMT #73](https://git.uibcdf.org/MolI/topomt/issues/73). The
+[consumer checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
+records the implemented slice. The original read-only inspection retains its prior #50 custody under
 `.molsyssuite/selection-resource-756-20261114/`, review 2026-11-21. The subsequent
 public-reader attempts have the separate custody/review above.

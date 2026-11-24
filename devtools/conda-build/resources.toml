@@ -4,6 +4,7 @@ import_name = "bindingmt"
 required_paths = [
   "site-packages/bindingmt/__init__.py",
   "site-packages/bindingmt/_private/site_footprint.py",
+  "site-packages/bindingmt/_private/site_topomt.py",
   "site-packages/bindingmt/provider_interfaces.py",
   "site-packages/bindingmt/_private/interface_topomt.py",
   "site-packages/bindingmt/_private/interface_reported_contacts.py",

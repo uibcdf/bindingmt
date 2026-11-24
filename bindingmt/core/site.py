@@ -69,7 +69,7 @@ class BindingSite(_InterfaceRecordIO):
         _require(
             experimental is True,
             'experimental',
-            'Opt in to experimental site 0.1 through 0.5.',
+            'Opt in to experimental site 0.1 through 0.6.',
         )
         snapshot = json_copy(record, 'record')
         validate(snapshot)
@@ -339,6 +339,34 @@ class BindingSite(_InterfaceRecordIO):
     def site_id(self):
         return self.record_id
 
+    @classmethod
+    @signal(tags=['api', 'site', 'original-evidence'])
+    @arg_digest(config='bindingmt._argdigest')
+    def from_topomt(
+        cls, provider_result, *, finding_id, source, claim, reason, name=None
+    ):
+        """Interpret a source-bound Pocketeer pocket from the public TopoMT reader.
+
+        The Site declares the fixed residue-member indices. The separate original
+        observation retains its own geometry, roles, measurements and provenance.
+        """
+        from bindingmt._private.site_topomt import interpret
+
+        return interpret(
+            cls,
+            provider_result,
+            finding_id=finding_id,
+            source=source,
+            claim=claim,
+            reason=reason,
+            name=name,
+        )
+
+    @property
+    def topomt_origin(self):
+        """Return detached original TopoMT evidence when this Site carries it."""
+        return self.to_dict().get('topomt_origin')
+
     @property
     def footprint_origin(self):
         """Return detached original contact evidence/interpretation, when supplied."""
@@ -570,6 +598,7 @@ class BindingSite(_InterfaceRecordIO):
         max_source_atoms=100000,
         max_structure_occurrences=4096,
         frame_id=None,
+        bundle_file=None,
     ):
         """Enclose fixed native membership and retain actual-input use conditions.
 
@@ -581,6 +610,8 @@ class BindingSite(_InterfaceRecordIO):
         Declared spheres/axis-aligned boxes also admit their named geometry
         method and explicit ``frame_id`` associating the saved frame with the
         original source. This caller association is not an inferred alignment.
+        For a TopoMT-derived Site, ``bundle_file`` supplies the original output
+        for a fresh source-bound check before enclosing its reported members.
         See ``devguide/binding_site_application.md`` and
         ``devguide/binding_site_geometry_application.md`` for admitted profiles.
         """
@@ -600,6 +631,7 @@ class BindingSite(_InterfaceRecordIO):
             max_source_atoms=max_source_atoms,
             max_structure_occurrences=max_structure_occurrences,
             frame_id=frame_id,
+            bundle_file=bundle_file,
         )
 
     def _derive(self, record, kind, reason):
@@ -740,6 +772,16 @@ class BindingSite(_InterfaceRecordIO):
             from bindingmt._private.site_footprint import origin_summary
 
             report['footprint_origin'] = origin_summary(record['footprint_origin'])
+            report['annotation_count'] = report['evidence_count']
+            report['evidence_count'] += 1
+        if 'topomt_origin' in record:
+            observation = record['topomt_origin']['observation']
+            report['topomt_origin'] = {
+                key: observation[key]
+                for key in ('provider', 'run_id', 'finding_id', 'atom_role')
+            }
+            report['topomt_origin']['geometries'] = sorted(observation['geometries'])
+            report['topomt_origin']['current_assessment'] = 'not_performed'
             report['annotation_count'] = report['evidence_count']
             report['evidence_count'] += 1
         return report

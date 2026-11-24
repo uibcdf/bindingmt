@@ -272,10 +272,17 @@ def derive(
     max_source_atoms,
     max_structure_occurrences,
     frame_id=None,
+    bundle_file=None,
 ):
     from bindingmt.core.search_domain import BoxRegion, _point_bounds
     from bindingmt.core.site import _producer
 
+    origin = site.topomt_origin
+    _require(
+        (bundle_file is None) == (origin is None),
+        'bundle_file',
+        'Supply the original provider bundle for a TopoMT-derived Site only.',
+    )
     if len(site.views) == 1 and site.views[0]['kind'] in ('sphere', 'box'):
         from bindingmt._private.site_geometry_application import derive as place
 
@@ -325,6 +332,10 @@ def derive(
         max_source_atoms=max_source_atoms,
         max_structure_occurrences=max_structure_occurrences,
     )
+    if origin is not None:
+        from bindingmt._private.site_topomt import recheck
+
+        recheck(origin, molecular_system, bundle_file)
     atoms = region['projection']['exported_target_atom_indices']
     _require(
         bool(atoms),
@@ -374,6 +385,8 @@ def derive(
         'molecular_system',
         'Source positions changed during enclosure capture.',
     )
+    if origin is not None:
+        recheck(origin, molecular_system, bundle_file)
     record = json_copy(record, 'derivation')
     record['content_sha256'] = _digest(record)
     box._set_derivation(record)

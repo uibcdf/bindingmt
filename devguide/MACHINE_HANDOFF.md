@@ -1,5 +1,9 @@
 # New-machine development handoff
 
+The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
+records the admitted #73 input, source composition and 160 passing cases per
+unit policy. Continue the exact prepared payload and sibling receiving under #43.
+
 The [viewer panel shutdown checkpoint](checkpoints/2026-11-24_viewer_panel_shutdown.md)
 records the Python exit reproduction, finalizer correction and the 35 passing
 widget/player checks under both unit policies. Browser observation is tracked in
