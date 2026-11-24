@@ -1,5 +1,10 @@
 # New-machine development handoff
 
+The [viewer panel shutdown checkpoint](checkpoints/2026-11-24_viewer_panel_shutdown.md)
+records the Python exit reproduction, finalizer correction and the 35 passing
+widget/player checks under both unit policies. Browser observation is tracked in
+the saved-result explorer report.
+
 The [reported Site application checkpoint](checkpoints/2026-11-24_reported_site_application.md)
 records the saved A/B/mixed cases, their original native source and the exact
 source and staged checks. Resume the pending provider pocket case under #43.

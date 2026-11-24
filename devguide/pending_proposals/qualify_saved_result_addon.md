@@ -15,6 +15,13 @@ supersedes: []
 
 # Saved-result addon explorer
 
+## Python panel shutdown received — 2026-11-24
+
+The [panel shutdown checkpoint](../checkpoints/2026-11-24_viewer_panel_shutdown.md)
+verifies both normal widget cleanup and interpreter exit with mounted panels.
+The earlier lifecycle diagnosis below is resolved for the qualified source
+composition. Browser/comm/canvas acceptance retains its separate scope.
+
 ## Canonical BindingMT addon receiving — 2026-11-11
 
 [#108](../archive/rename_bindingmt.md) receives `molsysviewer_bindingmt`, addon/workspace

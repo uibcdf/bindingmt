@@ -1,6 +1,7 @@
 """Docking-owned panel refresh and subscription lifetime."""
 
 from numbers import Integral
+from sys import is_finalizing
 from typing import Any
 
 from molsysviewer.addons import AddonPanelWidget
@@ -43,6 +44,11 @@ class _DockingPanel(AddonPanelWidget):
     def close(self) -> None:
         self._detach()
         super().close()
+
+    def __del__(self) -> None:
+        # The inherited finalizer calls close(), whose viewer API needs imports.
+        if not is_finalizing():
+            super().__del__()
 
     def _frame_changed(self, event: dict[str, Any]) -> None:
         if self._bound_view is None:

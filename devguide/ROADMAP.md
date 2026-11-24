@@ -1,5 +1,9 @@
 # Roadmap
 
+The [viewer panel shutdown checkpoint](checkpoints/2026-11-24_viewer_panel_shutdown.md)
+delivers the Python lifecycle correction for mounted saved-result panels. The
+deferred browser observations remain in the saved-result explorer work.
+
 The [reported Site application checkpoint](checkpoints/2026-11-24_reported_site_application.md)
 qualifies fresh region and enclosure operations on saved Sites derived from
 reported contacts. The provider pocket admission continues under BindingSite #43.

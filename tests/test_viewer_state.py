@@ -1,5 +1,7 @@
 """Addon-owned state propagation, prerequisites and visual ownership."""
 
+import subprocess
+import sys
 from types import SimpleNamespace
 
 import pytest
@@ -182,6 +184,40 @@ def test_mount_is_idempotent_and_unmount_is_local_to_one_widget(state):
     panels[1].close()
     assert view.callbacks == []
     assert not runtime._panels
+
+
+@pytest.mark.parametrize('mode', ['explicit', 'implicit'])
+def test_open_panels_exit_without_a_shutdown_error(mode):
+    program = """
+import sys
+
+import molsysviewer as msv
+from molsysviewer_bindingmt import ensure_runtime
+
+view = msv.MolSysView(debug_js=True)
+view.addons.enable('bindingmt')
+runtime = ensure_runtime(view)
+panels = [view.addons.resolve_panel_widget('bindingmt', name)
+          for name in ('explorer', 'domain')]
+for panel in panels:
+    panel.on_mount(view)
+assert set(runtime._panels) == set(panels)
+if sys.argv[1] == 'explicit':
+    for panel in panels:
+        panel.close()
+    assert not runtime._panels
+    view.close()
+    assert view.closed
+"""
+    completed = subprocess.run(
+        [sys.executable, '-I', '-B', '-c', program, mode],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    assert completed.returncode == 0, completed.stderr
+    assert 'Exception ignored' not in completed.stderr, completed.stderr
+    assert 'sys.meta_path is None' not in completed.stderr, completed.stderr
 
 
 def test_two_views_keep_panels_independent(state):
