@@ -1386,6 +1386,11 @@ This plan triggers no manual remote CI, tag or release.
 consumer receiving. The [recovered history and live issue map](checkpoints/2026-11-23_github_recovery_followups.md)
 record the provider continuations and evidence used to resume the work.
 
+The [current closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md)
+records the confirmed native and optional saved routes, the outstanding exact
+consumer cases and the partial shared disposition. The public saved TopoMT
+route passed its selected controls on both unit policies after the 0.6 fix.
+
 The [native scope checkpoint](checkpoints/2026-11-23_native_interface_scope.md)
 qualifies saved contact, burial and ionic records against contradictory displayed
 participants, group order and contexts.

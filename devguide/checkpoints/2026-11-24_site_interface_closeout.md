@@ -1,0 +1,65 @@
+# BindingSite and BindingInterface closeout — 2026-11-24
+
+The delivered native profiles allow continued work on the two plans. Each
+remaining case can start when its own prerequisites arrive. Full closeout
+requires the agreed exact inputs, the public consumer calls and their observed
+outputs, plus the recorded shared and per-consumer dispositions. The current
+plans define the scope of that closeout.
+[BindingSite plan](../binding_site_implementation_plan.md#16-next-actionable-checkpoint)
+· [BindingInterface plan](../binding_interface_implementation_plan.md#17-next-actionable-checkpoint)
+
+## Remaining inputs and actions
+
+| Plan | Delivered in source | What unlocks the next work |
+| --- | --- | --- |
+| BindingSite M1/M2 | Static declarations, native region and fixed-member/geometry application, and the explicit footprint interpretation through 0.5. [Native application](../binding_site_application.md) · [Footprint interpretation](../binding_site_footprint_interpretation.md) | These profiles can be used now. Their evidence supplies the baseline for provider receiving. |
+| BindingSite T0/T1 | The exact candidate source and saved bundle pass the public TopoMT reader and replay controls. | Confirm the archive and reader, correspondence of the 84 original members, permitted fixed-member enclosure, and treatment of historical absent attribution. Then implement and qualify that adapter and first application. [TopoMT #73](https://git.uibcdf.org/MolI/topomt/issues/73) |
+| BindingSite H | Regional case and owner handoff defined. | Receive the prepared regional case, complete chemical context and supported recognition/projection policy. Then admit and test the saved Site association. [PharmacophoreMT #86](https://git.uibcdf.org/MolI/pharmacophoremt/issues/86) |
+| BindingSite P and BindingInterface P | Required input distinctions and PeptideMT's requested P1/P2/P3 checks are documented. | Receive the actual supplied/absent Site pair and the admitted Interface cases, with original/local/generated maps, expected effective payloads and supported public export calls. Qualify each supplied case separately. [PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15) · [Interface receiving ledger](../binding_interface_peptide_receiving.md) |
+| BindingInterface M1/MN1/MN2/M2 | Data core, native contacts and burial, and the optional saved PISA intake and reported footprint are source-received. | The public saved route was checked again below after the 0.6 reader correction. Richer topographic profiles have their own admission. [Native contacts](../binding_interface_contacts.md) · [Burial](../binding_interface_burial.md) · [Saved TopoMT route](../binding_interface_topomt_receiving.md) |
+| BindingInterface H0/H1 and H-R2 | The bounded Pint native ionic and characterization annotation profiles have source evidence. | Requalify the strict unyt construction control when the provider supplies the elementary-charge correction. Regional H-R1 remains conditional on the selected profile. [PyUnitWizard #85](https://git.uibcdf.org/MolI/pyunitwizard/issues/85) · [Native interactions](../binding_interface_native_interactions.md) |
+| Shared closeout | MolSysSuite records the bounded Interface source disposition. | Record each tested consumer's implementation and adoption decision against the actual output. The central Interface review remains partial for per-consumer acceptance. [MolSysSuite review](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/b23caf00d17fa6afb6bd4babfce3d9121be3db90/devguide/native_interface_characterization.md) |
+
+The authenticated Forgejo read checked the full comment sets of the existing
+handoffs. TopoMT #73 has the BindingMT reader report and questions. No provider
+input disposition has arrived for the Site T/H or PeptideMT cases, and the
+PyUnitWizard thread still awaits a supported revision. Resume whichever case
+first supplies its prerequisites through [BindingSite #43](https://git.uibcdf.org/MolI/bindingmt/issues/43)
+or [BindingInterface #44](https://git.uibcdf.org/MolI/bindingmt/issues/44).
+Use the real public route, independently expected positive/empty/refusal
+outcomes, both unit policies and saved readback. An agreed case can be deferred
+from closeout only by an explicit maintainer scope decision with an owner and
+revisit condition. Neither plan's scope is changed by this checkpoint.
+
+## Current public saved Interface replay
+
+After the [0.6 scope correction](2026-11-24_topomt_interface_scope.md), the
+following five selectors in `tests/test_interface_topomt.py` passed
+**18 cases under nm/ps and 18 under pm/fs** with `pytest --receptor=llm`.
+
+- `test_actual_original_outcomes_and_independent_roundtrip`
+- `test_original_quantities_keep_explicit_units_and_application_policy`
+- `test_actual_reported_members_contributors_and_saved_footprint`
+- `test_historical_match_survives_read_but_changed_current_source_refuses`
+- `test_zero_analysis_unknown_and_original_failure_cannot_become_an_empty_projection`
+
+The selected calls exercised original intake, public projection, readback and
+changed-source refusal on the existing [provider inputs](../../tests/data/interface_topomt_pisa/receiving.json)
+and [native saved sources](../../tests/data/interface_topomt_pisa/native_6deb0200/manifest.json).
+The cells used BindingMT `709833848a9d8d2efade31d8b5d3779fa9f7b379`, MolSysMT
+`be9aadc06`, PyUnitWizard `4b68ca4e`, Ackredit `7b4814d2`, and the existing
+`MolI_dev@3.14` interpreter with the isolated unyt overlay. The mapped MolSysMT
+extension SHA-256 was `baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce`.
+The imported TopoMT package was a temporary export of the committed source
+`f1caa85766315fbd9dae88c213852d309a872174`. Its package archive SHA-256 was
+`1f5b234ce4c9f51a687c5be273c501e8f24f5928e61cf792791d1153479768f4`.
+The export retired without changing TopoMT's active worktree. Both policies
+retained the known import `SyntaxWarning` in `atom_label.py`. [TopoMT #74](https://git.uibcdf.org/MolI/topomt/issues/74)
+
+The cells ran serially with one logical CPU and one worker, with a monitored
+13 GiB available-memory stop threshold. Owned RSS peaked below 301 MiB. Inputs and observed
+sources retained their hashes. Issue snapshots, exact invocations, import and
+resource receipts are in `.molsyssuite/plan-closeout-20261124/`.
+This validates the selected public saved Interface workflow in the development
+composition. Site intake and consumer adoption require their own evidence.
+Hosted and packaged qualification remain separate.

@@ -1,5 +1,9 @@
 # Core and Extended delivery before stabilization
 
+The [Site and Interface closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md)
+records the outstanding owner inputs and agreed acceptance steps. The bounded
+native and saved-interface deliveries have their own source evidence.
+
 The [saved TopoMT Interface scope check](checkpoints/2026-11-24_topomt_interface_scope.md)
 qualifies preservation of participants, group order and contexts in 0.6. The
 existing TopoMT, PharmacophoreMT and PeptideMT receiving cases remain owner-led.

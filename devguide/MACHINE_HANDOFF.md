@@ -1,5 +1,9 @@
 # New-machine development handoff
 
+The [Site and Interface closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md)
+records all current owner handoffs and the exact public saved Interface replay.
+Resume the first ready case through BindingSite #43 or BindingInterface #44.
+
 The [saved TopoMT Interface scope check](checkpoints/2026-11-24_topomt_interface_scope.md)
 records the reproduction, source and staged tests under nm/ps and pm/fs.
 Use the existing receiving issues for the next exact provider input.

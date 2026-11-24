@@ -706,6 +706,10 @@ calculation is commissioned by this implementation plan.
 receiving and links the three provider continuations. See the
 [recovered history and live issue map](checkpoints/2026-11-23_github_recovery_followups.md).
 
+The [current closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md)
+records the independent T/H/P inputs and the evidence needed for M3. Start
+whichever admitted case receives its exact owner input first.
+
 The [current saved TopoMT reader check](binding_site_topomt_receiving.md#current-reader-check-in-forgejo-development--2026-11-23)
 qualifies replay on the Forgejo development composition. The next increment
 uses the first owner case with an exact input and dated disposition.
@@ -737,9 +741,9 @@ retain their historical populations, sources and original next actions.
 | M1 / B1-B2 | Static membership, criterion and sphere/box declarations; fixed selection snapshots; inspection, immutable interpretation and experimental 0.1-0.4 persistence. | Keep broader multi-view/ensemble operations separate from the admitted static core. |
 | C1 | [Native region projection](binding_site_region.md), [selection capture](binding_site_selection.md), original/local maps and MolSysMT #746/#750/#756 receiving. | Use the delivered public methods for each admitted profile; richer addressed and chemical/finding guarantees need their own facts. |
 | C2 / M2 | [Member enclosures](binding_site_application.md), [original-frame sphere/axis-aligned placement](binding_site_geometry_application.md), actual problem/payload checks and saved history. | Independent transforms, oriented geometry, partial prepared-frame retention, ensembles and stronger assurance remain future profiles. |
-| T0/T1 | [Exact saved reader readiness](binding_site_topomt_receiving.md); no BindingMT import adapter yet. | Receive the four dispositions in TopoMT #199, then admit/implement T0 and qualify T1. |
-| H | Reviewed regional recognition/association scope; no accepted native Case H package yet. | Receive [PharmacophoreMT #226](https://github.com/uibcdf/pharmacophoremt/issues/226), admit the exact local association profile, then construct/persist/receive the owner-native workflow. |
-| P | Reviewed supplied/absent information regimes; no actual consumer export receiving. | Receive [PeptideMT #60's BindingSite case](https://github.com/uibcdf/peptidemt/issues/60#issuecomment-6897985228), then test the real effective export boundary under its policy. |
+| T0/T1 | [Exact saved reader readiness](binding_site_topomt_receiving.md); no BindingMT import adapter yet. | Receive the four dispositions in [TopoMT #73](https://git.uibcdf.org/MolI/topomt/issues/73), then admit and implement T0 and qualify T1. |
+| H | Reviewed regional recognition/association scope; no accepted native Case H package yet. | Receive [PharmacophoreMT #86](https://git.uibcdf.org/MolI/pharmacophoremt/issues/86), admit the exact local association profile, then qualify the owner-native workflow and saved association. |
+| P | Reviewed supplied/absent information regimes; no actual consumer export receiving. | Receive [PeptideMT #15's BindingSite case](https://git.uibcdf.org/MolI/peptidemt/issues/15), then test the real effective export boundary under its policy. |
 | P0s / A / M3 | Component design reviews exist; full exercised shared agreement and T/H/P adoption are not established. | Retain exact owner/shared dispositions and separately record each consumer's actual implementation/receiving/adoption. |
 
 The [finite owner-input checkpoint](binding_site_owner_receiving.md) records the

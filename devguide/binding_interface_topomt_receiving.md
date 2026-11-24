@@ -64,6 +64,10 @@ agree with the BindingMT declaration stored at intake. A revision can change
 the question and keeps that scope. The [saved scope check](checkpoints/2026-11-24_topomt_interface_scope.md)
 covers all four retained outcomes and reports inconsistent scope during read.
 
+The [public replay on the current development composition](checkpoints/2026-11-24_site_interface_closeout.md#current-public-saved-interface-replay)
+verifies intake and original-source projection with the corrected reader under
+both nm/ps and pm/fs.
+
 ## T1 selected continuation
 
 Implement the plan's exact `other-bonds`/`h-bonds` endpoint union, both participant
