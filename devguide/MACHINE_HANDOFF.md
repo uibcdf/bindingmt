@@ -1,9 +1,12 @@
 # New-machine development handoff
 
-Resume the [0.2.0 source candidate](releases/0.2.0_candidate.md) from `3b9f2a0`.
-Use its exact recorded wheel, provider identities and test scope when reviewing
-the release gates under [BindingMT #71](https://git.uibcdf.org/MolI/bindingmt/issues/71).
-Keep any new candidate's evidence separate from this check.
+Resume the first ready owner case under
+[BindingSite #43](https://git.uibcdf.org/MolI/bindingmt/issues/43) or
+[BindingInterface #44](https://git.uibcdf.org/MolI/bindingmt/issues/44).
+The [0.2.0 source milestone](releases/0.2.0_candidate.md) requires both
+closeouts. Preserve the recorded `3b9f2a0` wheel and receipt as the preliminary
+baseline. Select and qualify the final candidate under
+[BindingMT #71](https://git.uibcdf.org/MolI/bindingmt/issues/71) after closeout.
 
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 records the failure reproduction, 0.2 compatibility and 261 passing checks

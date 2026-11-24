@@ -2,9 +2,9 @@
 
 ## Next source milestone — 2026-11-24
 
-The [0.2.0 candidate record](releases/0.2.0_candidate.md) identifies the
-proposed lightweight Forgejo tag, its native Site and Interface workflow,
-exact local evidence and remaining release checks.
+The [0.2.0 milestone record](releases/0.2.0_candidate.md) links the agreed
+BindingSite and BindingInterface closeout obligations, the preliminary native
+workflow evidence and the later exact-candidate qualification.
 
 ## Footprint-to-BindingSite qualification — 2026-11-23
 

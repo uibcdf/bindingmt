@@ -1385,6 +1385,8 @@ This plan triggers no manual remote CI, tag or release.
 [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44) tracks present
 consumer receiving. The [recovered history and live issue map](checkpoints/2026-11-23_github_recovery_followups.md)
 record the provider continuations and evidence used to resume the work.
+This plan's closeout is required for the [0.2.0 source milestone](releases/0.2.0_candidate.md),
+alongside BindingSite closeout.
 
 The [current closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md)
 records the confirmed native and optional saved routes, the outstanding exact

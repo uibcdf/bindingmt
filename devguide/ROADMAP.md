@@ -1,9 +1,10 @@
 # Roadmap
 
-The [0.2.0 source candidate](releases/0.2.0_candidate.md) fixes `3b9f2a0` for
-the first reproducible native Site and Interface milestone. Its scoped local
-receipt and open release checks govern preparation for the proposed private
-Forgejo tag. The two implementation plans retain their own closeout gates.
+The [0.2.0 source milestone](releases/0.2.0_candidate.md) follows closeout of
+both the BindingSite and BindingInterface plans. Resume the first ready owner
+case under [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43) or
+[#44](https://git.uibcdf.org/MolI/bindingmt/issues/44). The `3b9f2a0` native
+workflow receipt is preliminary evidence. Select the candidate after closeout.
 
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 qualifies rechecking the complete selected original frame at actual box use.
@@ -1905,13 +1906,13 @@ by planning alone. The maintainer reaffirmed MolSysMT ownership and authorized
 capability requests there. #78 owns the next E1 workflow, with provider projection #599 and identity
 #447; unrelated and visual scheduling deferrals retain their scope.
 
-The [version ladder toward 1.0.0](RELEASE_MILESTONES.md), requested on 2026-11-05
-under [#73](https://github.com/uibcdf/bindingmt/issues/73), proposes meaningful
+The original [version ladder toward 1.0.0](RELEASE_MILESTONES.md), requested on
+2026-11-05 under [#73](https://github.com/uibcdf/bindingmt/issues/73), proposed
 `0.1.0` source, `0.2.0` public Conda, `0.3.0` accepted-Core, `0.4.0` bounded
 scientific, `0.5.0` accepted-Extended and `0.9.0` stabilization milestones before
-`1.0.0`. These numeric identities remain prospective, not published releases or
-selected candidates. The maintainer has accepted **Core plus Extended for
-1.0.0**: C0–C6 and E1–E5 must all pass within the declared scientific scope,
+`1.0.0`. The [current 0.2.0 plan](releases/0.2.0_candidate.md) and later
+maintainer decisions govern the actual milestones. The maintainer has accepted
+**Core plus Extended for 1.0.0**: C0–C6 and E1–E5 must all pass within the declared scientific scope,
 with public delivery, reproducibility and stable documented API/records.
 [BMT-045](DECISIONS.md#bmt-045--require-core-and-extended-mvp-for-100) records the
 decision; the [capability comparison](CORE_EXTENDED_COMPARISON.md) provides

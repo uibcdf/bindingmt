@@ -706,6 +706,8 @@ calculation is commissioned by this implementation plan.
 [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43) tracks present
 receiving and links the three provider continuations. See the
 [recovered history and live issue map](checkpoints/2026-11-23_github_recovery_followups.md).
+This plan's closeout is required for the [0.2.0 source milestone](releases/0.2.0_candidate.md),
+alongside BindingInterface closeout.
 
 The [current closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md)
 records the independent T/H/P inputs and the evidence needed for M3. Start

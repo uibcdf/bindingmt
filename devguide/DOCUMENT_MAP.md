@@ -121,7 +121,7 @@ making a bounded contribution.
 | [CORE_MVP_STATUS.md](CORE_MVP_STATUS.md) | Which of the 35 Core criteria have evidence, with which limits and owners? |
 | [CORE_EXTENDED_COMPARISON.md](CORE_EXTENDED_COMPARISON.md) | What do Core C0–C6 and Extended E1–E5 include, and which pieces already exist? |
 | [RELEASE_MILESTONES.md](RELEASE_MILESTONES.md) | How do evidence-based 0.x increments, functional delivery, stabilization and eventual 1.0.0 differ from an actual release? |
-| [releases/0.2.0_candidate.md](releases/0.2.0_candidate.md) | Which exact native Site and Interface source is proposed for `0.2.0`, what passed, and what still gates the Forgejo tag? |
+| [releases/0.2.0_candidate.md](releases/0.2.0_candidate.md) | What must close in both plans before selecting the `0.2.0` candidate, and which native baseline passed? |
 | [releases/0.1.0.md](releases/0.1.0.md) | What is the fixed private source candidate, its received evidence and its still-unpublished disposition? |
 | [archive/qualify_same_state_rescoring.md](archive/qualify_same_state_rescoring.md) | Which bounded E1/#78 profile is accepted, with which original evidence, failures and remaining broader limits? |
 | [archive/qualify_small_ligand_collection.md](archive/qualify_small_ligand_collection.md) | Which bounded E2/#81 collection, adverse control and empirical study order are accepted, and which broader scientific/public/full-plan gates remain? |

@@ -32,13 +32,13 @@ source-only delivery publishes no package or GitHub Release. Broader Core/
 Extended, science, public-platform and stability criteria remain prospective;
 the future ladder below is not a fixed minor-count schedule.
 
-## Proposed next source checkpoint — 2026-11-24
+## Next source milestone — 2026-11-24
 
-The [0.2.0 candidate record](releases/0.2.0_candidate.md) fixes source `3b9f2a0`
-for the experimental native Site and Interface workflow. It records local
-receiving and the open exact-candidate release checks. The ladder below keeps
-the original public Conda proposal. If the maintainer selects the source tag,
-assign a future Conda version when that delivery is ready.
+The [0.2.0 milestone record](releases/0.2.0_candidate.md) ties the tag to the
+agreed closeout of both BindingSite and BindingInterface. The native workflow
+at `3b9f2a0` supplies preliminary local evidence. Select and qualify the release
+commit after both plans close. Assign the first public Conda version when that
+delivery is ready. The original 5 November proposal had reserved `0.2.0` for it.
 [BindingMT #71](https://git.uibcdf.org/MolI/bindingmt/issues/71)
 
 ## Why consolidate intermediate versions
@@ -69,7 +69,8 @@ itself establish stability or select the 1.0.0 candidate.
 | Prospective version | Meaning | Completion evidence / owner |
 | --- | --- | --- |
 | `0.1.0` | First consolidated reproducible source baseline. | Exact candidate, truthful version metadata, qualified source dependency composition, executed applicable source/quality/policy/addon gates, source-use instructions and release notes. Bound the claim to delivered Vina/box/preparation/result/score/recovery behavior and existing evidence. State that public dependency pairing, whole-Core and visible C4/C6 remain unaccepted where applicable. #73/#28/#19/#33. |
-| `0.2.0` | First independently installable public Conda delivery. | Covering real public providers, measured compatible minima/closure, the staged candidate's fifteen required native jobs and eight installed cells, exact-file archive/resource checks and same-byte promotion/public receiving. Matching release identity and availability notice. #30/#47. A partial/private solve cannot satisfy this milestone. |
+| `0.2.0` | Source milestone for the completed BindingSite and BindingInterface plans. | Accepted implementation and receiving under both plans, documented shared and consumer handoffs, and exact-candidate source qualification. [BindingMT #71](https://git.uibcdf.org/MolI/bindingmt/issues/71). |
+| To be assigned | First independently installable public Conda delivery. | Covering real public providers, measured compatible minima/closure, the staged candidate's fifteen required native jobs and eight installed cells, exact-file archive/resource checks and same-byte promotion/public receiving. Matching release identity and availability notice. #30/#47. |
 | `0.3.0` | Core MVP accepted for its declared scientific profile. | All 35 C0–C6 criteria have explicit acceptance, including actual visible domain/reference/pose observation and a scientifically credible complete redocking workflow. Preserve refusals, preparation assumptions, score meaning and source/state/selection provenance. #4/#33/#49/#52/#60 and the Core map. |
 | `0.4.0` | Bounded scientific qualification beyond the original worked example. | Admit a small transparent independent set before execution, with provider-owned source/chemistry/plausibility tools, explicit preparation hypotheses, informative search-versus-ranking controls and all adverse/unassessed outcomes. Prespecify scope, denominators, budgets and decision rules. Existing 5X72/3PTB repetitions are not new independent complexes. #33/#49 and the audit Q2–Q4 plan. |
 | `0.5.0` | Complete Core-plus-Extended functional objective, before stabilization. | C0–C6 and E1–E5 have executed acceptance, bounded scientific qualification, independent reproducibility and actual public delivery/support evidence. Reuse existing APIs, receive provider-owned molecular tools and preserve failures/provenance. `PRE_STABILIZATION_PLAN.md` maps the whole objective; #73 owns the goal and #78 starts E1. |
