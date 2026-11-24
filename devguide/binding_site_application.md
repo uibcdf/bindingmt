@@ -50,6 +50,15 @@ structure and matching known state position. Prepared/file-only inputs cannot
 supply this proof in the first profile. Edits to either original support or the
 normalized support refuse, including edits that leave the enclosing bounds equal.
 
+The source-bound TopoMT membership profile writes application 0.2 and also
+keeps the positional digest of the complete selected source frame in original
+atom order. The actual-input checks compare native nm coordinate reads and
+refuse a changed coordinate anywhere on that frame. A stored TopoMT
+application 0.1 remains readable as history and
+requires recapture with the original bundle before live use. The supported
+member positions and certified source-frame witness have distinct scopes.
+[Source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
+
 Record a detached historical `search_domain_application` construction receipt
 on the problem, with exact application ref, source/local structure/state and
 ordered support correspondence. Existing problem/result records preserve it;

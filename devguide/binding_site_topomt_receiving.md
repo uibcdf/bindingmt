@@ -61,6 +61,8 @@ admitted `pocketeer:0` box uses the 84 fixed residue-member positions.
 
 See the [consumer checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
 for the exact observed application, propagation and limits.
+The [source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
+records the subsequent full-frame check at problem construction and export.
 
 ## Current reader check in Forgejo development — 2026-11-23
 

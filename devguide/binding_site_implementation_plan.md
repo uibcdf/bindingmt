@@ -711,6 +711,10 @@ The [current closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout
 records the independent T/H/P inputs and the evidence needed for M3. Start
 whichever admitted case receives its exact owner input first.
 
+The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
+qualifies use of the admitted geometry through problem construction and export.
+The exact prepared-payload input remains the next distinct T1 check.
+
 The [current saved TopoMT reader check](binding_site_topomt_receiving.md#current-reader-check-in-forgejo-development--2026-11-23)
 qualifies replay on the Forgejo development composition. The next increment
 uses the first owner case with an exact input and dated disposition.

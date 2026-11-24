@@ -1,5 +1,10 @@
 # Roadmap
 
+The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
+qualifies rechecking the complete selected original frame at actual box use.
+The original #73 artifact set supplies the detector input and saved result.
+Exact positive prepared-payload receiving remains under BindingSite #43.
+
 The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
 delivers the exact #73 adapter, historical readback and native enclosure.
 The final prepared payload and remaining independent owner profiles retain

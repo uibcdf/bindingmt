@@ -1,5 +1,9 @@
 # Core and Extended delivery before stabilization
 
+The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
+qualifies the 0.2 application's whole-frame witness at problem and export use.
+Historical 0.1 TopoMT boxes require recapture before live application.
+
 The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
 qualifies the admitted saved pocket's native enclosure, frame transport and
 problem persistence. Exact prepared payload and broader adoption stay in the plan.

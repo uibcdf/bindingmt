@@ -102,6 +102,7 @@ def test_original_pocket_to_site_and_problem(original, tmp_path):
     saved = bmt.BindingSite.read(filename, experimental=True)
     assert saved.to_dict() == site.to_dict()
     box = enclose(saved, source, bundle_file=bundle)
+    assert box.derivation['format_version'] == '0.2'
     assert (
         box.derivation['region']['projection']['exported_target_atom_indices']
         == root['members']
@@ -176,16 +177,84 @@ def test_topomt_enclosure_rechecks_full_source(original):
         enclose(site, source, bundle_file=bundle, assurance_scope='current_finding')
     changed = msm.copy(source)
     assert 45 not in site.topomt_origin['observation']['members']
+    move_nonmember(changed)
+    with pytest.raises(ValueError, match='coordinates'):
+        enclose(site, changed, bundle_file=bundle)
+
+
+def move_nonmember(source):
+    # The archived detector used this atom, which is outside the Site membership.
     points = msm.get(source, selection=[45], structure_indices=[1], coordinates=True)
     coordinates = np.asarray(puw.get_value(points, to_unit='nm')) + [0.1, 0, 0]
     msm.set(
-        changed,
+        source,
         selection=[45],
         structure_indices=1,
         coordinates=puw.quantity(coordinates, 'nm'),
     )
-    with pytest.raises(ValueError, match='coordinates'):
-        enclose(site, changed, bundle_file=bundle)
+
+
+@pytest.mark.parametrize('checkpoint', ['problem', 'backend_box'])
+def test_changed_nonmember_after_placement_refuses_box_use(original, checkpoint):
+    source, bundle, output = original
+    source = msm.copy(source)
+    site = declare(output)
+    assert 45 not in site.topomt_origin['observation']['members']
+    box = enclose(site, source, bundle_file=bundle)
+
+    if checkpoint == 'problem':
+        move_nonmember(source)
+        with pytest.raises(bmt.exceptions.ArgumentError, match='original source frame'):
+            bmt.DockingProblem(
+                source, MINIMAL_LIG_PDBQT, box, receptor_structure_index=1
+            )
+    else:
+        problem = bmt.DockingProblem(
+            source, MINIMAL_LIG_PDBQT, box, receptor_structure_index=1
+        )
+        move_nonmember(source)
+        with pytest.raises(bmt.exceptions.ArgumentError, match='original source frame'):
+            box.to_backend_box(problem=problem)
+
+
+def test_previous_topomt_box_recipe_remains_readable_but_needs_recapture(original):
+    source, bundle, output = original
+    value = enclose(declare(output), source, bundle_file=bundle).to_dict()
+    recipe = value['derivation']
+    recipe['format_version'] = '0.1'
+    del recipe['positions']['source_frame_sha256']
+    recipe['content_sha256'] = _digest(recipe)
+
+    historical = bmt.BoxRegion.from_dict(value)
+    assert historical.to_dict() == value
+    with pytest.raises(
+        bmt.exceptions.ArgumentError, match='Recapture the original source frame'
+    ):
+        bmt.DockingProblem(
+            source, MINIMAL_LIG_PDBQT, historical, receptor_structure_index=1
+        )
+
+
+@pytest.mark.parametrize(
+    'original_units,reading_units',
+    [(['nm', 'ps'], ['pm', 'fs']), (['pm', 'fs'], ['nm', 'ps'])],
+)
+def test_source_frame_witness_is_independent_of_application_units(
+    original, original_units, reading_units
+):
+    source, bundle, output = original
+    with puw.context(standard_units=original_units):
+        box = enclose(declare(output), source, bundle_file=bundle)
+        record = json.dumps(box.to_dict())
+        expected_lengths = puw.get_value(box.lengths, to_unit='nm')
+    with puw.context(standard_units=reading_units):
+        restored = bmt.BoxRegion.from_dict(json.loads(record))
+        problem = bmt.DockingProblem(
+            source, MINIMAL_LIG_PDBQT, restored, receptor_structure_index=1
+        )
+        assert restored.to_backend_box(problem=problem, unit='nm')[
+            'lengths'
+        ] == pytest.approx(expected_lengths)
 
 
 @pytest.mark.parametrize(

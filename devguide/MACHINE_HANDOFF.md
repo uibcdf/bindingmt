@@ -1,5 +1,10 @@
 # New-machine development handoff
 
+The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
+records the failure reproduction, 0.2 compatibility and 261 passing checks
+per policy. Resume positive prepared-payload receiving with the exact prepared
+receptor and correspondence for the #73 source.
+
 The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
 records the admitted #73 input, source composition and 160 passing cases per
 unit policy. Continue the exact prepared payload and sibling receiving under #43.
