@@ -724,6 +724,11 @@ The [Site 0.5 lineage checkpoint](checkpoints/2026-11-23_site_origin_lineage.md)
 records validation that known footprint and interface identities cannot stand
 for the Site or its definition history.
 
+The [reported Site application checkpoint](checkpoints/2026-11-24_reported_site_application.md)
+qualifies region resolution and enclosing-box application of three previously
+saved Site 0.5 records against their original native source, with optional
+owners blocked during Site use.
+
 The [copyable Site-to-interface walkthrough](../examples/site_interface/README.md)
 is delivered under [#118](archive/site_interface_walkthrough.md), using the
 existing native APIs without adding an orchestration facade. Its frozen

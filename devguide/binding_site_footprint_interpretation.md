@@ -72,6 +72,11 @@ required origin semantics. The result's existing fresh `resolve_region` and
 placement operations keep their own molecular checks/caller preconditions;
 they apply a new fixed-membership hypothesis, not a renewed contact finding.
 
+The [reported Site application checkpoint](checkpoints/2026-11-24_reported_site_application.md)
+exercises that boundary on the three saved reported cases. It verifies the
+projected atom membership, independently derived enclosure and offline readback
+through the existing public methods under nm/ps and pm/fs.
+
 ## Required receiving before delivery
 
 Use actual native MolSysMT contact results, including a public owner-produced

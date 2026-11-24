@@ -1,5 +1,9 @@
 # Roadmap
 
+The [reported Site application checkpoint](checkpoints/2026-11-24_reported_site_application.md)
+qualifies fresh region and enclosure operations on saved Sites derived from
+reported contacts. The provider pocket admission continues under BindingSite #43.
+
 The [Site and Interface closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md)
 records which remaining cases can start independently as inputs arrive. The
 already delivered saved Interface path passes the current public replay.

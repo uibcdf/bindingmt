@@ -1,5 +1,9 @@
 # Core and Extended delivery before stabilization
 
+The [reported Site application checkpoint](checkpoints/2026-11-24_reported_site_application.md)
+covers use and offline readback for the saved reported-contact Site profile.
+The distinct provider pocket intake awaits the existing TopoMT decision.
+
 The [Site and Interface closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md)
 records the outstanding owner inputs and agreed acceptance steps. The bounded
 native and saved-interface deliveries have their own source evidence.

@@ -1,5 +1,9 @@
 # New-machine development handoff
 
+The [reported Site application checkpoint](checkpoints/2026-11-24_reported_site_application.md)
+records the saved A/B/mixed cases, their original native source and the exact
+source and staged checks. Resume the pending provider pocket case under #43.
+
 The [Site and Interface closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md)
 records all current owner handoffs and the exact public saved Interface replay.
 Resume the first ready case through BindingSite #43 or BindingInterface #44.

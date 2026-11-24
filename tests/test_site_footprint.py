@@ -16,7 +16,7 @@ import bindingmt as bmt
 from bindingmt._private.interface_records import _digest
 from bmt_test_support import footprint_site_case
 from bmt_test_support.footprint_site_case import declare, native_footprint
-from bmt_test_support.pisa_case import RECORDS, verify_records
+from bmt_test_support.pisa_case import RECORDS, source, verify_records
 
 SITE_RECORDS = (
     Path(footprint_site_case.__file__).resolve().parents[1]
@@ -28,7 +28,7 @@ def forbidden(*args, **kwargs):
     raise AssertionError('Interpretation attempted molecular/provider/asset work')
 
 
-def block_execution(monkeypatch):
+def block_optional_owners(monkeypatch):
     original = builtins.__import__
 
     def guard(name, *args, **kwargs):
@@ -37,12 +37,16 @@ def block_execution(monkeypatch):
         return original(name, *args, **kwargs)
 
     monkeypatch.setattr(builtins, '__import__', guard)
+    monkeypatch.setattr(subprocess, 'Popen', forbidden)
+    monkeypatch.setattr(socket.socket, 'connect', forbidden)
+
+
+def block_execution(monkeypatch):
+    block_optional_owners(monkeypatch)
     for name in ('get', 'set', 'select', 'copy', 'convert', 'extract'):
         monkeypatch.setattr(msm, name, forbidden)
     monkeypatch.setattr(msm.h5msm, 'read', forbidden)
     monkeypatch.setattr(msm.structure, 'get_contacts', forbidden)
-    monkeypatch.setattr(subprocess, 'Popen', forbidden)
-    monkeypatch.setattr(socket.socket, 'connect', forbidden)
 
 
 @pytest.mark.parametrize('remapped', [False, True])
@@ -131,6 +135,44 @@ def test_actual_owner_derived_corpus_stays_exact_without_optional_imports(
         )
         assert puw.configure.report() == before
     assert (RECORDS / name).read_bytes() == raw
+
+
+@pytest.mark.parametrize(
+    'label,participant,center_nm,lengths_nm',
+    [
+        ('A', 'A', [0.045, 0.045, 0.555], [0.53, 0.29, 1.31]),
+        ('B', 'B', [0.070, 0.430, 0.555], [0.34, 0.34, 1.31]),
+        ('mixed', 'A', [0.045, 0.045, 0.555], [0.53, 0.29, 1.31]),
+    ],
+)
+def test_saved_reported_site_applies_to_original_native_source(
+    label, participant, center_nm, lengths_nm, monkeypatch
+):
+    # These bounds come from the original PDB coordinates and independent axes.
+    expected = verify_records()['independent_expectations']['other_bonds'][participant]
+    path = SITE_RECORDS / f'S-reported-{label}.json'
+    original = path.read_bytes()
+    system = source()
+    with monkeypatch.context() as patch:
+        block_optional_owners(patch)
+        monkeypatch.setattr(msm.structure, 'get_contacts', forbidden)
+        site = bmt.BindingSite.read(path, experimental=True)
+
+        region = site.resolve_region(system, structure_index=0)
+        assert region['projection']['exported_target_atom_indices'] == expected
+        assert region['definition_ref'] == site.definition_ref
+        box = site.to_search_domain(
+            system, method='enclosing_box', structure_index=0, padding='0.1 nm'
+        )
+        assert puw.get_value(box.center, to_unit='nm') == pytest.approx(center_nm)
+        assert puw.get_value(box.lengths, to_unit='nm') == pytest.approx(lengths_nm)
+        assert box.derivation['assurance']['current_finding'] == 'not_assessed'
+
+    block_execution(monkeypatch)
+    assert bmt.BindingSite.region_from_dict(region, experimental=True) == region
+    assert bmt.BoxRegion.from_dict(box.to_dict()).to_dict() == box.to_dict()
+    assert site.to_dict() == json.loads(original)
+    assert path.read_bytes() == original
 
 
 def test_native_and_reported_empty_observations_cannot_create_an_observed_site(
