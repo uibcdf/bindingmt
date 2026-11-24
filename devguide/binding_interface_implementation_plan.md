@@ -1386,6 +1386,10 @@ This plan triggers no manual remote CI, tag or release.
 consumer receiving. The [recovered history and live issue map](checkpoints/2026-11-23_github_recovery_followups.md)
 record the provider continuations and evidence used to resume the work.
 
+The [native scope checkpoint](checkpoints/2026-11-23_native_interface_scope.md)
+qualifies the saved contact and burial reader against contradictory displayed
+participants, group order and contexts.
+
 The [footprint-to-Site bridge](checkpoints/2026-11-23_footprint_site.md) has completed
 its pending local checks, including both unit policies. The interface owner
 and consumer items below retain their separate acceptance criteria.

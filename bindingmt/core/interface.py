@@ -406,6 +406,14 @@ def _validate(record):
     for name, analysis in record['analyses'].items():
         _require(_text(name), 'analyses', 'Use nonempty local analysis names.')
         _analysis(analysis, record['format_version'])
+        if analysis['authority'] == 'bindingmt_calculated':
+            original = analysis['original_claim']
+            for field in ('participants', 'grouping', 'contexts'):
+                _require(
+                    record[field] == original[field],
+                    field,
+                    'Preserve the original molecular scope of a native interface calculation.',
+                )
     native_count = sum(
         a['authority'] == 'bindingmt_calculated' for a in record['analyses'].values()
     )

@@ -69,6 +69,12 @@ assert interface.summary()['analyses']['declared']['finding_count'] == 0
 
 ## Analysis outcomes and original associations
 
+For native contact and burial records, the current participants, group order
+and contexts must agree with the original calculation claim. A question
+revision keeps that molecular scope. The
+[native scope checkpoint](checkpoints/2026-11-23_native_interface_scope.md)
+records the reader regression and its qualification.
+
 `outcome` is `unknown`, `completed` or `failed`. Completed evidence requires an
 explicit `finding_refs` list, including `[]` for completed zero. Unknown/failed
 require `finding_refs=None`; failure additionally requires a nonempty `failure.stage`.

@@ -12,6 +12,7 @@ import pytest
 import pyunitwizard as puw
 
 import bindingmt as bmt
+from bindingmt._private.interface_records import _digest
 
 
 def example_path():
@@ -183,6 +184,38 @@ def test_reader_refuses_incomplete_or_changed_results(example, tmp_path, mode):
             stream.write('\n')
         with pytest.raises(ValueError, match='differs from its run receipt'):
             example['read_results'](output)
+
+
+@pytest.mark.parametrize('kind', ('contacts', 'burial'))
+@pytest.mark.parametrize('field', ('participants', 'grouping', 'contexts'))
+@pytest.mark.parametrize('revised', (False, True), ids=('initial', 'revised'))
+def test_native_interfaces_refuse_contradictory_saved_scope(
+    example, tmp_path, kind, field, revised
+):
+    interface = example['run_example'](tmp_path / 'original')[kind]
+    if revised:
+        interface = interface.revise(
+            question={'kind': 'association', 'description': 'Review the same evidence'},
+            reason='Refine the question',
+        )
+    valid = interface.to_dict()
+    assert bmt.BindingInterface.from_dict(valid, experimental=True).to_dict() == valid
+    record = interface.to_dict()
+    if field == 'participants':
+        record[field]['region']['source_id'] = 'different-source'
+    elif field == 'grouping':
+        record[field].reverse()
+    else:
+        record[field]['calculation']['source_id'] = 'different-source'
+    assert record['analyses'] == valid['analyses']
+    record['content_sha256'] = _digest(record)
+    path = tmp_path / 'contradictory.json'
+    path.write_text(json.dumps(record))
+
+    with pytest.raises(bmt.exceptions.ArgumentError) as error:
+        bmt.BindingInterface.read(path, experimental=True)
+    assert error.value.extra['arg_name'] == field
+    assert interface.to_dict() == valid
 
 
 def test_required_calculation_failure_is_preserved_without_completed_receipt(

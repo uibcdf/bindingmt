@@ -17,6 +17,11 @@ reconciliation. The migration tables below retain the original import snapshot.
 lineage correction. Its scope and results are in the
 [local checkpoint](checkpoints/2026-11-23_site_origin_lineage.md).
 
+[Forgejo #96](https://git.uibcdf.org/MolI/bindingmt/issues/96) tracks the native
+saved Interface scope correction. The
+[qualification checkpoint](checkpoints/2026-11-23_native_interface_scope.md)
+records the affected record versions and observed results.
+
 ## Local workspace recovery — 2026-11-19
 
 [Forgejo #40](https://git.uibcdf.org/MolI/bindingmt/issues/40) tracks the later

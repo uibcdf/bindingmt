@@ -22,6 +22,10 @@ The [current TopoMT reader check](binding_site_topomt_receiving.md#current-reade
 reproduces the saved observations under both unit policies. The owner
 dispositions in TopoMT #73 govern the next Site receiving increment.
 
+The [native Interface scope checkpoint](checkpoints/2026-11-23_native_interface_scope.md)
+qualifies the correction for saved contact and burial records. TopoMT #73
+has received the current reader evidence and exact owner questions.
+
 ## Old checkout retired — 2026-11-20
 
 The maintainer has authorized and completed removal of `~/repos@uibcdf/bindingmt`.

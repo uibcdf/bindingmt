@@ -14,6 +14,9 @@ PharmacophoreMT #86 and PeptideMT #15. TopoMT remains the first candidate to
 receive because its original source and bundle are ready. The four owner
 dispositions in #73 govern the adapter and first application.
 
+The verified reader evidence and the exact four questions are now recorded in
+[the follow-up on #73](https://git.uibcdf.org/MolI/topomt/issues/73#issuecomment-11037).
+
 The retained public-reader check passed in `MolI_dev@3.14` against TopoMT
 `4e204c99e60a4c1da7cbe77a1b5571cb47d0230a` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. With both nm/ps and pm/fs,

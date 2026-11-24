@@ -180,6 +180,12 @@ is a diagnostic/usability improvement, not an admitted partial-policy guarantee.
 That attempt remains
 separate from successful pm/fs receiving and from the unyt charge defect.
 
+The current [PharmacophoreMT #87 reproduction](https://git.uibcdf.org/MolI/pharmacophoremt/issues/87#issuecomment-11042)
+checks the same saved input with nm/ps and with radians added. The first
+policy still yields an invalid-angle diagnostic with a missing-standard
+cause. The second constructs the evaluator. The receiving suite uses the
+complete policy, including its angle standard.
+
 An earlier parser-unspecified probe returned the distinct missing-unyt-parser
 message; it is not evidence for the conversion defect. Upstream `c1cf832` has the
 same converter blob `49d4a8d3106a71d5a94bfd4adfaa4d752ad0b8c5` as tested cc51c8e.

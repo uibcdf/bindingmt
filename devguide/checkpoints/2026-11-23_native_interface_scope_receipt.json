@@ -1,0 +1,402 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/bindingmt/issues/96",
+  "base_source": "db69e8a961c78bcf71f93915dcd20f7cb58897bb",
+  "scope": "Offline read of native BindingInterface 0.2/0.3 records and legitimate question revisions. Host CI and packaged delivery retain separate evidence.",
+  "runtime_before_sha256": "37786005b1451d7d8ec12ed3c3f27d8d0cf287785c45118d01a35c00f4bcdf08",
+  "verified_files_sha256": {
+    "bindingmt/core/interface.py": "9cb6a4c9337a66a6a49cb382a4abfd9258a8c10ff233e92c55bd8ebee1112841",
+    "tests/test_site_interface_walkthrough.py": "d79c6d7a0a15eea005327f67be194aed3443e6f61a655594b1bddf932cf40b61",
+    "tests/data/site_footprint_compat/20261115/I-native.json": "48936bbd2c9c34afe8c6bcac1b65a7748b905fbc924502928b81a4b50da5d0a6",
+    "examples/site_interface/walkthrough.py": "7418d40c3eb6643cdf191057c5b062d02567816dc1249c6a942ab7a44d8a02cc",
+    "examples/site_interface/source.h5msm": "eb3174c05f4a9ab0a562eeb1fb151e3ca17c4e149af49ceb74de965613babe4d"
+  },
+  "configured_environment": "MolI_dev@3.14",
+  "provider_sources": {
+    "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "pyunitwizard": "4b68ca4e2ed2457903f9f8f78fe73694b262f2bd",
+    "argdigest": "39e10ff11b7f688fb675496d4d378f4e534ac068",
+    "smonitor": "0319f6539f03987ebec13c3f01bf59de63f2719a",
+    "depdigest": "60179c1f94c81045902557d1ca9599d4827160b8",
+    "pytest_receptor": "4687c72789df43b695d7cdfeff9ce32e2c6ea62b"
+  },
+  "native_binary": {
+    "path": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/_rust.abi3.so",
+    "sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce"
+  },
+  "quantity_overlay_sha256": "e3648e2b835988ab6c67b3eead43ed20b53ec0fd09728de63f312e3c6f4fb314",
+  "provider_handoffs": [
+    {
+      "verified_utc": "2026-11-23T23:58:13.674539+00:00",
+      "issue": "https://git.uibcdf.org/MolI/topomt/issues/73",
+      "comment": "https://git.uibcdf.org/MolI/topomt/issues/73#issuecomment-11037",
+      "exact_body_sha256": "50c98ee8e1c6d5053da9aafd84356e1313e64d4232fddeb53603357543e77d86"
+    },
+    {
+      "verified_utc": "2026-11-24T00:06:00.442727+00:00",
+      "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/87",
+      "comment": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/87#issuecomment-11042",
+      "exact_body_sha256": "4723dcfd49e1437e41dad34754659377ee560c24a8bdc45e1508a9f6cbc243f9"
+    }
+  ],
+  "angle_probe": {
+    "provider_sources": {
+      "pharmacophoremt": "7476e1e04ffaf6a31adbae474318be1fdf206abe",
+      "pyunitwizard": "4b68ca4e2ed2457903f9f8f78fe73694b262f2bd"
+    },
+    "source_sha256": "16eb2005df6e4b3f1323eee21f72ddf339ca9148dcbdb3fa40b319dadd8fcbb7",
+    "policies": [
+      {
+        "units": [
+          "nm",
+          "ps"
+        ],
+        "result": "ArgumentError",
+        "cause": "NoStandardsError",
+        "argument": "direction_tolerance"
+      },
+      {
+        "units": [
+          "nm",
+          "ps",
+          "radians"
+        ],
+        "result": "constructed"
+      }
+    ]
+  },
+  "runs": {
+    "before-fix": {
+      "passed": 0,
+      "failed": 12,
+      "source_commit": "db69e8a961c78bcf71f93915dcd20f7cb58897bb",
+      "program_sha256": "5363f119cd45124ca8902ec7d1a7ce04ff24cd7361df0e97524232b1e77afe7e",
+      "stdout_sha256": "7d23d495d5cbd9fb96f25e43a21ea26aa93e057131d409a0a68926e4fe3b66b5",
+      "resource": {
+        "process_started": true,
+        "exit_code": 1,
+        "resource_interruption": null,
+        "termination_signal": null,
+        "elapsed_seconds": 14.018004121957347,
+        "minimum_available_bytes": 52482469888,
+        "sampled_peak_group_rss_bytes": 243634176,
+        "samples": 137,
+        "policy": {
+          "cpu": 6,
+          "nice": 10,
+          "workers": 1,
+          "available_reserve_bytes": 13958643712,
+          "group_rss_limit_bytes": 536870912,
+          "address_space_bytes": 2147483648,
+          "cpu_seconds": 45,
+          "wall_seconds": 180
+        },
+        "remaining_live_owned_pids": [],
+        "group_terminal": true
+      },
+      "disposition": "Expected red test on original implementation"
+    },
+    "native-normal": {
+      "passed": 306,
+      "failed": 0,
+      "source_commit": "db69e8a961c78bcf71f93915dcd20f7cb58897bb",
+      "program_sha256": "5363f119cd45124ca8902ec7d1a7ce04ff24cd7361df0e97524232b1e77afe7e",
+      "stdout_sha256": "4aa186307b84aa14b01dd33c22b6fa40c98453f38335c374eb5bea400739a598",
+      "resource": {
+        "process_started": true,
+        "exit_code": 0,
+        "resource_interruption": null,
+        "termination_signal": null,
+        "elapsed_seconds": 43.71157064009458,
+        "minimum_available_bytes": 52422754304,
+        "sampled_peak_group_rss_bytes": 417673216,
+        "samples": 426,
+        "policy": {
+          "cpu": 6,
+          "nice": 10,
+          "workers": 1,
+          "available_reserve_bytes": 13958643712,
+          "group_rss_limit_bytes": 536870912,
+          "address_space_bytes": 2147483648,
+          "cpu_seconds": 45,
+          "wall_seconds": 180
+        },
+        "remaining_live_owned_pids": [],
+        "group_terminal": true
+      },
+      "invocation": {
+        "mode": "source",
+        "arguments": [
+          "normal",
+          "tests/test_site_interface_walkthrough.py",
+          "tests/test_interface_contacts.py",
+          "tests/test_interface_burial.py",
+          "tests/test_binding_interface.py",
+          "tests/test_site_footprint.py",
+          "tests/test_interface_topomt_core.py"
+        ],
+        "interpreter": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+        "source_snapshot_sha256": "fc741b10a7588dda2f28583e655684115facccaee5a88c82950e84c65c18f5a7",
+        "source_inputs_unchanged": true,
+        "native_binary_mapped": true,
+        "exit_code": 0
+      }
+    },
+    "native-pmfs": {
+      "passed": 306,
+      "failed": 0,
+      "source_commit": "db69e8a961c78bcf71f93915dcd20f7cb58897bb",
+      "program_sha256": "5363f119cd45124ca8902ec7d1a7ce04ff24cd7361df0e97524232b1e77afe7e",
+      "stdout_sha256": "2d2b7a3cafaf59a3748c90ee1b8c8eb1134e7785b9fda3991dd96d5b9c45d0e1",
+      "resource": {
+        "process_started": true,
+        "exit_code": 0,
+        "resource_interruption": null,
+        "termination_signal": null,
+        "elapsed_seconds": 44.38796696695499,
+        "minimum_available_bytes": 52444426240,
+        "sampled_peak_group_rss_bytes": 417898496,
+        "samples": 432,
+        "policy": {
+          "cpu": 6,
+          "nice": 10,
+          "workers": 1,
+          "available_reserve_bytes": 13958643712,
+          "group_rss_limit_bytes": 536870912,
+          "address_space_bytes": 2147483648,
+          "cpu_seconds": 45,
+          "wall_seconds": 180
+        },
+        "remaining_live_owned_pids": [],
+        "group_terminal": true
+      },
+      "invocation": {
+        "mode": "source",
+        "arguments": [
+          "pmfs",
+          "tests/test_site_interface_walkthrough.py",
+          "tests/test_interface_contacts.py",
+          "tests/test_interface_burial.py",
+          "tests/test_binding_interface.py",
+          "tests/test_site_footprint.py",
+          "tests/test_interface_topomt_core.py"
+        ],
+        "interpreter": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+        "source_snapshot_sha256": "fc741b10a7588dda2f28583e655684115facccaee5a88c82950e84c65c18f5a7",
+        "source_inputs_unchanged": true,
+        "native_binary_mapped": true,
+        "exit_code": 0
+      }
+    },
+    "sdk-normal": {
+      "passed": 29,
+      "failed": 0,
+      "source_commit": "db69e8a961c78bcf71f93915dcd20f7cb58897bb",
+      "program_sha256": "d83b783b6eb1605da2aa73cc37815c8e68cf3bb32828e0b6479299105c9dff58",
+      "stdout_sha256": "3e9670c38ec12e00cf613c95e621d9b5df9ed52d5a6408cc7d6eaaaf51686fde",
+      "resource": {
+        "process_started": true,
+        "exit_code": 0,
+        "resource_interruption": null,
+        "termination_signal": null,
+        "elapsed_seconds": 32.66228656214662,
+        "minimum_available_bytes": 53026824192,
+        "sampled_peak_group_rss_bytes": 422699008,
+        "samples": 318,
+        "policy": {
+          "cpu": 6,
+          "nice": 10,
+          "workers": 1,
+          "available_reserve_bytes": 13958643712,
+          "group_rss_limit_bytes": 536870912,
+          "address_space_bytes": 2147483648,
+          "cpu_seconds": 45,
+          "wall_seconds": 180
+        },
+        "remaining_live_owned_pids": [],
+        "group_terminal": true
+      },
+      "invocation": {
+        "mode": "support",
+        "arguments": [
+          "normal"
+        ],
+        "interpreter": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+        "source_snapshot_sha256": "fc741b10a7588dda2f28583e655684115facccaee5a88c82950e84c65c18f5a7",
+        "original_program_sha256": "095b975495bd11f9e87bc68b0921791de5442209f54a33f14cd95daf8561d21d",
+        "adapted_program_sha256": "c42cabda771d968ff788b41cda5437df2676b0ccf2067efdf656568017806c28",
+        "source_inputs_unchanged": true,
+        "native_binary_mapped": true,
+        "exit_code": 0
+      },
+      "sdk_provider": "95f693be10c9205ab9b912cb53453710a207bf45",
+      "support_declaration_sha256": "fc7b0777bbabc86d06a10dfe9d907d07b02127eac58deb9ef40aa01ccdfa2ec6",
+      "support_files": 701,
+      "support_receipt_sha256": "25f35d71fb926bf913b9b26e5dc0fefa0f7cb45d070f190d1670498afcf8c256"
+    },
+    "sdk-pmfs": {
+      "passed": 29,
+      "failed": 0,
+      "source_commit": "db69e8a961c78bcf71f93915dcd20f7cb58897bb",
+      "program_sha256": "d83b783b6eb1605da2aa73cc37815c8e68cf3bb32828e0b6479299105c9dff58",
+      "stdout_sha256": "23421321fc16c51ce62639df21230218ac5549101fe5dbe4072fafc4514f6010",
+      "resource": {
+        "process_started": true,
+        "exit_code": 0,
+        "resource_interruption": null,
+        "termination_signal": null,
+        "elapsed_seconds": 32.35984148993157,
+        "minimum_available_bytes": 50857402368,
+        "sampled_peak_group_rss_bytes": 422629376,
+        "samples": 315,
+        "policy": {
+          "cpu": 6,
+          "nice": 10,
+          "workers": 1,
+          "available_reserve_bytes": 13958643712,
+          "group_rss_limit_bytes": 536870912,
+          "address_space_bytes": 2147483648,
+          "cpu_seconds": 45,
+          "wall_seconds": 180
+        },
+        "remaining_live_owned_pids": [],
+        "group_terminal": true
+      },
+      "invocation": {
+        "mode": "support",
+        "arguments": [
+          "pmfs"
+        ],
+        "interpreter": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+        "source_snapshot_sha256": "fc741b10a7588dda2f28583e655684115facccaee5a88c82950e84c65c18f5a7",
+        "original_program_sha256": "095b975495bd11f9e87bc68b0921791de5442209f54a33f14cd95daf8561d21d",
+        "adapted_program_sha256": "c42cabda771d968ff788b41cda5437df2676b0ccf2067efdf656568017806c28",
+        "source_inputs_unchanged": true,
+        "native_binary_mapped": true,
+        "exit_code": 0
+      },
+      "sdk_provider": "95f693be10c9205ab9b912cb53453710a207bf45",
+      "support_declaration_sha256": "fc7b0777bbabc86d06a10dfe9d907d07b02127eac58deb9ef40aa01ccdfa2ec6",
+      "support_files": 701,
+      "support_receipt_sha256": "d2a0e760db31fa1b5a6d88003a82143b707dcae29d47ebcd735021bb82d79920"
+    },
+    "annotation-normal": {
+      "passed": 261,
+      "failed": 8,
+      "source_commit": "db69e8a961c78bcf71f93915dcd20f7cb58897bb",
+      "program_sha256": "5363f119cd45124ca8902ec7d1a7ce04ff24cd7361df0e97524232b1e77afe7e",
+      "stdout_sha256": "196680f2629228071bccf439d64243c4f6d435a40597596fbbc0b1f28bcee51e",
+      "resource": {
+        "process_started": true,
+        "exit_code": 1,
+        "resource_interruption": null,
+        "termination_signal": null,
+        "elapsed_seconds": 35.01779385097325,
+        "minimum_available_bytes": 51820589056,
+        "sampled_peak_group_rss_bytes": 321253376,
+        "samples": 341,
+        "policy": {
+          "cpu": 6,
+          "nice": 10,
+          "workers": 1,
+          "available_reserve_bytes": 13958643712,
+          "group_rss_limit_bytes": 536870912,
+          "address_space_bytes": 2147483648,
+          "cpu_seconds": 45,
+          "wall_seconds": 180
+        },
+        "remaining_live_owned_pids": [],
+        "group_terminal": true
+      },
+      "disposition": "Length/time-only policy reproduced the recorded provider diagnostic. The launcher also still assumed no PharmacophoreMT import for this selection."
+    },
+    "annotations-complete-normal": {
+      "passed": 269,
+      "failed": 0,
+      "source_commit": "db69e8a961c78bcf71f93915dcd20f7cb58897bb",
+      "program_sha256": "167521dbc4aeeb45d1ba07e4c311e3ba4a97ddbe347bee26251902edaa9a7827",
+      "stdout_sha256": "090f93f7c30ad505a1f9b31fd3ab8057ae7afb020add0de9b25227e4160e87f6",
+      "resource": {
+        "process_started": true,
+        "exit_code": 0,
+        "resource_interruption": null,
+        "termination_signal": null,
+        "elapsed_seconds": 36.00463229394518,
+        "minimum_available_bytes": 52817965056,
+        "sampled_peak_group_rss_bytes": 326406144,
+        "samples": 351,
+        "policy": {
+          "cpu": 6,
+          "nice": 10,
+          "workers": 1,
+          "available_reserve_bytes": 13958643712,
+          "group_rss_limit_bytes": 536870912,
+          "address_space_bytes": 2147483648,
+          "cpu_seconds": 45,
+          "wall_seconds": 180
+        },
+        "remaining_live_owned_pids": [],
+        "group_terminal": true
+      },
+      "invocation": {
+        "mode": "source",
+        "arguments": [
+          "normal",
+          "tests/test_interface_characterization_annotation.py",
+          "tests/test_interface_selection_context.py",
+          "tests/test_contact_record_options.py",
+          "tests/test_interface_json_object_order.py"
+        ],
+        "interpreter": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+        "source_snapshot_sha256": "10337e17a27b3894c5a3d6673c01d17e26f47e23063bc4cab7c79eb3d73d0ce3",
+        "source_inputs_unchanged": true,
+        "native_binary_mapped": true,
+        "exit_code": 0
+      }
+    },
+    "annotations-complete-pmfs": {
+      "passed": 269,
+      "failed": 0,
+      "source_commit": "db69e8a961c78bcf71f93915dcd20f7cb58897bb",
+      "program_sha256": "167521dbc4aeeb45d1ba07e4c311e3ba4a97ddbe347bee26251902edaa9a7827",
+      "stdout_sha256": "b093bd29e88ee1475c437378c8625869f70cf6a3e44b3bfabb404e205229cd2d",
+      "resource": {
+        "process_started": true,
+        "exit_code": 0,
+        "resource_interruption": null,
+        "termination_signal": null,
+        "elapsed_seconds": 35.19196479814127,
+        "minimum_available_bytes": 50791649280,
+        "sampled_peak_group_rss_bytes": 325967872,
+        "samples": 343,
+        "policy": {
+          "cpu": 6,
+          "nice": 10,
+          "workers": 1,
+          "available_reserve_bytes": 13958643712,
+          "group_rss_limit_bytes": 536870912,
+          "address_space_bytes": 2147483648,
+          "cpu_seconds": 45,
+          "wall_seconds": 180
+        },
+        "remaining_live_owned_pids": [],
+        "group_terminal": true
+      },
+      "invocation": {
+        "mode": "source",
+        "arguments": [
+          "pmfs",
+          "tests/test_interface_characterization_annotation.py",
+          "tests/test_interface_selection_context.py",
+          "tests/test_contact_record_options.py",
+          "tests/test_interface_json_object_order.py"
+        ],
+        "interpreter": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+        "source_snapshot_sha256": "10337e17a27b3894c5a3d6673c01d17e26f47e23063bc4cab7c79eb3d73d0ce3",
+        "source_inputs_unchanged": true,
+        "native_binary_mapped": true,
+        "exit_code": 0
+      }
+    }
+  },
+  "raw_logs": ".molsyssuite/owner-progress-20261123"
+}
