@@ -44,6 +44,27 @@ and a 13 GiB monitored reserve. Peak sampled group RSS was below 404 MiB.
 The SDK retired its fixtures and import entries. Hosted and packaged delivery
 retain their separate evidence requirements.
 
+## Ionic records 0.4 and 0.5
+
+[BindingMT #97](https://git.uibcdf.org/MolI/bindingmt/issues/97) extends the
+existing native scope check to saved ionic observations. The declared
+participants, group order and contexts must agree with their original
+observations. Question revisions preserve those fields. The regression uses
+frozen original 0.4 records and current 0.5 records from the existing synthetic
+case. It changes each outer scope field for initial and revised records and
+checks refusal through the public reader with molecular work blocked. All
+twelve changed records were accepted before the correction.
+
+A broader trial reported 137 pytest passes and then detected a changed
+PharmacophoreMT source file in the post-run snapshot. Its logs are retained.
+The independent selection passed 86 tests with nm/ps and 86 with pm/fs,
+with no PharmacophoreMT import. It covers preserved older records, ionic order
+admission, H-R2 saved annotations, the data core and the preceding native
+contact and burial scope guard. The
+[ionic receipt](2026-11-23_ionic_interface_scope_receipt.json) records the
+exact source identities, fixtures, selectors and resource outcomes.
+Both selections used one CPU and peaked below 234 MiB sampled group RSS.
+
 ## Owner handoff
 
 The verified saved-reader evidence and exact four owner questions are on
@@ -54,3 +75,8 @@ PharmacophoreMT #86 and PeptideMT #15 were still awaiting owner replies at
 the issue check. Continue on the first accepted exact case through
 [BindingSite #43](https://git.uibcdf.org/MolI/bindingmt/issues/43) or
 [BindingInterface #44](https://git.uibcdf.org/MolI/bindingmt/issues/44).
+
+The remaining native construction control under unyt has a separate owner
+route. The current isolated scalar reproduction is attached to
+[PyUnitWizard #85](https://git.uibcdf.org/MolI/pyunitwizard/issues/85#issuecomment-11063).
+Requalify native construction once the owner supplies a supported revision.

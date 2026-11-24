@@ -228,7 +228,9 @@ is not installed/public/platform, broad chemistry or the held full scientific su
 
 ## Next owner actions
 
-Receive PyUnitWizard #156's supported correction, then rerun the strict unyt
+Receive a supported correction through
+[PyUnitWizard Forgejo #85](https://git.uibcdf.org/MolI/pyunitwizard/issues/85#issuecomment-11063),
+which carries the isolated reproduction of historical #156. Then rerun the strict unyt
 construction control and affected policies; do not silently retain an xfail after
 owner repair. Additional chemical families require their own definition/receiving,
 not reclassification of geometric contacts. Receive the remaining exact PeptideMT

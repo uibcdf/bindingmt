@@ -22,6 +22,9 @@ saved Interface scope correction. The
 [qualification checkpoint](checkpoints/2026-11-23_native_interface_scope.md)
 records the affected record versions and observed results.
 
+[Forgejo #97](https://git.uibcdf.org/MolI/bindingmt/issues/97) extends that
+correction to [saved ionic records](checkpoints/2026-11-23_native_interface_scope.md#ionic-records-04-and-05).
+
 ## Local workspace recovery — 2026-11-19
 
 [Forgejo #40](https://git.uibcdf.org/MolI/bindingmt/issues/40) tracks the later

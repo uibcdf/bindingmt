@@ -1387,7 +1387,7 @@ consumer receiving. The [recovered history and live issue map](checkpoints/2026-
 record the provider continuations and evidence used to resume the work.
 
 The [native scope checkpoint](checkpoints/2026-11-23_native_interface_scope.md)
-qualifies the saved contact and burial reader against contradictory displayed
+qualifies saved contact, burial and ionic records against contradictory displayed
 participants, group order and contexts.
 
 The [footprint-to-Site bridge](checkpoints/2026-11-23_footprint_site.md) has completed
@@ -1440,7 +1440,8 @@ qualifies sorted/reversed JSON and actual old 0.4 compatibility, with explicit
 new ionic record 0.5 ordering. Its 229 passes/1 strict owner xfail per policy
 cover the directly affected modules; the prior 105 unrelated result/helper cases
 are outside this selection. Complete exact P controls and record #195 disposition.
-Receive PyUnitWizard #156 for unyt native construction. T0/T1 now has its finite
+Receive the [PyUnitWizard Forgejo follow-up](https://git.uibcdf.org/MolI/pyunitwizard/issues/85)
+to historical #156 for unyt native construction. T0/T1 now has its finite
 source receiving above; stronger/transferred profiles remain separate. Remaining H/P inputs and later application choices
 retain the owners and gates in the
 [readiness ledger](binding_interface_plan_review.md#8-sufficiency-for-the-agreed-implementation-programme).

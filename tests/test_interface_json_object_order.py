@@ -215,6 +215,54 @@ def test_actual_original_04_records_remain_readable_without_rewriting_history(
     assert path.read_bytes() == raw
 
 
+@pytest.mark.parametrize('version', ('0.4', '0.5'))
+@pytest.mark.parametrize('field', ('participants', 'grouping', 'contexts'))
+@pytest.mark.parametrize('revised', (False, True), ids=('initial', 'revised'))
+def test_saved_ionic_scope_matches_original_observations(
+    version, field, revised, request, monkeypatch, tmp_path
+):
+    if version == '0.4':
+        interface = bmt.BindingInterface.read(
+            FROZEN / ('I1.json' if revised else 'I0.json'), experimental=True
+        )
+    else:
+        interface = ionic(request.getfixturevalue('source'))
+        if revised:
+            interface = interface.revise(
+                question={
+                    'kind': 'association',
+                    'description': 'Review the same observations',
+                },
+                reason='Refine the stored question',
+            )
+    valid = interface.to_dict()
+    assert valid['format_version'] == version
+    assert bool(valid['derivation']['parents']) == revised
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError('Saved reading must not perform molecular work')
+
+    for operation in ('get', 'select', 'convert'):
+        monkeypatch.setattr(msm, operation, forbidden)
+    assert bmt.BindingInterface.from_dict(valid, experimental=True).to_dict() == valid
+    record = interface.to_dict()
+    if field == 'participants':
+        record[field][next(iter(record[field]))]['source_id'] = 'different-source'
+    elif field == 'grouping':
+        record[field].reverse()
+    else:
+        record[field]['native_interactions']['source_id'] = 'different-source'
+    assert record['analyses'] == valid['analyses']
+    record['content_sha256'] = _digest(record)
+    path = tmp_path / 'contradictory.json'
+    path.write_text(json.dumps(record))
+
+    with pytest.raises(bmt.exceptions.ArgumentError) as error:
+        bmt.BindingInterface.read(path, experimental=True)
+    assert error.value.extra['arg_name'] == field
+    assert interface.to_dict() == valid
+
+
 def test_04_unknown_order_refuses_new_construction_before_molecular_work(monkeypatch):
     pytest.importorskip('pharmacophoremt')
     interface = bmt.BindingInterface.read(FROZEN / 'I0.json', experimental=True)

@@ -23,8 +23,9 @@ reproduces the saved observations under both unit policies. The owner
 dispositions in TopoMT #73 govern the next Site receiving increment.
 
 The [native Interface scope checkpoint](checkpoints/2026-11-23_native_interface_scope.md)
-qualifies the correction for saved contact and burial records. TopoMT #73
+qualifies the correction for saved contact, burial and ionic records. TopoMT #73
 has received the current reader evidence and exact owner questions.
+PyUnitWizard #85 has the isolated elementary-charge reproduction.
 
 ## Old checkout retired — 2026-11-20
 

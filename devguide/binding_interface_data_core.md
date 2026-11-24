@@ -69,8 +69,8 @@ assert interface.summary()['analyses']['declared']['finding_count'] == 0
 
 ## Analysis outcomes and original associations
 
-For native contact and burial records, the current participants, group order
-and contexts must agree with the original calculation claim. A question
+For native contact, burial and ionic records, the current participants, group
+order and contexts must agree with their original observations. A question
 revision keeps that molecular scope. The
 [native scope checkpoint](checkpoints/2026-11-23_native_interface_scope.md)
 records the reader regression and its qualification.

@@ -1,0 +1,182 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/bindingmt/issues/97",
+  "base_source": "5c5741e81f78aeb016382ed2c9ffb7a5bfb52101",
+  "scope": "Saved ionic scope 0.4/0.5, initial and revised records; compatible native 0.2/0.3 scope and historical readback.",
+  "qualified_files_sha256": {
+    "bindingmt/core/interface.py": "50376514ae2430f211d1f1b0e399fc1412fac001b7b73486a3cf767a0c748766",
+    "tests/test_interface_json_object_order.py": "4fbfa86878f356d7c7b01d17433aea47d23dc660224278bc0d3efc7bdded594b",
+    "tests/data/interface_order_compat/original_04/I0.json": "76316bf0c5b54bcf5da42527d3969d81d3103d8f572720d855956d8c10a2a579",
+    "tests/data/interface_order_compat/original_04/I1.json": "1ade4c8d22d1c31688ada63b8ddbfeaccf503f67d5ab529931dd34ffd44fdd3b",
+    "tests/data/interface_native_handoff/cb6af716/source.h5msm": "75ed110abb15515ed33806cdd03d9958eb231b3fbe2427dec0ffbc70aa287d1b"
+  },
+  "native_binary": {
+    "path": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/_rust.abi3.so",
+    "sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce"
+  },
+  "provider_sources": {
+    "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "pyunitwizard": "4b68ca4e2ed2457903f9f8f78fe73694b262f2bd",
+    "argdigest": "39e10ff11b7f688fb675496d4d378f4e534ac068",
+    "smonitor": "0319f6539f03987ebec13c3f01bf59de63f2719a",
+    "depdigest": "60179c1f94c81045902557d1ca9599d4827160b8",
+    "pytest_receptor": "4687c72789df43b695d7cdfeff9ce32e2c6ea62b"
+  },
+  "validation": {
+    "before-fix": {
+      "checked": 12,
+      "outcome": "red-before-fix",
+      "invocation": {
+        "mode": "source",
+        "arguments": [
+          "normal",
+          "tests/test_interface_json_object_order.py::test_saved_ionic_scope_matches_original_observations"
+        ],
+        "interpreter": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+        "source_snapshot_sha256": "dfbf3c806ff2cc15b606f14f191142a4952592141fe0094c95b69b97fdd2e5e1",
+        "source_inputs_unchanged": true,
+        "native_binary_mapped": true,
+        "exit_code": 1
+      },
+      "program_sha256": "5363f119cd45124ca8902ec7d1a7ce04ff24cd7361df0e97524232b1e77afe7e",
+      "resource": {
+        "exit_code": 1,
+        "elapsed_seconds": 8.795941920019686,
+        "minimum_available_bytes": 54229991424,
+        "sampled_peak_group_rss_bytes": 237621248,
+        "policy": {
+          "cpu": 6,
+          "nice": 10,
+          "workers": 1,
+          "available_reserve_bytes": 13958643712,
+          "group_rss_limit_bytes": 536870912,
+          "address_space_bytes": 2147483648,
+          "cpu_seconds": 45,
+          "wall_seconds": 180
+        }
+      }
+    },
+    "independent-normal": {
+      "checked": 86,
+      "outcome": "passed",
+      "invocation": {
+        "mode": "source",
+        "arguments": [
+          "normal",
+          "tests/test_interface_json_object_order.py::test_saved_ionic_scope_matches_original_observations",
+          "tests/test_interface_json_object_order.py::test_actual_original_04_records_remain_readable_without_rewriting_history",
+          "tests/test_interface_json_object_order.py::test_malformed_or_downgraded_05_order_is_refused",
+          "tests/test_interface_json_object_order.py::test_h_r2_annotations_use_saved_axes_even_after_key_normalization",
+          "tests/test_interface_json_object_order.py::test_unknown_old_order_is_not_upgraded_by_geometric_annotation",
+          "tests/test_binding_interface.py",
+          "tests/test_site_interface_walkthrough.py::test_native_interfaces_refuse_contradictory_saved_scope"
+        ],
+        "interpreter": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+        "source_snapshot_sha256": "eb93c8b4abbae1da385a291ab57feb36dd41743e1768829d9c4e3f41170aa3e2",
+        "source_inputs_unchanged": true,
+        "native_binary_mapped": true,
+        "exit_code": 0
+      },
+      "program_sha256": "9fa5a0c9563dfe7dd17f211e31be64f680805d108a90699595a723f0c092014e",
+      "resource": {
+        "exit_code": 0,
+        "elapsed_seconds": 14.6463113038335,
+        "minimum_available_bytes": 53986934784,
+        "sampled_peak_group_rss_bytes": 244695040,
+        "policy": {
+          "cpu": 6,
+          "nice": 10,
+          "workers": 1,
+          "available_reserve_bytes": 13958643712,
+          "group_rss_limit_bytes": 536870912,
+          "address_space_bytes": 2147483648,
+          "cpu_seconds": 45,
+          "wall_seconds": 180
+        }
+      }
+    },
+    "independent-pmfs": {
+      "checked": 86,
+      "outcome": "passed",
+      "invocation": {
+        "mode": "source",
+        "arguments": [
+          "pmfs",
+          "tests/test_interface_json_object_order.py::test_saved_ionic_scope_matches_original_observations",
+          "tests/test_interface_json_object_order.py::test_actual_original_04_records_remain_readable_without_rewriting_history",
+          "tests/test_interface_json_object_order.py::test_malformed_or_downgraded_05_order_is_refused",
+          "tests/test_interface_json_object_order.py::test_h_r2_annotations_use_saved_axes_even_after_key_normalization",
+          "tests/test_interface_json_object_order.py::test_unknown_old_order_is_not_upgraded_by_geometric_annotation",
+          "tests/test_binding_interface.py",
+          "tests/test_site_interface_walkthrough.py::test_native_interfaces_refuse_contradictory_saved_scope"
+        ],
+        "interpreter": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+        "source_snapshot_sha256": "eb93c8b4abbae1da385a291ab57feb36dd41743e1768829d9c4e3f41170aa3e2",
+        "source_inputs_unchanged": true,
+        "native_binary_mapped": true,
+        "exit_code": 0
+      },
+      "program_sha256": "9fa5a0c9563dfe7dd17f211e31be64f680805d108a90699595a723f0c092014e",
+      "resource": {
+        "exit_code": 0,
+        "elapsed_seconds": 14.577568165026605,
+        "minimum_available_bytes": 54177804288,
+        "sampled_peak_group_rss_bytes": 244695040,
+        "policy": {
+          "cpu": 6,
+          "nice": 10,
+          "workers": 1,
+          "available_reserve_bytes": 13958643712,
+          "group_rss_limit_bytes": 536870912,
+          "address_space_bytes": 2147483648,
+          "cpu_seconds": 45,
+          "wall_seconds": 180
+        }
+      }
+    }
+  },
+  "discarded_trial": {
+    "pytest_passed": 137,
+    "resource": {
+      "exit_code": 1,
+      "elapsed_seconds": 32.37516345502809,
+      "minimum_available_bytes": 54154645504,
+      "sampled_peak_group_rss_bytes": 321945600,
+      "policy": {
+        "cpu": 6,
+        "nice": 10,
+        "workers": 1,
+        "available_reserve_bytes": 13958643712,
+        "group_rss_limit_bytes": 536870912,
+        "address_space_bytes": 2147483648,
+        "cpu_seconds": 45,
+        "wall_seconds": 180
+      }
+    },
+    "changed_observed_source": "pharmacophoremt/validation/screening_runs.py",
+    "before_sha256": "0ec81efb87d8bc3dc515675d4e53357a7650fe865ce4f2a74325ecc328f1f372",
+    "later_sha256": "25421b5be06ca32c44649881f1346b0666be84c8cb86fa36ce3b7a2741ea650d",
+    "reason": "Provider source comparison failed after tests. Qualification uses the smaller provider-independent selection."
+  },
+  "charge_probe": {
+    "pyunitwizard_commit": "4b68ca4e2ed2457903f9f8f78fe73694b262f2bd",
+    "unyt": "3.2.0",
+    "observations": [
+      {
+        "form": "pint",
+        "quantity": "1 elementary_charge"
+      },
+      {
+        "form": "unyt",
+        "error": "UnitParseError",
+        "message": "Could not find unit symbol 'elementary_charge' in the provided symbols."
+      }
+    ]
+  },
+  "charge_probe_handoff": {
+    "verified_utc": "2026-11-24T02:32:10.003766+00:00",
+    "issue": "https://git.uibcdf.org/MolI/pyunitwizard/issues/85",
+    "comment": "https://git.uibcdf.org/MolI/pyunitwizard/issues/85#issuecomment-11063",
+    "exact_body_sha256": "9ef24685cdfdb08918813e5273b6602295895989bd207c812509e36bf1ff6214"
+  },
+  "local_logs": ".molsyssuite/local-plan-20261123"
+}
