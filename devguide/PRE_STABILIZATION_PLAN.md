@@ -1,5 +1,10 @@
 # Core and Extended delivery before stabilization
 
+The [0.2.0 source candidate](releases/0.2.0_candidate.md) records the exact
+experimental Site and Interface increment proposed for a Forgejo tag. The
+remaining release and Core-plus-Extended checks continue under their current
+owners.
+
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 qualifies the 0.2 application's whole-frame witness at problem and export use.
 Historical 0.1 TopoMT boxes require recapture before live application.

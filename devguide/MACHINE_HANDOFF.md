@@ -1,5 +1,10 @@
 # New-machine development handoff
 
+Resume the [0.2.0 source candidate](releases/0.2.0_candidate.md) from `3b9f2a0`.
+Use its exact recorded wheel, provider identities and test scope when reviewing
+the release gates under [BindingMT #71](https://git.uibcdf.org/MolI/bindingmt/issues/71).
+Keep any new candidate's evidence separate from this check.
+
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 records the failure reproduction, 0.2 compatibility and 261 passing checks
 per policy. Resume positive prepared-payload receiving with the exact prepared

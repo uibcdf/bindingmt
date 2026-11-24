@@ -1,5 +1,10 @@
 # Roadmap
 
+The [0.2.0 source candidate](releases/0.2.0_candidate.md) fixes `3b9f2a0` for
+the first reproducible native Site and Interface milestone. Its scoped local
+receipt and open release checks govern preparation for the proposed private
+Forgejo tag. The two implementation plans retain their own closeout gates.
+
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 qualifies rechecking the complete selected original frame at actual box use.
 The original #73 artifact set supplies the detector input and saved result.

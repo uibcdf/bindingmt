@@ -32,6 +32,15 @@ source-only delivery publishes no package or GitHub Release. Broader Core/
 Extended, science, public-platform and stability criteria remain prospective;
 the future ladder below is not a fixed minor-count schedule.
 
+## Proposed next source checkpoint — 2026-11-24
+
+The [0.2.0 candidate record](releases/0.2.0_candidate.md) fixes source `3b9f2a0`
+for the experimental native Site and Interface workflow. It records local
+receiving and the open exact-candidate release checks. The ladder below keeps
+the original public Conda proposal. If the maintainer selects the source tag,
+assign a future Conda version when that delivery is ready.
+[BindingMT #71](https://git.uibcdf.org/MolI/bindingmt/issues/71)
+
 ## Why consolidate intermediate versions
 
 BindingMT has meaningful software, workflow and scientific checkpoints worth

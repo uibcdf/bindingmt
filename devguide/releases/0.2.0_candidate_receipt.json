@@ -1,0 +1,102 @@
+{
+  "candidate": "3b9f2a0ef0e9a352c86d6611349075ec1b7414a4",
+  "tree": "41ef9b520dc85f31d56614696ef50262b274da9f",
+  "intended_version": "0.2.0",
+  "route": "proposed private Forgejo lightweight source tag",
+  "date": "2026-11-24",
+  "owner_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/71",
+  "tested_platform": "Linux x86_64",
+  "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+  "wheel": {
+    "name": "bindingmt-0.2.0-py3-none-any.whl",
+    "sha256": "737c0106e3e6a5ccc9fcb3ec65f239a0a069df54e57f51405f0e141198f64bf4",
+    "runtime_paths": 91,
+    "source_inputs_sha256": {
+      "LICENSE": "39c2e0c912d910a33ff5e6a7fd82a02a6872ed479e0dcd816ac387a02e9c4063",
+      "README.md": "b7371c0e28811e4d1780ba730168b830c2d2f73bc8ebde494f2cec0a0428e0cc",
+      "pyproject.toml": "87027cfb4c304f63773820ac5a76807da4d6a6a9bd06aefeab1b2303ad7eda59",
+      "devtools/conda-build/resources.toml": "f9dceca88d88248b920ea5bb83c9c8a0a73f2f81b7f8f883ca0775f0e96db7d1"
+    },
+    "build_tools": {
+      "build": "1.6.1",
+      "packaging": "26.3",
+      "setuptools": "84.2.1",
+      "versioningit": "3.3.0",
+      "wheel": "0.48.0"
+    },
+    "build_checkout_retired": true
+  },
+  "provider_sources": {
+    "argdigest": "39e10ff11b7f688fb675496d4d378f4e534ac068",
+    "depdigest": "60179c1f94c81045902557d1ca9599d4827160b8",
+    "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "pyunitwizard": "4b68ca4e2ed2457903f9f8f78fe73694b262f2bd",
+    "smonitor": "0319f6539f03987ebec13c3f01bf59de63f2719a"
+  },
+  "molsysmt_mapped_binary_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+  "policy": {
+    "source": "698fbdfd4b0a53b6b7cc49815e1102cd9c117749",
+    "tag": "policy-v1.6.0",
+    "local_gates": {
+      "conformance": 0,
+      "lint": 0,
+      "format": 0
+    },
+    "candidate_source_export_gates": {
+      "ruff": 0,
+      "format": 0,
+      "indexes": 0,
+      "resources": 0,
+      "contract": 0,
+      "documentation-custody": 0
+    }
+  },
+  "test_inputs_sha256": "58736f9821dcb23d2001e33eb977deee5f31f082b0724eb90a30b23de9a52178",
+  "test_selectors": [
+    "tests/test_binding_site.py",
+    "tests/test_binding_interface.py",
+    "tests/test_interface_contacts.py",
+    "tests/test_interface_burial.py",
+    "tests/test_site_interface_walkthrough.py"
+  ],
+  "runtime_environment": "Disposable virtual environments over MolI_dev@3.14 and its development providers",
+  "runs": [
+    {
+      "units": [
+        "nm",
+        "ps"
+      ],
+      "passed": 218,
+      "elapsed_seconds": 31.24376918701455,
+      "sampled_peak_rss_bytes": 444518400,
+      "available_memory_reserve_bytes": 13958643712,
+      "logical_cpus": 1,
+      "workers": 1,
+      "installed_distributions_sha256": "7050320dbea3cc6557f7c21c14fcbf4b14dc9265a36656f34b0559a0aa1d2407",
+      "pytest_xml_sha256": "85f1d838a108a4eb646ac84d31179763a0698ff2ee79df87d9c62836712a6b86",
+      "temporary_environment_retired": true
+    },
+    {
+      "units": [
+        "pm",
+        "fs"
+      ],
+      "passed": 218,
+      "elapsed_seconds": 30.80952743301168,
+      "sampled_peak_rss_bytes": 444301312,
+      "available_memory_reserve_bytes": 13958643712,
+      "logical_cpus": 1,
+      "workers": 1,
+      "installed_distributions_sha256": "ace47bf4315127700de795833c3c614f3f4916b027e544410808b70d77aab5f5",
+      "pytest_xml_sha256": "3ab08c978a43f3549899c9057452a6c734326597bf7371970beef3c17f5bbb88",
+      "temporary_environment_retired": true
+    }
+  ],
+  "raw_local_root": ".molsyssuite/next-source-tag-20261124",
+  "first_attempt": "The first nm/ps launcher stopped before installation or collection because its policy argument was omitted. The complete corrected cell passed.",
+  "pending_scope": [
+    "Release regression beyond the recorded selectors",
+    "Managed source dependency reconstruction and installed release coverage",
+    "Maintainer tag decision and release notice"
+  ]
+}

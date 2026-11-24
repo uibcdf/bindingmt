@@ -1,5 +1,11 @@
 # BindingMT Development Guide
 
+## Next source milestone — 2026-11-24
+
+The [0.2.0 candidate record](releases/0.2.0_candidate.md) identifies the
+proposed lightweight Forgejo tag, its native Site and Interface workflow,
+exact local evidence and remaining release checks.
+
 ## Footprint-to-BindingSite qualification — 2026-11-23
 
 Development resumed in `MolI_dev@3.14`. The experimental footprint-to-Site
