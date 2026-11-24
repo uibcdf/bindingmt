@@ -7,6 +7,7 @@ import pyunitwizard as puw
 from pyunitwizard.record import QuantityRecord
 
 from bindingmt._private.interface_contacts import length_record, length_values
+from bindingmt._private.interface_context import uses_legacy_geometry
 from bindingmt._private.interface_records import _names_on_axes, _require
 
 DEFINITION = 'bindingmt.cartesian_sasa_burial@1'
@@ -130,6 +131,7 @@ def validate_calculation(value):
         'context',
         'Preserve the fixed Cartesian source/environment.',
     )
+    uses_legacy_geometry(context)
     for key in ('structure_index', 'source_structure_index'):
         _require(
             type(context.get(key)) is int and context[key] >= 0,

@@ -36,6 +36,16 @@ is introduced by annotation. The caller still admits unchanged complete topology
 and original analysis identity; snapshots are not foreign-source authentication.
 Recheck the borrowed source after composing; no atomic concurrent-edit guarantee.
 
+New ionic, contact and burial records identify the native-coordinate input to
+their fingerprint as `geometry_digest_source: native_coordinates`. The public
+MolSysMT Structures reader supplies the ordered nanometer positions before
+session-standard display conversion. This keeps the exact fingerprint stable
+when changing the application's distance unit. Historical records without that
+field are checked using the original session-standard query, so reuse them
+under their original unit policy. Recompute from the admitted source to obtain
+a policy-independent fingerprint for an older observation when needed.
+[Unit-policy replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
+
 ## Result, persistence and semantics
 
 Return a new immutable BindingInterface with an immediate parent and explicit

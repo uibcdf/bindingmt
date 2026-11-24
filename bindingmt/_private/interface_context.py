@@ -8,6 +8,8 @@ import pyunitwizard as puw
 
 from bindingmt._private.interface_records import _require
 
+NATIVE_GEOMETRY_SOURCE = 'native_coordinates'
+
 
 def _integer(value, name):
     _require(
@@ -18,14 +20,31 @@ def _integer(value, name):
     return int(value)
 
 
-def _geometry_digest(msm, source, selected, frame):
-    coordinates = msm.get(
-        source,
-        element='atom',
-        selection=selected,
-        structure_indices=[frame],
-        coordinates=True,
+def uses_legacy_geometry(context):
+    if 'geometry_digest_source' not in context:
+        return True
+    _require(
+        context['geometry_digest_source'] == NATIVE_GEOMETRY_SOURCE,
+        'context',
+        'Use the supported source for the coordinate fingerprint.',
     )
+    return False
+
+
+def _geometry_digest(msm, source, selected, frame, *, legacy=False):
+    if legacy:
+        # Existing records used the session-standardized public query.
+        coordinates = msm.get(
+            source,
+            element='atom',
+            selection=selected,
+            structure_indices=[frame],
+            coordinates=True,
+        )
+    else:
+        coordinates = source.structures.get_coordinates(
+            indices=selected, structure_indices=[frame]
+        )
     _require(
         coordinates is not None,
         'molecular_system',

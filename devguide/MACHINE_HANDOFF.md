@@ -8,6 +8,10 @@ closeouts. Preserve the recorded `3b9f2a0` wheel and receipt as the preliminary
 baseline. Select and qualify the final candidate under
 [BindingMT #71](https://git.uibcdf.org/MolI/bindingmt/issues/71) after closeout.
 
+The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
+records the new fingerprint convention, historical compatibility and the
+actual replay results. The next external handoff follows issues #43 and #44.
+
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 records the failure reproduction, 0.2 compatibility and 261 passing checks
 per policy. Resume positive prepared-payload receiving with the exact prepared

@@ -1407,6 +1407,11 @@ qualifies BindingMT and MolSysMT bootstrap in both import orders. Continue H0/H1
 with the shared Pint baseline while PyUnitWizard #85 owns the pending unyt
 elementary-charge construction control.
 
+The [geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
+qualifies saved ionic, contact and burial evidence for reassociation after an
+application unit-policy change. The original-policy path for earlier records
+remains available.
+
 The [footprint-to-Site bridge](checkpoints/2026-11-23_footprint_site.md) has completed
 its pending local checks, including both unit policies. The interface owner
 and consumer items below retain their separate acceptance criteria.

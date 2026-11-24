@@ -67,6 +67,42 @@ def ref(path):
     return {'uri': path.name, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
 
 
+@pytest.mark.parametrize(
+    'capture_units,use_units',
+    [(['nm', 'ps'], ['pm', 'fs']), (['pm', 'fs'], ['nm', 'ps'])],
+)
+def test_saved_characterizations_can_be_reused_under_another_unit_policy(
+    source, tmp_path, capture_units, use_units
+):
+    # Rigid translation of the authored four-ion case. The x component
+    # exercises a binary64 coordinate that does not round-trip via pm.
+    observations = dict(source.interactions)
+    coordinates = source.structures.get_coordinates(structure_indices=[0])
+    coordinates += puw.quantity([0.030000000000000027, 0, 0], 'nm')
+    source.structures.set_coordinates(structure_indices=[0], value=coordinates)
+    source.interactions = observations
+
+    with puw.context(default_form='pint', standard_units=capture_units):
+        initial = characterize(source)
+        calculations = evidence(source)
+        initial.save(tmp_path / 'ionic.json')
+        for label, calculation in calculations.items():
+            calculation.save(tmp_path / f'{label}.json')
+    with puw.context(default_form='pint', standard_units=use_units):
+        saved = {
+            label: bmt.BindingInterface.read(
+                tmp_path / f'{label}.json', experimental=True
+            )
+            for label in calculations
+        }
+        initial = bmt.BindingInterface.read(tmp_path / 'ionic.json', experimental=True)
+        annotated = initial.with_characterizations(
+            source, characterizations=saved, participant='C'
+        )
+        for label, calculation in calculations.items():
+            assert annotated.characterizations[label]['record'] == calculation.to_dict()
+
+
 def test_actual_ionic_and_geometry_composition_retains_each_definition(
     source, tmp_path
 ):

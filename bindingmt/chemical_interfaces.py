@@ -9,7 +9,12 @@ import pyunitwizard as puw
 from argdigest import arg_digest
 from depdigest import dep_digest
 
-from bindingmt._private.interface_context import _geometry_digest, _integer
+from bindingmt._private.interface_context import (
+    NATIVE_GEOMETRY_SOURCE,
+    _geometry_digest,
+    _integer,
+    uses_legacy_geometry,
+)
 from bindingmt._private.interface_ionic import (
     DEFINITION,
     METHOD,
@@ -35,6 +40,7 @@ def _scope(
     source_id,
     max_source_atoms=4096,
     max_native_occurrences=65536,
+    legacy_geometry=False,
 ):
     import molsysmt as msm
 
@@ -150,7 +156,10 @@ def _scope(
         'molecular_system',
         'The admitted source requires known stored formal charges.',
     )
-    geometry = _geometry_digest(msm, molecular_system, list(range(count)), frame)
+    all_atoms = list(range(count))
+    geometry = _geometry_digest(
+        msm, molecular_system, all_atoms, frame, legacy=legacy_geometry
+    )
     context = {
         'profile': DEFINITION,
         'analysis_names': list(analysis_names),
@@ -184,6 +193,8 @@ def _scope(
             'max_native_occurrences': max_native_occurrences,
         },
     }
+    if not legacy_geometry:
+        context['geometry_digest_source'] = NATIVE_GEOMETRY_SOURCE
     # The reusable owner tool owns whole-center recognition and cut-center refusal.
     for axis in axes.values():
         msm.physchem.get_charge_centers(
@@ -273,7 +284,10 @@ def _scope(
         }
         selected[name] = view
     _require(
-        _geometry_digest(msm, molecular_system, list(range(count)), frame) == geometry,
+        _geometry_digest(
+            msm, molecular_system, all_atoms, frame, legacy=legacy_geometry
+        )
+        == geometry,
         'molecular_system',
         'Source coordinates changed during the operation.',
     )
@@ -375,6 +389,7 @@ def _recheck(interface, molecular_system, *, analysis_names=None, require_order=
         analysis_names=sorted(views) if order is None else order,
         structure_index=context['structure_index'],
         source_id=context['source_id'],
+        legacy_geometry=uses_legacy_geometry(context),
         **context['limits'],
     )
     if interface.to_dict()['format_version'] == '0.4':

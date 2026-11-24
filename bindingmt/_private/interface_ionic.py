@@ -6,6 +6,7 @@ import numpy as np
 import pyunitwizard as puw
 from pyunitwizard.record import QuantityRecord
 
+from bindingmt._private.interface_context import uses_legacy_geometry
 from bindingmt._private.interface_records import _digest, _require
 from bindingmt._private.serialization import json_copy
 
@@ -93,6 +94,7 @@ def validate_observation(value):
         'context',
         'Preserve the admitted Cartesian identity-axis scope.',
     )
+    uses_legacy_geometry(context)
     for key in ('n_atoms', 'n_structures', 'structure_index', 'chemical_state_index'):
         _require(
             type(context.get(key)) is int

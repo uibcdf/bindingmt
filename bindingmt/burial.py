@@ -20,6 +20,7 @@ from bindingmt._private.interface_burial import (
 )
 from bindingmt._private.interface_contacts import length_record
 from bindingmt._private.interface_context import (
+    NATIVE_GEOMETRY_SOURCE,
     _geometry_digest,
     _integer,
     admit_axes,
@@ -256,6 +257,7 @@ def calculate_interface_burial(
         'group_axis': 'input_molsys.group_index',
         'environment': 'selected_A_union_B',
         'geometry_sha256_nm_float64': geometry,
+        'geometry_digest_source': NATIVE_GEOMETRY_SOURCE,
         'projections': projections,
         'caller_preconditions': [
             'intended identity/state and supplied H inventory',

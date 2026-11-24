@@ -15,6 +15,7 @@ from bindingmt._private.interface_contacts import (
     length_record,
 )
 from bindingmt._private.interface_context import (
+    NATIVE_GEOMETRY_SOURCE,
     _geometry_digest,
     _integer,
     admit_axes,
@@ -147,6 +148,7 @@ def calculate_interface_contacts(
         'pbc': False,
         'group_axis': 'input_molsys.group_index',
         'geometry_sha256_nm_float64': geometry,
+        'geometry_digest_source': NATIVE_GEOMETRY_SOURCE,
         'caller_preconditions': [
             'intended source/state and hydrogen representation',
             'stable input identity, topology/state association and whole Cartesian geometry during the call',

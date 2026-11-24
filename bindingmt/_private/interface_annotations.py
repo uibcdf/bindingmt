@@ -10,7 +10,11 @@ from bindingmt._private.interface_burial import RADII_FIELD
 from bindingmt._private.interface_burial import participant_order as surface_order
 from bindingmt._private.interface_contacts import length_values
 from bindingmt._private.interface_contacts import participant_order as contact_order
-from bindingmt._private.interface_context import _geometry_digest, source_metadata
+from bindingmt._private.interface_context import (
+    _geometry_digest,
+    source_metadata,
+    uses_legacy_geometry,
+)
 from bindingmt._private.interface_records import _digest, _require
 from bindingmt._private.serialization import json_copy
 
@@ -250,9 +254,16 @@ def _check_source(msm, molecular_system, calculation, context):
                 'molecular_system',
                 'Current public radii differ from the recorded surface model.',
             )
+    source_context = calculation['context']
     _require(
-        _geometry_digest(msm, molecular_system, selected, context['structure_index'])
-        == calculation['context']['geometry_sha256_nm_float64'],
+        _geometry_digest(
+            msm,
+            molecular_system,
+            selected,
+            context['structure_index'],
+            legacy=uses_legacy_geometry(source_context),
+        )
+        == source_context['geometry_sha256_nm_float64'],
         'molecular_system',
         'Current selected geometry differs from the characterization.',
     )

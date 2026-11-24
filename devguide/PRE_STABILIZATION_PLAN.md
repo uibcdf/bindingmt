@@ -5,6 +5,10 @@ agreed closeout of both BindingSite and BindingInterface before selecting and
 qualifying the exact Forgejo tag candidate. The Core-plus-Extended objective
 keeps its own scope and evidence.
 
+The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
+qualifies cross-policy reuse of saved native ionic, contact and burial records.
+The separate H/P owner cases continue under the two implementation plans.
+
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 qualifies the 0.2 application's whole-frame witness at problem and export use.
 Historical 0.1 TopoMT boxes require recapture before live application.

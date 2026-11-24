@@ -6,6 +6,10 @@ case under [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43) or
 [#44](https://git.uibcdf.org/MolI/bindingmt/issues/44). The `3b9f2a0` native
 workflow receipt is preliminary evidence. Select the candidate after closeout.
 
+The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
+qualifies native characterization reassociation with saved records across
+`nm/ps` and `pm/fs`. Continue the remaining external receiving under #44.
+
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 qualifies rechecking the complete selected original frame at actual box use.
 The original #73 artifact set supplies the detector input and saved result.

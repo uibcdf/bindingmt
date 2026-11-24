@@ -199,7 +199,9 @@ def _recover(observation, molecular_system, bundle_file, artifact_refs=()):
             'bundle_file',
             'The supplied bytes differ from the preserved exact asset reference.',
         )
-    before = _geometry_digest(msm, molecular_system, list(range(count)), frame)
+    before = _geometry_digest(
+        msm, molecular_system, list(range(count)), frame, legacy=True
+    )
     output = tmt.load_provider_output(str(path), molecular_system=molecular_system)
     recovered = snapshot(output)
     _require(
@@ -209,7 +211,9 @@ def _recover(observation, molecular_system, bundle_file, artifact_refs=()):
     )
     _require(
         path.read_bytes() == payload
-        and _geometry_digest(msm, molecular_system, list(range(count)), frame)
+        and _geometry_digest(
+            msm, molecular_system, list(range(count)), frame, legacy=True
+        )
         == before,
         'molecular_system',
         'The original source or artifact changed during recovery.',
