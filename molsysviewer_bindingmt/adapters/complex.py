@@ -144,7 +144,7 @@ def build_docking_complex_system(
     # BindingMT chooses static-receptor pairing; MolSysMT composes each frame.
     for ligand_frame in ligand_frames[1:]:
         frame_sys = msm.merge([rec_sys, ligand_frame])
-        msm.append_structures(complex_sys, frame_sys)
+        msm.append_structures(complex_sys, frame_sys, in_place=True)
 
     return complex_sys
 

@@ -1,5 +1,15 @@
 # New-machine development handoff
 
+## MolSysMT in-place default migration
+
+The viewer complex adapter and the multi-structure fixtures request
+`in_place=True` explicitly when appending structures. The calls work with
+both MolSysMT defaults during the [provider migration](https://git.uibcdf.org/MolI/molsysmt/issues/632).
+Forty-one selected problem and viewer-presentation tests pass on the
+`bacb8b77` source basis with this patch and the provider's independent
+default enabled. Receive the exact installed provider at the next coordinated
+qualification.
+
 Resume the first ready owner case under
 [BindingSite #43](https://git.uibcdf.org/MolI/bindingmt/issues/43) or
 [BindingInterface #44](https://git.uibcdf.org/MolI/bindingmt/issues/44).

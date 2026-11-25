@@ -132,7 +132,7 @@ def test_redocking_factory_uses_selected_structure_for_molecules_box_and_state()
 def test_molsys_input_and_structure_selection():
     path = msm.systems['alanine dipeptide']['alanine_dipeptide.h5msm']
     molsys = msm.convert(path, to_form='molsysmt.MolSys')
-    msm.append_structures(molsys, msm.copy(molsys))
+    msm.append_structures(molsys, msm.copy(molsys), in_place=True)
     box = BoxRegion(
         center=puw.quantity([0.0, 0.0, 0.0], 'nm'),
         size=puw.quantity([2.0, 2.0, 2.0], 'nm'),
