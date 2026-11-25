@@ -31,11 +31,10 @@ records the verified Python consumer under #43. The
 confirms that PeptideMT published the tested P2/P3 source tree and agreed
 the exact BindingMT reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
 accepts the finite synthetic reporting call. Resume #44 with P1.
-The [first P1 export receipt](binding_interface_peptide_receiving.md#independent-receiving-of-the-first-p1-export)
-qualifies the first paired export and both identity adversaries at PeptideMT
-`aea4c16`. The [published BindingMT reply](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11556)
-requests the producer publication and endorses the finite comparison.
-Verify the published tree. Full lineage and explicit confidence remain pending.
+The [published first P1 receipt](binding_interface_peptide_receiving.md#published-first-p1-source-and-comparison-evidence)
+verifies that the internal delivery branch has the same tree and inputs
+as the independent receiving. Record joint acceptance in #44 for the finite
+pair and comparison. Full lineage and explicit confidence remain pending.
 The [K/N input receipt](binding_site_owner_receiving.md#independent-receiving-of-the-receptor-and-c15)
 verifies the common receptor and the separate 15-group C15 projection.
 Agree the [actual export route](binding_site_owner_receiving.md#kn-export-contract-under-review)

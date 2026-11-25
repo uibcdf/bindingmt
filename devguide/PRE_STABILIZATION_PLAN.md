@@ -17,11 +17,9 @@ The [P3 publication receipt](binding_interface_peptide_receiving.md#p3-published
 confirms source publication at the tested tree and the common saved
 reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
 accepts the finite synthetic reporting call.
-The [first P1 export receipt](binding_interface_peptide_receiving.md#independent-receiving-of-the-first-p1-export)
-verifies both saved observations and the identity controls through PeptideMT's
-public export, read and validation APIs. The [BindingMT reply](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11556)
-requests the published producer tree and endorses the comparison for this pair.
-The full lineage case remains pending.
+The [published first P1 receipt](binding_interface_peptide_receiving.md#published-first-p1-source-and-comparison-evidence)
+matches the previously tested producer tree and artifacts. Record the joint
+finite export and comparison acceptance. The full lineage case remains pending.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 verifies the saved P1 and H profiles from the development wheel. The final

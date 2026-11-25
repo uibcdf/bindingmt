@@ -540,6 +540,25 @@ acceptance. The full P1 case with removed and generated atoms and original-only
 confidence follows separately.
 [BindingMT P1 receipt](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11556).
 
+### Published first P1 source and comparison evidence
+
+PeptideMT published the exact tested `aea4c1662fe7108fc047f549c2cb2e6a7a2e839c`
+commit on its internal P1 delivery branch. BindingMT verified that the branch
+tip `1fa259083983204753beac8da62d59e40787214e` is a direct administrative child
+with no file changes. Both published root trees match the tested tree
+`89275c6451aeeb4fd377a982b718e412b9be557e`. The four source and reference
+files and all 12 private manifest assets match the original receiving hashes.
+The existing 36 receiving checks and 12 P2/P3 regressions apply to that tree.
+Hosted CI is pending. The published source check is in
+`.molsyssuite/after-t1-p1-replies-20261125/p1-published-receiving.json`.
+[PeptideMT publication](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11571).
+
+The first P1 delivery is technically verified at the published revision.
+Record joint acceptance in #44 for the all-retained case and its fixed-frame
+comparison of 22 atoms, `0.25 nm` with complete correspondence and unavailable
+with the incomplete axis. The full lineage and original-only confidence case
+remains open under the same issue.
+
 ## What is agreed and what is available
 
 The [accepted work order](binding_interface_implementation_plan.md#13-p-consumer-information-nativederived-context-and-comparisons)
@@ -563,7 +582,7 @@ prediction/preparation/docking campaign. Small synthetic or saved examples suffi
 
 | Case | Owner-supported inputs and independent expectations | BindingMT checks when supplied | Present state |
 | --- | --- | --- | --- |
-| P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | The first paired export and identity adversaries pass at the exact local producer commit. Verify publication and record its disposition. Full lineage and confidence follow separately. |
+| P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | The first paired export and identity adversaries pass at the verified published producer tree. Record joint acceptance. Full lineage and confidence follow separately. |
 | P2: sequence/source/local | Nonidentity extraction/capping/permutation; actual MolSysMT maps; sequence-relative positions, original chain/residue addresses and local groups; chemical roles independent of generation history. | Map alignment survives reorder/save/read. Terminal groups have null sequence and source-residue fields. Generated core H has a null source-atom field and a core group with sequence and source residue. | Jointly accepted for the three verified synthetic pairs in development source. [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11418). |
 | P3: complete-system views | Full admitted participants/chemistry/occluders, explicit core/terminal atom/group subsets, independent additive sums where valid, coverage/denominator and partition/overlap policy. | Views preserve the fixed full calculation and its original contributors, with no silent population change/recalculation. Covalent caps remain in their participant. No automatic cap penalty/exclusion or affinity claim. | Jointly accepted at the published source with the exact saved reference. |
 | K/N information boundary | Actual separate permitted-site and no-supplied-localization requests plus public exported/submitted population, held-out reference and independent expectations. | N inherits no localization from reference, K, prior poses/contacts/crops/restraints or viewer state. Preserve requested/exported/executed facts separately. | Offered specification; no fake request/export is treated as execution. |

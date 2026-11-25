@@ -24,10 +24,9 @@ The [P3 publication receipt](binding_interface_peptide_receiving.md#p3-published
 verifies the source in PeptideMT `main` against the tested tree and records the
 agreed saved reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
 accepts the finite synthetic reporting call.
-The [first P1 export receipt](binding_interface_peptide_receiving.md#independent-receiving-of-the-first-p1-export)
-verifies PeptideMT's paired export and identity refusals against its local
-`aea4c16` tree. The [BindingMT reply](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11556)
-requests the published tree and endorses the finite comparison criterion.
+The [published first P1 receipt](binding_interface_peptide_receiving.md#published-first-p1-source-and-comparison-evidence)
+verifies the tested `aea4c16` tree on PeptideMT's internal delivery branch.
+Record joint acceptance for the finite export and comparison in #44.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 qualifies the saved P1 and H profiles on the private `33b5a36` wheel.
