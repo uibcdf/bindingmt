@@ -25,8 +25,9 @@ verifies the source in PeptideMT `main` against the tested tree and records the
 agreed saved reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
 accepts the finite synthetic reporting call.
 The [P1 paired-context preflight](binding_interface_peptide_receiving.md#p1-paired-context-proposal-and-independent-preflight--2026-11-25)
-verifies PeptideMT's saved pair, owner map and original burial context. Agree
-the standalone native context check and paired export in #44.
+verifies PeptideMT's saved pair, owner map and original burial context. The
+[proposed check](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11476)
+passed a local prototype. PeptideMT's review of the call and export is pending.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies native characterization reassociation with saved records across

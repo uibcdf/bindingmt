@@ -1394,8 +1394,9 @@ published producer commit. The atom swap keeps the native group axis. The
 [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
 accepts reporting contributions from the exact saved result. The
 [P1 paired-context preflight](binding_interface_peptide_receiving.md#p1-paired-context-proposal-and-independent-preflight--2026-11-25)
-qualifies the first saved PeptideMT pair. Agree the standalone context check
-and actual export in #44. The full lineage and confidence control follows.
+qualifies the first saved PeptideMT pair and the local validation prototype.
+The [public check and export proposal](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11476)
+awaits PeptideMT review. The full lineage and confidence control follows.
 
 The [current closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
 records the confirmed native and optional saved routes, the outstanding exact

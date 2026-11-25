@@ -439,10 +439,26 @@ separate monomer observation needs its own file, frame, axis and producer.
 The derivative stays unavailable with absent value until reevaluation.
 Preserve completed-empty results as explicit evaluations.
 
-Agree the call and exchange fields with PeptideMT in #44 before adding the
+BindingMT sent the proposed call and exchange responsibilities for PeptideMT
+review. The reply refers to the verified paired input and asks for agreement on
+the data returned by the paired export validation.
+[BindingMT reply in #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11476).
+
+A local prototype separated the live-MolSys check from carrier-file validation.
+It returned detached, ordered native context facts for both saved burial
+records. It refused the alternate source label even on the correct carrier,
+the changed derivative even with the correct label, an in-memory coordinate
+edit with the same labels and axes, a caller-declared analysis, and implicit
+file loading. The fixture rechecked all input hashes. **14 tests passed** with
+`pytest --receptor=llm`, seven with each Pint unit policy. The run used
+BindingMT `510966f836c8e6750a9cfbabc0577c2afc355583` and the same MolSysMT and
+PyUnitWizard commits as the paired-input check. The serial cell peaked below
+194 MiB sampled group RSS. The prototype and test receipt are retained at
+`.molsyssuite/site-interface-next-20261125/p1-candidate-01/`.
+
+The prototype is local. Agree the call and exchange fields before adding the
 public API. The provider's actual paired export, the full P1 case with removed
 and generated atoms, and explicit original-only confidence remain pending.
-[BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44).
 
 ## What is agreed and what is available
 
