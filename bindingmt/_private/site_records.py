@@ -10,6 +10,8 @@ from bindingmt._private.interface_records import _digest, _require
 from bindingmt._private.serialization import json_copy
 from bindingmt._private.smonitor import CapabilityMismatchError
 
+PHARMACOPHORE_ASSOCIATION = 'bindingmt.pharmacophore_association'
+
 
 def text(value):
     return isinstance(value, str) and bool(value.strip())
@@ -455,6 +457,10 @@ def validate(record):
         )
         keys(extension, {'required', 'payload'}, 'extensions')
         capability(extension['required'] is False, 'required site extension semantics')
+    if PHARMACOPHORE_ASSOCIATION in record['extensions']:
+        from bindingmt._private.site_pharmacophore import validate_association
+
+        validate_association(record)
     keys(record['producer'], {'library', 'bindingmt_version', 'operation'}, 'producer')
     _require(
         record['producer']['library'] == 'bindingmt'

@@ -1,5 +1,9 @@
 # BindingSite: finite owner inputs and current receiving order
 
+The [2026-11-24 regional association](binding_site_pharmacophore_association.md)
+supersedes the pending Case H handoff below. It uses the exact sealed artifacts
+supplied in PharmacophoreMT #86. The original handoff remains the dated record.
+
 Owner: [BindingMT #111](https://github.com/uibcdf/bindingmt/issues/111).
 Checkpoint: 2026-11-15. **Input requests published; T/H/P runtime receiving and
 shared/consumer adoption remain pending.** This updates the work order without

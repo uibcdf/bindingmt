@@ -713,6 +713,11 @@ The [current closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout
 records the independent T/H/P inputs and the evidence needed for M3. Start
 whichever admitted case receives its exact owner input first.
 
+The [regional pharmacophore association](binding_site_pharmacophore_association.md)
+receives the supplied finite Case H in source with exact artifact, scope,
+nonidentity map and historical-reading controls. Shared/consumer acceptance
+and the remaining TopoMT and PeptideMT cases follow their own closeout steps.
+
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 qualifies use of the admitted geometry through problem construction and export.
 The exact prepared-payload input remains the next distinct T1 check.
@@ -754,7 +759,7 @@ retain their historical populations, sources and original next actions.
 | C1 | [Native region projection](binding_site_region.md), [selection capture](binding_site_selection.md), original/local maps and MolSysMT #746/#750/#756 receiving. | Use the delivered public methods for each admitted profile; richer addressed and chemical/finding guarantees need their own facts. |
 | C2 / M2 | [Member enclosures](binding_site_application.md), [original-frame sphere/axis-aligned placement](binding_site_geometry_application.md), actual problem/payload checks and saved history. | Independent transforms, oriented geometry, partial prepared-frame retention, ensembles and stronger assurance remain future profiles. |
 | T0/T1 | [Saved pocket intake and native enclosure](checkpoints/2026-11-24_topomt_site_application.md) received under both unit policies. | Continue the final prepared payload and shared/consumer receiving on the admitted profile. |
-| H | Reviewed regional recognition/association scope; no accepted native Case H package yet. | Receive [PharmacophoreMT #86](https://git.uibcdf.org/MolI/pharmacophoremt/issues/86), admit the exact local association profile, then qualify the owner-native workflow and saved association. |
+| H | [PharmacophoreMT #86](https://git.uibcdf.org/MolI/pharmacophoremt/issues/86) supplied the synthetic regional case. The [saved association](binding_site_pharmacophore_association.md) has local source evidence. | Record shared and consumer dispositions, and keep separate native controls on their declared scope. |
 | P | Reviewed supplied/absent information regimes; no actual consumer export receiving. | Receive [PeptideMT #15's BindingSite case](https://git.uibcdf.org/MolI/peptidemt/issues/15), then test the real effective export boundary under its policy. |
 | P0s / A / M3 | Component design reviews exist; full exercised shared agreement and T/H/P adoption are not established. | Retain exact owner/shared dispositions and separately record each consumer's actual implementation/receiving/adoption. |
 

@@ -25,6 +25,16 @@ def _require(condition, field, reason):
         raise ArgumentError(arg_name=field, reason=reason)
 
 
+def _unique_object(pairs):
+    result = {}
+    for name, value in pairs:
+        _require(
+            name not in result, 'record', 'Duplicate JSON object keys are invalid.'
+        )
+        result[name] = value
+    return result
+
+
 def _names_on_axes(participants, axes):
     """Resolve persisted labels on explicit ordered axes, never object-key order."""
     _require(
@@ -117,17 +127,6 @@ class _InterfaceRecordIO:
         """Read only this core JSON; never locate assets, import owners or restore policy."""
         _require(experimental is True, 'experimental', 'Opt in with experimental=True.')
 
-        def unique_object(pairs):
-            result = {}
-            for name, value in pairs:
-                _require(
-                    name not in result,
-                    'record',
-                    'Duplicate JSON object keys are invalid.',
-                )
-                result[name] = value
-            return result
-
         with Path(path).open(encoding='utf-8') as stream:
-            record = json.load(stream, object_pairs_hook=unique_object)
+            record = json.load(stream, object_pairs_hook=_unique_object)
         return cls(record, experimental=True)

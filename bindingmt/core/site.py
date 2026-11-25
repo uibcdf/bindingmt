@@ -9,6 +9,7 @@ from argdigest import arg_digest
 from bindingmt._private.interface_records import _digest, _InterfaceRecordIO, _require
 from bindingmt._private.serialization import json_copy
 from bindingmt._private.site_records import (
+    PHARMACOPHORE_ASSOCIATION,
     capability,
     membership_payload,
     residue_records,
@@ -518,6 +519,61 @@ class BindingSite(_InterfaceRecordIO):
             'definition_key': 'definition',
         }
 
+    @property
+    def pharmacophore_association(self):
+        """Return the detached historical regional association, if supplied."""
+        extension = self.to_dict()['extensions'].get(PHARMACOPHORE_ASSOCIATION)
+        return None if extension is None else extension['payload']
+
+    @signal(tags=['api', 'site', 'annotation'])
+    @arg_digest(config='bindingmt._argdigest')
+    def with_pharmacophore(
+        self,
+        *,
+        site_file,
+        region_file,
+        inventory_file,
+        hypothesis_file,
+        recognition_policy,
+        attribution,
+        reason,
+        recognition_source_sha256=None,
+    ):
+        """Associate one saved regional PharmacophoreMT result in a new Site.
+
+        Supply the saved original Site, region, native inventory and hypothesis.
+        Declare the expansion policy and attribution. For a mapped region also
+        supply the SHA-256 of the prepared target used by the inventory owner.
+        The association describes the captured context. It does not resolve or
+        recheck the current molecular source.
+        """
+        from bindingmt._private.site_pharmacophore import associate
+
+        return associate(
+            self,
+            site_file,
+            region_file,
+            inventory_file,
+            hypothesis_file,
+            recognition_policy,
+            attribution,
+            reason,
+            recognition_source_sha256,
+        )
+
+    @signal(tags=['api', 'site', 'persistence'])
+    @arg_digest(config='bindingmt._argdigest')
+    def load_pharmacophore(self, hypothesis_file=None):
+        """Decode an explicitly supplied exact historical hypothesis using its owner.
+
+        Return None when there is no association or the local asset is absent.
+        The reference remains available on the Site. This does not assess live
+        molecular applicability or look up the recorded URI.
+        """
+        from bindingmt._private.site_pharmacophore import load_hypothesis
+
+        return load_hypothesis(self.pharmacophore_association, hypothesis_file)
+
     @signal(tags=['api', 'site', 'projection'])
     @arg_digest(config='bindingmt._argdigest')
     def resolve_region(
@@ -784,6 +840,15 @@ class BindingSite(_InterfaceRecordIO):
             report['topomt_origin']['current_assessment'] = 'not_performed'
             report['annotation_count'] = report['evidence_count']
             report['evidence_count'] += 1
+        association = record['extensions'].get(PHARMACOPHORE_ASSOCIATION)
+        if association is not None:
+            report.setdefault('annotation_count', report['evidence_count'])
+            report['evidence_count'] += 1
+            report['pharmacophore_association'] = {
+                'hypothesis': association['payload']['artifacts']['hypothesis'],
+                'current_assessment': 'not_performed',
+                'asset_access': 'not_checked',
+            }
         return report
 
     def describe(self):

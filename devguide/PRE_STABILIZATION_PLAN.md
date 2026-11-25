@@ -5,6 +5,10 @@ agreed closeout of both BindingSite and BindingInterface before selecting and
 qualifying the exact Forgejo tag candidate. The Core-plus-Extended objective
 keeps its own scope and evidence.
 
+The [regional pharmacophore association](binding_site_pharmacophore_association.md)
+covers the supplied Site Case H in source. The two plans retain their remaining
+owner and adoption work before the 0.2.0 milestone.
+
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies cross-policy reuse of saved native ionic, contact and burial records.
 The separate H/P owner cases continue under the two implementation plans.

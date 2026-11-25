@@ -8,6 +8,10 @@ closeouts. Preserve the recorded `3b9f2a0` wheel and receipt as the preliminary
 baseline. Select and qualify the final candidate under
 [BindingMT #71](https://git.uibcdf.org/MolI/bindingmt/issues/71) after closeout.
 
+The [regional pharmacophore association](binding_site_pharmacophore_association.md)
+records source receiving for Case H, including the exact owner files, optional
+native reader and mapped synthetic control. Resume the next owner case in #43.
+
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 records the new fingerprint convention, historical compatibility and the
 actual replay results. The next external handoff follows issues #43 and #44.
