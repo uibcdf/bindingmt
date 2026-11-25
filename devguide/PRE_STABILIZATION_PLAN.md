@@ -14,8 +14,9 @@ accepts the three verified synthetic pairs at the published PeptideMT
 producer commit. P1, P3 and the two BindingSite P controls retain their
 recorded revisit conditions.
 The [P3 independent call check](binding_interface_peptide_receiving.md#p3-public-call-checked-on-both-saved-calculations)
-covers both saved results against the actual local PeptideMT implementation.
-Joint closeout follows the published code and reference identity.
+covers both saved results against the tested PeptideMT implementation
+recorded in local `fddf832`. Joint closeout follows its publication and the
+confirmed reference identity.
 The [P1 preflight](binding_interface_peptide_receiving.md#p1-context-preflight-with-a-mapped-derivative)
 checks the separate original and derivative observation contexts before
 receiving the exact PeptideMT case.

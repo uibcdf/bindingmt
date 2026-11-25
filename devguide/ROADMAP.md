@@ -22,8 +22,8 @@ are met.
 The [joint H decision](binding_site_pharmacophore_association.md#joint-case-h-acceptance-and-python-consumer-adoption)
 records successful Python addon use for the finite regional association.
 The [P3 local call check](binding_interface_peptide_receiving.md#p3-public-call-checked-on-both-saved-calculations)
-covers both saved results. Resume with the published source and the
-joint reference decision.
+covers both saved results and matches PeptideMT's local `fddf832` delivery.
+Resume with the published source and confirmation of the nominated reference.
 The [P1 context preflight](binding_interface_peptide_receiving.md#p1-context-preflight-with-a-mapped-derivative)
 verifies the historical versus current-use boundary on a moved synthetic
 derivative before receiving the owner pair and export.

@@ -280,8 +280,23 @@ BindingMT source was `06c713d` with MolSysMT `be9aadc06` and PyUnitWizard
 Source, test and artifact receipts are in
 `.molsyssuite/p3-public-call-local-20261124/offline-check-03/`.
 
-Joint disposition needs the published source matching the tested implementation
-and the agreed saved reference identity. [PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11449)
+The clean local delivery commit `fddf83264d7de44fbc7de476232d3b1ad9215a22`
+on PeptideMT's `p3-burial-contributions` branch matches the tested P3
+interface module and focused test bytes. Its package snapshot differs from
+the one used in the 15 tests only by an unrelated `peptidemt/evidence.py`
+file. That file is outside the public reporting call's import path.
+The local manifest SHA-256
+`9c4357ef04f37fda345ae0ad0270bd82d6a51706fcfa68324e7fd25d2d2c1fc8`
+matches both saved JSON digests, record identities, areas and coverage in
+BindingMT's independent receipt. The producer proposal nominates the
+BindingMT JSON `7db41d135a09cc1cecc8b3d66da1d303707de0d089634dd6b5a6d5aee1f60391`
+as the joint reference, retaining the PeptideMT JSON as separate reproduction
+evidence. This source and artifact check reused the receiving results.
+
+Joint disposition awaits the Forgejo publication of the exact source and
+confirmation of the nominated reference. The local delivery check is at
+`.molsyssuite/p3-committed-source-receiving-20261124/verified-local-delivery.json`.
+[PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11449)
 · [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44).
 
 ## P1 context preflight with a mapped derivative
