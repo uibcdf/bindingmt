@@ -34,8 +34,9 @@ also restores optional unyt native construction and readback.
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 qualifies rechecking the complete selected original frame at actual box use.
 The exact T1 case now has a [verified normalized frame](checkpoints/2026-11-24_topomt_source_frame.md#exact-normalized-input-and-preparation-preflight--2026-11-24).
-Resume positive prepared-payload receiving after agreeing a mapped preparation
-for the two incomplete groups reported in MolSysMT #48.
+The [source-scope preflight](checkpoints/2026-11-24_topomt_source_frame.md#source-gaps-and-separate-prepared-source-preflight)
+verified that removing the two incomplete groups severs four stored bonds.
+Resume positive payload receiving with an agreed mapped preparation.
 
 The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
 delivers the exact #73 adapter, historical readback and native enclosure.

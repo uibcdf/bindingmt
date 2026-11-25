@@ -42,7 +42,10 @@ The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.
 records the failure reproduction, 0.2 compatibility and 261 passing checks
 per policy. The [exact normalized #73 input](checkpoints/2026-11-24_topomt_source_frame.md#exact-normalized-input-and-preparation-preflight--2026-11-24)
 passed H5MSM readback. Continue with the mapped preparation decision in
-[MolSysMT #48](https://git.uibcdf.org/MolI/molsysmt/issues/48#issuecomment-11359).
+[MolSysMT #48](https://git.uibcdf.org/MolI/molsysmt/issues/48#issuecomment-11447).
+The [source-scope preflight](checkpoints/2026-11-24_topomt_source_frame.md#source-gaps-and-separate-prepared-source-preflight)
+records the parent-file omissions, four cut bonds and independent geometry
+candidate.
 
 The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
 records the admitted #73 input, source composition and 160 passing cases per

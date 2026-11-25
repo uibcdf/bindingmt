@@ -112,3 +112,39 @@ Scripts, receipts, normalized files and owner diagnostics are under
 on one logical CPU, peaked below 193 MiB sampled group RSS and experienced
 no resource interruption. This is local source evidence through normalized
 readback and the preparation refusal. Hosted CI is skipped for this checkpoint.
+
+## Source gaps and separate prepared-source preflight
+
+The parent `2pk4.pdb` in TopoMT's historical source package has SHA-256
+`491d6fc18883b7b3f82c8b9c85023129a7390c7120ba94eb16b199801f2ee1c1`.
+Both incomplete side-chain inventories match the parent PDB, the full saved
+carrier and the normalized H5MSM. The missing names are absent even when all
+parent PDB alternate-location rows are counted. The omissions predate
+BindingMT normalization.
+
+The local groups 19 and 33 contain ten atoms and no fixed Site member.
+Omitting these groups would retain all 84 Site members and sever four stored
+covalent bonds, at group boundaries `18–19`, `19–20`, `32–33` and `33–34`.
+The read-only check queried stored bonds through MolSysMT with missing-bond
+inference disabled. The owner issue records the observation. Retain the current
+case scope until a mapped preparation or a separately admitted case is agreed.
+[MolSysMT #48](https://git.uibcdf.org/MolI/molsysmt/issues/48#issuecomment-11447).
+
+We also checked the independent, historically chemically prepared Pocketeer
+source in TopoMT's [PharmacophoreMT handoff archive](https://git.uibcdf.org/MolI/topomt/src/commit/04e71ad0a09f8352d8d3b2e051146a2481477a82/devguide/pocketeer/pharmacophore_handoff_checkpoint.md).
+The saved `nm/ps` carrier hash is
+`c967e3f15cdb5a5401ab016588aa1cf886675083ab750ea8fbd0008eabff8580`.
+The public saved reader recovered run
+`7fcbeed17628286c37e3a86c5fa38603ee9288901080aea367d8807236036688`.
+BindingMT used its 408 fixed members on frame 1, state 0 and verified that
+their original positions lie within the enclosing box. The 4,047-atom source
+declares complete connectivity and lacks stored partial charges and
+AutoDock atom types. This gives a separate source-bound geometry control.
+The exact prepared writer payload and the decision to admit this profile
+remain separate from the 84-member case.
+
+Both probes used BindingMT `46347a4`, MolSysMT `be9aadc06` and TopoMT
+`04e71ad` in `MolI_dev@3.14`. Both preserved the input hashes. The bounded
+cells peaked below 263 MiB sampled group RSS and used one logical CPU.
+Their receipts and commands are in `.molsyssuite/t1-scope-review-20261124/`.
+Hosted CI is skipped for this documentation checkpoint.
