@@ -36,7 +36,7 @@ qualifies the first paired export and both identity adversaries at PeptideMT
 `aea4c16`. Verify its publication and agree the fixed-frame comparison
 criterion in #44. Full lineage and explicit confidence remain pending.
 The [K/N exports](binding_site_owner_receiving.md#p-independent-supplied-site-and-absent-site-inputs)
-await the mapped receptor-only input under MolSysMT #655.
+can use the delivered mapped receptor. Receive the actual PeptideMT exports.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 uses the verified `33b5a36` wheel for 16 saved P1 and ten saved H checks.
@@ -52,15 +52,14 @@ uses the corrected editable source and the isolated unyt overlay.
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 records the failure reproduction, 0.2 compatibility and 261 passing checks
 per policy. The [exact normalized #73 input](checkpoints/2026-11-24_topomt_source_frame.md#exact-normalized-input-and-preparation-preflight--2026-11-24)
-passed H5MSM readback. The [mapped derivative receipt](checkpoints/2026-11-24_topomt_source_frame.md#receive-the-exact-mapped-2pk4-derivative--2026-11-25)
-verifies the delivered H5MSM and exact PDBQT under both unit policies. The
-staged prototype verifies the explicit owner prefix and refuses a crossed
-map. Integrate this route at the normal problem and staging boundaries in
-[#43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
+passed H5MSM readback. The [production mapped-receptor admission](checkpoints/2026-11-24_topomt_source_frame.md#production-mapped-receptor-admission)
+verifies the exact T1 payload and crossed-map refusal through the normal
+problem and staging path under both unit policies. Record the finite source
+disposition in [#43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
 
 The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
 records the admitted #73 input, source composition and 160 passing cases per
-unit policy. Continue the exact prepared payload and sibling receiving under #43.
+unit policy. Continue the remaining sibling receiving under #43.
 
 The [viewer panel shutdown checkpoint](checkpoints/2026-11-24_viewer_panel_shutdown.md)
 records the Python exit reproduction, finalizer correction and the 35 passing

@@ -41,14 +41,13 @@ also restores optional unyt native construction and readback.
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 qualifies rechecking the complete selected original frame at actual box use.
 The exact T1 case now has a [verified normalized frame](checkpoints/2026-11-24_topomt_source_frame.md#exact-normalized-input-and-preparation-preflight--2026-11-24).
-The [mapped derivative receipt](checkpoints/2026-11-24_topomt_source_frame.md#receive-the-exact-mapped-2pk4-derivative--2026-11-25)
-verifies the exact prepared artifact. The staged prototype passes with the
-explicit owner prefix. Integrate the normal problem and staging route in #43.
+The [production mapped-receptor admission](checkpoints/2026-11-24_topomt_source_frame.md#production-mapped-receptor-admission)
+qualifies the exact prepared artifact through the normal staging route.
+Record the finite T1 disposition in #43.
 
 The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
 delivers the exact #73 adapter, historical readback and native enclosure.
-The final prepared payload and remaining independent owner profiles retain
-their respective receiving steps.
+The remaining owner profiles retain their respective receiving steps.
 
 The [viewer panel shutdown checkpoint](checkpoints/2026-11-24_viewer_panel_shutdown.md)
 delivers the Python lifecycle correction for mounted saved-result panels. The

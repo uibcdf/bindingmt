@@ -100,6 +100,13 @@ both exports after the receptor handoff.
 [PeptideMT K/N update](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11485)
 · [MolSysMT #655](https://git.uibcdf.org/MolI/molsysmt/issues/655).
 
+MolSysMT delivered that receptor-only H5MSM and its atom/group maps. The
+shared package holds the receptor input for both requests. The separate C15
+correspondence is supplied to K. The provider declared partial stored
+connectivity and the remaining chemical-state limits. Receive PeptideMT's
+actual K and independent N exports before recording consumer acceptance.
+[Receptor and C15 delivery](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11512).
+
 ## Execution and documentary evidence
 
 This checkpoint inspects source/contracts and publishes finite input requests.

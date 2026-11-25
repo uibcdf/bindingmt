@@ -156,6 +156,33 @@ Qualification retains hash/map receipts, and owned temporary payload files are
 retired. No source coordinates, graph parser or new universal snapshot class is
 introduced. Old offline geometry is still unplaced and refuses backend use.
 
+### Explicit preparation for a source-bound TopoMT box
+
+Keep the original molecular system and frame in `DockingProblem`. Pass
+the prepared result and the corresponding MolSysMT owner map explicitly.
+For the exact T1 case, the map relates the normalized 745-atom original
+to the assigned 1,218-atom input used to prepare the 799-atom receptor.
+
+```python
+prepared = bmt.prepare_receptor(assigned, selection='all')
+problem = bmt.DockingProblem(
+    original,
+    partner,
+    site_box,
+    receptor_structure_index=1,
+    prepared_receptor=prepared,
+    receptor_preparation_map=normalized_to_assigned,
+)
+```
+
+Use `DockingProblem.from_dict` with the original and live prepared inputs
+to reconstruct this record. The prepared declaration and owner map remain
+distinct from the original-frame witness. At normal Vina staging, BindingMT
+checks that the fixed members preserve their identities and full-precision
+positions and that their written rows match at PDBQT precision and lie within
+the effective box. The staged receipt binds the final payload and map.
+[Executed T1 check](checkpoints/2026-11-24_topomt_source_frame.md#production-mapped-receptor-admission).
+
 ## Executed source qualification — 2026-11-14
 
 Base BindingMT: `468ed09859a78b30388941fc0e01d3b87231aa44`. The implementation

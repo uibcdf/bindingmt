@@ -12,7 +12,11 @@ import numpy as np
 import pyunitwizard as puw
 from argdigest import arg_digest
 
-from bindingmt._private.serialization import SCHEMA_VERSION, validate_schema_version
+from bindingmt._private.serialization import (
+    SCHEMA_VERSION,
+    json_copy,
+    validate_schema_version,
+)
 from bindingmt._private.smonitor import ArgumentError
 from bindingmt.core.search_domain import BoxRegion, SearchDomain
 
@@ -267,6 +271,12 @@ class DockingProblem:
         Independent MolSysMT atom selections in each source system.
     receptor_structure_index, partner_structure_index : int | None
         Structure to dock. Required when the input has multiple structures.
+    prepared_receptor : PreparedReceptor | None, optional
+        Explicit prepared receptor for a source-bound TopoMT 0.2 box. The
+        receptor argument supplies the original source used to check the box.
+    receptor_preparation_map : dict | None, optional
+        MolSysMT atom map from the normalized original to the molecular input
+        passed to prepare_receptor. Supply it together with prepared_receptor.
     """
 
     @arg_digest(config='bindingmt._argdigest')
@@ -282,6 +292,9 @@ class DockingProblem:
         partner_selection: Any = 'all',
         receptor_structure_index: int | None = None,
         partner_structure_index: int | None = None,
+        *,
+        prepared_receptor: Any | None = None,
+        receptor_preparation_map: dict[str, Any] | None = None,
     ):
         self._receptor = receptor
         self._partner = partner
@@ -316,8 +329,38 @@ class DockingProblem:
         self._search_guidance = search_guidance if search_guidance is not None else []
         self._metadata = dict(metadata) if metadata is not None else {}
         self._search_domain_application = None
+        self._prepared_receptor = prepared_receptor
+        self._receptor_preparation_map = None
+        recipe = (
+            search_domain.derivation if isinstance(search_domain, BoxRegion) else None
+        )
+        if prepared_receptor is not None or receptor_preparation_map is not None:
+            from bindingmt.preparation import PreparedReceptor
+
+            if not (
+                isinstance(prepared_receptor, PreparedReceptor)
+                and prepared_receptor.source_molsys is not None
+                and isinstance(receptor_preparation_map, dict)
+                and receptor_preparation_map.get('schema') == 'molsysmt.atom_map@1'
+            ):
+                raise ArgumentError(
+                    arg_name='prepared_receptor',
+                    reason='Supply a native PreparedReceptor and its owner preparation-input map together.',
+                )
+            if not (
+                recipe is not None
+                and recipe.get('format') == 'bindingmt.site_domain_application'
+                and recipe.get('format_version') == '0.2'
+                and 'topomt_origin' in recipe['region']['site']
+            ):
+                raise ArgumentError(
+                    arg_name='prepared_receptor',
+                    reason='An explicit mapped preparation requires a source-bound TopoMT 0.2 box.',
+                )
+            self._receptor_preparation_map = json_copy(
+                receptor_preparation_map, 'receptor_preparation_map'
+            )
         if isinstance(search_domain, BoxRegion):
-            recipe = search_domain.derivation
             if recipe is not None and recipe.get('format') in (
                 'bindingmt.site_domain_application',
                 'bindingmt.site_geometry_application',
@@ -489,6 +532,16 @@ class DockingProblem:
         """Detached historical construction check; actual export rechecks inputs."""
         return deepcopy(getattr(self, '_search_domain_application', None))
 
+    @property
+    def prepared_receptor(self):
+        """The explicit live prepared receptor, when supplied alongside the original."""
+        return self._prepared_receptor
+
+    @property
+    def receptor_preparation_map(self):
+        """Detached owner correspondence to the input of the explicit preparation."""
+        return deepcopy(self._receptor_preparation_map)
+
     def to_dict(self) -> dict[str, Any]:
         """Return detached declarations while leaving live molecular inputs borrowed."""
         serialized_receptor: Any
@@ -543,6 +596,15 @@ class DockingProblem:
 
         if self.search_domain_application is not None:
             record['search_domain_application'] = self.search_domain_application
+        if self.prepared_receptor is not None:
+            from bindingmt._private.interface_records import _digest
+
+            record['receptor_preparation'] = {
+                'preparation_input_atom_map': self.receptor_preparation_map,
+                'prepared_declaration_sha256': _digest(
+                    self.prepared_receptor.to_dict()
+                ),
+            }
         return record
 
     @classmethod
@@ -552,11 +614,13 @@ class DockingProblem:
         data: dict[str, Any],
         receptor: Any | None = None,
         partner: Any | None = None,
+        *,
+        prepared_receptor: Any | None = None,
     ) -> DockingProblem:
         """Reconstruct DockingProblem from a serialized dictionary.
 
         If receptor or partner are not provided as arguments, the serialized string/value
-        from data is used.
+        from data is used. A mapped preparation requires its live prepared receptor.
         """
         validate_schema_version(data, cls.__name__)
         domain_dict = data['search_domain']
@@ -588,6 +652,14 @@ class DockingProblem:
         input_info = data.get('molecular_inputs', {})
         rec_info = input_info.get('receptor', {})
         part_info = input_info.get('partner', {})
+        receptor_preparation = data.get('receptor_preparation')
+        if 'receptor_preparation' in data and (
+            not isinstance(receptor_preparation, dict) or prepared_receptor is None
+        ):
+            raise ArgumentError(
+                arg_name='prepared_receptor',
+                reason='Supply the original live prepared receptor for a mapped preparation record.',
+            )
 
         for label, source, source_info in (
             ('receptor', rec, rec_info),
@@ -621,11 +693,23 @@ class DockingProblem:
             partner_selection=declarations['partner_selection'],
             receptor_structure_index=rec_info.get('structure_index'),
             partner_structure_index=part_info.get('structure_index'),
+            prepared_receptor=prepared_receptor,
+            receptor_preparation_map=None
+            if receptor_preparation is None
+            else receptor_preparation.get('preparation_input_atom_map'),
         )
-        actual_inputs = reconstructed.to_dict()['molecular_inputs']
-        from bindingmt._private.serialization import json_copy
+        actual_record = reconstructed.to_dict()
+        actual_inputs = actual_record['molecular_inputs']
         from bindingmt._private.site_region import _same
 
+        if not _same(
+            json_copy(receptor_preparation, 'receptor_preparation'),
+            actual_record.get('receptor_preparation'),
+        ):
+            raise ArgumentError(
+                arg_name='prepared_receptor',
+                reason='The live prepared declaration or its correspondence differs from the recorded input.',
+            )
         if not _same(
             json_copy(
                 data.get('search_domain_application'), 'search_domain_application'

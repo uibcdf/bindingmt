@@ -642,8 +642,32 @@ def validate_staged_receptor(problem, prepared, exported, payload, backend_box):
     )
     # These are actual bounded operator reports, not inferred label matches.
     normalized_count = msm.get(problem.receptor_molsys, n_atoms=True)
+    input_map = problem.receptor_preparation_map
+    input_count = normalized_count
+    prefix = []
+    if input_map is not None:
+        input_count = input_map.get('n_output_atoms')
+        stages = input_map.get('stages', [])
+        _require(
+            prepared is problem.prepared_receptor
+            and type(input_count) is int
+            and 0 < input_count <= limit
+            and input_map.get('n_source_atoms') == normalized_count
+            and isinstance(stages, list)
+            and all(
+                isinstance(stage, dict)
+                and all(
+                    type(stage.get(key)) is int and 0 < stage[key] <= limit
+                    for key in ('n_source_atoms', 'n_output_atoms')
+                )
+                for stage in stages
+            ),
+            'receptor',
+            'Owner map must bind the normalized and actual preparation-input axes.',
+        )
+        prefix = [input_map]
     _require(
-        projection.get('n_source_atoms') == normalized_count
+        projection.get('n_source_atoms') == input_count
         and projection.get('n_output_atoms') == prepared.n_atoms
         and exported.atom_map.get('n_source_atoms') == prepared.n_atoms
         and exported.atom_map.get('n_output_atoms') == prepared.n_atoms
@@ -652,14 +676,14 @@ def validate_staged_receptor(problem, prepared, exported, payload, backend_box):
         'receptor',
         'Require bounded atomic preparation/export reports before map normalization.',
     )
-    preparation_map = msm.compose_atom_maps([projection])
+    preparation_map = msm.compose_atom_maps([*prefix, projection])
     _require(
         preparation_map['n_source_atoms'] == normalized_count
         and preparation_map['n_output_atoms'] == prepared.n_atoms,
         'receptor',
         'Preparation report does not cover the normalized receptor axes.',
     )
-    combined = msm.compose_atom_maps([projection, exported.atom_map])
+    combined = msm.compose_atom_maps([*prefix, projection, exported.atom_map])
     _require(
         combined['n_output_atoms'] == prepared.n_atoms,
         'receptor',
@@ -699,6 +723,21 @@ def validate_staged_receptor(problem, prepared, exported, payload, backend_box):
         'receptor',
         'Actual prepared full-precision support positions differ from the checked application.',
     )
+    if input_map is not None:
+        fields = dict(atom_id=True, atom_name=True, atom_type=True)
+        original_labels = msm.get(problem.receptor_molsys, element='atom', **fields)
+        prepared_labels = msm.get(exported.molecular_system, element='atom', **fields)
+        for original, current in zip(original_labels, prepared_labels, strict=True):
+            _require(
+                original is not None
+                and current is not None
+                and np.array_equal(
+                    np.asarray(original)[checked_local],
+                    np.asarray(current)[prepared_atoms],
+                ),
+                'receptor',
+                'Actual prepared support identities differ from the checked original atoms.',
+            )
     with PDBQTFileHandler('pdbqt_text:' + payload.decode('utf-8')) as reader:
         _require(
             reader.n_structures == 1 and reader.n_atoms == prepared.n_atoms,
@@ -740,9 +779,7 @@ def validate_staged_receptor(problem, prepared, exported, payload, backend_box):
         'backend_box',
         'The actual rounded engine box differs from the checked application.',
     )
-    if geometric:
-        from bindingmt._private.site_geometry_application import validate_numeric_box
-
+    if geometric or input_map is not None:
         expected_written = np.asarray(
             [
                 [float(format(float(v), '.3f')) for v in row]
@@ -758,6 +795,9 @@ def validate_staged_receptor(problem, prepared, exported, payload, backend_box):
             'receptor',
             'Written receptor positions differ from the checked frame at owner PDBQT precision.',
         )
+    if geometric:
+        from bindingmt._private.site_geometry_application import validate_numeric_box
+
         validate_numeric_box(recipe, center, size)
         return {
             'format': 'bindingmt.site_geometry_payload_use',

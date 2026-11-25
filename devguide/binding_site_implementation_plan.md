@@ -721,10 +721,10 @@ and the remaining TopoMT and PeptideMT cases follow their own closeout steps.
 
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 qualifies use of the admitted geometry through problem construction and export.
-The [mapped derivative receipt](checkpoints/2026-11-24_topomt_source_frame.md#receive-the-exact-mapped-2pk4-derivative--2026-11-25)
-confirms the owner input and exact written payload. Integrate explicit
-owner-prefix composition from original to prepared input through the normal
-problem and staging route in #43. The general reconstruction review remains
+The [production mapped-receptor admission](checkpoints/2026-11-24_topomt_source_frame.md#production-mapped-receptor-admission)
+confirms the owner input and exact written payload through the normal problem
+and staging route. Record the finite T1 disposition in #43. The general
+reconstruction review remains
 in [MolSysMT #48](https://git.uibcdf.org/MolI/molsysmt/issues/48#issuecomment-11500).
 
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
@@ -767,9 +767,9 @@ retain their historical populations, sources and original next actions.
 | M1 / B1-B2 | Static membership, criterion and sphere/box declarations; fixed selection snapshots; inspection, immutable interpretation and experimental 0.1-0.4 persistence. | Keep broader multi-view/ensemble operations separate from the admitted static core. |
 | C1 | [Native region projection](binding_site_region.md), [selection capture](binding_site_selection.md), original/local maps and MolSysMT #746/#750/#756 receiving. | Use the delivered public methods for each admitted profile; richer addressed and chemical/finding guarantees need their own facts. |
 | C2 / M2 | [Member enclosures](binding_site_application.md), [original-frame sphere/axis-aligned placement](binding_site_geometry_application.md), actual problem/payload checks and saved history. | Independent transforms, oriented geometry, partial prepared-frame retention, ensembles and stronger assurance remain future profiles. |
-| T0/T1 | [Saved pocket intake and native enclosure](checkpoints/2026-11-24_topomt_site_application.md) received under both unit policies. | Continue the final prepared payload and shared/consumer receiving on the admitted profile. |
-| H | [PharmacophoreMT #86](https://git.uibcdf.org/MolI/pharmacophoremt/issues/86) supplied the synthetic regional case. The [saved association](binding_site_pharmacophore_association.md) has local source evidence. | Record shared and consumer dispositions, and keep separate native controls on their declared scope. |
-| P | [PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11175) records a deferred disposition for the supplied and independently constructed absent Site cases. | Receive the admitted primary inputs and actual public export, then test the effective export boundary under its agreed information policy. |
+| T0/T1 | The saved pocket, original enclosure and exact mapped [prepared payload](checkpoints/2026-11-24_topomt_source_frame.md#production-mapped-receptor-admission) passed under both unit policies. | Record the finite source and shared disposition on the admitted profile. |
+| H | The [regional association](binding_site_pharmacophore_association.md#joint-case-h-acceptance-and-python-consumer-adoption) has joint acceptance and verified Python adoption. | Retain the recorded scope in the shared closeout. |
+| P | The [mapped receptor and separate C15 annex](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11512) were supplied. | Receive the actual K and N exports, then test the effective export boundary under the agreed information policy. |
 | P0s / A / M3 | Component design reviews exist; full exercised shared agreement and T/H/P adoption are not established. | Retain exact owner/shared dispositions and separately record each consumer's actual implementation/receiving/adoption. |
 
 The [finite owner-input checkpoint](binding_site_owner_receiving.md) records the

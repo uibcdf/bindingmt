@@ -182,6 +182,60 @@ def test_topomt_enclosure_rechecks_full_source(original):
         enclose(site, changed, bundle_file=bundle)
 
 
+def test_mapped_preparation_problem_roundtrip_requires_its_live_receptor(original):
+    source, bundle, output = original
+    box = enclose(declare(output), source, bundle_file=bundle)
+    normalized = msm.extract(source, structure_indices=[1])
+    axis = list(range(msm.get(normalized, n_atoms=True)))
+    prefix = {
+        'schema': 'molsysmt.atom_map@1',
+        'n_source_atoms': len(axis),
+        'n_output_atoms': len(axis),
+        'source_to_output_atom_indices': axis,
+        'output_to_source_atom_indices': axis,
+    }
+    prepared = bmt.PreparedReceptor(
+        'roundtrip-control',
+        ['C'],
+        ['LIG'],
+        [1],
+        msm.get(normalized, selection=[0], coordinates=True)[0],
+        ['C'],
+        [0.0],
+        source_molsys=msm.extract(normalized, selection=[0]),
+    )
+    options = {'receptor_structure_index': 1, 'prepared_receptor': prepared}
+    with pytest.raises(bmt.exceptions.ArgumentError, match='together'):
+        bmt.DockingProblem(source, MINIMAL_LIG_PDBQT, box, **options)
+    problem = bmt.DockingProblem(
+        source, MINIMAL_LIG_PDBQT, box, receptor_preparation_map=prefix, **options
+    )
+    prefix['source_to_output_atom_indices'][0] = 2
+    assert problem.receptor_preparation_map['source_to_output_atom_indices'][0] == 0
+    record = problem.to_dict()
+    restored = bmt.DockingProblem.from_dict(
+        record,
+        receptor=source,
+        partner=MINIMAL_LIG_PDBQT,
+        prepared_receptor=prepared,
+    )
+    assert restored.to_dict() == record
+    with pytest.raises(
+        bmt.exceptions.ArgumentError, match='original live prepared receptor'
+    ):
+        bmt.DockingProblem.from_dict(record, receptor=source, partner=MINIMAL_LIG_PDBQT)
+    prepared.state_id = 'different-prepared-state'
+    with pytest.raises(
+        bmt.exceptions.ArgumentError, match='differs from the recorded input'
+    ):
+        bmt.DockingProblem.from_dict(
+            record,
+            receptor=source,
+            partner=MINIMAL_LIG_PDBQT,
+            prepared_receptor=prepared,
+        )
+
+
 def move_nonmember(source):
     # The archived detector used this atom, which is outside the Site membership.
     points = msm.get(source, selection=[45], structure_indices=[1], coordinates=True)

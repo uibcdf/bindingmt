@@ -206,3 +206,33 @@ The bounded serial cells peaked below 342 MiB sampled group RSS. The files,
 commands, failed attempt, corrected prototype and receipts are under
 `.molsyssuite/t1-prepared-receiving-20261125/`. No preparation modeling or
 docking engine ran during the receiving cells. Hosted CI is deferred.
+
+### Production mapped-receptor admission
+
+The normal `DockingProblem` and `dock` path accepts an explicit live
+`prepared_receptor` with its `receptor_preparation_map` on the source-bound
+TopoMT 0.2 profile. The problem's original receptor and selected structure
+still bind the box. The owner map starts on the normalized original axis
+and ends on the input used for native receptor preparation. The problem
+record retains the detached map and the prepared declaration's digest.
+Reconstruction requires the live prepared receptor, and actual staging
+checks the current original source, map endpoints, direct support identity,
+full-precision support positions, written positions and the actual payload
+digest. MolSysMT owns map composition and PDBQT readback.
+
+At parent `a1dc2ab` with the production changes, four independent controls
+ran the public problem reconstruction and `dock` entry point under Pint
+`nm/ps` and `pm/fs`. The admitted staged payload in both cases had SHA-256
+`2da90e1c0fd16a9023096b57a4c281272cc8b98291213172c65acdd10de90b50` and mapped
+all 84 fixed original members to distinct rows. The crossed-map control
+refused before the engine boundary under both policies. A software sentinel
+marked the engine entry. Exact provider commits and carrier hashes match
+the independent receipt above.
+
+Thirty-six focused problem, TopoMT and native staging regressions passed.
+The combined attempt reached the owned RSS ceiling during a cold reader.
+The complete selection then passed in separate serial cells with the same
+ceiling. The focused receipt, complete admitted map and pytest logs are
+in `.molsyssuite/t1-prepared-receiving-20261125/production-02/` and the three
+`regressions-*` cells. Hosted CI is deferred. Record the finite T1 source
+disposition in [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43).

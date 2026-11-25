@@ -345,7 +345,9 @@ class VinaBackend(DockingBackend):
             timings.end_phase('search_domain_projection')
 
         # Prepare selected MolSys inputs only at the backend boundary.
-        receptor = problem.receptor
+        receptor = problem.prepared_receptor
+        if receptor is None:
+            receptor = problem.receptor
         partner = problem.partner
         receptor_mode = 'provided'
         partner_mode = 'provided'

@@ -759,6 +759,8 @@ ARGUMENT_DIGESTERS = {
     'constraints': _optional_guidance('constraints'),
     'search_guidance': _optional_guidance('search_guidance'),
     'receptor': digest_receptor,
+    'prepared_receptor': _provider_owned,
+    'receptor_preparation_map': _optional_provider_options('receptor_preparation_map'),
     'partner': digest_partner,
     'complex_system': _required_provider_input('complex_system'),
     'receptor_selection': _provider_owned,
