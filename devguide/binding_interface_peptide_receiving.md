@@ -247,10 +247,42 @@ MolSysMT `be9aadc06` and PyUnitWizard `d9f7b23`. It ran on one logical CPU
 and peaked below 187 MiB RSS. The carrier and owner manifest hashes remained
 unchanged. Hosted CI is deferred for this local checkpoint.
 
-The settings and this saved output are proposed as the joint reference.
-PeptideMT supplies the actual public reporting call. Close P3 after checking
-its outputs against this independent reduction and exercising the agreed
-refusals and zero-denominator behavior. [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44).
+The settings and this saved output were proposed as the joint reference.
+The [local implementation check](#p3-public-call-checked-on-both-saved-calculations)
+records the actual PeptideMT call against this independent reduction.
+
+## P3 public call checked on both saved calculations
+
+PeptideMT's development checkout supplied the actual
+`summarize_burial_contributions` implementation and focused tests. BindingMT
+snapshotted the package source for read-only testing. The interface module
+SHA-256 was
+`c194910bda776d600ee3c2e844d98bfe03bd92753e69d6886d90accf8ac30159`.
+The worktree source was local at the time of receiving. The Forgejo delivery
+branch and issue still showed the earlier P2 delivery and P3 design agreement.
+
+BindingMT read two exact complete records through `BindingInterface.read`.
+The BindingMT candidate above was paired with a separately calculated
+PeptideMT result on the same carrier, frame, probe, sampling and H policy, with SHA-256
+`6e118cb9b881610c3c4cd169b86407bee66605252c9eb75e40b657da7afec434`.
+The implemented call returned coincident areas, coverage and denominator
+for the two records while preserving each record's own identity and atom
+order. The public calls ran under `pm/fs` with the Pint session and with
+SASA, extraction and recalculation blocked. Both original JSON hashes held.
+
+The receiving cell passed **15 tests** with `pytest --receptor=llm`.
+Six tests exercised the real saved records, covering both positive reads
+and rejection of duplicates, overlap, off-participant atoms and incomplete
+coverage. Nine tests used the owner's focused fixtures, including signed
+losses, zero denominator, unusable burial and a wrong quantity field.
+BindingMT source was `06c713d` with MolSysMT `be9aadc06` and PyUnitWizard
+`d9f7b23`. The bounded serial cell peaked below 132 MiB sampled group RSS.
+Source, test and artifact receipts are in
+`.molsyssuite/p3-public-call-local-20261124/offline-check-03/`.
+
+Joint disposition needs the published source matching the tested implementation
+and the agreed saved reference identity. [PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11449)
+· [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44).
 
 ## What is agreed and what is available
 
@@ -277,7 +309,7 @@ prediction/preparation/docking campaign. Small synthetic or saved examples suffi
 | --- | --- | --- | --- |
 | P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | Awaiting PeptideMT #60. |
 | P2: sequence/source/local | Nonidentity extraction/capping/permutation; actual MolSysMT maps; sequence-relative positions, original chain/residue addresses and local groups; chemical roles independent of generation history. | Map alignment survives reorder/save/read. Terminal groups have null sequence and source-residue fields. Generated core H has a null source-atom field and a core group with sequence and source residue. | Jointly accepted for the three verified synthetic pairs in development source. [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11418). |
-| P3: complete-system views | Full admitted participants/chemistry/occluders, explicit core/terminal atom/group subsets, independent additive sums where valid, coverage/denominator and partition/overlap policy. | Views preserve the fixed full calculation and its original contributors, with no silent population change/recalculation. Covalent caps remain in their participant. No automatic cap penalty/exclusion or affinity claim. | PeptideMT agreed the call and supplied the pair. BindingMT saved a candidate reference and calculated independent expectations. The actual public consumer view remains pending. |
+| P3: complete-system views | Full admitted participants/chemistry/occluders, explicit core/terminal atom/group subsets, independent additive sums where valid, coverage/denominator and partition/overlap policy. | Views preserve the fixed full calculation and its original contributors, with no silent population change/recalculation. Covalent caps remain in their participant. No automatic cap penalty/exclusion or affinity claim. | The local implementation passed against two real saved results. Published source and a joint reference decision remain pending. |
 | K/N information boundary | Actual separate permitted-site and no-supplied-localization requests plus public exported/submitted population, held-out reference and independent expectations. | N inherits no localization from reference, K, prior poses/contacts/crops/restraints or viewer state. Preserve requested/exported/executed facts separately. | Offered specification; no fake request/export is treated as execution. |
 | Comparison | Two poses of one pair with observable, criterion, frame, coverage/normalization; changed-criterion/coverage/partner adversary and meaningful/unsupported outcome. | Admit the particular comparison; unavailable is not zero. Structural descriptors, model confidence and affinity retain separate meanings. | Pending actual consumer seam/policy; no universal ranking policy added. |
 

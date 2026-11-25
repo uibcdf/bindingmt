@@ -13,9 +13,9 @@ The [joint P2 decision](binding_interface_peptide_receiving.md#p2-joint-acceptan
 accepts the three verified synthetic pairs at the published PeptideMT
 producer commit. P1, P3 and the two BindingSite P controls retain their
 recorded revisit conditions.
-The [P3 candidate reference](binding_interface_peptide_receiving.md#p3-agreed-call-and-candidate-reference)
-records PeptideMT's accepted call, exact pair and BindingMT's independent
-reduction of the saved areas. Receive the public consumer implementation.
+The [P3 independent call check](binding_interface_peptide_receiving.md#p3-public-call-checked-on-both-saved-calculations)
+covers both saved results against the actual local PeptideMT implementation.
+Joint closeout follows the published code and reference identity.
 
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
 covers cross-policy problem reconstruction and box export for both native
