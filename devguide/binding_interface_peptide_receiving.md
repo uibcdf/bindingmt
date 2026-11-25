@@ -2,10 +2,10 @@
 
 Owners: BindingMT #112, [PeptideMT #60](https://github.com/uibcdf/peptidemt/issues/60),
 MolSysSuite #195. Recorded: 2026-11-13.
-Status: the finite synthetic P2 handoff is jointly accepted in source. The
-published P3 reporting call and agreed reference are verified. P1 remains open.
-[BindingMT #44 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11418).
-See the [P3 publication receipt](#p3-published-source-and-agreed-reference--2026-11-25).
+Status: the finite synthetic P2 handoff and P3 reporting call are jointly
+accepted in source. P1 remains open.
+[P2 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11418)
+· [P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466).
 
 ## Initial owner disposition in Forgejo — 2026-11-24
 
@@ -334,9 +334,10 @@ contribution-reporting call over the saved synthetic case. The published-tree
 and artifact receipt is in
 `.molsyssuite/p3-forgejo-receiving-20261125/published-delivery.json`.
 
-Record the joint P3 disposition in [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44)
-and continue P1 there when the original/derivative pair and export arrive.
-The two BindingSite controls remain tracked in
+Both teams' acceptance is recorded in the
+[P3 joint decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466).
+Continue P1 in #44 when the original/derivative pair and export arrive. The
+two BindingSite controls remain tracked in
 [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
 
 ## P1 context preflight with a mapped derivative
@@ -394,7 +395,7 @@ prediction/preparation/docking campaign. Small synthetic or saved examples suffi
 | --- | --- | --- | --- |
 | P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | The synthetic moved-atom preflight passed. Awaiting the actual PeptideMT pair and export. |
 | P2: sequence/source/local | Nonidentity extraction/capping/permutation; actual MolSysMT maps; sequence-relative positions, original chain/residue addresses and local groups; chemical roles independent of generation history. | Map alignment survives reorder/save/read. Terminal groups have null sequence and source-residue fields. Generated core H has a null source-atom field and a core group with sequence and source residue. | Jointly accepted for the three verified synthetic pairs in development source. [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11418). |
-| P3: complete-system views | Full admitted participants/chemistry/occluders, explicit core/terminal atom/group subsets, independent additive sums where valid, coverage/denominator and partition/overlap policy. | Views preserve the fixed full calculation and its original contributors, with no silent population change/recalculation. Covalent caps remain in their participant. No automatic cap penalty/exclusion or affinity claim. | Published source and the common reference are verified. Record the joint disposition in #44. |
+| P3: complete-system views | Full admitted participants/chemistry/occluders, explicit core/terminal atom/group subsets, independent additive sums where valid, coverage/denominator and partition/overlap policy. | Views preserve the fixed full calculation and its original contributors, with no silent population change/recalculation. Covalent caps remain in their participant. No automatic cap penalty/exclusion or affinity claim. | Jointly accepted at the published source with the exact saved reference. |
 | K/N information boundary | Actual separate permitted-site and no-supplied-localization requests plus public exported/submitted population, held-out reference and independent expectations. | N inherits no localization from reference, K, prior poses/contacts/crops/restraints or viewer state. Preserve requested/exported/executed facts separately. | Offered specification; no fake request/export is treated as execution. |
 | Comparison | Two poses of one pair with observable, criterion, frame, coverage/normalization; changed-criterion/coverage/partner adversary and meaningful/unsupported outcome. | Admit the particular comparison; unavailable is not zero. Structural descriptors, model confidence and affinity retain separate meanings. | Pending actual consumer seam/policy; no universal ranking policy added. |
 

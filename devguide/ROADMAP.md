@@ -22,7 +22,8 @@ The [joint H decision](binding_site_pharmacophore_association.md#joint-case-h-ac
 records successful Python addon use for the finite regional association.
 The [P3 publication receipt](binding_interface_peptide_receiving.md#p3-published-source-and-agreed-reference--2026-11-25)
 verifies the source in PeptideMT `main` against the tested tree and records the
-agreed saved reference. Record the joint disposition in #44.
+agreed saved reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
+accepts the finite synthetic reporting call.
 The [P1 context preflight](binding_interface_peptide_receiving.md#p1-context-preflight-with-a-mapped-derivative)
 verifies the historical versus current-use boundary on a moved synthetic
 derivative before receiving the owner pair and export.

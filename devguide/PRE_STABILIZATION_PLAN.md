@@ -15,7 +15,8 @@ producer commit. P1 and the two BindingSite P controls retain their
 recorded revisit conditions.
 The [P3 publication receipt](binding_interface_peptide_receiving.md#p3-published-source-and-agreed-reference--2026-11-25)
 confirms source publication at the tested tree and the common saved
-reference. Record the joint P3 disposition in #44.
+reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
+accepts the finite synthetic reporting call.
 The [P1 preflight](binding_interface_peptide_receiving.md#p1-context-preflight-with-a-mapped-derivative)
 checks the separate original and derivative observation contexts before
 receiving the exact PeptideMT case.

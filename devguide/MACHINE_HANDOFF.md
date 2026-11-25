@@ -29,7 +29,8 @@ The [joint H decision](binding_site_pharmacophore_association.md#joint-case-h-ac
 records the verified Python consumer under #43. The
 [P3 publication receipt](binding_interface_peptide_receiving.md#p3-published-source-and-agreed-reference--2026-11-25)
 confirms that PeptideMT published the tested P2/P3 source tree and agreed
-the exact BindingMT reference. Record the joint P3 disposition in #44.
+the exact BindingMT reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
+accepts the finite synthetic reporting call. Resume #44 with P1.
 The [P1 preflight](binding_interface_peptide_receiving.md#p1-context-preflight-with-a-mapped-derivative)
 provides a verified saved-record and moved-atom control for the eventual
 PeptideMT input.
