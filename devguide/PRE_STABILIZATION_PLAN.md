@@ -15,7 +15,8 @@ producer commit. P1, P3 and the two BindingSite P controls retain their
 recorded revisit conditions.
 The [P3 proposal](binding_interface_peptide_receiving.md#p3-first-shared-input-and-public-call-proposal)
 uses the saved-calculation baseline and names the chemically explicit input
-needed for the first public consumer view.
+needed for the first public consumer view. Review of the proposed call and
+second participant is open in [PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11442).
 
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
 covers cross-policy problem reconstruction and box export for both native

@@ -187,7 +187,11 @@ area with units and the denominator. A zero denominator gives an unavailable
 fraction with the areas retained. Refuse overlap, out-of-side indices or an
 unusable calculation. Read the original result with molecular calculation
 blocked. The first view uses the existing union-of-participants environment.
-Agree the names and payload with PeptideMT before implementing the call.
+BindingMT posted the signature and proposed payload in
+[PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11442).
+The review asks PeptideMT to confirm the call and fields and identify a
+synthetic second participant. The local publication receipt is at
+`.molsyssuite/p3-proposal-publication-20261124/receipt.json`.
 
 MolSysMT source `be9aadc06` was used to inspect three candidates through the
 public chemical-readiness API. The bundled 22-atom ACE/ALA/NME has complete
