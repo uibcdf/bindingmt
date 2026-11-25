@@ -13,6 +13,8 @@ The [joint P2 decision](binding_interface_peptide_receiving.md#p2-joint-acceptan
 accepts the three verified synthetic pairs at the published PeptideMT
 producer commit. P1, P3 and the two BindingSite P controls retain their
 recorded revisit conditions.
+The [P3 preflight](binding_interface_peptide_receiving.md#p3-reporting-preflight-from-a-saved-calculation)
+supplies a saved-calculation baseline for a future public consumer view.
 
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
 covers cross-policy problem reconstruction and box export for both native
@@ -23,6 +25,8 @@ The [regional pharmacophore association](binding_site_pharmacophore_association.
 covers the supplied Site Case H in source, cross-policy replay and the separate
 native hypothesis controls. The two plans retain their remaining owner and
 adoption work before the 0.2.0 milestone.
+[BindingMT's finite H acceptance](binding_site_pharmacophore_association.md#bindingmt-acceptance-of-the-finite-case-h-handoff)
+links the exact provider packet and replay for the shared decision.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies cross-policy reuse of saved native ionic, contact and burial records.

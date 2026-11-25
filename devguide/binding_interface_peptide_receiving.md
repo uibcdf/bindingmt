@@ -142,6 +142,33 @@ independently constructed absent-site cases continue under
 The Forgejo readback and digest receipt is retained in
 `.molsyssuite/p2-joint-closeout-20261124/verified-delivery.json`.
 
+## P3 reporting preflight from a saved calculation
+
+An analytical four-sphere control exercised BindingMT's current result
+boundary. Two separated pairs provide different known group losses. We used
+public `calculate_interface_burial` with MolSysMT on two two-atom sides and
+their four-atom union, then saved the result using the public Interface writer.
+A different Pint policy read it back, with SASA and molecular extraction
+blocked during reading and report assembly.
+
+From the stored `surface_calculation`, the two A-side groups form a disjoint
+partition that covers both A atoms. Their reported losses are
+`0.30442294612672904 nm**2` and `0.15095352700498954 nm**2`, consistent with
+the independently calculated spherical-cap areas within the sampling bound.
+The one-atom reporting selection has coverage 1 of 2 A atoms and uses the
+full A-side loss `0.4553764731317186 nm**2` as the declared denominator.
+The saved source bytes, the owner calculation record and its two-side
+population stayed intact.
+
+The single preflight passed with `pytest --receptor=llm` at BindingMT
+`6c1123c`, MolSysMT `be9aadc06` and PyUnitWizard `d9f7b23`. It computed under
+`nm/ps` and read under `pm/fs`. Raw evidence is in
+`.molsyssuite/site-h-interface-p3-20261124/P3-preflight/`. This provides the
+arithmetic and saved-reader baseline for an explicitly chosen reporting view.
+PeptideMT's P3 still needs an admitted complete calculation, mapped reporting
+selections with independent expectations and a public consumer view. A case
+with external occluders requires a separate scope decision. [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44).
+
 ## What is agreed and what is available
 
 The [accepted work order](binding_interface_implementation_plan.md#13-p-consumer-information-nativederived-context-and-comparisons)
@@ -167,7 +194,7 @@ prediction/preparation/docking campaign. Small synthetic or saved examples suffi
 | --- | --- | --- | --- |
 | P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | Awaiting PeptideMT #60. |
 | P2: sequence/source/local | Nonidentity extraction/capping/permutation; actual MolSysMT maps; sequence-relative positions, original chain/residue addresses and local groups; chemical roles independent of generation history. | Map alignment survives reorder/save/read. Terminal groups have null sequence and source-residue fields. Generated core H has a null source-atom field and a core group with sequence and source residue. | Jointly accepted for the three verified synthetic pairs in development source. [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11418). |
-| P3: complete-system views | Full admitted participants/chemistry/occluders, explicit core/terminal atom/group subsets, independent additive sums where valid, coverage/denominator and partition/overlap policy. | Views preserve the fixed full calculation and its original contributors, with no silent population change/recalculation. Covalent caps remain in their participant. No automatic cap penalty/exclusion or affinity claim. | Raw native atomic/group contributions exist; exact consumer view admission remains pending. |
+| P3: complete-system views | Full admitted participants/chemistry/occluders, explicit core/terminal atom/group subsets, independent additive sums where valid, coverage/denominator and partition/overlap policy. | Views preserve the fixed full calculation and its original contributors, with no silent population change/recalculation. Covalent caps remain in their participant. No automatic cap penalty/exclusion or affinity claim. | Reporting from saved native contributions passed the synthetic preflight. Exact consumer view admission remains pending. |
 | K/N information boundary | Actual separate permitted-site and no-supplied-localization requests plus public exported/submitted population, held-out reference and independent expectations. | N inherits no localization from reference, K, prior poses/contacts/crops/restraints or viewer state. Preserve requested/exported/executed facts separately. | Offered specification; no fake request/export is treated as execution. |
 | Comparison | Two poses of one pair with observable, criterion, frame, coverage/normalization; changed-criterion/coverage/partner adversary and meaningful/unsupported outcome. | Admit the particular comparison; unavailable is not zero. Structural descriptors, model confidence and affinity retain separate meanings. | Pending actual consumer seam/policy; no universal ranking policy added. |
 

@@ -19,6 +19,11 @@ owner receiving under #43. BindingMT and PeptideMT [accepted P2](binding_interfa
 at the published producer commit after verifying the three paired exports
 and public reader. Continue P1 and P3 under #44 when their revisit conditions
 are met.
+BindingMT's [finite H acceptance](binding_site_pharmacophore_association.md#bindingmt-acceptance-of-the-finite-case-h-handoff)
+has exact owner hash and current-source replay evidence. The
+[P3 preflight](binding_interface_peptide_receiving.md#p3-reporting-preflight-from-a-saved-calculation)
+verifies reporting from saved contributions before the actual PeptideMT view
+is received.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies native characterization reassociation with saved records across

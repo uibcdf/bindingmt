@@ -129,6 +129,22 @@ The monitored available-memory reserve was 13 GiB. Raw receipts, including the
 five failing results before the correction, remain in
 `.molsyssuite/site-case-h-replay-20261124/`.
 
-Record the remaining shared/consumer dispositions in the implementation plan.
-Resume the other agreed Site owner cases through
+## BindingMT acceptance of the finite Case H handoff
+
+BindingMT accepts the exercised public association and replay boundary. The
+latest receiving check verified all eight source and packet file hashes against
+PharmacophoreMT `d16d9a546f06cf395639808235ed8f4c0ca1d4b2` in Forgejo.
+`tests/test_site_pharmacophore.py` passed **11 tests** with `pytest --receptor=llm`
+at BindingMT `6c1123c`, PharmacophoreMT `1d3cbef`, MolSysMT `be9aadc06`
+and PyUnitWizard `d9f7b23` in `MolI_dev@3.14`. The saved association and
+exact hypothesis replayed under the two Pint policies. Incompatible maps,
+inventory geometry and capture records were refused. The provider input
+hashes held after execution.
+
+The serial cell peaked below 259 MiB sampled group RSS. Source hashes, the
+selection and execution receipts are under
+`.molsyssuite/site-h-interface-p3-20261124/`. PharmacophoreMT supplied and closed
+its producer case. The two teams still need to record the shared decision and
+any later consumer rollout under
 [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
+[PharmacophoreMT delivery](https://git.uibcdf.org/MolI/pharmacophoremt/issues/86#issuecomment-11176).
