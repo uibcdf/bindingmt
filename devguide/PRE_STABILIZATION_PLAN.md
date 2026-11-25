@@ -33,6 +33,8 @@ passes on the corrected development provider. Use Pint for the milestone.
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 qualifies the 0.2 application's whole-frame witness at problem and export use.
 Historical 0.1 TopoMT boxes require recapture before live application.
+The [normalized T1 input](checkpoints/2026-11-24_topomt_source_frame.md#exact-normalized-input-and-preparation-preflight--2026-11-24)
+passed file replay. The prepared derivative and writer check remain under #43.
 
 The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
 qualifies the admitted saved pocket's native enclosure, frame transport and

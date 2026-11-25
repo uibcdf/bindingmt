@@ -34,8 +34,9 @@ uses the corrected editable source and the isolated unyt overlay.
 
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 records the failure reproduction, 0.2 compatibility and 261 passing checks
-per policy. Resume positive prepared-payload receiving with the exact prepared
-receptor and correspondence for the #73 source.
+per policy. The [exact normalized #73 input](checkpoints/2026-11-24_topomt_source_frame.md#exact-normalized-input-and-preparation-preflight--2026-11-24)
+passed H5MSM readback. Continue with the mapped preparation decision in
+[MolSysMT #48](https://git.uibcdf.org/MolI/molsysmt/issues/48#issuecomment-11359).
 
 The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
 records the admitted #73 input, source composition and 160 passing cases per
