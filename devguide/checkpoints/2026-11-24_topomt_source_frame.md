@@ -237,3 +237,8 @@ in `.molsyssuite/t1-prepared-receiving-20261125/production-02/` and the three
 `regressions-*` cells. Hosted CI is deferred. BindingMT recorded its finite
 T1 source acceptance. #43 stays open for K/N and shared closeout.
 [T1 source acceptance](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11555).
+
+The [installed development check](../releases/0.2.0_candidate.md#installed-development-check-for-mapped-t1)
+passed the same four T1 public-path controls from the wheel at `7e87100`.
+Its admitted payload digest, box and 84 written indices match the source
+receipt on both unit policies.

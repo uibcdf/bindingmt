@@ -58,7 +58,8 @@ per policy. The [exact normalized #73 input](checkpoints/2026-11-24_topomt_sourc
 passed H5MSM readback. The [production mapped-receptor admission](checkpoints/2026-11-24_topomt_source_frame.md#production-mapped-receptor-admission)
 verifies the exact T1 payload and crossed-map refusal through the normal
 problem and staging path under both unit policies. The [finite T1 source acceptance](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11555)
-is recorded in #43.
+is recorded in #43. The [installed T1 development check](releases/0.2.0_candidate.md#installed-development-check-for-mapped-t1)
+verifies the exact admission and crossed-map controls from the private wheel.
 
 The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
 records the admitted #73 input, source composition and 160 passing cases per

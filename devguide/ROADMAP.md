@@ -49,7 +49,8 @@ The exact T1 case now has a [verified normalized frame](checkpoints/2026-11-24_t
 The [production mapped-receptor admission](checkpoints/2026-11-24_topomt_source_frame.md#production-mapped-receptor-admission)
 qualifies the exact prepared artifact through the normal staging route.
 The [finite source acceptance](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11555)
-is recorded in #43.
+is recorded in #43. The [installed T1 development check](releases/0.2.0_candidate.md#installed-development-check-for-mapped-t1)
+passed both unit policies at `7e87100`.
 
 The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
 delivers the exact #73 adapter, historical readback and native enclosure.

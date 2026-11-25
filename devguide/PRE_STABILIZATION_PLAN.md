@@ -57,7 +57,8 @@ The [normalized T1 input](checkpoints/2026-11-24_topomt_source_frame.md#exact-no
 passed file replay. The [production mapped-receptor admission](checkpoints/2026-11-24_topomt_source_frame.md#production-mapped-receptor-admission)
 verified the exact PDBQT using the explicit prepared input and original box.
 The [finite T1 source acceptance](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11555)
-is recorded in #43.
+is recorded in #43. The [installed T1 development check](releases/0.2.0_candidate.md#installed-development-check-for-mapped-t1)
+reproduced the exact payload and refusal on both Pint policies.
 
 The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
 qualifies the admitted saved pocket's native enclosure, frame transport and
