@@ -13,8 +13,7 @@ plans define the scope of that closeout.
 This review follows BindingMT `1149a97203b3683104bd7d6e30b081c724b914a3`.
 The Forgejo read covered the full comments on the owner handoffs and the six
 historical comments in the recovered [MolSysSuite #126](https://git.uibcdf.org/MolI/MolSysSuite/issues/126)
-thread for GitHub #195. The central disposition remains partial. The Site
-and Interface plans retain their own acceptance decisions.
+thread for GitHub #195. Both plans retain their own acceptance decisions.
 
 | Profile | Observed disposition and exercised scope | Next receiving action |
 | --- | --- | --- |
@@ -24,16 +23,13 @@ and Interface plans retain their own acceptance decisions.
 | BindingInterface M1/MN1/MN2 | MolSysMT closed its restricted contacts/SASA owner review. BindingMT received its native contacts and burial using those public calls, scoped to the selected participant union, with side losses, maps, units, and completed-empty coverage. The current source also has cross-policy geometry replay. [MolSysMT #597](https://git.uibcdf.org/MolI/molsysmt/issues/597) · [Contacts](../binding_interface_contacts.md) · [Burial](../binding_interface_burial.md) · [Replay](2026-11-24_interface_geometry_replay.md) | Use these source receipts for the bounded shared review. Record per-consumer acceptance and any installed qualification with their own inputs and scope. |
 | BindingInterface M2 | The optional saved TopoMT route received positive, evaluated-empty, unknown and failed original outcomes through scope-preserving record, footprint and cold readback controls. Availability remains an independent fact. TopoMT's native catalogue handoff remains open. [Saved route](../binding_interface_topomt_receiving.md) · [Scope checks](2026-11-24_topomt_interface_scope.md) · [TopoMT #150](https://git.uibcdf.org/MolI/topomt/issues/150) | Record receipt for the saved route in the shared review. Later native Topography profiles follow their own admission. |
 | BindingInterface H | The bounded Pint native ionic, hypothesis and characterization paths have source evidence. [Native interactions](../binding_interface_native_interactions.md) | Use Pint for milestone qualification. Track the optional unyt construction control in [PyUnitWizard #85](https://git.uibcdf.org/MolI/pyunitwizard/issues/85#issuecomment-11063). The regional H-R1 entry remains conditional on the selected Interface profile. |
-| BindingInterface P | PeptideMT deferred P1 and P2 and reported P3 unsupported through its current interface. P2 has a verified synthetic input candidate. [Owner disposition](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11175) · [Receiving ledger](../binding_interface_peptide_receiving.md#current-owner-disposition-in-forgejo--2026-11-24) | Start with an actual P2 public export and independent sequence/source/local-group, reorder and chemical-role expectations. Record an explicit owning revisit condition for each deferred or unsupported case in [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44). |
+| BindingInterface P | PeptideMT offered a synthetic P2 carrier and a public export design. BindingMT verified the carrier and the native atom-only reorder and reproduced a group-chain query defect. [P2 review](../binding_interface_peptide_receiving.md#p2-export-proposal-and-input-verification--2026-11-24) · [MolSysMT #663](https://git.uibcdf.org/MolI/molsysmt/issues/663) | Receive the actual P2 export/readback and independent reorder and core-H controls. P1 and P3 retain the revisit conditions in the receiving ledger, tracked in [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44). |
 
-For the next shared Interface review, carry the exact accepted MolSysMT calls
-and the bounded BindingMT native and optional saved-result receipts into a
-current disposition linked to [MolSysSuite #126](https://git.uibcdf.org/MolI/MolSysSuite/issues/126).
-Ask reviewers to confirm the exercised scope and record real implementation,
-receiving and adoption by component. Include PeptideMT's dated response and
-the concrete P2 export requirement. The finite native baseline is ready for
-that review. The outstanding owner inputs, actual consumer adoption and
-release gates remain under their existing plans and issues.
+MolSysSuite accepted the exercised M1/MN1/MN2 and optional M2 profiles as
+the shared source-development baseline. Per-consumer adoption, the P2 export
+and release evidence remain under their respective plans and issues.
+[Shared disposition](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11233)
+· [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11239).
 
 The complete named Forgejo comment snapshot is retained locally at
 `.molsyssuite/closeout-reconciliation-20261124/forgejo.json`. This review uses

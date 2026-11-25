@@ -15,8 +15,10 @@ The [regional pharmacophore association](binding_site_pharmacophore_association.
 receives the saved Case H under the exact PharmacophoreMT #86 input and mapped
 synthetic control. The targeted replay check now crosses both unit policies
 and refuses contradictory capture records. Continue shared and remaining
-owner receiving under #43. The [PeptideMT P2 input](binding_interface_peptide_receiving.md#current-owner-disposition-in-forgejo--2026-11-24)
-awaits the actual public export.
+owner receiving under #43. The [P2 export review](binding_interface_peptide_receiving.md#p2-export-proposal-and-input-verification--2026-11-24)
+verifies the synthetic input and the atom-only reorder. Resume with PeptideMT's
+actual export and reader, using explicit native group indices to check chain
+alignment while [MolSysMT #663](https://git.uibcdf.org/MolI/molsysmt/issues/663) is open.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies native characterization reassociation with saved records across
@@ -42,8 +44,8 @@ reported contacts. The provider pocket admission continues under BindingSite #43
 
 The [Site and Interface closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
 records the exercised profiles, owner dispositions and next exact inputs.
-The bounded native Interface evidence is ready for the shared review linked to
-[MolSysSuite #126](https://git.uibcdf.org/MolI/MolSysSuite/issues/126).
+The bounded Interface profiles M1/MN1/MN2 and optional M2 have a shared
+source-development disposition. [MolSysSuite #126](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11233).
 
 The [saved TopoMT Interface scope check](checkpoints/2026-11-24_topomt_interface_scope.md)
 qualifies the 0.6 reader for original declarations and question revisions.

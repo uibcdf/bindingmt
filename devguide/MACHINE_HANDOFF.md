@@ -11,7 +11,7 @@ baseline. Select and qualify the final candidate under
 The [current owner and consumer dispositions](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
 are the starting point for the next case. They record the historical central
 thread at [MolSysSuite #126](https://git.uibcdf.org/MolI/MolSysSuite/issues/126),
-the evidence ready for its shared review and the actual inputs still awaited.
+the bounded Interface source-development disposition and the inputs still awaited.
 
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
 records current native box recipe versions, exact cross-policy tests and
@@ -22,8 +22,9 @@ The [regional pharmacophore association](binding_site_pharmacophore_association.
 records source receiving for Case H, including the exact owner files, optional
 native reader, mapped synthetic control and replay after changing policy.
 Resume the next Site owner case in #43. The
-[PeptideMT disposition](binding_interface_peptide_receiving.md#current-owner-disposition-in-forgejo--2026-11-24)
-names the expected P2 export and remaining controls under #44.
+[PeptideMT P2 review](binding_interface_peptide_receiving.md#p2-export-proposal-and-input-verification--2026-11-24)
+records the verified synthetic input, preserved group axis and [MolSysMT #663](https://git.uibcdf.org/MolI/molsysmt/issues/663).
+Resume #44 with the real PeptideMT export, its reader and the remaining controls.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 records the new fingerprint convention, historical compatibility and the

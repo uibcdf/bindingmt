@@ -2,17 +2,17 @@
 
 Owners: BindingMT #112, [PeptideMT #60](https://github.com/uibcdf/peptidemt/issues/60),
 MolSysSuite #195. Recorded: 2026-11-13.
-Status: owner input handoff published; exact inputs and public consumer receiving pending.
+Status: synthetic P2 input verified and public export proposal reviewed.
+The PeptideMT implementation and consumer receiving are pending.
 
 ## Current owner disposition in Forgejo — 2026-11-24
 
 [PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11175)
 supplies a dated disposition for the outstanding cases. The first pending
-Interface case for joint review is P2, with the verified synthetic two-chain
-input. Its 20-to-44 atom correspondence and 24 generated atoms establish an
-input candidate. Receiving still needs the actual public export and save/read,
-with independent sequence, original and local-group correspondences and the
-reorder and core-hydrogen versus cap controls.
+Interface case for joint review is P2. Its verified two-chain input and the
+review of the proposed public export are recorded below. Receiving needs the
+actual public export and save/read, with independently checked correspondence
+and the separate core-hydrogen control.
 
 P1 is deferred until the admitted original and derivative have complete
 context and a public export. P3 is unsupported through the present PeptideMT
@@ -22,6 +22,66 @@ supplied-site and independently constructed absent-site controls are deferred
 until the exact primary inputs and public export are available. These cases
 remain tracked in [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44)
 and [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
+
+## P2 export proposal and input verification — 2026-11-24
+
+The [PeptideMT proposal](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11284)
+puts sequence interpretation and the input reader in PeptideMT, with MolSysMT
+owning the H5MSM carrier and molecular correspondence. This is a suitable
+boundary for P2. BindingMT can check the paired files and the three axes at
+receiving. Its own save/read covers created Interface results. Whole-chain
+numerical use of the derivative would require a separately admitted context
+because some atoms lack original identities.
+
+For the first export, keep explicit ordered sequence, local group and local
+atom axes. Bind them to the exact H5MSM digest and structure index, and retain
+the original source-axis declaration and owner map. Preserve separate fields
+for original atom, generation provenance and group role. Agree the exact
+canonical JSON bytes and one reproducible digest example before treating
+version 1 as stable. Check relocation of the pair, rejection of a mismatched
+carrier and rejection of contradictory correspondence even when the JSON
+digest has been recomputed.
+
+**Reordering.** The saved carrier has core local groups A `[1, 2]` and B
+`[5, 6]`. Applying `msm.permute_atoms(..., return_report=True)` with
+`[22, …, 43, 0, …, 21]` puts B's atoms first. Their native group indices
+and memberships are preserved. Composing the returned report through
+`msm.compose_atom_maps` also preserves original atom correspondence and
+generated status. Use those literal expectations for the atom-only control.
+If the joint review also requires A `[5, 6]` and B `[1, 2]`, request a
+distinct carrier with an independently evidenced group permutation
+`[4, 5, 6, 7, 0, 1, 2, 3]` and an owner group map. The export rows must
+describe the group axis of their paired carrier.
+
+**MolSysMT #663.** After the atom swap, `msm.get(..., element="group", chain_id=True)`
+with its default selection returns B four times and then A four times, while
+`group_index` remains `[0, …, 7]`. The same discrepancy occurs for
+`chain_index`. Explicit selection of those eight group indices returns the
+correct A-then-B memberships. A separate two-row synthetic control reproduced
+both fields and was filed with the provider. Check alignment against explicit
+group indices when receiving the export. [MolSysMT #663](https://git.uibcdf.org/MolI/molsysmt/issues/663).
+
+**Evidence.** The public H5MSM read, topology queries and atom-map composition
+used MolSysMT `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44` in `MolI_dev@3.14`.
+The check recovered all 20 original atoms and 24 generated terminal atoms,
+including 14 H. The four terminal groups are `[0, 3, 4, 7]`. The input
+contains no generated core H. All input hashes remained unchanged.
+
+| Owner input | SHA-256 |
+| --- | --- |
+| `artificial-capped.h5msm` | `5d56c3c6130cf6ae68beb632ff98013dcff7a3425b468f057f9ccdef3f201720` |
+| `composed-map.json` | `825c8ffca6a6cc79b609e10088f46cb6bd29891dd511029ea8bec795c91c761d` |
+| `EXPECTATIONS.json` | `657a102eec9451529ed6cb6a30cd784ef34ef721b846ca5b35f2ebccf828c745` |
+
+The executed checks and resource receipts are under
+`.molsyssuite/p2-export-review-20261124/` in `preflight-03` and
+`reproducer-02`. Each ran serially on one logical CPU. Peak sampled process
+group RSS was 152 MiB, with no resource interruption. The evidence covers
+the saved synthetic input and its in-memory atom permutation. PeptideMT's
+actual `InterfaceInput` export and reader, paired reordered carrier and
+separate core-H input remain to receive under [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44).
+This checkpoint uses local source and documentation evidence. Hosted CI is
+skipped for the checkpoint commit.
 
 ## What is agreed and what is available
 
@@ -47,7 +107,7 @@ prediction/preparation/docking campaign. Small synthetic or saved examples suffi
 | Case | Owner-supported inputs and independent expectations | BindingMT checks when supplied | Present state |
 | --- | --- | --- | --- |
 | P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | Awaiting PeptideMT #60. |
-| P2: sequence/source/local | Nonidentity extraction/capping/permutation; actual MolSysMT maps; sequence-relative positions, original chain/residue addresses and local groups; chemical roles independent of generation history. | Map alignment survives reorder/save/read. Generated terminal groups are not sequence positions/deposited residues. A generated H on a core residue is not automatically a cap. | Awaiting PeptideMT #60; scientific sequence interpretation stays with PeptideMT. |
+| P2: sequence/source/local | Nonidentity extraction/capping/permutation; actual MolSysMT maps; sequence-relative positions, original chain/residue addresses and local groups; chemical roles independent of generation history. | Map alignment survives reorder/save/read. Terminal groups have null sequence and source-residue fields. Generated core H has a null source-atom field and a core group with sequence and source residue. | Synthetic input and atom-only permutation verified. Awaiting actual PeptideMT export/read and remaining controls under [PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15). |
 | P3: complete-system views | Full admitted participants/chemistry/occluders, explicit core/terminal atom/group subsets, independent additive sums where valid, coverage/denominator and partition/overlap policy. | Views preserve the fixed full calculation and its original contributors, with no silent population change/recalculation. Covalent caps remain in their participant. No automatic cap penalty/exclusion or affinity claim. | Raw native atomic/group contributions exist; exact consumer view admission remains pending. |
 | K/N information boundary | Actual separate permitted-site and no-supplied-localization requests plus public exported/submitted population, held-out reference and independent expectations. | N inherits no localization from reference, K, prior poses/contacts/crops/restraints or viewer state. Preserve requested/exported/executed facts separately. | Offered specification; no fake request/export is treated as execution. |
 | Comparison | Two poses of one pair with observable, criterion, frame, coverage/normalization; changed-criterion/coverage/partner adversary and meaningful/unsupported outcome. | Admit the particular comparison; unavailable is not zero. Structural descriptors, model confidence and affinity retain separate meanings. | Pending actual consumer seam/policy; no universal ranking policy added. |
