@@ -107,6 +107,50 @@ connectivity and the remaining chemical-state limits. Receive PeptideMT's
 actual K and independent N exports before recording consumer acceptance.
 [Receptor and C15 delivery](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11512).
 
+### Independent receiving of the receptor and C15
+
+BindingMT verified the common archive, its six manifest files and the separate
+K-only C15 annex. The [deposited 1YCR CIF](https://files.rcsb.org/download/1YCR.cif)
+matched the provider's exact comparison-source digest
+`03f62994ea1ff55d98c0d9d835b706319e523367fce56d9deb51b850c83e47a8`.
+The independently read common H5MSM contains 717 atoms, 87 groups, one frame,
+reference state 0 and 731 stored bonds with partial connectivity. It carries
+author chain A residues 25–109 and the generated ACE/NME caps. The standalone
+common-input probe opened only the common archive and its files. K used the
+separate C15 annex and the deposited source as correspondence evidence.
+
+MolSysMT's public map composer and native readers confirmed the 705 observed
+atoms and all 85 observed groups. Both directions retain their direct
+correspondence. The 113 omitted source atoms and 12 generated cap atoms keep
+their distinct axes. All retained atom IDs, names, elements and canonical
+positions matched. The first read imported the CIF in the current session
+units and exposed binary64 conversion differences up to `8.9e-16 nm` in
+`pm/fs`.
+The corrected check imports the deposited CIF in `nm/ps` to fix its canonical
+comparison array, then reads the prepared H5MSM under each tested policy.
+Both readbacks match all 705 positions exactly in native nanometers.
+
+C15's 15 author addresses each matched one group on both axes and agreed
+with the supplied group map. The public route preserves the author record
+with `BindingSite.from_residues`. Use the verified original group indices
+with `BindingSite.from_groups`, then `resolve_region` with the original
+MolSys, prepared target, owner atom and group maps and `target_group_members`.
+The current region API expects native index membership and explicitly
+refuses to project the author-annotation record directly. The two-step
+check yielded 15 prepared groups and 130 atoms with complete coverage under
+each Pint policy. Saved-region readback reproduced the exact membership, and
+an injective group map crossing two C15 residues refused against the atom
+witnesses.
+
+The complete `pytest --receptor=llm` selection passed **six checks** at
+BindingMT `658e47b`, MolSysMT `be9aadc06` and PyUnitWizard `d9f7b23`.
+The serial cell peaked below 204 MiB sampled group RSS. The source, custody
+hashes, test and selected outputs are in
+`.molsyssuite/kn-receptor-receiving-20261125/independent-02/` and its parent.
+Receive the actual K export and the independently constructed N export
+from PeptideMT, then verify their effective inputs. The common-carrier
+readback and native C15 projection are BindingMT input evidence.
+
 ## Execution and documentary evidence
 
 This checkpoint inspects source/contracts and publishes finite input requests.

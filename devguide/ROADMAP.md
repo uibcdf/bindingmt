@@ -32,6 +32,10 @@ comparison dispositions in #44.
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 qualifies the saved P1 and H profiles on the private `33b5a36` wheel.
 
+The [K/N input receipt](binding_site_owner_receiving.md#independent-receiving-of-the-receptor-and-c15)
+verifies the common receptor and resolves all 15 C15 residues on the target
+through the owner maps. Continue actual PeptideMT export receiving in #43.
+
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies native characterization reassociation with saved records across
 `nm/ps` and `pm/fs`. Continue the remaining external receiving under #44.

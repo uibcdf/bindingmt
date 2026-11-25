@@ -35,8 +35,9 @@ The [first P1 export receipt](binding_interface_peptide_receiving.md#independent
 qualifies the first paired export and both identity adversaries at PeptideMT
 `aea4c16`. Verify its publication and agree the fixed-frame comparison
 criterion in #44. Full lineage and explicit confidence remain pending.
-The [K/N exports](binding_site_owner_receiving.md#p-independent-supplied-site-and-absent-site-inputs)
-can use the delivered mapped receptor. Receive the actual PeptideMT exports.
+The [K/N input receipt](binding_site_owner_receiving.md#independent-receiving-of-the-receptor-and-c15)
+verifies the common receptor and the separate 15-group C15 projection.
+Receive the actual PeptideMT exports and check their effective inputs.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 uses the verified `33b5a36` wheel for 16 saved P1 and ten saved H checks.
