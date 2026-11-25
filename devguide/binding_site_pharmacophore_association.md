@@ -144,7 +144,21 @@ hashes held after execution.
 The serial cell peaked below 259 MiB sampled group RSS. Source hashes, the
 selection and execution receipts are under
 `.molsyssuite/site-h-interface-p3-20261124/`. PharmacophoreMT supplied and closed
-its producer case. The two teams still need to record the shared decision and
-any later consumer rollout under
-[BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
+its producer case.
 [PharmacophoreMT delivery](https://git.uibcdf.org/MolI/pharmacophoremt/issues/86#issuecomment-11176).
+
+## Joint Case H acceptance and Python consumer adoption
+
+Both teams accepted the finite Case H handoff. PharmacophoreMT saved S1 in
+`nm/ps`, reread it in `pm/fs`, explicitly loaded the unchanged native
+hypothesis through `BindingSite.load_pharmacophore` and registered and displayed
+that model through its addon. The Python receipt preserves source region
+`[1]`, recognition context `[0, 1, 2]` and donor `[1, 0]`. Recognition stayed
+blocked, and overlay removal preserved the original system and a caller-owned
+shape. [PharmacophoreMT consumer evidence](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/a3869d48132f9f5832abfe753372455133b897be/devguide/archive/binding_site_regional_case.md#bindingmt-acceptance-and-pharmacophoremt-consumer-check--2026-11-24).
+
+BindingMT verified the published consumer report and the exact issue
+readback. The accepted scope covers the Python API on the finite fixture.
+Direct S1 import from the addon panel remains later work. The T1 and
+PeptideMT Site cases continue under #43.
+[Joint decision](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11437).

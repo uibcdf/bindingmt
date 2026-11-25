@@ -169,6 +169,44 @@ PeptideMT's P3 still needs an admitted complete calculation, mapped reporting
 selections with independent expectations and a public consumer view. A case
 with external occluders requires a separate scope decision. [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44).
 
+## P3 first shared input and public call proposal
+
+PeptideMT proposed receiving P3 before P1. For the first profile, admit one
+chemically explicit capped short peptide and a second participant. The case
+requires the complete saved `calculate_interface_burial` result and two
+disjoint selections that cover the peptide side, with independently computed
+sums from the saved atomic contributions. Every view declares its coverage
+and uses the signed loss of the full peptide side as the denominator.
+
+Propose a PeptideMT public call that takes the Interface returned by
+BindingMT's public reader, a participant name and two explicit selections
+in the calculation's local atom axis. The working name is
+`summarize_burial_contributions(interface, *, participant, core_atom_indices, terminal_atom_indices)`.
+Return the exact calculation and participant identity, selection and coverage,
+area with units and the denominator. A zero denominator gives an unavailable
+fraction with the areas retained. Refuse overlap, out-of-side indices or an
+unusable calculation. Read the original result with molecular calculation
+blocked. The first view uses the existing union-of-participants environment.
+Agree the names and payload with PeptideMT before implementing the call.
+
+MolSysMT source `be9aadc06` was used to inspect three candidates through the
+public chemical-readiness API. The bundled 22-atom ACE/ALA/NME has complete
+stored connectivity and 12 explicit H. It lacks formal charges, bond orders
+and atom stereo fields. The 32-atom native ACE/ALA/ALA/NME construction has 17
+explicit H and assessed caps but unavailable connectivity coverage and the
+same missing fields. The saved P2 pair has partial connectivity. The checks
+support the reporting geometry and identify the additional declarations
+needed to admit a chemically explicit fixture. An existing versioned native
+carrier or a documented MolSysMT route was requested in the owning issue.
+[MolSysMT #655](https://git.uibcdf.org/MolI/molsysmt/issues/655#issuecomment-11439).
+
+The inventory and native construction probes used one logical CPU and peaked
+below 190 MiB sampled group RSS. Their receipts are in
+`.molsyssuite/site-h-joint-p3-entry-20261124/`. P1 still needs its exact
+original/derived pair and observed availability boundary. PeptideMT retains
+C15 for BindingSite's supplied case and constructs the absent case
+independently when the two actual exports are available.
+
 ## What is agreed and what is available
 
 The [accepted work order](binding_interface_implementation_plan.md#13-p-consumer-information-nativederived-context-and-comparisons)

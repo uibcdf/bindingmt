@@ -25,10 +25,10 @@ Resume the next Site owner case in #43. The
 [joint PeptideMT P2 decision](binding_interface_peptide_receiving.md#p2-joint-acceptance--2026-11-24)
 records the published producer commit and three verified pairs. Resume the
 remaining PeptideMT Interface work under #44 when its prerequisites arrive.
-Use the [finite H acceptance](binding_site_pharmacophore_association.md#bindingmt-acceptance-of-the-finite-case-h-handoff)
-for the shared decision under #43 and the
-[P3 preflight](binding_interface_peptide_receiving.md#p3-reporting-preflight-from-a-saved-calculation)
-for the first owner-supported report under #44.
+The [joint H decision](binding_site_pharmacophore_association.md#joint-case-h-acceptance-and-python-consumer-adoption)
+records the verified Python consumer under #43. For #44 resume with the
+[P3 input and public call proposal](binding_interface_peptide_receiving.md#p3-first-shared-input-and-public-call-proposal)
+and the chemically explicit reference requested from MolSysMT.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 records the new fingerprint convention, historical compatibility and the
