@@ -15,10 +15,10 @@ The [regional pharmacophore association](binding_site_pharmacophore_association.
 receives the saved Case H under the exact PharmacophoreMT #86 input and mapped
 synthetic control. The targeted replay check now crosses both unit policies
 and refuses contradictory capture records. Continue shared and remaining
-owner receiving under #43. The [P2 export review](binding_interface_peptide_receiving.md#p2-export-proposal-and-input-verification--2026-11-24)
-verifies the synthetic input and the atom-only reorder. Resume with PeptideMT's
-actual export and reader, using explicit native group indices to check chain
-alignment while [MolSysMT #663](https://git.uibcdf.org/MolI/molsysmt/issues/663) is open.
+owner receiving under #43. The [independent P2 check](binding_interface_peptide_receiving.md#p2-independent-receiving--2026-11-24)
+verifies all three PeptideMT exports and the public reader at the exact local
+producer commit. Record the Forgejo delivery reference and joint decision
+under #44 when available.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies native characterization reassociation with saved records across

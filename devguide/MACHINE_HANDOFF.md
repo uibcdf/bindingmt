@@ -22,9 +22,9 @@ The [regional pharmacophore association](binding_site_pharmacophore_association.
 records source receiving for Case H, including the exact owner files, optional
 native reader, mapped synthetic control and replay after changing policy.
 Resume the next Site owner case in #43. The
-[PeptideMT P2 review](binding_interface_peptide_receiving.md#p2-export-proposal-and-input-verification--2026-11-24)
-records the verified synthetic input, preserved group axis and [MolSysMT #663](https://git.uibcdf.org/MolI/molsysmt/issues/663).
-Resume #44 with the real PeptideMT export, its reader and the remaining controls.
+[independent PeptideMT P2 receipt](binding_interface_peptide_receiving.md#p2-independent-receiving--2026-11-24)
+records the verified producer commit and three saved pairs. Resume #44 with
+the published PeptideMT reference and the recorded joint decision.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 records the new fingerprint convention, historical compatibility and the

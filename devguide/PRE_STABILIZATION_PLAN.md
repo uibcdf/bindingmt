@@ -9,10 +9,9 @@ The [current Site and Interface closeout record](checkpoints/2026-11-24_site_int
 links the exercised source profiles and the actual owner dispositions. Use it
 for shared review and for resuming the first admitted external case.
 
-The [P2 review](binding_interface_peptide_receiving.md#p2-export-proposal-and-input-verification--2026-11-24)
-specifies the distinct atom and group reorder controls and records the
-MolSysMT chain-query finding. Complete the public exporter/reader replay and
-the separate generated-core-H control before counting P2 as received.
+The [independent P2 receipt](binding_interface_peptide_receiving.md#p2-independent-receiving--2026-11-24)
+covers all local PeptideMT exports, including the atom-only reorder and
+generated core H. Joint receiving follows the Forgejo delivery reference.
 
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
 covers cross-policy problem reconstruction and box export for both native

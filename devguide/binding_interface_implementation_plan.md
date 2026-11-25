@@ -1388,10 +1388,10 @@ record the provider continuations and evidence used to resume the work.
 This plan's closeout is required for the [0.2.0 source milestone](releases/0.2.0_candidate.md),
 alongside BindingSite closeout.
 
-The [P2 export review](binding_interface_peptide_receiving.md#p2-export-proposal-and-input-verification--2026-11-24)
-records the verified synthetic carrier and atom-map replay. The public atom
-swap keeps the native group axis. Receive the real PeptideMT export and reader,
-the matching reorder controls and the separate generated core H case.
+The [independent P2 receipt](binding_interface_peptide_receiving.md#p2-independent-receiving--2026-11-24)
+records the public export/readback for the three synthetic pairs. The atom
+swap keeps the native group axis. Record the published PeptideMT reference
+and joint acceptance under #44.
 
 The [current closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
 records the confirmed native and optional saved routes, the outstanding exact
