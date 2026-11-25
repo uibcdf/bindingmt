@@ -2,10 +2,12 @@
 
 Owners: BindingMT #112, [PeptideMT #60](https://github.com/uibcdf/peptidemt/issues/60),
 MolSysSuite #195. Recorded: 2026-11-13.
-Status: the finite synthetic P2 handoff is jointly accepted in source.
+Status: the finite synthetic P2 handoff is jointly accepted in source. The
+published P3 reporting call and agreed reference are verified. P1 remains open.
 [BindingMT #44 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11418).
+See the [P3 publication receipt](#p3-published-source-and-agreed-reference--2026-11-25).
 
-## Current owner disposition in Forgejo — 2026-11-24
+## Initial owner disposition in Forgejo — 2026-11-24
 
 [PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11175)
 supplied a dated disposition for the outstanding cases. P2 subsequently
@@ -13,10 +15,10 @@ received the original pair, atom reorder and separate core-H control in the
 [local delivery](#p2-independent-receiving--2026-11-24).
 
 P1 is deferred until the admitted original and derivative have complete
-context and a public export. P3 is unsupported through the present PeptideMT
-interface. Revisit it with a public mapped contribution view with explicit
-coverage, denominator, partition and complete calculation identity. The
-supplied-site and independently constructed absent-site controls are deferred
+context and a public export. At this checkpoint P3 required a public mapped
+contribution view with explicit coverage, denominator, partition and complete
+calculation identity. The supplied-site and independently constructed
+absent-site controls are deferred
 until the exact primary inputs and public export are available. These cases
 remain tracked in [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44)
 and [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
@@ -306,11 +308,36 @@ The serial check peaked below 195 MiB group RSS. Its exact source and file
 identities are in
 `.molsyssuite/peptidemt-p2-p3-integration-20261124/merge-smoke/integration-receipt.json`.
 
-Joint disposition awaits the Forgejo publication of the exact source and
-confirmation of the nominated reference. The local delivery check is at
+The local delivery check is at
 `.molsyssuite/p3-committed-source-receiving-20261124/verified-local-delivery.json`.
 [PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11449)
 · [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44).
+
+## P3 published source and agreed reference — 2026-11-25
+
+PeptideMT confirmed publication on `main` after 472 local tests. BindingMT
+verified the same Git tree as integration commit `6d823d6b1822ae2dead245286dffb12496e48ed8`
+and the exact interface, focused test and API documentation bytes in the
+published commit. The existing 15 receiving tests and the combined P2/P3
+readback cover this source. Hosted CI remains deferred.
+[Producer confirmation](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11460)
+· [Published commit](https://git.uibcdf.org/MolI/peptidemt/commit/688299fcd13f4daebb74fe04cb5d9a3b0f11ca3d).
+
+Both teams agreed to use the saved BindingMT record `c7ef0865-a4e1-41c9-af78-a45019e87266`,
+SHA-256 `7db41d135a09cc1cecc8b3d66da1d303707de0d089634dd6b5a6d5aee1f60391`,
+as the P3 reference. The distinct saved PeptideMT record and its original
+digest remain independent reproduction evidence. Both readings produce
+0.17801370077653222 nm² for the 10 core atoms and 0.22837282887498464 nm² for
+the 12 terminal atoms. Both use the full peptide-side loss of
+0.40638652965151684 nm² as the denominator. This receives the finite
+contribution-reporting call over the saved synthetic case. The published-tree
+and artifact receipt is in
+`.molsyssuite/p3-forgejo-receiving-20261125/published-delivery.json`.
+
+Record the joint P3 disposition in [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44)
+and continue P1 there when the original/derivative pair and export arrive.
+The two BindingSite controls remain tracked in
+[BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
 
 ## P1 context preflight with a mapped derivative
 
@@ -367,7 +394,7 @@ prediction/preparation/docking campaign. Small synthetic or saved examples suffi
 | --- | --- | --- | --- |
 | P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | The synthetic moved-atom preflight passed. Awaiting the actual PeptideMT pair and export. |
 | P2: sequence/source/local | Nonidentity extraction/capping/permutation; actual MolSysMT maps; sequence-relative positions, original chain/residue addresses and local groups; chemical roles independent of generation history. | Map alignment survives reorder/save/read. Terminal groups have null sequence and source-residue fields. Generated core H has a null source-atom field and a core group with sequence and source residue. | Jointly accepted for the three verified synthetic pairs in development source. [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11418). |
-| P3: complete-system views | Full admitted participants/chemistry/occluders, explicit core/terminal atom/group subsets, independent additive sums where valid, coverage/denominator and partition/overlap policy. | Views preserve the fixed full calculation and its original contributors, with no silent population change/recalculation. Covalent caps remain in their participant. No automatic cap penalty/exclusion or affinity claim. | The local implementation passed against two real saved results. Published source and a joint reference decision remain pending. |
+| P3: complete-system views | Full admitted participants/chemistry/occluders, explicit core/terminal atom/group subsets, independent additive sums where valid, coverage/denominator and partition/overlap policy. | Views preserve the fixed full calculation and its original contributors, with no silent population change/recalculation. Covalent caps remain in their participant. No automatic cap penalty/exclusion or affinity claim. | Published source and the common reference are verified. Record the joint disposition in #44. |
 | K/N information boundary | Actual separate permitted-site and no-supplied-localization requests plus public exported/submitted population, held-out reference and independent expectations. | N inherits no localization from reference, K, prior poses/contacts/crops/restraints or viewer state. Preserve requested/exported/executed facts separately. | Offered specification; no fake request/export is treated as execution. |
 | Comparison | Two poses of one pair with observable, criterion, frame, coverage/normalization; changed-criterion/coverage/partner adversary and meaningful/unsupported outcome. | Admit the particular comparison; unavailable is not zero. Structural descriptors, model confidence and affinity retain separate meanings. | Pending actual consumer seam/policy; no universal ranking policy added. |
 

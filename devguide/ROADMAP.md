@@ -17,14 +17,12 @@ synthetic control. The targeted replay check now crosses both unit policies
 and refuses contradictory capture records. Continue shared and remaining
 owner receiving under #43. BindingMT and PeptideMT [accepted P2](binding_interface_peptide_receiving.md#p2-joint-acceptance--2026-11-24)
 at the published producer commit after verifying the three paired exports
-and public reader. Continue P1 and P3 under #44 when their revisit conditions
-are met.
+and public reader.
 The [joint H decision](binding_site_pharmacophore_association.md#joint-case-h-acceptance-and-python-consumer-adoption)
 records successful Python addon use for the finite regional association.
-The [P3 local call check](binding_interface_peptide_receiving.md#p3-public-call-checked-on-both-saved-calculations)
-covers both saved results and matches PeptideMT's local delivery. Its
-integrated commit `6d823d6` also passed a combined P2/P3 check.
-Resume with published source and confirmation of the nominated reference.
+The [P3 publication receipt](binding_interface_peptide_receiving.md#p3-published-source-and-agreed-reference--2026-11-25)
+verifies the source in PeptideMT `main` against the tested tree and records the
+agreed saved reference. Record the joint disposition in #44.
 The [P1 context preflight](binding_interface_peptide_receiving.md#p1-context-preflight-with-a-mapped-derivative)
 verifies the historical versus current-use boundary on a moved synthetic
 derivative before receiving the owner pair and export.

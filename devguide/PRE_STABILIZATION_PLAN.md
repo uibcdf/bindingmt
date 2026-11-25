@@ -11,13 +11,11 @@ for shared review and for resuming the first admitted external case.
 
 The [joint P2 decision](binding_interface_peptide_receiving.md#p2-joint-acceptance--2026-11-24)
 accepts the three verified synthetic pairs at the published PeptideMT
-producer commit. P1, P3 and the two BindingSite P controls retain their
+producer commit. P1 and the two BindingSite P controls retain their
 recorded revisit conditions.
-The [P3 independent call check](binding_interface_peptide_receiving.md#p3-public-call-checked-on-both-saved-calculations)
-covers both saved results against the tested PeptideMT implementation
-recorded in local `fddf832`. The integration at `6d823d6` received both
-public calls in one process. Joint closeout follows publication and the
-confirmed reference identity.
+The [P3 publication receipt](binding_interface_peptide_receiving.md#p3-published-source-and-agreed-reference--2026-11-25)
+confirms source publication at the tested tree and the common saved
+reference. Record the joint P3 disposition in #44.
 The [P1 preflight](binding_interface_peptide_receiving.md#p1-context-preflight-with-a-mapped-derivative)
 checks the separate original and derivative observation contexts before
 receiving the exact PeptideMT case.

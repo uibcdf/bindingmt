@@ -26,12 +26,10 @@ Resume the next Site owner case in #43. The
 records the published producer commit and three verified pairs. Resume the
 remaining PeptideMT Interface work under #44 when its prerequisites arrive.
 The [joint H decision](binding_site_pharmacophore_association.md#joint-case-h-acceptance-and-python-consumer-adoption)
-records the verified Python consumer under #43. For #44 resume with the
-[P3 implementation receipt](binding_interface_peptide_receiving.md#p3-public-call-checked-on-both-saved-calculations).
-The tested source matches both saved results and local PeptideMT
-`fddf832`. The merge `6d823d6` passed the combined P2/P3 readback.
-Verify the published source and record the joint decision with the
-nominated BindingMT reference digest.
+records the verified Python consumer under #43. The
+[P3 publication receipt](binding_interface_peptide_receiving.md#p3-published-source-and-agreed-reference--2026-11-25)
+confirms that PeptideMT published the tested P2/P3 source tree and agreed
+the exact BindingMT reference. Record the joint P3 disposition in #44.
 The [P1 preflight](binding_interface_peptide_receiving.md#p1-context-preflight-with-a-mapped-derivative)
 provides a verified saved-record and moved-atom control for the eventual
 PeptideMT input.
