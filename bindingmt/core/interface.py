@@ -743,6 +743,90 @@ class BindingInterface(_InterfaceRecordIO):
             None,
         )
 
+    @signal(tags=['api', 'interface', 'burial', 'context'])
+    @arg_digest(config='bindingmt._argdigest')
+    def check_burial_context(self, molecular_system, *, source_id):
+        """Check a saved native burial against an original, unprojected MolSys.
+
+        Supply the exact opaque source label and a MolSys independently bound
+        to that label. Returns detached record and analysis IDs, owner, producer
+        metadata, definition, source label, frame, chemical-state index and
+        participant atom indices in recorded order. Raises ArgumentError for
+        mismatches and unsupported records. Checks the selected geometry,
+        radii, groups and state without reading files or recalculating burial.
+        """
+        import molsysmt as msm
+        from molsysmt.native import MolSys
+
+        from bindingmt._private.interface_annotations import _check_source
+        from bindingmt._private.interface_burial import participant_order
+
+        calculation = self.surface_calculation
+        _require(
+            calculation is not None and calculation['numerical']['burial_usable'],
+            'interface',
+            'Supply a complete usable native burial record.',
+        )
+        context = calculation['context']
+        frame = context['structure_index']
+        members = calculation['participants']
+        _require(
+            source_id == context['source_id'],
+            'source_id',
+            'Supply the exact recorded source label bound to this MolSys.',
+        )
+        _require(
+            frame == context['source_structure_index']
+            and all(
+                p['local_atom_indices'] == p['source_atom_indices']
+                for p in members.values()
+            ),
+            'interface',
+            'This profile requires the original frame and atom axes.',
+        )
+        _require(
+            isinstance(molecular_system, MolSys),
+            'molecular_system',
+            'Supply an existing native MolSys.',
+        )
+        n_atoms, n_frames = msm.get(molecular_system, n_atoms=True, n_structures=True)
+        _require(
+            n_frames is not None
+            and frame < n_frames
+            and all(
+                index < n_atoms
+                for p in members.values()
+                for index in p['local_atom_indices']
+            ),
+            'molecular_system',
+            'The recorded frame and atom axes must exist on the supplied MolSys.',
+        )
+        state = context['structure_chemical_state_index']
+        _check_source(
+            msm,
+            molecular_system,
+            calculation,
+            {
+                'structure_index': frame,
+                'chemical_state_index': state,
+                'n_atoms': n_atoms,
+            },
+        )
+        return {
+            'record_id': self.record_id,
+            'analysis_id': calculation['analysis_id'],
+            'owner': 'bindingmt',
+            'producer': calculation['producer'],
+            'definition': calculation['definition'],
+            'source_id': source_id,
+            'structure_index': frame,
+            'chemical_state_index': state,
+            'participants': {
+                name: members[name]['local_atom_indices']
+                for name in participant_order(calculation)
+            },
+        }
+
     @property
     def burial_areas(self):
         """Named side/sum/half-sum quantities; signed raw values are never clamped."""

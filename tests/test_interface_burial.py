@@ -56,6 +56,44 @@ def sides(result):
     )
 
 
+def test_saved_burial_context_works_after_read_and_refuses_a_changed_source(
+    tmp_path, monkeypatch
+):
+    source = spheres()
+    path = tmp_path / 'burial.json'
+    calculate(source, n_sphere_points=240).save(path)
+    saved = bmt.BindingInterface.read(path, experimental=True)
+    before = saved.to_dict()
+
+    def no_calculation(*args, **kwargs):
+        pytest.fail('Checking saved context must not extract or calculate SASA')
+
+    monkeypatch.setattr(msm, 'extract', no_calculation)
+    monkeypatch.setattr(msm.physchem, 'get_sasa', no_calculation)
+    receipt = saved.check_burial_context(source, source_id='authored-spheres')
+    assert receipt == {
+        'record_id': saved.record_id,
+        'analysis_id': saved.surface_calculation['analysis_id'],
+        'owner': 'bindingmt',
+        'producer': saved.surface_calculation['producer'],
+        'definition': 'bindingmt.cartesian_sasa_burial@1',
+        'source_id': 'authored-spheres',
+        'structure_index': 2,
+        'chemical_state_index': saved.surface_calculation['context'][
+            'structure_chemical_state_index'
+        ],
+        'participants': {'A': [0], 'B': [1]},
+    }
+    receipt['participants']['A'][0] = 1
+    assert saved.to_dict() == before
+    with pytest.raises(
+        bmt.exceptions.ArgumentError, match='exact recorded source label'
+    ):
+        saved.check_burial_context(source, source_id='another-label')
+    with pytest.raises(bmt.exceptions.ArgumentError, match='selected geometry'):
+        saved.check_burial_context(spheres(distance=0.29), source_id='authored-spheres')
+
+
 def analytic_losses(ra, rb, distance):
     # Independent spherical-cap geometry, used only as a test oracle.
     ha = ra - (distance**2 + ra**2 - rb**2) / (2 * distance)
@@ -375,6 +413,10 @@ def test_multiatom_group_contributions_and_original_frame_projection():
     assert a['group_indices'] == [0, 0]
     assert len(a['group_contributions']) == 1
     assert a['group_contributions'][0]['atom_positions'] == [0, 1]
+    with pytest.raises(
+        bmt.exceptions.ArgumentError, match='original frame and atom axes'
+    ):
+        result.check_burial_context(extracted, source_id='authored-spheres')
     np.testing.assert_allclose(
         area_values(a['group_contributions'][0]['loss']),
         np.sum(area_values(a['atomic_loss'])),

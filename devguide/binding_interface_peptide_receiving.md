@@ -456,9 +456,42 @@ PyUnitWizard commits as the paired-input check. The serial cell peaked below
 194 MiB sampled group RSS. The prototype and test receipt are retained at
 `.molsyssuite/site-interface-next-20261125/p1-candidate-01/`.
 
-The prototype is local. Agree the call and exchange fields before adding the
-public API. The provider's actual paired export, the full P1 case with removed
-and generated atoms, and explicit original-only confidence remain pending.
+### Agreed public burial context check
+
+PeptideMT accepted the call and the returned IDs, producer, source label,
+frame, state and ordered participants. The agreed paired exchange keeps
+file validation, the MolSysMT map, moved-existing atoms, the saved observation
+reference and optional monomer provenance in the PeptideMT export. Two added
+controls cover a cross-participant H1 swap with an internally consistent map
+and replacement with a distinct saved result for the same original carrier.
+[PeptideMT agreement](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11477).
+
+`BindingInterface.check_burial_context(molecular_system, source_id=...)`
+now checks usable native burial on its original axes. The detached result
+includes `record_id`, `analysis_id`, `owner`, `producer`, `definition`,
+`source_id`, `structure_index`, `chemical_state_index` and `participants`.
+The caller supplies the exact opaque label and its independently bound live
+MolSys. The check preserves the saved record and delegates group, state,
+radii and geometry queries to the existing MolSysMT-backed check. The paired
+validator compares these returned identities with its own declaration.
+
+The public route passed 16 independent checks on the two saved results,
+eight per Pint unit policy. The results have different record and analysis
+IDs despite matching the same original geometry and ordered participants.
+Together with the burial and annotation regressions, 101 checks passed in
+the first serial cell. Two existing optional unyt checks initially returned
+the missing-backend error in the development environment. Both passed on
+targeted rerun using the existing unyt overlay. The first cell peaked below
+268 MiB sampled group RSS. Both cells used `pytest --receptor=llm`, the same
+provider commits as the paired-input check, and interface source SHA-256
+`1692fa9b04667ecf2930d20d1f2ab2951ea9da28bcb147458ab6098f23cd392b`.
+Receipts are at `.molsyssuite/site-interface-next-20261125/p1-public-01/`
+and `.molsyssuite/site-interface-next-20261125/p1-public-existing-optional/`.
+Hosted CI is deferred.
+
+Receive the provider's paired export and exercise its identity adversaries
+under #44. The full P1 case with removed and generated atoms and explicit
+original-only confidence remains pending.
 
 ## What is agreed and what is available
 
@@ -483,7 +516,7 @@ prediction/preparation/docking campaign. Small synthetic or saved examples suffi
 
 | Case | Owner-supported inputs and independent expectations | BindingMT checks when supplied | Present state |
 | --- | --- | --- | --- |
-| P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | PeptideMT's first saved pair and native context checks pass. Agree the standalone check and paired export. Full lineage and confidence follow separately. |
+| P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | The first saved pair and public native burial-context check pass. Receive the paired export and its independent identity adversaries. Full lineage and confidence follow separately. |
 | P2: sequence/source/local | Nonidentity extraction/capping/permutation; actual MolSysMT maps; sequence-relative positions, original chain/residue addresses and local groups; chemical roles independent of generation history. | Map alignment survives reorder/save/read. Terminal groups have null sequence and source-residue fields. Generated core H has a null source-atom field and a core group with sequence and source residue. | Jointly accepted for the three verified synthetic pairs in development source. [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11418). |
 | P3: complete-system views | Full admitted participants/chemistry/occluders, explicit core/terminal atom/group subsets, independent additive sums where valid, coverage/denominator and partition/overlap policy. | Views preserve the fixed full calculation and its original contributors, with no silent population change/recalculation. Covalent caps remain in their participant. No automatic cap penalty/exclusion or affinity claim. | Jointly accepted at the published source with the exact saved reference. |
 | K/N information boundary | Actual separate permitted-site and no-supplied-localization requests plus public exported/submitted population, held-out reference and independent expectations. | N inherits no localization from reference, K, prior poses/contacts/crops/restraints or viewer state. Preserve requested/exported/executed facts separately. | Offered specification; no fake request/export is treated as execution. |
