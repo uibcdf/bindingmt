@@ -8,7 +8,10 @@ workflow receipt is preliminary evidence. Select the candidate after closeout.
 
 The [regional pharmacophore association](binding_site_pharmacophore_association.md)
 receives the saved Case H under the exact PharmacophoreMT #86 input and mapped
-synthetic control. Continue shared and remaining owner receiving under #43.
+synthetic control. The targeted replay check now crosses both unit policies
+and refuses contradictory capture records. Continue shared and remaining
+owner receiving under #43. The [PeptideMT P2 input](binding_interface_peptide_receiving.md#current-owner-disposition-in-forgejo--2026-11-24)
+awaits the actual public export.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies native characterization reassociation with saved records across

@@ -10,7 +10,10 @@ baseline. Select and qualify the final candidate under
 
 The [regional pharmacophore association](binding_site_pharmacophore_association.md)
 records source receiving for Case H, including the exact owner files, optional
-native reader and mapped synthetic control. Resume the next owner case in #43.
+native reader, mapped synthetic control and replay after changing policy.
+Resume the next Site owner case in #43. The
+[PeptideMT disposition](binding_interface_peptide_receiving.md#current-owner-disposition-in-forgejo--2026-11-24)
+names the expected P2 export and remaining controls under #44.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 records the new fingerprint convention, historical compatibility and the

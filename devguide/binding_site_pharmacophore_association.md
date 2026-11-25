@@ -100,7 +100,35 @@ sampled group RSS with a monitored 13 GiB available-memory reserve. Raw runs
 are under `.molsyssuite/site-case-h-intake-20261124/`. The evidence is local
 source receiving. Installed and hosted validation have their own gates.
 
-The finite case uses the supplied single positive projection. Separate native
-zero-weight and exclusion controls and the shared/consumer dispositions keep
-their respective scope in the implementation plan. Resume the other agreed
-Site owner cases through [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
+## Cross-policy replay and complementary native controls
+
+The saved association now checks the owner capture schema, Cartesian policy,
+integer atom count and frame/state indices, and unique evaluated families.
+The five adverse tests altered one field each and recomputed the outer digest.
+All five passed through the reader at `8e6dc1d`. The corrected reader refuses
+them before any owner access.
+
+The targeted source cell passed **73 tests** with `pytest --receptor=llm` in
+`MolI_dev@3.14`. It included `tests/test_site_pharmacophore.py`,
+`tests/test_binding_site.py` and the three selected native controls in
+`test_interface_characterization_annotation.py` and `test_interface_ionic.py`.
+The two new replay cases save under one complete Pint policy and read the same
+Site and exact hypothesis under the other. The region, record and hypothesis
+quantities survive both directions. Feature recognition is blocked during
+replay, and the application policy retains its authority. The separately
+saved owner-native fixtures preserve a required zero-weight site and an
+excluded-volume veto. These fixtures exercise the owner decision and native
+save/read boundary; the regional case still uses the one supplied projection.
+
+The run used PharmacophoreMT `d16d9a5`, MolSysMT `be9aadc06`, PyUnitWizard
+`4b68ca4e` and the same mapped MolSysMT binary identified above. The changed
+association module SHA-256 was
+`5884e15dc227267a260d396da8a2c8b75b9e8e66178a71b59d58e616d277c124`.
+One logical CPU and one native thread peaked near 307 MiB sampled group RSS.
+The monitored available-memory reserve was 13 GiB. Raw receipts, including the
+five failing results before the correction, remain in
+`.molsyssuite/site-case-h-replay-20261124/`.
+
+Record the remaining shared/consumer dispositions in the implementation plan.
+Resume the other agreed Site owner cases through
+[BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43).

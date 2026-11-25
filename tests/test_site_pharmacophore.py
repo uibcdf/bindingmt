@@ -163,6 +163,65 @@ def test_unrelated_inventory_geometry_is_refused(owner_case, tmp_path):
         original.with_pharmacophore(**(inputs | {'hypothesis_file': changed}))
 
 
+@pytest.mark.parametrize(
+    'capture_units,replay_units',
+    [(['nm', 'ps'], ['pm', 'fs']), (['pm', 'fs'], ['nm', 'ps'])],
+)
+def test_saved_association_replays_across_unit_policies(
+    owner_case, tmp_path, monkeypatch, capture_units, replay_units
+):
+    import pyunitwizard as puw
+
+    phmt, inputs = owner_case
+    shared = ['K', 'mole', 'dalton', 'e', 'kJ/mol', 'radians']
+    destination = tmp_path / 'site-S1.json'
+    with puw.context(default_form='pint', standard_units=[*capture_units, *shared]):
+        original = bmt.BindingSite.read(inputs['site_file'], experimental=True)
+        associated = original.with_pharmacophore(**inputs)
+        associated.save(destination)
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError('Historical replay attempted feature recognition')
+
+    monkeypatch.setattr(phmt.modeler, 'capture_features', forbidden)
+    monkeypatch.setattr(phmt.modeler.features, 'get_features', forbidden)
+    with puw.context(default_form='pint', standard_units=[*replay_units, *shared]):
+        before = puw.configure.report()
+        replayed = bmt.BindingSite.read(destination, experimental=True)
+        assert replayed.to_dict() == associated.to_dict()
+        (site,) = replayed.load_pharmacophore(
+            inputs['hypothesis_file']
+        ).interaction_sites
+        assert puw.get_value(site.center, to_unit='nm') == pytest.approx([0.28, 0, 0])
+        assert puw.get_value(site.radius, to_unit='nm') == pytest.approx(0.02)
+        after = puw.configure.report()
+        for field in ('default_form', 'default_parser', 'standard_units', 'provenance'):
+            assert after[field] == before[field]
+
+
+@pytest.mark.parametrize(
+    'field,value',
+    [
+        ('n_atoms', 3.0),
+        ('structure_index', False),
+        ('chemical_state', 0.0),
+        ('families', ['hb donor', 'hb acceptor', 'hb donor']),
+        ('coordinate_policy', 'periodic'),
+    ],
+)
+def test_resealed_association_cannot_change_the_owner_capture_profile(
+    owner_case, field, value
+):
+    _, inputs = owner_case
+    original = bmt.BindingSite.read(inputs['site_file'], experimental=True)
+    record = original.with_pharmacophore(**inputs).to_dict()
+    association = record['extensions'][PHARMACOPHORE_ASSOCIATION]['payload']
+    association['recognition']['evaluation'][field] = value
+    record['content_sha256'] = _digest(record)
+    with pytest.raises(bmt.exceptions.ArgumentError):
+        bmt.BindingSite.from_dict(record, experimental=True)
+
+
 def test_owner_native_mapped_association(owner_case, tmp_path):
     import molsysmt as msm
     import pyunitwizard as puw

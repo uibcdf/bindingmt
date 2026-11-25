@@ -115,6 +115,12 @@ def validate_association(record):
     )
     members = set(projection['exported_target_atom_indices'])
     selected = evaluation.get('selected_atom_indices')
+    axes = projection['axes']
+    capture_axes = {
+        'n_atoms': target['n_atoms'],
+        'structure_index': axes['target_structure_index'],
+        'chemical_state': axes['chemical_state_index'],
+    }
     _require(
         recognition['policy'] == POLICY
         and _sha(recognition['source_sha256'])
@@ -125,12 +131,14 @@ def validate_association(record):
         )
         and isinstance(recognition['producer'], Mapping)
         and bool(recognition['producer'])
+        and evaluation.get('schema') == 'pharmacophoremt.feature-evaluation@1'
+        and evaluation.get('definition') == 'classical_atomic_formal@1'
         and evaluation.get('status') == 'completed'
-        and evaluation.get('n_atoms') == target['n_atoms']
-        and evaluation.get('structure_index')
-        == projection['axes']['target_structure_index']
-        and evaluation.get('chemical_state')
-        == projection['axes']['chemical_state_index']
+        and evaluation.get('coordinate_policy') == 'cartesian-no-imaging'
+        and all(
+            type(evaluation.get(field)) is int and evaluation[field] == expected
+            for field, expected in capture_axes.items()
+        )
         and _indices(selected, target['n_atoms'])
         and members < set(selected)
         and isinstance(association['attribution'], Mapping)
@@ -143,6 +151,7 @@ def validate_association(record):
     _require(
         isinstance(families, list)
         and all(text(family) for family in families)
+        and len(set(families)) == len(families)
         and isinstance(coverage, Mapping)
         and set(coverage) == set(families)
         and all(

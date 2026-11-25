@@ -4,6 +4,25 @@ Owners: BindingMT #112, [PeptideMT #60](https://github.com/uibcdf/peptidemt/issu
 MolSysSuite #195. Recorded: 2026-11-13.
 Status: owner input handoff published; exact inputs and public consumer receiving pending.
 
+## Current owner disposition in Forgejo — 2026-11-24
+
+[PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11175)
+supplies a dated disposition for the outstanding cases. The first pending
+Interface case for joint review is P2, with the verified synthetic two-chain
+input. Its 20-to-44 atom correspondence and 24 generated atoms establish an
+input candidate. Receiving still needs the actual public export and save/read,
+with independent sequence, original and local-group correspondences and the
+reorder and core-hydrogen versus cap controls.
+
+P1 is deferred until the admitted original and derivative have complete
+context and a public export. P3 is unsupported through the present PeptideMT
+interface. Revisit it with a public mapped contribution view with explicit
+coverage, denominator, partition and complete calculation identity. The
+supplied-site and independently constructed absent-site controls are deferred
+until the exact primary inputs and public export are available. These cases
+remain tracked in [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44)
+and [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
+
 ## What is agreed and what is available
 
 The [accepted work order](binding_interface_implementation_plan.md#13-p-consumer-information-nativederived-context-and-comparisons)

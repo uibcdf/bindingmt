@@ -1388,6 +1388,10 @@ record the provider continuations and evidence used to resume the work.
 This plan's closeout is required for the [0.2.0 source milestone](releases/0.2.0_candidate.md),
 alongside BindingSite closeout.
 
+The [current PeptideMT disposition](binding_interface_peptide_receiving.md#current-owner-disposition-in-forgejo--2026-11-24)
+identifies the verified synthetic P2 input as the first export review. Actual
+public consumer export and the independent correspondence controls remain due.
+
 The [current closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md)
 records the confirmed native and optional saved routes, the outstanding exact
 consumer cases and the partial shared disposition. The public saved TopoMT
