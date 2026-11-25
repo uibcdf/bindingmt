@@ -8,6 +8,11 @@ closeouts. Preserve the recorded `3b9f2a0` wheel and receipt as the preliminary
 baseline. Select and qualify the final candidate under
 [BindingMT #71](https://git.uibcdf.org/MolI/bindingmt/issues/71) after closeout.
 
+The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
+records current native box recipe versions, exact cross-policy tests and
+historical replay. Continue the exact TopoMT payload case under #43 when the
+required inputs arrive.
+
 The [regional pharmacophore association](binding_site_pharmacophore_association.md)
 records source receiving for Case H, including the exact owner files, optional
 native reader, mapped synthetic control and replay after changing policy.

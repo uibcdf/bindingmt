@@ -722,6 +722,10 @@ The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.
 qualifies use of the admitted geometry through problem construction and export.
 The exact prepared-payload input remains the next distinct T1 check.
 
+The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
+qualifies actual reuse of native member enclosures and declared geometry
+placement under a changed unit policy, with earlier captures kept readable.
+
 The [current saved TopoMT reader check](binding_site_topomt_receiving.md#current-reader-check-in-forgejo-development--2026-11-23)
 qualifies replay on the Forgejo development composition. The next increment
 uses the first owner case with an exact input and dated disposition.

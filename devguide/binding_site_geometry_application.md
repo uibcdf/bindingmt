@@ -19,7 +19,7 @@ independent target, oriented-box repair or stronger finding assurance is admitte
 Use existing `sphere_enclosure`/`axis_aligned_box` derivation and BoxRegion.
 Preserve optional padding, source structure/state scope, units, exact original
 declaration and the complete unchanged offline recipe. The new application is a
-separate experimental `bindingmt.site_geometry_application` 0.1 record, with its
+separate experimental `bindingmt.site_geometry_application` 0.2 record, with its
 own UUID, content digest, producer, explicit request and assurance/preconditions.
 Earlier unplaced recipes never become placed by being read.
 
@@ -38,6 +38,12 @@ Record checked counts and the exact ordered binary64 nm position digest of the
 whole selected source frame, without copying molecular coordinates into Site or
 recipe. Signed-zero normalization and exact numerical meaning reuse the existing
 native application witness; a digest is not source authentication.
+
+Version 0.2 reads stored nm positions through the public MolSysMT Structures
+reader at capture, source/normalized checks and final prepared-position
+verification. It is independent of the session's display units. The 0.1
+reader retains the original session query for live use under the creation
+policy. [Cross-policy verification](checkpoints/2026-11-24_site_placement_unit_replay.md)
 
 Capture and actual use recheck the original source. DockingProblem must choose
 that same source structure and native sorted-unique subset; source structure 2

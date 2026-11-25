@@ -22,7 +22,7 @@ It is a search box, not an inferred binding volume or a new binding finding.
 PBC is false; no images, alignment or unwrapping are inferred. Caller source/
 revision association and consistent inputs during checking/use remain required.
 
-Persist a separate experimental `bindingmt.site_domain_application` 0.1 recipe
+Persist a separate experimental `bindingmt.site_domain_application` recipe
 in existing BoxRegion derivation: full C1 projection/original Site, request,
 sealed support bounds/output quantities, selected-coordinate SHA-256, assurance,
 normalization/lifetime conditions and losses. No molecular coordinates are copied
@@ -32,6 +32,14 @@ witness, not tolerant source identity, chemical equivalence or authentication.
 Changing representation to different binary64 values requires recapture even
 when a geometric tolerance would consider them close; unit policy changes alone
 must not change the stored native data or their normalized extraction.
+
+The native membership profile writes application 0.3. The public MolSysMT
+Structures reader supplies ordered stored nm coordinates for capture,
+normalization checks and the final prepared-position witness. This keeps an
+unchanged source usable when the application changes its display units. Older
+native membership application 0.1 retains the session query for live replay
+under its original units. Recapture explicitly for a policy-independent
+witness. [Cross-policy verification](checkpoints/2026-11-24_site_placement_unit_replay.md)
 
 Data-only reading validates owned recipe relationships and reconstructs the box
 from retained bounds/padding. It needs no molecular source or original engine;

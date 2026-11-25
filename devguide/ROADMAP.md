@@ -6,6 +6,11 @@ case under [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43) or
 [#44](https://git.uibcdf.org/MolI/bindingmt/issues/44). The `3b9f2a0` native
 workflow receipt is preliminary evidence. Select the candidate after closeout.
 
+The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
+qualifies actual use of saved native membership and declared geometry boxes
+after changing the session unit policy. The exact TopoMT prepared payload still
+awaits its original case inputs.
+
 The [regional pharmacophore association](binding_site_pharmacophore_association.md)
 receives the saved Case H under the exact PharmacophoreMT #86 input and mapped
 synthetic control. The targeted replay check now crosses both unit policies

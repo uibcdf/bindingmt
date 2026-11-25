@@ -161,7 +161,10 @@ def _current(record, source):
         'Original source counts or selected frame/state changed; recapture placement.',
     )
     points = _positions(
-        source, list(range(before['n_atoms'])), before['structure_index']
+        source,
+        list(range(before['n_atoms'])),
+        before['structure_index'],
+        storage_units=record['format_version'] != '0.1',
     )
     _require(
         _position_digest(points) == record['positions_sha256'],
@@ -225,10 +228,11 @@ def derive(
         molecular_system,
         list(range(observation['n_atoms'])),
         observation['structure_index'],
+        storage_units=True,
     )
     record = {
         'format': FORMAT,
-        'format_version': '0.1',
+        'format_version': '0.2',
         'experimental': True,
         'record_id': str(uuid4()),
         'geometry': box.derivation,
@@ -268,7 +272,7 @@ def validate_derivation(record, center, lengths):
     )
     _require(
         record['format'] == FORMAT
-        and record['format_version'] == '0.1'
+        and record['format_version'] in ('0.1', '0.2')
         and record['experimental'] is True
         and record['content_sha256'] == _digest(record),
         'derivation',
@@ -383,7 +387,9 @@ def validate_problem_application(problem, domain, *, checkpoint):
         'Actual normalized state contradicts the original association.',
     )
     local = list(range(len(atoms)))
-    points = _positions(normalized, local, 0)
+    points = _positions(
+        normalized, local, 0, storage_units=record['format_version'] != '0.1'
+    )
     digest = _position_digest(original[atoms])
     _require(
         _position_digest(points) == digest,

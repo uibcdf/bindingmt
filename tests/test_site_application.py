@@ -290,14 +290,10 @@ def test_empty_or_degenerate_support_is_not_repaired(source, indices, padding):
 def test_coordinate_query_resource_errors_keep_original_identity(
     source, monkeypatch, failure
 ):
-    get = msm.get
+    def guarded(*args, **kwargs):
+        raise failure
 
-    def guarded(system, **kwargs):
-        if kwargs.get('coordinates'):
-            raise failure
-        return get(system, **kwargs)
-
-    monkeypatch.setattr(msm, 'get', guarded)
+    monkeypatch.setattr(type(source.structures), 'get_coordinates', guarded)
     with pytest.raises(type(failure)) as caught:
         domain(source)
     assert caught.value is failure
@@ -744,6 +740,42 @@ def placed_geometry(source, kind='sphere', **options):
     parameters = dict(method=method, frame_id=GEOMETRY_FRAME['id'], padding='0.2 nm')
     parameters.update(options)
     return geometric_site(kind).to_search_domain(source, **parameters)
+
+
+@pytest.mark.parametrize(
+    'make_box', [domain, placed_geometry], ids=['members', 'geometry']
+)
+@pytest.mark.parametrize(
+    'capture_units,use_units',
+    [(['nm', 'ps'], ['pm', 'fs']), (['pm', 'fs'], ['nm', 'ps'])],
+)
+def test_saved_application_remains_usable_after_a_unit_policy_change(
+    source, tmp_path, make_box, capture_units, use_units
+):
+    # This coordinate changes by one binary64 step when converted via pm.
+    source.structures.set_coordinates(
+        indices=[4],
+        structure_indices=[2],
+        value=puw.quantity([[[0.030000000000000027, 1.5, -1.0]]], 'nm'),
+    )
+    saved = tmp_path / 'problem.json'
+    with puw.context(default_form='pint', standard_units=capture_units):
+        box = make_box(source)
+        original = problem(source, box, receptor_selection=[4, 3, 1])
+        expected = box.to_backend_box(unit='nm', problem=original)
+        saved.write_text(json.dumps(original.to_dict()))
+    with puw.context(default_form='pint', standard_units=use_units):
+        before = puw.configure.report()
+        raw = json.loads(saved.read_text())
+        restored = bmt.DockingProblem.from_dict(
+            raw, receptor=source, partner=MINIMAL_LIG_PDBQT
+        )
+        assert restored.to_dict() == raw
+        assert (
+            restored.search_domain.to_backend_box(unit='nm', problem=restored)
+            == expected
+        )
+        assert puw.configure.report() == before
 
 
 @pytest.mark.parametrize('kind', ['object', 'path', 'mapping', 'domains'])
@@ -1292,14 +1324,10 @@ def test_geometric_written_positions_are_checked_even_with_a_consistent_payload_
 def test_geometric_native_coordinate_query_preserves_resource_and_control_identity(
     source, monkeypatch, failure
 ):
-    get = msm.get
-
     def injected(*args, **kwargs):
-        if kwargs.get('coordinates'):
-            raise failure
-        return get(*args, **kwargs)
+        raise failure
 
-    monkeypatch.setattr(msm, 'get', injected)
+    monkeypatch.setattr(type(source.structures), 'get_coordinates', injected)
     with pytest.raises(type(failure)) as caught:
         placed_geometry(source)
     assert caught.value is failure

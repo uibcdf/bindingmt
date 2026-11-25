@@ -5,6 +5,11 @@ agreed closeout of both BindingSite and BindingInterface before selecting and
 qualifying the exact Forgejo tag candidate. The Core-plus-Extended objective
 keeps its own scope and evidence.
 
+The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
+covers cross-policy problem reconstruction and box export for both native
+BindingSite placement profiles. Earlier recipes retain their original reading
+and use conventions.
+
 The [regional pharmacophore association](binding_site_pharmacophore_association.md)
 covers the supplied Site Case H in source, cross-policy replay and the separate
 native hypothesis controls. The two plans retain their remaining owner and

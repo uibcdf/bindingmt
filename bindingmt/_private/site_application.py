@@ -66,7 +66,7 @@ def _close(left, right):
     )
 
 
-def _positions(system, atoms, structure, *, storage_units=False):
+def _positions(system, atoms, structure, *, storage_units):
     if storage_units:
         # The native reader returns nm directly, independent of session units.
         quantity = system.structures.get_coordinates(
@@ -163,7 +163,7 @@ def validate_derivation(record, center, lengths):
     )
     _require(
         record['format'] == FORMAT
-        and record['format_version'] in ('0.1', '0.2')
+        and record['format_version'] in ('0.1', '0.2', '0.3')
         and record['experimental'] is True
         and record['content_sha256'] == _digest(record),
         'derivation',
@@ -210,6 +210,12 @@ def validate_derivation(record, center, lengths):
             'The full-frame witness belongs to the source-bound TopoMT profile.',
         )
         positions_fields.add('source_frame_sha256')
+    elif record['format_version'] == '0.3':
+        _require(
+            'topomt_origin' not in region['site'],
+            'derivation',
+            'Source-bound TopoMT placement requires its full-frame witness.',
+        )
     keys(record['positions'], positions_fields, 'positions')
     _require(
         record['positions']['encoding'] == POSITION_ENCODING
@@ -380,8 +386,7 @@ def derive(
         'An empty fixed region defines no enclosing search box.',
     )
     frame = region['projection']['axes']['source_structure_index']
-    storage_units = origin is not None
-    values = _positions(molecular_system, atoms, frame, storage_units=storage_units)
+    values = _positions(molecular_system, atoms, frame, storage_units=True)
     pad = puw.quantity(padding_nm, 'nm')
     minimum, maximum = _point_bounds(puw.quantity(values, 'nm'), pad)
     box = BoxRegion.from_bounds(
@@ -389,7 +394,7 @@ def derive(
     )
     record = {
         'format': FORMAT,
-        'format_version': '0.2' if origin is not None else '0.1',
+        'format_version': '0.2' if origin is not None else '0.3',
         'experimental': True,
         'record_id': str(uuid4()),
         'region': region,
@@ -422,9 +427,7 @@ def derive(
         )
     _current_region(record, molecular_system)
     _require(
-        _position_digest(
-            _positions(molecular_system, atoms, frame, storage_units=storage_units)
-        )
+        _position_digest(_positions(molecular_system, atoms, frame, storage_units=True))
         == record['positions']['sha256'],
         'molecular_system',
         'Source positions changed during enclosure capture.',
@@ -537,7 +540,7 @@ def validate_problem_application(problem, domain, *, checkpoint='problem_constru
         'chemical_state',
         'Actual normalized association must preserve the selected source state position.',
     )
-    storage_units = record['format_version'] == '0.2'
+    storage_units = record['format_version'] != '0.1'
     original_positions = _positions(
         problem.receptor,
         atoms,
@@ -689,7 +692,7 @@ def validate_staged_receptor(problem, prepared, exported, payload, backend_box):
         exported.molecular_system,
         prepared_atoms,
         0,
-        storage_units=not geometric and recipe['format_version'] == '0.2',
+        storage_units=recipe['format_version'] != '0.1',
     )
     _require(
         _position_digest(native_positions) == use['positions_sha256'],
