@@ -40,9 +40,10 @@ The [reported Site application checkpoint](checkpoints/2026-11-24_reported_site_
 qualifies fresh region and enclosure operations on saved Sites derived from
 reported contacts. The provider pocket admission continues under BindingSite #43.
 
-The [Site and Interface closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md)
-records which remaining cases can start independently as inputs arrive. The
-already delivered saved Interface path passes the current public replay.
+The [Site and Interface closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
+records the exercised profiles, owner dispositions and next exact inputs.
+The bounded native Interface evidence is ready for the shared review linked to
+[MolSysSuite #126](https://git.uibcdf.org/MolI/MolSysSuite/issues/126).
 
 The [saved TopoMT Interface scope check](checkpoints/2026-11-24_topomt_interface_scope.md)
 qualifies the 0.6 reader for original declarations and question revisions.

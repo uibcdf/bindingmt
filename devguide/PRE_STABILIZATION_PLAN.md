@@ -5,6 +5,10 @@ agreed closeout of both BindingSite and BindingInterface before selecting and
 qualifying the exact Forgejo tag candidate. The Core-plus-Extended objective
 keeps its own scope and evidence.
 
+The [current Site and Interface closeout record](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
+links the exercised source profiles and the actual owner dispositions. Use it
+for shared review and for resuming the first admitted external case.
+
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
 covers cross-policy problem reconstruction and box export for both native
 BindingSite placement profiles. Earlier recipes retain their original reading

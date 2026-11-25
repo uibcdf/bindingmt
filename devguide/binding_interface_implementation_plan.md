@@ -1392,10 +1392,12 @@ The [current PeptideMT disposition](binding_interface_peptide_receiving.md#curre
 identifies the verified synthetic P2 input as the first export review. Actual
 public consumer export and the independent correspondence controls remain due.
 
-The [current closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md)
+The [current closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
 records the confirmed native and optional saved routes, the outstanding exact
-consumer cases and the partial shared disposition. The public saved TopoMT
-route passed its selected controls on both unit policies after the 0.6 fix.
+consumer cases and the partial shared disposition in
+[MolSysSuite #126](https://git.uibcdf.org/MolI/MolSysSuite/issues/126). The public
+saved TopoMT route passed its selected controls on both unit policies after
+the 0.6 fix.
 
 The [native scope checkpoint](checkpoints/2026-11-23_native_interface_scope.md)
 qualifies saved contact, burial and ionic records against contradictory displayed

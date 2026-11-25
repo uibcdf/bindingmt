@@ -709,9 +709,10 @@ receiving and links the three provider continuations. See the
 This plan's closeout is required for the [0.2.0 source milestone](releases/0.2.0_candidate.md),
 alongside BindingInterface closeout.
 
-The [current closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md)
-records the independent T/H/P inputs and the evidence needed for M3. Start
-whichever admitted case receives its exact owner input first.
+The [current closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
+records the T/H/P owner dispositions, the received H case and the remaining
+inputs and shared decisions needed for M3. Start whichever admitted case
+receives its exact owner input first.
 
 The [regional pharmacophore association](binding_site_pharmacophore_association.md)
 receives the supplied finite Case H in source with exact artifact, scope,

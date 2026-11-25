@@ -8,7 +8,40 @@ plans define the scope of that closeout.
 [BindingSite plan](../binding_site_implementation_plan.md#16-next-actionable-checkpoint)
 · [BindingInterface plan](../binding_interface_implementation_plan.md#17-next-actionable-checkpoint)
 
-## Remaining inputs and actions
+## Current owner and consumer dispositions
+
+This review follows BindingMT `1149a97203b3683104bd7d6e30b081c724b914a3`.
+The Forgejo read covered the full comments on the owner handoffs and the six
+historical comments in the recovered [MolSysSuite #126](https://git.uibcdf.org/MolI/MolSysSuite/issues/126)
+thread for GitHub #195. The central disposition remains partial. The Site
+and Interface plans retain their own acceptance decisions.
+
+| Profile | Observed disposition and exercised scope | Next receiving action |
+| --- | --- | --- |
+| BindingSite T0/T1 | TopoMT supplied the original saved pocket, correspondence and fixed-member enclosure interpretation. BindingMT received the public read, Site persistence, enclosure and original-frame checks through problem construction and export. [TopoMT #73](https://git.uibcdf.org/MolI/topomt/issues/73#issuecomment-11135) · [BindingMT evidence](2026-11-24_topomt_source_frame.md) | Receive the exact normalized and prepared inputs, direct retained-member correspondence and writer bytes for the admitted frame. Exercise the final prepared-payload check with those inputs in [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43). |
+| BindingSite H | PharmacophoreMT supplied and closed the bounded regional case. BindingMT received the saved association, mapped synthetic companion and cross-policy replay. Original region, capture context and native hypothesis remain individually identified. [PharmacophoreMT #86](https://git.uibcdf.org/MolI/pharmacophoremt/issues/86#issuecomment-11176) · [BindingMT evidence](../binding_site_pharmacophore_association.md) | Record the exercised shared and actual consumer dispositions for the bounded profile under #43. Record later rollout by the component that performs it. |
+| BindingSite P | PeptideMT deferred both supplied and independently constructed absent-site cases. It verified the saved supplied-region input and declared the expected information boundaries. [PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11175) | Receive admitted primary inputs and actual public exports for both cases. Compare the effective exported inputs with the two independent expectations under #43. |
+| BindingInterface M1/MN1/MN2 | MolSysMT closed its restricted contacts/SASA owner review. BindingMT received its native contacts and burial using those public calls, scoped to the selected participant union, with side losses, maps, units, and completed-empty coverage. The current source also has cross-policy geometry replay. [MolSysMT #597](https://git.uibcdf.org/MolI/molsysmt/issues/597) · [Contacts](../binding_interface_contacts.md) · [Burial](../binding_interface_burial.md) · [Replay](2026-11-24_interface_geometry_replay.md) | Use these source receipts for the bounded shared review. Record per-consumer acceptance and any installed qualification with their own inputs and scope. |
+| BindingInterface M2 | The optional saved TopoMT route received positive, evaluated-empty, unknown and failed original outcomes through scope-preserving record, footprint and cold readback controls. Availability remains an independent fact. TopoMT's native catalogue handoff remains open. [Saved route](../binding_interface_topomt_receiving.md) · [Scope checks](2026-11-24_topomt_interface_scope.md) · [TopoMT #150](https://git.uibcdf.org/MolI/topomt/issues/150) | Record receipt for the saved route in the shared review. Later native Topography profiles follow their own admission. |
+| BindingInterface H | The bounded Pint native ionic, hypothesis and characterization paths have source evidence. The remaining strict unyt construction control awaits the supported elementary-charge correction. [Native interactions](../binding_interface_native_interactions.md) · [PyUnitWizard #85](https://git.uibcdf.org/MolI/pyunitwizard/issues/85#issuecomment-11063) | Receive the supported revision and rerun the affected control. The regional H-R1 entry remains conditional on the selected Interface profile. |
+| BindingInterface P | PeptideMT deferred P1 and P2 and reported P3 unsupported through its current interface. P2 has a verified synthetic input candidate. [Owner disposition](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11175) · [Receiving ledger](../binding_interface_peptide_receiving.md#current-owner-disposition-in-forgejo--2026-11-24) | Start with an actual P2 public export and independent sequence/source/local-group, reorder and chemical-role expectations. Record an explicit owning revisit condition for each deferred or unsupported case in [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44). |
+
+For the next shared Interface review, carry the exact accepted MolSysMT calls
+and the bounded BindingMT native and optional saved-result receipts into a
+current disposition linked to [MolSysSuite #126](https://git.uibcdf.org/MolI/MolSysSuite/issues/126).
+Ask reviewers to confirm the exercised scope and record real implementation,
+receiving and adoption by component. Include PeptideMT's dated response and
+the concrete P2 export requirement. The finite native baseline is ready for
+that review. The outstanding owner inputs, actual consumer adoption and
+release gates remain under their existing plans and issues.
+
+The complete named Forgejo comment snapshot is retained locally at
+`.molsyssuite/closeout-reconciliation-20261124/forgejo.json`. This review uses
+the linked source evidence at its original scope. The separate MolSysMT
+namespace move remains in [BindingMT #41](https://git.uibcdf.org/MolI/bindingmt/issues/41),
+awaiting the provider's supported revision and dependency floor.
+
+## Earlier input checkpoint
 
 | Plan | Delivered in source | What unlocks the next work |
 | --- | --- | --- |

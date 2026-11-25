@@ -8,6 +8,11 @@ closeouts. Preserve the recorded `3b9f2a0` wheel and receipt as the preliminary
 baseline. Select and qualify the final candidate under
 [BindingMT #71](https://git.uibcdf.org/MolI/bindingmt/issues/71) after closeout.
 
+The [current owner and consumer dispositions](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
+are the starting point for the next case. They record the historical central
+thread at [MolSysSuite #126](https://git.uibcdf.org/MolI/MolSysSuite/issues/126),
+the evidence ready for its shared review and the actual inputs still awaited.
+
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
 records current native box recipe versions, exact cross-policy tests and
 historical replay. Continue the exact TopoMT payload case under #43 when the
