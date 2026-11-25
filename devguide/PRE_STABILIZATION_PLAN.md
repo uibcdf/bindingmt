@@ -17,9 +17,9 @@ The [P3 publication receipt](binding_interface_peptide_receiving.md#p3-published
 confirms source publication at the tested tree and the common saved
 reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
 accepts the finite synthetic reporting call.
-The [P1 preflight](binding_interface_peptide_receiving.md#p1-context-preflight-with-a-mapped-derivative)
-checks the separate original and derivative observation contexts before
-receiving the exact PeptideMT case.
+The [P1 paired-context preflight](binding_interface_peptide_receiving.md#p1-paired-context-proposal-and-independent-preflight--2026-11-25)
+verifies the first PeptideMT pair and proposes the public context check.
+Receive the actual paired export and full lineage case through #44.
 
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
 covers cross-policy problem reconstruction and box export for both native

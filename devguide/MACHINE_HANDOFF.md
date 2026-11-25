@@ -31,9 +31,10 @@ records the verified Python consumer under #43. The
 confirms that PeptideMT published the tested P2/P3 source tree and agreed
 the exact BindingMT reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
 accepts the finite synthetic reporting call. Resume #44 with P1.
-The [P1 preflight](binding_interface_peptide_receiving.md#p1-context-preflight-with-a-mapped-derivative)
-provides a verified saved-record and moved-atom control for the eventual
-PeptideMT input.
+The [P1 paired-context preflight](binding_interface_peptide_receiving.md#p1-paired-context-proposal-and-independent-preflight--2026-11-25)
+qualifies the exact PeptideMT saved coordinate-only pair. Agree the proposed
+standalone burial-context check and exchange fields in #44. The actual
+export, full lineage and explicit confidence remain pending.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 records the new fingerprint convention, historical compatibility and the

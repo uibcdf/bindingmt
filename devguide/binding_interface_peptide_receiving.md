@@ -370,6 +370,80 @@ confidence provenance, its separately scoped reference and public export
 still require the owner's admitted inputs. [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44)
 · [PeptideMT disposition](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11175).
 
+## P1 paired-context proposal and independent preflight — 2026-11-25
+
+PeptideMT supplied a saved coordinate-only control for the first P1 increment.
+The original is the admitted synthetic P3 pair. The derivative moves the partner
+first on the local atom axis and changes only its coordinates. The caps were
+already present in the original. The P2 export remains scoped to its accepted
+added-terminal-group cases. P1 uses the native axes and the MolSysMT map.
+[PeptideMT proposal in BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11468).
+
+BindingMT independently verified seven original file hashes, including the
+derivative H5MSM `4cd4ddb4cfd763f4913a58105654bd84fde15d94728e38fff20e806b91105fef`
+and the MolSysMT permutation report
+`717d64420c77af8d45aff91b68ec7afe2af117d6e156698b85c610573b9343f7`.
+Readback from relocated copies reproduced 44 retained atoms, local 0–21
+moving from original 22–43 by +0.25 nm in z, and unchanged mapped bond
+orders, formal charges, implicit H and stored stereochemistry. The monomer
+retains its own file, atom axis and stored frame-0 stereo assignment.
+
+The private native characterization check used by `with_characterizations`
+matched the geometry, group membership, state index and surface radii of
+both existing burial records on the original. It refused both on the
+derivative. Each record kept its native identifier, including its exact
+source label. The two labels denote the same carrier here: one starts with
+`sha256:` and the other with `peptidemt:p3-capped-alanine-pair:`. Treat those
+labels as opaque and bind each explicitly to the carrier digest in the
+exchange record. The first test run exposed the different labels by assuming
+a single spelling. The complete corrected run passed **10 tests**, five
+each with `nm/ps` and `pm/fs` under Pint. The declaration read preserved
+unknown derivative burial and its explicit `not_evaluated` reason. A crossed
+carrier failed its byte check. A structurally acceptable identity map whose
+declared digest matched its bytes still contradicted the participant axes
+and measured moved membership.
+
+The checks used `pytest --receptor=llm`, BindingMT `485209d74012f95f2b37042fc8d9d43fdef1d570`,
+MolSysMT `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44` and PyUnitWizard
+`d9f7b23e834a8aa07a8443502126753ee3882c1f`. SASA, burial and extraction
+were blocked and original hashes held. The serial cell peaked below 175 MiB
+sampled group RSS. The fixture, registration, receptor output and hashes
+are retained in `.molsyssuite/site-interface-next-20261125/p1-receiving-02/`.
+
+### Proposed public boundary for the first P1 increment
+
+`BindingInterface.read` and `characterize_interface` preserve data-only
+references. `with_characterizations` checks a supplied live source when
+attaching evidence to an admitted ionic recipient. A standalone public check
+for a saved burial record is the missing reusable operation for P1.
+
+Propose `saved.check_burial_context(molecular_system, *, source_id)` for a
+complete native burial on its original unprojected axis. `source_id` is the
+exact label independently associated with the live MolSys by the caller.
+The operation would reuse the existing geometry, radii, group and state
+checks, validate the native frame and participant axes, and return detached
+checked facts with record ID, analysis ID, producer, frame, state and ordered
+participants. It would refuse disagreement and leave the saved record's
+availability and provenance intact. The operation would do no file lookup
+and perform no numerical reevaluation.
+
+PeptideMT's portable P1 export would associate each context label with its
+exact carrier digest, frame, state and local participants, and preserve the
+owner map and the historical result's reference. Reading the declaration
+would require no external files. Explicit validation would accept the supplied
+H5MSM files, map and saved result, verify bytes before reading, and compare
+the independently checked facts against the declared context. MolSysMT owns
+the readers and correspondence axes. Validate mapped participants and moved
+membership across the two carriers even when the map digest is correct. A
+separate monomer observation needs its own file, frame, axis and producer.
+The derivative stays unavailable with absent value until reevaluation.
+Preserve completed-empty results as explicit evaluations.
+
+Agree the call and exchange fields with PeptideMT in #44 before adding the
+public API. The provider's actual paired export, the full P1 case with removed
+and generated atoms, and explicit original-only confidence remain pending.
+[BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44).
+
 ## What is agreed and what is available
 
 The [accepted work order](binding_interface_implementation_plan.md#13-p-consumer-information-nativederived-context-and-comparisons)
@@ -393,7 +467,7 @@ prediction/preparation/docking campaign. Small synthetic or saved examples suffi
 
 | Case | Owner-supported inputs and independent expectations | BindingMT checks when supplied | Present state |
 | --- | --- | --- | --- |
-| P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | The synthetic moved-atom preflight passed. Awaiting the actual PeptideMT pair and export. |
+| P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | PeptideMT's first saved pair and native context checks pass. Agree the standalone check and paired export. Full lineage and confidence follow separately. |
 | P2: sequence/source/local | Nonidentity extraction/capping/permutation; actual MolSysMT maps; sequence-relative positions, original chain/residue addresses and local groups; chemical roles independent of generation history. | Map alignment survives reorder/save/read. Terminal groups have null sequence and source-residue fields. Generated core H has a null source-atom field and a core group with sequence and source residue. | Jointly accepted for the three verified synthetic pairs in development source. [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11418). |
 | P3: complete-system views | Full admitted participants/chemistry/occluders, explicit core/terminal atom/group subsets, independent additive sums where valid, coverage/denominator and partition/overlap policy. | Views preserve the fixed full calculation and its original contributors, with no silent population change/recalculation. Covalent caps remain in their participant. No automatic cap penalty/exclusion or affinity claim. | Jointly accepted at the published source with the exact saved reference. |
 | K/N information boundary | Actual separate permitted-site and no-supplied-localization requests plus public exported/submitted population, held-out reference and independent expectations. | N inherits no localization from reference, K, prior poses/contacts/crops/restraints or viewer state. Preserve requested/exported/executed facts separately. | Offered specification; no fake request/export is treated as execution. |

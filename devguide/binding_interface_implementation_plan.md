@@ -1390,8 +1390,12 @@ alongside BindingSite closeout.
 
 The [joint P2 decision](binding_interface_peptide_receiving.md#p2-joint-acceptance--2026-11-24)
 accepts the public export and readback for the three synthetic pairs at the
-published producer commit. The atom swap keeps the native group axis.
-Continue the remaining P cases at their recorded revisit conditions in #44.
+published producer commit. The atom swap keeps the native group axis. The
+[joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
+accepts reporting contributions from the exact saved result. The
+[P1 paired-context preflight](binding_interface_peptide_receiving.md#p1-paired-context-proposal-and-independent-preflight--2026-11-25)
+qualifies the first saved PeptideMT pair. Agree the standalone context check
+and actual export in #44. The full lineage and confidence control follows.
 
 The [current closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
 records the confirmed native and optional saved routes, the outstanding exact
