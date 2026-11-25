@@ -151,6 +151,22 @@ Receive the actual K export and the independently constructed N export
 from PeptideMT, then verify their effective inputs. The common-carrier
 readback and native C15 projection are BindingMT input evidence.
 
+### K/N export contract under review
+
+PeptideMT independently reproduced the 130-atom C15 projection under both
+Pint unit policies and read the common receptor for N in an isolated process.
+Its next question concerns the public construction and export route for the
+two actual requests.
+[PeptideMT input receipt and question](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11520).
+
+BindingMT proposed reviewing the export the workflow consumes before provider
+execution. A sequence and declared chemistry are sufficient when the actual
+public export accepts those inputs and exposes its effective files and
+arguments. A `DockingProblem` route needs the independently sourced molecular
+partner and the provenance of any global domain required by N. Receive the
+public call, actual exports and independent expectations for both requests.
+[BindingMT reply](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11546).
+
 ## Execution and documentary evidence
 
 This checkpoint inspects source/contracts and publishes finite input requests.

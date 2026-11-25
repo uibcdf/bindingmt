@@ -34,7 +34,8 @@ qualifies the saved P1 and H profiles on the private `33b5a36` wheel.
 
 The [K/N input receipt](binding_site_owner_receiving.md#independent-receiving-of-the-receptor-and-c15)
 verifies the common receptor and resolves all 15 C15 residues on the target
-through the owner maps. Continue actual PeptideMT export receiving in #43.
+through the owner maps. The [export proposal](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11546)
+is awaiting PeptideMT's choice of public route and actual exports.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies native characterization reassociation with saved records across

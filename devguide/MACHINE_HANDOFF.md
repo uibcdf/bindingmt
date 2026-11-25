@@ -37,7 +37,8 @@ qualifies the first paired export and both identity adversaries at PeptideMT
 criterion in #44. Full lineage and explicit confidence remain pending.
 The [K/N input receipt](binding_site_owner_receiving.md#independent-receiving-of-the-receptor-and-c15)
 verifies the common receptor and the separate 15-group C15 projection.
-Receive the actual PeptideMT exports and check their effective inputs.
+Agree the [actual export route](binding_site_owner_receiving.md#kn-export-contract-under-review)
+with PeptideMT and check both effective exports.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 uses the verified `33b5a36` wheel for 16 saved P1 and ten saved H checks.
