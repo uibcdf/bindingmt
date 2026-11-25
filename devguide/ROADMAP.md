@@ -23,6 +23,8 @@ alignment while [MolSysMT #663](https://git.uibcdf.org/MolI/molsysmt/issues/663)
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies native characterization reassociation with saved records across
 `nm/ps` and `pm/fs`. Continue the remaining external receiving under #44.
+The [PyUnitWizard #85 source replay](checkpoints/2026-11-24_unit_policy_receiving.md#pyunitwizard-85-receiving--2026-11-24)
+also restores optional unyt native construction and readback.
 
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 qualifies rechecking the complete selected original frame at actual box use.

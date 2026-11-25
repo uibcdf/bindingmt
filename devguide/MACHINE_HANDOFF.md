@@ -29,6 +29,8 @@ Resume #44 with the real PeptideMT export, its reader and the remaining controls
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 records the new fingerprint convention, historical compatibility and the
 actual replay results. The next external handoff follows issues #43 and #44.
+The optional [PyUnitWizard #85 replay](checkpoints/2026-11-24_unit_policy_receiving.md#pyunitwizard-85-receiving--2026-11-24)
+uses the corrected editable source and the isolated unyt overlay.
 
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 records the failure reproduction, 0.2 compatibility and 261 passing checks

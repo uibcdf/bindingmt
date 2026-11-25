@@ -10,7 +10,6 @@ import numpy as np
 import pytest
 import pyunitwizard as puw
 from pyunitwizard.record import QuantityRecord, RecordError
-from unyt.exceptions import UnitParseError
 
 import bindingmt as bmt
 from bindingmt._private.interface_ionic import quantity_values
@@ -360,15 +359,19 @@ def test_edited_hypothesis_is_not_linked_as_original_construction(source, change
         )
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=UnitParseError,
-    reason='PyUnitWizard #156: elementary-charge Pint/unyt conversion blocks native recognition',
-)
 def test_nondefault_unit_form_preserves_policy_and_known_quantity_fields(
     source, tmp_path
 ):
-    with puw.context(default_form='unyt', standard_units=['pm', 'fs']):
+    unyt_exceptions = pytest.importorskip('unyt.exceptions')
+    with puw.context(
+        default_form='unyt', default_parser='pint', standard_units=['pm', 'fs']
+    ):
+        try:
+            puw.quantity(1, 'e')
+        except unyt_exceptions.UnitParseError:
+            pytest.skip(
+                'Optional elementary-charge conversion requires the PyUnitWizard #85 fix'
+            )
         before = deepcopy(puw.configure.report())
         interface = characterize(source)
         model = build(interface, source, radius=puw.quantity(20, 'pm'))
@@ -414,6 +417,7 @@ def test_semantic_tampering_refuses_even_with_new_outer_digest(source, change):
 def test_saved_core_can_be_read_under_unyt_without_native_recognition(
     source, tmp_path, monkeypatch
 ):
+    pytest.importorskip('unyt')
     interface = characterize(source)
     path = tmp_path / 'I0.json'
     interface.save(path)

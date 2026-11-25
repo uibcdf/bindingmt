@@ -27,6 +27,8 @@ adoption work before the 0.2.0 milestone.
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies cross-policy reuse of saved native ionic, contact and burial records.
 The separate H/P owner cases continue under the two implementation plans.
+The optional [PyUnitWizard #85 source replay](checkpoints/2026-11-24_unit_policy_receiving.md#pyunitwizard-85-receiving--2026-11-24)
+passes on the corrected development provider. Use Pint for the milestone.
 
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 qualifies the 0.2 application's whole-frame witness at problem and export use.

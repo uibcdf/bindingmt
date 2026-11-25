@@ -232,10 +232,10 @@ is not installed/public/platform, broad chemistry or the held full scientific su
 Use the suite's ordinary Pint baseline for this native profile. The
 [unit qualification scope](checkpoints/2026-11-24_unit_policy_receiving.md#bindingmt-qualification-scope)
 defines the default backend and focused alternate-session tests for 0.2.0.
-[PyUnitWizard Forgejo #85](https://git.uibcdf.org/MolI/pyunitwizard/issues/85#issuecomment-11063)
-owns the optional construction issue and carries the isolated reproduction of
-historical #156. Update the targeted expected-failure control when receiving a
-supported owner correction. Additional chemical families require their own
+[PyUnitWizard Forgejo #85](https://git.uibcdf.org/MolI/pyunitwizard/issues/85#issuecomment-11287)
+supplied the optional construction correction. The [source replay](checkpoints/2026-11-24_unit_policy_receiving.md#pyunitwizard-85-receiving--2026-11-24)
+passes native construction and save/read with unyt on the corrected provider.
+Additional chemical families require their own
 definition and receiving. Receive the remaining exact PeptideMT P cases, retain
 the actual consumer adoption records, and link the finite shared disposition to
 [MolSysSuite #126](https://git.uibcdf.org/MolI/MolSysSuite/issues/126). Regional H-R1

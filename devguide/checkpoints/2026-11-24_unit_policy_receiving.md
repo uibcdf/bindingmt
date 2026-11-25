@@ -64,10 +64,39 @@ where the operation specifically promises to follow the selected quantity form.
 
 For optional backends, use PyUnitWizard's documented operation support. Add a
 focused consumer regression for a concrete interoperability issue or an explicit
-additional support claim. The native ionic unyt expected failure stays recorded
-as a provider follow-up. It is outside the `0.2.0` acceptance scope. Revisit
-that check with a supported provider revision. Resume the next exact Site or
-Interface case through its existing receiving issue.
-[PyUnitWizard #85](https://git.uibcdf.org/MolI/pyunitwizard/issues/85#issuecomment-11063)
+additional support claim. The optional [native unyt source check](#pyunitwizard-85-receiving--2026-11-24)
+is outside the `0.2.0` acceptance scope. Resume the next exact Site or Interface
+case through its existing receiving issue.
+[PyUnitWizard #85](https://git.uibcdf.org/MolI/pyunitwizard/issues/85#issuecomment-11287)
 · [BindingSite #43](https://git.uibcdf.org/MolI/bindingmt/issues/43)
 · [BindingInterface #44](https://git.uibcdf.org/MolI/bindingmt/issues/44)
+
+## PyUnitWizard #85 receiving — 2026-11-24
+
+PyUnitWizard `1292038ec2c17a498ceeaa518c8f9eded613cb48` fixes elementary-charge
+conversion with the Pint parser and unyt output. BindingMT used the editable
+checkout at `1cdc88fd3ef7997e49904a8a0bd5c7bad95e93e3`, which contains the fix.
+The installed version metadata still names the older editable install, so the
+receipt identifies the imported source path and its Git commit.
+[Owner delivery](https://git.uibcdf.org/MolI/pyunitwizard/issues/85#issuecomment-11287).
+
+With `MolI_dev@3.14`, Pint 0.26.2 and unyt 3.2.0 from the existing isolated
+overlay, the scalar probe returned `1.602176634e-19 C`. The original strict
+BindingInterface control passed with `--runxfail`. The full
+`tests/test_interface_ionic.py` module then passed **34 tests** with
+`--receptor=llm` and ordinary expected-failure handling after updating its
+optional-backend check. The check now runs when elementary-charge conversion
+is available. A missing optional backend or the precise provider parse
+failure in that preliminary probe skips the relevant control. Failures in
+construction, save/read and session-policy preservation propagate normally.
+With the archived pre-fix provider `4b68ca4e`, the two optional tests yielded
+one passing reader and one skipped construction. Running the same selections
+without the isolated overlay skipped both tests.
+
+The source test cells used MolSysMT `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`
+and PharmacophoreMT `23bfbae1ea8192a34ea7258eab30a9e456ed15b0`. The evidence
+and receipts live in `.molsyssuite/owner-deliveries-20261124/`. The module ran
+on one logical CPU and used a peak sampled group RSS of 315 MiB. This is an
+optional development-source result. The minimum PyUnitWizard version and
+Pint milestone policy remain as declared. Hosted CI is skipped for the
+checkpoint commit. Installed/public artifact qualification remains separate.
