@@ -17,9 +17,10 @@ The [P3 publication receipt](binding_interface_peptide_receiving.md#p3-published
 confirms source publication at the tested tree and the common saved
 reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
 accepts the finite synthetic reporting call.
-The [published first P1 receipt](binding_interface_peptide_receiving.md#published-first-p1-source-and-comparison-evidence)
-matches the previously tested producer tree and artifacts. Record the joint
-finite export and comparison acceptance. The full lineage case remains pending.
+The [joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572)
+accepts the finite export and comparison at the verified published tree.
+The [full lineage and original-confidence case](binding_interface_peptide_receiving.md#remaining-full-p1-receiving)
+awaits the PeptideMT export.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 verifies the saved P1 and H profiles from the development wheel. The final
@@ -68,7 +69,6 @@ The real browser/comm/canvas observation retains its separate gate.
 
 The [reported Site application checkpoint](checkpoints/2026-11-24_reported_site_application.md)
 covers use and offline readback for the saved reported-contact Site profile.
-The distinct provider pocket intake awaits the existing TopoMT decision.
 
 The [Site and Interface closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md)
 records the outstanding owner inputs and agreed acceptance steps. The bounded

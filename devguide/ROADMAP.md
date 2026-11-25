@@ -8,8 +8,8 @@ workflow receipt is preliminary evidence. Select the candidate after closeout.
 
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
 qualifies actual use of saved native membership and declared geometry boxes
-after changing the session unit policy. The exact TopoMT prepared payload still
-awaits its original case inputs.
+after changing the session unit policy. The [finite T1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11555)
+records the subsequent acceptance of the exact TopoMT prepared payload.
 
 The [regional pharmacophore association](binding_site_pharmacophore_association.md)
 receives the saved Case H under the exact PharmacophoreMT #86 input and mapped
@@ -24,9 +24,10 @@ The [P3 publication receipt](binding_interface_peptide_receiving.md#p3-published
 verifies the source in PeptideMT `main` against the tested tree and records the
 agreed saved reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
 accepts the finite synthetic reporting call.
-The [published first P1 receipt](binding_interface_peptide_receiving.md#published-first-p1-source-and-comparison-evidence)
-verifies the tested `aea4c16` tree on PeptideMT's internal delivery branch.
-Record joint acceptance for the finite export and comparison in #44.
+The [joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572)
+accepts the finite export and comparison on PeptideMT's published `aea4c16`
+tree. Resume #44 when PeptideMT supplies the
+[full lineage and original-confidence case](binding_interface_peptide_receiving.md#remaining-full-p1-receiving).
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 qualifies the saved P1 and H profiles on the private `33b5a36` wheel.

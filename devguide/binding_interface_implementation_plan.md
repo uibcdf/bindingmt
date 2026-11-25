@@ -1393,10 +1393,10 @@ accepts the public export and readback for the three synthetic pairs at the
 published producer commit. The atom swap keeps the native group axis. The
 [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
 accepts reporting contributions from the exact saved result. The
-[published first P1 receipt](binding_interface_peptide_receiving.md#published-first-p1-source-and-comparison-evidence)
-applies the paired-export and comparison checks to the published producer
-tree. Record joint acceptance for this finite case. The full lineage and
-confidence control follows.
+[joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572)
+accepts the finite paired export and comparison at the published producer tree.
+Receive the [full lineage and original-confidence export](binding_interface_peptide_receiving.md#remaining-full-p1-receiving)
+from PeptideMT before closing P1.
 
 The [current closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
 records the confirmed native and optional saved routes, the outstanding exact

@@ -553,11 +553,27 @@ Hosted CI is pending. The published source check is in
 `.molsyssuite/after-t1-p1-replies-20261125/p1-published-receiving.json`.
 [PeptideMT publication](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11571).
 
-The first P1 delivery is technically verified at the published revision.
-Record joint acceptance in #44 for the all-retained case and its fixed-frame
-comparison of 22 atoms, `0.25 nm` with complete correspondence and unavailable
-with the incomplete axis. The full lineage and original-only confidence case
-remains open under the same issue.
+BindingMT and PeptideMT accepted the published all-retained P1 case and its
+fixed-frame comparison. The complete 22-atom correspondence gives `0.25 nm`.
+The incomplete correspondence leaves the comparison unavailable, with no value.
+[Joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572).
+
+### Remaining full P1 receiving
+
+PeptideMT still owns the exact original/derived export, the MolSysMT maps and
+the independent expectations for the full lineage case. Receive those inputs
+under [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44), which
+stays open. Reuse the same public read and validation boundary and verify the
+following on the delivered pair under both Pint unit policies.
+
+- Compare the original and derived axes with the owner maps. Check retained,
+  removed and generated members, including the absence of source identity on a
+  generated member. Keep moved retained atoms distinct from generated members.
+- Check that original-model confidence remains attached to its original context
+  and that the separately scoped reference retains its own identity.
+- Recheck the affected observation's context and the unavailable derivative
+  result. Its value stays absent until an explicit reevaluation. Verify public
+  save and readback and preserve the delivered input hashes.
 
 ## What is agreed and what is available
 
@@ -582,11 +598,11 @@ prediction/preparation/docking campaign. Small synthetic or saved examples suffi
 
 | Case | Owner-supported inputs and independent expectations | BindingMT checks when supplied | Present state |
 | --- | --- | --- | --- |
-| P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | The first paired export and identity adversaries pass at the verified published producer tree. Record joint acceptance. Full lineage and confidence follow separately. |
+| P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | [First pair jointly accepted](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572). Await the full export for lineage and confidence. |
 | P2: sequence/source/local | Nonidentity extraction/capping/permutation; actual MolSysMT maps; sequence-relative positions, original chain/residue addresses and local groups; chemical roles independent of generation history. | Map alignment survives reorder/save/read. Terminal groups have null sequence and source-residue fields. Generated core H has a null source-atom field and a core group with sequence and source residue. | Jointly accepted for the three verified synthetic pairs in development source. [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11418). |
 | P3: complete-system views | Full admitted participants/chemistry/occluders, explicit core/terminal atom/group subsets, independent additive sums where valid, coverage/denominator and partition/overlap policy. | Views preserve the fixed full calculation and its original contributors, with no silent population change/recalculation. Covalent caps remain in their participant. No automatic cap penalty/exclusion or affinity claim. | Jointly accepted at the published source with the exact saved reference. |
 | K/N information boundary | Actual separate permitted-site and no-supplied-localization requests plus public exported/submitted population, held-out reference and independent expectations. | N inherits no localization from reference, K, prior poses/contacts/crops/restraints or viewer state. Preserve requested/exported/executed facts separately. | Offered specification; no fake request/export is treated as execution. |
-| Comparison | Two poses of one pair with observable, criterion, frame, coverage/normalization; changed-criterion/coverage/partner adversary and meaningful/unsupported outcome. | Admit the particular comparison; unavailable is not zero. Structural descriptors, model confidence and affinity retain separate meanings. | The saved pair passed the fixed-frame RMSD and incomplete-axis pilot. Agree the finite consumer criterion in #44. |
+| Comparison | Two poses of one pair with observable, criterion, frame, coverage/normalization; changed-criterion/coverage/partner adversary and meaningful/unsupported outcome. | Admit the particular comparison; unavailable is not zero. Structural descriptors, model confidence and affinity retain separate meanings. | [Jointly accepted](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572) for the first pair's fixed-frame RMSD and incomplete-axis control. |
 
 ## Current implemented boundaries that admission must respect
 

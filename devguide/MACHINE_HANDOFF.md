@@ -15,8 +15,8 @@ the bounded Interface source-development disposition and the inputs still awaite
 
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
 records current native box recipe versions, exact cross-policy tests and
-historical replay. Continue the exact TopoMT payload case under #43 when the
-required inputs arrive.
+historical replay. The [finite T1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11555)
+records the subsequent acceptance of the exact TopoMT payload.
 
 The [regional pharmacophore association](binding_site_pharmacophore_association.md)
 records source receiving for Case H, including the exact owner files, optional
@@ -30,11 +30,10 @@ records the verified Python consumer under #43. The
 [P3 publication receipt](binding_interface_peptide_receiving.md#p3-published-source-and-agreed-reference--2026-11-25)
 confirms that PeptideMT published the tested P2/P3 source tree and agreed
 the exact BindingMT reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
-accepts the finite synthetic reporting call. Resume #44 with P1.
-The [published first P1 receipt](binding_interface_peptide_receiving.md#published-first-p1-source-and-comparison-evidence)
-verifies that the internal delivery branch has the same tree and inputs
-as the independent receiving. Record joint acceptance in #44 for the finite
-pair and comparison. Full lineage and explicit confidence remain pending.
+accepts the finite synthetic reporting call. The [joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572)
+accepts the finite pair and comparison at the published tree. Resume #44 with
+the [full lineage and original-confidence export](binding_interface_peptide_receiving.md#remaining-full-p1-receiving)
+when PeptideMT delivers it.
 The [K/N input receipt](binding_site_owner_receiving.md#independent-receiving-of-the-receptor-and-c15)
 verifies the common receptor and the separate 15-group C15 projection.
 Agree the [actual export route](binding_site_owner_receiving.md#kn-export-contract-under-review)
@@ -71,7 +70,7 @@ the saved-result explorer report.
 
 The [reported Site application checkpoint](checkpoints/2026-11-24_reported_site_application.md)
 records the saved A/B/mixed cases, their original native source and the exact
-source and staged checks. Resume the pending provider pocket case under #43.
+source and staged checks.
 
 The [Site and Interface closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md)
 records all current owner handoffs and the exact public saved Interface replay.
