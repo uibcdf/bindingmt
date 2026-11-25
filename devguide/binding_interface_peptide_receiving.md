@@ -489,6 +489,10 @@ Receipts are at `.molsyssuite/site-interface-next-20261125/p1-public-01/`
 and `.molsyssuite/site-interface-next-20261125/p1-public-existing-optional/`.
 Hosted CI is deferred.
 
+The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
+also passed all 16 saved-observation controls from the private wheel built at
+`33b5a36`, on the same Pint policies and development providers.
+
 Receive the provider's paired export and exercise its identity adversaries
 under #44. The full P1 case with removed and generated atoms and explicit
 original-only confidence remains pending.

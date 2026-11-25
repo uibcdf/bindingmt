@@ -37,6 +37,11 @@ Receive PeptideMT's paired export, including cross-participant map and
 observation-identity refusals. Full lineage and explicit confidence remain
 pending.
 
+The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
+uses the verified `33b5a36` wheel for 16 saved P1 and ten saved H checks.
+Retain that evidence for the declared profiles while waiting on the next
+owner inputs and selecting the eventual `0.2.0` candidate.
+
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 records the new fingerprint convention, historical compatibility and the
 actual replay results. The next external handoff follows issues #43 and #44.

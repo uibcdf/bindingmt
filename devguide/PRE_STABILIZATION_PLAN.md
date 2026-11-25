@@ -22,6 +22,10 @@ verifies both saved calculations on the first PeptideMT pair's original.
 Receive the paired export, identity adversaries and full lineage case
 through #44.
 
+The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
+verifies the saved P1 and H profiles from the development wheel. The final
+candidate's own qualification follows the two closeouts.
+
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
 covers cross-policy problem reconstruction and box export for both native
 BindingSite placement profiles. Earlier recipes retain their original reading

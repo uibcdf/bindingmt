@@ -162,3 +162,8 @@ readback. The accepted scope covers the Python API on the finite fixture.
 Direct S1 import from the addon panel remains later work. The T1 and
 PeptideMT Site cases continue under #43.
 [Joint decision](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11437).
+
+The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
+passed ten saved-association controls from a private wheel built at `33b5a36`.
+It included both directions of Pint policy replay and explicit owner reading
+with the verified #86 packet.

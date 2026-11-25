@@ -28,6 +28,9 @@ The [P1 public burial context check](binding_interface_peptide_receiving.md#agre
 implements the agreed API and passed on both exact saved observations.
 Receive PeptideMT's paired export and identity adversaries in #44.
 
+The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
+qualifies the saved P1 and H profiles on the private `33b5a36` wheel.
+
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies native characterization reassociation with saved records across
 `nm/ps` and `pm/fs`. Continue the remaining external receiving under #44.
