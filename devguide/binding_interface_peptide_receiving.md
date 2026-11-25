@@ -533,10 +533,12 @@ cell peaked below 185 MiB sampled group RSS. BindingMT was `234445d`, MolSysMT
 `be9aadc06` and PyUnitWizard `d9f7b23`. The test, manifest identity and two
 receipts are retained under `.molsyssuite/p1-export-receiving-20261125/`.
 
-The independent receiving passes on the local producer commit. Forgejo
-PeptideMT `main` still points to `688299f`. Verify the published P1 source
-and record the first-case disposition under #44. The full P1 case with
-removed and generated atoms and original-only confidence follows separately.
+BindingMT published the independent receiving result on the local producer
+commit and endorsed the finite fixed-frame comparison criterion for this pair.
+It requested the published P1 revision for exact tree verification and joint
+acceptance. The full P1 case with removed and generated atoms and original-only
+confidence follows separately.
+[BindingMT P1 receipt](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11556).
 
 ## What is agreed and what is available
 

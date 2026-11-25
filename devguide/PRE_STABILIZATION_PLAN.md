@@ -19,8 +19,9 @@ reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/
 accepts the finite synthetic reporting call.
 The [first P1 export receipt](binding_interface_peptide_receiving.md#independent-receiving-of-the-first-p1-export)
 verifies both saved observations and the identity controls through PeptideMT's
-public export, read and validation APIs. Verify the published producer tree
-and agree the finite comparison in #44. The full lineage case remains pending.
+public export, read and validation APIs. The [BindingMT reply](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11556)
+requests the published producer tree and endorses the comparison for this pair.
+The full lineage case remains pending.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 verifies the saved P1 and H profiles from the development wheel. The final
@@ -55,7 +56,8 @@ Historical 0.1 TopoMT boxes require recapture before live application.
 The [normalized T1 input](checkpoints/2026-11-24_topomt_source_frame.md#exact-normalized-input-and-preparation-preflight--2026-11-24)
 passed file replay. The [production mapped-receptor admission](checkpoints/2026-11-24_topomt_source_frame.md#production-mapped-receptor-admission)
 verified the exact PDBQT using the explicit prepared input and original box.
-Record the finite T1 disposition in #43.
+The [finite T1 source acceptance](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11555)
+is recorded in #43.
 
 The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
 qualifies the admitted saved pocket's native enclosure, frame transport and

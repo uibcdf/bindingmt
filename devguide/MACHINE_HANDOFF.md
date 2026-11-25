@@ -33,8 +33,9 @@ the exact BindingMT reference. The [joint P3 decision](https://git.uibcdf.org/Mo
 accepts the finite synthetic reporting call. Resume #44 with P1.
 The [first P1 export receipt](binding_interface_peptide_receiving.md#independent-receiving-of-the-first-p1-export)
 qualifies the first paired export and both identity adversaries at PeptideMT
-`aea4c16`. Verify its publication and agree the fixed-frame comparison
-criterion in #44. Full lineage and explicit confidence remain pending.
+`aea4c16`. The [published BindingMT reply](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11556)
+requests the producer publication and endorses the finite comparison.
+Verify the published tree. Full lineage and explicit confidence remain pending.
 The [K/N input receipt](binding_site_owner_receiving.md#independent-receiving-of-the-receptor-and-c15)
 verifies the common receptor and the separate 15-group C15 projection.
 Agree the [actual export route](binding_site_owner_receiving.md#kn-export-contract-under-review)
@@ -56,8 +57,8 @@ records the failure reproduction, 0.2 compatibility and 261 passing checks
 per policy. The [exact normalized #73 input](checkpoints/2026-11-24_topomt_source_frame.md#exact-normalized-input-and-preparation-preflight--2026-11-24)
 passed H5MSM readback. The [production mapped-receptor admission](checkpoints/2026-11-24_topomt_source_frame.md#production-mapped-receptor-admission)
 verifies the exact T1 payload and crossed-map refusal through the normal
-problem and staging path under both unit policies. Record the finite source
-disposition in [#43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
+problem and staging path under both unit policies. The [finite T1 source acceptance](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11555)
+is recorded in #43.
 
 The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
 records the admitted #73 input, source composition and 160 passing cases per

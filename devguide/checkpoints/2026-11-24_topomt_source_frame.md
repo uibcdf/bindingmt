@@ -234,5 +234,6 @@ The combined attempt reached the owned RSS ceiling during a cold reader.
 The complete selection then passed in separate serial cells with the same
 ceiling. The focused receipt, complete admitted map and pytest logs are
 in `.molsyssuite/t1-prepared-receiving-20261125/production-02/` and the three
-`regressions-*` cells. Hosted CI is deferred. Record the finite T1 source
-disposition in [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
+`regressions-*` cells. Hosted CI is deferred. BindingMT recorded its finite
+T1 source acceptance. #43 stays open for K/N and shared closeout.
+[T1 source acceptance](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11555).

@@ -1395,9 +1395,9 @@ published producer commit. The atom swap keeps the native group axis. The
 accepts reporting contributions from the exact saved result. The
 [first P1 export receipt](binding_interface_peptide_receiving.md#independent-receiving-of-the-first-p1-export)
 qualifies both saved observations and the independent identity refusals
-through the actual paired export. Verify the producer publication and agree
-the finite comparison criterion in #44. The full lineage and confidence
-control follows.
+through the actual paired export. The [BindingMT reply](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11556)
+requests the producer publication and endorses the finite comparison.
+The full lineage and confidence control follows.
 
 The [current closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
 records the confirmed native and optional saved routes, the outstanding exact

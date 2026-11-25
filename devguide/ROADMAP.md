@@ -26,8 +26,8 @@ agreed saved reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bind
 accepts the finite synthetic reporting call.
 The [first P1 export receipt](binding_interface_peptide_receiving.md#independent-receiving-of-the-first-p1-export)
 verifies PeptideMT's paired export and identity refusals against its local
-`aea4c16` tree. Verify the published tree and record the first-case and
-comparison dispositions in #44.
+`aea4c16` tree. The [BindingMT reply](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11556)
+requests the published tree and endorses the finite comparison criterion.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 qualifies the saved P1 and H profiles on the private `33b5a36` wheel.
@@ -48,7 +48,8 @@ qualifies rechecking the complete selected original frame at actual box use.
 The exact T1 case now has a [verified normalized frame](checkpoints/2026-11-24_topomt_source_frame.md#exact-normalized-input-and-preparation-preflight--2026-11-24).
 The [production mapped-receptor admission](checkpoints/2026-11-24_topomt_source_frame.md#production-mapped-receptor-admission)
 qualifies the exact prepared artifact through the normal staging route.
-Record the finite T1 disposition in #43.
+The [finite source acceptance](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11555)
+is recorded in #43.
 
 The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
 delivers the exact #73 adapter, historical readback and native enclosure.
