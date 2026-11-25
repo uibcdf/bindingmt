@@ -293,6 +293,19 @@ BindingMT JSON `7db41d135a09cc1cecc8b3d66da1d303707de0d089634dd6b5a6d5aee1f60391
 as the joint reference, retaining the PeptideMT JSON as separate reproduction
 evidence. This source and artifact check reused the receiving results.
 
+The local integration commit `6d823d6b1822ae2dead245286dffb12496e48ed8`
+merges P2 and P3 onto the Forgejo main base. Its tree differs from
+`fddf832` only in the two contributor guides. BindingMT ran one combined
+`pytest --receptor=llm` check on that clean checkout at BindingMT `e400cf1`.
+The same process used public P2 read and carrier validation and public
+P3 reporting on the nominated saved BindingMT reference. Under `pm/fs`,
+P2 preserved the original group correspondence and 24 generated atoms,
+P3 reproduced its areas and coverage, and the quantity policy and all
+three input file hashes held. Burial and SASA calls were blocked.
+The serial check peaked below 195 MiB group RSS. Its exact source and file
+identities are in
+`.molsyssuite/peptidemt-p2-p3-integration-20261124/merge-smoke/integration-receipt.json`.
+
 Joint disposition awaits the Forgejo publication of the exact source and
 confirmation of the nominated reference. The local delivery check is at
 `.molsyssuite/p3-committed-source-receiving-20261124/verified-local-delivery.json`.

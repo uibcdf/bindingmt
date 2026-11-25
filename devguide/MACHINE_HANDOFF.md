@@ -28,9 +28,10 @@ remaining PeptideMT Interface work under #44 when its prerequisites arrive.
 The [joint H decision](binding_site_pharmacophore_association.md#joint-case-h-acceptance-and-python-consumer-adoption)
 records the verified Python consumer under #43. For #44 resume with the
 [P3 implementation receipt](binding_interface_peptide_receiving.md#p3-public-call-checked-on-both-saved-calculations).
-The tested source matches local PeptideMT `fddf832` and both saved results.
-Verify the published source and record the joint decision with the nominated
-BindingMT reference digest.
+The tested source matches both saved results and local PeptideMT
+`fddf832`. The merge `6d823d6` passed the combined P2/P3 readback.
+Verify the published source and record the joint decision with the
+nominated BindingMT reference digest.
 The [P1 preflight](binding_interface_peptide_receiving.md#p1-context-preflight-with-a-mapped-derivative)
 provides a verified saved-record and moved-atom control for the eventual
 PeptideMT input.
