@@ -31,11 +31,12 @@ records the verified Python consumer under #43. The
 confirms that PeptideMT published the tested P2/P3 source tree and agreed
 the exact BindingMT reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
 accepts the finite synthetic reporting call. Resume #44 with P1.
-The [P1 public burial context check](binding_interface_peptide_receiving.md#agreed-public-burial-context-check)
-qualifies the agreed API on both saved results from the exact first pair.
-Receive PeptideMT's paired export, including cross-participant map and
-observation-identity refusals. Full lineage and explicit confidence remain
-pending.
+The [first P1 export receipt](binding_interface_peptide_receiving.md#independent-receiving-of-the-first-p1-export)
+qualifies the first paired export and both identity adversaries at PeptideMT
+`aea4c16`. Verify its publication and agree the fixed-frame comparison
+criterion in #44. Full lineage and explicit confidence remain pending.
+The [K/N exports](binding_site_owner_receiving.md#p-independent-supplied-site-and-absent-site-inputs)
+await the mapped receptor-only input under MolSysMT #655.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 uses the verified `33b5a36` wheel for 16 saved P1 and ten saved H checks.

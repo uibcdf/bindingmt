@@ -493,9 +493,50 @@ The [installed development check](releases/0.2.0_candidate.md#installed-developm
 also passed all 16 saved-observation controls from the private wheel built at
 `33b5a36`, on the same Pint policies and development providers.
 
-Receive the provider's paired export and exercise its identity adversaries
-under #44. The full P1 case with removed and generated atoms and explicit
-original-only confidence remains pending.
+### Independent receiving of the first P1 export
+
+PeptideMT delivered the first P1 exchange in local commit
+`aea4c1662fe7108fc047f549c2cb2e6a7a2e839c` over its published P2/P3 main
+`688299f`. BindingMT tested a temporary export of that exact producer source,
+tree `89275c6451aeeb4fd377a982b718e412b9be557e`, and checked all four manifest
+source hashes. The private manifest identifies the 12 files and both saved
+observations with SHA-256
+`b7bff6450bc720a68ad2033712e30924b99f515ffdfbf92787c8f3deb0d7dda3`.
+[PeptideMT delivery](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11484).
+
+The public `InterfaceContext.read` and `validate` passed the two positive
+cases and five refusals from both locations under each Pint policy. Each
+positive report preserved 44 retained atoms, 22 moved atoms, ordered
+participants, original record and analysis IDs, the separate monomer
+stereochemistry, and pending derivative burial with an absent value.
+The five refusals were crossed complex and monomer carriers, crossed burial
+bytes, the H1 swap with a matching digest and inverse map, and substitution
+with the other result's bytes and label. Four additional checks regenerated
+both declarations through `export_interface_context`, saved and reread them,
+and matched the original declaration data and observed facts.
+
+Four bounded comparison checks used this same saved pair as a pilot for the
+proposed fixed-frame criterion. The independently checked anchor participant
+remained fixed after correspondence. MolSysMT's public `structure.get_rmsd`
+returned `0.25 nm` on the 22 mapped partner atoms under each Pint policy. The
+receiving probe required all 22 atoms and returned unavailable with an absent
+value for the 21-atom control before invoking RMSD. The saved burial records
+retain their original geometry and identities. Agree this finite comparison
+criterion in #44 and record the actual consumer decision.
+
+`pytest --receptor=llm` passed **36 checks** on the delivery, comprising 28
+manifest cases, four export round trips and four comparison checks. The
+original package hashes held, and the checks blocked SASA, burial and
+extraction. Another **12** focused P2/P3 regressions passed on the same
+PeptideMT tree, including the shared persistence boundary. The main serial
+cell peaked below 185 MiB sampled group RSS. BindingMT was `234445d`, MolSysMT
+`be9aadc06` and PyUnitWizard `d9f7b23`. The test, manifest identity and two
+receipts are retained under `.molsyssuite/p1-export-receiving-20261125/`.
+
+The independent receiving passes on the local producer commit. Forgejo
+PeptideMT `main` still points to `688299f`. Verify the published P1 source
+and record the first-case disposition under #44. The full P1 case with
+removed and generated atoms and original-only confidence follows separately.
 
 ## What is agreed and what is available
 
@@ -520,11 +561,11 @@ prediction/preparation/docking campaign. Small synthetic or saved examples suffi
 
 | Case | Owner-supported inputs and independent expectations | BindingMT checks when supplied | Present state |
 | --- | --- | --- | --- |
-| P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | The first saved pair and public native burial-context check pass. Receive the paired export and its independent identity adversaries. Full lineage and confidence follow separately. |
+| P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | The first paired export and identity adversaries pass at the exact local producer commit. Verify publication and record its disposition. Full lineage and confidence follow separately. |
 | P2: sequence/source/local | Nonidentity extraction/capping/permutation; actual MolSysMT maps; sequence-relative positions, original chain/residue addresses and local groups; chemical roles independent of generation history. | Map alignment survives reorder/save/read. Terminal groups have null sequence and source-residue fields. Generated core H has a null source-atom field and a core group with sequence and source residue. | Jointly accepted for the three verified synthetic pairs in development source. [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11418). |
 | P3: complete-system views | Full admitted participants/chemistry/occluders, explicit core/terminal atom/group subsets, independent additive sums where valid, coverage/denominator and partition/overlap policy. | Views preserve the fixed full calculation and its original contributors, with no silent population change/recalculation. Covalent caps remain in their participant. No automatic cap penalty/exclusion or affinity claim. | Jointly accepted at the published source with the exact saved reference. |
 | K/N information boundary | Actual separate permitted-site and no-supplied-localization requests plus public exported/submitted population, held-out reference and independent expectations. | N inherits no localization from reference, K, prior poses/contacts/crops/restraints or viewer state. Preserve requested/exported/executed facts separately. | Offered specification; no fake request/export is treated as execution. |
-| Comparison | Two poses of one pair with observable, criterion, frame, coverage/normalization; changed-criterion/coverage/partner adversary and meaningful/unsupported outcome. | Admit the particular comparison; unavailable is not zero. Structural descriptors, model confidence and affinity retain separate meanings. | Pending actual consumer seam/policy; no universal ranking policy added. |
+| Comparison | Two poses of one pair with observable, criterion, frame, coverage/normalization; changed-criterion/coverage/partner adversary and meaningful/unsupported outcome. | Admit the particular comparison; unavailable is not zero. Structural descriptors, model confidence and affinity retain separate meanings. | The saved pair passed the fixed-frame RMSD and incomplete-axis pilot. Agree the finite consumer criterion in #44. |
 
 ## Current implemented boundaries that admission must respect
 

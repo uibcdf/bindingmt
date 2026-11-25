@@ -90,6 +90,16 @@ Do not fabricate a consumer payload or substitute an authored reference for the
 real public export seam. This site's P request supplements the original Interface
 P1/P2/P3 request; neither is evidence that PeptideMT has adopted the API.
 
+PeptideMT's November 25 update identifies the next input as a prepared
+receptor-only MDM2 H5MSM with native frame/state and a MolSysMT map to the
+original 1YCR axes. The known intermediate retains the evaluation peptide.
+For K, map the 15 C15 author-chain A residue addresses through the owner map
+and inspect the actual export. For N, inspect the independently constructed
+request and export against the declared information boundary. PeptideMT owns
+both exports after the receptor handoff.
+[PeptideMT K/N update](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11485)
+· [MolSysMT #655](https://git.uibcdf.org/MolI/molsysmt/issues/655).
+
 ## Execution and documentary evidence
 
 This checkpoint inspects source/contracts and publishes finite input requests.

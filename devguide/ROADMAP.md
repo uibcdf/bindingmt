@@ -24,9 +24,10 @@ The [P3 publication receipt](binding_interface_peptide_receiving.md#p3-published
 verifies the source in PeptideMT `main` against the tested tree and records the
 agreed saved reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
 accepts the finite synthetic reporting call.
-The [P1 public burial context check](binding_interface_peptide_receiving.md#agreed-public-burial-context-check)
-implements the agreed API and passed on both exact saved observations.
-Receive PeptideMT's paired export and identity adversaries in #44.
+The [first P1 export receipt](binding_interface_peptide_receiving.md#independent-receiving-of-the-first-p1-export)
+verifies PeptideMT's paired export and identity refusals against its local
+`aea4c16` tree. Verify the published tree and record the first-case and
+comparison dispositions in #44.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 qualifies the saved P1 and H profiles on the private `33b5a36` wheel.
