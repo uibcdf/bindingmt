@@ -49,8 +49,8 @@ existing TopoMT, PharmacophoreMT and PeptideMT receiving cases remain owner-led.
 
 The [shared unit policy check](checkpoints/2026-11-24_unit_policy_receiving.md)
 covers the shared Pint baseline and preservation of an active pm/fs policy
-across both import orders. The unyt ionic construction control stays with
-PyUnitWizard #85.
+across both import orders. Pint defines the 0.2.0 qualification scope. The
+optional unyt ionic construction control stays with PyUnitWizard #85.
 
 ## Footprint-to-BindingSite qualification — 2026-11-23
 

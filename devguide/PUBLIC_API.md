@@ -300,9 +300,10 @@ creates a new associated record with exact original context/site/contributor lin
 New ionic records use experimental **0.5**, with explicit ordered
 `context.analysis_names`; reading does no asset lookup. Full
 molecular analyses and hypotheses retain their owner-native persistence. Optional
-PharmacophoreMT is lazy through DepDigest and the uibcdf Conda route, not a hard
-startup dependency. Pint nm/pm receiving is finite; native unyt construction is
-pending PyUnitWizard #156, while unyt core saved reading is independently exercised.
+PharmacophoreMT is an optional dependency managed through DepDigest and the
+uibcdf Conda route. Pint is the reference for the finite native profile. The
+[quantity scope](checkpoints/2026-11-24_unit_policy_receiving.md#bindingmt-qualification-scope)
+records alternate-session tests and the provider follow-up for unyt construction.
 
 [Order/compatibility #114](archive/interface_json_object_order.md) keeps JSON
 object order irrelevant to contact/surface orientation and native analysis identity.

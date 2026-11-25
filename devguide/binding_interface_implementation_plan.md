@@ -263,7 +263,7 @@ make every later consumer profile a prerequisite for a useful data/native checkp
 | N0/N1 | First bounded native source profile implemented and received | Actual MolSysMT contacts/distances, group witnesses and independent positive/empty footprints, without PISA/TopoMT. Larger profiles and installed/public receiving remain separate. |
 | N2 | Bounded Cartesian SASA/burial source profile implemented and received | Public owner SASA composition, both side losses and mapped contributions, convergence and honest readback/refusal. |
 | T0/T1 | Finite source M2 implemented and received after maintainer reactivation | Actual saved positive/zero/failed/unknown intake, exact A/B/group footprint/persistence, authored overlap, independent core reader and adverse/context controls. No broader method/consumer/shared acceptance is inferred. |
-| H0/H1 | Bounded Pint ionic construction/replay and H-R2 annotation source-received; unyt #156 pending | Effective grouping, native construction, observation/site correspondence and native saved replay. |
+| H0/H1 | Bounded Pint ionic construction/replay and H-R2 annotation source-received. | Effective grouping, native construction, observation/site correspondence and native saved replay in the Pint scope. The unyt control is a provider follow-up. |
 | P | Input/seam and runtime pending | Actual K/N payloads, native/derived-context and comparison controls under a declared policy. |
 | A | Evidence pending | Declared acceptance scope, exact evidence, shared disposition and per-consumer follow-ups are recorded honestly. |
 
@@ -1409,9 +1409,9 @@ revisions and all four retained outcomes. The recorded finding and its live
 correspondence checks retain their separate contracts.
 
 The [shared unit policy check](checkpoints/2026-11-24_unit_policy_receiving.md)
-qualifies BindingMT and MolSysMT bootstrap in both import orders. Continue H0/H1
-with the shared Pint baseline while PyUnitWizard #85 owns the pending unyt
-elementary-charge construction control.
+qualifies BindingMT and MolSysMT bootstrap in both import orders. Use the shared
+Pint baseline for H0/H1 qualification. PyUnitWizard #85 owns the optional
+unyt elementary-charge construction follow-up outside the 0.2.0 scope.
 
 The [geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies saved ionic, contact and burial evidence for reassociation after an
@@ -1468,8 +1468,8 @@ qualifies sorted/reversed JSON and actual old 0.4 compatibility, with explicit
 new ionic record 0.5 ordering. Its 229 passes/1 strict owner xfail per policy
 cover the directly affected modules; the prior 105 unrelated result/helper cases
 are outside this selection. Complete exact P controls and record #195 disposition.
-Receive the [PyUnitWizard Forgejo follow-up](https://git.uibcdf.org/MolI/pyunitwizard/issues/85)
-to historical #156 for unyt native construction. T0/T1 now has its finite
+Track the [PyUnitWizard Forgejo follow-up](https://git.uibcdf.org/MolI/pyunitwizard/issues/85)
+to historical #156 as optional interoperability. T0/T1 now has its finite
 source receiving above; stronger/transferred profiles remain separate. Remaining H/P inputs and later application choices
 retain the owners and gates in the
 [readiness ledger](binding_interface_plan_review.md#8-sufficiency-for-the-agreed-implementation-programme).

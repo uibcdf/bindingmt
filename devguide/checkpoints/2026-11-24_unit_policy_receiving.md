@@ -46,13 +46,28 @@ reserve. The local run receipt is under
 `.molsyssuite/unit-policy-20261124/bootstrap-02/`. Packaged and hosted validation
 remain separate gates.
 
-## Next receiving step
+## BindingMT qualification scope
 
-Continue BindingSite and BindingInterface qualification with Pint as the shared
-default. The verified unyt import and distance behavior has a narrower scope
-than native ionic construction. Rerun that latter control when PyUnitWizard
-provides a supported elementary-charge fix. Receive the next exact sibling
-case through its existing BindingMT issue when the owner supplies it.
+Pint is the shared default and the reference backend for BindingMT development
+and the `0.2.0` milestone. Preserve any active application policy. Pass quantity
+construction and conversion through PyUnitWizard and use explicit units at
+numerical and saved-record boundaries. The length and time policy changes
+exercised in relevant BindingMT regressions can use the same Pint backend.
+
+This follows MolSysMT `be9aadc06`. Its [bootstrap](https://git.uibcdf.org/MolI/molsysmt/src/commit/be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44/molsysmt/_pyunitwizard.py)
+applies Pint only when a policy is absent. Its [public `get`](https://git.uibcdf.org/MolI/molsysmt/src/commit/be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44/molsysmt/basic/get.py#L554)
+delegates standardization to PyUnitWizard, and its
+[native Structures reader](https://git.uibcdf.org/MolI/molsysmt/src/commit/be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44/molsysmt/native/structures.py#L1409)
+keeps explicit nm coordinates. MolSysMT uses
+[focused backend tests](https://git.uibcdf.org/MolI/molsysmt/src/commit/be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44/tests/structure/test_get_least_squares_plane.py#L244)
+where the operation specifically promises to follow the selected quantity form.
+
+For optional backends, use PyUnitWizard's documented operation support. Add a
+focused consumer regression for a concrete interoperability issue or an explicit
+additional support claim. The native ionic unyt expected failure stays recorded
+as a provider follow-up. It is outside the `0.2.0` acceptance scope. Revisit
+that check with a supported provider revision. Resume the next exact Site or
+Interface case through its existing receiving issue.
 [PyUnitWizard #85](https://git.uibcdf.org/MolI/pyunitwizard/issues/85#issuecomment-11063)
 · [BindingSite #43](https://git.uibcdf.org/MolI/bindingmt/issues/43)
 · [BindingInterface #44](https://git.uibcdf.org/MolI/bindingmt/issues/44)

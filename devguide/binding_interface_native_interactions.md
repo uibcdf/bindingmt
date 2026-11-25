@@ -1,7 +1,8 @@
 # Native ionic observations and observed-participant pharmacophores
 
 Owner: BindingMT #112; provider handoff: PharmacophoreMT #108 at cb6af716.
-Admission: 2026-11-12, before implementation. Status: bounded Pint native source profile received; unyt construction pending PyUnitWizard #156.
+Admission: 2026-11-12, before implementation. Status: bounded Pint native source
+profile received. Unyt construction is an optional PyUnitWizard follow-up.
 
 ## Maintainer priority and finite scope
 
@@ -228,22 +229,22 @@ is not installed/public/platform, broad chemistry or the held full scientific su
 
 ## Next owner actions
 
-Continue the delivered native profile with the suite's ordinary Pint baseline.
-The [shared unit policy check](checkpoints/2026-11-24_unit_policy_receiving.md)
-qualifies bootstrap and distance conversion with an active unyt policy.
-
-Receive a supported correction through
-[PyUnitWizard Forgejo #85](https://git.uibcdf.org/MolI/pyunitwizard/issues/85#issuecomment-11063),
-which carries the isolated reproduction of historical #156. Then rerun the strict unyt
-construction control and affected policies; do not silently retain an xfail after
-owner repair. Additional chemical families require their own definition/receiving,
-not reclassification of geometric contacts. Receive the remaining exact PeptideMT
-P cases, distinguish local consumer use from provider-team adoption, and record
-finite shared disposition under MolSysSuite #195. Regional H-R1 is conditional.
+Use the suite's ordinary Pint baseline for this native profile. The
+[unit qualification scope](checkpoints/2026-11-24_unit_policy_receiving.md#bindingmt-qualification-scope)
+defines the default backend and focused alternate-session tests for 0.2.0.
+[PyUnitWizard Forgejo #85](https://git.uibcdf.org/MolI/pyunitwizard/issues/85#issuecomment-11063)
+owns the optional construction issue and carries the isolated reproduction of
+historical #156. Update the targeted expected-failure control when receiving a
+supported owner correction. Additional chemical families require their own
+definition and receiving. Receive the remaining exact PeptideMT P cases, retain
+the actual consumer adoption records, and link the finite shared disposition to
+[MolSysSuite #126](https://git.uibcdf.org/MolI/MolSysSuite/issues/126). Regional H-R1
+is conditional.
 The subsequent [H-R2 annotation profile](binding_interface_characterization_annotation.md)
 now supplies the finite before/after native contact/surface controls.
-PISA T0/T1 remains deferred optional work under the maintainer disposition;
-#111, complete H/P obligations and #30 retain separate gates. #112 stays open.
+The [saved TopoMT route](binding_interface_topomt_receiving.md) has separate
+optional source receiving. BindingSite, the remaining BindingInterface cases
+and release qualification retain their own gates.
 
 ## JSON ordering and historical compatibility — 2026-11-13
 

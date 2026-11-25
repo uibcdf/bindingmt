@@ -51,8 +51,9 @@ The next Site or Interface provider case follows its existing receiving issue.
 
 The [shared unit policy check](checkpoints/2026-11-24_unit_policy_receiving.md)
 qualifies both BindingMT and MolSysMT import orders under the shared Pint baseline
-and existing application policies. Continue Site and Interface work with Pint
-as the default. PyUnitWizard #85 tracks unyt elementary-charge construction.
+and existing application policies. Pint defines the 0.2.0 qualification scope,
+including focused non-default session-unit checks. PyUnitWizard #85 tracks the
+optional unyt elementary-charge construction follow-up.
 
 ## Footprint-to-BindingSite qualification — 2026-11-23
 
