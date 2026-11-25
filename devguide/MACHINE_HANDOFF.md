@@ -52,11 +52,11 @@ uses the corrected editable source and the isolated unyt overlay.
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 records the failure reproduction, 0.2 compatibility and 261 passing checks
 per policy. The [exact normalized #73 input](checkpoints/2026-11-24_topomt_source_frame.md#exact-normalized-input-and-preparation-preflight--2026-11-24)
-passed H5MSM readback. Continue with the mapped preparation decision in
-[MolSysMT #48](https://git.uibcdf.org/MolI/molsysmt/issues/48#issuecomment-11447).
-The [source-scope preflight](checkpoints/2026-11-24_topomt_source_frame.md#source-gaps-and-separate-prepared-source-preflight)
-records the parent-file omissions, four cut bonds and independent geometry
-candidate.
+passed H5MSM readback. The [mapped derivative receipt](checkpoints/2026-11-24_topomt_source_frame.md#receive-the-exact-mapped-2pk4-derivative--2026-11-25)
+verifies the delivered H5MSM and exact PDBQT under both unit policies. The
+staged prototype verifies the explicit owner prefix and refuses a crossed
+map. Integrate this route at the normal problem and staging boundaries in
+[#43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
 
 The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
 records the admitted #73 input, source composition and 160 passing cases per

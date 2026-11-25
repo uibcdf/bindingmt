@@ -721,10 +721,11 @@ and the remaining TopoMT and PeptideMT cases follow their own closeout steps.
 
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 qualifies use of the admitted geometry through problem construction and export.
-The [exact normalized input](checkpoints/2026-11-24_topomt_source_frame.md#exact-normalized-input-and-preparation-preflight--2026-11-24)
-has passed public H5MSM replay. A supported, mapped preparation for the
-remaining T1 check depends on the coverage recorded in
-[MolSysMT #48](https://git.uibcdf.org/MolI/molsysmt/issues/48#issuecomment-11359).
+The [mapped derivative receipt](checkpoints/2026-11-24_topomt_source_frame.md#receive-the-exact-mapped-2pk4-derivative--2026-11-25)
+confirms the owner input and exact written payload. Integrate explicit
+owner-prefix composition from original to prepared input through the normal
+problem and staging route in #43. The general reconstruction review remains
+in [MolSysMT #48](https://git.uibcdf.org/MolI/molsysmt/issues/48#issuecomment-11500).
 
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
 qualifies actual reuse of native member enclosures and declared geometry

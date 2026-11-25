@@ -48,9 +48,9 @@ The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.
 qualifies the 0.2 application's whole-frame witness at problem and export use.
 Historical 0.1 TopoMT boxes require recapture before live application.
 The [normalized T1 input](checkpoints/2026-11-24_topomt_source_frame.md#exact-normalized-input-and-preparation-preflight--2026-11-24)
-passed file replay. The prepared derivative and writer check remain under #43.
-The [source-scope preflight](checkpoints/2026-11-24_topomt_source_frame.md#source-gaps-and-separate-prepared-source-preflight)
-records the original gaps and the limits of the alternate archived profile.
+passed file replay. The [mapped derivative receipt](checkpoints/2026-11-24_topomt_source_frame.md#receive-the-exact-mapped-2pk4-derivative--2026-11-25)
+verifies the exact PDBQT and the composed staging prototype. The explicit
+prepared receptor route and production staging remain under #43.
 
 The [source-bound TopoMT Site checkpoint](checkpoints/2026-11-24_topomt_site_application.md)
 qualifies the admitted saved pocket's native enclosure, frame transport and

@@ -148,3 +148,61 @@ Both probes used BindingMT `46347a4`, MolSysMT `be9aadc06` and TopoMT
 cells peaked below 263 MiB sampled group RSS and used one logical CPU.
 Their receipts and commands are in `.molsyssuite/t1-scope-review-20261124/`.
 Hosted CI is skipped for this documentation checkpoint.
+
+## Receive the exact mapped 2PK4 derivative — 2026-11-25
+
+MolSysMT supplied a prepared protein-only derivative of the original TopoMT
+case, along with the three native carriers, direct correspondence, owner
+reports and the actual PDBQT. BindingMT verified the attached ZIP SHA-256
+`18a2855b097464821d86e3b9071c480f0f5a998081ad54256b2b0ae35a260a59`, all 16
+manifest-file hashes and the original TopoMT archive, source and bundle hashes.
+[BindingMT #43 delivery](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11497)
+· [MolSysMT method and scope](https://git.uibcdf.org/MolI/molsysmt/issues/48#issuecomment-11500).
+
+All three native derivatives retained the exact identities and positions of
+630 directly mapped original atoms. The stages left 638 atoms after the
+heavy repair, 1,218 in the assigned preparation input and 799 in the reduced
+receptor. The ordered 84 fixed members map directly to distinct written rows.
+The existing BindingMT writer regenerated **byte-identical** PDBQT from the
+assigned H5MSM in both `nm/ps` and `pm/fs`, SHA-256
+`2da90e1c0fd16a9023096b57a4c281272cc8b98291213172c65acdd10de90b50`.
+The MolSysMT reader recovered all 84 positions to the expected three-decimal
+angstrom precision. The nearest box face was approximately 1 Å away.
+
+The four independent checks at BindingMT `ad6a353`, TopoMT `04e71ad`, MolSysMT
+`be9aadc06` and PyUnitWizard `d9f7b23` passed under `pytest --receptor=llm`.
+The local MolSysMT extension was
+`baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce`.
+Both runs reproduced the current staging refusal. The validator requires the
+actual preparation report to start on the original 745-atom normalized
+axis. The actual 799-atom prepared receptor instead starts its final native
+projection on the 1,218-atom assigned input. This is a missing BindingMT
+admission route for the verified report sequence.
+
+### Staged prototype and remaining integration
+
+A disposable BindingMT source export tried an explicit owner map from the
+original normalized axis to the assigned preparation input. For the admitted
+source-bound TopoMT 0.2 recipe, the staging validator composed that map with
+the actual final preparation projection and actual writer report through
+MolSysMT. The source-frame witness, direct member correspondence, actual
+payload digest and written containment checks ran through normal staging.
+Both policies accepted the delivered bytes. Both refused a structurally
+consistent map that swapped two fixed members and contradicted their
+full-precision geometry. The corrected prototype passed four tests. The
+initial attempt stopped at the import-origin assertion because the editable
+package was used. Explicitly importing from the temporary export resolved it.
+
+Production integration needs an explicit live prepared receptor and its owner
+prefix map alongside the original DockingProblem source. Keep the original
+source for box and state replay. At use, validate the map endpoints and
+retained identities, compose the actual preparation and writer reports,
+and check the exact payload. The normal entry point and historical receipt
+need to preserve the distinction between the source and prepared input.
+The prototype did not change production source. T1 remains open in
+[BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
+
+The bounded serial cells peaked below 342 MiB sampled group RSS. The files,
+commands, failed attempt, corrected prototype and receipts are under
+`.molsyssuite/t1-prepared-receiving-20261125/`. No preparation modeling or
+docking engine ran during the receiving cells. Hosted CI is deferred.
