@@ -16,6 +16,9 @@ recorded revisit conditions.
 The [P3 independent call check](binding_interface_peptide_receiving.md#p3-public-call-checked-on-both-saved-calculations)
 covers both saved results against the actual local PeptideMT implementation.
 Joint closeout follows the published code and reference identity.
+The [P1 preflight](binding_interface_peptide_receiving.md#p1-context-preflight-with-a-mapped-derivative)
+checks the separate original and derivative observation contexts before
+receiving the exact PeptideMT case.
 
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
 covers cross-policy problem reconstruction and box export for both native

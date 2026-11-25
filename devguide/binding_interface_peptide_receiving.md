@@ -284,6 +284,36 @@ Joint disposition needs the published source matching the tested implementation
 and the agreed saved reference identity. [PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11449)
 · [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44).
 
+## P1 context preflight with a mapped derivative
+
+BindingMT exercised part of the P1 availability contract on the existing
+authored four-ion input. The original public characterization had one
+retained observation and one explicitly evaluated-empty analysis, both with
+frame 0 covered. The public owner atom permutation returned the new-to-old
+map `[3, 0, 2, 1]` and preserved that coverage. A MolSysMT coordinate edit
+on the derived copy changed only local/source atom 2 and cleared frame 0
+coverage for both named analyses on the derivative. The original retained
+its coordinates and coverage.
+
+The derived H5MSM preserved the cleared coverage after write/read under
+`nm/ps` to `pm/fs`. Both attempts to publicly characterize the derivative
+from those unevaluated analyses refused current use. The original saved
+BindingInterface still returned its original record, including the genuine
+evaluated-empty observation. The detector was blocked throughout. All
+original and result hashes held.
+
+The focused `pytest --receptor=llm` control passed at BindingMT `c06e709`,
+MolSysMT `be9aadc06` and PyUnitWizard `d9f7b23`. The one-CPU cell peaked
+below 176 MiB sampled group RSS. The source SHA-256 is
+`75ed110abb15515ed33806cdd03d9958eb231b3fbe2427dec0ffbc70aa287d1b`.
+The original saved Interface and derived H5MSM hashes, map and exact test
+are in `.molsyssuite/p1-context-preflight-20261124/p1-context/`.
+The authored preflight covers preservation and refusal for a coordinate
+edit. The PeptideMT original/derived case, generated/removed lineage,
+confidence provenance, its separately scoped reference and public export
+still require the owner's admitted inputs. [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44)
+· [PeptideMT disposition](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11175).
+
 ## What is agreed and what is available
 
 The [accepted work order](binding_interface_implementation_plan.md#13-p-consumer-information-nativederived-context-and-comparisons)
@@ -307,7 +337,7 @@ prediction/preparation/docking campaign. Small synthetic or saved examples suffi
 
 | Case | Owner-supported inputs and independent expectations | BindingMT checks when supplied | Present state |
 | --- | --- | --- | --- |
-| P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | Awaiting PeptideMT #60. |
+| P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | The synthetic moved-atom preflight passed. Awaiting the actual PeptideMT pair and export. |
 | P2: sequence/source/local | Nonidentity extraction/capping/permutation; actual MolSysMT maps; sequence-relative positions, original chain/residue addresses and local groups; chemical roles independent of generation history. | Map alignment survives reorder/save/read. Terminal groups have null sequence and source-residue fields. Generated core H has a null source-atom field and a core group with sequence and source residue. | Jointly accepted for the three verified synthetic pairs in development source. [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11418). |
 | P3: complete-system views | Full admitted participants/chemistry/occluders, explicit core/terminal atom/group subsets, independent additive sums where valid, coverage/denominator and partition/overlap policy. | Views preserve the fixed full calculation and its original contributors, with no silent population change/recalculation. Covalent caps remain in their participant. No automatic cap penalty/exclusion or affinity claim. | The local implementation passed against two real saved results. Published source and a joint reference decision remain pending. |
 | K/N information boundary | Actual separate permitted-site and no-supplied-localization requests plus public exported/submitted population, held-out reference and independent expectations. | N inherits no localization from reference, K, prior poses/contacts/crops/restraints or viewer state. Preserve requested/exported/executed facts separately. | Offered specification; no fake request/export is treated as execution. |

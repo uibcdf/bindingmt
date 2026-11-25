@@ -30,6 +30,9 @@ records the verified Python consumer under #43. For #44 resume with the
 [P3 implementation receipt](binding_interface_peptide_receiving.md#p3-public-call-checked-on-both-saved-calculations).
 The local source passed for both saved results. Verify the published
 source and record the joint decision with the exact reference digest.
+The [P1 preflight](binding_interface_peptide_receiving.md#p1-context-preflight-with-a-mapped-derivative)
+provides a verified saved-record and moved-atom control for the eventual
+PeptideMT input.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 records the new fingerprint convention, historical compatibility and the
