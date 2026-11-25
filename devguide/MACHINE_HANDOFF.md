@@ -27,10 +27,9 @@ records the published producer commit and three verified pairs. Resume the
 remaining PeptideMT Interface work under #44 when its prerequisites arrive.
 The [joint H decision](binding_site_pharmacophore_association.md#joint-case-h-acceptance-and-python-consumer-adoption)
 records the verified Python consumer under #43. For #44 resume with the
-[P3 input and public call proposal](binding_interface_peptide_receiving.md#p3-first-shared-input-and-public-call-proposal)
-published in [PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11442).
-Follow the call and second-participant review alongside the chemically
-explicit reference request to MolSysMT.
+[P3 candidate reference](binding_interface_peptide_receiving.md#p3-agreed-call-and-candidate-reference).
+The pair and call are agreed. The saved calculation has independent expected
+outputs for receiving the public consumer implementation.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 records the new fingerprint convention, historical compatibility and the

@@ -189,8 +189,8 @@ unusable calculation. Read the original result with molecular calculation
 blocked. The first view uses the existing union-of-participants environment.
 BindingMT posted the signature and proposed payload in
 [PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11442).
-The review asks PeptideMT to confirm the call and fields and identify a
-synthetic second participant. The local publication receipt is at
+The request covered the call, fields and a synthetic second participant.
+The local publication receipt is at
 `.molsyssuite/p3-proposal-publication-20261124/receipt.json`.
 
 MolSysMT source `be9aadc06` was used to inspect three candidates through the
@@ -210,6 +210,47 @@ below 190 MiB sampled group RSS. Their receipts are in
 original/derived pair and observed availability boundary. PeptideMT retains
 C15 for BindingSite's supplied case and constructs the absent case
 independently when the two actual exports are available.
+
+## P3 agreed call and candidate reference
+
+[PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11449)
+accepted the call and reporting semantics and supplied the exact 44-atom
+capped pair. BindingMT matched H5MSM SHA-256
+`588f1b73c9a7b9cb042bf5a51066edafca3dd78d7c5ce1b2ddd1b2f99015b1f0`
+and the owner selections. The frame contains one chemical state and 42
+stored bonds with complete connectivity and no covalent links crossing the
+participant boundary. Each side retains 12 explicit H, formal charges zero
+and its declared alpha-carbon `S` stereochemistry. The first side's ACE, ALA
+and NME contain six, ten and six atoms respectively.
+
+BindingMT generated a candidate reference with public
+`calculate_interface_burial`, frame 0 and state 0, the element-vdW profile,
+probe radius `0.14 nm`, 960 sphere points and `as_supplied` H. The
+`peptide` and `partner` axes are 0–21 and 22–43, inclusive. The calculation
+used the two sides and their union (22, 22 and 44 atoms). An independent
+reduction read the saved result under `pm/fs` after writing under
+`nm/ps`. SASA and extraction were blocked during readback. The selections
+cover the peptide side exactly and reproduce the full signed side loss.
+
+| Selection | Local atom indices | Coverage | Loss in nm² |
+| --- | --- | --- | --- |
+| Core | 6–15 | 10/22 | 0.17801370077653222 |
+| Terminal | 0–5 and 16–21 | 12/22 | 0.22837282887498464 |
+| Full peptide side and denominator | 0–21 | 22/22 | 0.40638652965151684 |
+
+The saved candidate JSON hash is
+`7db41d135a09cc1cecc8b3d66da1d303707de0d089634dd6b5a6d5aee1f60391`.
+It is retained with `reference-receipt.json` under
+`.molsyssuite/p3-reference-receiving-20261124/reference-02/`.
+The focused `pytest --receptor=llm` control passed at BindingMT `e0a761d`,
+MolSysMT `be9aadc06` and PyUnitWizard `d9f7b23`. It ran on one logical CPU
+and peaked below 187 MiB RSS. The carrier and owner manifest hashes remained
+unchanged. Hosted CI is deferred for this local checkpoint.
+
+The settings and this saved output are proposed as the joint reference.
+PeptideMT supplies the actual public reporting call. Close P3 after checking
+its outputs against this independent reduction and exercising the agreed
+refusals and zero-denominator behavior. [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44).
 
 ## What is agreed and what is available
 
@@ -236,7 +277,7 @@ prediction/preparation/docking campaign. Small synthetic or saved examples suffi
 | --- | --- | --- | --- |
 | P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | Awaiting PeptideMT #60. |
 | P2: sequence/source/local | Nonidentity extraction/capping/permutation; actual MolSysMT maps; sequence-relative positions, original chain/residue addresses and local groups; chemical roles independent of generation history. | Map alignment survives reorder/save/read. Terminal groups have null sequence and source-residue fields. Generated core H has a null source-atom field and a core group with sequence and source residue. | Jointly accepted for the three verified synthetic pairs in development source. [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11418). |
-| P3: complete-system views | Full admitted participants/chemistry/occluders, explicit core/terminal atom/group subsets, independent additive sums where valid, coverage/denominator and partition/overlap policy. | Views preserve the fixed full calculation and its original contributors, with no silent population change/recalculation. Covalent caps remain in their participant. No automatic cap penalty/exclusion or affinity claim. | Reporting from saved native contributions passed the synthetic preflight. Exact consumer view admission remains pending. |
+| P3: complete-system views | Full admitted participants/chemistry/occluders, explicit core/terminal atom/group subsets, independent additive sums where valid, coverage/denominator and partition/overlap policy. | Views preserve the fixed full calculation and its original contributors, with no silent population change/recalculation. Covalent caps remain in their participant. No automatic cap penalty/exclusion or affinity claim. | PeptideMT agreed the call and supplied the pair. BindingMT saved a candidate reference and calculated independent expectations. The actual public consumer view remains pending. |
 | K/N information boundary | Actual separate permitted-site and no-supplied-localization requests plus public exported/submitted population, held-out reference and independent expectations. | N inherits no localization from reference, K, prior poses/contacts/crops/restraints or viewer state. Preserve requested/exported/executed facts separately. | Offered specification; no fake request/export is treated as execution. |
 | Comparison | Two poses of one pair with observable, criterion, frame, coverage/normalization; changed-criterion/coverage/partner adversary and meaningful/unsupported outcome. | Admit the particular comparison; unavailable is not zero. Structural descriptors, model confidence and affinity retain separate meanings. | Pending actual consumer seam/policy; no universal ranking policy added. |
 
