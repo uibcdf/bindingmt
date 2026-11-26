@@ -1,0 +1,244 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/bindingmt/issues/8",
+  "plan_sha256": "992dd096cf1db23a0cb45b0b53b5ba9c9190d9e63d36c3fa81795a20911ecb92",
+  "bindingmt": "2e6d5702a096e3fd978a618131cd304f975a821b",
+  "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+  "pyunitwizard": "d9f7b23e834a8aa07a8443502126753ee3882c1f",
+  "molsysmt_extension_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+  "unit_policy": [
+    "nm",
+    "ps"
+  ],
+  "connectivity_policy": "require_same_graph",
+  "cases": [
+    {
+      "role": "1HSG-chain-0",
+      "checked_groups": 99,
+      "matched_atoms": 758,
+      "generated_output_atom_index": 757,
+      "template_sha256": "02314714521b01a6bd27bf9ee664d9c383519cdaa18ef0090f075777686a843d",
+      "group_declaration_sha256": "69baa9e62eac4164e29a4d47e962a2dc054e742b942af2f9712095b7108a5593",
+      "correspondence_sha256": "637251fec4b096fcc1cef6d340f6f36ea216ec482a64278497427aff474bfff6",
+      "assessment_sha256": "0fbf5fa9045d4d89d8d806c8ff7774f43ec28e43d75de489235d7f48e311c19e",
+      "status": "compatible",
+      "reason_counts": {},
+      "coverage": {
+        "atom_map": "exhaustive_bijection",
+        "scope": "selected_component",
+        "boundary": "no_stored_external_relationships",
+        "graph": "same_stored_relationships",
+        "hydrogen_policy": "stored_counts",
+        "explicit_hydrogen_atom_indices": [],
+        "completeness_justification": "exhaustive_mapping_to_declared_complete_template",
+        "external_source_bond_indices": []
+      },
+      "unassessed_checks": [
+        "template_authenticity",
+        "valence",
+        "environmental_protonation",
+        "stereogenicity",
+        "conformer_quality",
+        "force_field_coverage",
+        "docking_readiness"
+      ],
+      "n_issues": 0
+    },
+    {
+      "role": "1HSG-chain-1",
+      "checked_groups": 99,
+      "matched_atoms": 758,
+      "generated_output_atom_index": 1515,
+      "template_sha256": "14ee28ce3e20195e7f6975f244fed368e14a4033c66e7d7becdc283dd4b775b5",
+      "group_declaration_sha256": "efaa1766c48134bc501d64f815e2276ab96b473f59a391a998cd2d003cf9e866",
+      "correspondence_sha256": "0fa907c4cd5ae304566506e78121d877c43d7502515c4f573888e61cb81174be",
+      "assessment_sha256": "0def7c1942db4ad4da43e33d135cf88ac32b67f723ac4838ea405d70e85d0861",
+      "status": "compatible",
+      "reason_counts": {},
+      "coverage": {
+        "atom_map": "exhaustive_bijection",
+        "scope": "selected_component",
+        "boundary": "no_stored_external_relationships",
+        "graph": "same_stored_relationships",
+        "hydrogen_policy": "stored_counts",
+        "explicit_hydrogen_atom_indices": [],
+        "completeness_justification": "exhaustive_mapping_to_declared_complete_template",
+        "external_source_bond_indices": []
+      },
+      "unassessed_checks": [
+        "template_authenticity",
+        "valence",
+        "environmental_protonation",
+        "stereogenicity",
+        "conformer_quality",
+        "force_field_coverage",
+        "docking_readiness"
+      ],
+      "n_issues": 0
+    },
+    {
+      "role": "1STP-chain-0",
+      "checked_groups": 121,
+      "matched_atoms": 902,
+      "generated_output_atom_index": 901,
+      "template_sha256": "8ba4dc5846ea52f35d22e575a358611e1cb7f59d2777a23d734af180dc8915ec",
+      "group_declaration_sha256": "8b5743e63eb95337067c946bb3bac56aecf80660f26c6dccf4e9c7d834becca2",
+      "correspondence_sha256": "721d2a1569b4c2b64b4b8005b96cffc3869aa621dd2f546a698d5643f1efeee1",
+      "assessment_sha256": "de8e3d58441003047b63491ccc422634361a91970713fbea11f2803f747292c0",
+      "status": "compatible",
+      "reason_counts": {},
+      "coverage": {
+        "atom_map": "exhaustive_bijection",
+        "scope": "selected_component",
+        "boundary": "no_stored_external_relationships",
+        "graph": "same_stored_relationships",
+        "hydrogen_policy": "stored_counts",
+        "explicit_hydrogen_atom_indices": [],
+        "completeness_justification": "exhaustive_mapping_to_declared_complete_template",
+        "external_source_bond_indices": []
+      },
+      "unassessed_checks": [
+        "template_authenticity",
+        "valence",
+        "environmental_protonation",
+        "stereogenicity",
+        "conformer_quality",
+        "force_field_coverage",
+        "docking_readiness"
+      ],
+      "n_issues": 0
+    },
+    {
+      "role": "1STP-chain-2",
+      "checked_groups": 121,
+      "matched_atoms": 902,
+      "generated_output_atom_index": 1803,
+      "template_sha256": "8ba4dc5846ea52f35d22e575a358611e1cb7f59d2777a23d734af180dc8915ec",
+      "group_declaration_sha256": "435e9d7359b4ce9741695aa76bb49d644f8b69a81988d90d9970694af6998e65",
+      "correspondence_sha256": "57fce7470bbb64eb0ef7946d2a51346cc09d8c0768f62b48563c131633036584",
+      "assessment_sha256": "9797776b377959b69e5746ebddc63a85c1e9ae18c0535dc458f6372e9a35c6a3",
+      "status": "compatible",
+      "reason_counts": {},
+      "coverage": {
+        "atom_map": "exhaustive_bijection",
+        "scope": "selected_component",
+        "boundary": "no_stored_external_relationships",
+        "graph": "same_stored_relationships",
+        "hydrogen_policy": "stored_counts",
+        "explicit_hydrogen_atom_indices": [],
+        "completeness_justification": "exhaustive_mapping_to_declared_complete_template",
+        "external_source_bond_indices": []
+      },
+      "unassessed_checks": [
+        "template_authenticity",
+        "valence",
+        "environmental_protonation",
+        "stereogenicity",
+        "conformer_quality",
+        "force_field_coverage",
+        "docking_readiness"
+      ],
+      "n_issues": 0
+    },
+    {
+      "role": "1STP-chain-4",
+      "checked_groups": 121,
+      "matched_atoms": 902,
+      "generated_output_atom_index": 2705,
+      "template_sha256": "8ba4dc5846ea52f35d22e575a358611e1cb7f59d2777a23d734af180dc8915ec",
+      "group_declaration_sha256": "0291458e301bd7a94deb0b0af438877d350f6800b4976abcaa40979a05ee1969",
+      "correspondence_sha256": "237df5fe21770a30a801aa010f0681efa3a89fc0aade5a14a78ef471af999f66",
+      "assessment_sha256": "e9a6fe6950b92702c022c3901bab8f776a5229ac35e5141e3cb1599c0309966a",
+      "status": "compatible",
+      "reason_counts": {},
+      "coverage": {
+        "atom_map": "exhaustive_bijection",
+        "scope": "selected_component",
+        "boundary": "no_stored_external_relationships",
+        "graph": "same_stored_relationships",
+        "hydrogen_policy": "stored_counts",
+        "explicit_hydrogen_atom_indices": [],
+        "completeness_justification": "exhaustive_mapping_to_declared_complete_template",
+        "external_source_bond_indices": []
+      },
+      "unassessed_checks": [
+        "template_authenticity",
+        "valence",
+        "environmental_protonation",
+        "stereogenicity",
+        "conformer_quality",
+        "force_field_coverage",
+        "docking_readiness"
+      ],
+      "n_issues": 0
+    },
+    {
+      "role": "1STP-chain-6",
+      "checked_groups": 121,
+      "matched_atoms": 902,
+      "generated_output_atom_index": 3607,
+      "template_sha256": "8ba4dc5846ea52f35d22e575a358611e1cb7f59d2777a23d734af180dc8915ec",
+      "group_declaration_sha256": "69600aa0e7f8962bf9251252c7ef1fa2e9dbb1055137527aab7ede025632775b",
+      "correspondence_sha256": "d8f0e94618da7c4cf4ef4f8e4716f2123882d1776308998869439354af378c98",
+      "assessment_sha256": "e80ccdfbdaef3be44fa2443acdd731a4e71b0d064c62a068239be6b29ee073f0",
+      "status": "compatible",
+      "reason_counts": {},
+      "coverage": {
+        "atom_map": "exhaustive_bijection",
+        "scope": "selected_component",
+        "boundary": "no_stored_external_relationships",
+        "graph": "same_stored_relationships",
+        "hydrogen_policy": "stored_counts",
+        "explicit_hydrogen_atom_indices": [],
+        "completeness_justification": "exhaustive_mapping_to_declared_complete_template",
+        "external_source_bond_indices": []
+      },
+      "unassessed_checks": [
+        "template_authenticity",
+        "valence",
+        "environmental_protonation",
+        "stereogenicity",
+        "conformer_quality",
+        "force_field_coverage",
+        "docking_readiness"
+      ],
+      "n_issues": 0
+    }
+  ],
+  "output_coverage": [
+    {
+      "entry": "1HSG",
+      "native_artifact_sha256": "b2b134b17e919393e2cba3f93c9bdf0d4bd205cd67c113b5924eaf259850514c",
+      "covered_atoms": 1516,
+      "covered_generated_atoms": 2
+    },
+    {
+      "entry": "1STP",
+      "native_artifact_sha256": "298787e66b275ad583bf734f444a36ef2bce3108dc529a315708c43bc0268240",
+      "covered_atoms": 3608,
+      "covered_generated_atoms": 4
+    }
+  ],
+  "cells": [
+    {
+      "directory": "panel-chain-assessment-1hsg-a-01",
+      "receipt_sha256": "43be8391558662410f6d1d415518827c3a955826220ac1da0dd03988889cd3aa",
+      "wall_seconds": 5.2180887318681926,
+      "peak_group_rss_bytes": 202346496
+    },
+    {
+      "directory": "panel-chain-assessment-1hsg-b-01",
+      "receipt_sha256": "74c71af7f904a3a66d5d89fb402c6e9b172e6aa79727ed5ad31ec037e45f1be9",
+      "wall_seconds": 5.542474541114643,
+      "peak_group_rss_bytes": 202477568
+    },
+    {
+      "directory": "panel-chain-assessment-1stp-01",
+      "receipt_sha256": "b77d8c725283d904ee30ef26f477be980e94d4fef2dc0fc92e3d0e7c9d250f4e",
+      "wall_seconds": 17.422478592954576,
+      "peak_group_rss_bytes": 235065344
+    }
+  ],
+  "templates_applied": 0,
+  "new_reconstructions": 0,
+  "searches": 0
+}

@@ -9,11 +9,12 @@ The lightweight tag points to `7f870bf`. The complete suite and installed
 verification are [deferred validation](releases/0.2.0_candidate.md#deferred-validation).
 Preserve the `3b9f2a0` wheel and receipt as the preliminary baseline.
 
-Resume [panel admission](ROADMAP.md#current-operational-plan) at read-only
-per-chain assessment. The
-[terminal completion checkpoint](validation/panel_terminal_completion_2026-11-25.md)
-records six generated oxygens, exact maps and local artifacts available for
-replay. [MolSysMT #667](https://git.uibcdf.org/MolI/molsysmt/issues/667) owns
+The maintainer paused [panel admission](ROADMAP.md#current-operational-plan)
+before template application. The
+[per-chain assessment](validation/panel_chain_assessment_2026-11-25.md)
+records six compatible templates, exhaustive maps and the exact H5MSM inputs.
+On resumption, verify application on fresh copies.
+[MolSysMT #667](https://git.uibcdf.org/MolI/molsysmt/issues/667) owns
 the earlier occupancy loss. The
 [binding request quickstart](../QUICKSTART.md#export-a-binding-request) has
 [executed source evidence](binding_site_owner_receiving.md#public-request-quickstart).

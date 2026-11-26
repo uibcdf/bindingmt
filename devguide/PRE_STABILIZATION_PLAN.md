@@ -5,9 +5,9 @@ initial receiving for BindingSite and BindingInterface at `7f870bf` in
 private Forgejo. Deferred validation and the Core-plus-Extended objective
 retain their respective evidence.
 
-The [operational roadmap](ROADMAP.md#current-operational-plan) resumes the
-original panel at per-chain assessment after its
-[bounded terminal completion](validation/panel_terminal_completion_2026-11-25.md). The
+The [operational roadmap](ROADMAP.md#current-operational-plan) records the
+pause after [read-only per-chain template assessment](validation/panel_chain_assessment_2026-11-25.md)
+on the original scientific panel. The
 [binding request quickstart receipt](binding_site_owner_receiving.md#public-request-quickstart)
 records the source example under both Pint policies.
 
@@ -1845,13 +1845,15 @@ implemented API or record-only test is not acceptance of a scientific workflow.
    `2325038e8` receiving supersedes that one-carrier hold. Actual browser/comm/
    canvas stays under the maintainer's #52/#60 scheduling decision. Do not start
    a server/kernel/browser or re-evaluate the four unmeasured poses implicitly.
-5. Advance the original scientific panel in
+5. On resumption, advance the original scientific panel in
    [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8). Use the
    received six-chain/ligand references and
    [MolSysMT #558 map/history evidence](validation/panel_terminal_receiving_2026-11-11.md).
    Carry the [recorded environment disposition](validation/scientific_panel_environment_disposition_2026-11-25.md)
    and the [completed terminal maps](validation/panel_terminal_completion_2026-11-25.md)
-   into the read-only per-chain assessment. [MolSysMT #667](https://git.uibcdf.org/MolI/molsysmt/issues/667)
+   into template application on fresh copies, using the completed
+   [read-only chain assessments](validation/panel_chain_assessment_2026-11-25.md).
+   [MolSysMT #667](https://git.uibcdf.org/MolI/molsysmt/issues/667)
    owns the occupancy loss before terminal completion.
    Keep the original panel and its
    positive/adverse controls. General restoration and partial-input limits

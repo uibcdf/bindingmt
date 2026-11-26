@@ -428,7 +428,7 @@ The roadmap defines direction and gates, not dates.
 
 ## Current operational plan
 
-Resume panel admission in [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8).
+Panel admission is tracked in [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8).
 The original [receptor and ligand reference receiving](validation/panel_references_editable_2026-11-08.md)
 and [terminal map/history receiving](validation/panel_terminal_receiving_2026-11-11.md)
 are complete for their development compositions. The
@@ -437,10 +437,12 @@ records a protein-only preflight for both cases, exact group roles and the
 verified extraction correspondence. The [template preflight](validation/panel_template_assessment_2026-11-25.md)
 records both compatible ligand assessments and one missing terminal oxygen
 per protein chain. The [terminal completion checkpoint](validation/panel_terminal_completion_2026-11-25.md)
-records the six generated oxygens and reusable maps. Resume with read-only
-per-chain template assessment. [MolSysMT #667](https://git.uibcdf.org/MolI/molsysmt/issues/667)
-owns the earlier assembly occupancy loss. No panel case has been admitted
-for a search.
+records the six generated oxygens and reusable maps. The
+[per-chain assessment](validation/panel_chain_assessment_2026-11-25.md)
+finds all six templates compatible with the stored graphs and records full
+atom coverage. The maintainer paused before applying templates. On resumption,
+verify template application on fresh copies. [MolSysMT #667](https://git.uibcdf.org/MolI/molsysmt/issues/667)
+owns the earlier assembly occupancy loss. Search admission is pending.
 
 The [copyable native workflow](../examples/site_interface/README.md) and
 the [request quickstart](../QUICKSTART.md#export-a-binding-request) cover the

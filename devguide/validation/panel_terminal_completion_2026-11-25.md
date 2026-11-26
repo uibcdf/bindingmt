@@ -60,8 +60,7 @@ two exact native files sit under
 independent reader and minimal reproduction sit under `panel-terminal-reader-01/`
 and `panel-occupancy-minimal-01/` in the same parent.
 
-Use the stored maps and exact native files for a separate per-chain
-read-only template assessment. Verify the original residue scopes, the
-generated terminal atoms and the exhaustive atom correspondence before calling
-the public assessor. Preserve each conflict or unassessed result.
+The [per-chain template assessment](panel_chain_assessment_2026-11-25.md)
+uses these maps and native files. It records the verified residue scopes,
+generated terminal atoms and exhaustive atom correspondence for all six chains.
 Recheck the assembly occupancy route when MolSysMT supplies a correction.
