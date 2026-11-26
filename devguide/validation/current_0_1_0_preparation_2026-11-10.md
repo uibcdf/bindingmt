@@ -11,7 +11,7 @@ tag/package/GitHub Release.
 
 ## Delivered source and user route
 
-The [quickstart](../../QUICKSTART.md) uses caller-supplied prepared PDBQT files,
+The [quickstart at this checkpoint](../../tests/data/guides/quickstart_0_1_0_20261110.md) uses caller-supplied prepared PDBQT files,
 an explicit physical box and original short CPU 1/seed 123 protocol, then saves,
 restores and audits the result through public APIs. Existing output is refused
 before engine execution and exclusive creation preserves a concurrent file.

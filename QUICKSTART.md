@@ -6,52 +6,56 @@ It needs no prepared docking inputs or docking engine and demonstrates the
 current experimental source APIs. To exchange a receptor and peptide sequence,
 go to [Export a binding request](#export-a-binding-request).
 
-## Dock with prepared inputs
+## Dock from MolSys or H5MSM
 
-This source milestone supports a declared small-molecule state, a rigid receptor
-and an explicit physical search box. Start with prepared PDBQT inputs. For raw
-molecular inputs, first follow the [explicit preparation walkthrough](devguide/validation/installed_3ptb_preparation.md)
-and retain its state, hydrogen, charge, typing and torsion choices. Supplied
-PDBQT retains its own torsion tree and has an unassessed chemistry declaration.
+Start with a rigid receptor and a small-molecule ligand, each in a single
+structure with a chosen chemical state and explicit hydrogens. Use two H5MSM
+files or the equivalent `molsysmt.MolSys` objects already in memory. For PDB
+or other unprepared inputs, follow the
+[molecular preparation walkthrough](devguide/validation/installed_3ptb_preparation.md)
+to declare the state and place hydrogens before this step.
 
 For installation use the [current source composition and receiving route](devguide/releases/0.1.0_source_install.md).
 The source dossier links the exact candidate, qualification and availability;
 a public Conda package is a separate milestone. The [development guide](devguide/DEVELOPMENT.md) describes
-the editable group-of-repositories route.
+the editable group-of-repositories route. Install the optional Vina Python
+bindings in the environment that will run the docking cells.
 
-Put `receptor.pdbqt` and `ligand.pdbqt` in your working directory. The example
-uses a small 10 angstrom box around the origin and a short execution for checking
-the workflow; choose the box and search effort for your actual case. The state
-identifiers below are caller declarations for the prepared inputs. Use identifiers
-from your own preparation records. One engine CPU is explicit; resource
-allocation remains the execution environment's responsibility.
+Put `receptor.h5msm` and `ligand.h5msm` in your working directory. This
+short redocking example uses the ligand in its observed bound position to
+define the box in the receptor frame. It declares Gasteiger–Marsili charges,
+AutoDock4 typing, a rigid ligand and one Vina worker. Change the state IDs
+and settings to match your molecular inputs and scientific question.
 
 ```python
 import json
 from pathlib import Path
 
 import bindingmt as bmt
-import pyunitwizard as puw
+import molsysmt as msm
 
 output = Path('result.json')
 if output.exists() or output.is_symlink():
     raise FileExistsError(f'Choose a new result filename: {output}')
 
+receptor = msm.h5msm.read('receptor.h5msm')
+ligand = msm.h5msm.read('ligand.h5msm')
+box = bmt.BoxRegion.from_selection(ligand, padding='4 angstrom')
+preparation = dict(
+    charge_options={'method': 'gasteiger_marsili'},
+    typing_options={'typing_scheme': 'autodock4', 'method': 'chemical_environment'},
+)
+prepared_receptor = bmt.prepare_receptor(
+    receptor, selection='all', state_id='receptor-state-01', **preparation
+)
+prepared_ligand = bmt.prepare_ligand(
+    ligand, selection='all', state_id='ligand-state-01',
+    active_torsion_bonds=[], **preparation
+)
 problem = bmt.DockingProblem(
-    receptor='receptor.pdbqt',
-    partner='ligand.pdbqt',
-    search_domain=bmt.BoxRegion(
-        center=puw.quantity([0, 0, 0], 'angstrom'),
-        size=puw.quantity([10, 10, 10], 'angstrom'),
-    ),
-    metadata={
-        'receptor_state_id': 'receptor-state-01',
-        'partner_state_id': 'ligand-state-01',
-    },
+    receptor=prepared_receptor, partner=prepared_ligand, search_domain=box
 )
-protocol = bmt.VinaProtocol(
-    cpu=1, seed=123, exhaustiveness=1, n_poses=2, capture_backend_inputs=True
-)
+protocol = bmt.VinaProtocol(cpu=1, seed=123, exhaustiveness=1, n_poses=2)
 result = bmt.dock(problem, protocol)
 for pose in result.poses:
     print(pose.rank, pose.scores)
@@ -65,15 +69,51 @@ assert restored.to_dict() == restored_record
 print('Audit:', bmt.audit_result(restored_record)['status'])
 ```
 
-`dock` performs the calculation. Saving, restoring and auditing these mappings
-do not rerun it. An existing output is refused before execution, and exclusive
-output mode also preserves a file created concurrently.
-Compare a restored result with the mapping read from JSON: JSON represents
-Python tuples, including native engine weights, as lists.
-An internally consistent audit checks the recorded information; scoring-model
-accuracy, chemical suitability and producer authenticity have separate evidence.
-Vina scores retain their method and conventional energy units, rather than an
-experimental binding-affinity interpretation.
+`dock` handles PDBQT interchange with Vina internally. Keep the original
+H5MSM files for the molecular states and `result.json` for the poses, scores
+and run provenance. The saved result can be read and audited without running
+Vina again. The audit reports `incomplete` when the submitted input bytes
+are absent. For byte-level engine audit, set `capture_backend_inputs=True`
+on `VinaProtocol` to retain the submitted PDBQT in the result.
+
+To export the first ranked pose as a molecular system, use its matching
+prepared ligand from the same run and choose a new H5MSM filename. The pose
+contains the atoms retained by the engine, so keep the original ligand H5MSM
+for the full input state. In a later session, read that ligand and repeat the
+same preparation recipe to supply the matching molecular system.
+
+```python
+if restored.top_pose is not None:
+    pose_system = restored.top_pose.to_molecular_system(prepared_ligand)
+    msm.h5msm.write(pose_system, 'pose-1.h5msm', format_version='1.0')
+```
+
+### Use existing Vina PDBQT inputs
+
+If your receptor and ligand were already prepared for Vina, keep the imports
+and result-file guard above. Replace the H5MSM reads, preparation and problem
+declaration with the block below, then resume at `VinaProtocol`. Set the box
+center and size for your receptor frame and use state IDs from your preparation
+records. This route uses the torsion tree in the supplied ligand. Its chemistry
+remains unassessed and native pose export requires a matching molecular source
+with a verified atom map.
+
+```python
+import pyunitwizard as puw
+
+problem = bmt.DockingProblem(
+    receptor='receptor.pdbqt',
+    partner='ligand.pdbqt',
+    search_domain=bmt.BoxRegion(
+        center=puw.quantity([0, 0, 0], 'angstrom'),
+        size=puw.quantity([10, 10, 10], 'angstrom'),
+    ),
+    metadata={
+        'receptor_state_id': 'receptor-state-01',
+        'partner_state_id': 'ligand-state-01',
+    },
+)
+```
 
 Continue with [named rescoring](devguide/validation/same_state_rescoring_workflow.md),
 [serial collections](devguide/validation/e2_native_collection_2026-11-07.md#short-reviewed-public-route)

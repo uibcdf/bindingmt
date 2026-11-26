@@ -57,9 +57,10 @@ To turn observed contact members into an explicit new regional hypothesis, use
 the [footprint-to-BindingSite example](examples/footprint_site/README.md).
 It keeps the original observation and requires your claim and interpretation reason.
 
-Use the [short prepared-input quickstart](QUICKSTART.md) for execution, score
-inspection, saving, restoration and audit through the public API. To exchange
-a receptor and a peptide declaration, follow the
+Use the [MolSys/H5MSM docking quickstart](QUICKSTART.md#dock-from-molsys-or-h5msm)
+to prepare molecular inputs, run Vina and save the result and a native pose.
+The [PDBQT route](QUICKSTART.md#use-existing-vina-pdbqt-inputs) accepts existing
+Vina inputs. To exchange a receptor and a peptide declaration, follow the
 [binding request quickstart](QUICKSTART.md#export-a-binding-request).
 The [source-only 0.1.0 milestone](devguide/releases/0.1.0_current.md) records
 its exact candidate, qualification and availability through the owning issue.

@@ -19,6 +19,10 @@ the earlier occupancy loss. The
 [binding request quickstart](../QUICKSTART.md#export-a-binding-request) has
 [executed source evidence](binding_site_owner_receiving.md#public-request-quickstart).
 
+The [native docking quickstart receipt](PUBLIC_API.md#native-docking-quickstart-receiving)
+identifies the exercised guide, exact provider composition and retained JSON
+and H5MSM outputs. Reuse the saved result for persistence checks.
+
 [OpenPLBind v2 receiving](pending_proposals/qualify_openplbind_references.md)
 records exact catalog and coordinate hashes, three selected ligand instances
 and the saved 7U2Z Site, Interface and footprint. Resume from its mapped

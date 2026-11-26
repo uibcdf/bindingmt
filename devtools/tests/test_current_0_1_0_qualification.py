@@ -21,16 +21,16 @@ from versioningit import get_version
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_current_quickstart_matches_its_frozen_installed_input():
-    name = 'tests/data/guides/quickstart_0_1_0_20261111.md'
-    frozen = (ROOT / name).read_bytes()
-    assert (ROOT / 'QUICKSTART.md').read_bytes() == frozen
+def test_frozen_quickstarts_keep_their_installed_inputs_and_targets():
     support = tomllib.loads((ROOT / 'devtools/conda-build/resources.toml').read_text())[
         'installed_tests'
     ]['support']['files']
-    row = next(row for row in support if row['source'] == name)
-    assert row['target'] == name
-    assert row['sha256'] == hashlib.sha256(frozen).hexdigest()
+    first = 'tests/data/guides/quickstart_0_1_0_20261110.md'
+    second = 'tests/data/guides/quickstart_0_1_0_20261111.md'
+    for name, target in ((first, 'QUICKSTART.md'), (second, second)):
+        row = next(row for row in support if row['source'] == name)
+        assert row['target'] == target
+        assert row['sha256'] == hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
 
 
 spec = importlib.util.spec_from_file_location(

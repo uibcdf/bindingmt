@@ -394,6 +394,41 @@ their exported preparation record is not a lossless native molecular archive.
 See [molecular inputs](archive/use_molsysmt_as_canonical_molecular_input_for_the_core_mvp.md) and
 [record contracts](validation/result_export.md) for the detailed boundaries.
 
+## Native docking quickstart receiving
+
+The [docking quickstart](../QUICKSTART.md#dock-from-molsys-or-h5msm) starts
+with a declared receptor and ligand as MolSys or H5MSM, prepares them
+explicitly and saves `DockingResult` as JSON. Exporting a pose to H5MSM
+uses its verified atom map and the matching prepared ligand. Keep the
+original H5MSM inputs for their complete molecular states. Vina receives
+PDBQT internally. Users can also supply existing prepared PDBQT or opt in
+to retaining the submitted bytes inside the result for audit.
+
+On 2026-11-26, one search with two synthetic methanol systems returned
+two poses on BindingMT `c3ca332`, MolSysMT `be9aadc` and PyUnitWizard
+`d9f7b23` in the `MolI_dev@3.14` environment (Python 3.14.10). Vina 1.2.7
+ran from the isolated overlay already recorded in the
+[OpenPLBind checkpoint](pending_proposals/qualify_openplbind_references.md).
+The loaded MolSysMT and Vina extension SHA-256 values were respectively
+`baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce` and
+`d911feae47031bb4ea148ea6bdc74f24117449af25db49f4c8768e7b79673143`.
+The initial harness expected `consistent`; the two uncaptured PDBQT payloads
+correctly produced `incomplete`. Replay of the final guide
+(`6ba8066b6eeef7f7f86e2f24b5042cef5d8186601f8bc37050d31055ebb0204c`)
+reused the saved JSON with zero searches. The JSON round-tripped byte for
+byte, the exported H5MSM coordinates matched the returned mapped pose
+exactly, existing outputs and both inputs were preserved, and the alternate
+PDBQT problem constructed successfully.
+
+The local logs and hashes are under `.molsyssuite/t1-installed-20261125/`
+in `native-docking-quickstart-01` and `native-docking-quickstart-replay-final`.
+Both cells used one logical CPU and a 13 GiB available-memory reserve. The
+source smoke check covers persistence and usability on the fixture. The
+7U2Z search and the full regression retain their separate checkpoints.
+BindingMT maintains the live example here and the installed 0.1.0 workflow
+continues to use its two frozen quickstart fixtures. Three focused fixture and
+reporting tests passed locally with Pytest Receptor. Remote CI was skipped.
+
 ## Declare resources and scientific choices
 
 Choose engine CPU use explicitly, especially on a shared machine:

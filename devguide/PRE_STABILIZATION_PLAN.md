@@ -11,6 +11,10 @@ on the original scientific panel. The
 [binding request quickstart receipt](binding_site_owner_receiving.md#public-request-quickstart)
 records the source example under both Pint policies.
 
+The [native docking quickstart receipt](PUBLIC_API.md#native-docking-quickstart-receiving)
+covers one source search from H5MSM and replay of JSON and mapped H5MSM
+pose export without a new engine call.
+
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,
 and its full assembly, protein and water-shell projections. Verified dry

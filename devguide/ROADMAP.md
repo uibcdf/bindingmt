@@ -11,6 +11,10 @@ now covers export, inspection and validation with or without a supplied
 site. The [operational plan](#current-operational-plan) tracks the next panel
 admission decision.
 
+The [native docking quickstart receipt](PUBLIC_API.md#native-docking-quickstart-receiving)
+covers MolSys/H5MSM inputs, JSON results and native pose export in a small
+source check. PDBQT is available for Vina interchange and audit capture.
+
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and
 map-aware export under [BindingMT #41](https://git.uibcdf.org/MolI/bindingmt/issues/41).
