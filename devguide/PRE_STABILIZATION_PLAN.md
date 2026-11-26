@@ -42,6 +42,8 @@ verifies their packaging and readback boundary. The
 [independent public K/N receiving](binding_site_owner_receiving.md#independent-receiving-of-the-peptidemt-kn-packages)
 reproduced the two actual PeptideMT packages and isolated N under both unit
 policies. Its joint disposition follows in #43.
+The [BindingRequest source regression](binding_site_owner_receiving.md#bindingrequest-regression-with-current-molsysmt)
+extends focused source coverage to MolSysMT `98d662b`.
 
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
 covers cross-policy problem reconstruction and box export for both native

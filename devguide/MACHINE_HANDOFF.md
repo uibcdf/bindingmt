@@ -50,6 +50,10 @@ exercises relocation, absent-site isolation and crossed-input refusal.
 The [independent K/N receiving](binding_site_owner_receiving.md#independent-receiving-of-the-peptidemt-kn-packages)
 reproduced both published outputs and isolated N. Record the joint
 pre-provider disposition in #43.
+The [BindingRequest source regression](binding_site_owner_receiving.md#bindingrequest-regression-with-current-molsysmt)
+passed with MolSysMT `98d662b`. Resume exact candidate validation from the
+[prepared regression scope](releases/0.2.0_candidate.md#regression-preparation)
+after both joint dispositions.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 uses the verified `33b5a36` wheel for 16 saved P1 and ten saved H checks.

@@ -373,7 +373,28 @@ Raw evidence and the corrected receipt are under
 
 The delivered pre-provider exchange passes independent receiving. Record
 the joint disposition and its pre-provider scope in
-[BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
+[BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11731).
+
+### BindingRequest regression with current MolSysMT
+
+BindingMT `c67467f` passed all 14 cases in
+`tests/test_binding_request.py` with `pytest --receptor=llm`, MolSysMT
+`98d662ba7a3746e0844fbedd85cc8400d5d27c00` and PyUnitWizard `d9f7b23`.
+The supplied and absent-site round trips use Pint under both `nm/ps` and
+`pm/fs`. The same selection also covers refused inputs, relocation and
+retry after a failed publication. This selection uses the repository's
+synthetic fixture. The independent PeptideMT package receipt above records
+its own provider revision.
+
+The test verified the imported provider source, the new atom-map namespace,
+and the SHA-256 of the mapped extension
+`baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce`.
+It reused that extension from the existing checkout after verifying the
+identical Rust source tree and toolchain declaration. The serial group
+peaked below 231 MiB with a monitored 13 GiB available-memory reserve.
+The temporary provider export was retired. The command, JUnit, hashes and
+resource receipt are under
+`.molsyssuite/t1-installed-20261125/request-current-provider-01/`.
 
 ## Original input-request documentary evidence
 

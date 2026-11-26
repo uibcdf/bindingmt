@@ -46,6 +46,10 @@ verifies relocation, absent-site isolation and crossed-input refusal. The
 [independent public K/N receiving](binding_site_owner_receiving.md#independent-receiving-of-the-peptidemt-kn-packages)
 reproduced the actual PeptideMT packages and the isolated N readback. Record
 the joint pre-provider disposition in #43.
+The [BindingRequest source regression](binding_site_owner_receiving.md#bindingrequest-regression-with-current-molsysmt)
+passed with MolSysMT `98d662b`. The
+[prepared milestone regression](releases/0.2.0_candidate.md#regression-preparation)
+records the scope for candidate validation after the joint dispositions.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies native characterization reassociation with saved records across
