@@ -323,6 +323,19 @@ Exact selectors, package readbacks, hashes and resource receipts are under
 `.molsyssuite/kn-receptor-receiving-20261125/public-envelope-*` and
 `.molsyssuite/t1-installed-20261125/binding-request-source-*`.
 
+The private development wheel `bindingmt-0.1.0+133.gb8bc193-py3-none-any.whl`
+was built from `b8bc19333697f305bfd8f504cadd64d84ebbe0e4` and checked all 94
+runtime file hashes. Its SHA-256 is
+`d7a1db74e2b68375e502de190f50317ca659cb9c79fc8176354fa7e564bd55dd`.
+The same 14 focused tests passed from the installed wheel on Linux and
+Python 3.14 with MolSysMT `be9aadc06`, mapped extension SHA-256
+`baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce`,
+and PyUnitWizard `d9f7b23`. The installed module and fixture matched the
+exact commit. The serial run peaked below 205 MiB sampled process-group
+RSS and retired its isolated environment. Wheel and runtime receipt are
+under `.molsyssuite/t1-installed-20261125/binding-request-wheel/` and
+`.molsyssuite/t1-installed-20261125/binding-request-installed/`.
+
 PeptideMT can now construct and inspect the two actual consumer packages.
 Their independent readback and the recorded shared disposition complete the
 next receiving step in [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
