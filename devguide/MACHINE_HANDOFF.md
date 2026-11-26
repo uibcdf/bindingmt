@@ -1,13 +1,13 @@
 # New-machine development handoff
 
-Resume the [0.2.0 candidate qualification](releases/0.2.0_candidate.md#qualify-the-exact-source-after-plan-closeout)
-under [BindingMT #71](https://git.uibcdf.org/MolI/bindingmt/issues/71).
+Continue development on `main` from the
+[`0.2.0` source checkpoint](releases/0.2.0_candidate.md).
 PeptideMT published the two outstanding acceptances in
 [BindingSite #43](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11738)
 and [BindingInterface #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11740).
-Use the clean source commit that records the closeout for the
-operator-confirmed Ixtlilton turn. Preserve the `3b9f2a0` wheel and receipt as
-the preliminary baseline.
+The lightweight tag points to `7f870bf`. The complete suite and installed
+verification are [deferred validation](releases/0.2.0_candidate.md#deferred-validation).
+Preserve the `3b9f2a0` wheel and receipt as the preliminary baseline.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and
@@ -52,7 +52,7 @@ reproduced both published outputs and isolated N. The
 [joint pre-provider decision](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11738)
 records the accepted exchange.
 The [BindingRequest source regression](binding_site_owner_receiving.md#bindingrequest-regression-with-current-molsysmt)
-passed with MolSysMT `98d662b`. Resume exact candidate validation from the
+passed with MolSysMT `98d662b`. Use the
 [prepared regression scope](releases/0.2.0_candidate.md#regression-preparation).
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)

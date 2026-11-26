@@ -1,9 +1,9 @@
 # Core and Extended delivery before stabilization
 
-The [0.2.0 source milestone](releases/0.2.0_candidate.md) has the agreed
-initial receiving for both BindingSite and BindingInterface. Qualify the
-selected source commit for the Forgejo tag. The Core-plus-Extended objective
-keeps its own scope and evidence.
+The [0.2.0 source milestone](releases/0.2.0_candidate.md) marks the agreed
+initial receiving for BindingSite and BindingInterface at `7f870bf` in
+private Forgejo. Deferred validation and the Core-plus-Extended objective
+retain their respective evidence.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and

@@ -1386,8 +1386,8 @@ This plan triggers no manual remote CI, tag or release.
 initial consumer receiving for the
 [0.2.0 source milestone](releases/0.2.0_candidate.md). The
 [recovered history and live issue map](checkpoints/2026-11-23_github_recovery_followups.md)
-record the provider continuations. The next milestone gate is exact candidate
-qualification.
+record the provider continuations. The lightweight milestone tag freezes
+the agreed initial scope.
 
 The [joint P2 decision](binding_interface_peptide_receiving.md#p2-joint-acceptance--2026-11-24)
 accepts the public export and readback for the three synthetic pairs at the

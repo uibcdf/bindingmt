@@ -709,8 +709,8 @@ three provider continuations. The
 records the agreed initial T/H/P scope for the
 [0.2.0 source milestone](releases/0.2.0_candidate.md). PeptideMT confirmed
 [joint acceptance of K/N](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11738)
-for the pre-provider exchange. The next milestone gate is exact candidate
-qualification.
+for the pre-provider exchange. The lightweight milestone tag freezes the
+agreed initial scope.
 
 The [regional pharmacophore association](binding_site_pharmacophore_association.md)
 receives the supplied finite Case H in source with exact artifact, scope,

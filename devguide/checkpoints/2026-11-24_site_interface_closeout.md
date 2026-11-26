@@ -4,8 +4,8 @@ This checkpoint records the exact inputs, public consumer calls, their
 observed outputs, and the shared and per-consumer dispositions for the
 initial profiles. The two PeptideMT confirmations on 25 November complete
 the remaining agreed receiving for the 0.2.0 source milestone. The
-[candidate qualification](../releases/0.2.0_candidate.md#qualify-the-exact-source-after-plan-closeout)
-follows on the selected source commit.
+[lightweight tag](../releases/0.2.0_candidate.md) freezes that scope at
+`7f870bf`. Broader validation follows its own schedule.
 [BindingSite plan](../binding_site_implementation_plan.md#16-next-actionable-checkpoint)
 · [BindingInterface plan](../binding_interface_implementation_plan.md#17-next-actionable-checkpoint)
 

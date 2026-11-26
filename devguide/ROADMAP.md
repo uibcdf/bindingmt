@@ -1,10 +1,10 @@
 # Roadmap
 
-The [0.2.0 source milestone](releases/0.2.0_candidate.md) moves to exact
-candidate qualification after the joint BindingSite and BindingInterface
-receiving decisions. The `3b9f2a0` native workflow receipt is preliminary
-evidence. Run the planned qualification against the source that records
-closeout under [BindingMT #71](https://git.uibcdf.org/MolI/bindingmt/issues/71).
+The [0.2.0 source milestone](releases/0.2.0_candidate.md) freezes the agreed
+BindingSite and BindingInterface closeout at `7f870bf` as a lightweight
+private Forgejo tag. The full regression and installed-artifact checks are
+[deferred](releases/0.2.0_candidate.md#deferred-validation).
+The `3b9f2a0` native workflow receipt remains preliminary evidence.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and
