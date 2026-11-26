@@ -47,6 +47,8 @@ records the exact provider packet and the verified Python consumer replay.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies cross-policy reuse of saved native ionic, contact and burial records.
+The [installed replay check](releases/0.2.0_candidate.md#installed-development-check-for-cross-policy-replay)
+passed six focused tests over Interface annotation and Site placement.
 The separate H/P owner cases continue under the two implementation plans.
 The optional [PyUnitWizard #85 source replay](checkpoints/2026-11-24_unit_policy_receiving.md#pyunitwizard-85-receiving--2026-11-24)
 passes on the corrected development provider. Use Pint for the milestone.

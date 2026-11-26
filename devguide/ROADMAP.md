@@ -40,6 +40,8 @@ is awaiting PeptideMT's choice of public route and actual exports.
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies native characterization reassociation with saved records across
 `nm/ps` and `pm/fs`. Continue the remaining external receiving under #44.
+The [installed replay check](releases/0.2.0_candidate.md#installed-development-check-for-cross-policy-replay)
+also passed for Interface annotation and both native Site placement profiles.
 The [PyUnitWizard #85 source replay](checkpoints/2026-11-24_unit_policy_receiving.md#pyunitwizard-85-receiving--2026-11-24)
 also restores optional unyt native construction and readback.
 

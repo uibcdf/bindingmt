@@ -48,7 +48,9 @@ owner inputs and selecting the eventual `0.2.0` candidate.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 records the new fingerprint convention, historical compatibility and the
-actual replay results. The next external handoff follows issues #43 and #44.
+actual replay results. The [installed replay check](releases/0.2.0_candidate.md#installed-development-check-for-cross-policy-replay)
+passed for both native Site placement profiles and Interface annotation.
+The next external handoff follows issues #43 and #44.
 The optional [PyUnitWizard #85 replay](checkpoints/2026-11-24_unit_policy_receiving.md#pyunitwizard-85-receiving--2026-11-24)
 uses the corrected editable source and the isolated unyt overlay.
 
