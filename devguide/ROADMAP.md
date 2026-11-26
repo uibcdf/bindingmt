@@ -445,10 +445,10 @@ verify template application on fresh copies. [MolSysMT #667](https://git.uibcdf.
 owns the earlier assembly occupancy loss. Search admission is pending.
 
 [OpenPLBind v2 reference intake](pending_proposals/qualify_openplbind_references.md)
-is a separate pilot. The release indexes and one RCSB original were read,
-and the first measured endpoint and ligand instance were verified. Next
-review the three shortlisted cases for admission before designing a public
-access route.
+is a separate pilot. The three RCSB originals and selected assay values are
+verified. The 7U2Z observed Site and Interface reread with full provenance.
+Next establish its assembly 2 and preparation environment decisions. Keep
+the 7QC5 partial occupancy and 7LA9 bivalent dimer contexts in the ledger.
 
 The [copyable native workflow](../examples/site_interface/README.md) and
 the [request quickstart](../QUICKSTART.md#export-a-binding-request) cover the

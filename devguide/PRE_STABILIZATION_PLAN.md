@@ -12,8 +12,9 @@ on the original scientific panel. The
 records the source example under both Pint policies.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
-records independent reference intake and the limited access routes observed.
-Revisit API scope after the shortlisted cases exercise the required inputs.
+records three original structures, their candidate environment dispositions
+and the 7U2Z observed Site and Interface. Revisit API scope after exercising
+the remaining provenance and preparation inputs.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and

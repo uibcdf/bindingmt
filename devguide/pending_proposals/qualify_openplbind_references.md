@@ -51,8 +51,9 @@ That count is a metadata screen for PeptideMT.
 The preliminary small-molecule shortlist is 7U2Z, 7QC5 and 7LA9. These
 are classic, nonpolymer Refined Set entries with point `Kd` values, `direct_binding`
 and distinct named human receptors. They were chosen before any calculations.
-The RCSB deposition records agree on the named complexes. Only the first
-candidate has been checked at the molecular and measurement boundaries so far.
+The RCSB deposition records agree on the named complexes. The subsequent
+[three-case audit](#three-case-environment-and-contact-receiving) checks the
+original structures and literature context.
 [7U2Z](https://www.rcsb.org/structure/7U2Z) · [7QC5](https://www.rcsb.org/structure/7QC5) · [7LA9](https://www.rcsb.org/structure/7LA9)
 
 ### First candidate
@@ -76,6 +77,66 @@ the same ligand and describes a water-mediated contact in the observed
 complex. Preserve both the measurement context and the structural environment
 question for admission. [Original study](https://doi.org/10.3390/ijms23073856)
 
+## Three-case environment and contact receiving
+
+The [detached receipt](../validation/data/openplbind_case_receiving_2026-11-26.json)
+records the exact original RCSB files, source and native producer identities,
+and the joined instance and contact results. The 7QC5 and 7LA9 mmCIF files
+were received individually through `msm.form.file_cif.download`, using the
+same single-attempt and 12-second timeout as for 7U2Z. The audit matched the
+component code, author and label chain IDs, and author residue number from
+the index against both the mmCIF rows and the resident MolSys. It checked
+the selected atom names, original-file hashes and recorded assembly rows.
+With the first deposited model, MolSysMT computed Cartesian intergroup
+heavy-atom contacts at 4 Å without periodic boundary conditions. These
+observations describe the deposited frame. The chemistry and assembly
+dispositions below govern later preparation.
+
+| Entry | Selected instance, author/label chain | Source assembly for that instance | Contacting groups in deposited frame | Disposition |
+| --- | --- | --- | --- | --- |
+| 7U2Z | `L7C 401`, `B/E`, 25 heavy atoms, occupancy 1.00 | 2, monomer, identity operation | 11 amino acid groups on `B` and three waters on `H` | First interface reference. Decide how to handle the three waters and the other nonprotein groups of assembly 2 before preparation. |
+| 7QC5 | `AQI 201`, `A/C`, 21 heavy atoms, altloc `A`, occupancy 0.50 | 1, tetramer, operations `1` and `2` | Nine amino acid groups on `A` and two waters on `E` | Review the assembly and symmetry-related ligand sites before resolving the reference orientation. Carry observed occupancy from original mmCIF through the reference mapping. |
+| 7LA9 | `XR7 201`, `C/R`, 61 heavy atoms, occupancy 1.00 | 3, dimer, identity operation | 14 amino acid groups on `C`, 12 on `E`, nine waters and one `EDO` | Retain both contacting receptor chains. Treat this as a bivalent interface case and decide the additional solvent context before preparation. |
+
+The catalog records `selected_maximum_protein_burial` for 7U2Z and
+`selected_burial_tie` for the other two entries. The explicit instance keys
+identify which copies the publisher chose. A tie alone does not establish
+equivalence of two receptor environments. The initial audit harness expected
+`selected_single_instance` and stopped before calculating. The corrected run
+records the actual status and requires a unique exact address match.
+
+The three `Kd` values agree with the original articles. They come from
+different assays and structural contexts. For 7U2Z, the MST value is
+`66.5 ± 31.8 µM` and the structure article identifies a water-mediated
+ligand contact. For 7QC5, Table 4 reports `6.2 nM` by ITC and Figure 5A
+describes the noncooperative two-site fit in wild-type transthyretin.
+For 7LA9, Table 1 reports `0.095 ± 0.036 nM` for BRD4–1 using a qPCR
+assay run in duplicate, and Figure 4 shows the ligand bound across the
+dimer. Preserve these contexts with their values when designing an affinity
+comparison. [7U2Z study](https://doi.org/10.3390/ijms23073856) · [7QC5 study](https://zaguan.unizar.es/record/120214/files/texto_completo.pdf?version=1) · [7LA9 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11727429/)
+
+### Received BindingSite and BindingInterface reference
+
+The 7U2Z public BindingMT contact call used the 2,785 heavy atoms of the
+selected receptor chain and 25 of the indexed ligand. The explicit limit
+covered 69,625 candidate pairs. The 45 observed atom pairs across 11
+receptor groups matched the independent direct MolSysMT inventory by group
+and number of contributing pairs. `project_footprint(participant='receptor')`
+retained 23 receptor atoms. `ContactFootprint.to_binding_site` preserved the
+original footprint as evidence for an observed-frame candidate Site. The
+three experimental saved records reread exactly, with original provenance
+and atom indices. This Site can be kept as an evaluation reference when the
+search or site finding is independent of the observed ligand.
+
+All calculations ran at low priority on one logical CPU with one numerical
+worker and a monitored 13 GiB memory reserve. The environment audit peaked
+at 213 MiB sampled family RSS, rounded up. The public BindingMT check peaked
+at 191 MiB. Original inputs and complete records remain in
+`.molsyssuite/t1-installed-20261125/` under `openplbind-next-originals-01/`,
+`openplbind-environments-02/` and `openplbind-site-interface-01/`. The receipt
+records the harness and artifact hashes. This is reference intake with no
+chemical preparation, docking or independent affinity-prediction evidence.
+
 ## Access options and limits
 
 The three small TSVs were independently downloadable. Assay fields and
@@ -85,7 +146,7 @@ Coordinate fields are paths within the published ZIP. A one-byte range
 request on 2026-11-26 returned HTTP 200 and `Content-Length: 2040543514`.
 The 1 KiB client limit stopped the transfer. This observation establishes
 no selective acquisition route for publisher-derived files. The MolSysMT
-RCSB route independently returned the original mmCIF for the first case.
+RCSB route independently returned each of the three original mmCIF files.
 The two coordinate producers retain separate identities.
 
 The v2 notes say that the derived receptor keeps non-focal polypeptide
@@ -102,11 +163,15 @@ provider operations.
 
 ## Acceptance and next action
 
-- Review assembly, selected ligand, retained environment and molecular
-  state for 7U2Z with MolSysMT. Review the exact assays and coordinates of
-  7QC5 and 7LA9 before accepting a cohort. Preserve unavailable facts and
-  rejected cases. Current evidence covers source intake and a ligand identity
-  check for one case. All cases await preparation and search admission.
+- For 7U2Z, establish the assembly 2 selection and environment disposition
+  before any preparation. Keep the observed contact Site and Interface for
+  evaluation. For 7QC5, resolve symmetry-related ligand placements and
+  preserve the original occupancy documented above. Confirm the applicability
+  of the dimeric bivalent profile for 7LA9. Keep unavailable facts and failed
+  admissions in the ledger. A merged assembly may omit occupancy under
+  [MolSysMT #667](https://git.uibcdf.org/MolI/molsysmt/issues/667), so the
+  original observation retains its independent source. All three cases await
+  preparation and search admission.
 - Use the saved catalog first. If the pilot needs a reusable API, start with
   explicit versioned metadata acquisition, offline entry lookup by PDB ID and
   selected original structures through MolSysMT. Return source identities,

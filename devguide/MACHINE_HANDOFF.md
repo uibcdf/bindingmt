@@ -20,9 +20,10 @@ the earlier occupancy loss. The
 [executed source evidence](binding_site_owner_receiving.md#public-request-quickstart).
 
 [OpenPLBind v2 receiving](pending_proposals/qualify_openplbind_references.md)
-records exact catalog hashes, the first observation of a selected ligand
-instance and the handoffs to Sabueso and PeptideMT. Resume from its recorded
-case intake and keep the original panel's resumption separate.
+records exact catalog and coordinate hashes, three selected ligand instances
+and the saved 7U2Z Site, Interface and footprint. Resume from the recorded
+assembly and environment decisions for OpenPLBind. The independent original
+panel has its own resumption checkpoint.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and
