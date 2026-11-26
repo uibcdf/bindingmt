@@ -6,8 +6,8 @@ private Forgejo. Deferred validation and the Core-plus-Extended objective
 retain their respective evidence.
 
 The [operational roadmap](ROADMAP.md#current-operational-plan) resumes the
-original panel at bounded terminal completion after its
-[read-only template preflight](validation/panel_template_assessment_2026-11-25.md). The
+original panel at per-chain assessment after its
+[bounded terminal completion](validation/panel_terminal_completion_2026-11-25.md). The
 [binding request quickstart receipt](binding_site_owner_receiving.md#public-request-quickstart)
 records the source example under both Pint policies.
 
@@ -1850,8 +1850,9 @@ implemented API or record-only test is not acceptance of a scientific workflow.
    received six-chain/ligand references and
    [MolSysMT #558 map/history evidence](validation/panel_terminal_receiving_2026-11-11.md).
    Carry the [recorded environment disposition](validation/scientific_panel_environment_disposition_2026-11-25.md)
-   and the [template preflight](validation/panel_template_assessment_2026-11-25.md)
-   into the bounded terminal-completion and per-chain assessment controls.
+   and the [completed terminal maps](validation/panel_terminal_completion_2026-11-25.md)
+   into the read-only per-chain assessment. [MolSysMT #667](https://git.uibcdf.org/MolI/molsysmt/issues/667)
+   owns the occupancy loss before terminal completion.
    Keep the original panel and its
    positive/adverse controls. General restoration and partial-input limits
    under #599/#447/#521 retain provider owners.

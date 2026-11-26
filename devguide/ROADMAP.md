@@ -436,9 +436,11 @@ are complete for their development compositions. The
 records a protein-only preflight for both cases, exact group roles and the
 verified extraction correspondence. The [template preflight](validation/panel_template_assessment_2026-11-25.md)
 records both compatible ligand assessments and one missing terminal oxygen
-per protein chain. Register bounded native terminal completion and verify
-the resulting maps before full protein assessment. No panel case has been
-admitted for a search.
+per protein chain. The [terminal completion checkpoint](validation/panel_terminal_completion_2026-11-25.md)
+records the six generated oxygens and reusable maps. Resume with read-only
+per-chain template assessment. [MolSysMT #667](https://git.uibcdf.org/MolI/molsysmt/issues/667)
+owns the earlier assembly occupancy loss. No panel case has been admitted
+for a search.
 
 The [copyable native workflow](../examples/site_interface/README.md) and
 the [request quickstart](../QUICKSTART.md#export-a-binding-request) cover the

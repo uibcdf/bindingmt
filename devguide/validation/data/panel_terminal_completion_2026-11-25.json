@@ -1,0 +1,172 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/bindingmt/issues/8",
+  "plan_sha256": "ea42ecb288deb59ee12fd1448e697257939844dc09a1d2450b2fc5280764092e",
+  "bindingmt": "919cb500c2d89fa55279397365c65622fcaf7dee",
+  "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+  "pyunitwizard": "d9f7b23e834a8aa07a8443502126753ee3882c1f",
+  "mapped_molsysmt_extension_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+  "environment_sha256": "715aaaaeff1bd2b71e3431ff5e9adb1d175be296ce201be67a3d0865cde30605",
+  "preflight_sha256": "dee597a0a6f18d53cd5891fbccc18d7d3042c22e8cc4d154eac9479342d86f4b",
+  "readback_unit_policy": [
+    "pm",
+    "fs"
+  ],
+  "cases": [
+    {
+      "entry": "1HSG",
+      "terminal_assembly_groups": [
+        98,
+        197
+      ],
+      "terminal_extracted_groups": [
+        98,
+        197
+      ],
+      "input_atoms": 1514,
+      "output_atoms": 1516,
+      "generated_output_atom_indices": [
+        757,
+        1515
+      ],
+      "generated_labels": [
+        "OXT",
+        "OXT"
+      ],
+      "strict": {
+        "status": "refused",
+        "type": "StructuralInconsistencyError",
+        "message": "Structural inconsistency detected: Atom-domain expansion cannot retain attributes without new values: b_factor. Check the reported reason for incompatible geometry, dimensions or index correspondence. When comparing or merging systems, also verify the selected atoms, groups and structures. Docs: https://www.uibcdf.org/MolSysMT"
+      },
+      "chosen_policy": "intersection",
+      "dropped_attributes": [
+        "b_factor"
+      ],
+      "warning_types": [
+        "StructuralAttributeDropWarning"
+      ],
+      "inference_report_sha256": "ea53e0070fc4a694cae0f7ce2a20c3b75565615937f9aaf86a7bfa01053e9a31",
+      "terminal_report_sha256": "c6b39a12f690e4f28142050ff053e13eb83751bdb979ead078945b8864268ab0",
+      "assembly_to_terminal_map_sha256": "e7794dbed0421cd70de19593a807fcb16de165c33e62eb204e13843ce23fbf2b",
+      "h5msm_sha256": "b2b134b17e919393e2cba3f93c9bdf0d4bd205cd67c113b5924eaf259850514c",
+      "readback_coordinates_exact_nm": false,
+      "observed_coordinates_exact_nm": true,
+      "history_preserved": true,
+      "source_nonmutation_checked": true,
+      "maximum_policy_coordinate_difference_nm": 8.881784197001252e-16,
+      "occupancy": {
+        "source": {
+          "present": true,
+          "shape": [
+            1,
+            1686
+          ],
+          "finite": true,
+          "nonunit": 0,
+          "minimum": 1.0
+        },
+        "assembly": {
+          "present": false
+        },
+        "detached_protein": {
+          "present": false
+        },
+        "terminal_artifact": {
+          "present": false
+        }
+      }
+    },
+    {
+      "entry": "1STP",
+      "terminal_assembly_groups": [
+        120,
+        326,
+        532,
+        738
+      ],
+      "terminal_extracted_groups": [
+        120,
+        241,
+        362,
+        483
+      ],
+      "input_atoms": 3604,
+      "output_atoms": 3608,
+      "generated_output_atom_indices": [
+        901,
+        1803,
+        2705,
+        3607
+      ],
+      "generated_labels": [
+        "OXT",
+        "OXT",
+        "OXT",
+        "OXT"
+      ],
+      "strict": {
+        "status": "refused",
+        "type": "StructuralInconsistencyError",
+        "message": "Structural inconsistency detected: Atom-domain expansion cannot retain attributes without new values: b_factor. Check the reported reason for incompatible geometry, dimensions or index correspondence. When comparing or merging systems, also verify the selected atoms, groups and structures. Docs: https://www.uibcdf.org/MolSysMT"
+      },
+      "chosen_policy": "intersection",
+      "dropped_attributes": [
+        "b_factor"
+      ],
+      "warning_types": [
+        "StructuralAttributeDropWarning"
+      ],
+      "inference_report_sha256": "b04f7d68ce6c55d6a3fae4574782b5ba8dfa39178c5a57b4a240b053e6001647",
+      "terminal_report_sha256": "8f54dc93943c6c57cecc58c42192c2e5fafdef86a04748d19dcf673e6113bc77",
+      "assembly_to_terminal_map_sha256": "9eaa684d193b9106825db4804500e989d3e4fc454553325d4e25975a0fb51f1a",
+      "h5msm_sha256": "298787e66b275ad583bf734f444a36ef2bce3108dc529a315708c43bc0268240",
+      "readback_coordinates_exact_nm": false,
+      "observed_coordinates_exact_nm": true,
+      "history_preserved": true,
+      "source_nonmutation_checked": true,
+      "maximum_policy_coordinate_difference_nm": 4.440892098500626e-16,
+      "occupancy": {
+        "source": {
+          "present": true,
+          "shape": [
+            1,
+            1001
+          ],
+          "finite": true,
+          "nonunit": 71,
+          "minimum": 0.42
+        },
+        "assembly": {
+          "present": false
+        },
+        "detached_protein": {
+          "present": false
+        },
+        "terminal_artifact": {
+          "present": false
+        }
+      }
+    }
+  ],
+  "templates_applied": 0,
+  "prepared_cases": 0,
+  "searches": 0,
+  "reader_receipt_sha256": "fc5fa5a53503d7aee6ab75bc06412fd78b5df03832d928caddf418ca64c0f533",
+  "occupancy_issue": "https://git.uibcdf.org/MolI/molsysmt/issues/667",
+  "minimal_occupancy_reproduction": {
+    "pdb_sha256": "b774a319f3dd603fa3e056890e4b45a86c87ee0e45f248d7912e51b111d1a90c",
+    "selected_source_atoms": [
+      0,
+      983
+    ],
+    "input_occupancy": [
+      [
+        1.0,
+        0.42
+      ]
+    ],
+    "single_merge_atom_count": 2,
+    "single_merge_occupancy": null,
+    "double_merge_atom_count": 4,
+    "double_merge_occupancy": null
+  }
+}

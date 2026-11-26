@@ -59,11 +59,7 @@ The plan, script, both attempts and detailed reports are in
 `.molsyssuite/t1-installed-20261125/panel-template-assessment-*`.
 Prepared cases and searches remain at zero.
 
-Register a bounded C-terminal completion control on detached copies of the
-two protein selections. Use MolSysMT to assess connectivity and record its
-generated atoms, source/output maps and any attribute losses. Only the
-declared missing oxygens belong to this control. Verify the mapped observed
-coordinates and original source custody. The
-[earlier 1HSG control](panel_terminal_receiving_2026-11-11.md) supplies the
-strict-refusal and explicit attribute-loss evidence. Then build the exact
-per-chain correspondence and assess chemistry before applying any template.
+The [terminal completion control](panel_terminal_completion_2026-11-25.md)
+now records the six generated oxygens, exact assembly maps, attribute losses
+and H5MSM readback. The next step is the exact per-chain correspondence and
+read-only chemical assessment on those artifacts.
