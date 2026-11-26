@@ -624,10 +624,11 @@ The tests blocked extraction, SASA and burial execution. Both the original
 artifacts and manifest hashes held. Peak serial group RSS was below
 276 MiB. The source export was retired. The test, receipts and Pytest
 Receptor events are in `.molsyssuite/t1-installed-20261125/p1-lineage-independent-01/`.
-Hosted CI remains pending. Record the joint disposition for this saved
-synthetic lineage profile in #44. The verified PeptideMT producer still
-calls the former `msm.compose_atom_maps` in two places. Receiving with the
-relocated provider API is a separate PeptideMT compatibility follow-up.
+Hosted CI remains pending. BindingMT published the technical receipt for
+this saved synthetic lineage profile in [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11649).
+The joint disposition follows there. The verified PeptideMT producer still
+calls the former `msm.compose_atom_maps` in two places. The reply records
+receiving with the relocated provider API as a PeptideMT compatibility follow-up.
 
 ## What is agreed and what is available
 

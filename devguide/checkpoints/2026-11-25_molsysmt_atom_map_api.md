@@ -84,6 +84,8 @@ One logical CPU and one worker kept sampled group RSS below 314 MiB with
 a monitored 13 GiB available-memory reserve. Both attempt records, selectors
 and structured test output are in
 `.molsyssuite/t1-installed-20261125/atom-map-direct-source*`.
+BindingMT published the integration and K/N scope update for MolSysMT in
+[BindingMT #41](https://git.uibcdf.org/MolI/bindingmt/issues/41#issuecomment-11651).
 
 ## Next receiving
 
