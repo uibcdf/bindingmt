@@ -11,6 +11,10 @@ on the original scientific panel. The
 [binding request quickstart receipt](binding_site_owner_receiving.md#public-request-quickstart)
 records the source example under both Pint policies.
 
+The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
+records independent reference intake and the limited access routes observed.
+Revisit API scope after the shortlisted cases exercise the required inputs.
+
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and
 map-aware export under [BindingMT #41](https://git.uibcdf.org/MolI/bindingmt/issues/41).

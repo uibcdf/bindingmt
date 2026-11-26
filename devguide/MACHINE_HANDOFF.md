@@ -19,6 +19,11 @@ the earlier occupancy loss. The
 [binding request quickstart](../QUICKSTART.md#export-a-binding-request) has
 [executed source evidence](binding_site_owner_receiving.md#public-request-quickstart).
 
+[OpenPLBind v2 receiving](pending_proposals/qualify_openplbind_references.md)
+records exact catalog hashes, the first observation of a selected ligand
+instance and the handoffs to Sabueso and PeptideMT. Resume from its recorded
+case intake and keep the original panel's resumption separate.
+
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and
 map-aware export under [BindingMT #41](https://git.uibcdf.org/MolI/bindingmt/issues/41).

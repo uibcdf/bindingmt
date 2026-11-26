@@ -9,12 +9,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEVGUIDE = ROOT / 'devguide'
 REPOSITORY = 'uibcdf/bindingmt'
+FORGEJO_ORG = 'https://git.uibcdf.org/MolI'
 OPEN_STATUSES = ('active', 'partial', 'blocked', 'open')
 CLOSED_STATUSES = ('resolved', 'withdrawn', 'superseded')
 VERIFICATIONS = {'reproduced', 'measured', 'inspected', 'upstream', 'asserted'}
 SEVERITIES = {'critical', 'high', 'medium', 'low'}
 OWN_ISSUE = re.compile(rf'^{re.escape(REPOSITORY)}#[1-9]\d*$')
 ISSUE = re.compile(r'^[\w.-]+/[\w.-]+#[1-9]\d*$')
+FORGEJO_ISSUE = re.compile(rf'{re.escape(FORGEJO_ORG)}/([\w.-]+)/issues/[1-9][0-9]*')
 DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 LOCATIONS = (
     ('pending_bugs', 'bug', False),
@@ -83,8 +85,12 @@ def validate_report(report: Report) -> list[str]:
         for key in ('summary', 'issue', 'status', 'opened', 'verification', 'area')
         if not fields.get(key)
     ]
-    if not OWN_ISSUE.fullmatch(str(fields.get('issue', ''))):
-        errors.append(f'{prefix}: issue must be {REPOSITORY}#<positive integer>')
+    issue = str(fields.get('issue', ''))
+    forgejo_issue = FORGEJO_ISSUE.fullmatch(issue)
+    if not OWN_ISSUE.fullmatch(issue) and not (
+        forgejo_issue and forgejo_issue[1] == 'bindingmt'
+    ):
+        errors.append(f'{prefix}: issue must identify a BindingMT issue')
     if not DATE.fullmatch(str(fields.get('opened', ''))):
         errors.append(f'{prefix}: opened must be an ISO date')
 
@@ -113,7 +119,7 @@ def validate_report(report: Report) -> list[str]:
             errors.append(f'{prefix}: {key} must be an inline list')
             continue
         for reference in references:
-            if not ISSUE.fullmatch(reference):
+            if not (ISSUE.fullmatch(reference) or FORGEJO_ISSUE.fullmatch(reference)):
                 errors.append(f'{prefix}: invalid {key} reference {reference!r}')
     if status == 'blocked' and not fields.get('blocked_by'):
         errors.append(f'{prefix}: blocked requires at least one blocked_by issue')

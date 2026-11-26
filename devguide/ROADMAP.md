@@ -444,6 +444,12 @@ atom coverage. The maintainer paused before applying templates. On resumption,
 verify template application on fresh copies. [MolSysMT #667](https://git.uibcdf.org/MolI/molsysmt/issues/667)
 owns the earlier assembly occupancy loss. Search admission is pending.
 
+[OpenPLBind v2 reference intake](pending_proposals/qualify_openplbind_references.md)
+is a separate pilot. The release indexes and one RCSB original were read,
+and the first measured endpoint and ligand instance were verified. Next
+review the three shortlisted cases for admission before designing a public
+access route.
+
 The [copyable native workflow](../examples/site_interface/README.md) and
 the [request quickstart](../QUICKSTART.md#export-a-binding-request) cover the
 received native and pre-provider user paths. Their respective evidence and
