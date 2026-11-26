@@ -12,9 +12,10 @@ on the original scientific panel. The
 records the source example under both Pint policies.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
-records three original structures, their candidate environment dispositions
-and the 7U2Z observed Site and Interface. Revisit API scope after exercising
-the remaining provenance and preparation inputs.
+records three original structures, the 7U2Z observed Site and Interface,
+and its full assembly, protein and water-shell projections. The next 7U2Z
+preparation review starts from the frozen protein view. Revisit API scope
+after exercising the remaining provenance and preparation inputs.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and

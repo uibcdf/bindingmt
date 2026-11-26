@@ -94,7 +94,7 @@ dispositions below govern later preparation.
 
 | Entry | Selected instance, author/label chain | Source assembly for that instance | Contacting groups in deposited frame | Disposition |
 | --- | --- | --- | --- | --- |
-| 7U2Z | `L7C 401`, `B/E`, 25 heavy atoms, occupancy 1.00 | 2, monomer, identity operation | 11 amino acid groups on `B` and three waters on `H` | First interface reference. Decide how to handle the three waters and the other nonprotein groups of assembly 2 before preparation. |
+| 7U2Z | `L7C 401`, `B/E`, 25 heavy atoms, occupancy 1.00 | 2, monomer, identity operation | 11 amino acid groups on `B` and three waters on `H` | First interface reference. The [environment disposition](#7u2z-assembly-and-water-disposition) freezes the complete observation and two mapped receptor views. |
 | 7QC5 | `AQI 201`, `A/C`, 21 heavy atoms, altloc `A`, occupancy 0.50 | 1, tetramer, operations `1` and `2` | Nine amino acid groups on `A` and two waters on `E` | Review the assembly and symmetry-related ligand sites before resolving the reference orientation. Carry observed occupancy from original mmCIF through the reference mapping. |
 | 7LA9 | `XR7 201`, `C/R`, 61 heavy atoms, occupancy 1.00 | 3, dimer, identity operation | 14 amino acid groups on `C`, 12 on `E`, nine waters and one `EDO` | Retain both contacting receptor chains. Treat this as a bivalent interface case and decide the additional solvent context before preparation. |
 
@@ -137,6 +137,57 @@ at 191 MiB. Original inputs and complete records remain in
 records the harness and artifact hashes. This is reference intake with no
 chemical preparation, docking or independent affinity-prediction evidence.
 
+### 7U2Z assembly and water disposition
+
+Assembly 2 uses identity operation 1 on the deposited label chains `B/E/F/H`.
+MolSysMT extracted these source axes directly after checking the rotation and
+translation in the mmCIF. The observed selection contains 2,785 protein atoms,
+25 ligand atoms, one chloride and 67 water oxygens. The deposited
+unobserved-residue table lists no rows for chain B. This observation leaves
+heavy-atom completeness and chemical compatibility to later checks.
+
+The deposited component bonds identify `L7C O` as the carboxamide oxygen
+and `O1` as the other carbonyl oxygen. Figure 8c identifies the role of the
+carboxamide and Gln185 backbone oxygens. For every assembly 2 water, MolSysMT
+measured each oxygen distance and the minimum distance to any ligand atom.
+The table lists the three waters whose ligand minimum was at most 4 Å.
+[Original article](https://www.mdpi.com/1422-0067/23/7/3856) · [Detached receipt](../validation/data/openplbind_7u2z_water_context_2026-11-26.json)
+
+| Water, label chain `H` | Closest ligand atom | Ligand minimum (Å) | Carboxamide O (Å) | Gln185 O (Å) |
+| --- | --- | ---: | ---: | ---: |
+| HOH 501 | O1 | 3.626 | 6.453 | 4.720 |
+| HOH 556 | F | 2.767 | 3.438 | 3.675 |
+| HOH 565 | F | 2.992 | 5.032 | 4.943 |
+
+The initial check required one water within 3.5 Å of both oxygens and stopped
+before writing when the result was empty. HOH 556 minimizes the longer of
+the two distances and remains a candidate. The other deposited ligand copy
+also fails the same joint cutoff. Its closest candidate on that definition,
+`G/566`, measures 3.631 and 3.749 Å. The article's assignment and our
+cutoff-based observation retain their own provenance. Hydrogen positions and
+assignment of a particular water remain unassessed.
+
+The complete H5MSM 1.0 reference preserves every selected atom, including
+all 67 waters and the chloride. The chloride lies 14.387 Å from the closest
+ligand atom and stays outside both receptor views. The geometric water-shell
+view adds `H/501`, `H/556` and `H/565` to the protein. The protein-only
+view is the starting point for the first dry preparation baseline. The
+water-shell view is retained for later assessment of a water-containing
+preparation profile, with explicit water chemistry, typing and observation
+coverage. The dry baseline will evaluate direct protein contacts and pose
+recovery under its declared preparation assumptions.
+
+MolSysMT `extract` and H5MSM 1.0 write/read preserved exact coordinates,
+occupancies and selected author/label identifiers in all three views. Each
+view has an ordered map to the original deposited atom axis. Full files,
+maps, harnesses and raw evidence live under
+`.molsyssuite/t1-installed-20261125/openplbind-7u2z-water-02/` and
+`openplbind-7u2z-water-diagnostic-01/` in the same parent. The final bounded
+run peaked at 295 MiB sampled
+family RSS and retained the 13 GiB reserve. An independent byte check verified
+the file and map hashes and the exact three-atom difference between receptor
+views. The outputs are observed extracts. Preparation and docking remain pending.
+
 ## Access options and limits
 
 The three small TSVs were independently downloadable. Assay fields and
@@ -163,9 +214,10 @@ provider operations.
 
 ## Acceptance and next action
 
-- For 7U2Z, establish the assembly 2 selection and environment disposition
-  before any preparation. Keep the observed contact Site and Interface for
-  evaluation. For 7QC5, resolve symmetry-related ligand placements and
+- For 7U2Z, start the dry preparation review from the checked protein-only
+  view. Assess the receptor and ligand chemistry and preserve the observed
+  contact Site and Interface for evaluation. Review water-containing preparation
+  against the recorded shell. For 7QC5, resolve symmetry-related ligand placements and
   preserve the original occupancy documented above. Confirm the applicability
   of the dimeric bivalent profile for 7LA9. Keep unavailable facts and failed
   admissions in the ledger. A merged assembly may omit occupancy under

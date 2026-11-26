@@ -1,0 +1,146 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/bindingmt/issues/100",
+  "bindingmt": "50c4387295c7853925d10d579689f6948a0acc52",
+  "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+  "pyunitwizard": "d9f7b23e834a8aa07a8443502126753ee3882c1f",
+  "native_extension_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+  "source_sha256": "aaace5e6fc4548ec57c425d084712d14bfa4160651df9af84cb690367c8d2b61",
+  "prior_receipt_sha256": "cb3e18ca20bef392d0142da82c141410b15b5ee1b3c02fe4f5585d4a96d42b82",
+  "harness_sha256": "b8d021584cdd4a411844d957828754cad38fc563521f5fdaf28dcf888920506e",
+  "assembly": {
+    "assembly_id": "2",
+    "oper_expression": "1",
+    "asym_id_list": "B,E,F,H"
+  },
+  "atoms_per_chain": {
+    "B": 2785,
+    "E": 25,
+    "F": 1,
+    "H": 67
+  },
+  "carboxamide_oxygen": {
+    "atom_index": 5591,
+    "atom_name": "O",
+    "atom_type": "O",
+    "group_index": 695,
+    "group_name": "L7C",
+    "group_type": "small molecule",
+    "group_id": "401",
+    "chain_id": "E",
+    "chain_name": "B"
+  },
+  "gln185_backbone_oxygen": {
+    "atom_index": 3995,
+    "atom_name": "O",
+    "atom_type": "O",
+    "group_index": 495,
+    "group_name": "GLN",
+    "group_type": "amino acid",
+    "group_id": "185",
+    "chain_id": "B",
+    "chain_name": "B"
+  },
+  "water_oxygen_count": 67,
+  "ligand_shell_cutoff_angstrom": 4,
+  "near_waters": [
+    {
+      "atom_index": 5677,
+      "atom_name": "O",
+      "atom_type": "O",
+      "group_index": 774,
+      "group_name": "HOH",
+      "group_type": "water",
+      "group_id": "501",
+      "chain_id": "H",
+      "chain_name": "B",
+      "distance_to_carboxamide_oxygen_angstrom": 6.452991399343404,
+      "distance_to_gln185_backbone_oxygen_angstrom": 4.720419578808649,
+      "nearest_ligand_atom": "O1",
+      "minimum_ligand_distance_angstrom": 3.626248061012932
+    },
+    {
+      "atom_index": 5732,
+      "atom_name": "O",
+      "atom_type": "O",
+      "group_index": 829,
+      "group_name": "HOH",
+      "group_type": "water",
+      "group_id": "556",
+      "chain_id": "H",
+      "chain_name": "B",
+      "distance_to_carboxamide_oxygen_angstrom": 3.4375243999134004,
+      "distance_to_gln185_backbone_oxygen_angstrom": 3.675045169790432,
+      "nearest_ligand_atom": "F",
+      "minimum_ligand_distance_angstrom": 2.7674011274117856
+    },
+    {
+      "atom_index": 5741,
+      "atom_name": "O",
+      "atom_type": "O",
+      "group_index": 838,
+      "group_name": "HOH",
+      "group_type": "water",
+      "group_id": "565",
+      "chain_id": "H",
+      "chain_name": "B",
+      "distance_to_carboxamide_oxygen_angstrom": 5.032216012851586,
+      "distance_to_gln185_backbone_oxygen_angstrom": 4.943487129547323,
+      "nearest_ligand_atom": "F",
+      "minimum_ligand_distance_angstrom": 2.991570323425468
+    }
+  ],
+  "joint_oxygen_cutoff_angstrom": 3.5,
+  "waters_passing_both_oxygen_distances": [],
+  "water_with_smallest_maximum_oxygen_distance": {
+    "atom_index": 5732,
+    "atom_name": "O",
+    "atom_type": "O",
+    "group_index": 829,
+    "group_name": "HOH",
+    "group_type": "water",
+    "group_id": "556",
+    "chain_id": "H",
+    "chain_name": "B",
+    "distance_to_carboxamide_oxygen_angstrom": 3.4375243999134004,
+    "distance_to_gln185_backbone_oxygen_angstrom": 3.675045169790432,
+    "nearest_ligand_atom": "F",
+    "minimum_ligand_distance_angstrom": 2.7674011274117856
+  },
+  "ion": {
+    "atom_index": 5599,
+    "atom_name": "CL",
+    "atom_type": "CL",
+    "group_index": 696,
+    "group_name": "CL",
+    "group_type": "ion",
+    "group_id": "402",
+    "chain_id": "F",
+    "chain_name": "B",
+    "minimum_ligand_distance_angstrom": 14.387459747988869
+  },
+  "saved_views": [
+    {
+      "role": "assembly-2-observed",
+      "n_atoms": 2878,
+      "sha256": "71e805ebbd6e512fca1f4767db3167e187b5d837db3e1e1b5b738a6a359cd9d1",
+      "atom_map_sha256": "498dfeebe2fc5a936b5c4cba014b6aee1d49336c645769d83c625dc44ec93267",
+      "occupancy_and_coordinates_exact": true
+    },
+    {
+      "role": "protein-observed",
+      "n_atoms": 2785,
+      "sha256": "bb9d66153df0331c8a847468f174b72b5657a1d7875516f2836a5c6664307dfb",
+      "atom_map_sha256": "9de7737be09b4d0b72a04b15597030d79eb404fe3c7da5897da3e7ec240891f5",
+      "occupancy_and_coordinates_exact": true
+    },
+    {
+      "role": "protein-contact-water-observed",
+      "n_atoms": 2788,
+      "sha256": "bb279dfb47f2dd4bac39a20fb77cdf8a54c42bd545d47aab09c599b586b89c05",
+      "atom_map_sha256": "eb5f3f521eadaca2228a5d51cf7c023eddd00d521a79a2823800ec39b2171f0d",
+      "occupancy_and_coordinates_exact": true
+    }
+  ],
+  "preparations": 0,
+  "searches": 0
+}

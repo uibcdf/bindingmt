@@ -21,9 +21,10 @@ the earlier occupancy loss. The
 
 [OpenPLBind v2 receiving](pending_proposals/qualify_openplbind_references.md)
 records exact catalog and coordinate hashes, three selected ligand instances
-and the saved 7U2Z Site, Interface and footprint. Resume from the recorded
-assembly and environment decisions for OpenPLBind. The independent original
-panel has its own resumption checkpoint.
+and the saved 7U2Z Site, Interface and footprint. Resume from its mapped
+assembly 2 H5MSM views. Use the protein-only view for the first chemistry
+review and keep the recorded proximal waters with the observed reference.
+The independent original panel has its own resumption checkpoint.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and

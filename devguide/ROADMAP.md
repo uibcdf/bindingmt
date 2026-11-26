@@ -447,8 +447,9 @@ owns the earlier assembly occupancy loss. Search admission is pending.
 [OpenPLBind v2 reference intake](pending_proposals/qualify_openplbind_references.md)
 is a separate pilot. The three RCSB originals and selected assay values are
 verified. The 7U2Z observed Site and Interface reread with full provenance.
-Next establish its assembly 2 and preparation environment decisions. Keep
-the 7QC5 partial occupancy and 7LA9 bivalent dimer contexts in the ledger.
+Its assembly 2 and three-water shell are preserved in verified mapped H5MSM
+views. Next validate the chemistry for the protein-only preparation baseline.
+Keep the 7QC5 partial occupancy and 7LA9 bivalent dimer contexts in the ledger.
 
 The [copyable native workflow](../examples/site_interface/README.md) and
 the [request quickstart](../QUICKSTART.md#export-a-binding-request) cover the
