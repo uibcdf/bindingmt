@@ -21,8 +21,8 @@ The [joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#is
 accepts the finite export and comparison at the verified published tree.
 The [shared review update](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11580)
 submits all three decisions to MolSysSuite.
-The [full lineage and original-confidence case](binding_interface_peptide_receiving.md#remaining-full-p1-receiving)
-has an owner proposal and awaits the PeptideMT public export.
+The [full lineage and original-confidence control](binding_interface_peptide_receiving.md#remaining-full-p1-receiving)
+has a confirmed receiving scope and awaits the PeptideMT public export.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 verifies the saved P1 and H profiles from the development wheel. The final

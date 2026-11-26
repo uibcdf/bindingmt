@@ -3,8 +3,8 @@
 Owners: BindingMT #112, [PeptideMT #60](https://github.com/uibcdf/peptidemt/issues/60),
 MolSysSuite #195. Recorded: 2026-11-13.
 Status: the finite synthetic P2 handoff, P3 reporting call and first P1
-paired export and comparison are jointly accepted in source. The second P1
-profile is proposed and awaits its public export.
+paired export and comparison are jointly accepted in source. BindingMT confirmed
+the second P1 control scope and awaits its public export.
 [P2 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11418)
 · [P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
 · [First P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572)
@@ -573,10 +573,11 @@ of either original confidence value detectable. Movement and reordering
 already have independent coverage in the accepted first P1.
 [PeptideMT second P1 proposal](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11579).
 
-The proposed control is suitable for reviewing lineage and confidence in
-isolation. It still needs a public export with an explicit partial-map profile.
+BindingMT confirmed this control for reviewing lineage and confidence in
+isolation and requested the public export with an explicit partial-map profile.
 Keep the first profile's reading and validation behavior. A change of
 representation has its own admission and evidence.
+[BindingMT reply](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11583).
 
 PeptideMT still owns the exact original/derived export, the MolSysMT maps and
 the independent expectations for the full lineage case. Receive those inputs
