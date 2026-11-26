@@ -17,6 +17,7 @@ import numpy as np
 import pytest
 import pyunitwizard as puw
 
+from bindingmt._private.molsysmt_compat import compose_atom_maps
 from bindingmt.preparation._molsys import detached_provider_report
 from bmt_test_support.qualify_chemical_templates import snapshot
 
@@ -148,7 +149,7 @@ def test_synthetic_insertions_map_geometry_and_bindingmt_transport(small_source)
     geometry = _geometry(small_source, output, report)
     transported = detached_provider_report(report)
     assert json.loads(json.dumps(transported, allow_nan=False)) == transported
-    composed = msm.compose_atom_maps([report])
+    composed = compose_atom_maps([report])
     np.testing.assert_array_equal(
         composed['source_to_output_atom_indices'],
         report['source_to_output_atom_indices'],

@@ -6,6 +6,10 @@ case under [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43) or
 [#44](https://git.uibcdf.org/MolI/bindingmt/issues/44). The `3b9f2a0` native
 workflow receipt is preliminary evidence. Select the candidate after closeout.
 
+The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
+records the provider transition for site projection, interface context and
+map-aware export under [BindingMT #41](https://git.uibcdf.org/MolI/bindingmt/issues/41).
+
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
 qualifies actual use of saved native membership and declared geometry boxes
 after changing the session unit policy. The [finite T1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11555)

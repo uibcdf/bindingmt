@@ -2,6 +2,7 @@
 
 import molsysmt as msm
 
+from bindingmt._private.molsysmt_compat import compose_atom_maps
 from bindingmt._private.smonitor import ArgumentError
 from bindingmt.preparation._molsys import detached_provider_report
 
@@ -99,7 +100,7 @@ def finish_stage_maps(workflow, projection, written_order):
         return None
     hydrogen_report = workflow['hydrogen_addition']
     atom_map = detached_provider_report(
-        msm.compose_atom_maps(
+        compose_atom_maps(
             ([hydrogen_report] if hydrogen_report is not None else []) + [projection]
         )
     )

@@ -9,6 +9,7 @@ import pytest
 import pyunitwizard as puw
 from vina import Vina
 
+from bindingmt._private.molsysmt_compat import compose_atom_maps
 from bmt_test_support.molecular_fixtures import named_181l_pair
 from bmt_test_support.qualify_chemical_templates import detached_record, snapshot
 
@@ -38,7 +39,7 @@ def test_real_receptor_preserves_native_ids_values_and_completed_lineage(
             structure_indices=0,
             return_atom_map=True,
         )
-        composed = msm.compose_atom_maps(
+        composed = compose_atom_maps(
             [receptor.metadata['preparation_workflow']['atom_map'], mapping]
         )
         assert puw.configure.report() == policy
@@ -131,7 +132,7 @@ def test_serial_copy_cannot_claim_the_original_preparation_map(receptor):
     with pytest.raises(
         msm.StructuralInconsistencyError, match='Adjacent atom-map ids disagree'
     ):
-        msm.compose_atom_maps(
+        compose_atom_maps(
             [receptor.metadata['preparation_workflow']['atom_map'], mapping]
         )
     assert snapshot(receptor.source_molsys) == before

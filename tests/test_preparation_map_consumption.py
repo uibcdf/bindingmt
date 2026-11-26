@@ -9,6 +9,7 @@ import pyunitwizard as puw
 from molsysmt.native import Structures
 
 import bindingmt as bmt
+from bindingmt._private.molsysmt_compat import atom_map_owner
 from bmt_test_support.ligand_stage_fixtures import CHARGE, HYDROGEN, methanol_source
 from bmt_test_support.molecular_fixtures import declared_methanol
 from bmt_test_support.qualify_chemical_templates import snapshot
@@ -21,7 +22,7 @@ def test_generated_h_lineage_consumes_real_reports_and_stays_detached(
 ):
     source = methanol_source()
     before = snapshot(source)
-    compose = msm.compose_atom_maps
+    compose = atom_map_owner().compose_atom_maps
     hydrogenate = msm.build.add_missing_hydrogens
     calls = []
     hydrogen_results = []
@@ -38,7 +39,7 @@ def test_generated_h_lineage_consumes_real_reports_and_stays_detached(
         calls.append((reports, result))
         return result
 
-    monkeypatch.setattr(msm, 'compose_atom_maps', observed)
+    monkeypatch.setattr(atom_map_owner(), 'compose_atom_maps', observed)
     monkeypatch.setattr(msm.build, 'add_missing_hydrogens', observed_hydrogens)
     with puw.context(standard_units=[length_unit, 'fs', 'coulomb']):
         prepared = bmt.prepare_ligand(
@@ -90,14 +91,14 @@ def test_generated_h_lineage_consumes_real_reports_and_stays_detached(
 def test_no_h_stage_uses_projection_and_selected_input_axis(prepare, monkeypatch):
     source = msm.merge([declared_methanol(), declared_methanol()])
     before = snapshot(source)
-    compose = msm.compose_atom_maps
+    compose = atom_map_owner().compose_atom_maps
     calls = []
 
     def observed(reports):
         calls.append(deepcopy(reports))
         return compose(reports)
 
-    monkeypatch.setattr(msm, 'compose_atom_maps', observed)
+    monkeypatch.setattr(atom_map_owner(), 'compose_atom_maps', observed)
     prepared = prepare(
         source,
         selection=list(range(6, 12)),
@@ -182,7 +183,7 @@ def test_composition_failure_propagates_without_local_fallback(prepare, monkeypa
     def refuse(*args, **kwargs):
         raise error
 
-    monkeypatch.setattr(msm, 'compose_atom_maps', refuse)
+    monkeypatch.setattr(atom_map_owner(), 'compose_atom_maps', refuse)
     with pytest.raises(RuntimeError) as caught:
         prepare(source, selection='all', charge_options=CHARGE, typing_options=TYPING)
     assert caught.value is error

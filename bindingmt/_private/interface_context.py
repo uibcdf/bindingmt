@@ -7,6 +7,7 @@ import numpy as np
 import pyunitwizard as puw
 
 from bindingmt._private.interface_records import _require
+from bindingmt._private.molsysmt_compat import compose_atom_maps
 
 NATIVE_GEOMETRY_SOURCE = 'native_coordinates'
 
@@ -118,7 +119,7 @@ def source_metadata(
     msm, molecular_system, axes, frame, n_atoms, atom_map, source_structure_index
 ):
     if atom_map is not None:
-        mapping = msm.compose_atom_maps([atom_map])
+        mapping = compose_atom_maps([atom_map])
         _require(
             mapping['n_output_atoms'] == n_atoms,
             'atom_map',

@@ -5,6 +5,10 @@ agreed closeout of both BindingSite and BindingInterface before selecting and
 qualifying the exact Forgejo tag candidate. The Core-plus-Extended objective
 keeps its own scope and evidence.
 
+The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
+records the provider transition for site projection, interface context and
+map-aware export under [BindingMT #41](https://git.uibcdf.org/MolI/bindingmt/issues/41).
+
 The [current Site and Interface closeout record](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
 links the exercised source profiles and the actual owner dispositions. Use it
 for shared review and for resuming the first admitted external case.

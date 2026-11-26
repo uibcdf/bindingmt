@@ -8,6 +8,10 @@ closeouts. Preserve the recorded `3b9f2a0` wheel and receipt as the preliminary
 baseline. Select and qualify the final candidate under
 [BindingMT #71](https://git.uibcdf.org/MolI/bindingmt/issues/71) after closeout.
 
+The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
+records the provider transition for site projection, interface context and
+map-aware export under [BindingMT #41](https://git.uibcdf.org/MolI/bindingmt/issues/41).
+
 The [current owner and consumer dispositions](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
 are the starting point for the next case. They record the historical central
 thread at [MolSysSuite #126](https://git.uibcdf.org/MolI/MolSysSuite/issues/126),

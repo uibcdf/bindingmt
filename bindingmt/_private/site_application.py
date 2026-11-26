@@ -9,6 +9,7 @@ import numpy as np
 import pyunitwizard as puw
 
 from bindingmt._private.interface_records import _digest, _require
+from bindingmt._private.molsysmt_compat import compose_atom_maps
 from bindingmt._private.serialization import json_copy
 from bindingmt._private.site_domain_geometry import _padding, _quantity, _sealed
 from bindingmt._private.site_records import keys
@@ -676,14 +677,14 @@ def validate_staged_receptor(problem, prepared, exported, payload, backend_box):
         'receptor',
         'Require bounded atomic preparation/export reports before map normalization.',
     )
-    preparation_map = msm.compose_atom_maps([*prefix, projection])
+    preparation_map = compose_atom_maps([*prefix, projection])
     _require(
         preparation_map['n_source_atoms'] == normalized_count
         and preparation_map['n_output_atoms'] == prepared.n_atoms,
         'receptor',
         'Preparation report does not cover the normalized receptor axes.',
     )
-    combined = msm.compose_atom_maps([*prefix, projection, exported.atom_map])
+    combined = compose_atom_maps([*prefix, projection, exported.atom_map])
     _require(
         combined['n_output_atoms'] == prepared.n_atoms,
         'receptor',
