@@ -21,8 +21,8 @@ The [joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#is
 accepts the finite export and comparison at the verified published tree.
 The [shared review update](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11580)
 submits all three decisions to MolSysSuite.
-The [full lineage and original-confidence control](binding_interface_peptide_receiving.md#remaining-full-p1-receiving)
-has a confirmed receiving scope and awaits the PeptideMT public export.
+The [second P1 independently passed](binding_interface_peptide_receiving.md#independent-receiving-of-the-second-p1-export)
+on the published PeptideMT export. Its joint disposition follows in #44.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 verifies the saved P1 and H profiles from the development wheel. The final
@@ -30,8 +30,8 @@ candidate's own qualification follows the two closeouts.
 
 The [K/N input receipt](binding_site_owner_receiving.md#independent-receiving-of-the-receptor-and-c15)
 qualifies the common receptor and separate C15 native projection. Agree the
-[export route in #43](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11546),
-then receive the actual public exports from PeptideMT.
+[sequence-first export contract](binding_site_owner_receiving.md#proposed-sequence-first-kn-export)
+with PeptideMT in #43, then receive the actual public exports.
 
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
 covers cross-policy problem reconstruction and box export for both native

@@ -19,11 +19,11 @@ thread for GitHub #195. Both plans retain their own acceptance decisions.
 | --- | --- | --- |
 | BindingSite T0/T1 | The exact mapped 2PK4 derivative passed production staging with all 84 direct member rows under both Pint policies. The crossed owner map refused before engine entry. [Exact staged receipt](2026-11-24_topomt_source_frame.md#production-mapped-receptor-admission) · [BindingMT source acceptance](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11555). | Retain the finite source scope in the shared closeout. |
 | BindingSite H | BindingMT and PharmacophoreMT accepted the finite regional association. PharmacophoreMT independently exercised the saved H readback and overlay through the Python addon API. [Joint decision](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11437) · [Consumer evidence](../binding_site_pharmacophore_association.md#joint-case-h-acceptance-and-python-consumer-adoption). | Direct S1 import from the addon panel follows its later rollout. |
-| BindingSite P | BindingMT independently verified the common receptor and the separate C15 projection of 15 groups and 130 atoms. [K/N input receipt](../binding_site_owner_receiving.md#independent-receiving-of-the-receptor-and-c15). | Receive PeptideMT's actual K/N exports and independent expectations under #43. |
+| BindingSite P | BindingMT independently verified the common receptor and the separate C15 projection of 15 groups and 130 atoms. [K/N input receipt](../binding_site_owner_receiving.md#independent-receiving-of-the-receptor-and-c15). | Agree the [proposed sequence-first public export](../binding_site_owner_receiving.md#proposed-sequence-first-kn-export) in #43, then receive the effective K/N packages. |
 | BindingInterface M1/MN1/MN2 | MolSysMT closed its restricted contacts/SASA owner review. BindingMT received its native contacts and burial using those public calls, scoped to the selected participant union, with side losses, maps, units, and completed-empty coverage. The current source also has cross-policy geometry replay. [MolSysMT #597](https://git.uibcdf.org/MolI/molsysmt/issues/597) · [Contacts](../binding_interface_contacts.md) · [Burial](../binding_interface_burial.md) · [Replay](2026-11-24_interface_geometry_replay.md) | Use these source receipts for the bounded shared review. Record per-consumer acceptance and any installed qualification with their own inputs and scope. |
 | BindingInterface M2 | The optional saved TopoMT route received positive, evaluated-empty, unknown and failed original outcomes through scope-preserving record, footprint and cold readback controls. Availability remains an independent fact. TopoMT's native catalogue handoff remains open. [Saved route](../binding_interface_topomt_receiving.md) · [Scope checks](2026-11-24_topomt_interface_scope.md) · [TopoMT #150](https://git.uibcdf.org/MolI/topomt/issues/150) | Record receipt for the saved route in the shared review. Later native Topography profiles follow their own admission. |
 | BindingInterface H | The bounded Pint native ionic, hypothesis and characterization paths have source evidence. The optional unyt construction control passes with the [PyUnitWizard #85 correction](2026-11-24_unit_policy_receiving.md#pyunitwizard-85-receiving--2026-11-24). | Use Pint for milestone qualification. The regional H-R1 entry remains conditional on the selected Interface profile. [Native interactions](../binding_interface_native_interactions.md). |
-| BindingInterface P | P2, P3 and the first P1 export and comparison are jointly accepted. [P2 decision](../binding_interface_peptide_receiving.md#p2-joint-acceptance--2026-11-24) · [P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466) · [Joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572). | Receive the [requested public lineage and original-confidence export](../binding_interface_peptide_receiving.md#remaining-full-p1-receiving) for the second P1. |
+| BindingInterface P | P2, P3 and the first P1 export and comparison are jointly accepted. [P2 decision](../binding_interface_peptide_receiving.md#p2-joint-acceptance--2026-11-24) · [P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466) · [Joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572). | Record joint disposition after the [independent second P1 receiving](../binding_interface_peptide_receiving.md#independent-receiving-of-the-second-p1-export). |
 
 MolSysSuite accepted the exercised M1/MN1/MN2 and optional M2 profiles as
 the shared source-development baseline. Remaining per-consumer adoption
@@ -34,15 +34,22 @@ and release evidence follow their respective plans and issues.
 BindingMT submitted the three PeptideMT acceptance decisions to the shared
 review on 2026-11-25. At submission the canonical record still reflected the
 earlier P2 input-only state. MolSysSuite owns the canonical update and shared
-disposition. BindingMT confirmed the second P1 control scope. Its public
-artifacts and independent receiving remain pending. [Update submitted to MolSysSuite](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11580)
-· [BindingMT reply on the second P1](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11583).
+disposition. The second P1 subsequently passed independent receiving. Its
+joint disposition follows in #44. [Update submitted to MolSysSuite](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11580)
+· [PeptideMT second P1 delivery](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11593).
 
 The complete named Forgejo comment snapshot is retained locally at
 `.molsyssuite/closeout-reconciliation-20261124/forgejo.json`. This review uses
 the linked source evidence at its original scope. The separate MolSysMT
-namespace move remains in [BindingMT #41](https://git.uibcdf.org/MolI/bindingmt/issues/41),
-awaiting the provider's supported revision and dependency floor.
+namespace move remains in [BindingMT #41](https://git.uibcdf.org/MolI/bindingmt/issues/41).
+[PR #99](https://git.uibcdf.org/MolI/bindingmt/pulls/99) proposes a private
+adapter tested on both provider generations. Review of `bf06ebb2` verified
+all runtime call sites and the staged-helper digest. Three independent
+adapter probes confirmed old-entry forwarding, new-entry precedence and
+unchanged provider-error propagation. The temporary fallback is compatible
+with the existing provider generation and can be removed after the supported
+floor moves. The PR remains open. Its installed qualification and the separate
+PeptideMT exchange migration remain pending.
 
 ## Earlier input checkpoint
 

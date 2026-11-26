@@ -1395,8 +1395,8 @@ published producer commit. The atom swap keeps the native group axis. The
 accepts reporting contributions from the exact saved result. The
 [joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572)
 accepts the finite paired export and comparison at the published producer tree.
-BindingMT confirmed the [second P1 control scope](binding_interface_peptide_receiving.md#remaining-full-p1-receiving).
-Receive PeptideMT's public lineage and original-confidence export before closing P1.
+The [second P1 lineage and original-confidence export](binding_interface_peptide_receiving.md#independent-receiving-of-the-second-p1-export)
+passed independent receiving. Record its joint disposition before closing P1.
 The [shared review update](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11580)
 submits the three accepted cases for a MolSysSuite disposition.
 

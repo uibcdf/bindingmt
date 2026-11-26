@@ -4,7 +4,8 @@ Owners: BindingMT #112, [PeptideMT #60](https://github.com/uibcdf/peptidemt/issu
 MolSysSuite #195. Recorded: 2026-11-13.
 Status: the finite synthetic P2 handoff, P3 reporting call and first P1
 paired export and comparison are jointly accepted in source. BindingMT confirmed
-the second P1 control scope and awaits its public export.
+the second P1 control scope and independently verified its public export.
+Record its joint disposition in #44.
 [P2 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11418)
 · [P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
 · [First P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572)
@@ -579,11 +580,8 @@ Keep the first profile's reading and validation behavior. A change of
 representation has its own admission and evidence.
 [BindingMT reply](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11583).
 
-PeptideMT still owns the exact original/derived export, the MolSysMT maps and
-the independent expectations for the full lineage case. Receive those inputs
-under [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44), which
-stays open. Verify the following through the public read and validation
-boundary on the delivered pair under both Pint unit policies.
+The receiving scope checks the following through the public reading and
+validation boundary under both Pint unit policies.
 
 - Compare the original and derived axes with the owner maps. Check retained,
   removed and generated members, including the absence of source identity on a
@@ -595,6 +593,41 @@ boundary on the delivered pair under both Pint unit policies.
   result. Its value stays absent until an explicit reevaluation. Verify public
   save and readback after relocation, refusal of crossed artifacts or
   contradictory attributions, and preserve the delivered input hashes.
+
+### Independent receiving of the second P1 export
+
+PeptideMT delivered producer `220d4e8ecff920182643558e98cab2a49a08efae`
+and the version 2 public call in [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11593).
+The delivery head `30396024b6accb71c4e8df05a3e4c59e36fa6f71` and producer
+share tree `3f619b8072fc76cb3915cc4c4293fe630a5e6514`. BindingMT audited a
+temporary export of that producer and matched the three declared source
+hashes and all 18 assets against manifest SHA-256
+`4d27ef87bb5ccdf7fdace61bb3a7ee1d5c0d3ba8fcd15aeebe681db0d8aacb72`.
+
+`pytest --receptor=llm` passed 14 version 2 and four version 1 checks.
+`export_interface_context(..., schema_version=2)`, save, read and validate
+agree at the original and relocated paths under `nm/ps` and `pm/fs`.
+The complete forward and inverse maps retain 43 atoms. Original index 29
+has no destination, original 30 maps to derived 29, and derived 43 has
+no source. Both original confidence values retain their original address
+and provenance. Derived confidence and burial remain unavailable with
+`not_evaluated` and an absent value. The separately scoped monomer and
+original burial retain their identities. The refusals cover false
+retention, crossed attachment, wrong confidence context, crossed carrier
+and crossed monomer. The four version 1 round trips retain both original
+observations under both policies.
+
+The run used BindingMT `7294264`, PyUnitWizard `d9f7b23` and MolSysMT
+`be9aadc06`, with the mapped extension SHA-256
+`baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce`.
+The tests blocked extraction, SASA and burial execution. Both the original
+artifacts and manifest hashes held. Peak serial group RSS was below
+276 MiB. The source export was retired. The test, receipts and Pytest
+Receptor events are in `.molsyssuite/t1-installed-20261125/p1-lineage-independent-01/`.
+Hosted CI remains pending. Record the joint disposition for this saved
+synthetic lineage profile in #44. The verified PeptideMT producer still
+calls the former `msm.compose_atom_maps` in two places. Receiving with the
+relocated provider API is a separate PeptideMT compatibility follow-up.
 
 ## What is agreed and what is available
 
@@ -619,10 +652,10 @@ prediction/preparation/docking campaign. Small synthetic or saved examples suffi
 
 | Case | Owner-supported inputs and independent expectations | BindingMT checks when supplied | Present state |
 | --- | --- | --- | --- |
-| P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | [First pair jointly accepted](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572). Await the full export for lineage and confidence. |
+| P1: original/derived | Original and derived MolSys/H5MSM; public construction/export calls; retained/removed/generated and moved-existing maps; omissions, representation and original confidence provenance; affected observation and separately scoped reference. | Original observations stay on their context; derivative results name their actual context; generated atoms gain no invented parent identity/confidence; affected missing reevaluation is unavailable, not zero/current. Admission is operation specific. | [First pair jointly accepted](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572). The [second P1 independently passed](#independent-receiving-of-the-second-p1-export) on the published source and awaits joint disposition. |
 | P2: sequence/source/local | Nonidentity extraction/capping/permutation; actual MolSysMT maps; sequence-relative positions, original chain/residue addresses and local groups; chemical roles independent of generation history. | Map alignment survives reorder/save/read. Terminal groups have null sequence and source-residue fields. Generated core H has a null source-atom field and a core group with sequence and source residue. | Jointly accepted for the three verified synthetic pairs in development source. [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11418). |
 | P3: complete-system views | Full admitted participants/chemistry/occluders, explicit core/terminal atom/group subsets, independent additive sums where valid, coverage/denominator and partition/overlap policy. | Views preserve the fixed full calculation and its original contributors, with no silent population change/recalculation. Covalent caps remain in their participant. No automatic cap penalty/exclusion or affinity claim. | Jointly accepted at the published source with the exact saved reference. |
-| K/N information boundary | Actual separate permitted-site and no-supplied-localization requests plus public exported/submitted population, held-out reference and independent expectations. | N inherits no localization from reference, K, prior poses/contacts/crops/restraints or viewer state. Preserve requested/exported/executed facts separately. | Offered specification; no fake request/export is treated as execution. |
+| K/N information boundary | Actual separate permitted-site and no-supplied-localization requests plus public exported/submitted population, held-out reference and independent expectations. | N inherits no localization from reference, K, prior poses/contacts/crops/restraints or viewer state. Preserve requested/exported/executed facts separately. | [Sequence-first export under review](binding_site_owner_receiving.md#proposed-sequence-first-kn-export) in BindingSite #43. |
 | Comparison | Two poses of one pair with observable, criterion, frame, coverage/normalization; changed-criterion/coverage/partner adversary and meaningful/unsupported outcome. | Admit the particular comparison; unavailable is not zero. Structural descriptors, model confidence and affinity retain separate meanings. | [Jointly accepted](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572) for the first pair's fixed-frame RMSD and incomplete-axis control. |
 
 ## Current implemented boundaries that admission must respect

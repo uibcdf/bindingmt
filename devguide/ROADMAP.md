@@ -27,15 +27,16 @@ accepts the finite synthetic reporting call.
 The [joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572)
 accepts the finite export and comparison on PeptideMT's published `aea4c16`
 tree. BindingMT submitted the three decisions to the [MolSysSuite shared review](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11580).
-Resume #44 when PeptideMT delivers the [requested second P1 public export](binding_interface_peptide_receiving.md#remaining-full-p1-receiving).
+The [second P1 independently passed](binding_interface_peptide_receiving.md#independent-receiving-of-the-second-p1-export)
+on the published PeptideMT export. Record its joint disposition in #44.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 qualifies the saved P1 and H profiles on the private `33b5a36` wheel.
 
 The [K/N input receipt](binding_site_owner_receiving.md#independent-receiving-of-the-receptor-and-c15)
 verifies the common receptor and resolves all 15 C15 residues on the target
-through the owner maps. The [export proposal](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11546)
-is awaiting PeptideMT's choice of public route and actual exports.
+through the owner maps. The [proposed sequence-first export](binding_site_owner_receiving.md#proposed-sequence-first-kn-export)
+awaits agreement in #43 and receiving against the actual consumer path.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies native characterization reassociation with saved records across

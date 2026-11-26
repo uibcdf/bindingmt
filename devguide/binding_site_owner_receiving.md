@@ -167,6 +167,59 @@ partner and the provenance of any global domain required by N. Receive the
 public call, actual exports and independent expectations for both requests.
 [BindingMT reply](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11546).
 
+### Proposed sequence-first K/N export
+
+PeptideMT identified the sequence and declared chemistry as the first
+receiving boundary. BindingMT owns the public export. PeptideMT owns the
+permitted information and the inspection requirements of its consuming
+workflow. MolSysMT continues to own molecular identity and chemistry.
+`DockingProblem` normalizes a molecular partner with coordinates and
+requires a search domain. Its `to_dict()` records that problem's intent.
+The existing Interface exchanges describe other workflows.
+
+The proposed first call exports a request for inspection before a provider
+is selected or invoked. The fields and callable below are for review.
+
+```python
+bindingmt.export_binding_request(
+    destination,
+    receptor_h5msm=receptor_path,
+    receptor_structure_index=0,
+    peptide_sequence=sequence,
+    peptide_chemistry=declared_chemistry,
+    site_region=site_input,
+)
+```
+
+The call would publish a new directory containing `request.json` and the
+exact receptor H5MSM. It would return the manifest path. The manifest
+records the receptor's relative path and SHA-256, selected structure and
+associated chemical state, peptide sequence and agreed chemistry, and
+the supplied site state. PeptideMT and BindingMT must agree the chemistry
+fields and which consumer call will read the exported package.
+
+For K, the site input would couple the existing `BindingSite.resolve_region`
+record to the verified digest of its target H5MSM. Admit the region with
+`BindingSite.region_from_dict`, check target binding, selected frame/state
+and member correspondence against the exported receptor, and retain the
+projection, provenance and effective ordered indices. A digest association
+does not by itself prove molecular correspondence. For N, pass
+`site_region=None` in an independently constructed call. Its package
+contains only the agreed common inputs and absent-site request. C15,
+evaluation coordinates, derived selections and prior request state are
+outside its input boundary. The receptor's deposited ancestry remains
+part of its provenance.
+
+Receive the actual packages read by the consumer. Verify the 15 prepared
+groups and 130 effective C15 atoms for K and the independent, no-site N
+export with the same receptor and declared partner chemistry. Test reading
+N with K and evaluation inputs inaccessible, recheck the saved member
+and state axes, and refuse crossed receptor/region associations. Record
+the inspection as pre-provider evidence. Backend-specific coordinates,
+search-domain policy and execution follow only when a later integration
+requires them. Any global domain for N needs its own receptor-only policy.
+This proposal awaits the owner agreement in [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
+
 ## Execution and documentary evidence
 
 This checkpoint inspects source/contracts and publishes finite input requests.
