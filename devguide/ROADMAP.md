@@ -41,7 +41,9 @@ qualifies the saved P1 and H profiles on the private `33b5a36` wheel.
 
 The [K/N input receipt](binding_site_owner_receiving.md#independent-receiving-of-the-receptor-and-c15)
 verifies the common receptor and resolves all 15 C15 residues on the target
-through the owner maps. The [proposed sequence-first export](binding_site_owner_receiving.md#proposed-sequence-first-kn-export)
+through the owner maps. The [receptor/site rehearsal](binding_site_owner_receiving.md#receptor-and-site-envelope-rehearsal)
+verifies relocation, absent-site isolation and crossed-input refusal. The
+[proposed sequence-first export](binding_site_owner_receiving.md#proposed-sequence-first-kn-export)
 awaits agreement in #43 and receiving against the actual consumer path.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)

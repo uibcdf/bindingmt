@@ -35,7 +35,9 @@ verifies the saved P1 and H profiles from the development wheel. The final
 candidate's own qualification follows the two closeouts.
 
 The [K/N input receipt](binding_site_owner_receiving.md#independent-receiving-of-the-receptor-and-c15)
-qualifies the common receptor and separate C15 native projection. Agree the
+qualifies the common receptor and separate C15 native projection. The
+[receptor/site rehearsal](binding_site_owner_receiving.md#receptor-and-site-envelope-rehearsal)
+verifies their proposed packaging and readback boundary. Agree the
 [sequence-first export contract](binding_site_owner_receiving.md#proposed-sequence-first-kn-export)
 with PeptideMT in #43, then receive the actual public exports.
 

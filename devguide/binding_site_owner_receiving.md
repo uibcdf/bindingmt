@@ -223,7 +223,35 @@ MolSysMT confirmed to the maintainer that the delivered receptor and C15
 cover this sequence-first phase. Agreement with PeptideMT on the chemistry
 fields and consuming call is pending.
 
-## Execution and documentary evidence
+### Receptor and site envelope rehearsal
+
+BindingMT exercised the receptor and site portion of the sequence-first
+proposal in a task-local rehearsal. It wrote a `request.json` with the
+copied H5MSM path, digest, selected structure and state. K carries the
+detached C15 projection from `BindingSite.resolve_region` after admission
+through `BindingSite.region_from_dict` and comparison with the copied
+receptor's axes and atom-to-group membership. Both K and the independently
+created N were read back after relocating their directories. K retained
+the exact 15 groups and 130 ordered atoms. N used only the common receptor
+and the absent-site record, with the C15 annex and evaluation reference
+blocked in the test. The K rehearsal rejected a crossed carrier before
+creating its destination, including a control that supplied the crossed
+carrier's correct digest while retaining the original projection axes.
+
+Eight checks passed with `pytest --receptor=llm`, four each under Pint
+`nm/ps` and `pm/fs`. The run used BindingMT `3482c34`, MolSysMT `be9aadc06`
+and PyUnitWizard `d9f7b23`. The common carrier, C15 annex and deposited
+comparison-source hashes held. The serial group peaked below 204 MiB with
+a monitored 13 GiB available-memory reserve. The prototype, selectors and
+receipt are under `.molsyssuite/kn-receptor-receiving-20261125/`, with
+execution results in `export-envelope-01/`.
+
+This verifies the proposed receptor/site data boundary on the real owner
+inputs. The supported peptide-chemistry fields and the actual PeptideMT
+reader are the remaining agreements for the public export in
+[BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11647).
+
+## Original input-request documentary evidence
 
 This checkpoint inspects source/contracts and publishes finite input requests.
 It executes no molecular recovery, feature recognition, original engine, native

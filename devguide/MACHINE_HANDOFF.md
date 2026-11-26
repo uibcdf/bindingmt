@@ -44,6 +44,8 @@ accepts the finite pair and comparison at the published tree. The
 passed at the published producer. Record joint disposition in #44.
 The [K/N input receipt](binding_site_owner_receiving.md#independent-receiving-of-the-receptor-and-c15)
 verifies the common receptor and the separate 15-group C15 projection.
+The [receptor/site rehearsal](binding_site_owner_receiving.md#receptor-and-site-envelope-rehearsal)
+exercises relocation, absent-site isolation and crossed-input refusal.
 Agree the [sequence-first export proposal](binding_site_owner_receiving.md#proposed-sequence-first-kn-export)
 with PeptideMT, then check both effective exports.
 
