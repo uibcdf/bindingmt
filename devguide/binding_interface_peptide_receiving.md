@@ -2,10 +2,13 @@
 
 Owners: BindingMT #112, [PeptideMT #60](https://github.com/uibcdf/peptidemt/issues/60),
 MolSysSuite #195. Recorded: 2026-11-13.
-Status: the finite synthetic P2 handoff and P3 reporting call are jointly
-accepted in source. P1 remains open.
+Status: the finite synthetic P2 handoff, P3 reporting call and first P1
+paired export and comparison are jointly accepted in source. The second P1
+profile is proposed and awaits its public export.
 [P2 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11418)
-· [P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466).
+· [P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
+· [First P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572)
+· [Shared review update submitted](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11580).
 
 ## Initial owner disposition in Forgejo — 2026-11-24
 
@@ -560,20 +563,37 @@ The incomplete correspondence leaves the comparison unavailable, with no value.
 
 ### Remaining full P1 receiving
 
+PeptideMT proposed a second synthetic control for partial lineage maps and
+original-only confidence. Its locally checked derivative keeps nominal
+chemistry and coordinates while replacing one identity. The proposed map
+retains 43 atoms, leaves one original atom without a destination, and leaves
+one generated atom without a source. The derivative uses the removed atom's
+former index for a different retained atom. This makes index-based transfer
+of either original confidence value detectable. Movement and reordering
+already have independent coverage in the accepted first P1.
+[PeptideMT second P1 proposal](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11579).
+
+The proposed control is suitable for reviewing lineage and confidence in
+isolation. It still needs a public export with an explicit partial-map profile.
+Keep the first profile's reading and validation behavior. A change of
+representation has its own admission and evidence.
+
 PeptideMT still owns the exact original/derived export, the MolSysMT maps and
 the independent expectations for the full lineage case. Receive those inputs
 under [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44), which
-stays open. Reuse the same public read and validation boundary and verify the
-following on the delivered pair under both Pint unit policies.
+stays open. Verify the following through the public read and validation
+boundary on the delivered pair under both Pint unit policies.
 
 - Compare the original and derived axes with the owner maps. Check retained,
   removed and generated members, including the absence of source identity on a
   generated member. Keep moved retained atoms distinct from generated members.
 - Check that original-model confidence remains attached to its original context
-  and that the separately scoped reference retains its own identity.
+  even for a retained atom. Keep the separately scoped reference on its own
+  identity wherever the export includes it.
 - Recheck the affected observation's context and the unavailable derivative
   result. Its value stays absent until an explicit reevaluation. Verify public
-  save and readback and preserve the delivered input hashes.
+  save and readback after relocation, refusal of crossed artifacts or
+  contradictory attributions, and preserve the delivered input hashes.
 
 ## What is agreed and what is available
 

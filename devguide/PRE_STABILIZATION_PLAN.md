@@ -19,8 +19,10 @@ reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/
 accepts the finite synthetic reporting call.
 The [joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572)
 accepts the finite export and comparison at the verified published tree.
+The [shared review update](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11580)
+submits all three decisions to MolSysSuite.
 The [full lineage and original-confidence case](binding_interface_peptide_receiving.md#remaining-full-p1-receiving)
-awaits the PeptideMT export.
+has an owner proposal and awaits the PeptideMT public export.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 verifies the saved P1 and H profiles from the development wheel. The final

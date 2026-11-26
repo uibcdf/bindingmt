@@ -26,8 +26,9 @@ agreed saved reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bind
 accepts the finite synthetic reporting call.
 The [joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572)
 accepts the finite export and comparison on PeptideMT's published `aea4c16`
-tree. Resume #44 when PeptideMT supplies the
-[full lineage and original-confidence case](binding_interface_peptide_receiving.md#remaining-full-p1-receiving).
+tree. BindingMT submitted the three decisions to the [MolSysSuite shared review](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11580).
+Resume #44 with the proposed [second P1 lineage and original-confidence profile](binding_interface_peptide_receiving.md#remaining-full-p1-receiving)
+and its eventual public export.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 qualifies the saved P1 and H profiles on the private `33b5a36` wheel.

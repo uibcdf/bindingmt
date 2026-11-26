@@ -23,13 +23,20 @@ thread for GitHub #195. Both plans retain their own acceptance decisions.
 | BindingInterface M1/MN1/MN2 | MolSysMT closed its restricted contacts/SASA owner review. BindingMT received its native contacts and burial using those public calls, scoped to the selected participant union, with side losses, maps, units, and completed-empty coverage. The current source also has cross-policy geometry replay. [MolSysMT #597](https://git.uibcdf.org/MolI/molsysmt/issues/597) · [Contacts](../binding_interface_contacts.md) · [Burial](../binding_interface_burial.md) · [Replay](2026-11-24_interface_geometry_replay.md) | Use these source receipts for the bounded shared review. Record per-consumer acceptance and any installed qualification with their own inputs and scope. |
 | BindingInterface M2 | The optional saved TopoMT route received positive, evaluated-empty, unknown and failed original outcomes through scope-preserving record, footprint and cold readback controls. Availability remains an independent fact. TopoMT's native catalogue handoff remains open. [Saved route](../binding_interface_topomt_receiving.md) · [Scope checks](2026-11-24_topomt_interface_scope.md) · [TopoMT #150](https://git.uibcdf.org/MolI/topomt/issues/150) | Record receipt for the saved route in the shared review. Later native Topography profiles follow their own admission. |
 | BindingInterface H | The bounded Pint native ionic, hypothesis and characterization paths have source evidence. The optional unyt construction control passes with the [PyUnitWizard #85 correction](2026-11-24_unit_policy_receiving.md#pyunitwizard-85-receiving--2026-11-24). | Use Pint for milestone qualification. The regional H-R1 entry remains conditional on the selected Interface profile. [Native interactions](../binding_interface_native_interactions.md). |
-| BindingInterface P | P2, P3 and the first P1 export and comparison are jointly accepted. [P2 decision](../binding_interface_peptide_receiving.md#p2-joint-acceptance--2026-11-24) · [P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466) · [Joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572). | Receive [PeptideMT's full lineage and original-confidence export](../binding_interface_peptide_receiving.md#remaining-full-p1-receiving). |
+| BindingInterface P | P2, P3 and the first P1 export and comparison are jointly accepted. [P2 decision](../binding_interface_peptide_receiving.md#p2-joint-acceptance--2026-11-24) · [P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466) · [Joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572). | Agree the proposed second P1 scope with PeptideMT, then receive its [public lineage and original-confidence export](../binding_interface_peptide_receiving.md#remaining-full-p1-receiving). |
 
 MolSysSuite accepted the exercised M1/MN1/MN2 and optional M2 profiles as
 the shared source-development baseline. Remaining per-consumer adoption
 and release evidence follow their respective plans and issues.
 [Shared disposition](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11233)
 · [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11239).
+
+BindingMT submitted the three PeptideMT acceptance decisions to the shared
+review on 2026-11-25. At submission the canonical record still reflected the
+earlier P2 input-only state. MolSysSuite owns the canonical update and shared
+disposition. The second P1 remains a proposal pending the public artifacts
+and independent receiving. [Update submitted to MolSysSuite](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11580)
+· [PeptideMT proposal](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11579).
 
 The complete named Forgejo comment snapshot is retained locally at
 `.molsyssuite/closeout-reconciliation-20261124/forgejo.json`. This review uses

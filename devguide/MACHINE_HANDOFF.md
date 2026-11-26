@@ -12,6 +12,8 @@ The [current owner and consumer dispositions](checkpoints/2026-11-24_site_interf
 are the starting point for the next case. They record the historical central
 thread at [MolSysSuite #126](https://git.uibcdf.org/MolI/MolSysSuite/issues/126),
 the bounded Interface source-development disposition and the inputs still awaited.
+The [shared review update](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11580)
+submits the three PeptideMT consumer acceptances for reconciliation.
 
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
 records current native box recipe versions, exact cross-policy tests and
@@ -31,9 +33,9 @@ records the verified Python consumer under #43. The
 confirms that PeptideMT published the tested P2/P3 source tree and agreed
 the exact BindingMT reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
 accepts the finite synthetic reporting call. The [joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572)
-accepts the finite pair and comparison at the published tree. Resume #44 with
-the [full lineage and original-confidence export](binding_interface_peptide_receiving.md#remaining-full-p1-receiving)
-when PeptideMT delivers it.
+accepts the finite pair and comparison at the published tree. Review the
+[second P1 profile](binding_interface_peptide_receiving.md#remaining-full-p1-receiving)
+with PeptideMT, then receive its public lineage and original-confidence export.
 The [K/N input receipt](binding_site_owner_receiving.md#independent-receiving-of-the-receptor-and-c15)
 verifies the common receptor and the separate 15-group C15 projection.
 Agree the [actual export route](binding_site_owner_receiving.md#kn-export-contract-under-review)
