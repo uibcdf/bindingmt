@@ -219,7 +219,9 @@ the inspection as pre-provider evidence. Backend-specific coordinates,
 search-domain policy and execution follow only when a later integration
 requires them. Any global domain for N needs its own receptor-only policy.
 BindingMT published the proposal in [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11647).
-Agreement on the chemistry fields and consuming call is pending.
+MolSysMT confirmed to the maintainer that the delivered receptor and C15
+cover this sequence-first phase. Agreement with PeptideMT on the chemistry
+fields and consuming call is pending.
 
 ## Execution and documentary evidence
 

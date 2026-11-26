@@ -11,6 +11,8 @@ baseline. Select and qualify the final candidate under
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and
 map-aware export under [BindingMT #41](https://git.uibcdf.org/MolI/bindingmt/issues/41).
+The [installed development wheel](checkpoints/2026-11-25_molsysmt_atom_map_api.md#installed-development-wheel)
+passed the focused selection through both provider entries.
 
 The [current owner and consumer dispositions](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
 are the starting point for the next case. They record the historical central

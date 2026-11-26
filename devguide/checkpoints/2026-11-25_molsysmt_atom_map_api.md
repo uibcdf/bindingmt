@@ -87,12 +87,49 @@ and structured test output are in
 BindingMT published the integration and K/N scope update for MolSysMT in
 [BindingMT #41](https://git.uibcdf.org/MolI/bindingmt/issues/41#issuecomment-11651).
 
+## Installed development wheel
+
+The private development wheel
+`bindingmt-0.1.0+130.gd7a921c-py3-none-any.whl` came from BindingMT
+`d7a921c7a2582e33a555981970c00c9b29d602ec`. The build compared all 93
+runtime file hashes and the package metadata with that source. The wheel
+SHA-256 is `b394166271368b065e5e240ee32be2b07db3481e48bd2079b18f8bc57ad3af60`.
+
+Separate disposable Linux/Python 3.14 environments installed that same wheel.
+Each passed **six focused checks** with `pytest --receptor=llm`. The tests cover site
+permutation and generated ancestry, map-budget refusal, owner-error
+propagation, mapped contact context and saved offline contact readback.
+The adapter, site region and interface modules imported from the wheel.
+
+| MolSysMT source | Observed composer | Result |
+| --- | --- | --- |
+| `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44` | `molsysmt.compose_atom_maps` | 6 passed |
+| `928701104cc992d9d1e3b5cfcb57309bc3a7c32e` | `molsysmt.element.atom.compose_atom_maps` | 6 passed |
+
+Both cells used PyUnitWizard `d9f7b23` and the same mapped development
+extension with SHA-256
+`baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce`.
+The provider revisions share the Rust tree
+`298cdaead60a5710551d575cb0e30eb04317b319` and toolchain file. The new
+provider source was exported at the exact private Forgejo commit. That
+source-only export reported `0+unknown` without a generated build stamp.
+Its import used the existing isolated quantity overlay. The tested scopes
+are BindingMT installed and these two MolSysMT development sources.
+
+The cells ran serially on one CPU with a 13 GiB available-memory reserve.
+The largest sampled group RSS was below 304 MiB. Both disposable
+installations and the temporary provider export were retired. The exact
+selectors, origins, wheel, source snapshot and receipts are under
+`.molsyssuite/t1-installed-20261125/atom-map-wheel*` and
+`.molsyssuite/t1-installed-20261125/atom-map-provider.git`.
+
 ## Next receiving
 
-Check the installed candidate and retire the fallback when the minimum
-supported MolSysMT version includes the new entry. PeptideMT's exchange still
-uses the earlier entry and needs separate migration and receiving. The
+Carry the installed development evidence into candidate review and retire the
+fallback when the minimum supported MolSysMT version includes the new entry.
+PeptideMT's exchange needs its own migration and receiving. MolSysMT reported
+a verified local patch to the maintainer. The [second P1 receipt](../binding_interface_peptide_receiving.md#independent-receiving-of-the-second-p1-export)
+records the follow-up after integration by PeptideMT. The
 [sequence-first K/N export proposal](../binding_site_owner_receiving.md#proposed-sequence-first-kn-export)
-and the [verified second P1](../binding_interface_peptide_receiving.md#independent-receiving-of-the-second-p1-export)
-retain their own owner reviews. The saved scientific producer records keep
-their original scope.
+retains its own owner review. The saved scientific producer records keep their
+original scope.

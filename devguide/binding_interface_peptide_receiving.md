@@ -629,6 +629,10 @@ this saved synthetic lineage profile in [BindingMT #44](https://git.uibcdf.org/M
 The joint disposition follows there. The verified PeptideMT producer still
 calls the former `msm.compose_atom_maps` in two places. The reply records
 receiving with the relocated provider API as a PeptideMT compatibility follow-up.
+MolSysMT reported to the maintainer a local patch over `30396024` with 14
+focused checks passing on each provider generation. Receive the exact
+integrated PeptideMT revision before replaying the full saved second P1
+package with the relocated provider API.
 
 ## What is agreed and what is available
 

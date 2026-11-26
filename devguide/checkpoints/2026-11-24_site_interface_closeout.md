@@ -49,8 +49,9 @@ adapter probes confirmed old-entry forwarding, new-entry precedence and
 unchanged provider-error propagation. The temporary fallback is compatible
 with the existing provider generation and can be removed after the supported
 floor moves. The [direct integration](2026-11-25_molsysmt_atom_map_api.md#direct-integration)
-passed its focused source checks. Its installed qualification and the
-separate PeptideMT exchange migration remain pending.
+passed its focused source checks. The [installed development wheel](2026-11-25_molsysmt_atom_map_api.md#installed-development-wheel)
+passed six checks with each provider route. PeptideMT's exchange migration
+and exact candidate qualification remain separate.
 
 ## Earlier input checkpoint
 
