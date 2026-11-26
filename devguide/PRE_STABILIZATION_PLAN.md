@@ -13,9 +13,9 @@ records the source example under both Pint policies.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,
-and its full assembly, protein and water-shell projections. The next 7U2Z
-step starts from the mapped OXT completion and its preserved receptor
-bond-order assessment. Revisit API scope
+and its full assembly, protein and water-shell projections. Verified dry
+PDBQT exports and the frozen Vina plan await a suitable resource envelope
+after the recorded task RSS interruption. Revisit API scope
 after exercising the remaining provenance and preparation inputs.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)

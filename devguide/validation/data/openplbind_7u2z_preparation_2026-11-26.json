@@ -1,0 +1,301 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/bindingmt/issues/100",
+  "normalization": {
+    "raw_receipt_sha256": "8190b1f835091941df7d2e84b120db90ff43f86d3060776c7a75b50b928cec29",
+    "issue": "https://git.uibcdf.org/MolI/bindingmt/issues/100",
+    "bindingmt": "663a513d296077ba944f9c8d07c43a20fd7cee3d",
+    "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "pyunitwizard": "d9f7b23e834a8aa07a8443502126753ee3882c1f",
+    "parent_sha256": "c929f7dcf1ec5257eb92c89ee0f0f258961d205620640a46e228b6bb1994abd1",
+    "mapped_native_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "harness_sha256": "430fc1c338899acf2c976fe2c10232016fc15218c24e4efb282e085cf8ed6bda",
+    "source_normalization": {
+      "changed_bonds": 259,
+      "sha256": "94cb50f04623c12715bee85f70360842c139cc6bd594de2ce998ef4d40c60ef8"
+    },
+    "template_normalization": {
+      "changed_bonds": 0,
+      "sha256": "b318e01d6fac85fa4bbacd717ba9376e8cf9b43332a6c0ee98ca0d27315804d5"
+    },
+    "normalized_name_map_assessment": {
+      "status": "conflict",
+      "issue_counts": [
+        {
+          "status": "conflict",
+          "reason": "explicit_assignment_conflict",
+          "field": "bond_order",
+          "count": 44
+        }
+      ],
+      "graph": "same_stored_relationships",
+      "sha256": "85e1ab334cb4717d301da0b2dd4f553a88035bd2c5ad96e3aa994b65ac8f2beb"
+    },
+    "normalized_equivalent_map_assessment": {
+      "status": "compatible",
+      "issue_counts": [],
+      "graph": "same_stored_relationships",
+      "sha256": "4e9cba6c2da9d6820e32ae84e2a130fd2cb5fbbf93e6fa4fefe8fcb197030d65"
+    },
+    "correspondence_sha256": "7080e36b5fb6fec1c1800cd71e7b4e8555d082aef7af1e9a41b7d1df26c57804",
+    "applications": 0,
+    "hydrogen_generations": 0,
+    "searches": 0,
+    "normalized_h5msm_sha256": "527624df968a17571d0d17da351f87a822a7b6ce68084a52a8b3db95b89369c6",
+    "arginine_author_residues": [
+      50,
+      92,
+      96,
+      102,
+      111,
+      113,
+      141,
+      144,
+      148,
+      167,
+      180,
+      209,
+      220,
+      223,
+      278,
+      282,
+      306,
+      308,
+      319,
+      328,
+      344,
+      354
+    ]
+  },
+  "fixed_state": {
+    "raw_receipt_sha256": "61056ee5cb5f04a8fcce509213c3a47f16925c3d78777e04395664880812c15b",
+    "issue": "https://git.uibcdf.org/MolI/bindingmt/issues/100",
+    "bindingmt": "663a513d296077ba944f9c8d07c43a20fd7cee3d",
+    "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "pyunitwizard": "d9f7b23e834a8aa07a8443502126753ee3882c1f",
+    "parent_sha256": "8190b1f835091941df7d2e84b120db90ff43f86d3060776c7a75b50b928cec29",
+    "mapped_native_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "harness_sha256": "e81adeb3a8edd2cc93b54248bd8a6d7a78c1ee45c30e90b5d424cfac3350c3cf",
+    "hypothesis": {
+      "receptor_environment": "observed dry label chain B",
+      "observed_tyr216_atom_names": [
+        "N",
+        "CA",
+        "C",
+        "O",
+        "CB",
+        "CG",
+        "CD1",
+        "CD2",
+        "CE1",
+        "CE2",
+        "CZ",
+        "OH"
+      ],
+      "histidines": "HIE",
+      "histidine_distances": [
+        {
+          "author_residue_id": "106",
+          "minimum_to_ligand_angstrom": 12.371228112034796
+        },
+        {
+          "author_residue_id": "145",
+          "minimum_to_ligand_angstrom": 8.64630915477812
+        },
+        {
+          "author_residue_id": "173",
+          "minimum_to_ligand_angstrom": 19.78020386649237
+        },
+        {
+          "author_residue_id": "179",
+          "minimum_to_ligand_angstrom": 11.271298461135702
+        },
+        {
+          "author_residue_id": "299",
+          "minimum_to_ligand_angstrom": 32.14376687633235
+        },
+        {
+          "author_residue_id": "337",
+          "minimum_to_ligand_angstrom": 28.2664278252488
+        },
+        {
+          "author_residue_id": "381",
+          "minimum_to_ligand_angstrom": 28.918453589360553
+        }
+      ],
+      "n_terminal": "ammonium",
+      "c_terminal": "carboxylate",
+      "ligand": "neutral L7C CCD canonical CACTVS"
+    },
+    "receptor": {
+      "status": "applied",
+      "formal_charge_e": 6,
+      "n_atoms": 2786,
+      "h5msm_sha256": "4695b0a29a6a255b03fa23747dbe25e4ba0efb5221b92352675535667525f9bc",
+      "report_sha256": "50912a7d1538801fca3ab1677608c1a69c8d997e683ab8837dea5b9fb604c530",
+      "readiness_sha256": "6914a3e2e5f3d85d0c75d2594a574963fd53dd9ba9911c22eae44d6218218423",
+      "labels_coordinates_and_history_preserved": true
+    },
+    "ligand": {
+      "status": "applied",
+      "formal_charge_e": 0,
+      "n_atoms": 25,
+      "h5msm_sha256": "aa5724e601c2232bbe533b2ad0507adb7e2e0f0b8441e77c5d40eaabde214a32",
+      "report_sha256": "bbd8abaa0618e8c6f40f01bec33b630c99ae05318e04197823a3595012a99de3",
+      "readiness_sha256": "3553f66387da4e3d625ec35b843b83b397c87b627e19985a6fd92b80cdd70db1",
+      "labels_coordinates_and_history_preserved": true
+    },
+    "ligand_to_original_axis": [
+      5574,
+      5575,
+      5576,
+      5577,
+      5578,
+      5579,
+      5580,
+      5581,
+      5582,
+      5583,
+      5584,
+      5585,
+      5586,
+      5587,
+      5588,
+      5589,
+      5590,
+      5591,
+      5592,
+      5593,
+      5594,
+      5595,
+      5596,
+      5597,
+      5598
+    ],
+    "hydrogen_generations": 0,
+    "engine_preparations": 0,
+    "searches": 0
+  },
+  "preparation": {
+    "receptor": {
+      "raw_receipt_sha256": "85fed4b8396a1aa97f4eb10fe33de30183f2d9c66579f8f4665448fb56ffc78d",
+      "role": "receptor",
+      "fixed_state_receipt_sha256": "61056ee5cb5f04a8fcce509213c3a47f16925c3d78777e04395664880812c15b",
+      "fixed_state_sha256": "4695b0a29a6a255b03fa23747dbe25e4ba0efb5221b92352675535667525f9bc",
+      "h_h5msm_sha256": "1bb69b90c4c141bffab05827354929bee4fb0472fea2621f6ad362efc6595ddd",
+      "h_report_sha256": "3755ca216e1dc05f1111b70257a432eeafcc5919c1aab265e89d5077200fe5dc",
+      "n_heavy_atoms": 2786,
+      "n_h_added": 2812,
+      "hydrogen_attribute_policy": "strict",
+      "hydrogen_attribute_losses": [],
+      "hydrogen_label_map_sha256": "232a84cb5a4fed39118f22a52a1f8958fddaa0bfd544dd38db9d551557e9cf12",
+      "n_generated_labels_changed": 2812,
+      "pdbqt_sha256": "275b8920023a157430c7bafaa8465ad3973b4f66592bbec7203147370e65c7db",
+      "n_pdbqt_atoms": 3408,
+      "charge_audit_sha256": "0cc7f3f17a81b6c0396d0623eefec0cca2bf07d9febe8df6dc7ff7c5fdcf4a7d",
+      "declaration_sha256": "a883c1a5025b010fa34ec8b59a2eb643689d61f4899bf1c70cf53c9a95d4cf92",
+      "pdbqt_retained_axis_sha256": "0301cd86f441040c6fd6998726750ab66ebd50c9be180e5453d0e6882cbd1eb3",
+      "charge_audit": "consistent",
+      "total_charge_e": 5.999999999999993,
+      "local_hydrogen_geometry_only": true,
+      "searches": 0,
+      "harness_sha256": "37b54ab8d3e7638ba5463fe52c2d49a41f8043b572b1b2dbd02b5e2f96abf250"
+    },
+    "ligand": {
+      "raw_receipt_sha256": "b39b6765719ef78d3a7f0aa2ded5852051b6650d11b17521e42de61e2c0158f5",
+      "role": "ligand",
+      "fixed_state_receipt_sha256": "61056ee5cb5f04a8fcce509213c3a47f16925c3d78777e04395664880812c15b",
+      "fixed_state_sha256": "aa5724e601c2232bbe533b2ad0507adb7e2e0f0b8441e77c5d40eaabde214a32",
+      "h_h5msm_sha256": "530a237d30230aab16732dd49ff6a29dbdcc833659eee9395ec27b37d053d714",
+      "h_report_sha256": "b2e89fc085de13cabe1520b0ba60c7b407819a39c0495ee94482c85667200d03",
+      "n_heavy_atoms": 25,
+      "n_h_added": 20,
+      "hydrogen_attribute_policy": "intersection",
+      "hydrogen_attribute_losses": [
+        "b_factor",
+        "occupancy"
+      ],
+      "hydrogen_label_map_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "n_generated_labels_changed": 0,
+      "pdbqt_sha256": "fe0db4da7b479c9a663d57a88c1b923dde94b59b9fb2bf431b476e886599ff04",
+      "n_pdbqt_atoms": 26,
+      "charge_audit_sha256": "6ea137454d306d81a983c62f07fe77d08f0b8842370a5d49b88acb18302fc00e",
+      "declaration_sha256": "80efd8d64aea96a4298882a1f7d4c85c2b78d19a1491546af69616109e13f175",
+      "pdbqt_retained_axis_sha256": "03483565ea55e1d41c8eb03f11371d57450fe57a484e9fae2c167113287176dd",
+      "charge_audit": "consistent",
+      "total_charge_e": -1.1102230246251565e-16,
+      "local_hydrogen_geometry_only": true,
+      "searches": 0,
+      "harness_sha256": "37b54ab8d3e7638ba5463fe52c2d49a41f8043b572b1b2dbd02b5e2f96abf250"
+    }
+  },
+  "engine_runtime": {
+    "source": "conda-forge linux-64",
+    "conda_sha256": {
+      "vina-1.2.7-py314ha160325_0.conda": "9a337ada583bf92635f34211c7c3dc47249b0bd85b912432a53b46f4e795d824",
+      "libboost-1.86.0-hd24cca6_5.conda": "a17ae9fd2af96eac7c29072b3e345ec3c2af42f18e33102633ab4440c1168ef7"
+    },
+    "vina_extension_sha256": "d911feae47031bb4ea148ea6bdc74f24117449af25db49f4c8768e7b79673143",
+    "mapped_boost_sha256": {
+      "libboost_thread.so.1.86.0": "36d5d84c9e50c63898a0e0d3473b81b4d93d3abe3cf76c4ab2f26ab30c9b4d52",
+      "libboost_filesystem.so.1.86.0": "24bde9b4d2c6a1bc1e728db197c874b2c2434e80d762070e2cc50e15bbc28e5f"
+    },
+    "shared_prefix_changed": false
+  },
+  "search": {
+    "plan_sha256": "73de2fee58bde2d50c7ce51256e13e0b1f4d6302e96391231b75e51f510a847f",
+    "protocol_and_bounds": {
+      "scope": "One local rigid-ligand dry deposited-coordinate redocking control for 7U2Z",
+      "receptor_pdbqt_sha256": "275b8920023a157430c7bafaa8465ad3973b4f66592bbec7203147370e65c7db",
+      "ligand_pdbqt_sha256": "fe0db4da7b479c9a663d57a88c1b923dde94b59b9fb2bf431b476e886599ff04",
+      "ligand_fixed_state_sha256": "aa5724e601c2232bbe533b2ad0507adb7e2e0f0b8441e77c5d40eaabde214a32",
+      "box_rule": "Observed L7C heavy-atom bounds plus 8 angstrom per side. Reference-derived search region.",
+      "box_padding_angstrom": 8,
+      "maximum_box_dimension_angstrom": 30,
+      "protocol": {
+        "cpu": 1,
+        "seed": 7126,
+        "exhaustiveness": 2,
+        "n_poses": 5,
+        "energy_range": "3 kcal/mol",
+        "scoring": "vina",
+        "capture_backend_inputs": true
+      },
+      "attempts": 1,
+      "recovery_cutoff_angstrom": 2.0,
+      "direct_contact_cutoff_angstrom": 4.0,
+      "require_high_rank_recovery": false
+    },
+    "resolved_plan_sha256": "1c1b4d691a152fb7ccd6815d76b44701c5cf31406d6eb18c4e1fdbdbbeb31d58",
+    "actual_box_size_angstrom": [
+      20.35600000000001,
+      24.993,
+      26.144000000000002
+    ],
+    "interrupted_outcome": {
+      "raw_receipt_sha256": "ec75dc422eb2cfddac391c1e04d1786ef589408605bc8b7a45c398f2422e51bb",
+      "process_started": true,
+      "exit_code": -15,
+      "resource_interruption": "owned_group_RSS_limit",
+      "termination_signal": 15,
+      "elapsed_seconds": 3.11995162605308,
+      "minimum_available_bytes": 40958619648,
+      "sampled_peak_group_rss_bytes": 537210880,
+      "samples": 31,
+      "policy": {
+        "cpu": 6,
+        "nice": 10,
+        "workers": 1,
+        "available_reserve_bytes": 13958643712,
+        "group_rss_limit_bytes": 536870912,
+        "address_space_bytes": 2147483648,
+        "cpu_seconds": 45,
+        "wall_seconds": 180
+      },
+      "remaining_live_owned_pids": [],
+      "group_terminal": true
+    },
+    "completed_searches": 0,
+    "pose_artifact_available": false,
+    "removed_staged_copy_count": 2
+  }
+}

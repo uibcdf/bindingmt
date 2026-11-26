@@ -217,18 +217,87 @@ relationships. Its bond-order evaluation still reports 259 aromatic
 representation items and 44 explicit order conflicts, all at `CZ–NH1` or
 `CZ–NH2` in 22 arginines. No stored disulfide or distance candidate was found.
 The comparison uses ammonium/carboxylate termini and HIE for seven histidines
-as a declared test hypothesis. Receptor protonation remains open. The next
-check should use the provider's aromatic normalization on a fresh copy and
-assess explicit equivalent atom correspondence for the affected arginines.
-Keep the original name-based conflict as evidence. The source labels and
-recorded orders remain authority for the original input. [MolSysMT preparation cookbook](https://git.uibcdf.org/MolI/molsysmt/src/commit/be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44/docs/content/user/cookbook/applying_chemical_templates.md)
+as a declared test hypothesis. The later [dry preparation](#7u2z-dry-preparation-and-interrupted-redocking)
+retains this name-based conflict and tests equivalent correspondence on a
+fresh copy. Source labels and recorded orders remain authority for the
+original input. [MolSysMT preparation cookbook](https://git.uibcdf.org/MolI/molsysmt/src/commit/be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44/docs/content/user/cookbook/applying_chemical_templates.md)
 
 The successful cells ran serially on one logical CPU with a 13 GiB reserve
 and sampled family RSS below 299 MiB. Full file and report bytes are under
 `.molsyssuite/t1-installed-20261125/` in `openplbind-7u2z-chemistry-01/`,
 `openplbind-7u2z-terminal-02/`, `openplbind-7u2z-graph-01/` and
-`openplbind-7u2z-graph-conflicts/`. Template application, hydrogen placement,
-engine preparation and docking are pending.
+`openplbind-7u2z-graph-conflicts/`.
+
+### 7U2Z dry preparation and interrupted redocking
+
+The [preparation and execution receipt](../validation/data/openplbind_7u2z_preparation_2026-11-26.json)
+binds these measurements to the exact observed inputs, prepared PDBQT files,
+software binaries, declared search and monitoring outcome. MolSysMT
+normalized 259 explicitly aromatic bonds on the receptor copy. The
+comparison template already uses the normalized representation. Repeating
+the assessment with the name-based map retained the 44 arginine conflicts.
+Exchanging just the `NH1`/`NH2` correspondence in the 22 affected template
+groups produced `compatible` with zero issues. Each mapped nitrogen has
+the same sole heavy neighbor `CZ` within its observed group. The map keeps
+a bijection over all 2,786 atoms, and the source names, bonds and coordinates
+survive. The initial detached JSON harness encountered the owner's NaN
+sentinel for missing original bond orders. The revised receipt projects
+those unavailable orders as JSON null and the H5MSM retains native history.
+
+MolSysMT applied both templates on copies, preserving heavy coordinates,
+source labels and preparation histories through H5MSM 1.0 roundtrips.
+The receptor hypothesis is the dry deposited chain B with seven neutral
+HIE histidines, an ammonium N-terminus and a carboxylate C-terminus. The
+closest histidine heavy atom is 8.646 Å from the ligand. It is a declared
+model choice and the distances give proximity information only. The
+receptor keeps the deposited Tyr216 atoms. The original article describes
+an experimentally selected phosphorylated Tyr216 sample, so the simulation
+proxy and the experimental sample have distinct chemical provenance.
+The ligand hypothesis is the neutral CCD reference. [Original study, sections 4.1 and 4.6](https://www.mdpi.com/1422-0067/23/7/3856)
+
+Fixed-state MolSysMT/RDKit local placement added hydrogens before explicit
+Gasteiger–Marsili charge assignment and AutoDock4 `chemical_environment`
+typing. BindingMT projected the nonpolar H and rendered PDBQT through
+MolSysMT. Retained maps cover all heavy atoms and serialized coordinates
+agree within 0.0005 Å plus rounding tolerance. The generated receptor H
+names were assigned short, residue-local labels for the PDBQT boundary,
+with exact relabel evidence. The ligand's H-placement working copy records
+occupancy and B-factor loss. Both prepared charge audits were consistent.
+
+| Role | Heavy atoms | Generated H | Exported PDBQT atoms | Total charge (e), rounded |
+| --- | ---: | ---: | ---: | ---: |
+| Receptor | 2,786 | 2,812 | 3,408 | +6 |
+| L7C, rigid | 25 | 20 | 26 | 0 |
+
+The registered test is a **single local rigid-ligand redocking control**. The
+bounding box uses the observed ligand plus 8 Å per side and measures
+20.356 × 24.993 × 26.144 Å. The Vina protocol fixes CPU 1, seed 7126,
+exhaustiveness 2, up to five poses and a 3 kcal/mol output window. The
+evaluation uses 25 heavy atoms in the original receptor frame, a 2 Å
+symmetry-corrected RMSD cutoff and 4 Å direct contacts against the saved
+observed Interface. This is a known-site control with bound ligand geometry.
+
+The first preflight caught the harness's numeric energy-window declaration
+before calling `dock`. The next request stopped at dependency admission
+because the Conda environment lacked Vina. The pinned `conda-forge` 1.2.7
+CPython 3.14 build and its required Boost 1.86 libraries were received in a
+process-local overlay using the provider's hashes. The default Conda prefix
+was kept intact. After loading the verified extension, the bounded run
+reached the docking request and staged both PDBQT inputs. The supervisor
+terminated the owned process at a sampled 537,210,880 bytes family RSS
+against its 512 MiB cap. Available host memory remained above 38 GiB, and
+the process group exited. Zero completed searches and zero saved poses
+were observed. The two exact staged temporary copies were retired. No
+repeat was launched after the resource stop. [Conda-forge Vina build](https://anaconda.org/conda-forge/vina/files)
+
+Keep the full artifacts under `.molsyssuite/t1-installed-20261125/` in
+`openplbind-7u2z-normalization-02/`, `openplbind-7u2z-fixed-state-01/`,
+`openplbind-7u2z-prepared-*-01/` and `openplbind-7u2z-local-redocking-03/`.
+The overlay lives in `.molsyssuite/openplbind-v2-20261126/vina-1.2.7/`.
+Resume the frozen search with a suitable monitored resource envelope and
+a task-owned temporary directory. Subsequent analysis starts only after
+the complete declared search result is saved. Chemical-state sensitivity,
+hydrated preparation and any affinity claim retain independent evidence.
 
 ## Access options and limits
 
@@ -256,9 +325,9 @@ provider operations.
 
 ## Acceptance and next action
 
-- For 7U2Z, continue the dry preparation review from the mapped terminal
-  completion and address the chemical representation conflicts above.
-  Preserve the observed contact Site and Interface for evaluation.
+- For 7U2Z, preserve the prepared inputs and observed contact Site and
+  Interface. Resume the frozen dry redocking after the recorded
+  resource interruption when a suitable execution envelope is available.
   Review water-containing preparation
   against the recorded shell. For 7QC5, resolve symmetry-related ligand placements and
   preserve the original occupancy documented above. Confirm the applicability
