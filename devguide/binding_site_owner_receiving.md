@@ -220,8 +220,8 @@ search-domain policy and execution follow only when a later integration
 requires them. Any global domain for N needs its own receptor-only policy.
 BindingMT published the proposal in [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11647).
 MolSysMT confirmed to the maintainer that the delivered receptor and C15
-cover this sequence-first phase. Agreement with PeptideMT on the chemistry
-fields and consuming call is pending.
+cover this sequence-first phase. PeptideMT supplied the chemistry and reader
+requirements in [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11657).
 
 ### Receptor and site envelope rehearsal
 
@@ -247,9 +247,85 @@ receipt are under `.molsyssuite/kn-receptor-receiving-20261125/`, with
 execution results in `export-envelope-01/`.
 
 This verifies the proposed receptor/site data boundary on the real owner
-inputs. The supported peptide-chemistry fields and the actual PeptideMT
-reader are the remaining agreements for the public export in
-[BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11647).
+inputs. The public calls below use the same boundary.
+
+### Public sequence-first request 0.1
+
+`export_binding_request` writes a new directory containing `request.json`
+and `receptor.h5msm`. It checks the copied receptor and site association
+before publishing the manifest and refuses an existing destination. For K,
+pass a mapping with the SHA-256 of the supplied receptor as `target_sha256`
+and the detached `BindingSite.resolve_region` result as `record`. The
+admitted projection must be complete and nonempty, with matching structure,
+state, counts and atom-to-group membership. For N, construct a separate
+call from the common inputs and pass `site_region=None`.
+
+The first profile uses canonical uppercase residue codes, excludes terminal
+groups from sequence numbering and records the agreed chemistry explicitly.
+Use `acetyl` for the N terminus and `primary_amide` for the C terminus.
+`canonical_l` declares canonical stereochemistry for the residues, including
+the additional side-chain center of threonine. Nominal pH is a declaration.
+`formal_charge` declares signed integers in `e`. Overrides are one-based, omit
+standard neutral side chains and sum to `expected_total` with the two neutral
+terminal groups. These are model declarations for inspection. Molecular
+assignment and coordinate preparation retain their provider contracts.
+
+```python
+import bindingmt as bmt
+
+chemistry = {
+    'n_terminal': 'acetyl',
+    'c_terminal': 'primary_amide',
+    'nominal_ph': 8.0,
+    'stereochemistry': 'canonical_l',
+    'formal_charge': {
+        'unit': 'e',
+        'side_chain_overrides': [
+            {'position': 1, 'value': -1},
+            {'position': 5, 'value': -1},
+            {'position': 8, 'value': 1},
+            {'position': 12, 'value': -1},
+        ],
+        'expected_total': -2,
+    },
+}
+
+manifest = bmt.export_binding_request(
+    destination,
+    receptor_h5msm=receptor_path,
+    receptor_structure_index=0,
+    peptide_sequence='ETFSDLWKLLPEN',
+    peptide_chemistry=chemistry,
+    site_region=site_input,
+)
+request = bmt.BindingRequest.read(manifest)
+carrier = request.validate_carrier()
+```
+
+`BindingRequest.read` admits the manifest without opening the receptor.
+`receptor` returns the relative path, digest, structure and state. The
+`peptide_sequence`, `peptide_chemistry` and `site_region` properties expose
+detached values. `site_region` returns the typed projection record or `None`.
+`validate_carrier()` checks the packaged H5MSM bytes, structure-state relation
+and supplied site target again, then returns the resolved file path. The 0.1
+schema contains the receptor, peptide declaration and explicit site state.
+Provider selection, a global domain for N and execution have separate scopes.
+
+The focused source suite passed 14 cases via `pytest --receptor=llm`. The
+independent public-path receiving cell passed eight additional cases on the
+previously verified H5MSM and C15 under Pint `nm/ps` and `pm/fs`. The actual
+exporter and reader preserved the agreed chemistry and exact K region, moved
+both packages and read N with access to C15 and the evaluation source blocked.
+Crossed carriers refused on the digest or, with a changed digest, the target
+axes. The first independent cell's four refusal assertions expected the
+prototype's error wording. The corrected cell checked the public diagnostics.
+Exact selectors, package readbacks, hashes and resource receipts are under
+`.molsyssuite/kn-receptor-receiving-20261125/public-envelope-*` and
+`.molsyssuite/t1-installed-20261125/binding-request-source-*`.
+
+PeptideMT can now construct and inspect the two actual consumer packages.
+Their independent readback and the recorded shared disposition complete the
+next receiving step in [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
 
 ## Original input-request documentary evidence
 

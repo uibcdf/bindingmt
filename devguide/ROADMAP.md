@@ -43,8 +43,8 @@ The [K/N input receipt](binding_site_owner_receiving.md#independent-receiving-of
 verifies the common receptor and resolves all 15 C15 residues on the target
 through the owner maps. The [receptor/site rehearsal](binding_site_owner_receiving.md#receptor-and-site-envelope-rehearsal)
 verifies relocation, absent-site isolation and crossed-input refusal. The
-[proposed sequence-first export](binding_site_owner_receiving.md#proposed-sequence-first-kn-export)
-awaits agreement in #43 and receiving against the actual consumer path.
+[public sequence-first request](binding_site_owner_receiving.md#public-sequence-first-request-01)
+is implemented. Review the actual PeptideMT packages and isolated consumer readback in #43.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies native characterization reassociation with saved records across

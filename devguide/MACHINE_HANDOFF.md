@@ -46,8 +46,8 @@ The [K/N input receipt](binding_site_owner_receiving.md#independent-receiving-of
 verifies the common receptor and the separate 15-group C15 projection.
 The [receptor/site rehearsal](binding_site_owner_receiving.md#receptor-and-site-envelope-rehearsal)
 exercises relocation, absent-site isolation and crossed-input refusal.
-Agree the [sequence-first export proposal](binding_site_owner_receiving.md#proposed-sequence-first-kn-export)
-with PeptideMT, then check both effective exports.
+Use the [public sequence-first request](binding_site_owner_receiving.md#public-sequence-first-request-01)
+to receive and check PeptideMT's two effective exports in #43.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 uses the verified `33b5a36` wheel for 16 saved P1 and ten saved H checks.

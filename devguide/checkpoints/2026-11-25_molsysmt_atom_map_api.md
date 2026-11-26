@@ -130,6 +130,6 @@ fallback when the minimum supported MolSysMT version includes the new entry.
 PeptideMT's exchange needs its own migration and receiving. MolSysMT reported
 a verified local patch to the maintainer. The [second P1 receipt](../binding_interface_peptide_receiving.md#independent-receiving-of-the-second-p1-export)
 records the follow-up after integration by PeptideMT. The
-[sequence-first K/N export proposal](../binding_site_owner_receiving.md#proposed-sequence-first-kn-export)
-retains its own owner review. The saved scientific producer records keep their
+[public sequence-first K/N request](../binding_site_owner_receiving.md#public-sequence-first-request-01)
+retains its own consumer receiving. The saved scientific producer records keep their
 original scope.

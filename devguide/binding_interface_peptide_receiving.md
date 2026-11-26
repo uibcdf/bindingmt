@@ -633,6 +633,9 @@ MolSysMT reported to the maintainer a local patch over `30396024` with 14
 focused checks passing on each provider generation. Receive the exact
 integrated PeptideMT revision before replaying the full saved second P1
 package with the relocated provider API.
+PeptideMT reported that local candidate `b2d15ea` passed saved P1 and P2
+receiving with MolSysMT `98d662b` and `be9aadc06`. Its published commit and
+independent repeat are pending. [PeptideMT update](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11658).
 
 ## What is agreed and what is available
 

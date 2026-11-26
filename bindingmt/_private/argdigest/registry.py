@@ -53,6 +53,15 @@ def _boolean(argument):
     return digest
 
 
+def _request_path(argument):
+    def digest(value, caller=None):
+        if not isinstance(value, (str, Path)) or not str(value):
+            raise _invalid(argument, caller, 'Supply a nonempty filesystem path.')
+        return Path(value)
+
+    return digest
+
+
 def digest_energy_range(energy_range, caller=None):
     if energy_range is None:
         energy_range = puw.quantity(3.0, 'kcal/mol')
@@ -726,6 +735,11 @@ ARGUMENT_DIGESTERS = {
     'extensions': _optional_mapping('extensions'),
     'experimental': _boolean('experimental'),
     'path': _provider_owned,
+    'destination': _request_path('destination'),
+    'receptor_h5msm': _request_path('receptor_h5msm'),
+    'peptide_sequence': _optional_string('peptide_sequence'),
+    'peptide_chemistry': _mapping('peptide_chemistry'),
+    'site_region': _optional_mapping('site_region'),
     'reason': _optional_string('reason'),
     'unit': digest_backend_unit,
     'index': digest_outcome_index,

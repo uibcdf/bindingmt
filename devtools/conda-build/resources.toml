@@ -28,6 +28,7 @@ required_paths = [
   "site-packages/bindingmt/_version.py",
   "site-packages/bindingmt/aggregation.py",
   "site-packages/bindingmt/batch.py",
+  "site-packages/bindingmt/binding_request.py",
   "site-packages/bindingmt/comparison.py",
   "site-packages/bindingmt/core/__init__.py",
   "site-packages/bindingmt/core/_scores.py",

@@ -38,6 +38,7 @@ from .core import (
     verify_captured_inputs,
 )
 from .dock import dock
+from .binding_request import BindingRequest, export_binding_request
 from .chemical_interfaces import (
     characterize_interface_interactions,
     build_interface_pharmacophore,
@@ -63,6 +64,8 @@ from .view import show, view
 
 __all__ = [
     'BindingSite',
+    'BindingRequest',
+    'export_binding_request',
     'characterize_interface_interactions',
     'build_interface_pharmacophore',
     'ContactFootprint',

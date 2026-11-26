@@ -37,9 +37,9 @@ candidate's own qualification follows the two closeouts.
 The [K/N input receipt](binding_site_owner_receiving.md#independent-receiving-of-the-receptor-and-c15)
 qualifies the common receptor and separate C15 native projection. The
 [receptor/site rehearsal](binding_site_owner_receiving.md#receptor-and-site-envelope-rehearsal)
-verifies their proposed packaging and readback boundary. Agree the
-[sequence-first export contract](binding_site_owner_receiving.md#proposed-sequence-first-kn-export)
-with PeptideMT in #43, then receive the actual public exports.
+verifies their packaging and readback boundary. The
+[public sequence-first request](binding_site_owner_receiving.md#public-sequence-first-request-01)
+is implemented. Receive the actual PeptideMT packages in #43.
 
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
 covers cross-policy problem reconstruction and box export for both native
