@@ -431,13 +431,12 @@ The roadmap defines direction and gates, not dates.
 Resume panel admission in [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8).
 The original [receptor and ligand reference receiving](validation/panel_references_editable_2026-11-08.md)
 and [terminal map/history receiving](validation/panel_terminal_receiving_2026-11-11.md)
-are complete for their development compositions. Before registering any
-bound-source preparation, record the treatment of the observed waters for
-each original case and the three non-target ligand copies in the tetramer.
-Use the retained [assembly-axis observations](validation/scientific_panel_environment_2026-11-04.md#environment-observations-and-dispositions)
-and the declared [receptor hypotheses](validation/scientific_panel_receptor_models_2026-11-08.md#scientific-choices-and-their-limits).
-Specify the supported provider operations and map/history checks for the
-chosen treatment. No panel case has been admitted for a search.
+are complete for their development compositions. The
+[environment disposition](validation/scientific_panel_environment_disposition_2026-11-25.md)
+records a protein-only preflight for both cases, exact group roles and the
+verified extraction correspondence. Register the read-only template
+assessment with explicit source-to-template maps before applying assignments.
+No panel case has been admitted for a search.
 
 The [copyable native workflow](../examples/site_interface/README.md) and
 the [request quickstart](../QUICKSTART.md#export-a-binding-request) cover the

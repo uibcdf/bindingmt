@@ -1,0 +1,227 @@
+{
+  "owner_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/8",
+  "scope": "Input-role declaration for a rigid protein-only preparation preflight",
+  "bindingmt_source": "83c60f0173a1c31f7f592fcdadbbc27f06a2cf22",
+  "molsysmt_source": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+  "pyunitwizard_source": "d9f7b23e834a8aa07a8443502126753ee3882c1f",
+  "mapped_molsysmt_extension_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+  "historical_environment_record_sha256": "e13366ef269d1ad67be39ef8d55272be77439186acb399fb778a515228f27538",
+  "local_inventory_sha256": "1cb2aea808719ee7b0c875ceb8f98cbc3569b7c7663569e12c60852a43c95b5a",
+  "local_projection_sha256": "d785db718542a81386331a18d91fab206a526199269527728baa74dfd422fcfa",
+  "cases": [
+    {
+      "entry": "1HSG",
+      "pdb_gzip_sha256": "eef33be911e35b27f49b1ce97cde422ef4bb792af452959dd0c662957f7c2b3a",
+      "pdb_sha256": "d430675c358060808ef614002cfdcfcfa824714d89f1240adf5749d2ba60fed2",
+      "assembly": "1",
+      "structure_index": 0,
+      "n_assembly_groups": 326,
+      "n_assembly_atoms": 1686,
+      "protein_chain_indices": [
+        0,
+        1
+      ],
+      "input_roles": {
+        "protein": {
+          "group_ranges_half_open": [
+            [
+              0,
+              198
+            ]
+          ],
+          "atom_count": 1514
+        },
+        "reference_ligand": {
+          "group_ranges_half_open": [
+            [
+              198,
+              199
+            ]
+          ],
+          "atom_count": 45
+        },
+        "archive_only_water": {
+          "group_ranges_half_open": [
+            [
+              199,
+              326
+            ]
+          ],
+          "atom_count": 127
+        },
+        "archive_only_other_ligands": {
+          "group_ranges_half_open": [],
+          "atom_count": 0
+        }
+      },
+      "reference_ligand_assembly_atom_indices": [
+        1514,
+        1515,
+        1516,
+        1517,
+        1518,
+        1519,
+        1520,
+        1521,
+        1522,
+        1523,
+        1524,
+        1525,
+        1526,
+        1527,
+        1528,
+        1529,
+        1530,
+        1531,
+        1532,
+        1533,
+        1534,
+        1535,
+        1536,
+        1537,
+        1538,
+        1539,
+        1540,
+        1541,
+        1542,
+        1543,
+        1544,
+        1545,
+        1546,
+        1547,
+        1548,
+        1549,
+        1550,
+        1551,
+        1552,
+        1553,
+        1554,
+        1555,
+        1556,
+        1557,
+        1558
+      ],
+      "protein_projection": {
+        "retained_atoms": 1514,
+        "retained_groups": 198,
+        "assembly_atom_indices_sha256": "963618a5bd72a6be62aaa5281fd4fda72f949c19848bb987cb9c71bc76e1bb14",
+        "observed_coordinates_exact_nm": true,
+        "source_coordinates_unchanged": true,
+        "source_group_and_chain_labels_preserved": true
+      }
+    },
+    {
+      "entry": "1STP",
+      "pdb_gzip_sha256": "b774a319f3dd603fa3e056890e4b45a86c87ee0e45f248d7912e51b111d1a90c",
+      "pdb_sha256": "6fbb3d5c324e717fe7284703426e74ea58191431720daab1b2faa0bbb6430f30",
+      "assembly": "1",
+      "structure_index": 0,
+      "n_assembly_groups": 824,
+      "n_assembly_atoms": 4004,
+      "protein_chain_indices": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "input_roles": {
+        "protein": {
+          "group_ranges_half_open": [
+            [
+              0,
+              121
+            ],
+            [
+              206,
+              327
+            ],
+            [
+              412,
+              533
+            ],
+            [
+              618,
+              739
+            ]
+          ],
+          "atom_count": 3604
+        },
+        "reference_ligand": {
+          "group_ranges_half_open": [
+            [
+              121,
+              122
+            ]
+          ],
+          "atom_count": 16
+        },
+        "archive_only_water": {
+          "group_ranges_half_open": [
+            [
+              122,
+              206
+            ],
+            [
+              328,
+              412
+            ],
+            [
+              534,
+              618
+            ],
+            [
+              740,
+              824
+            ]
+          ],
+          "atom_count": 336
+        },
+        "archive_only_other_ligands": {
+          "group_ranges_half_open": [
+            [
+              327,
+              328
+            ],
+            [
+              533,
+              534
+            ],
+            [
+              739,
+              740
+            ]
+          ],
+          "atom_count": 48
+        }
+      },
+      "reference_ligand_assembly_atom_indices": [
+        901,
+        902,
+        903,
+        904,
+        905,
+        906,
+        907,
+        908,
+        909,
+        910,
+        911,
+        912,
+        913,
+        914,
+        915,
+        916
+      ],
+      "protein_projection": {
+        "retained_atoms": 3604,
+        "retained_groups": 484,
+        "assembly_atom_indices_sha256": "93fbbbe220031e235d7f947b4b896510887641326f8801d7369a1b3a0cca2f2d",
+        "observed_coordinates_exact_nm": true,
+        "source_coordinates_unchanged": true,
+        "source_group_and_chain_labels_preserved": true
+      }
+    }
+  ],
+  "prepared_cases": 0,
+  "searches": 0
+}

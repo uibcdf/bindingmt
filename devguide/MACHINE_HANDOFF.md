@@ -9,9 +9,10 @@ The lightweight tag points to `7f870bf`. The complete suite and installed
 verification are [deferred validation](releases/0.2.0_candidate.md#deferred-validation).
 Preserve the `3b9f2a0` wheel and receipt as the preliminary baseline.
 
-Resume [panel admission](ROADMAP.md#current-operational-plan) from the saved
-reference and terminal-map receipts. The open decision is the treatment of
-waters and other occupants in the original cases. The
+Resume [panel admission](ROADMAP.md#current-operational-plan) at read-only
+template assessment after the
+[environment disposition and extraction checks](validation/scientific_panel_environment_disposition_2026-11-25.md).
+The
 [binding request quickstart](../QUICKSTART.md#export-a-binding-request) has
 [executed source evidence](binding_site_owner_receiving.md#public-request-quickstart).
 

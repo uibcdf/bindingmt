@@ -6,7 +6,8 @@ private Forgejo. Deferred validation and the Core-plus-Extended objective
 retain their respective evidence.
 
 The [operational roadmap](ROADMAP.md#current-operational-plan) resumes the
-original panel at its environment decisions. The
+original panel at template assessment after the
+[environment disposition and extraction checks](validation/scientific_panel_environment_disposition_2026-11-25.md). The
 [binding request quickstart receipt](binding_site_owner_receiving.md#public-request-quickstart)
 records the source example under both Pint policies.
 
@@ -1848,8 +1849,9 @@ implemented API or record-only test is not acceptance of a scientific workflow.
    [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8). Use the
    received six-chain/ligand references and
    [MolSysMT #558 map/history evidence](validation/panel_terminal_receiving_2026-11-11.md).
-   Record treatment of observed waters and other occupants before registering
-   source application or preparation. Keep the original panel and its
+   Carry the [recorded environment disposition](validation/scientific_panel_environment_disposition_2026-11-25.md)
+   into the read-only template assessment before registering source application
+   or preparation. Keep the original panel and its
    positive/adverse controls. General restoration and partial-input limits
    under #599/#447/#521 retain provider owners.
 6. Keep routine work on participating editable source checkouts and verify

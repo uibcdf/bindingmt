@@ -1,5 +1,9 @@
 # Panel admission: binding environment and template boundary — 2026-11-04
 
+Current continuation: the [25 November environment disposition](scientific_panel_environment_disposition_2026-11-25.md)
+records the selected protein-only preflight and the complete observed group
+roles. The original inspection and its decisions are retained below.
+
 Owner: [BindingMT #33](https://github.com/uibcdf/bindingmt/issues/33), with
 [#49](https://github.com/uibcdf/bindingmt/issues/49) for molecular delegation.
 Continues the [source inspection](scientific_panel_admission_2026-11-04.md)
