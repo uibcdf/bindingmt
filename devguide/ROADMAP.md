@@ -33,8 +33,8 @@ accepts the finite synthetic reporting call.
 The [joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572)
 accepts the finite export and comparison on PeptideMT's published `aea4c16`
 tree. BindingMT submitted the three decisions to the [MolSysSuite shared review](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11580).
-The [second P1 independently passed](binding_interface_peptide_receiving.md#independent-receiving-of-the-second-p1-export)
-on the published PeptideMT export. Record its joint disposition in #44.
+The [migrated second P1 independently passed](binding_interface_peptide_receiving.md#migrated-second-p1-replay-with-current-molsysmt)
+with the current MolSysMT entry. Record its joint disposition in #44.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 qualifies the saved P1 and H profiles on the private `33b5a36` wheel.
@@ -43,8 +43,9 @@ The [K/N input receipt](binding_site_owner_receiving.md#independent-receiving-of
 verifies the common receptor and resolves all 15 C15 residues on the target
 through the owner maps. The [receptor/site rehearsal](binding_site_owner_receiving.md#receptor-and-site-envelope-rehearsal)
 verifies relocation, absent-site isolation and crossed-input refusal. The
-[public sequence-first request](binding_site_owner_receiving.md#public-sequence-first-request-01)
-is implemented. Review the actual PeptideMT packages and isolated consumer readback in #43.
+[independent public K/N receiving](binding_site_owner_receiving.md#independent-receiving-of-the-peptidemt-kn-packages)
+reproduced the actual PeptideMT packages and the isolated N readback. Record
+the joint pre-provider disposition in #43.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies native characterization reassociation with saved records across

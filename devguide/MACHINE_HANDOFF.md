@@ -40,14 +40,16 @@ confirms that PeptideMT published the tested P2/P3 source tree and agreed
 the exact BindingMT reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
 accepts the finite synthetic reporting call. The [joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572)
 accepts the finite pair and comparison at the published tree. The
-[independent second P1 receiving](binding_interface_peptide_receiving.md#independent-receiving-of-the-second-p1-export)
-passed at the published producer. Record joint disposition in #44.
+[migrated second P1 replay](binding_interface_peptide_receiving.md#migrated-second-p1-replay-with-current-molsysmt)
+passed at the published producer with the current MolSysMT path. Record the
+joint disposition in #44.
 The [K/N input receipt](binding_site_owner_receiving.md#independent-receiving-of-the-receptor-and-c15)
 verifies the common receptor and the separate 15-group C15 projection.
 The [receptor/site rehearsal](binding_site_owner_receiving.md#receptor-and-site-envelope-rehearsal)
 exercises relocation, absent-site isolation and crossed-input refusal.
-Use the [public sequence-first request](binding_site_owner_receiving.md#public-sequence-first-request-01)
-to receive and check PeptideMT's two effective exports in #43.
+The [independent K/N receiving](binding_site_owner_receiving.md#independent-receiving-of-the-peptidemt-kn-packages)
+reproduced both published outputs and isolated N. Record the joint
+pre-provider disposition in #43.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 uses the verified `33b5a36` wheel for 16 saved P1 and ten saved H checks.

@@ -336,9 +336,44 @@ RSS and retired its isolated environment. Wheel and runtime receipt are
 under `.molsyssuite/t1-installed-20261125/binding-request-wheel/` and
 `.molsyssuite/t1-installed-20261125/binding-request-installed/`.
 
-PeptideMT can now construct and inspect the two actual consumer packages.
-Their independent readback and the recorded shared disposition complete the
-next receiving step in [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
+### Independent receiving of the PeptideMT K/N packages
+
+PeptideMT delivered the actual K and N packages and published its consumer
+script in `5b8ccb71b52382563d5ab5bb5caecc74cc1d0038`. BindingMT fetched
+the announced branch and verified that delivery head `63d55dfb` has the
+same tree `7256268af06d2f547f43074613a88bace738e6f0`. The script bytes,
+the inputs, and both original and relocated package pairs match manifest
+SHA-256 `4fd178807c7dca0ff4b76d3b8ec3294892f6d562bb42fe91d7490f83334cd8c6`.
+[PeptideMT delivery](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11716).
+
+BindingMT used the exact `b8bc193` development wheel and ran the published
+`devtools/d52_binding_requests.py` public export and read commands for K and
+N under each Pint policy. The new packages reproduce the two published
+manifests byte for byte. K retains the 15 groups, 130 ordered atoms and
+complete C15 coverage. N carries its receptor and explicit absent-site
+request. Separate N export and relocated-read subprocesses applied Linux
+Landlock ABI 8 with an independent read allowlist. All four subprocesses
+denied reads of the K manifest and receptor, the C15 projection, the
+comparison reference and the original N manifest. The relocated package
+was read and validated in that restricted process.
+
+The **18 passing checks** comprise eight actual CLI calls and ten negative
+controls, five per unit policy. They refuse a crossed carrier, a crossed
+region digest, matching replacement digests with contradictory target
+axes, and out-of-contract structure or chemical-state indices. The run used
+MolSysMT `be9aadc06` and PyUnitWizard `d9f7b23`. The native extension file
+matched the manifest's development digest. The serial process group
+peaked below 301 MiB and the isolated installation was retired. The first
+receipt enumerated pytest's `current` aliases along with real directories.
+A corrected evidence reader verified the original JUnit and Pytest
+Receptor streams and the four isolated N calls without rerunning tests.
+Raw evidence and the corrected receipt are under
+`.molsyssuite/kn-p1-consumer-receiving-20261125/kn-consumer-01/` and
+`kn-consumer-receipt-01/` in the same directory.
+
+The delivered pre-provider exchange passes independent receiving. Record
+the joint disposition and its pre-provider scope in
+[BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43).
 
 ## Original input-request documentary evidence
 

@@ -634,8 +634,37 @@ focused checks passing on each provider generation. Receive the exact
 integrated PeptideMT revision before replaying the full saved second P1
 package with the relocated provider API.
 PeptideMT reported that local candidate `b2d15ea` passed saved P1 and P2
-receiving with MolSysMT `98d662b` and `be9aadc06`. Its published commit and
-independent repeat are pending. [PeptideMT update](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11658).
+receiving with MolSysMT `98d662b` and `be9aadc06`.
+[PeptideMT update](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11658).
+
+### Migrated second P1 replay with current MolSysMT
+
+BindingMT fetched the announced PeptideMT producer
+`b2d15eabd6e33da4ffe676ee12e990fb51203ef5` and delivery head `536e0aef`.
+Both have tree `8eb2d1ecb4e8f001a1f305eac9f67e55700b428b`. The version 2
+manifest kept SHA-256 `4d27ef87bb5ccdf7fdace61bb3a7ee1d5c0d3ba8fcd15aeebe681db0d8aacb72`
+and all 18 assets matched before and after the run. [Published migration](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11718).
+
+The independent repeat ran the same **14 version 2 checks and four version 1
+regressions** with `pytest --receptor=llm`. It used BindingMT `3fe543e`,
+PeptideMT `b2d15ea`, MolSysMT `98d662ba7a3746e0844fbedd85cc8400d5d27c00`
+and PyUnitWizard `d9f7b23`. The tested provider source exposes the compositor
+at `molsysmt.element.atom.compose_atom_maps`. The old root entry is absent.
+The temporary MolSysMT source export and earlier development provider share
+the Rust tree `298cdaead60a5710551d575cb0e30eb04317b319` and toolchain file.
+The run used the same mapped extension SHA-256
+`baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce`.
+The source export reports `0+unknown` without a build stamp. The exact Git
+revision identifies the imported provider source.
+
+Both Pint policies preserved the complete retained, removed and generated
+maps, original-only confidence, absent derivative values, and historical
+burial and monomer identities. Repeated save/read, relocation and adverse
+inputs retained the same results. The serial group peaked below 230 MiB,
+and the temporary source exports retired. The commands and receipts are in
+`.molsyssuite/t1-installed-20261125/p1-current-provider-01/`. The published
+migration passes independent receiving and awaits joint disposition in
+[BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44).
 
 ## What is agreed and what is available
 

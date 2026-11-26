@@ -27,8 +27,9 @@ The [joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#is
 accepts the finite export and comparison at the verified published tree.
 The [shared review update](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11580)
 submits all three decisions to MolSysSuite.
-The [second P1 independently passed](binding_interface_peptide_receiving.md#independent-receiving-of-the-second-p1-export)
-on the published PeptideMT export. Its joint disposition follows in #44.
+The [migrated second P1 independently passed](binding_interface_peptide_receiving.md#migrated-second-p1-replay-with-current-molsysmt)
+on the published PeptideMT export with the current MolSysMT entry. Its joint
+disposition follows in #44.
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 verifies the saved P1 and H profiles from the development wheel. The final
@@ -38,8 +39,9 @@ The [K/N input receipt](binding_site_owner_receiving.md#independent-receiving-of
 qualifies the common receptor and separate C15 native projection. The
 [receptor/site rehearsal](binding_site_owner_receiving.md#receptor-and-site-envelope-rehearsal)
 verifies their packaging and readback boundary. The
-[public sequence-first request](binding_site_owner_receiving.md#public-sequence-first-request-01)
-is implemented. Receive the actual PeptideMT packages in #43.
+[independent public K/N receiving](binding_site_owner_receiving.md#independent-receiving-of-the-peptidemt-kn-packages)
+reproduced the two actual PeptideMT packages and isolated N under both unit
+policies. Its joint disposition follows in #43.
 
 The [placement replay checkpoint](checkpoints/2026-11-24_site_placement_unit_replay.md)
 covers cross-policy problem reconstruction and box export for both native

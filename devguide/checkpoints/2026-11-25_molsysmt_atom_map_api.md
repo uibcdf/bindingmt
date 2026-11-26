@@ -127,9 +127,8 @@ selectors, origins, wheel, source snapshot and receipts are under
 
 Carry the installed development evidence into candidate review and retire the
 fallback when the minimum supported MolSysMT version includes the new entry.
-PeptideMT's exchange needs its own migration and receiving. MolSysMT reported
-a verified local patch to the maintainer. The [second P1 receipt](../binding_interface_peptide_receiving.md#independent-receiving-of-the-second-p1-export)
-records the follow-up after integration by PeptideMT. The
-[public sequence-first K/N request](../binding_site_owner_receiving.md#public-sequence-first-request-01)
-retains its own consumer receiving. The saved scientific producer records keep their
-original scope.
+The [migrated second P1 replay](../binding_interface_peptide_receiving.md#migrated-second-p1-replay-with-current-molsysmt)
+passed with the published PeptideMT source and new MolSysMT entry. The
+[independent K/N receiving](../binding_site_owner_receiving.md#independent-receiving-of-the-peptidemt-kn-packages)
+records the separate sequence-first exchange. Saved scientific producer
+records keep their original scope.
