@@ -69,6 +69,7 @@ making a bounded contribution.
 
 | Document | Primary question |
 | --- | --- |
+| [Binding data in MolSys and H5MSM](ARCHITECTURE.md#study-of-binding-data-in-molsys-and-h5msm) | What already travels with the molecular system, and which observables and namespaced records should MolSysMT support? |
 | [checkpoints/2026-11-23_footprint_site.md](checkpoints/2026-11-23_footprint_site.md) | Which footprint-to-Site checks passed in the current workspace, and which owner inputs remain? |
 | [checkpoints/2026-11-20_retired_checkout.md](checkpoints/2026-11-20_retired_checkout.md) | Why is the old checkout gone, where is required historical Git data retained, and which source-independent checks support resumption? |
 | [checkpoints/2026-11-20_pause.md](checkpoints/2026-11-20_pause.md) | Are the checkpoint, local files, reviewed cache cleanup and clean Forgejo publication ready for the maintainer pause, and what starts after explicit resumption? |
