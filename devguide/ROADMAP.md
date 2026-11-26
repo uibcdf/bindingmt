@@ -16,8 +16,8 @@ covers MolSys/H5MSM inputs, JSON results and native pose export in a small
 source check. PDBQT is available for Vina interchange and audit capture.
 
 The [MolSys and H5MSM design study](ARCHITECTURE.md#study-of-binding-data-in-molsys-and-h5msm)
-receives two native pose structures and proposes named scalar observables and
-namespaced owner records for MolSysMT review.
+receives two native pose structures and defines the acceptance order for
+scalar observables, scoped owner records and a public BindingMT round trip.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and

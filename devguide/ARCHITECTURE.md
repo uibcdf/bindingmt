@@ -430,7 +430,9 @@ Design for review with MolSysMT, informed by a two-pose source check on
 2026-11-26. The proposed unit of exchange is an H5MSM molecular system together
 with the observations and records that refer to it. The ordinary use case is
 opening one file, selecting a pose, reading its scores and inspecting the site,
-interface or preparation evidence that was saved with it.
+interface or preparation evidence that was saved with it. The first profile
+uses a single molecular snapshot with `Structures` and explicitly mapped
+observations.
 
 ### What the current model can carry
 
@@ -463,6 +465,13 @@ complex. The warning suggests a keyword that the public merge does not accept.
 [MolSysMT #674](https://git.uibcdf.org/MolI/molsysmt/issues/674) tracks that
 diagnostic separately.
 
+`ChemicalStates` already preserves preparation history in the original
+operation's index scope, including through merge. Use that route for its
+supported chemistry reports. It is also a precedent for keeping source
+evidence distinct from a current assignment. The charge and atom-type
+reports identified in the new check are separate mechanical records.
+[Preparation history contract](https://git.uibcdf.org/MolI/molsysmt/src/commit/be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44/devguide/h5msm_format.md#version-05-preparation-history).
+
 The check used BindingMT `e6cb0f4`, MolSysMT `be9aadc06`, PyUnitWizard
 `d9f7b23e` and Python 3.14.10 in `MolI_dev@3.14`. The loaded MolSysMT
 extension SHA-256 was
@@ -478,24 +487,29 @@ receiving check for the existing geometry and mechanics columns.
 | Native domain | BindingMT requirement and proposed owner change |
 | --- | --- |
 | `Structures` | Assemble poses with a verified common atom axis using the existing coordinate and structure-label series. Time is optional. Use local structure positions plus an occurrence map to bind a pose, a selected copy or a repeated selection to its source. Keep temperature and energies as their defined structural series. |
-| `MolSys` | Add optional named scalar observables keyed to the structure axis. Let the system own their association and lifecycle because a value may depend on geometry, atom or group selection, chemical state, mechanics or a documented reference. Provide public inspection, selection and attachment with the same semantics for an in-memory system and a file. |
+| `MolSys` | Add optional named scalar observables keyed to the structure axis. Let the system own their association and lifecycle because a value may depend on geometry, atom or group selection, chemical state, mechanics or a documented reference. Give in-memory and file queries the same result semantics. Use native edits and staged writes for the first profile. |
 | `Topology` | Use the existing atom and group hierarchy and explicit maps. Record a receptor, partner, site membership or interface side as a selection in the owning observation. The same topology can participate in several questions and use different roles. |
 | `ChemicalStates` | Use the native structure-to-state association. Bind each producer's state identity to the relevant participant and state in the carrier with an explicit mapping. Keep projected or generated atoms and their origin in the existing map contract. |
-| `MolecularMechanics` | Use the native parameter columns for the prepared molecular carrier. Keep the receptor and ligand assignment reports as separate source records with the preparation revision, original scope and maps into the complex. Consider a typed collection of scoped assignment reports once its general reuse is demonstrated. |
+| `MolecularMechanics` | Use the native parameter columns for the prepared molecular carrier. Keep the receptor and ligand assignment reports as separate source records with the preparation revision, original scope and maps into the complex. Ask MolSysMT to assess an owner-defined history or scoped report extension before choosing their payload schema. |
 | `Interactions` | Keep named MolSysMT contacts and other native relations with their defined scope, method and coverage. An attached interface refers to the exact analysis and participants it used. BindingMT owns the higher-level interface interpretation. |
 | Owner records | Attach optional, versioned records to a molecular source or selection. Bind the generic envelope to native axes and leave the payload interpretation to its owner. BindingMT uses it for a site definition and its realizations, an interface and its evidence, docking provenance, or a ranking scoped to a specific result. Other components can use the same envelope. |
 
-An observable series has a name, definition and version, a quantity with a
-declared unit or dimensionless kind, the producer and its evaluation context,
-and the ordered structures and coverage it addresses. A measured zero, an
-unevaluated structure and an observation invalidated by an edit have distinct
-meanings. For the first profile, admit scalar values and allow multiple named
-series for the same structure. Reuse PyUnitWizard's quantity record contract
+An observable series has a name and stable identity within the snapshot, a
+definition and version, a declared unit or dimensionless kind, and a producer
+and evaluation context. Store one finite scalar for each evaluated occurrence.
+The coverage declares which occurrences were evaluated, and the applicability
+check identifies which still describe the current system. A measured zero,
+an unevaluated occurrence and a historical value made unavailable by an edit
+have distinct meanings. Keep the original value with its source evidence when
+its current applicability changes. Reuse PyUnitWizard's quantity record contract
 for units and kinds. The existing
 [BindingMT score definition](../bindingmt/core/_scores.py) distinguishes an
 empirical score and its comparison context even when the unit is an energy
 per mole. Where a definition is shared, store it once and bind each evaluated
-structure to its exact evaluation context.
+structure to its exact evaluation context. Preserve distinct evaluations
+when their display names or units coincide. The series carries enough context
+to identify its meaning and coverage on its own. An owner record can add
+detail when the record layer becomes available.
 
 The first generic uses are the saved Vina score and its components and the
 [MolSysMT radius of gyration](https://git.uibcdf.org/MolI/molsysmt/src/commit/be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44/molsysmt/structure/get_radius_of_gyration.py)
@@ -508,19 +522,26 @@ and the coordinate frame, chemical states and model actually used.
 ### Proposed changes to H5MSM
 
 Add a registered optional layer for the typed scalar series. Bind it explicitly
-to the stored structure axis. Store the definition, quantity data, coverage
-and evaluation references so a reader can list series and read one with
-selected structure indices independently of the coordinate datasets. Choose
-the storage layout after exercising both partial and whole-series reads.
-[HDF5 supports partial dataset reads](https://support.hdfgroup.org/documentation/hdf5/latest/_h5_d__u_g.html).
+to the stored structure axis. A reader should list available series from
+metadata, then read the chosen series with its values, coverage and definition
+independently of coordinates and other series. Select rows in the requested
+order after verification. PyUnitWizard's provisional HDF5 codec verifies the
+whole quantity array and uses CF-unit validation. Confirm the binding and
+its dependency requirements before choosing the wire representation. The
+first performance target is paying for the selected series alone. Review
+verified reads of individual blocks with PyUnitWizard if measured
+whole-series costs justify them.
+[PyUnitWizard HDF5 codec](https://git.uibcdf.org/MolI/pyunitwizard/src/commit/d9f7b23e834a8aa07a8443502126753ee3882c1f/pyunitwizard/storage/hdf5.py).
 
 Add an optional common record layer with namespaces. A BindingMT record
 would live under its namespace in that layer. The envelope identifies the
 owner, record kind and schema version, payload integrity, and explicit
 references to the molecular scope or other records. MolSysMT can copy and
-inspect an admitted opaque record as data. The producing component validates
-the payload and its scientific use. This supports BindingMT alongside
-TopoMT, PharmacophoreMT and PeptideMT through one MolSysMT contract.
+inspect an admitted opaque record as data and validate the references in its
+envelope. The producing component validates the payload and its applicability,
+using its reader on explicit request. The generic read can report that a
+payload's version is opaque. This supports BindingMT alongside TopoMT,
+PharmacophoreMT and PeptideMT through one MolSysMT contract.
 
 One layout for review is `observables/<series>` for general numeric queries
 and `records/<namespace>/<record-id>` for payloads such as
@@ -528,15 +549,22 @@ and `records/<namespace>/<record-id>` for payloads such as
 envelopes identify the producer and schema independently of their storage path.
 
 Inside a file, references identify the stored native entities, axes and
-scoped records. For a detached dependency, an exact source descriptor or
-digest identifies the original material independently of the enclosing file.
+scoped records. Record the original source and ordered scope separately
+from the association to the current snapshot. Require explicit correspondence
+to use a record with a derivative. A payload digest verifies payload bytes
+and a source-file digest identifies original file bytes. The applicability
+check validates the required molecular scope and evidence independently.
+Internal references can be resolved from the file. Detached dependencies
+use exact descriptors and material supplied explicitly by the caller.
 For inspection of the tested rigid complex, the carrier contains the two
 participants and pose geometry, the observable layer contains their values,
 and the BindingMT records hold the evaluated input identities, protocol,
-pose-to-structure map and original ranking. Reference the native coordinates
-from those records. The original output bytes and submitted engine artifacts
-can be saved as explicit audit records when available. A selected file with
-only the ligand presents the receptor dependency as external. Studies with
+pose-to-structure map and original ranking. The current `DockingResult` JSON
+format contains coordinates and scores in each pose. A new H5MSM binding can
+reference the native coordinates and observable values through a
+BindingMT-owned codec. Exact producer JSON bytes can travel as optional audit
+evidence alongside any captured engine artifacts. A selected file with only
+the ligand presents the receptor dependency as external. Studies with
 independent atom axes can associate several molecular systems through their
 study records.
 
@@ -550,19 +578,25 @@ H5MSM 1.0's root reader rejects undeclared members. MolSysMT should choose an
 explicit supported format revision and define separate versions for each new
 layer and owner payload. Exercise the current 1.0 inputs with the new reader,
 and require a clear refusal when an older reader receives an unsupported
-revision. An explicit export to a molecular-only destination can report
-which observations or records that target version cannot carry. A new file
-uses the existing staged publication and existing-destination rules.
+revision. Reject an ordinary save or conversion if its destination schema
+would discard an admitted layer. An explicit molecular-only export reports
+omitted observations or records. A new file uses the existing staged
+publication and existing-destination rules. The first profile covers
+`MolSys` edits followed by a write to a new destination. H5MSM in-place
+append currently has a narrower contract for topology-free files. Admit
+in-place operations for the new layers only with defined coverage, failure
+behavior and validated publication. The same rule applies to other formats
+that expose the extended native object through conversion.
 
 ### Selection, editing and scope
 
 | Operation | Expected behavior |
 | --- | --- |
-| Select or reorder structures | Use the resulting occurrence map for values, coverage and dependent references. A repeated row retains its original observation identity. Keep the original ranking tied to its original population. |
+| Select or reorder structures | Use the resulting occurrence map for values, coverage and dependent references. A repeated row retains its original observation identity. Keep the original ranking tied to its original population. An empty selection yields empty coverage. |
 | Permute or extract atoms | Check the native correspondence and the observation's effective selection. Carry a current observation only if the mapped scope and required dependencies are still present. A detached source record can document the original calculation as historical evidence. |
-| Edit coordinates, periodic box or structure state | Mark affected dependent values unavailable as current data. Preserve unaffected coverage and the provenance of earlier observations. Label edits preserve a valid structural association. Use the native named-interaction lifecycle as a precedent for controlled MolSys operations. |
-| Append structures or merge systems | New structures begin unevaluated until supplied with compatible observations. Combining evaluated data requires the declared method/context and an explicit map and scope decision. Source preparation reports keep their own authority and scope. |
-| Copy or derive a system with an opaque record | Full copying preserves the record. A derived system can keep it as a record of the original source. A current binding requires a checked migration by the record owner when relevant dependencies change. |
+| Edit coordinates, periodic box or structure state | Mark affected dependent values unavailable as current data. Preserve unaffected coverage and the original evidence. Check chemistry, mechanics and reference dependencies independently. Label edits preserve an association when labels are display only. Use the native interaction lifecycle as precedent for controlled MolSys operations. Direct array or table edits require explicit invalidation or a renewed snapshot check. |
+| Append structures or merge systems | New native structures begin unevaluated until supplied with compatible observations. Combining evaluated data requires the declared method and context and an explicit map and scope decision. Source preparation reports keep their own authority and scope. An unsupported operation that would lose data refuses before publishing. |
+| Copy or derive a system with an opaque record | Full copying preserves the exact payload and its original context. A derived system can keep it as historical evidence. Current use needs a checked owner association if its dependencies change. Missing required references, malformed scope and unsupported typed semantics fail the affected operation. |
 
 Site definitions, observed geometry and applications have independent scopes.
 For example, an observed open pocket on structure 1 can travel with the
@@ -572,33 +606,47 @@ and [BindingInterface design](binding_interface_design.md) already retain
 these distinctions. The generic extension should use them in tests without
 reimplementing their semantics inside MolSysMT.
 
-### Sequence for a MolSysMT review
+### Implementation order and acceptance
 
-1. Agree the minimal scalar layer and public query contract around the two
-   saved poses and a radius-of-gyration series. Prove two coexisting definitions,
-   zero versus missing data, direct selected reads, a reopened file, permutation
-   or subset behavior, and one selective invalidation after editing coordinates.
-   Use Pint under the usual and pm/fs policies for this focused interchange
-   check. Verify that the new reader handles existing H5MSM 1.0 inputs.
-2. Review the common record layer with a concrete complex. Attach and recover a
-   BindingSite, a BindingInterface with native interaction references, and the
-   two original preparation reports with their distinct scopes. Check opaque
-   copying, unsupported typed use, reopened-file relocation, changed geometry
-   and wrong-scope refusal. The ordinary BindingMT route should construct the
-   carrier and attach its records through public MolSysMT commands.
-   The [existing site and interface example](../examples/site_interface/README.md#saved-files-and-reading-without-molecular-input)
-   provides a separate portable-source case with both record types and
-   structure-dependent coverage.
-3. Use the result to decide which richer observation types and storage access
-   patterns merit support. A trajectory ensemble analysis, two independent
-   molecular axes and a free-energy study each introduce different associations.
-   Choose extensions from the actual consumer cases and measured reads.
+1. **Scalar observables.** MolSysMT and BindingMT agree the public query and
+   write contract using the two saved complex poses and a radius-of-gyration
+   series from a small MolSysMT case. Use the saved scores, including a real
+   zero component, and add a deliberately incomplete series as a software
+   control. Read one named series from memory and from H5MSM with the same
+   values and definitions. Verify lookup without loading coordinates, order
+   and repeat selection `[1, 0, 1]`, empty selection, a checked atom
+   permutation, and selective invalidation after editing one structure.
+   Test separate refusals for a same-sized but mismatched scope, a bad unit
+   and a bad shape. Exercise Pint under the usual and pm/fs policies for this
+   interchange boundary. Verify legacy 1.0 read and explicit downgrade
+   behavior using the admitted native fixtures.
+2. **Records and scope.** Agree the generic envelope and the attachment
+   lifecycle with MolSysMT. Use the two retained source preparation reports
+   from the rigid complex and the
+   [existing site and interface example](../examples/site_interface/README.md#saved-files-and-reading-without-molecular-input)
+   as two separate fixtures. Verify that MolSysMT can read and copy a file
+   with an unknown optional owner payload intact. Verify, with the relevant
+   owner readers, both correct linked use and refusal for an unsupported
+   schema, missing reference or changed required scope. Resolve a site and
+   interface on the saved molecular source after relocating the file. A
+   new derived association keeps the original record and its source scope
+   available for inspection.
+3. **BindingMT workflow.** Qualify public save and read from a fresh process
+   using the provider's supported API. Open the resulting file in MolSysMT
+   to list and select poses and scores independently of the Vina backend.
+   Open the same file in BindingMT to recover the mapped result and inspect
+   the scope of its rankings and preparation records. Verify explicit
+   coverage and source associations against the original saved data. Check
+   that a carrier with only the ligand records its unavailable receptor
+   context. Publish and reload a new destination with the original
+   evidence intact. This closes the finite single-system workflow.
 
 MolSysMT owns the native domains, persistence, mappings and generic operation
-rules. BindingMT supplies the fixtures, score interpretation, record readers
-and independent receiving. The next review can start with the scalar layer
-and use the discarded per-participant reports to frame the separate record
-layer review.
+rules. BindingMT supplies fixtures, scientific interpretation, owner readers
+and independent receiving. PyUnitWizard owns quantity interoperability and
+any change to its verified HDF5 binding. Start owner review with the scalar
+layer. Assess richer observation shapes, multi-system studies and free-energy
+results against actual consumer cases after the finite workflow is received.
 
 ## Physical-quantity infrastructure
 

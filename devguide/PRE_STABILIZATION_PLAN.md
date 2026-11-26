@@ -16,8 +16,10 @@ covers one source search from H5MSM and replay of JSON and mapped H5MSM
 pose export without a new engine call.
 
 The [MolSys and H5MSM design study](ARCHITECTURE.md#study-of-binding-data-in-molsys-and-h5msm)
-proposes a first scalar-observable profile and a subsequent record-attachment
-profile. Current H5MSM 1.0 geometry and mechanics evidence is recorded there.
+proposes three independently reviewable stages. Its acceptance checks cover
+selected-series reads, derived scopes, H5MSM 1.0 compatibility and one
+complete single-system workflow. The existing geometry and mechanics
+evidence is recorded there.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,

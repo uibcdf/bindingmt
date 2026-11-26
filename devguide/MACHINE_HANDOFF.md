@@ -25,8 +25,9 @@ and H5MSM outputs. Reuse the saved result for persistence checks.
 
 The [MolSys and H5MSM design study](ARCHITECTURE.md#study-of-binding-data-in-molsys-and-h5msm)
 records the two-pose ligand and complex carriers and the assignment reports
-that `merge` cleared. Start the provider review with named scalar observables,
-then use the original reports to exercise scoped attachments.
+that `merge` cleared. Start the provider review with whole verification of one
+selected scalar series. Qualify scoped attachments and the public BindingMT
+round trip in the following two stages.
 
 [OpenPLBind v2 receiving](pending_proposals/qualify_openplbind_references.md)
 records exact catalog and coordinate hashes, three selected ligand instances
