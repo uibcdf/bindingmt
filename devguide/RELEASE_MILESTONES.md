@@ -34,10 +34,10 @@ the future ladder below is not a fixed minor-count schedule.
 
 ## Next source milestone — 2026-11-24
 
-The [0.2.0 milestone record](releases/0.2.0_candidate.md) ties the tag to the
-agreed closeout of both BindingSite and BindingInterface. The native workflow
-at `3b9f2a0` supplies preliminary local evidence. Select and qualify the release
-commit after both plans close. Assign the first public Conda version when that
+The [0.2.0 milestone record](releases/0.2.0_candidate.md) records the completed
+initial receiving for BindingSite and BindingInterface. The native workflow
+at `3b9f2a0` supplies preliminary local evidence. Qualify the selected source
+in the coordinated Ixtlilton turn. Assign the first public Conda version when that
 delivery is ready. The original 5 November proposal had reserved `0.2.0` for it.
 [BindingMT #71](https://git.uibcdf.org/MolI/bindingmt/issues/71)
 

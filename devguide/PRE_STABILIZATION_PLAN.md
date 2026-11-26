@@ -1,8 +1,8 @@
 # Core and Extended delivery before stabilization
 
-The [0.2.0 source milestone](releases/0.2.0_candidate.md) requires the
-agreed closeout of both BindingSite and BindingInterface before selecting and
-qualifying the exact Forgejo tag candidate. The Core-plus-Extended objective
+The [0.2.0 source milestone](releases/0.2.0_candidate.md) has the agreed
+initial receiving for both BindingSite and BindingInterface. Qualify the
+selected source commit for the Forgejo tag. The Core-plus-Extended objective
 keeps its own scope and evidence.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
@@ -12,13 +12,11 @@ The [installed development wheel](checkpoints/2026-11-25_molsysmt_atom_map_api.m
 passed the focused selection through both provider entries.
 
 The [current Site and Interface closeout record](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
-links the exercised source profiles and the actual owner dispositions. Use it
-for shared review and for resuming the first admitted external case.
+links the exercised source profiles, actual owner dispositions and follow-ups.
 
 The [joint P2 decision](binding_interface_peptide_receiving.md#p2-joint-acceptance--2026-11-24)
 accepts the three verified synthetic pairs at the published PeptideMT
-producer commit. P1 and the two BindingSite P controls retain their
-recorded revisit conditions.
+producer commit.
 The [P3 publication receipt](binding_interface_peptide_receiving.md#p3-published-source-and-agreed-reference--2026-11-25)
 confirms source publication at the tested tree and the common saved
 reference. The [joint P3 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466)
@@ -27,9 +25,9 @@ The [joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#is
 accepts the finite export and comparison at the verified published tree.
 The [shared review update](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11580)
 submits all three decisions to MolSysSuite.
-The [migrated second P1 independently passed](binding_interface_peptide_receiving.md#migrated-second-p1-replay-with-current-molsysmt)
-on the published PeptideMT export with the current MolSysMT entry. Its joint
-disposition follows in #44.
+The [migrated second P1](binding_interface_peptide_receiving.md#migrated-second-p1-replay-with-current-molsysmt)
+passed on the published PeptideMT export with the current MolSysMT entry and
+[received joint acceptance](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11740).
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 verifies the saved P1 and H profiles from the development wheel. The final
@@ -41,7 +39,7 @@ qualifies the common receptor and separate C15 native projection. The
 verifies their packaging and readback boundary. The
 [independent public K/N receiving](binding_site_owner_receiving.md#independent-receiving-of-the-peptidemt-kn-packages)
 reproduced the two actual PeptideMT packages and isolated N under both unit
-policies. Its joint disposition follows in #43.
+policies. [Joint pre-provider acceptance](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11738).
 The [BindingRequest source regression](binding_site_owner_receiving.md#bindingrequest-regression-with-current-molsysmt)
 extends focused source coverage to MolSysMT `98d662b`.
 
@@ -52,8 +50,7 @@ and use conventions.
 
 The [regional pharmacophore association](binding_site_pharmacophore_association.md)
 covers the supplied Site Case H in source, cross-policy replay and the separate
-native hypothesis controls. The two plans retain their remaining owner and
-adoption work before the 0.2.0 milestone.
+native hypothesis controls.
 The [joint H acceptance](binding_site_pharmacophore_association.md#joint-case-h-acceptance-and-python-consumer-adoption)
 records the exact provider packet and the verified Python consumer replay.
 
@@ -87,8 +84,8 @@ The [reported Site application checkpoint](checkpoints/2026-11-24_reported_site_
 covers use and offline readback for the saved reported-contact Site profile.
 
 The [Site and Interface closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md)
-records the outstanding owner inputs and agreed acceptance steps. The bounded
-native and saved-interface deliveries have their own source evidence.
+records the verified owner inputs and the agreed acceptance scope. The
+bounded native and saved-interface deliveries have their own source evidence.
 
 The [saved TopoMT Interface scope check](checkpoints/2026-11-24_topomt_interface_scope.md)
 qualifies preservation of participants, group order and contexts in 0.6. The

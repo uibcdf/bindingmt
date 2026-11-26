@@ -703,21 +703,20 @@ calculation is commissioned by this implementation plan.
 
 ## 16. Next actionable checkpoint
 
-[BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43) tracks present
-receiving and links the three provider continuations. See the
-[recovered history and live issue map](checkpoints/2026-11-23_github_recovery_followups.md).
-This plan's closeout is required for the [0.2.0 source milestone](releases/0.2.0_candidate.md),
-alongside BindingInterface closeout.
-
-The [current closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
-records the T/H/P owner dispositions, the received H case and the remaining
-inputs and shared decisions needed for M3. Start whichever admitted case
-receives its exact owner input first.
+[BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43) links the
+three provider continuations. The
+[current closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
+records the agreed initial T/H/P scope for the
+[0.2.0 source milestone](releases/0.2.0_candidate.md). PeptideMT confirmed
+[joint acceptance of K/N](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11738)
+for the pre-provider exchange. The next milestone gate is exact candidate
+qualification.
 
 The [regional pharmacophore association](binding_site_pharmacophore_association.md)
 receives the supplied finite Case H in source with exact artifact, scope,
-nonidentity map and historical-reading controls. Shared/consumer acceptance
-and the remaining TopoMT and PeptideMT cases follow their own closeout steps.
+nonidentity map and historical-reading controls. The
+[joint H decision](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11437)
+records the accepted association and its Python consumer scope.
 
 The [TopoMT source-frame checkpoint](checkpoints/2026-11-24_topomt_source_frame.md)
 qualifies use of the admitted geometry through problem construction and export.
@@ -732,14 +731,13 @@ qualifies actual reuse of native member enclosures and declared geometry
 placement under a changed unit policy, with earlier captures kept readable.
 
 The [current saved TopoMT reader check](binding_site_topomt_receiving.md#current-reader-check-in-forgejo-development--2026-11-23)
-qualifies replay on the Forgejo development composition. The next increment
-uses the first owner case with an exact input and dated disposition.
+qualifies replay on the Forgejo development composition.
 
 The [23 November checkpoint](checkpoints/2026-11-23_footprint_site.md) completes local
 qualification of the [footprint interpretation](binding_site_footprint_interpretation.md)
 in `MolI_dev@3.14`. The experimental Site 0.5 declaration preserves original
 source membership, structure scope and complete observation under an explicit
-caller interpretation. The next increment is the first ready owner case below.
+caller interpretation.
 
 The [Site 0.5 lineage checkpoint](checkpoints/2026-11-23_site_origin_lineage.md)
 records validation that known footprint and interface identities cannot stand
@@ -755,9 +753,7 @@ is delivered under [#118](archive/site_interface_walkthrough.md), using the
 existing native APIs without adding an orchestration facade. Its frozen
 three-structure control and 17 source/17 SDK-staged support cases qualify that
 finite example, including positive/zero observations and source-free history.
-This user-facing composition does not complete the independent T/H/P or shared
-receiving gates below. Next review actual usage and admit the first ready owner
-case through its existing issue.
+Each T/H/P case has its own independent receiving evidence below.
 
 The owner-input order follows the 15 November handoff. The dated delivery sections below
 retain their historical populations, sources and original next actions.
@@ -769,14 +765,11 @@ retain their historical populations, sources and original next actions.
 | C2 / M2 | [Member enclosures](binding_site_application.md), [original-frame sphere/axis-aligned placement](binding_site_geometry_application.md), actual problem/payload checks and saved history. | Independent transforms, oriented geometry, partial prepared-frame retention, ensembles and stronger assurance remain future profiles. |
 | T0/T1 | The saved pocket, original enclosure and exact mapped [prepared payload](checkpoints/2026-11-24_topomt_source_frame.md#production-mapped-receptor-admission) passed under both unit policies. [BindingMT source acceptance](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11555). | Retain the finite source scope in the shared closeout. |
 | H | The [regional association](binding_site_pharmacophore_association.md#joint-case-h-acceptance-and-python-consumer-adoption) has joint acceptance and verified Python adoption. | Retain the recorded scope in the shared closeout. |
-| P | The [public sequence-first export and reader](binding_site_owner_receiving.md#independent-receiving-of-the-peptidemt-kn-packages) independently reproduced PeptideMT's actual K/N packages and isolated N. | Record the joint pre-provider disposition and the shared closeout. |
-| P0s / A / M3 | Component design reviews exist; full exercised shared agreement and T/H/P adoption are not established. | Retain exact owner/shared dispositions and separately record each consumer's actual implementation/receiving/adoption. |
+| P | PeptideMT and BindingMT [accepted the pre-provider K/N exchange](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11738) after the public export and reader reproduced the actual packages and isolated N. | Molecular preparation and provider translation require their own qualification. |
+| P0s / A / M3 | The [closeout record](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions) identifies the received initial profiles and actual consumer use for the source milestone. | Carry the exercised scope into exact candidate qualification. Follow wider adoption in the owning component. |
 
 The [finite owner-input checkpoint](binding_site_owner_receiving.md) records the
-published requests, exact H/P distinctions and receiving order. Receive whichever
-independent case becomes ready; an unanswered branch is not a global barrier.
-Do not implement a callable stub or substitute arbitrary scientific choices for
-the owner's offered input/policy.
+published requests, exact H/P distinctions and receiving order.
 
 Latest executed native-admission correction is source `36d88d3`: 368 complete
 affected cases pass per unit policy. The preceding 1191-case geometry-placement

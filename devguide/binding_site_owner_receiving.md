@@ -371,9 +371,12 @@ Raw evidence and the corrected receipt are under
 `.molsyssuite/kn-p1-consumer-receiving-20261125/kn-consumer-01/` and
 `kn-consumer-receipt-01/` in the same directory.
 
-The delivered pre-provider exchange passes independent receiving. Record
-the joint disposition and its pre-provider scope in
-[BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11731).
+On 25 November PeptideMT confirmed joint acceptance of the delivered K/N
+exchange for PeptideMT `5b8ccb7` and BindingMT `b8bc193`. The accepted scope
+is export, readback and carrier validation with the declared site and peptide
+chemistry. Molecular preparation and translation to a provider have their
+own qualification. [Independent receipt](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11731)
+· [Joint acceptance](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11738).
 
 ### BindingRequest regression with current MolSysMT
 

@@ -1,10 +1,10 @@
 # Roadmap
 
-The [0.2.0 source milestone](releases/0.2.0_candidate.md) follows closeout of
-both the BindingSite and BindingInterface plans. Resume the first ready owner
-case under [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43) or
-[#44](https://git.uibcdf.org/MolI/bindingmt/issues/44). The `3b9f2a0` native
-workflow receipt is preliminary evidence. Select the candidate after closeout.
+The [0.2.0 source milestone](releases/0.2.0_candidate.md) moves to exact
+candidate qualification after the joint BindingSite and BindingInterface
+receiving decisions. The `3b9f2a0` native workflow receipt is preliminary
+evidence. Run the planned qualification against the source that records
+closeout under [BindingMT #71](https://git.uibcdf.org/MolI/bindingmt/issues/71).
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and
@@ -19,9 +19,9 @@ records the subsequent acceptance of the exact TopoMT prepared payload.
 
 The [regional pharmacophore association](binding_site_pharmacophore_association.md)
 receives the saved Case H under the exact PharmacophoreMT #86 input and mapped
-synthetic control. The targeted replay check now crosses both unit policies
-and refuses contradictory capture records. Continue shared and remaining
-owner receiving under #43. BindingMT and PeptideMT [accepted P2](binding_interface_peptide_receiving.md#p2-joint-acceptance--2026-11-24)
+synthetic control. The targeted replay check crosses both unit policies
+and refuses contradictory capture records. BindingMT and PeptideMT
+[accepted P2](binding_interface_peptide_receiving.md#p2-joint-acceptance--2026-11-24)
 at the published producer commit after verifying the three paired exports
 and public reader.
 The [joint H decision](binding_site_pharmacophore_association.md#joint-case-h-acceptance-and-python-consumer-adoption)
@@ -33,8 +33,9 @@ accepts the finite synthetic reporting call.
 The [joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572)
 accepts the finite export and comparison on PeptideMT's published `aea4c16`
 tree. BindingMT submitted the three decisions to the [MolSysSuite shared review](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11580).
-The [migrated second P1 independently passed](binding_interface_peptide_receiving.md#migrated-second-p1-replay-with-current-molsysmt)
-with the current MolSysMT entry. Record its joint disposition in #44.
+The [migrated second P1](binding_interface_peptide_receiving.md#migrated-second-p1-replay-with-current-molsysmt)
+passed with the current MolSysMT entry and
+[received joint acceptance](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11740).
 
 The [installed development check](releases/0.2.0_candidate.md#installed-development-check-for-p1-and-h)
 qualifies the saved P1 and H profiles on the private `33b5a36` wheel.
@@ -44,16 +45,16 @@ verifies the common receptor and resolves all 15 C15 residues on the target
 through the owner maps. The [receptor/site rehearsal](binding_site_owner_receiving.md#receptor-and-site-envelope-rehearsal)
 verifies relocation, absent-site isolation and crossed-input refusal. The
 [independent public K/N receiving](binding_site_owner_receiving.md#independent-receiving-of-the-peptidemt-kn-packages)
-reproduced the actual PeptideMT packages and the isolated N readback. Record
-the joint pre-provider disposition in #43.
+reproduced the actual PeptideMT packages and the isolated N readback.
+[Joint pre-provider acceptance](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11738).
 The [BindingRequest source regression](binding_site_owner_receiving.md#bindingrequest-regression-with-current-molsysmt)
 passed with MolSysMT `98d662b`. The
 [prepared milestone regression](releases/0.2.0_candidate.md#regression-preparation)
-records the scope for candidate validation after the joint dispositions.
+records the scope for candidate validation.
 
 The [Interface geometry replay checkpoint](checkpoints/2026-11-24_interface_geometry_replay.md)
 qualifies native characterization reassociation with saved records across
-`nm/ps` and `pm/fs`. Continue the remaining external receiving under #44.
+`nm/ps` and `pm/fs`.
 The [installed replay check](releases/0.2.0_candidate.md#installed-development-check-for-cross-policy-replay)
 also passed for Interface annotation and both native Site placement profiles.
 The [PyUnitWizard #85 source replay](checkpoints/2026-11-24_unit_policy_receiving.md#pyunitwizard-85-receiving--2026-11-24)
@@ -78,10 +79,10 @@ deferred browser observations remain in the saved-result explorer work.
 
 The [reported Site application checkpoint](checkpoints/2026-11-24_reported_site_application.md)
 qualifies fresh region and enclosure operations on saved Sites derived from
-reported contacts. The provider pocket admission continues under BindingSite #43.
+reported contacts.
 
 The [Site and Interface closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
-records the exercised profiles, owner dispositions and next exact inputs.
+records the exercised profiles, owner dispositions and follow-ups.
 The bounded Interface profiles M1/MN1/MN2 and optional M2 have a shared
 source-development disposition. [MolSysSuite #126](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11233).
 

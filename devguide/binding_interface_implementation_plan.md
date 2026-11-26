@@ -1382,11 +1382,12 @@ This plan triggers no manual remote CI, tag or release.
 
 ## 17. Next actionable checkpoint
 
-[BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44) tracks present
-consumer receiving. The [recovered history and live issue map](checkpoints/2026-11-23_github_recovery_followups.md)
-record the provider continuations and evidence used to resume the work.
-This plan's closeout is required for the [0.2.0 source milestone](releases/0.2.0_candidate.md),
-alongside BindingSite closeout.
+[BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44) records the
+initial consumer receiving for the
+[0.2.0 source milestone](releases/0.2.0_candidate.md). The
+[recovered history and live issue map](checkpoints/2026-11-23_github_recovery_followups.md)
+record the provider continuations. The next milestone gate is exact candidate
+qualification.
 
 The [joint P2 decision](binding_interface_peptide_receiving.md#p2-joint-acceptance--2026-11-24)
 accepts the public export and readback for the three synthetic pairs at the
@@ -1396,14 +1397,15 @@ accepts reporting contributions from the exact saved result. The
 [joint first P1 decision](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572)
 accepts the finite paired export and comparison at the published producer tree.
 The [second P1 lineage and original-confidence export](binding_interface_peptide_receiving.md#migrated-second-p1-replay-with-current-molsysmt)
-passed independent receiving with the published map migration. Record its
-joint disposition before closing P1.
+passed independent receiving with the published map migration. PeptideMT
+[confirmed joint acceptance](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11740)
+for the saved package and tested revisions.
 The [shared review update](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11580)
 submits the three accepted cases for a MolSysSuite disposition.
 
 The [current closeout checkpoint](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
-records the confirmed native and optional saved routes, the outstanding exact
-consumer cases and the partial shared disposition in
+records the confirmed native and optional saved routes, the accepted consumer
+cases and the separate shared record in
 [MolSysSuite #126](https://git.uibcdf.org/MolI/MolSysSuite/issues/126). The public
 saved TopoMT route passed its selected controls on both unit policies after
 the 0.6 fix.
