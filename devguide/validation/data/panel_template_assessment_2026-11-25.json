@@ -1,0 +1,420 @@
+{
+  "plan_sha256": "4c264fcf60b9d386983e79b2631b0adca94992e486031f4a6136bbc2f7e67e85",
+  "bindingmt": "28efa214c6f6d307c0246e2195e1292c4ed3dabd",
+  "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+  "pyunitwizard": "d9f7b23e834a8aa07a8443502126753ee3882c1f",
+  "molsysmt_extension_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+  "protein": [
+    {
+      "role": "1HSG-chain-0",
+      "template_sha256": "02314714521b01a6bd27bf9ee664d9c383519cdaa18ef0090f075777686a843d",
+      "group_declaration_sha256": "69baa9e62eac4164e29a4d47e962a2dc054e742b942af2f9712095b7108a5593",
+      "mapped_label_coverage": 757,
+      "observed_atoms": 757,
+      "template_atoms": 758,
+      "inventory_discrepancies": [
+        {
+          "observed_group": 98,
+          "author_residue": "99",
+          "template_group": 98,
+          "missing_observed_labels": [
+            [
+              "OXT",
+              "O"
+            ]
+          ],
+          "extra_observed_labels": [],
+          "duplicate_observed_labels": []
+        }
+      ],
+      "chemical_assessment": "not_run"
+    },
+    {
+      "role": "1HSG-chain-1",
+      "template_sha256": "14ee28ce3e20195e7f6975f244fed368e14a4033c66e7d7becdc283dd4b775b5",
+      "group_declaration_sha256": "efaa1766c48134bc501d64f815e2276ab96b473f59a391a998cd2d003cf9e866",
+      "mapped_label_coverage": 757,
+      "observed_atoms": 757,
+      "template_atoms": 758,
+      "inventory_discrepancies": [
+        {
+          "observed_group": 197,
+          "author_residue": "99",
+          "template_group": 98,
+          "missing_observed_labels": [
+            [
+              "OXT",
+              "O"
+            ]
+          ],
+          "extra_observed_labels": [],
+          "duplicate_observed_labels": []
+        }
+      ],
+      "chemical_assessment": "not_run"
+    },
+    {
+      "role": "1STP-chain-0",
+      "template_sha256": "8ba4dc5846ea52f35d22e575a358611e1cb7f59d2777a23d734af180dc8915ec",
+      "group_declaration_sha256": "8b5743e63eb95337067c946bb3bac56aecf80660f26c6dccf4e9c7d834becca2",
+      "mapped_label_coverage": 901,
+      "observed_atoms": 901,
+      "template_atoms": 902,
+      "inventory_discrepancies": [
+        {
+          "observed_group": 120,
+          "author_residue": "133",
+          "template_group": 120,
+          "missing_observed_labels": [
+            [
+              "OXT",
+              "O"
+            ]
+          ],
+          "extra_observed_labels": [],
+          "duplicate_observed_labels": []
+        }
+      ],
+      "chemical_assessment": "not_run"
+    },
+    {
+      "role": "1STP-chain-2",
+      "template_sha256": "8ba4dc5846ea52f35d22e575a358611e1cb7f59d2777a23d734af180dc8915ec",
+      "group_declaration_sha256": "435e9d7359b4ce9741695aa76bb49d644f8b69a81988d90d9970694af6998e65",
+      "mapped_label_coverage": 901,
+      "observed_atoms": 901,
+      "template_atoms": 902,
+      "inventory_discrepancies": [
+        {
+          "observed_group": 326,
+          "author_residue": "133",
+          "template_group": 120,
+          "missing_observed_labels": [
+            [
+              "OXT",
+              "O"
+            ]
+          ],
+          "extra_observed_labels": [],
+          "duplicate_observed_labels": []
+        }
+      ],
+      "chemical_assessment": "not_run"
+    },
+    {
+      "role": "1STP-chain-4",
+      "template_sha256": "8ba4dc5846ea52f35d22e575a358611e1cb7f59d2777a23d734af180dc8915ec",
+      "group_declaration_sha256": "0291458e301bd7a94deb0b0af438877d350f6800b4976abcaa40979a05ee1969",
+      "mapped_label_coverage": 901,
+      "observed_atoms": 901,
+      "template_atoms": 902,
+      "inventory_discrepancies": [
+        {
+          "observed_group": 532,
+          "author_residue": "133",
+          "template_group": 120,
+          "missing_observed_labels": [
+            [
+              "OXT",
+              "O"
+            ]
+          ],
+          "extra_observed_labels": [],
+          "duplicate_observed_labels": []
+        }
+      ],
+      "chemical_assessment": "not_run"
+    },
+    {
+      "role": "1STP-chain-6",
+      "template_sha256": "8ba4dc5846ea52f35d22e575a358611e1cb7f59d2777a23d734af180dc8915ec",
+      "group_declaration_sha256": "69600aa0e7f8962bf9251252c7ef1fa2e9dbb1055137527aab7ede025632775b",
+      "mapped_label_coverage": 901,
+      "observed_atoms": 901,
+      "template_atoms": 902,
+      "inventory_discrepancies": [
+        {
+          "observed_group": 738,
+          "author_residue": "133",
+          "template_group": 120,
+          "missing_observed_labels": [
+            [
+              "OXT",
+              "O"
+            ]
+          ],
+          "extra_observed_labels": [],
+          "duplicate_observed_labels": []
+        }
+      ],
+      "chemical_assessment": "not_run"
+    }
+  ],
+  "ligands": [
+    {
+      "role": "1HSG-MK1",
+      "reference_sha256": "c1d46b02c24a3f7e6c089762a365c094078d9a00aee824131d75768d2805141a",
+      "atom_correspondence_template_to_assembly": [
+        [
+          0,
+          1514
+        ],
+        [
+          1,
+          1515
+        ],
+        [
+          2,
+          1516
+        ],
+        [
+          3,
+          1517
+        ],
+        [
+          4,
+          1518
+        ],
+        [
+          5,
+          1519
+        ],
+        [
+          6,
+          1520
+        ],
+        [
+          7,
+          1521
+        ],
+        [
+          8,
+          1522
+        ],
+        [
+          9,
+          1523
+        ],
+        [
+          10,
+          1524
+        ],
+        [
+          11,
+          1525
+        ],
+        [
+          12,
+          1526
+        ],
+        [
+          13,
+          1527
+        ],
+        [
+          14,
+          1528
+        ],
+        [
+          15,
+          1529
+        ],
+        [
+          16,
+          1530
+        ],
+        [
+          17,
+          1531
+        ],
+        [
+          18,
+          1532
+        ],
+        [
+          19,
+          1533
+        ],
+        [
+          20,
+          1534
+        ],
+        [
+          21,
+          1535
+        ],
+        [
+          22,
+          1536
+        ],
+        [
+          23,
+          1537
+        ],
+        [
+          24,
+          1538
+        ],
+        [
+          25,
+          1539
+        ],
+        [
+          26,
+          1540
+        ],
+        [
+          27,
+          1541
+        ],
+        [
+          28,
+          1542
+        ],
+        [
+          29,
+          1543
+        ],
+        [
+          30,
+          1544
+        ],
+        [
+          31,
+          1545
+        ],
+        [
+          32,
+          1546
+        ],
+        [
+          33,
+          1547
+        ],
+        [
+          34,
+          1548
+        ],
+        [
+          35,
+          1549
+        ],
+        [
+          36,
+          1550
+        ],
+        [
+          37,
+          1551
+        ],
+        [
+          38,
+          1552
+        ],
+        [
+          39,
+          1553
+        ],
+        [
+          40,
+          1554
+        ],
+        [
+          41,
+          1555
+        ],
+        [
+          42,
+          1556
+        ],
+        [
+          43,
+          1557
+        ],
+        [
+          44,
+          1558
+        ]
+      ],
+      "assessment_status": "compatible",
+      "issues": [],
+      "saved_assessment_sha256": "f04122a449e63e58c19f5361dd2d90d51419b64b6149d3e40d58d61e561f4f50"
+    },
+    {
+      "role": "1STP-BTN",
+      "reference_sha256": "8ea3f64fc7bc3c7cfb6a9f32e34f3fa9b37a7ced1d4175738b1bccf7d77cbfe3",
+      "atom_correspondence_template_to_assembly": [
+        [
+          0,
+          901
+        ],
+        [
+          1,
+          902
+        ],
+        [
+          2,
+          903
+        ],
+        [
+          3,
+          904
+        ],
+        [
+          4,
+          905
+        ],
+        [
+          5,
+          906
+        ],
+        [
+          6,
+          907
+        ],
+        [
+          7,
+          908
+        ],
+        [
+          8,
+          909
+        ],
+        [
+          9,
+          910
+        ],
+        [
+          10,
+          911
+        ],
+        [
+          11,
+          912
+        ],
+        [
+          12,
+          913
+        ],
+        [
+          13,
+          914
+        ],
+        [
+          14,
+          915
+        ],
+        [
+          15,
+          916
+        ]
+      ],
+      "assessment_status": "compatible",
+      "issues": [],
+      "saved_assessment_sha256": "9181611540494bd82cc44734224acbd6d12a38190ed6498a24e7eb9eab198ee0"
+    }
+  ],
+  "mutations": 0,
+  "prepared_cases": 0,
+  "searches": 0
+}

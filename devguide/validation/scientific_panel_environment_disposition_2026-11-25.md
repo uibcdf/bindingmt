@@ -62,12 +62,7 @@ Prepared cases and searches both remain at zero.
 
 ## Next admission check
 
-Register a read-only chemical-template assessment on the selected protein
-and target ligand axes with explicit, independently checkable source-to-template
-atom correspondence. Keep each reference tied to the original state
-hypothesis. Use the public MolSysMT assessment API, preserve any mismatches
-or incomplete maps, and report a concrete provider gap in its owning tracker.
-Carry the verified assembly-to-protein order into any later terminal-completion
-map composition. Any generated atoms have their own provider-reported origin
-and coverage. Template application, preparation and the search matrix follow
-their own evidence and registration.
+The [template preflight](panel_template_assessment_2026-11-25.md) now records
+both compatible ligand assessments and the incomplete protein template
+coverage. Carry the verified assembly-to-protein order into the next bounded
+terminal-completion control.

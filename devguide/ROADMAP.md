@@ -434,9 +434,11 @@ and [terminal map/history receiving](validation/panel_terminal_receiving_2026-11
 are complete for their development compositions. The
 [environment disposition](validation/scientific_panel_environment_disposition_2026-11-25.md)
 records a protein-only preflight for both cases, exact group roles and the
-verified extraction correspondence. Register the read-only template
-assessment with explicit source-to-template maps before applying assignments.
-No panel case has been admitted for a search.
+verified extraction correspondence. The [template preflight](validation/panel_template_assessment_2026-11-25.md)
+records both compatible ligand assessments and one missing terminal oxygen
+per protein chain. Register bounded native terminal completion and verify
+the resulting maps before full protein assessment. No panel case has been
+admitted for a search.
 
 The [copyable native workflow](../examples/site_interface/README.md) and
 the [request quickstart](../QUICKSTART.md#export-a-binding-request) cover the
