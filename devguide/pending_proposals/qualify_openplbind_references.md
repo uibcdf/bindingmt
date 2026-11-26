@@ -188,6 +188,48 @@ family RSS and retained the 13 GiB reserve. An independent byte check verified
 the file and map hashes and the exact three-atom difference between receptor
 views. The outputs are observed extracts. Preparation and docking remain pending.
 
+### 7U2Z chemical preflight and terminal completion
+
+The [detached chemistry receipt](../validation/data/openplbind_7u2z_chemical_preflight_2026-11-26.json)
+links the frozen input views, provider versions and operation records. The
+downloaded RCSB L7C CCD definition was received as exact local bytes.
+MolSysMT used its canonical CACTVS descriptor with stored H counts. Its
+25-heavy-atom map covers the indexed `L7C 401` instance in assembly 2.
+`require_same_graph` returns `compatible` with no issues for this neutral
+CCD reference, with chemical applicability and H geometry still unassessed.
+[L7C CCD entry](https://www.rcsb.org/ligand/L7C)
+
+The dry protein contains 348 residues from Ser35 to Ala382. All 2,785
+observed atoms match the heavy-atom reference by residue, atom name and
+element. The only inventory gap was `OXT` at Ala382. On a detached copy,
+MolSysMT placed it and introduced one bond to the original terminal carbon.
+The strict attribute policy refused expansion and the recorded intersection
+policy dropped occupancy and B factors on this working copy. The original
+observed copy still carries them. H5MSM 1.0 retained the original coordinates,
+labels, completion history and the derived atom map. `OXT` has no original
+atom index. The first harness assumed a single new history record. The
+corrected check verifies both the owner's heavy-atom and terminal records
+and the intact historical prefix.
+
+The completed receptor has a full 2,786-atom name-based map to the
+comparison template. `require_same_graph` confirms equal stored atom-pair
+relationships. Its bond-order evaluation still reports 259 aromatic
+representation items and 44 explicit order conflicts, all at `CZ–NH1` or
+`CZ–NH2` in 22 arginines. No stored disulfide or distance candidate was found.
+The comparison uses ammonium/carboxylate termini and HIE for seven histidines
+as a declared test hypothesis. Receptor protonation remains open. The next
+check should use the provider's aromatic normalization on a fresh copy and
+assess explicit equivalent atom correspondence for the affected arginines.
+Keep the original name-based conflict as evidence. The source labels and
+recorded orders remain authority for the original input. [MolSysMT preparation cookbook](https://git.uibcdf.org/MolI/molsysmt/src/commit/be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44/docs/content/user/cookbook/applying_chemical_templates.md)
+
+The successful cells ran serially on one logical CPU with a 13 GiB reserve
+and sampled family RSS below 299 MiB. Full file and report bytes are under
+`.molsyssuite/t1-installed-20261125/` in `openplbind-7u2z-chemistry-01/`,
+`openplbind-7u2z-terminal-02/`, `openplbind-7u2z-graph-01/` and
+`openplbind-7u2z-graph-conflicts/`. Template application, hydrogen placement,
+engine preparation and docking are pending.
+
 ## Access options and limits
 
 The three small TSVs were independently downloadable. Assay fields and
@@ -214,9 +256,10 @@ provider operations.
 
 ## Acceptance and next action
 
-- For 7U2Z, start the dry preparation review from the checked protein-only
-  view. Assess the receptor and ligand chemistry and preserve the observed
-  contact Site and Interface for evaluation. Review water-containing preparation
+- For 7U2Z, continue the dry preparation review from the mapped terminal
+  completion and address the chemical representation conflicts above.
+  Preserve the observed contact Site and Interface for evaluation.
+  Review water-containing preparation
   against the recorded shell. For 7QC5, resolve symmetry-related ligand placements and
   preserve the original occupancy documented above. Confirm the applicability
   of the dimeric bivalent profile for 7LA9. Keep unavailable facts and failed

@@ -448,8 +448,14 @@ owns the earlier assembly occupancy loss. Search admission is pending.
 is a separate pilot. The three RCSB originals and selected assay values are
 verified. The 7U2Z observed Site and Interface reread with full provenance.
 Its assembly 2 and three-water shell are preserved in verified mapped H5MSM
-views. Next validate the chemistry for the protein-only preparation baseline.
+views. The dry chemistry preflight accepted the L7C template and completed
+the missing receptor OXT on a mapped copy. Next address the recorded aromatic
+and arginine order discrepancies before applying a receptor template.
 Keep the 7QC5 partial occupancy and 7LA9 bivalent dimer contexts in the ledger.
+
+[Multiple-mode ligand ranking](pending_proposals/evaluate_multiple_docking_modes.md)
+is a research proposal against best-pose ranking. Adoption depends on a
+controlled comparison and its applicability evidence.
 
 The [copyable native workflow](../examples/site_interface/README.md) and
 the [request quickstart](../QUICKSTART.md#export-a-binding-request) cover the

@@ -22,8 +22,10 @@ the earlier occupancy loss. The
 [OpenPLBind v2 receiving](pending_proposals/qualify_openplbind_references.md)
 records exact catalog and coordinate hashes, three selected ligand instances
 and the saved 7U2Z Site, Interface and footprint. Resume from its mapped
-assembly 2 H5MSM views. Use the protein-only view for the first chemistry
-review and keep the recorded proximal waters with the observed reference.
+assembly 2 H5MSM views. The protein-only copy now has a mapped OXT
+completion and a saved bond-order assessment. Resume the dry path with
+aromatic normalization and explicit arginine correspondence checks. Keep
+the recorded proximal waters with the observed reference.
 The independent original panel has its own resumption checkpoint.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)

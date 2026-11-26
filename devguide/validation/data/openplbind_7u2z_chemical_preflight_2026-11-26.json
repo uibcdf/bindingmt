@@ -1,0 +1,286 @@
+{
+  "chemistry": {
+    "raw_receipt_sha256": "cc84c377e813ac3a57ad724776cbe0ac018caba63c14a1130dba7b21ea2915e2",
+    "issue": "https://git.uibcdf.org/MolI/bindingmt/issues/100",
+    "bindingmt": "f1c350913d1d9e795c7c15d54f76bfe0d89a064e",
+    "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "pyunitwizard": "d9f7b23e834a8aa07a8443502126753ee3882c1f",
+    "native_extension_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "parent_water_receipt_sha256": "8d541a1e74ec3ab85dadaf64e991ce5f860d9171c6222874e7fd72446de363ff",
+    "harness_sha256": "bb5ee66da953cdf3059968dbd960973a0a85aa62961b2b677ded99f41d149339",
+    "ligand": {
+      "component": "L7C",
+      "ccd_sha256": "f022d1fec1d7a1353a330f33c7185da281bd38cfff4a5dfc6df598bd7a04d921",
+      "reported_formal_charge_e": 0,
+      "correspondence_template_to_original": [
+        [
+          0,
+          5574
+        ],
+        [
+          1,
+          5575
+        ],
+        [
+          2,
+          5576
+        ],
+        [
+          3,
+          5577
+        ],
+        [
+          4,
+          5578
+        ],
+        [
+          5,
+          5579
+        ],
+        [
+          6,
+          5580
+        ],
+        [
+          7,
+          5581
+        ],
+        [
+          8,
+          5582
+        ],
+        [
+          9,
+          5583
+        ],
+        [
+          10,
+          5584
+        ],
+        [
+          11,
+          5585
+        ],
+        [
+          12,
+          5586
+        ],
+        [
+          13,
+          5587
+        ],
+        [
+          14,
+          5588
+        ],
+        [
+          15,
+          5589
+        ],
+        [
+          16,
+          5590
+        ],
+        [
+          17,
+          5591
+        ],
+        [
+          18,
+          5592
+        ],
+        [
+          19,
+          5593
+        ],
+        [
+          20,
+          5594
+        ],
+        [
+          21,
+          5595
+        ],
+        [
+          22,
+          5596
+        ],
+        [
+          23,
+          5597
+        ],
+        [
+          24,
+          5598
+        ]
+      ],
+      "template_report_sha256": "b5186dfeb5be8f87a49acc3551c0893fca81d3e27d8ace0eb2569efa09919b44",
+      "assessment_status": "compatible",
+      "assessment_issues": [],
+      "assessment_sha256": "9e414c9bc29a0c63bcca22ab56b1ab39c39ae4cfc1317e11ad7472d2ba6e8907"
+    },
+    "protein": {
+      "groups": 348,
+      "source_atoms": 2785,
+      "first_residue": [
+        "SER",
+        "35"
+      ],
+      "last_residue": [
+        "ALA",
+        "382"
+      ],
+      "template_atoms": 2786,
+      "matching_atom_name_element_count": 2785,
+      "heavy_atom_inventory_gaps": [
+        {
+          "group_index": 347,
+          "original_residue_id": "382",
+          "residue_name": "ALA",
+          "missing": [
+            [
+              "O",
+              "OXT"
+            ]
+          ],
+          "extra": []
+        }
+      ],
+      "stored_disulfide_author_group_pairs": [],
+      "histidine_author_ids": [
+        "106",
+        "145",
+        "173",
+        "179",
+        "299",
+        "337",
+        "381"
+      ],
+      "template_report_sha256": "e6a1aec38b549b90c2caeb7950ba22465b1dcfe39aba422d3e96ce22fa385cd9",
+      "chemical_template_assessed": false
+    },
+    "preparations": 0,
+    "searches": 0
+  },
+  "terminal": {
+    "raw_receipt_sha256": "ab1a2d807307bc76f61ed07f3f40ee1f28515373afcba82e2f91aa259d950ec6",
+    "chemistry_receipt_sha256": "cc84c377e813ac3a57ad724776cbe0ac018caba63c14a1130dba7b21ea2915e2",
+    "source_sha256": "bb9d66153df0331c8a847468f174b72b5657a1d7875516f2836a5c6664307dfb",
+    "harness_sha256": "8817213d9aa2b044518a668be6d4924b4dfd67e06ae8ce02c28b25cbeb539fc7",
+    "strict": {
+      "outcome": "refused",
+      "message": "Structural inconsistency detected: Atom-domain expansion cannot retain attributes without new values: b_factor, occupancy. Check the reported reason for incompatible geometry, dimensions or index correspondence. When comparing or merging systems, also verify the selected atoms, groups and structures. Docs: https://www.uibcdf.org/MolSysMT"
+    },
+    "chosen_policy": "intersection",
+    "dropped_attributes": [
+      "b_factor",
+      "occupancy"
+    ],
+    "warnings": [
+      "StructuralAttributeDropWarning"
+    ],
+    "n_source_atoms": 2785,
+    "n_output_atoms": 2786,
+    "generated_output_index": 2785,
+    "generated_original_index": -1,
+    "generated_labels": {
+      "atom_id": [
+        "5552"
+      ],
+      "atom_name": [
+        "OXT"
+      ],
+      "atom_type": [
+        "O"
+      ],
+      "group_index": [
+        347
+      ],
+      "group_id": [
+        "382"
+      ],
+      "chain_id": [
+        "B"
+      ],
+      "chain_name": [
+        "B"
+      ]
+    },
+    "introduced_bond_atom_indices": [
+      2782,
+      2785
+    ],
+    "observed_coordinates_exact_nm": true,
+    "readback_coordinates_exact_nm": true,
+    "history_preserved": true,
+    "new_history_report_schemas": [
+      "molsysmt.heavy_atom_completion@1",
+      "molsysmt.terminal_completion@1"
+    ],
+    "h5msm_sha256": "ac93b0b2b0d2b4facc4142b04feb244f9118a09b57832a0d292dc706fbc2457c",
+    "terminal_report_sha256": "98c035c5ef00a050122735f4c5cfcd68b8802a9cf44113f75e9ea41020e50b5d",
+    "deposition_to_completed_map_sha256": "bc8e71663b5673bab415c2dc8df182b3ec43225984ffe47cbb7faedb34a46a73",
+    "chemical_template_applications": 0,
+    "preparations": 0,
+    "searches": 0
+  },
+  "graph": {
+    "raw_receipt_sha256": "19c17249008fd6c1fac364a97f8a6f48fdca9b6e0579684624622cd853788ed7",
+    "terminal_receipt_sha256": "ab1a2d807307bc76f61ed07f3f40ee1f28515373afcba82e2f91aa259d950ec6",
+    "template_input_report_sha256": "e6a1aec38b549b90c2caeb7950ba22465b1dcfe39aba422d3e96ce22fa385cd9",
+    "comparison_template_hypothesis": {
+      "histidines": "HIE",
+      "n_terminal": "ammonium",
+      "c_terminal": "carboxylate"
+    },
+    "mapped_atoms": 2786,
+    "mapped_generated_atoms": 1,
+    "geometric_disulfide_candidates": [],
+    "assessment_status": "conflict",
+    "assessment_sha256": "4fd6ef946520a27f0396decae141cf7938c82d66f66fb81ff37e3a933fc7f3a0",
+    "map_sha256": "a2060f8e3cca1a40874c8744a45a1fc4ce8eb0e4abf18cb1b6e10e2504bf912e",
+    "harness_sha256": "61d0f6f7231d1827c8834a2dc56789047aa60fa9f0f9897d6d8d08e083ce9bc0",
+    "chemical_template_applications": 0,
+    "preparations": 0,
+    "searches": 0,
+    "issue_counts": [
+      {
+        "status": "conflict",
+        "reason": "explicit_assignment_conflict",
+        "side": "source",
+        "count": 44
+      },
+      {
+        "status": "unassessed",
+        "reason": "aromatic_representation_requires_normalization",
+        "side": "template",
+        "count": 259
+      }
+    ],
+    "issue_classification_sha256": "4b73db40fb289e598c65b89433e1c8d09825b10214a3360d61225d721c9bd25e",
+    "arginine_conflict_residue_ids": [
+      50,
+      92,
+      96,
+      102,
+      111,
+      113,
+      141,
+      144,
+      148,
+      167,
+      180,
+      209,
+      220,
+      223,
+      278,
+      282,
+      306,
+      308,
+      319,
+      328,
+      344,
+      354
+    ]
+  }
+}
