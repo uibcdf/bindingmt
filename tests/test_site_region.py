@@ -14,6 +14,7 @@ from molsysmt.native import MolSys
 
 import bindingmt as bmt
 from bindingmt._private.interface_records import _digest
+from bindingmt._private.molsysmt_compat import atom_map_owner, compose_atom_maps
 from bindingmt._private.smonitor import ArgumentError, CapabilityMismatchError
 
 puw = msm.pyunitwizard
@@ -91,7 +92,7 @@ def derived(source):
     result = msm.permute_atoms(subset, [2, 0, 1], return_report=True)
     return dict(
         target=result['molecular_system'],
-        atom_map=msm.compose_atom_maps([first, result['report']]),
+        atom_map=compose_atom_maps([first, result['report']]),
         structure_correspondence=[2, 0, 2],
         structure_index=2,
         target_structure_index=0,
@@ -563,7 +564,7 @@ def test_too_large_map_refuses_before_owner_allocation(source, monkeypatch):
     def forbidden(*args, **kwargs):
         pytest.fail('Oversized map reached owner normalization')
 
-    monkeypatch.setattr(msm, 'compose_atom_maps', forbidden)
+    monkeypatch.setattr(atom_map_owner(), 'compose_atom_maps', forbidden)
     with pytest.raises(ArgumentError):
         site().resolve_region(source, **options)
 
@@ -618,7 +619,7 @@ def test_resource_failure_during_data_only_owner_admission_propagates(
     def fail(*args, **kwargs):
         raise failure
 
-    monkeypatch.setattr(msm, 'compose_atom_maps', fail)
+    monkeypatch.setattr(atom_map_owner(), 'compose_atom_maps', fail)
     with pytest.raises(OSError) as caught:
         bmt.BindingSite.region_from_dict(record, experimental=True)
     assert caught.value is failure

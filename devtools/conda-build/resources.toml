@@ -14,6 +14,7 @@ required_paths = [
   "site-packages/bindingmt/_private/argdigest/__init__.py",
   "site-packages/bindingmt/_private/argdigest/registry.py",
   "site-packages/bindingmt/_private/artifacts.py",
+  "site-packages/bindingmt/_private/molsysmt_compat.py",
   "site-packages/bindingmt/_private/serialization.py",
   "site-packages/bindingmt/_private/symmetry.py",
   "site-packages/bindingmt/_private/smonitor/__init__.py",
@@ -3217,7 +3218,7 @@ sha256 = "407c3d0f6aa650cf9a00fb113b473cf2bb49de9a0bcb31828eebdadefe12c78c"
 [[installed_tests.support.files]]
 source = "bmt_test_support/terminal_completion_receiving.py"
 target = "bmt_test_support/terminal_completion_receiving.py"
-sha256 = "a593f22647115477318b8543cb5b8a074c2da8bdfc7b7e5e16d40b15c2e13107"
+sha256 = "940d9d5a4dcea690fd9a09f68836dfc44ee4a1ec88f98c16f1c5eb204bb423f2"
 
 [[installed_tests.support.files]]
 source = "devguide/validation/data/panel_admission_2026-11-04/1HSG.pdb.gz"

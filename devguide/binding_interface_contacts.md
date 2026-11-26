@@ -47,7 +47,7 @@ No optional TopoMT/PISA or engine is required for the native calculation.
 
 `source_id` names the caller-admitted source axis, without authenticating it.
 By default it is the input MolSys atom axis and chosen structure. An optional
-owner `atom_map` is validated/normalized by `msm.compose_atom_maps` and must map
+owner `atom_map` is validated/normalized by `msm.element.atom.compose_atom_maps` and must map
 all selected local atoms bijectively to known original-source atoms. With a
 map, supply the corresponding original `source_structure_index` explicitly.
 These declared maps transport correspondence; they do not prove foreign assets

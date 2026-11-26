@@ -13,6 +13,7 @@ from pyunitwizard.record import QuantityRecord, RecordError
 import bindingmt as bmt
 from bindingmt._private.interface_contacts import DISTANCES_FIELD
 from bindingmt._private.interface_records import _digest
+from bindingmt._private.molsysmt_compat import atom_map_owner, compose_atom_maps
 
 
 @pytest.fixture
@@ -124,7 +125,7 @@ def test_owner_extraction_permutation_and_source_structure_map(source):
         ],
         'output_to_source_atom_indices': selected,
     }
-    composed = msm.compose_atom_maps([extraction, permuted['report']])
+    composed = compose_atom_maps([extraction, permuted['report']])
     result = calculate(
         permuted['molecular_system'],
         participants={'A': [0, 1], 'B': [2, 3]},
@@ -222,7 +223,8 @@ def test_saved_readback_needs_no_molecular_or_optional_provider_work(
         pytest.fail('Saved evidence required molecular execution or discovery')
 
     monkeypatch.setattr(builtins, '__import__', no_provider)
-    for name in ('get', 'select', 'get_form', 'convert', 'compose_atom_maps'):
+    monkeypatch.setattr(atom_map_owner(), 'compose_atom_maps', forbidden)
+    for name in ('get', 'select', 'get_form', 'convert'):
         monkeypatch.setattr(msm, name, forbidden)
     for name in ('get_contacts', 'get_distances'):
         monkeypatch.setattr(msm.structure, name, forbidden)

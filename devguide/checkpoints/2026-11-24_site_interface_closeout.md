@@ -42,14 +42,15 @@ The complete named Forgejo comment snapshot is retained locally at
 `.molsyssuite/closeout-reconciliation-20261124/forgejo.json`. This review uses
 the linked source evidence at its original scope. The separate MolSysMT
 namespace move remains in [BindingMT #41](https://git.uibcdf.org/MolI/bindingmt/issues/41).
-[PR #99](https://git.uibcdf.org/MolI/bindingmt/pulls/99) proposes a private
+[PR #99](https://git.uibcdf.org/MolI/bindingmt/pulls/99) supplied a private
 adapter tested on both provider generations. Review of `bf06ebb2` verified
 all runtime call sites and the staged-helper digest. Three independent
 adapter probes confirmed old-entry forwarding, new-entry precedence and
 unchanged provider-error propagation. The temporary fallback is compatible
 with the existing provider generation and can be removed after the supported
-floor moves. The PR remains open. Its installed qualification and the separate
-PeptideMT exchange migration remain pending.
+floor moves. The [direct integration](2026-11-25_molsysmt_atom_map_api.md#direct-integration)
+passed its focused source checks. Its installed qualification and the
+separate PeptideMT exchange migration remain pending.
 
 ## Earlier input checkpoint
 

@@ -10,6 +10,7 @@ from numbers import Integral
 from uuid import UUID, uuid4
 
 from bindingmt._private.interface_records import _digest, _require
+from bindingmt._private.molsysmt_compat import compose_atom_maps
 from bindingmt._private.serialization import json_copy
 from bindingmt._private.site_records import keys
 from bindingmt._private.smonitor import CapabilityMismatchError
@@ -227,8 +228,6 @@ def _portable(value):
 
 
 def _map(raw, source, target, request):
-    import molsysmt as msm
-
     if not request['derived']:
         _require(raw is None, 'atom_map', 'Direct source mode needs no external map.')
         raw = dict(
@@ -280,7 +279,7 @@ def _map(raw, source, target, request):
                     budget(item, depth + 1)
 
     budget(raw)
-    canonical = _portable(msm.compose_atom_maps([raw]))
+    canonical = _portable(compose_atom_maps([raw]))
     _require(
         canonical['n_source_atoms'] == source['n_atoms']
         and canonical['n_output_atoms'] == target['n_atoms'],

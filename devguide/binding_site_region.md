@@ -72,7 +72,7 @@ group entry order; expressions/masks are not ordered expansion receipts. Unknown
 parentage cannot certify complete/empty expansion and refuses this first profile.
 Known empty groups remain distinguishable from omission and a negative finding.
 
-Use `msm.compose_atom_maps` for typed directions, counts and inverse admission.
+Use `msm.element.atom.compose_atom_maps` for typed directions, counts and inverse admission.
 This profile admits retained/omitted/generated atoms, without merged atom/group
 identity. Derive group correspondence only from aligned surviving atom parents.
 An optional source-to-target `group_correspondence` integer vector uses -1 for an

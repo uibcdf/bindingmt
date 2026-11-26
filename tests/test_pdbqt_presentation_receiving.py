@@ -11,6 +11,7 @@ import pyunitwizard as puw
 from vina import Vina
 
 import bmt_test_support.native_ligand_export_fixtures as native_ligands
+from bindingmt._private.molsysmt_compat import compose_atom_maps
 from bindingmt.engines.vina import _verify_pose_atom_order
 from bindingmt.preparation._typing import type_remark
 from bindingmt.preparation.charges import _charge_remark
@@ -110,9 +111,7 @@ def test_prepared_ligand_presentation_preserves_fields_and_original_axes(
     np.testing.assert_array_equal(
         mapping['output_to_source_atom_indices'], prepared.pdbqt_atom_indices
     )
-    composed = msm.compose_atom_maps(
-        [prepared.metadata['molecular_projection'], mapping]
-    )
+    composed = compose_atom_maps([prepared.metadata['molecular_projection'], mapping])
     expected = [
         prepared.metadata['retained_atom_indices'][i]
         for i in prepared.pdbqt_atom_indices
@@ -179,7 +178,7 @@ def test_presented_known_source_poses_restore_original_labels(
         received = msm.form.string_pdbqt_text.read_poses(
             ensemble, native, mapping, return_report=True
         )
-        composed = msm.compose_atom_maps(
+        composed = compose_atom_maps(
             [prepared.metadata['molecular_projection'], mapping, received['report']]
         )
     restored = received['molecular_system']
@@ -218,7 +217,7 @@ def test_real_receptor_presentation_composes_without_source_renumbering(
     before = snapshot(native)
     with puw.context(standard_units=[length_unit, 'fs', 'coulomb', 'kJ/mol']):
         text, mapping = _export(protein, None)
-        composed = msm.compose_atom_maps(
+        composed = compose_atom_maps(
             [protein.metadata['preparation_workflow']['atom_map'], mapping]
         )
     payload = text.removeprefix('pdbqt_text:')
@@ -281,6 +280,6 @@ def test_actual_vina_poses_follow_presented_flexible_map(tmp_path):
     order = mapping['output_to_source_atom_indices']
     checked = _verify_pose_atom_order(text.removeprefix('pdbqt_text:'), output, raw)
     np.testing.assert_allclose(coordinates[:, order], checked, rtol=0, atol=1e-10)
-    composed = msm.compose_atom_maps([projection, mapping, received['report']])
+    composed = compose_atom_maps([projection, mapping, received['report']])
     assert composed['n_output_atoms'] == 6
     assert snapshot(native) == before
