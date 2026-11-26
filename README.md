@@ -58,9 +58,11 @@ the [footprint-to-BindingSite example](examples/footprint_site/README.md).
 It keeps the original observation and requires your claim and interpretation reason.
 
 Use the [short prepared-input quickstart](QUICKSTART.md) for execution, score
-inspection, saving, restoration and audit through the public API. The current
-[source-only 0.1.0 milestone](devguide/releases/0.1.0_current.md) records its exact
-candidate, qualification and availability through the owning issue.
+inspection, saving, restoration and audit through the public API. To exchange
+a receptor and a peptide declaration, follow the
+[binding request quickstart](QUICKSTART.md#export-a-binding-request).
+The [source-only 0.1.0 milestone](devguide/releases/0.1.0_current.md) records
+its exact candidate, qualification and availability through the owning issue.
 
 The current supported starting profile is one explicitly declared small-molecule
 state and a rigid protein, with a physical search box and Vina. Molecular

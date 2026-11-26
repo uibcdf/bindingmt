@@ -5,6 +5,11 @@ initial receiving for BindingSite and BindingInterface at `7f870bf` in
 private Forgejo. Deferred validation and the Core-plus-Extended objective
 retain their respective evidence.
 
+The [operational roadmap](ROADMAP.md#current-operational-plan) resumes the
+original panel at its environment decisions. The
+[binding request quickstart receipt](binding_site_owner_receiving.md#public-request-quickstart)
+records the source example under both Pint policies.
+
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and
 map-aware export under [BindingMT #41](https://git.uibcdf.org/MolI/bindingmt/issues/41).
@@ -1839,13 +1844,14 @@ implemented API or record-only test is not acceptance of a scientific workflow.
    `2325038e8` receiving supersedes that one-carrier hold. Actual browser/comm/
    canvas stays under the maintainer's #52/#60 scheduling decision. Do not start
    a server/kernel/browser or re-evaluate the four unmeasured poses implicitly.
-5. Advance #33/#49's original scientific-panel admission. Preserve the received
-   #556/#557 inspection and complete six-chain/ligand reference profiles; those
-   coordinate-free models do not admit prepared receptors or independent docking
-   cases. Freeze state, source, environment/occupant and terminal decisions and
-   receive MolSysMT #558 atom maps/history before source application/preparation.
-   Keep the original full panel and all its positive/adverse controls. General
-   restoration/partial-input limits under #599/#447/#521 retain provider owners.
+5. Advance the original scientific panel in
+   [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8). Use the
+   received six-chain/ligand references and
+   [MolSysMT #558 map/history evidence](validation/panel_terminal_receiving_2026-11-11.md).
+   Record treatment of observed waters and other occupants before registering
+   source application or preparation. Keep the original panel and its
+   positive/adverse controls. General restoration and partial-input limits
+   under #599/#447/#521 retain provider owners.
 6. Keep routine work on participating editable source checkouts and verify
    changed boundaries with exact source/native identities. Current `efbe67e1` receives the new bounded E3 profile. The
    earlier `fab8cbccf` geometry/eight-cell E4 Python selections retain their

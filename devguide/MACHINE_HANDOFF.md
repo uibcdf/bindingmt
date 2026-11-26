@@ -9,6 +9,12 @@ The lightweight tag points to `7f870bf`. The complete suite and installed
 verification are [deferred validation](releases/0.2.0_candidate.md#deferred-validation).
 Preserve the `3b9f2a0` wheel and receipt as the preliminary baseline.
 
+Resume [panel admission](ROADMAP.md#current-operational-plan) from the saved
+reference and terminal-map receipts. The open decision is the treatment of
+waters and other occupants in the original cases. The
+[binding request quickstart](../QUICKSTART.md#export-a-binding-request) has
+[executed source evidence](binding_site_owner_receiving.md#public-request-quickstart).
+
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and
 map-aware export under [BindingMT #41](https://git.uibcdf.org/MolI/bindingmt/issues/41).

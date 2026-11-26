@@ -399,6 +399,20 @@ The temporary provider export was retired. The command, JUnit, hashes and
 resource receipt are under
 `.molsyssuite/t1-installed-20261125/request-current-provider-01/`.
 
+### Public request quickstart
+
+The [Quickstart](../QUICKSTART.md#export-a-binding-request) demonstrates a
+request without a supplied site and a second request with an explicit fixed
+member. Both use the frozen four-ion source from the native example. The
+three exact Python snippets ran with Pint under `nm/ps` and `pm/fs`, using
+BindingMT `e0506df`, MolSysMT `be9aadc06` and PyUnitWizard `d9f7b23`. Both
+packages were moved and validated under each policy. Readback kept structure
+and state 1, the declared sequence and charge, the absent site for N, and
+member `[2]` for K. The fixture and mapped extension hashes held. The
+serial run peaked below 161 MiB with a monitored 13 GiB memory reserve.
+The exact snippet hashes, relocation outcomes and resource receipt are under
+`.molsyssuite/t1-installed-20261125/request-quickstart-01/`.
+
 ## Original input-request documentary evidence
 
 This checkpoint inspects source/contracts and publishes finite input requests.

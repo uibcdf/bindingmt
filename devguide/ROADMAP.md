@@ -6,6 +6,11 @@ private Forgejo tag. The full regression and installed-artifact checks are
 [deferred](releases/0.2.0_candidate.md#deferred-validation).
 The `3b9f2a0` native workflow receipt remains preliminary evidence.
 
+The [binding request quickstart](../QUICKSTART.md#export-a-binding-request)
+now covers export, inspection and validation with or without a supplied
+site. The [operational plan](#current-operational-plan) tracks the next panel
+admission decision.
+
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and
 map-aware export under [BindingMT #41](https://git.uibcdf.org/MolI/bindingmt/issues/41).
@@ -423,15 +428,21 @@ The roadmap defines direction and gates, not dates.
 
 ## Current operational plan
 
-Current work is **bounded native C1/C2 selection/application and final-payload
-admission source-received; expression resource-error identity is received at MolSysMT 6deb0200;
-transformed/ensemble placement and owner receiving remain pending**. #112 has native
-contact/surface/ionic/H-R2 source receiving and resolved #113/#114; its P cases await
-PeptideMT #60, with shared disposition and unyt construction separately owned.
-Neither interface nor all-consumer receiving is a global BindingSite prerequisite.
-The [copyable native workflow](../examples/site_interface/README.md) is delivered
-under #118; next use it for concrete user review while finite owner inputs are
-received through their existing issues.
+Resume panel admission in [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8).
+The original [receptor and ligand reference receiving](validation/panel_references_editable_2026-11-08.md)
+and [terminal map/history receiving](validation/panel_terminal_receiving_2026-11-11.md)
+are complete for their development compositions. Before registering any
+bound-source preparation, record the treatment of the observed waters for
+each original case and the three non-target ligand copies in the tetramer.
+Use the retained [assembly-axis observations](validation/scientific_panel_environment_2026-11-04.md#environment-observations-and-dispositions)
+and the declared [receptor hypotheses](validation/scientific_panel_receptor_models_2026-11-08.md#scientific-choices-and-their-limits).
+Specify the supported provider operations and map/history checks for the
+chosen treatment. No panel case has been admitted for a search.
+
+The [copyable native workflow](../examples/site_interface/README.md) and
+the [request quickstart](../QUICKSTART.md#export-a-binding-request) cover the
+received native and pre-provider user paths. Their respective evidence and
+later adoption work remain in the owning records.
 
 ### Declared sphere/box native placement — 2026-11-15
 

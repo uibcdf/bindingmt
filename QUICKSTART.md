@@ -3,7 +3,10 @@
 For native site and interface characterization, start with the separate
 [BindingSite-to-BindingInterface walkthrough](examples/site_interface/README.md).
 It needs no prepared docking inputs or docking engine and demonstrates the
-current experimental source APIs. The workflow below covers prepared docking.
+current experimental source APIs. To exchange a receptor and peptide sequence,
+go to [Export a binding request](#export-a-binding-request).
+
+## Dock with prepared inputs
 
 This source milestone supports a declared small-molecule state, a rigid receptor
 and an explicit physical search box. Start with prepared PDBQT inputs. For raw
@@ -76,3 +79,95 @@ Continue with [named rescoring](devguide/validation/same_state_rescoring_workflo
 [serial collections](devguide/validation/e2_native_collection_2026-11-07.md#short-reviewed-public-route)
 or the [public API reference](devguide/PUBLIC_API.md). Each linked workflow states
 its supported inputs and qualified composition.
+
+## Export a binding request
+
+A request packages an existing receptor H5MSM, a selected structure and
+declared peptide chemistry. The examples use the bundled four-ion fixture
+to demonstrate the API. Run them from the repository root with BindingMT
+`0.2.0` or its current development source.
+
+### Start without a supplied site
+
+```python
+from pathlib import Path
+
+import bindingmt as bmt
+
+receptor = Path('examples/site_interface/source.h5msm')
+structure_index = 1
+sequence = 'AAA'
+chemistry = {
+    'n_terminal': 'acetyl',
+    'c_terminal': 'primary_amide',
+    'nominal_ph': 7.0,
+    'stereochemistry': 'canonical_l',
+    'formal_charge': {
+        'unit': 'e',
+        'side_chain_overrides': [],
+        'expected_total': 0,
+    },
+}
+manifest = bmt.export_binding_request(
+    Path('request-n'),
+    receptor_h5msm=receptor,
+    receptor_structure_index=structure_index,
+    peptide_sequence=sequence,
+    peptide_chemistry=chemistry,
+)
+```
+
+Choose a new output directory under an existing parent. To inspect the
+declarations, open the manifest. To check the H5MSM and its association with
+the declared structure and state, call `validate_carrier()` separately.
+
+```python
+request = bmt.BindingRequest.read(manifest)
+carrier = request.validate_carrier()
+print(request.peptide_sequence, request.receptor['chemical_state_index'])
+print(request.site_region, carrier.name)
+```
+
+Here the selected structure has chemical state 1 and `site_region` is
+`None`. You can move the request directory and read `request.json` at its
+new path. Keep `request.json` and `receptor.h5msm` together.
+
+### Supply a site on the same receptor
+
+For a request with a supplied site, use a complete, nonempty site projection
+on the selected receptor structure. The following example uses atom 2 as
+an explicit member of the fixture. The digest binds the projection to the
+H5MSM bytes included in the request.
+
+```python
+from hashlib import file_digest
+
+import molsysmt as msm
+
+with receptor.open('rb') as stream:
+    receptor_sha256 = file_digest(stream, 'sha256').hexdigest()
+
+system = msm.h5msm.read(str(receptor))
+site = bmt.BindingSite.from_atoms(
+    source={'owner': 'bindingmt', 'id': 'site-interface-fixture'},
+    atom_indices=[2],
+    structure_indices=[structure_index],
+    chemical_state_indices=[1],
+)
+region = site.resolve_region(system, structure_index=structure_index)
+manifest_with_site = bmt.export_binding_request(
+    Path('request-k'),
+    receptor_h5msm=receptor,
+    receptor_structure_index=structure_index,
+    peptide_sequence=sequence,
+    peptide_chemistry=chemistry,
+    site_region={'target_sha256': receptor_sha256, 'record': region},
+)
+with_site = bmt.BindingRequest.read(manifest_with_site)
+with_site.validate_carrier()
+print(with_site.site_region['projection']['exported_target_atom_indices'])
+```
+
+The two directories are independent. This exchange ends at request validation.
+See the [sequence-first request contract](devguide/binding_site_owner_receiving.md#public-sequence-first-request-01)
+for supported chemistry fields and provider handoff boundaries.
