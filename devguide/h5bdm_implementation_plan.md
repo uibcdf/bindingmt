@@ -6,9 +6,9 @@ recover a saved docking result and its mapped complex poses. MolSysMT reads
 the molecular systems through its current H5MSM API. BindingMT reads its
 science records through the appropriate owner codecs.
 
-BindingMT implements experimental H5BDM 0.1 for saved docking with complete or
-partial pose coverage and for site/interface studies. The maintainer selected independent BindingMT
-snapshots containing existing H5MSM files. The
+BindingMT implements experimental H5BDM 0.1 for saved docking with complete
+or partial pose coverage and for site/interface studies. The maintainer
+selected independent BindingMT snapshots containing existing H5MSM files. The
 [quickstart](../QUICKSTART.md#save-and-open-an-h5bdm-study) shows both writers
 and the readback route.
 
@@ -392,3 +392,59 @@ complex. The H5MSM carrier retains evaluation coverage for each of its
 native analyses. Original carrier bytes, source association and migration
 provenance can travel as optional assets. Readers that know only the
 original 0.1 profiles reject the new profile by name.
+
+### Relocated E4 readback
+
+BindingMT `968777e83f11bb491111315cafd0ccfcd076bd4b` wrote the exact
+five-pose result with a fresh H5MSM 1.0 migration. The archived historical
+assets include the original H5MSM 0.5 file and its pose association. The
+migration receipt links the exact old and new files and their producers.
+The 7,391,779-byte archive has SHA-256
+`592704aa9ff91ac597235da9b630a9e6f44d532b198169b2ee12b960f21bdde4`.
+The writer copies were retired before the separately started readers.
+
+Both Pint policies recovered the five pose IDs, scores and ranks, verified
+position 0, and refused structural verification of positions 1–4 before
+opening the native carrier. Every embedded payload recovered its exact
+digest. The migrated system kept its 3,238 atoms, one structure associated
+with state 0, exact coordinates in nm and both complete typed analyses.
+The saved hydrogen-bond analysis has no evaluated structure and the
+hydrophobic analysis has evaluated structure 0. Each run checked the
+session unit policy and retired its temporary files.
+
+The comparison used three serial reads per path and unit policy, measured
+after imports with ordinary filesystem caching. The inventory time includes
+opening the file and retrieving its manifest. The H5BDM molecular read time
+starts after opening and includes integrity checks, extraction and native
+decoding. The direct reader used the same exact 3,148,755-byte H5MSM 1.0.
+
+| Pint policy | Inventory median | Direct H5MSM median | Molecular read in H5BDM median | Sampled reader peak RSS, direct / H5BDM |
+| --- | ---: | ---: | ---: | ---: |
+| nm/ps | 3.5 ms | 0.589 s | 0.713 s | 237 / 243 MiB |
+| pm/fs | 3.3 ms | 0.538 s | 0.711 s | 225 / 243 MiB |
+
+The H5BDM reader materialized one temporary carrier of 3,148,755 bytes
+per molecular read. The archive size includes the optional original
+carrier and migration evidence. These local observations use one logical
+CPU, one native worker, low process priority and a monitored 13 GiB reserve.
+They support prioritizing simpler authoring from an existing pose
+association. Reassess selective reads when a larger study or repeated
+molecular reads show a material cost.
+
+The local receipts and programs are in
+`.molsyssuite/t1-installed-20261125/h5bdm-partial-e4-writer-final/` and
+`h5bdm-partial-e4-{native-nm-02,archive-nm,native-pm,archive-pm}/`.
+The first native nm/ps harness compared the provider's returned values with
+a tuple directly and stopped before the recorded selection. The corrected
+run normalized that sequence and repeated the complete selection. All
+measurements in the table come from completed runs with MolSysMT
+`be9aadc06`, the exact extension above and PyUnitWizard `d9f7b23e`.
+
+The source run passed 35 selected tests with Pytest Receptor. The isolated
+Python 3.14 development wheel passed all 33 H5BDM tests from the same code
+commit. Its version was `0.2.0+23.g968777e` and wheel SHA-256 was
+`30507b42d96e4c3c281fc19c0a2c4f0aef13dedcc83055add2efa09e9d24c958`.
+See `h5bdm-partial-source-02/`, `h5bdm-partial-wheel/` and
+`h5bdm-partial-installed/` in the same task directory. Local evidence
+covers the recorded development composition. Remote CI and public
+package qualification remain unexecuted for this increment.

@@ -21,6 +21,8 @@ preserve native records and H5MSM inside the archive. Both workflows exercise
 native readback and checked molecular scope under two unit policies.
 The [partial docking profile](h5bdm_implementation_plan.md#partial-pose-coverage)
 also preserves a complete result with a subset of mapped structures.
+The relocated E4 readback and isolated development wheel passed the
+[recorded acceptance](h5bdm_implementation_plan.md#relocated-e4-readback).
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,

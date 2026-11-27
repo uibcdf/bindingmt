@@ -439,8 +439,10 @@ experimental 0.1 file layout, workflows, ownership and receiving evidence.
 
 Start with a portable snapshot that packages existing native records and
 byte-preserved H5MSM files. It links each artifact by role, format, location
-within the file and digest. A result binds its poses to the actual stored
-structure positions, state associations and ordered atom maps. Keep the
+within the file and digest. Each pose binding locates its stored structure
+position, state association and ordered atom map. The
+[partial docking profile](h5bdm_implementation_plan.md#partial-pose-coverage)
+can preserve the full result with mappings for a subset of poses. Keep the
 original score definitions, ranks, evaluation context and experimental
 schema versions with the result. Preserve the native source for the
 site/interface records and their parent references. Keep submitted engine

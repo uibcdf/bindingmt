@@ -21,8 +21,9 @@ its site/interface records. Both profiles passed relocated readback under
 nm/ps and pm/fs. Use the [quickstart](../QUICKSTART.md#save-and-open-an-h5bdm-study)
 for the public route. [Partial pose coverage](h5bdm_implementation_plan.md#partial-pose-coverage)
 lets the same format carry a complete result with a subset of mapped
-structures. The saved E4 receiving case has five original poses, one
-verified complex structure and two native analyses.
+structures. The [relocated E4 case](h5bdm_implementation_plan.md#relocated-e4-readback)
+preserved five original poses, one verified complex structure and two
+native analyses. Prioritize creating archives from existing pose associations.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and
