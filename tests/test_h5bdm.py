@@ -71,6 +71,93 @@ def write_site(inputs, destination, **overrides):
 
 
 @pytest.fixture
+def reordered_complex(inputs):
+    import molsysmt as msm
+
+    _, files, expected = inputs
+    result = bmt.DockingResult.from_dict(
+        json.loads(files['docking_result'].read_bytes())
+    )
+    original = msm.h5msm.read(str(files['complex']))
+    carrier = msm.extract(original, structure_indices=[1, 0])
+    return result, carrier, expected['docking']['ligand_atom_indices']
+
+
+@pytest.mark.parametrize('covered', [[0, 1], [1]])
+def test_write_docking_result_uses_explicit_structure_positions(
+    reordered_complex, tmp_path, covered
+):
+    import molsysmt as msm
+    import pyunitwizard as puw
+
+    result, system, atoms = reordered_complex
+    original = result.to_dict()
+    original_structures = list(msm.get(system, structure_id=True))
+    mapping = {np.int64(i): np.int64(1 - i) for i in reversed(covered)}
+    with puw.context(standard_units=['nm', 'ps']):
+        archive = bmt.h5bdm.write_docking_result(
+            tmp_path / 'mapped.h5bdm',
+            result,
+            system,
+            pose_to_structure=mapping,
+            ligand_atom_indices=atoms,
+        )
+    assert archive == tmp_path / 'mapped.h5bdm'
+    assert result.to_dict() == original
+    assert list(msm.get(system, structure_id=True)) == original_structures
+    with puw.context(standard_units=['pm', 'fs']):
+        with bmt.h5bdm.read(archive) as study:
+            expected_profile = 'docking' if len(covered) == 2 else 'docking_partial'
+            assert study.profile == expected_profile
+            assert study.read_docking_result().to_dict() == original
+            rows = study.verify_pose_bindings()
+            assert [row['pose_index'] for row in rows] == covered
+            assert [row['structure_index'] for row in rows] == [1 - i for i in covered]
+            assert [row['chemical_state_index'] for row in rows] == [0] * len(covered)
+            assert [row['atom_indices'] for row in rows] == [atoms] * len(covered)
+            if len(covered) == 1:
+                with pytest.raises(
+                    ArgumentError, match='Pose position 0 has no saved structure'
+                ):
+                    study.verify_pose_binding(0)
+            else:
+                observed = study.verify_pose_bindings([1, 0, 1])
+                assert [row['structure_index'] for row in observed] == [0, 1, 0]
+            carrier = study.read_molecular_system()
+            assert list(msm.get(carrier, structure_id=True)) == ['pose_2', 'pose_1']
+    assert not list(tmp_path.glob('.bindingmt-h5bdm-*'))
+
+
+@pytest.mark.parametrize(
+    'mapping,reason',
+    [
+        ({}, 'Map at least one existing'),
+        ({True: 0}, 'Map at least one existing'),
+        ({0: False}, 'Map at least one existing'),
+        ({2: 0}, 'Map at least one existing'),
+        ({0: 2}, 'Use distinct structure positions'),
+        ({0: 1, 1: 1}, 'Use distinct structure positions'),
+        ({0: 0, 1: 1}, 'Mapped ligand coordinates differ'),
+    ],
+)
+def test_write_docking_result_refuses_incorrect_mappings(
+    reordered_complex, tmp_path, mapping, reason
+):
+    result, system, atoms = reordered_complex
+    archive = tmp_path / 'wrong.h5bdm'
+    with pytest.raises(ArgumentError, match=reason):
+        bmt.h5bdm.write_docking_result(
+            archive,
+            result,
+            system,
+            pose_to_structure=mapping,
+            ligand_atom_indices=atoms,
+        )
+    assert not archive.exists()
+    assert not list(tmp_path.glob('.bindingmt-h5bdm-*'))
+
+
+@pytest.fixture
 def analysed_pose(inputs):
     import molsysmt as msm
 

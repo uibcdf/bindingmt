@@ -77,6 +77,7 @@ before publishing a new path. Scope checks remain explicit after opening.
 | Operation | Proposed contract |
 | --- | --- |
 | `bindingmt.h5bdm.write_docking(path, *, result_json, complex_h5msm, ligand_atom_indices, pose_bindings, pose_coverage='complete', assets=None, expected_sha256=None)` | Create a new file from the saved result JSON, an H5MSM complex carrier and the explicit pose bindings. Select `'partial'` for a proper subset of original positions. Admit optional original inputs and audit artifacts by role. Return the published path. |
+| `bindingmt.h5bdm.write_docking_result(path, result, molecular_system, *, pose_to_structure, ligand_atom_indices)` | Save an in-memory result and an existing complex with a common ordered ligand axis. Resolve each mapped structure's state through MolSysMT. Set coverage from the explicit pose-to-structure map and retain the original complete result. |
 | `bindingmt.h5bdm.write_pose_interactions(path, pose_interactions)` | Save the complete result, existing carrier, pose map and association evidence from a `PoseInteractions` object. The profile follows the number of poses and the writer returns the new archive path. |
 | `bindingmt.h5bdm.write_site_interface(path, *, source_h5msm, records, structure_index, chemical_state_index, experimental=True)` | Archive the exact original H5MSM and five native JSON records, with a verified original structure and state. Optional assets and expected digests follow the docking writer. The caller supplies the experimental opt-in. |
 | `bindingmt.h5bdm.read(path)` | Open a read-only snapshot as a context manager. Validate the container header, manifest and profile. The study exposes `format_version`, `profile` and a detached `manifest` without decoding molecular assets or initializing a computational backend. |
@@ -519,3 +520,29 @@ The temporary build checkout and test environment were retired. See
 `h5bdm-pose-authoring-{wheel,installed}/` in the same task directory.
 This is development receiving on the recorded local Linux composition.
 Remote CI and public package qualification remain separate.
+
+### Authoring from a mapped multi-structure complex
+
+The saved two-pose quickstart supplies an admitted case with one common
+ordered ligand atom map and separate complex structures. The local rehearsal
+at `e9b4daa` read the saved study with SHA-256
+`b88687a722a68893ef5769f527fafc8513f2c37c037f0dbc45a38e4f2412d4bc`
+and used MolSysMT to reverse its two structures. The bound positions were
+`{0: 1, 1: 0}` on this derived complex and the ordered ligand map remained
+`[3, 4, 5]`. The existing file writer accepted those mappings, recovered
+the original full result in pm/fs, and refused the crossed map
+`{0: 0, 1: 1}` on the coordinate check.
+
+`write_docking_result` now takes the original `DockingResult`, the resident
+`MolSys`, the positional map and the common ordered ligand atom indices.
+It records bindings in original result order and derives each structure's
+chemical-state index through MolSysMT. The staged verification checks the
+specified frame and the exact mapped coordinates. Distinct mapped
+structures and a nonempty set of original positions are required. A subset
+is written as partial coverage with the full result retained. Both object
+writers share native staging and the file writer's exclusive publication.
+
+This route addresses an existing complex with a common atom axis. The
+file writer permits different orders within the shared ligand selection
+through its per-pose rows. Receiving a study with independent carriers
+would establish the next authoring question.

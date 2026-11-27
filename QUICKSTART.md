@@ -256,6 +256,29 @@ structure coverage. The associated structure needs a known chemical state
 and exact mapped coordinates for H5BDM 0.1. The association and all named
 analyses travel with the archive.
 
+### Save a result and a mapped complex in memory
+
+Use an existing `DockingResult` and its prepared multi-structure `MolSys`
+complex. Pass original zero-based pose positions as keys and complex
+structure positions as values. The example maps two poses to a carrier
+whose structure order is reversed.
+
+```python
+bmt.h5bdm.write_docking_result(
+    'mapped-study.h5bdm',
+    result,
+    complex_system,
+    pose_to_structure={0: 1, 1: 0},
+    ligand_atom_indices=[3, 4, 5],
+)
+```
+
+The ligand indices are in the original pose atom order and apply to every
+mapped pose. Supply them from the correspondence used to create the complex.
+A map for a subset saves partial coverage and keeps the complete result.
+The writer obtains each mapped structure's chemical state from MolSysMT
+and checks the ordered atom identities and coordinates on its specific frame.
+
 ### Save from existing files
 
 Choose a new output path. Supply a saved `DockingResult` JSON and the

@@ -32,6 +32,59 @@ def _indices(values):
     )
 
 
+def _native_index(value):
+    return isinstance(value, Integral) and not isinstance(value, bool) and value >= 0
+
+
+def bindings_from_system(result, system, pose_to_structure, atom_indices):
+    """Build binding declarations from explicit positions and native state indexes."""
+    import molsysmt as msm
+    from molsysmt.native import MolSys
+
+    _require(
+        isinstance(system, MolSys),
+        'molecular_system',
+        'Supply an existing native MolSys.',
+    )
+    _require(
+        bool(pose_to_structure)
+        and all(
+            _native_index(position) and position < len(result) and _native_index(frame)
+            for position, frame in pose_to_structure.items()
+        ),
+        'pose_to_structure',
+        'Map at least one existing zero-based pose position to a structure position.',
+    )
+    positions = sorted((int(i), int(frame)) for i, frame in pose_to_structure.items())
+    frames = {frame for _, frame in positions}
+    n_structures = msm.get(system, n_structures=True)
+    _require(
+        isinstance(n_structures, Integral)
+        and len(frames) == len(positions)
+        and max(frames) < n_structures,
+        'pose_to_structure',
+        'Use distinct structure positions within the molecular system.',
+    )
+    states = msm.get(system, structure_chemical_state_index=True)
+    _require(
+        states is not None
+        and len(states) == n_structures
+        and all(_native_index(states[frame]) for frame in frames),
+        'molecular_system',
+        'Each associated structure needs a known chemical state.',
+    )
+    return [
+        {
+            'pose_index': position,
+            'pose_id': result[position].pose_id,
+            'structure_index': frame,
+            'chemical_state_index': int(states[frame]),
+            'atom_indices': list(atom_indices),
+        }
+        for position, frame in positions
+    ]
+
+
 def check_bindings(profile, bindings):
     if profile == SITE_INTERFACE:
         fields(bindings, SITE_FIELDS, 'bindings')
