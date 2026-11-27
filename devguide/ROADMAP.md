@@ -15,9 +15,10 @@ The [native docking quickstart receipt](PUBLIC_API.md#native-docking-quickstart-
 covers MolSys/H5MSM inputs, JSON results and native pose export in a small
 source check. PDBQT is available for Vina interchange and audit capture.
 
-The [MolSys and H5MSM design study](ARCHITECTURE.md#study-of-binding-data-in-molsys-and-h5msm)
-receives two native pose structures and defines the acceptance order for
-scalar observables, scoped owner records and a public BindingMT round trip.
+The [H5BDM storage direction](ARCHITECTURE.md#h5bdm-storage-direction)
+starts with native BindingMT records and H5MSM files. Two relocated probes
+recover the saved docking and site/interface records and their molecular
+sources. The first supported H5BDM layout and reader await design review.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and

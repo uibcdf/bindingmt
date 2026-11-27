@@ -23,11 +23,11 @@ The [native docking quickstart receipt](PUBLIC_API.md#native-docking-quickstart-
 identifies the exercised guide, exact provider composition and retained JSON
 and H5MSM outputs. Reuse the saved result for persistence checks.
 
-The [MolSys and H5MSM design study](ARCHITECTURE.md#study-of-binding-data-in-molsys-and-h5msm)
-records the two-pose ligand and complex carriers and the assignment reports
-that `merge` cleared. Start the provider review with whole verification of one
-selected scalar series. Qualify scoped attachments and the public BindingMT
-round trip in the following two stages.
+The [H5BDM storage direction](ARCHITECTURE.md#h5bdm-storage-direction)
+records two private transport probes of the saved docking and site/interface
+cases. Reuse the exact native artifacts to design the first supported H5BDM
+reader and writer. The retained H5MSM study records the original pose and
+mechanics evidence and the possible provider extension.
 
 [OpenPLBind v2 receiving](pending_proposals/qualify_openplbind_references.md)
 records exact catalog and coordinate hashes, three selected ligand instances

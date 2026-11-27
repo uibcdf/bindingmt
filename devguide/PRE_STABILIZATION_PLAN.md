@@ -15,11 +15,10 @@ The [native docking quickstart receipt](PUBLIC_API.md#native-docking-quickstart-
 covers one source search from H5MSM and replay of JSON and mapped H5MSM
 pose export without a new engine call.
 
-The [MolSys and H5MSM design study](ARCHITECTURE.md#study-of-binding-data-in-molsys-and-h5msm)
-proposes three independently reviewable stages. Its acceptance checks cover
-selected-series reads, derived scopes, H5MSM 1.0 compatibility and one
-complete single-system workflow. The existing geometry and mechanics
-evidence is recorded there.
+The [H5BDM storage direction](ARCHITECTURE.md#h5bdm-storage-direction)
+puts a portable BindingMT snapshot with supported H5MSM files first.
+The two transport probes supply readback evidence for the first profile.
+Custom structure columns are a separate MolSysMT design question.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,

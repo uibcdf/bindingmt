@@ -424,11 +424,95 @@ do not infer that a standalone run object or every listed field is implemented:
 
 Backend conversion must preserve a mapping between source atoms/entities and backend atoms/entities wherever possible. If an engine changes ordering, typing or representation, BindingMT should retain the mapping required to reconstruct scientifically meaningful results.
 
+## H5BDM storage direction
+
+The maintainer selected H5BDM as the working format for BindingMT data.
+BindingMT owns its results, definitions, evaluated scopes and provenance.
+Use MolSysMT's existing H5MSM contract for molecular systems. The first
+design question is how a user's H5BDM should give them access to the molecular
+systems needed to inspect or recover those results.
+
+### First transport profile
+
+Start with a portable snapshot that packages existing native records and
+byte-preserved H5MSM files. It links each artifact by role, format, location
+within the file and digest. A result binds its poses to the actual stored
+structure positions, state associations and ordered atom maps. Keep the
+original score definitions, ranks, evaluation context and experimental
+schema versions with the result. Preserve the native source for the
+site/interface records and their parent references. Keep submitted engine
+artifacts as audit evidence where they were captured.
+
+A directory with the same native files provides a baseline for inspecting
+the same records with their owner readers and checking the associations.
+The container can reuse those readers for the first profile. The original
+`DockingResult` JSON includes its own pose coordinates. Exact retention of
+those bytes deliberately carries a second representation in this transport
+probe. A future BindingMT codec that shares arrays with the molecular
+carrier would need to prove equivalent recovery and retain the original
+evaluation and its mappings.
+
+For a routine, self-contained exchange, the probe embeds each required
+molecular file as a byte dataset in the HDF5 container. The current public
+`msm.h5msm.read` accepts a path, so the probe recovers each inner file in an
+owned temporary directory for MolSysMT. This establishes a route using
+current readers. Extraction work and temporary space can grow with the
+embedded carrier size. For a large or reused molecular source, an H5BDM
+profile with explicit references to separate H5MSM files is a candidate.
+It would need to report which dependencies are external, verify the actual
+files and scopes, and test relocation with the declared dependencies.
+Use measured access and sharing needs to decide whether to support that
+profile or a directly queryable numeric representation.
+
+### Executed transport probe
+
+On 2026-11-26 the local probe wrote two HDF5 files using the private type
+label `bindingmt.h5bdm-transport-probe`. A byte inventory and links
+accompanied the stored payloads. Each file was copied by itself to a
+fresh location. Its matching native artifacts were recovered there and
+checked with the current BindingMT and MolSysMT readers. The original
+input digests still matched afterwards.
+
+| Probe | Evidence |
+| --- | --- |
+| Saved docking | 876,269 bytes. Recovered the original `DockingResult` plus both original H5MSM inputs and the prepared ligand and complex pose carriers. Verified exact ligand coordinates on both carriers and the explicit pose and state associations. Selection `[1, 0, 1]` returned `pose_2`, `pose_1`, `pose_2` and their recorded Vina values. The audit reports `incomplete` for the original uncaptured engine inputs. |
+| Saved site and interface | 181,418 bytes. Recovered the H5MSM source and the five records for the site, region, contacts, burial and footprint. The [existing walkthrough reader](../examples/site_interface/README.md#saved-files-and-reading-without-molecular-input) verified the original record references. The recovered molecular source and region both identified structure 1 and chemical state 1. |
+
+The probe used BindingMT `c25e01e`, MolSysMT `be9aadc06` and PyUnitWizard
+`d9f7b23e` in `MolI_dev@3.14`. It took 2.6 seconds with one worker
+and a peak RSS of 162 MiB under a monitored 13 GiB reserve. All results
+came from saved records and Vina stayed unloaded. The program, input
+and output hashes, resource receipt and both prototype files are at
+`.molsyssuite/t1-installed-20261125/h5bdm-transport-01/`. This is
+transport evidence for two small fixtures and a private probe layout.
+
+### Decisions for the first supported profile
+
+1. Start with opening and saving a recorded docking result with its checked
+   native complex carrier. Define required artifact roles, content and
+   schema versions, the public pose mapping and explicit inspection and
+   replay guarantees. Qualify relocation, crossed scope or mismatched
+   content refusal, and safe creation of a new destination.
+2. Carry the saved site/interface records using the same profile. Use both
+   fixtures to check the candidate reader against the originals, including
+   structure and state associations, exact scores and coverage. If the
+   candidate serializes quantities directly, qualify that boundary under
+   both Pint unit policies with PyUnitWizard.
+3. Evaluate larger carriers against actual access patterns before deciding
+   on external references or selective array I/O. Treat a general H5MSM
+   capability for custom columns by structure as a separate MolSysMT
+   proposal if a consumer needs to query those values directly from H5MSM.
+   The source of the recorded docking score is the BindingMT result.
+   The radius of gyration is normally calculated on demand.
+
 ## Study of binding data in MolSys and H5MSM
 
-Design for review with MolSysMT, informed by a two-pose source check on
-2026-11-26. The proposed unit of exchange is an H5MSM molecular system together
-with the observations and records that refer to it. The ordinary use case is
+This earlier design explores a possible MolSysMT extension. The
+[H5BDM storage direction](#h5bdm-storage-direction) is the current
+BindingMT route. The design below retains its two-pose source evidence
+from 2026-11-26 and the alternative's acceptance checks. Its proposed unit
+of exchange is an H5MSM molecular system together with its observations
+and records. The ordinary use case is
 opening one file, selecting a pose, reading its scores and inspecting the site,
 interface or preparation evidence that was saved with it. The first profile
 uses a single molecular snapshot with `Structures` and explicitly mapped
@@ -608,6 +692,8 @@ reimplementing their semantics inside MolSysMT.
 
 ### Implementation order and acceptance
 
+These are the prospective checks for the H5MSM extension alternative.
+
 1. **Scalar observables.** MolSysMT and BindingMT agree the public query and
    write contract using the two saved complex poses and a radius-of-gyration
    series from a small MolSysMT case. Use the saved scores, including a real
@@ -644,9 +730,10 @@ reimplementing their semantics inside MolSysMT.
 MolSysMT owns the native domains, persistence, mappings and generic operation
 rules. BindingMT supplies fixtures, scientific interpretation, owner readers
 and independent receiving. PyUnitWizard owns quantity interoperability and
-any change to its verified HDF5 binding. Start owner review with the scalar
-layer. Assess richer observation shapes, multi-system studies and free-energy
-results against actual consumer cases after the finite workflow is received.
+any change to its verified HDF5 binding. Within this alternative, owner review
+would start with the scalar layer. Assess richer observation shapes,
+multi-system studies and free-energy results against actual consumer cases
+after a finite workflow is received.
 
 ## Physical-quantity infrastructure
 
