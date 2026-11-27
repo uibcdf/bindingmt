@@ -23,8 +23,10 @@ for the public route. [Partial pose coverage](h5bdm_implementation_plan.md#parti
 lets the same format carry a complete result with a subset of mapped
 structures. The [relocated E4 case](h5bdm_implementation_plan.md#relocated-e4-readback)
 preserved five original poses, one verified complex structure and two
-native analyses. Next implement the
-[single-call writer from a pose association](h5bdm_implementation_plan.md#authoring-from-a-pose-association).
+native analyses. The [single-call writer from a pose association](h5bdm_implementation_plan.md#authoring-from-a-pose-association)
+exposes the same workflow from a live `PoseInteractions` object.
+Receive an existing multi-structure authoring case before extending it to
+independently mapped frames.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and

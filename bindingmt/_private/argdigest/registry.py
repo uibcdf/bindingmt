@@ -266,6 +266,14 @@ def digest_result(result, caller=None, native_view=None, native_constructor=None
     return result
 
 
+def digest_pose_interactions(pose_interactions, caller=None):
+    from bindingmt.interactions import PoseInteractions
+
+    if not isinstance(pose_interactions, PoseInteractions):
+        raise _invalid('pose_interactions', caller, 'Use a PoseInteractions instance.')
+    return pose_interactions
+
+
 def digest_outcome_index(index, caller=None):
     # Preserve the serialized outcome's existing built-in-int contract.
     if type(index) is not int or index < 0:
@@ -742,6 +750,7 @@ ARGUMENT_DIGESTERS = {
     'source_h5msm': _request_path('source_h5msm'),
     'ligand_atom_indices': digest_pose_atom_indices,
     'pose_bindings': _declaration_value,
+    'pose_interactions': digest_pose_interactions,
     'pose_coverage': _optional_string('pose_coverage'),
     'pose_indices': _declaration_value,
     'assets': _optional_mapping('assets'),

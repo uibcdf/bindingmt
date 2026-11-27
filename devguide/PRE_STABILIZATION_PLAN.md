@@ -23,8 +23,8 @@ The [partial docking profile](h5bdm_implementation_plan.md#partial-pose-coverage
 also preserves a complete result with a subset of mapped structures.
 The relocated E4 readback and isolated development wheel passed the
 [recorded acceptance](h5bdm_implementation_plan.md#relocated-e4-readback).
-The [authoring rehearsal](h5bdm_implementation_plan.md#authoring-from-a-pose-association)
-defines the next public H5BDM writer.
+The [pose association writer](h5bdm_implementation_plan.md#authoring-from-a-pose-association)
+uses the same H5BDM verification when saving an existing `PoseInteractions`.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,

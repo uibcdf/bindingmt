@@ -9,7 +9,7 @@ science records through the appropriate owner codecs.
 BindingMT implements experimental H5BDM 0.1 for saved docking with complete
 or partial pose coverage and for site/interface studies. The maintainer
 selected independent BindingMT snapshots containing existing H5MSM files. The
-[quickstart](../QUICKSTART.md#save-and-open-an-h5bdm-study) shows both writers
+[quickstart](../QUICKSTART.md#save-and-open-an-h5bdm-study) shows the writers
 and the readback route.
 
 ## Starting evidence and scope
@@ -77,6 +77,7 @@ before publishing a new path. Scope checks remain explicit after opening.
 | Operation | Proposed contract |
 | --- | --- |
 | `bindingmt.h5bdm.write_docking(path, *, result_json, complex_h5msm, ligand_atom_indices, pose_bindings, pose_coverage='complete', assets=None, expected_sha256=None)` | Create a new file from the saved result JSON, an H5MSM complex carrier and the explicit pose bindings. Select `'partial'` for a proper subset of original positions. Admit optional original inputs and audit artifacts by role. Return the published path. |
+| `bindingmt.h5bdm.write_pose_interactions(path, pose_interactions)` | Save the complete result, existing carrier, pose map and association evidence from a `PoseInteractions` object. The profile follows the number of poses and the writer returns the new archive path. |
 | `bindingmt.h5bdm.write_site_interface(path, *, source_h5msm, records, structure_index, chemical_state_index, experimental=True)` | Archive the exact original H5MSM and five native JSON records, with a verified original structure and state. Optional assets and expected digests follow the docking writer. The caller supplies the experimental opt-in. |
 | `bindingmt.h5bdm.read(path)` | Open a read-only snapshot as a context manager. Validate the container header, manifest and profile. The study exposes `format_version`, `profile` and a detached `manifest` without decoding molecular assets or initializing a computational backend. |
 | `study.read_docking_result()` | Read and verify the identified result payload, then reconstruct it with `DockingResult.from_dict`. Return its original scores, ranks, protocol and provenance. |
@@ -451,18 +452,18 @@ package qualification remain unexecuted for this increment.
 
 ### Authoring from a pose association
 
-The next proposed public call is
-`bindingmt.h5bdm.write_pose_interactions(path, pose_interactions)`.
-Use the public `PoseInteractions.result`, `association` and
-`to_molecular_system()` accessors to serialize the complete result, the
+`bindingmt.h5bdm.write_pose_interactions(path, pose_interactions)` uses
+the public `PoseInteractions.result`, `association` and
+`to_molecular_system()` accessors. It serializes the complete result, the
 ordered mapping and the native H5MSM 1.0 carrier with all its analyses.
-Use MolSysMT to read the structure's associated state. Keep the association
-record in the archive as evidence. Route a one-pose result to complete
-coverage and a result with more poses to partial coverage, using the
-original zero-based position. Reuse the staged verification and exclusive
-publication of `write_docking`. Both the native carrier and result JSON
-are new serializations of the object. The file-based writer remains the
-route to retain exact supplied bytes.
+MolSysMT supplies the structure's associated state. The association record
+is stored as `source_association`. A one-pose result uses complete
+coverage and a result with more poses uses partial coverage, with the
+original zero-based position. The writer rejects an occupied destination
+before serializing the system, then uses the staged validation and
+exclusive publication of `write_docking`. The native carrier and
+result JSON are new serializations of the object. The file-based writer
+retains exact supplied bytes.
 
 At `1b83b65`, a local rehearsal of these steps used the relocated E4
 snapshot and its public association accessors. Writing under nm/ps and
@@ -475,13 +476,11 @@ The accepted association carries a coordinate tolerance. A test-owned
 copy of the result with one coordinate changed by `2e-14 nm` was still
 accepted by `PoseInteractions` at its `1e-12 angstrom` absolute tolerance.
 The H5BDM writer refused that copy before publication under the profile's
-exact coordinate check. The proposed convenience call should surface that
-refusal and preserve the original evidence. Revisit a recorded tolerance
-only upon receiving a workflow that needs it.
+exact coordinate check. The convenience call uses that same check and
+preserves the original evidence. Revisit a recorded tolerance upon
+receiving a workflow that needs it.
 
 The rehearsal used the recorded MolSysMT binary and one logical CPU. It
 peaked at 264 MiB RSS and retired its temporary files. See
 `.molsyssuite/t1-installed-20261125/h5bdm-pose-authoring-preflight-01/`
-for the commands, frozen source identity and result digests. Qualify the
-public call with E4, a singleton result, the tolerance refusal and atomic
-cleanup when a provider write fails.
+for the commands, frozen source identity and result digests.

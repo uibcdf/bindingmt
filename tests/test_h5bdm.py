@@ -70,6 +70,161 @@ def write_site(inputs, destination, **overrides):
     return bmt.h5bdm.write_site_interface(destination, **(settings | overrides))
 
 
+@pytest.fixture
+def analysed_pose(inputs):
+    import molsysmt as msm
+
+    _, files, expected = inputs
+    row = expected['docking']['poses'][1]
+    result = json.loads(files['docking_result'].read_bytes())
+    source = msm.h5msm.read(str(files['complex']))
+    carrier = msm.extract(source, structure_indices=[row['structure_index']])
+    carrier.interactions = {
+        name: msm.Interactions.from_records(
+            [],
+            n_atoms=6,
+            n_structures=1,
+            evaluated_structure_indices=coverage,
+            method='H5BDM authoring control',
+        )
+        for name, coverage in (('evaluated_empty', [0]), ('unevaluated', []))
+    }
+    return result, carrier, row
+
+
+def associate(result, carrier, row, *, singleton=False):
+    result = bmt.DockingResult.from_dict(result)
+    position = row['pose_index']
+    pose = result[position]
+    if singleton:
+        result = bmt.DockingResult(
+            [pose],
+            problem_info=result.problem_info,
+            protocol_info=result.protocol_info,
+            provenance=result.provenance,
+        )
+        position = 0
+    return bmt.bind_interactions(
+        result,
+        carrier,
+        pose_index=position,
+        pose_atom_indices=row['atom_indices'],
+        partner_state_id=pose.partner_state_id,
+        receptor_state_id=pose.receptor_state_id,
+        assume_aligned=True,
+    )
+
+
+@pytest.mark.parametrize('singleton', [True, False])
+def test_write_pose_interactions_keeps_result_binding_and_native_analyses(
+    analysed_pose, tmp_path, singleton
+):
+    import pyunitwizard as puw
+
+    binding = associate(*analysed_pose, singleton=singleton)
+    association = binding.association
+    original_result = binding.result.to_dict()
+    with puw.context(standard_units=['nm', 'ps']):
+        archive = bmt.h5bdm.write_pose_interactions(tmp_path / 'bound.h5bdm', binding)
+    with puw.context(standard_units=['pm', 'fs']):
+        with bmt.h5bdm.read(archive) as study:
+            assert study.profile == ('docking' if singleton else 'docking_partial')
+            assert study.read_docking_result().to_dict() == original_result
+            (checked,) = study.verify_pose_bindings()
+            assert checked['pose_index'] == (0 if singleton else 1)
+            assert checked['pose_id'] == 'pose_2'
+            assert checked['structure_index'] == 0
+            assert checked['chemical_state_index'] == 0
+            assert checked['atom_indices'] == association['pose_atom_indices']
+            metadata = study.extract_asset(
+                'source_association', tmp_path / 'association.json'
+            )
+            assert json.loads(metadata.read_bytes()) == association
+            restored = study.read_molecular_system()
+        assert list(
+            restored.interactions['evaluated_empty'].evaluated_structure_indices
+        ) == [0]
+        assert (
+            list(restored.interactions['unevaluated'].evaluated_structure_indices) == []
+        )
+    assert binding.result.to_dict() == original_result
+    assert binding.association == association
+    assert not list(tmp_path.glob('.bindingmt-h5bdm-*'))
+
+
+def test_write_pose_interactions_keeps_exact_coordinate_admission(
+    analysed_pose, tmp_path
+):
+    import pyunitwizard as puw
+
+    result, carrier, row = analysed_pose
+    coordinate = result['poses'][row['pose_index']]['coordinates']
+    step = puw.get_value(puw.quantity(2e-14, 'nm'), to_unit=coordinate['unit'])
+    coordinate['value'][0][0] += float(step)
+    binding = associate(result, carrier, row)
+    target = tmp_path / 'inexact.h5bdm'
+    with pytest.raises(ArgumentError, match='Mapped ligand coordinates differ'):
+        bmt.h5bdm.write_pose_interactions(target, binding)
+    assert not target.exists()
+    assert not list(tmp_path.glob('.bindingmt-h5bdm-*'))
+
+
+def test_write_pose_interactions_cleans_partial_provider_write(
+    analysed_pose, tmp_path, monkeypatch
+):
+    import molsysmt as msm
+
+    binding = associate(*analysed_pose)
+    writes = []
+
+    def write_failure(system, path, *, format_version):
+        assert format_version == '1.0'
+        writes.append(Path(path))
+        writes[-1].write_bytes(b'partial molecular file')
+        raise OSError('Provider stopped after a partial write')
+
+    monkeypatch.setattr(msm.h5msm, 'write', write_failure)
+    target = tmp_path / 'study.h5bdm'
+    target.write_bytes(b'keep existing output')
+    with pytest.raises(FileExistsError):
+        bmt.h5bdm.write_pose_interactions(target, binding)
+    assert not writes
+    assert target.read_bytes() == b'keep existing output'
+    target.unlink()
+
+    with pytest.raises(OSError, match='Provider stopped'):
+        bmt.h5bdm.write_pose_interactions(target, binding)
+    assert len(writes) == 1
+    assert not writes[0].exists()
+    assert not target.exists()
+    assert not list(tmp_path.glob('.bindingmt-h5bdm-*'))
+
+
+def test_write_pose_interactions_refuses_unknown_state_before_provider_write(
+    analysed_pose, tmp_path, monkeypatch
+):
+    import molsysmt as msm
+
+    binding = associate(*analysed_pose)
+    original_get = msm.get
+
+    def get(source, **kwargs):
+        if kwargs.get('structure_chemical_state_index'):
+            return [None]
+        return original_get(source, **kwargs)
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError('Asked the provider to write an unknown chemical state.')
+
+    monkeypatch.setattr(msm, 'get', get)
+    monkeypatch.setattr(msm.h5msm, 'write', forbidden)
+    target = tmp_path / 'unresolved.h5bdm'
+    with pytest.raises(ArgumentError, match='needs a known chemical state'):
+        bmt.h5bdm.write_pose_interactions(target, binding)
+    assert not target.exists()
+    assert not list(tmp_path.glob('.bindingmt-h5bdm-*'))
+
+
 def test_partial_coverage_keeps_original_positions_and_result(
     inputs, tmp_path, monkeypatch
 ):

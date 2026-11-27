@@ -3,6 +3,7 @@
 import json
 from collections.abc import Mapping
 from dataclasses import dataclass
+from numbers import Integral
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -26,6 +27,7 @@ from bindingmt._private.h5bdm_io import (
     decode_json,
     publication,
     read_manifest,
+    require_new_destination,
     schema_version,
     verified_blocks,
 )
@@ -46,8 +48,16 @@ from bindingmt.core import (
     ContactFootprint,
     DockingResult,
 )
+from bindingmt.interactions import PoseInteractions
 
-__all__ = ['Asset', 'Study', 'read', 'write_docking', 'write_site_interface']
+__all__ = [
+    'Asset',
+    'Study',
+    'read',
+    'write_docking',
+    'write_pose_interactions',
+    'write_site_interface',
+]
 
 _CONFIG = 'bindingmt._argdigest'
 _MAX_RECORD_BYTES = 64 * 1024 * 1024
@@ -382,6 +392,70 @@ def write_docking(
     required = {'docking_result': result_json, 'complex': complex_h5msm}
     profile = DOCKING if pose_coverage == 'complete' else DOCKING_PARTIAL
     return _write(path, profile, required, bindings, assets, expected_sha256)
+
+
+@signal(tags=['api', 'h5bdm', 'write_pose_interactions'])
+@arg_digest(config=_CONFIG)
+def write_pose_interactions(path, pose_interactions: PoseInteractions) -> Path:
+    """Save a complete result and its one associated analysed structure.
+
+    The original result positions and recorded analyses are preserved.
+    The saved binding requires exact mapped coordinates and a known state.
+    A result with other poses uses the partial docking profile.
+    """
+    target = require_new_destination(path)
+
+    import molsysmt as msm
+
+    association = pose_interactions.association
+    frame = association['structure_index']
+    atom_indices = association['pose_atom_indices']
+    result = pose_interactions.result
+    coverage = 'complete' if len(result) == 1 else 'partial'
+    with TemporaryDirectory(
+        prefix='.bindingmt-h5bdm-source-', dir=target.parent
+    ) as directory:
+        location = Path(directory)
+        carrier = pose_interactions.to_molecular_system()
+        states = msm.get(
+            carrier, structure_indices=[frame], structure_chemical_state_index=True
+        )
+        _require(
+            states is not None
+            and len(states) == 1
+            and isinstance(states[0], Integral)
+            and not isinstance(states[0], bool)
+            and states[0] >= 0,
+            'pose_interactions',
+            'The associated structure needs a known chemical state.',
+        )
+        carrier_file = location / 'complex.h5msm'
+        msm.h5msm.write(carrier, str(carrier_file), format_version='1.0')
+        del carrier
+        result_file = location / 'result.json'
+        with result_file.open('x', encoding='utf-8') as stream:
+            json.dump(result.to_dict(), stream, allow_nan=False)
+        del result
+        association_file = location / 'association.json'
+        with association_file.open('x', encoding='utf-8') as stream:
+            json.dump(association, stream, allow_nan=False)
+        return write_docking(
+            target,
+            result_json=result_file,
+            complex_h5msm=carrier_file,
+            ligand_atom_indices=atom_indices,
+            pose_bindings=[
+                {
+                    'pose_index': association['pose_index'],
+                    'pose_id': association['pose_id'],
+                    'structure_index': frame,
+                    'chemical_state_index': int(states[0]),
+                    'atom_indices': atom_indices,
+                }
+            ],
+            pose_coverage=coverage,
+            assets={'source_association': Asset(association_file, 'pose_association')},
+        )
 
 
 @signal(tags=['api', 'h5bdm', 'write_site_interface'])

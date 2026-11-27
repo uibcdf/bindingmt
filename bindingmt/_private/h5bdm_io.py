@@ -232,12 +232,18 @@ def copy_payload(assets, role, source):
     return offset, digest.hexdigest()
 
 
-@contextmanager
-def publication(path):
-    """Stage beside the target, then publish exclusively with a hard link."""
+def require_new_destination(path):
+    """Return the path after checking for an existing file or link."""
     target = Path(path)
     if os.path.lexists(target):
         raise FileExistsError(f'Destination already exists: {target}')
+    return target
+
+
+@contextmanager
+def publication(path):
+    """Stage beside the target, then publish exclusively with a hard link."""
+    target = require_new_destination(path)
     with TemporaryDirectory(prefix='.bindingmt-h5bdm-', dir=target.parent) as directory:
         staged = Path(directory) / 'payload'
         yield staged

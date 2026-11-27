@@ -29,9 +29,9 @@ relocated reader checks. Run `tests/test_h5bdm.py` with Pytest Receptor to
 replay the finite profiles and refusal controls. The
 [saved E4 case](h5bdm_implementation_plan.md#partial-pose-coverage) anchors
 partial docking coverage using five original poses and one mapped structure.
-Use its [relocated readback and measurements](h5bdm_implementation_plan.md#relocated-e4-readback)
-as the baseline for the
-[proposed writer from a pose association](h5bdm_implementation_plan.md#authoring-from-a-pose-association).
+The [public pose association writer](h5bdm_implementation_plan.md#authoring-from-a-pose-association)
+uses the relocated E4 case as its baseline. Check future authoring extensions
+against explicitly mapped multi-structure inputs.
 
 [OpenPLBind v2 receiving](pending_proposals/qualify_openplbind_references.md)
 records exact catalog and coordinate hashes, three selected ligand instances

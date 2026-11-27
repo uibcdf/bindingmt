@@ -240,6 +240,22 @@ retains its original score definitions, ranks and audit evidence. Call
 one carrier read. To recover native bytes, use
 `study.extract_asset('docking_result', 'recovered-result.json')`.
 
+### Save an existing pose association
+
+If you already have a `PoseInteractions` from `bmt.bind_interactions()`,
+use it directly and choose a new output filename.
+
+```python
+bmt.h5bdm.write_pose_interactions('study.h5bdm', pose_interactions)
+```
+
+The writer takes the ordered map and the associated structure from the
+object, and saves the entire result with its original scores and ranks. A
+one-pose result has complete coverage. A result with more poses has partial
+structure coverage. The associated structure needs a known chemical state
+and exact mapped coordinates for H5BDM 0.1. The association and all named
+analyses travel with the archive.
+
 ### Save from existing files
 
 Choose a new output path. Supply a saved `DockingResult` JSON and the
