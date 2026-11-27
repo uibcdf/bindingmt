@@ -339,6 +339,19 @@ composition. Source runs are in
 `.molsyssuite/t1-installed-20261125/h5bdm-source-contiguous/` and
 `h5bdm-native-regression/`.
 
+The isolated Python 3.14 development wheel from
+`a4886fd9ed2f2343d93b3b023761a260143d8737` passed all 26 H5BDM tests with
+h5py 3.16.0 and the MolSysMT binary above. The wheel
+`bindingmt-0.2.0+20.ga4886fd-py3-none-any.whl` has SHA-256
+`be1300377d05103340c977470de83938335330efed004c7de29d64ad8de07044`.
+The installed tests used staged, digest-checked support files and verified
+imports from that wheel. The temporary checkout and environment were
+retired. Local receipts are in
+`.molsyssuite/t1-installed-20261125/h5bdm-contiguous-wheel/` and
+`h5bdm-contiguous-installed/`. The evidence applies to this local Linux
+development configuration. The public Conda matrix and remote CI remain
+unexecuted for these commits.
+
 The next expansion requires a measured larger carrier or an admitted
 independent study. Keep H5BDM 0.1 scoped to these two profiles until that
 evidence is available.
