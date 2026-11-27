@@ -29,6 +29,8 @@ Its [local receiving](h5bdm_implementation_plan.md#public-writer-receiving)
 includes both Pint policies and the private development wheel.
 The [in-memory result writer](h5bdm_implementation_plan.md#authoring-from-a-mapped-multi-structure-complex)
 accepts explicit pose-to-structure mappings on an existing complex.
+The [relocated check](h5bdm_implementation_plan.md#relocated-multi-structure-readback)
+verified complete and partial coverage on the two-pose case in both Pint policies.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,

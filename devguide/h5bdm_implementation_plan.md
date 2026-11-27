@@ -546,3 +546,36 @@ This route addresses an existing complex with a common atom axis. The
 file writer permits different orders within the shared ligand selection
 through its per-pose rows. Receiving a study with independent carriers
 would establish the next authoring question.
+
+#### Relocated multi-structure readback
+
+BindingMT `60deee09fc5ba17e07d7db04941a53c9c5d3f395` wrote two archives
+from the saved result and the reordered complex in Pint nm/ps. Both retain
+the complete two-pose result in its original order. The native complex
+still has the two structures in reverse order and an exact coordinate
+match. Each test passed only the relocated archive to a fresh reader,
+after retiring the writer's temporary files.
+
+| Profile | Pose-to-structure map | Relocated nm/ps and pm/fs | Archive SHA-256 |
+| --- | --- | --- | --- |
+| Complete | `{0: 1, 1: 0}` | The requested order `[1, 0, 1]` maps to frames `[0, 1, 0]`. | `4bd61ae6a51b034cf71c7d32cdb4ee0be67c4be8fd1798df798e25e6e1aff827` |
+| Partial | `{1: 0}` | The verified binding uses frame 0. The complete result remains available. | `dfd52b76ae5e977b9146a5e1cd33a8878f7de6a2f3bd6bc6a6598e4566ccee05` |
+
+The writer and the independent readers used one logical CPU and the same
+MolSysMT `be9aadc06` binary and PyUnitWizard `d9f7b23e` as the earlier
+receiving. The writer peaked at 164 MiB RSS. The receipts and scripts are in
+`.molsyssuite/t1-installed-20261125/h5bdm-docking-result-{writer,complete-nm,complete-pm,partial-nm,partial-pm}/`.
+
+The source selection passed 99 tests with Pytest Receptor, including the
+complete and partial object writers, refusal of crossed and invalid
+maps, and the existing `PoseInteractions` regressions. E4 also passed
+an independent repeat of the association writer after the staging
+refactor. See `h5bdm-docking-result-{source,associated-regression}/`.
+
+The isolated Python 3.14 wheel `bindingmt-0.2.0+28.g60deee0-py3-none-any.whl`
+passed all 47 H5BDM tests from the same implementation commit. Its SHA-256 is
+`585d24005e75d720eb831ee6d6258fdab5693f6a2f03faa7dcafe94ad8f1a182`.
+The build checkout and the test environment were retired. Local receipts
+are in `h5bdm-docking-result-{wheel,installed}/`. The recorded validation
+covers this development composition. Remote CI and public package
+qualification remain separate.

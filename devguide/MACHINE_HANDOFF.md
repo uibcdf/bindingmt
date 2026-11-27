@@ -31,8 +31,10 @@ replay the finite profiles and refusal controls. The
 partial docking coverage using five original poses and one mapped structure.
 The [public pose association writer](h5bdm_implementation_plan.md#authoring-from-a-pose-association)
 has [local receiving for the relocated E4 case](h5bdm_implementation_plan.md#public-writer-receiving).
-The [multi-structure writer](h5bdm_implementation_plan.md#authoring-from-a-mapped-multi-structure-complex)
-uses the saved two-pose result and a reversed complex as its mapping control.
+The [multi-structure writer receipt](h5bdm_implementation_plan.md#relocated-multi-structure-readback)
+records the saved two-pose result, the reversed complex and the wheel
+selection. Use an independently mapped carrier case to assess a subsequent
+extension.
 
 [OpenPLBind v2 receiving](pending_proposals/qualify_openplbind_references.md)
 records exact catalog and coordinate hashes, three selected ligand instances

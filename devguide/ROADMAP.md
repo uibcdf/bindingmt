@@ -27,8 +27,9 @@ native analyses. The [single-call writer from a pose association](h5bdm_implemen
 passed [relocated E4 readback and the private wheel selection](h5bdm_implementation_plan.md#public-writer-receiving).
 The [in-memory writer](h5bdm_implementation_plan.md#authoring-from-a-mapped-multi-structure-complex)
 saves a result and a multi-structure complex with explicitly mapped frames
-and a common ordered ligand axis. Use a saved case with independent carriers
-to evaluate the next authoring boundary.
+and a common ordered ligand axis. Its
+[two profiles passed relocated readback](h5bdm_implementation_plan.md#relocated-multi-structure-readback).
+Use a saved case with independent carriers to evaluate the next authoring boundary.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and
