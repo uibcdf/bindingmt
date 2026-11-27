@@ -742,6 +742,7 @@ ARGUMENT_DIGESTERS = {
     'source_h5msm': _request_path('source_h5msm'),
     'ligand_atom_indices': digest_pose_atom_indices,
     'pose_bindings': _declaration_value,
+    'pose_coverage': _optional_string('pose_coverage'),
     'pose_indices': _declaration_value,
     'assets': _optional_mapping('assets'),
     'expected_sha256': _optional_mapping('expected_sha256'),

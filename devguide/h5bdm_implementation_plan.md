@@ -6,8 +6,8 @@ recover a saved docking result and its mapped complex poses. MolSysMT reads
 the molecular systems through its current H5MSM API. BindingMT reads its
 science records through the appropriate owner codecs.
 
-BindingMT implements experimental H5BDM 0.1 for the saved docking and
-site/interface profiles below. The maintainer selected independent BindingMT
+BindingMT implements experimental H5BDM 0.1 for saved docking with complete or
+partial pose coverage and for site/interface studies. The maintainer selected independent BindingMT
 snapshots containing existing H5MSM files. The
 [quickstart](../QUICKSTART.md#save-and-open-an-h5bdm-study) shows both writers
 and the readback route.
@@ -76,12 +76,12 @@ before publishing a new path. Scope checks remain explicit after opening.
 
 | Operation | Proposed contract |
 | --- | --- |
-| `bindingmt.h5bdm.write_docking(path, *, result_json, complex_h5msm, ligand_atom_indices, pose_bindings, assets=None, expected_sha256=None)` | Create a new file from the saved result JSON, an H5MSM complex carrier and the explicit pose bindings. Admit optional original inputs and audit artifacts by role. Return the published path. |
+| `bindingmt.h5bdm.write_docking(path, *, result_json, complex_h5msm, ligand_atom_indices, pose_bindings, pose_coverage='complete', assets=None, expected_sha256=None)` | Create a new file from the saved result JSON, an H5MSM complex carrier and the explicit pose bindings. Select `'partial'` for a proper subset of original positions. Admit optional original inputs and audit artifacts by role. Return the published path. |
 | `bindingmt.h5bdm.write_site_interface(path, *, source_h5msm, records, structure_index, chemical_state_index, experimental=True)` | Archive the exact original H5MSM and five native JSON records, with a verified original structure and state. Optional assets and expected digests follow the docking writer. The caller supplies the experimental opt-in. |
 | `bindingmt.h5bdm.read(path)` | Open a read-only snapshot as a context manager. Validate the container header, manifest and profile. The study exposes `format_version`, `profile` and a detached `manifest` without decoding molecular assets or initializing a computational backend. |
 | `study.read_docking_result()` | Read and verify the identified result payload, then reconstruct it with `DockingResult.from_dict`. Return its original scores, ranks, protocol and provenance. |
 | `study.read_molecular_system(role=None)` | Verify the requested H5MSM 1.0, recover it through the public MolSysMT reader and return a detached system. The default is the primary complex or site/interface source. |
-| `study.verify_pose_binding(pose_index)` and `study.verify_pose_bindings(pose_indices=None)` | Return checked structure/state positions, the ordered ligand map and the original pose and participant state identities. The bulk call keeps requested order and repetitions while reading the carrier once. |
+| `study.verify_pose_binding(pose_index)` and `study.verify_pose_bindings(pose_indices=None)` | Return checked structure/state positions, the ordered ligand map and the original pose and participant state identities. The bulk call checks all saved bindings by default and keeps explicit selection order and repetitions while reading the carrier once. |
 | `study.read_site_record(role, *, experimental=True)` and `study.verify_site_context(experimental=True)` | Read one historical native record independently or check all five records against their bundled original context. Both operations require explicit opt-in. |
 | `study.extract_asset(role, destination)` | Verify its digest and publish the original payload bytes to a new user-selected path. |
 
@@ -352,13 +352,13 @@ retired. Local receipts are in
 development configuration. The public Conda matrix and remote CI remain
 unexecuted for these commits.
 
-## Next receiving case
+## Partial pose coverage
 
 The [saved E4 case](validation/e4_evidence_catalog_editable_2026-11-08.md)
 preserves the original five-pose docking result and a 3,238-atom complex
 with one structure. Its association maps the 13 pose atoms of original
-position 0 to that structure. The H5BDM 0.1 writer refused the single
-association because its docking profile requires a binding for every pose.
+position 0 to that structure. The original complete-coverage profile
+refused the single association because it requires a binding for every pose.
 It removed its staging files and left all three input digests unchanged.
 
 The preflight checked the original result, association and
@@ -376,18 +376,19 @@ migration copies. Local records are under
 `.molsyssuite/t1-installed-20261125/h5bdm-partial-saved-preflight-01/` and
 `h5bdm-partial-saved-migration-01/`.
 
-Propose a docking profile with explicit partial pose coverage. Retain the
-exact five-pose JSON and its original order. Record bindings by original
-position and pose ID, and make an absent binding visible to inspection.
-A request to verify a missing binding should explain its absence while
-the original result and its scores remain readable. Keep structure
-coverage distinct from the coverage of each native analysis. Preserve
-the migration provenance alongside the H5MSM 1.0 carrier.
+`pose_coverage='partial'` writes the `docking_partial` profile in the
+0.1 envelope. The original `docking` profile still denotes complete
+coverage. The partial profile adds `bindings.result_pose_count`, derived
+from the staged result JSON. `bindings.poses` contains a nonempty proper
+subset in original result order. Each row keeps the original zero-based
+position and pose ID. Typed verification checks the declared count and the
+saved pose identities against the payload, then checks the requested
+structures and ordered ligand maps. An explicit request for an uncovered
+pose fails before reading the molecular carrier. The result remains
+readable with its full population and original rankings.
 
-Qualify that profile by relocating the E4 archive and reopening it under
-both Pint unit policies. Check the original five positions and ranks, the
-verified mapped pose, the other four poses' absent structure bindings and
-both native analysis records. Compare opening the inventory, reading the
-native carrier directly and reading it from H5BDM, including scratch
-space and peak memory. Use that result to prioritize archive reads or
-simpler authoring. The local preflight establishes the receiving case.
+Structure coverage describes the association between the result and the
+complex. The H5MSM carrier retains evaluation coverage for each of its
+native analyses. Original carrier bytes, source association and migration
+provenance can travel as optional assets. Readers that know only the
+original 0.1 profiles reject the new profile by name.

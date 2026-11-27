@@ -5,7 +5,7 @@ from numbers import Integral
 import numpy as np
 import pyunitwizard as puw
 
-from bindingmt._private.h5bdm_io import DOCKING, _text, fields
+from bindingmt._private.h5bdm_io import DOCKING_PARTIAL, SITE_INTERFACE, _text, fields
 from bindingmt._private.interface_records import _require
 from bindingmt.core.results import _atom_key, _molecular_atom_keys
 
@@ -33,7 +33,7 @@ def _indices(values):
 
 
 def check_bindings(profile, bindings):
-    if profile != DOCKING:
+    if profile == SITE_INTERFACE:
         fields(bindings, SITE_FIELDS, 'bindings')
         _require(
             all(_position(value) for value in bindings.values()),
@@ -42,19 +42,32 @@ def check_bindings(profile, bindings):
         )
         return
 
-    fields(bindings, {'ligand_atom_indices', 'poses'}, 'bindings')
+    required = {'ligand_atom_indices', 'poses'}
+    if profile == DOCKING_PARTIAL:
+        required.add('result_pose_count')
+    fields(bindings, required, 'bindings')
     ligand, poses = bindings['ligand_atom_indices'], bindings['poses']
     _require(
         _indices(ligand) and isinstance(poses, list) and bool(poses),
         'bindings',
         'Declare the complex ligand selection and at least one pose binding.',
     )
-    ligand = set(ligand)
-    for index, row in enumerate(poses):
-        fields(row, POSE_FIELDS, 'bindings')
+    count = len(poses)
+    if profile == DOCKING_PARTIAL:
+        count = bindings['result_pose_count']
         _require(
-            _position(row['pose_index'])
-            and row['pose_index'] == index
+            _position(count) and count > len(poses),
+            'bindings',
+            'Partial pose coverage requires fewer bindings than the original pose count.',
+        )
+    ligand = set(ligand)
+    previous = -1
+    for row in poses:
+        fields(row, POSE_FIELDS, 'bindings')
+        position = row['pose_index']
+        _require(
+            _position(position)
+            and previous < position < count
             and _text(row['pose_id'])
             and _position(row['structure_index'])
             and _position(row['chemical_state_index'])
@@ -63,6 +76,7 @@ def check_bindings(profile, bindings):
             'bindings',
             'Bind each pose in result order to its structure, state and ordered ligand map.',
         )
+        previous = position
     for field in ('pose_id', 'structure_index'):
         _require(
             len({row[field] for row in poses}) == len(poses),
@@ -98,21 +112,25 @@ def _checked_frame(system, frame, state):
 
 def verify_docking_result(result, bindings):
     rows = bindings['poses']
+    count = bindings.get('result_pose_count', len(rows))
+    poses = (result[row['pose_index']] for row in rows)
     _require(
-        len(result) == len(rows)
+        len(result) == count
         and all(
             pose.pose_id == row['pose_id']
             and _text(pose.partner_state_id)
             and _text(pose.receptor_state_id)
-            for pose, row in zip(result.poses, rows)
+            for row, pose in zip(rows, poses)
         ),
         'bindings',
-        'Cover the original poses in order and preserve their known participant states.',
+        'Match the original pose count, positions, IDs and known participant states.'
+        if 'result_pose_count' in bindings
+        else 'Cover the original poses in order and preserve their known participant states.',
     )
 
 
 def verify_pose(result, system, row):
-    pose = result.poses[row['pose_index']]
+    pose = result[row['pose_index']]
     frame, state = row['structure_index'], row['chemical_state_index']
     n_atoms = _checked_frame(system, frame, state)
     atom_indices = row['atom_indices']

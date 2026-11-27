@@ -70,6 +70,117 @@ def write_site(inputs, destination, **overrides):
     return bmt.h5bdm.write_site_interface(destination, **(settings | overrides))
 
 
+def test_partial_coverage_keeps_original_positions_and_result(
+    inputs, tmp_path, monkeypatch
+):
+    _, files, expected = inputs
+    bound = expected['docking']['poses'][1]
+    archive = write_docking(
+        inputs,
+        tmp_path / 'partial.h5bdm',
+        pose_coverage='partial',
+        pose_bindings=[bound],
+    )
+    with bmt.h5bdm.read(archive) as study:
+        assert study.profile == 'docking_partial'
+        assert study.format_version == '0.1'
+        bindings = study.manifest['bindings']
+        assert bindings['result_pose_count'] == 2
+        assert bindings['poses'] == [bound]
+        result = study.read_docking_result()
+        raw = files['docking_result'].read_bytes()
+        assert (
+            result.to_dict() == bmt.DockingResult.from_dict(json.loads(raw)).to_dict()
+        )
+        assert (
+            study.extract_asset(
+                'docking_result', tmp_path / 'recovered.json'
+            ).read_bytes()
+            == raw
+        )
+        assert [row['pose_index'] for row in study.verify_pose_bindings()] == [1]
+        assert [row['pose_index'] for row in study.verify_pose_bindings([1, 1])] == [
+            1,
+            1,
+        ]
+        checked = study.verify_pose_binding(1)
+        assert checked['pose_id'] == 'pose_2'
+        assert checked['structure_index'] == bound['structure_index']
+        assert checked['verified_scope'] == 'ligand'
+
+        def forbidden(*args, **kwargs):
+            raise AssertionError(
+                'An unavailable pose should be refused before native reading.'
+            )
+
+        monkeypatch.setattr(study, 'read_molecular_system', forbidden)
+        with pytest.raises(
+            ArgumentError, match='Pose position 0 has no saved structure'
+        ):
+            study.verify_pose_bindings([1, 0])
+        with pytest.raises(ArgumentError, match='existing zero-based pose positions'):
+            study.verify_pose_binding(2)
+        assert result[0].scores['vina'] == -0.332
+
+
+@pytest.mark.parametrize(
+    'case,reason',
+    [
+        ('empty', 'at least one pose binding'),
+        ('all', 'fewer bindings than the original pose count'),
+        ('out_of_range', 'Bind each pose in result order'),
+        ('wrong_id', 'Match the original pose count, positions, IDs'),
+        ('unknown_coverage', 'Choose .* pose coverage'),
+    ],
+)
+def test_writer_refuses_invalid_partial_binding_declarations(
+    inputs, tmp_path, case, reason
+):
+    _, _, expected = inputs
+    rows = expected['docking']['poses']
+    subset = [dict(rows[1])]
+    coverage = 'partial'
+    if case == 'empty':
+        subset = []
+    elif case == 'all':
+        subset = rows
+    elif case == 'out_of_range':
+        subset[0]['pose_index'] = len(rows)
+    elif case == 'wrong_id':
+        subset[0]['pose_id'] = rows[0]['pose_id']
+    elif case == 'unknown_coverage':
+        coverage = 'unknown'
+    path = tmp_path / 'invalid.h5bdm'
+    with pytest.raises(ArgumentError, match=reason):
+        write_docking(inputs, path, pose_coverage=coverage, pose_bindings=subset)
+    assert not path.exists()
+    assert not list(tmp_path.glob('.bindingmt-h5bdm-*'))
+
+
+def test_partial_manifest_coverage_claim_is_checked_against_original_result(
+    inputs, tmp_path
+):
+    _, _, expected = inputs
+    archive = write_docking(
+        inputs,
+        tmp_path / 'partial.h5bdm',
+        pose_coverage='partial',
+        pose_bindings=[expected['docking']['poses'][1]],
+    )
+    with h5py.File(archive, 'r+') as stored:
+        manifest = json.loads(stored['manifest'][:].tobytes())
+        manifest['bindings']['result_pose_count'] = 3
+        del stored['manifest']
+        stored.create_dataset(
+            'manifest', data=np.frombuffer(json.dumps(manifest).encode(), dtype='uint8')
+        )
+    with bmt.h5bdm.read(archive) as study:
+        assert study.manifest['bindings']['result_pose_count'] == 3
+        assert len(study.read_docking_result()) == 2
+        with pytest.raises(ArgumentError, match='Match the original pose count'):
+            study.verify_pose_bindings()
+
+
 @pytest.mark.parametrize('units', (['nm', 'ps'], ['pm', 'fs']))
 def test_relocated_studies_have_independent_readers(inputs, tmp_path, units):
     native, files, expected = inputs

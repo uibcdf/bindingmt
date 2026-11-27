@@ -26,9 +26,9 @@ and H5MSM outputs. Reuse the saved result for persistence checks.
 The [H5BDM 0.1 format and evidence](h5bdm_implementation_plan.md#implemented-and-received)
 record the docking and site/interface profiles, original custody and the
 relocated reader checks. Run `tests/test_h5bdm.py` with Pytest Receptor to
-replay the finite profiles. Resume with the
-[saved E4 receiving case](h5bdm_implementation_plan.md#next-receiving-case)
-to qualify an archive with five original poses and one mapped structure.
+replay the finite profiles and refusal controls. The
+[saved E4 case](h5bdm_implementation_plan.md#partial-pose-coverage) anchors
+partial docking coverage using five original poses and one mapped structure.
 
 [OpenPLBind v2 receiving](pending_proposals/qualify_openplbind_references.md)
 records exact catalog and coordinate hashes, three selected ligand instances

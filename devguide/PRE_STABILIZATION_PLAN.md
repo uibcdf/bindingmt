@@ -19,8 +19,8 @@ The [H5BDM 0.1 receiving record](h5bdm_implementation_plan.md#implemented-and-re
 covers portable docking and site/interface snapshots. The owner readers
 preserve native records and H5MSM inside the archive. Both workflows exercise
 native readback and checked molecular scope under two unit policies.
-The [E4 preflight](h5bdm_implementation_plan.md#next-receiving-case) supplies
-the next case for preserving a complete result with partial structure coverage.
+The [partial docking profile](h5bdm_implementation_plan.md#partial-pose-coverage)
+also preserves a complete result with a subset of mapped structures.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,

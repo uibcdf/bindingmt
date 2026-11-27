@@ -266,8 +266,16 @@ bmt.h5bdm.write_docking(
 )
 ```
 
-Include one declaration per saved pose in result order. If a producer
-supplied original input or audit bytes, pass them by role in `assets`
+For complete coverage, include one declaration per saved pose in result
+order. When you have structures for a subset, pass `pose_coverage='partial'`
+and supply a binding for each covered pose using its original zero-based
+position and pose ID. Keep the full `result.json`. The partial manifest
+records `bindings.result_pose_count` and the saved positions in
+`bindings.poses`. Use `read_docking_result()` to recover every pose and
+`verify_pose_bindings()` to check the available bindings. Requesting an
+original position with no structure raises an error for that binding.
+
+If a producer supplied original input or audit bytes, pass them by role in `assets`
 using `bmt.h5bdm.Asset(path, kind, schema_version)`. Pass
 `expected_sha256` by role to check independently recorded digests during
 publication.

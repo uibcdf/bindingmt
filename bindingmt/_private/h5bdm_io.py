@@ -20,10 +20,18 @@ BLOCK_SIZE = 1024 * 1024
 MAX_MANIFEST_BYTES = 4 * BLOCK_SIZE
 
 DOCKING = 'docking'
+DOCKING_PARTIAL = 'docking_partial'
+DOCKING_PROFILES = (DOCKING, DOCKING_PARTIAL)
 SITE_INTERFACE = 'site_interface'
-MOLECULAR_ROLE = {DOCKING: 'complex', SITE_INTERFACE: 'source'}
+MOLECULAR_ROLE = {
+    DOCKING: 'complex',
+    DOCKING_PARTIAL: 'complex',
+    SITE_INTERFACE: 'source',
+}
+_DOCKING_KINDS = {'docking_result': 'docking_result', 'complex': 'h5msm'}
 KINDS = {
-    DOCKING: {'docking_result': 'docking_result', 'complex': 'h5msm'},
+    DOCKING: _DOCKING_KINDS,
+    DOCKING_PARTIAL: _DOCKING_KINDS,
     SITE_INTERFACE: {
         'source': 'h5msm',
         'site': 'binding_site',

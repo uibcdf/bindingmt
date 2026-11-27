@@ -11,6 +11,8 @@ from depdigest import dep_digest
 
 from bindingmt._private.h5bdm_io import (
     DOCKING,
+    DOCKING_PARTIAL,
+    DOCKING_PROFILES,
     KINDS,
     MAX_MANIFEST_BYTES,
     MOLECULAR_ROLE,
@@ -149,7 +151,7 @@ class Study:
     @signal(tags=['api', 'h5bdm', 'docking'])
     def read_docking_result(self):
         """Return the original native result as a detached DockingResult."""
-        _require(self.profile == DOCKING, 'profile', 'Open a docking study.')
+        _require(self.profile in DOCKING_PROFILES, 'profile', 'Open a docking study.')
         return DockingResult.from_dict(self._record('docking_result'))
 
     @signal(tags=['api', 'h5bdm', 'molecular_system'])
@@ -183,24 +185,29 @@ class Study:
     @signal(tags=['api', 'h5bdm', 'pose_bindings'])
     @arg_digest(config=_CONFIG)
     def verify_pose_bindings(self, pose_indices=None):
-        """Check an ordered pose selection, including repeats, with one carrier read."""
+        """Check all saved bindings or an ordered selection with one carrier read."""
         result = self.read_docking_result()
         bindings = self._manifest['bindings']
         verify_docking_result(result, bindings)
-        if pose_indices is None:
-            pose_indices = range(len(result))
-        else:
+        rows = bindings['poses']
+        if pose_indices is not None:
             _require(
                 isinstance(pose_indices, (list, tuple))
                 and all(_position(i) and i < len(result) for i in pose_indices),
                 'pose_indices',
                 'Use existing zero-based pose positions in a list or tuple.',
             )
+            by_position = {row['pose_index']: row for row in rows}
+            rows = []
+            for index in pose_indices:
+                _require(
+                    index in by_position,
+                    'pose_indices',
+                    f'Pose position {index} has no saved structure binding.',
+                )
+                rows.append(by_position[index])
         system = self.read_molecular_system()
-        return [
-            verify_pose(result, system, json_copy(bindings['poses'][i], 'pose'))
-            for i in pose_indices
-        ]
+        return [verify_pose(result, system, json_copy(row, 'pose')) for row in rows]
 
     @signal(tags=['api', 'h5bdm', 'site_interface'])
     @arg_digest(config=_CONFIG)
@@ -242,6 +249,13 @@ def read(path):
     return Study(Path(path))
 
 
+def _staged_record(dataset, role):
+    _require(dataset.size <= _MAX_RECORD_BYTES, role, 'The JSON record exceeds 64 MiB.')
+    record = decode_json(dataset[:].tobytes(), role)
+    _require(isinstance(record, dict), role, 'Supply a native JSON record.')
+    return record
+
+
 def _pack(staged, profile, sources, bindings, expected_sha256):
     import h5py
 
@@ -264,12 +278,14 @@ def _pack(staged, profile, sources, bindings, expected_sha256):
             )
             version = asset.schema_version
             if profile == SITE_INTERFACE and role in _SITE_READERS:
+                version = schema_version(_staged_record(group[role], role))
+            if profile == DOCKING_PARTIAL and role == 'docking_result':
+                original = _staged_record(group[role], role).get('poses')
                 _require(
-                    size <= _MAX_RECORD_BYTES, role, 'The JSON record exceeds 64 MiB.'
+                    isinstance(original, list), role, 'Supply the original pose list.'
                 )
-                record = decode_json(group[role][:].tobytes(), role)
-                _require(isinstance(record, dict), role, 'Supply a native JSON record.')
-                version = schema_version(record)
+                bindings['result_pose_count'] = len(original)
+                check_bindings(profile, bindings)
             manifest['assets'][role] = {
                 'kind': asset.kind,
                 'schema_version': version,
@@ -286,7 +302,8 @@ def _pack(staged, profile, sources, bindings, expected_sha256):
 
 @dep_digest('h5py')
 def _write(path, profile, required, bindings, assets, expected_sha256):
-    check_bindings(profile, bindings)
+    if profile != DOCKING_PARTIAL:
+        check_bindings(profile, bindings)
     sources = {
         role: Asset(
             source, KINDS[profile][role], '1.0' if role not in _SITE_READERS else None
@@ -315,7 +332,7 @@ def _write(path, profile, required, bindings, assets, expected_sha256):
     with publication(path) as staged:
         _pack(staged, profile, sources, bindings, expected)
         with read(staged) as study:
-            if profile == DOCKING:
+            if profile in DOCKING_PROFILES:
                 study.verify_pose_bindings()
             else:
                 study.verify_site_context(experimental=True)
@@ -334,6 +351,7 @@ def write_docking(
     complex_h5msm,
     ligand_atom_indices,
     pose_bindings,
+    pose_coverage='complete',
     assets=None,
     expected_sha256=None,
 ):
@@ -342,11 +360,17 @@ def write_docking(
     Supply the ligand selection on the complex's common atom axis from the
     carrier construction. Each ordered binding declares pose_index, pose_id,
     structure_index, chemical_state_index and atom_indices.
+    Set pose_coverage='partial' for a proper subset of the original positions.
     """
     _require(
         isinstance(pose_bindings, (list, tuple)),
         'pose_bindings',
         'Supply the pose declarations as an ordered list or tuple.',
+    )
+    _require(
+        pose_coverage in ('complete', 'partial'),
+        'pose_coverage',
+        "Choose 'complete' or 'partial' pose coverage.",
     )
     bindings = json_copy(
         {
@@ -356,7 +380,8 @@ def write_docking(
         'bindings',
     )
     required = {'docking_result': result_json, 'complex': complex_h5msm}
-    return _write(path, DOCKING, required, bindings, assets, expected_sha256)
+    profile = DOCKING if pose_coverage == 'complete' else DOCKING_PARTIAL
+    return _write(path, profile, required, bindings, assets, expected_sha256)
 
 
 @signal(tags=['api', 'h5bdm', 'write_site_interface'])
