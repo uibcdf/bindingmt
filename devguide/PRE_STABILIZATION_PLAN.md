@@ -25,6 +25,8 @@ The relocated E4 readback and isolated development wheel passed the
 [recorded acceptance](h5bdm_implementation_plan.md#relocated-e4-readback).
 The [pose association writer](h5bdm_implementation_plan.md#authoring-from-a-pose-association)
 uses the same H5BDM verification when saving an existing `PoseInteractions`.
+Its [local receiving](h5bdm_implementation_plan.md#public-writer-receiving)
+includes both Pint policies and the private development wheel.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,

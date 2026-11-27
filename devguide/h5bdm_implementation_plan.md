@@ -484,3 +484,38 @@ The rehearsal used the recorded MolSysMT binary and one logical CPU. It
 peaked at 264 MiB RSS and retired its temporary files. See
 `.molsyssuite/t1-installed-20261125/h5bdm-pose-authoring-preflight-01/`
 for the commands, frozen source identity and result digests.
+
+#### Public writer receiving
+
+BindingMT `e82cb7b35c58dc8dd4b0336befe22bc7b29d9490` saved the existing E4
+association in one public call. The relocated archive contains the newly
+serialized result, H5MSM 1.0 carrier and `source_association`. Its 4,381,613
+bytes have SHA-256
+`d8a8a8e8b7601718e0d6421928f69c873846010e5dc861be377cdd605f08104a`.
+The original E4 archive remains the source identified in
+[relocated E4 readback](#relocated-e4-readback).
+
+The writer used Pint nm/ps. Independent readers under nm/ps and pm/fs
+recovered the five original IDs, scores and ranks, verified the existing
+binding, and found positions 1–4 had no stored structure binding. Both
+retained the exact native coordinates and typed analyses from the E4
+reference. The writer and readers retired their temporary files. They used
+one logical CPU with a monitored 13 GiB reserve and the same MolSysMT
+`be9aadc06` extension and PyUnitWizard `d9f7b23e` as earlier E4 receiving.
+The writer peaked at 257 MiB group RSS. Receipts are under
+`.molsyssuite/t1-installed-20261125/h5bdm-pose-authoring-{writer,reader-nm,reader-pm}/`.
+
+The source selection passed 380 tests with Pytest Receptor. It included
+the singleton and partial authoring cases, unchanged in-memory evidence,
+coordinate refusal, unknown chemical state, occupied destination and
+cleanup after an injected provider write failure. Receipt
+`h5bdm-pose-authoring-source-01/` also covers the interaction bindings
+and resource-error regressions.
+
+The isolated Python 3.14 wheel `bindingmt-0.2.0+26.ge82cb7b-py3-none-any.whl`
+passed all 38 H5BDM tests from the same implementation commit. Its SHA-256 is
+`459748d70cf19d8ce10b6fe3f6030de5383de8525a22fe19b96a842dc1504433`.
+The temporary build checkout and test environment were retired. See
+`h5bdm-pose-authoring-{wheel,installed}/` in the same task directory.
+This is development receiving on the recorded local Linux composition.
+Remote CI and public package qualification remain separate.

@@ -30,8 +30,8 @@ replay the finite profiles and refusal controls. The
 [saved E4 case](h5bdm_implementation_plan.md#partial-pose-coverage) anchors
 partial docking coverage using five original poses and one mapped structure.
 The [public pose association writer](h5bdm_implementation_plan.md#authoring-from-a-pose-association)
-uses the relocated E4 case as its baseline. Check future authoring extensions
-against explicitly mapped multi-structure inputs.
+has [local receiving for the relocated E4 case](h5bdm_implementation_plan.md#public-writer-receiving).
+Check future authoring extensions against explicitly mapped multi-structure inputs.
 
 [OpenPLBind v2 receiving](pending_proposals/qualify_openplbind_references.md)
 records exact catalog and coordinate hashes, three selected ligand instances

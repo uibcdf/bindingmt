@@ -24,7 +24,7 @@ lets the same format carry a complete result with a subset of mapped
 structures. The [relocated E4 case](h5bdm_implementation_plan.md#relocated-e4-readback)
 preserved five original poses, one verified complex structure and two
 native analyses. The [single-call writer from a pose association](h5bdm_implementation_plan.md#authoring-from-a-pose-association)
-exposes the same workflow from a live `PoseInteractions` object.
+passed [relocated E4 readback and the private wheel selection](h5bdm_implementation_plan.md#public-writer-receiving).
 Receive an existing multi-structure authoring case before extending it to
 independently mapped frames.
 
