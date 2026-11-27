@@ -267,6 +267,26 @@ def test_optional_bytes_corruption_only_blocks_the_requested_asset(inputs, tmp_p
     assert not list(tmp_path.glob('.bindingmt-h5bdm-*'))
 
 
+def test_writer_refuses_a_source_changed_during_copy(inputs, tmp_path, monkeypatch):
+    original_create = h5py.Group.create_dataset
+    source = inputs[1]['complex']
+    before = source.read_bytes()
+
+    def change_after_extent_is_declared(self, name, *args, **kwargs):
+        if name == 'complex':
+            with source.open('ab') as stream:
+                stream.write(b'changed')
+        return original_create(self, name, *args, **kwargs)
+
+    monkeypatch.setattr(h5py.Group, 'create_dataset', change_after_extent_is_declared)
+    archive = tmp_path / 'racing-input.h5bdm'
+    with pytest.raises(ArgumentError, match='changed while it was being copied'):
+        write_docking(inputs, archive)
+    assert source.read_bytes() == before + b'changed'
+    assert not archive.exists()
+    assert not list(tmp_path.glob('.bindingmt-h5bdm-*'))
+
+
 @pytest.mark.parametrize(
     'change', ['revision', 'duplicate', 'required', 'soft', 'external', 'vds', 'raw']
 )

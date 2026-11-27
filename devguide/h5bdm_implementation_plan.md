@@ -181,7 +181,9 @@ datasets with external or virtual backing.
 The public reader applies the resident-storage check inside a materialized
 H5MSM before giving it to MolSysMT. Opening bounds the manifest to 4 MiB.
 Typed JSON reads admit up to 64 MiB per record. Asset copying and extraction
-use 1 MiB buffers. Larger molecular payloads also require native decoding
+use 1 MiB buffers. The writer uses contiguous storage sized from the open
+source and rejects changes observed in its size or modification metadata
+during copying. Larger molecular payloads also require native decoding
 memory and filesystem scratch.
 
 Use the current JSON and H5MSM codecs. A saved docking result can contain
@@ -320,13 +322,22 @@ preserved the comparison exactly. Local receipts are in
 `h5bdm-runtime-native-01/`. The successful run used MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`, native extension SHA-256
 `baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce`,
-one logical CPU and a monitored 13 GiB memory reserve. It peaked at
-326 MiB RSS across the writer and independent reader and loaded no Vina.
+and PyUnitWizard `d9f7b23e834a8aa07a8443502126753ee3882c1f`.
+The final repeat in `h5bdm-runtime-contiguous/` used one logical CPU and
+a monitored 13 GiB memory reserve. It peaked at 326 MiB RSS across the
+writer and independent reader and loaded no Vina. The resulting docking
+and site/interface archives were 875,334 and 180,861 bytes, respectively.
+Using contiguous storage reduced the small site/interface archive from
+548,090 bytes when each record occupied one or more fixed-size chunks.
 
-The final source selection passed 27 tests with Pytest Receptor. It covered
-relocated readback, mismatched frames and maps, corruption, unsupported
-layout and versions, writer cleanup and competing exclusive publication.
-The source run is in `.molsyssuite/t1-installed-20261125/h5bdm-source-local/`.
+The final source selection passed 28 tests with Pytest Receptor. It covered
+relocation, wrong frames and maps, corrupted or nonlocal payloads,
+unsupported revisions, changes during copying, staging cleanup and exclusive
+publication. An additional 167 regression tests passed for saved results,
+pose identity, binding requests, source fingerprints and source dependency
+composition. Source runs are in
+`.molsyssuite/t1-installed-20261125/h5bdm-source-contiguous/` and
+`h5bdm-native-regression/`.
 
 The next expansion requires a measured larger carrier or an admitted
 independent study. Keep H5BDM 0.1 scoped to these two profiles until that

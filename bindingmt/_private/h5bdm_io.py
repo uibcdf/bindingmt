@@ -6,6 +6,7 @@ import re
 from contextlib import contextmanager
 from hashlib import sha256
 from pathlib import Path
+from stat import S_ISREG
 from tempfile import TemporaryDirectory
 
 import numpy as np
@@ -199,18 +200,28 @@ def verified_blocks(dataset, entry, role):
 def copy_payload(assets, role, source):
     """Copy through bounded slices and hash the exact bytes sent to HDF5."""
     digest = sha256()
-    with Path(source).open('rb') as stream:
-        dataset = assets.create_dataset(
-            role, (0,), maxshape=(None,), chunks=(64 * 1024,), dtype='uint8'
-        )
-        size = 0
+    source = Path(source)
+    _require(S_ISREG(source.stat().st_mode), 'assets', 'Supply a regular native file.')
+    changed = f'The source for {role!r} changed while it was being copied.'
+    with source.open('rb') as stream:
+        before = os.fstat(stream.fileno())
+        dataset = assets.create_dataset(role, (before.st_size,), dtype='uint8')
+        offset = 0
         for block in iter(lambda: stream.read(BLOCK_SIZE), b''):
-            end = size + len(block)
-            dataset.resize((end,))
-            dataset[size:end] = np.frombuffer(block, dtype='uint8')
+            end = offset + len(block)
+            _require(end <= before.st_size, 'assets', changed)
+            dataset[offset:end] = np.frombuffer(block, dtype='uint8')
             digest.update(block)
-            size = end
-    return size, digest.hexdigest()
+            offset = end
+        after = os.fstat(stream.fileno())
+        _require(
+            offset == before.st_size
+            and (after.st_size, after.st_mtime_ns, after.st_ctime_ns)
+            == (before.st_size, before.st_mtime_ns, before.st_ctime_ns),
+            'assets',
+            changed,
+        )
+    return offset, digest.hexdigest()
 
 
 @contextmanager
