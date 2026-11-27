@@ -204,6 +204,65 @@ reads keep their own checks. When a format migration becomes necessary,
 write a separate validated destination and record original and new
 versions and identities.
 
+### Versioning, deprecation and migration
+
+MolSysMT `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44` distinguishes file
+versions from library releases and lists implemented read and write
+revisions. Public writes use H5MSM 1.0. The 0.5 and experimental 0.6 writers
+remain explicitly selectable. Reads of 0.3 or 0.4 issue a legacy warning
+with an actionable conversion command. Whole-file modular conversion
+preserves independent layers, their maps and original metadata in
+`migration_source`. Named legacy helpers retain their specified target.
+[H5MSM format contract](https://git.uibcdf.org/MolI/molsysmt/src/commit/be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44/devguide/h5msm_format.md) ·
+[Migration example](https://git.uibcdf.org/MolI/molsysmt/src/commit/be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44/docs/content/user/tools/form/file/h5msm_10.md#migrating-and-choosing-older-schemas).
+
+The local check read the immutable MolSysMT 0.3 fixture with its warning,
+migrated it through the named 0.5 route, and converted the intermediate
+using the default 1.0 route. The 1.0 file retained the 0.5 header and its
+0.3 migration marker. Both sources and an occupied destination retained
+their digests. H5BDM recovered the exact optional 0.5 attachment from the
+saved E4 archive. A test-owned copy labelled 9.0 was refused with the
+message naming the expected H5BDM 0.1 version. The probe ran with the
+shared nm/ps policy and retired its output files. Its receipt and program
+are in `.molsyssuite/t1-installed-20261125/h5bdm-format-lifecycle-review/`.
+
+Adopt this lifecycle in H5BDM in the following order.
+
+1. Keep the container revision, content profile, native asset schemas and
+   producer version independent. Publish a small read/write table with an
+   explicit writer default. Experimental 0.1 currently has both read and
+   write support for the three implemented profiles. Admit new revisions
+   through their tested codecs. Reserve a new major for an incompatible
+   change in the stored contract, independent of BindingMT's package tag.
+2. Distinguish a malformed header, an unsupported revision and an
+   unsupported profile. Include the observed revision and the supported
+   choices in an actionable SMonitor diagnostic. A header inspection
+   operation can identify an unfamiliar version from its type and version
+   declarations without interpreting its manifest or payloads.
+3. When a successor format has a verified migration, an older revision can
+   remain readable with a named SMonitor warning. Document the migration
+   route and announce any removal against published reader releases. Keep
+   frozen original fixtures for every supported legacy route. A formal
+   notice period for removing a Python API is a separate policy decision.
+4. Once there is a concrete revision transition, provide an explicit
+   migration to a new destination with exclusive publication. Record the
+   source digest, revision, profile and producer alongside the migration
+   tool and destination revision. Reopen and validate the staged archive
+   before publication. Verify the source digest, preserve existing
+   destinations, and exercise cleanup on failure. Preserve scores, ranks,
+   molecular maps, state positions, scope and analysis coverage.
+
+An envelope-only migration copies verified native payloads byte for byte,
+including opaque optional assets. Molecular payload migrations belong to
+MolSysMT and need a separate, explicit operation. For example, the
+BindingSite profile checks its source revision against the H5MSM digest.
+A replacement native payload needs a separately validated association and
+preserved historical references. The existing `extract_asset` operation
+already recovers verified bytes from an admitted envelope. Unsupported
+versions and checksum failures retain explicit refusal paths. The next
+implementation increment is explicit 0.1 dispatch and diagnostics. A
+migration implementation follows a genuine destination schema.
+
 ## File lifecycle and resource use
 
 - **Write.** Stage a new file in an owned location on the destination
