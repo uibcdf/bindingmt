@@ -23,11 +23,11 @@ The [native docking quickstart receipt](PUBLIC_API.md#native-docking-quickstart-
 identifies the exercised guide, exact provider composition and retained JSON
 and H5MSM outputs. Reuse the saved result for persistence checks.
 
-The [H5BDM storage direction](ARCHITECTURE.md#h5bdm-storage-direction)
-records two private transport probes of the saved docking and site/interface
-cases. Reuse the exact native artifacts to design the first supported H5BDM
-reader and writer. The retained H5MSM study records the original pose and
-mechanics evidence and the possible provider extension.
+The [H5BDM implementation plan](h5bdm_implementation_plan.md) starts with
+design admission of the finite docking profile. Use the exact
+[transport probe artifacts](ARCHITECTURE.md#executed-transport-probe)
+to register the supported test fixtures. The retained H5MSM study records
+the original pose and mechanics evidence and the separate provider direction.
 
 [OpenPLBind v2 receiving](pending_proposals/qualify_openplbind_references.md)
 records exact catalog and coordinate hashes, three selected ligand instances

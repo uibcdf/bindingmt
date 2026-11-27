@@ -432,6 +432,9 @@ Use MolSysMT's existing H5MSM contract for molecular systems. The first
 design question is how a user's H5BDM should give them access to the molecular
 systems needed to inspect or recover those results.
 
+The [implementation plan](h5bdm_implementation_plan.md) specifies the
+candidate file layout, workflow, ownership and acceptance checks.
+
 ### First transport profile
 
 Start with a portable snapshot that packages existing native records and

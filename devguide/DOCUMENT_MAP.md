@@ -69,6 +69,7 @@ making a bounded contribution.
 
 | Document | Primary question |
 | --- | --- |
+| [H5BDM implementation plan](h5bdm_implementation_plan.md) | What is the first supported workflow and how will the file, mappings and native readers be qualified? |
 | [H5BDM storage direction](ARCHITECTURE.md#h5bdm-storage-direction) | How can BindingMT results and native H5MSM systems travel together, and what did the two relocated probes establish? |
 | [Binding data in MolSys and H5MSM](ARCHITECTURE.md#study-of-binding-data-in-molsys-and-h5msm) | What already travels with the molecular system, and what would an H5MSM extension entail? |
 | [checkpoints/2026-11-23_footprint_site.md](checkpoints/2026-11-23_footprint_site.md) | Which footprint-to-Site checks passed in the current workspace, and which owner inputs remain? |

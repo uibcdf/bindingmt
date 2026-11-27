@@ -15,10 +15,10 @@ The [native docking quickstart receipt](PUBLIC_API.md#native-docking-quickstart-
 covers one source search from H5MSM and replay of JSON and mapped H5MSM
 pose export without a new engine call.
 
-The [H5BDM storage direction](ARCHITECTURE.md#h5bdm-storage-direction)
-puts a portable BindingMT snapshot with supported H5MSM files first.
-The two transport probes supply readback evidence for the first profile.
-Custom structure columns are a separate MolSysMT design question.
+The [H5BDM implementation plan](h5bdm_implementation_plan.md) defines
+acceptance for a portable docking snapshot and a follow-up site/interface
+profile. Both use existing native files and verified molecular bindings.
+The two private transport probes supply reference evidence.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,
