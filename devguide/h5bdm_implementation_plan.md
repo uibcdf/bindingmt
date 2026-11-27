@@ -448,3 +448,40 @@ See `h5bdm-partial-source-02/`, `h5bdm-partial-wheel/` and
 `h5bdm-partial-installed/` in the same task directory. Local evidence
 covers the recorded development composition. Remote CI and public
 package qualification remain unexecuted for this increment.
+
+### Authoring from a pose association
+
+The next proposed public call is
+`bindingmt.h5bdm.write_pose_interactions(path, pose_interactions)`.
+Use the public `PoseInteractions.result`, `association` and
+`to_molecular_system()` accessors to serialize the complete result, the
+ordered mapping and the native H5MSM 1.0 carrier with all its analyses.
+Use MolSysMT to read the structure's associated state. Keep the association
+record in the archive as evidence. Route a one-pose result to complete
+coverage and a result with more poses to partial coverage, using the
+original zero-based position. Reuse the staged verification and exclusive
+publication of `write_docking`. Both the native carrier and result JSON
+are new serializations of the object. The file-based writer remains the
+route to retain exact supplied bytes.
+
+At `1b83b65`, a local rehearsal of these steps used the relocated E4
+snapshot and its public association accessors. Writing under nm/ps and
+reading under pm/fs preserved all five saved pose identities and ranks,
+the verified position 0, the exact carrier coordinates and the complete
+typed records of both native analyses. Re-encoding the result from the
+object produced different JSON bytes with the same decoded result.
+
+The accepted association carries a coordinate tolerance. A test-owned
+copy of the result with one coordinate changed by `2e-14 nm` was still
+accepted by `PoseInteractions` at its `1e-12 angstrom` absolute tolerance.
+The H5BDM writer refused that copy before publication under the profile's
+exact coordinate check. The proposed convenience call should surface that
+refusal and preserve the original evidence. Revisit a recorded tolerance
+only upon receiving a workflow that needs it.
+
+The rehearsal used the recorded MolSysMT binary and one logical CPU. It
+peaked at 264 MiB RSS and retired its temporary files. See
+`.molsyssuite/t1-installed-20261125/h5bdm-pose-authoring-preflight-01/`
+for the commands, frozen source identity and result digests. Qualify the
+public call with E4, a singleton result, the tolerance refusal and atomic
+cleanup when a provider write fails.
