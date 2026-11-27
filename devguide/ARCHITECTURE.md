@@ -499,11 +499,12 @@ transport evidence for two small fixtures and a private probe layout.
    candidate serializes quantities directly, qualify that boundary under
    both Pint unit policies with PyUnitWizard.
 3. Evaluate larger carriers against actual access patterns before deciding
-   on external references or selective array I/O. Treat a general H5MSM
-   capability for custom columns by structure as a separate MolSysMT
-   proposal if a consumer needs to query those values directly from H5MSM.
-   The source of the recorded docking score is the BindingMT result.
-   The radius of gyration is normally calculated on demand.
+   on external references or selective array I/O.
+   [MolSysMT #676](https://git.uibcdf.org/MolI/molsysmt/issues/676) tracks
+   optional custom structure columns as a separate proposal for consumers
+   that need direct H5MSM queries. The source of the recorded docking score
+   is the BindingMT result. The radius of gyration is normally calculated
+   on demand.
 
 ## Study of binding data in MolSys and H5MSM
 
