@@ -88,43 +88,40 @@ def test_write_docking_result_uses_explicit_structure_positions(
     reordered_complex, tmp_path, covered
 ):
     import molsysmt as msm
-    import pyunitwizard as puw
 
     result, system, atoms = reordered_complex
     original = result.to_dict()
     original_structures = list(msm.get(system, structure_id=True))
     mapping = {np.int64(i): np.int64(1 - i) for i in reversed(covered)}
-    with puw.context(standard_units=['nm', 'ps']):
-        archive = bmt.h5bdm.write_docking_result(
-            tmp_path / 'mapped.h5bdm',
-            result,
-            system,
-            pose_to_structure=mapping,
-            ligand_atom_indices=atoms,
-        )
+    archive = bmt.h5bdm.write_docking_result(
+        tmp_path / 'mapped.h5bdm',
+        result,
+        system,
+        pose_to_structure=mapping,
+        ligand_atom_indices=atoms,
+    )
     assert archive == tmp_path / 'mapped.h5bdm'
     assert result.to_dict() == original
     assert list(msm.get(system, structure_id=True)) == original_structures
-    with puw.context(standard_units=['pm', 'fs']):
-        with bmt.h5bdm.read(archive) as study:
-            expected_profile = 'docking' if len(covered) == 2 else 'docking_partial'
-            assert study.profile == expected_profile
-            assert study.read_docking_result().to_dict() == original
-            rows = study.verify_pose_bindings()
-            assert [row['pose_index'] for row in rows] == covered
-            assert [row['structure_index'] for row in rows] == [1 - i for i in covered]
-            assert [row['chemical_state_index'] for row in rows] == [0] * len(covered)
-            assert [row['atom_indices'] for row in rows] == [atoms] * len(covered)
-            if len(covered) == 1:
-                with pytest.raises(
-                    ArgumentError, match='Pose position 0 has no saved structure'
-                ):
-                    study.verify_pose_binding(0)
-            else:
-                observed = study.verify_pose_bindings([1, 0, 1])
-                assert [row['structure_index'] for row in observed] == [0, 1, 0]
-            carrier = study.read_molecular_system()
-            assert list(msm.get(carrier, structure_id=True)) == ['pose_2', 'pose_1']
+    with bmt.h5bdm.read(archive) as study:
+        expected_profile = 'docking' if len(covered) == 2 else 'docking_partial'
+        assert study.profile == expected_profile
+        assert study.read_docking_result().to_dict() == original
+        rows = study.verify_pose_bindings()
+        assert [row['pose_index'] for row in rows] == covered
+        assert [row['structure_index'] for row in rows] == [1 - i for i in covered]
+        assert [row['chemical_state_index'] for row in rows] == [0] * len(covered)
+        assert [row['atom_indices'] for row in rows] == [atoms] * len(covered)
+        if len(covered) == 1:
+            with pytest.raises(
+                ArgumentError, match='Pose position 0 has no saved structure'
+            ):
+                study.verify_pose_binding(0)
+        else:
+            observed = study.verify_pose_bindings([1, 0, 1])
+            assert [row['structure_index'] for row in observed] == [0, 1, 0]
+        carrier = study.read_molecular_system()
+        assert list(msm.get(carrier, structure_id=True)) == ['pose_2', 'pose_1']
     assert not list(tmp_path.glob('.bindingmt-h5bdm-*'))
 
 
@@ -206,34 +203,28 @@ def associate(result, carrier, row, *, singleton=False):
 def test_write_pose_interactions_keeps_result_binding_and_native_analyses(
     analysed_pose, tmp_path, singleton
 ):
-    import pyunitwizard as puw
-
     binding = associate(*analysed_pose, singleton=singleton)
     association = binding.association
     original_result = binding.result.to_dict()
-    with puw.context(standard_units=['nm', 'ps']):
-        archive = bmt.h5bdm.write_pose_interactions(tmp_path / 'bound.h5bdm', binding)
-    with puw.context(standard_units=['pm', 'fs']):
-        with bmt.h5bdm.read(archive) as study:
-            assert study.profile == ('docking' if singleton else 'docking_partial')
-            assert study.read_docking_result().to_dict() == original_result
-            (checked,) = study.verify_pose_bindings()
-            assert checked['pose_index'] == (0 if singleton else 1)
-            assert checked['pose_id'] == 'pose_2'
-            assert checked['structure_index'] == 0
-            assert checked['chemical_state_index'] == 0
-            assert checked['atom_indices'] == association['pose_atom_indices']
-            metadata = study.extract_asset(
-                'source_association', tmp_path / 'association.json'
-            )
-            assert json.loads(metadata.read_bytes()) == association
-            restored = study.read_molecular_system()
-        assert list(
-            restored.interactions['evaluated_empty'].evaluated_structure_indices
-        ) == [0]
-        assert (
-            list(restored.interactions['unevaluated'].evaluated_structure_indices) == []
+    archive = bmt.h5bdm.write_pose_interactions(tmp_path / 'bound.h5bdm', binding)
+    with bmt.h5bdm.read(archive) as study:
+        assert study.profile == ('docking' if singleton else 'docking_partial')
+        assert study.read_docking_result().to_dict() == original_result
+        (checked,) = study.verify_pose_bindings()
+        assert checked['pose_index'] == (0 if singleton else 1)
+        assert checked['pose_id'] == 'pose_2'
+        assert checked['structure_index'] == 0
+        assert checked['chemical_state_index'] == 0
+        assert checked['atom_indices'] == association['pose_atom_indices']
+        metadata = study.extract_asset(
+            'source_association', tmp_path / 'association.json'
         )
+        assert json.loads(metadata.read_bytes()) == association
+        restored = study.read_molecular_system()
+    assert list(
+        restored.interactions['evaluated_empty'].evaluated_structure_indices
+    ) == [0]
+    assert list(restored.interactions['unevaluated'].evaluated_structure_indices) == []
     assert binding.result.to_dict() == original_result
     assert binding.association == association
     assert not list(tmp_path.glob('.bindingmt-h5bdm-*'))
@@ -423,8 +414,7 @@ def test_partial_manifest_coverage_claim_is_checked_against_original_result(
             study.verify_pose_bindings()
 
 
-@pytest.mark.parametrize('units', (['nm', 'ps'], ['pm', 'fs']))
-def test_relocated_studies_have_independent_readers(inputs, tmp_path, units):
+def test_relocated_studies_have_independent_readers(inputs, tmp_path):
     native, files, expected = inputs
     before = {
         role: sha256(path.read_bytes()).hexdigest() for role, path in files.items()
@@ -449,44 +439,43 @@ import pyunitwizard as puw
 import bindingmt as bmt
 import molsysmt as msm
 
-units, expected, hashes = json.loads(sys.argv[1])
+expected, hashes = json.loads(sys.argv[1])
 assert set(path.name for path in Path.cwd().iterdir()) == {'docking.h5bdm', 'site.h5bdm'}
-with puw.context(default_form='pint', default_parser='pint', standard_units=units):
-    policy = puw.configure.report()
-    with bmt.h5bdm.read('docking.h5bdm') as study:
-        assert study.profile == 'docking'
-        result = study.read_docking_result()
-        dock = expected['docking']
-        order = dock['selection']
-        aligned = study.verify_pose_bindings(order)
-        assert [row['pose_id'] for row in aligned] == dock['pose_ids']
-        assert all(row['verified_scope'] == 'ligand' for row in aligned)
-        assert [result.poses[i].scores['vina'] for i in order] == dock['scores']
-        assert [result.poses[i].rank for i in order] == dock['ranks']
-        carrier = study.read_molecular_system()
-        for role in study.manifest['assets']:
-            extracted = study.extract_asset(role, role)
-            assert sha256(extracted.read_bytes()).hexdigest() == hashes[role]
-            extracted.unlink()
-    assert msm.get(carrier, n_atoms=True) == 6
-    for row, i in zip(aligned, order):
-        coords = carrier.structures.get_coordinates(
-            indices=[3,4,5], structure_indices=[row['structure_index']]
-        )
-        np.testing.assert_array_equal(
-            puw.get_value(coords, to_unit='nm')[0],
-            puw.get_value(result.poses[i].coordinates, to_unit='nm'),
-        )
-    with bmt.h5bdm.read('site.h5bdm') as study:
-        checked = study.verify_site_context(experimental=True)
-        assert checked == expected['site_interface']
-        assert study.read_site_record('contacts', experimental=True).contact_calculation['local_pairs'] == [[2, 3]]
-        assert study.read_site_record('footprint', experimental=True).source_atom_indices == [2]
-        for role in study.manifest['assets']:
-            extracted = study.extract_asset(role, role)
-            assert sha256(extracted.read_bytes()).hexdigest() == hashes[role]
-            extracted.unlink()
-    assert puw.configure.report() == policy
+policy = puw.configure.report()
+with bmt.h5bdm.read('docking.h5bdm') as study:
+    assert study.profile == 'docking'
+    result = study.read_docking_result()
+    dock = expected['docking']
+    order = dock['selection']
+    aligned = study.verify_pose_bindings(order)
+    assert [row['pose_id'] for row in aligned] == dock['pose_ids']
+    assert all(row['verified_scope'] == 'ligand' for row in aligned)
+    assert [result.poses[i].scores['vina'] for i in order] == dock['scores']
+    assert [result.poses[i].rank for i in order] == dock['ranks']
+    carrier = study.read_molecular_system()
+    for role in study.manifest['assets']:
+        extracted = study.extract_asset(role, role)
+        assert sha256(extracted.read_bytes()).hexdigest() == hashes[role]
+        extracted.unlink()
+assert msm.get(carrier, n_atoms=True) == 6
+for row, i in zip(aligned, order):
+    coords = carrier.structures.get_coordinates(
+        indices=[3,4,5], structure_indices=[row['structure_index']]
+    )
+    np.testing.assert_array_equal(
+        puw.get_value(coords, to_unit='nm')[0],
+        puw.get_value(result.poses[i].coordinates, to_unit='nm'),
+    )
+with bmt.h5bdm.read('site.h5bdm') as study:
+    checked = study.verify_site_context(experimental=True)
+    assert checked == expected['site_interface']
+    assert study.read_site_record('contacts', experimental=True).contact_calculation['local_pairs'] == [[2, 3]]
+    assert study.read_site_record('footprint', experimental=True).source_atom_indices == [2]
+    for role in study.manifest['assets']:
+        extracted = study.extract_asset(role, role)
+        assert sha256(extracted.read_bytes()).hexdigest() == hashes[role]
+        extracted.unlink()
+assert puw.configure.report() == policy
 assert 'vina' not in sys.modules
 """
     run = subprocess.run(
@@ -496,7 +485,7 @@ assert 'vina' not in sys.modules
             '-B',
             '-c',
             reader,
-            json.dumps([units, expected, before]),
+            json.dumps([expected, before]),
         ],
         cwd=output,
         capture_output=True,
@@ -505,6 +494,20 @@ assert 'vina' not in sys.modules
     )
     assert run.returncode == 0, run.stderr
     assert sorted(p.name for p in output.iterdir()) == ['docking.h5bdm', 'site.h5bdm']
+
+
+def test_pose_binding_preserves_native_coordinate_precision_after_policy_change(
+    inputs, tmp_path
+):
+    import pyunitwizard as puw
+
+    archive = write_docking(inputs, tmp_path / 'pose-coordinates.h5bdm')
+    with puw.context(standard_units=['pm', 'fs']):
+        policy = puw.configure.report()
+        with bmt.h5bdm.read(archive) as study:
+            rows = study.verify_pose_bindings()
+        assert puw.configure.report() == policy
+    assert [row['pose_index'] for row in rows] == [0, 1]
 
 
 @pytest.mark.parametrize(

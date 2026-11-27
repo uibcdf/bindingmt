@@ -67,6 +67,12 @@ headroom interruption. Do not infer permission to use the whole
 machine from its available processor count. Hosted CI matrices keep their own
 declared execution policy.
 
+Use the shared MolSysSuite default PyUnitWizard policy for routine local
+checks, with Pint, nm for length and ps for time. Use PyUnitWizard for
+quantity handling at each boundary. Exercise a non-default policy in a
+focused regression for an affected quantity boundary or a unit-specific
+defect. Keep the rest of the routine selection on the shared baseline.
+
 Scientific test helpers live in the unshipped `bmt_test_support` namespace;
 `devtools` keeps compatible source entry points. Keep installed-test helper
 imports in that namespace and update the exact helper/data SHA-256 declaration
