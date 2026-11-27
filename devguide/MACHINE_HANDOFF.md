@@ -23,12 +23,11 @@ The [native docking quickstart receipt](PUBLIC_API.md#native-docking-quickstart-
 identifies the exercised guide, exact provider composition and retained JSON
 and H5MSM outputs. Reuse the saved result for persistence checks.
 
-The [H5BDM implementation plan](h5bdm_implementation_plan.md) starts with
-design admission of the finite docking profile. Use the exact
-[transport probe artifacts](ARCHITECTURE.md#executed-transport-probe)
-to register the supported test fixtures. The review receipt confirms
-duplicate atom labels across the two participants. Use scoped pose bindings
-and qualify portability in a fresh reader after retiring the source copies.
+The [H5BDM 0.1 format and evidence](h5bdm_implementation_plan.md#implemented-and-received)
+record the docking and site/interface profiles, original custody and the
+relocated reader checks. Run `tests/test_h5bdm.py` with Pytest Receptor to
+replay the finite profiles. Start the next expansion with a representative
+larger carrier or an admitted independent study.
 
 [OpenPLBind v2 receiving](pending_proposals/qualify_openplbind_references.md)
 records exact catalog and coordinate hashes, three selected ligand instances

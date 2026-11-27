@@ -18,7 +18,7 @@ from ._private.smonitor import PACKAGE_ROOT
 
 ensure_configured(PACKAGE_ROOT)
 
-from . import exceptions
+from . import exceptions, h5bdm
 
 from .core import (
     BindingSite,
@@ -74,6 +74,7 @@ __all__ = [
     'BindingInterface',
     'characterize_interface',
     'exceptions',
+    'h5bdm',
     'PoseInteractions',
     'bind_interactions',
     'compare_scores',

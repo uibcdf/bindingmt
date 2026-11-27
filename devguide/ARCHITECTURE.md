@@ -433,7 +433,7 @@ design question is how a user's H5BDM should give them access to the molecular
 systems needed to inspect or recover those results.
 
 The [implementation plan](h5bdm_implementation_plan.md) specifies the
-candidate file layout, workflow, ownership and acceptance checks.
+experimental 0.1 file layout, workflows, ownership and receiving evidence.
 
 ### First transport profile
 
@@ -489,18 +489,15 @@ and output hashes, resource receipt and both prototype files are at
 `.molsyssuite/t1-installed-20261125/h5bdm-transport-01/`. This is
 transport evidence for two small fixtures and a private probe layout.
 
-### Decisions for the first supported profile
+### Decisions for the first supported profiles
 
-1. Start with opening and saving a recorded docking result with its checked
-   native complex carrier. Define required artifact roles, content and
-   schema versions, the public pose mapping and explicit inspection and
-   replay guarantees. Qualify relocation, crossed scope or mismatched
-   content refusal, and safe creation of a new destination.
-2. Carry the saved site/interface records using the same profile. Use both
-   fixtures to check the candidate reader against the originals, including
-   structure and state associations, exact scores and coverage. If the
-   candidate serializes quantities directly, qualify that boundary under
-   both Pint unit policies with PyUnitWizard.
+1. The docking profile stores a recorded result with its checked native
+   complex carrier. Its pose bindings validate the mapped ligand on the
+   declared structure and state. Replay evidence comes from the original
+   saved inputs and audit.
+2. The site/interface profile carries five owner records with their original
+   molecular source and context. Both profiles recover the original bytes
+   after relocation and exercise the public checks in nm/ps and pm/fs.
 3. Evaluate larger carriers against actual access patterns before deciding
    on external references or selective array I/O.
    [MolSysMT #676](https://git.uibcdf.org/MolI/molsysmt/issues/676) tracks

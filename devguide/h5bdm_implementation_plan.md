@@ -6,9 +6,11 @@ recover a saved docking result and its mapped complex poses. MolSysMT reads
 the molecular systems through its current H5MSM API. BindingMT reads its
 science records through the appropriate owner codecs.
 
-This is a design and implementation plan for review. The maintainer selected
-H5BDM and the use of existing H5MSM files. The public API and on-disk layout
-below are candidates for the first implementation.
+BindingMT implements experimental H5BDM 0.1 for the saved docking and
+site/interface profiles below. The maintainer selected independent BindingMT
+snapshots containing existing H5MSM files. The
+[quickstart](../QUICKSTART.md#save-and-open-an-h5bdm-study) shows both writers
+and the readback route.
 
 ## Starting evidence and scope
 
@@ -69,18 +71,19 @@ using the recorded association. The owner APIs continue to handle scientific
 comparison, selection, preparation, and analysis. The H5BDM API exposes the
 saved scope and evidence needed for those operations.
 
-The following API names are for review against existing BindingMT file calls.
-Keep the first write path explicit so the association is checked at the point
-where the file is created.
+The writer validates the staged payloads and their required correspondence
+before publishing a new path. Scope checks remain explicit after opening.
 
 | Operation | Proposed contract |
 | --- | --- |
-| `bindingmt.h5bdm.write_docking(...)` | Create a new file from the saved result JSON, an H5MSM complex carrier and the explicit pose bindings. Admit any optional original inputs and audit artifacts by role. Return the published path. |
-| `bindingmt.h5bdm.read(path)` | Open a read-only snapshot as a context manager. Validate the container header, manifest and profile. Expose the inventory and declared coverage without decoding molecular assets or initializing a computational backend. |
+| `bindingmt.h5bdm.write_docking(path, *, result_json, complex_h5msm, ligand_atom_indices, pose_bindings, assets=None, expected_sha256=None)` | Create a new file from the saved result JSON, an H5MSM complex carrier and the explicit pose bindings. Admit optional original inputs and audit artifacts by role. Return the published path. |
+| `bindingmt.h5bdm.write_site_interface(path, *, source_h5msm, records, structure_index, chemical_state_index, experimental=True)` | Archive the exact original H5MSM and five native JSON records, with a verified original structure and state. Optional assets and expected digests follow the docking writer. The caller supplies the experimental opt-in. |
+| `bindingmt.h5bdm.read(path)` | Open a read-only snapshot as a context manager. Validate the container header, manifest and profile. The study exposes `format_version`, `profile` and a detached `manifest` without decoding molecular assets or initializing a computational backend. |
 | `study.read_docking_result()` | Read and verify the identified result payload, then reconstruct it with `DockingResult.from_dict`. Return its original scores, ranks, protocol and provenance. |
-| `study.read_molecular_system(role)` | Verify the requested payload, recover it through the public MolSysMT reader and return a detached system. The first profile gives the primary complex a known role. |
-| `study.verify_pose_binding(pose_index)` | Validate the result and molecular asset together and return the checked structure and atom mapping. Use this check for a pose view that joins scores to molecular structures. |
-| Recover the native file | Copy an identified payload byte for byte to a new user-selected path for use with its native reader. Include this in the first profile if the two receiving cases need it as a public function. |
+| `study.read_molecular_system(role=None)` | Verify the requested H5MSM 1.0, recover it through the public MolSysMT reader and return a detached system. The default is the primary complex or site/interface source. |
+| `study.verify_pose_binding(pose_index)` and `study.verify_pose_bindings(pose_indices=None)` | Return checked structure/state positions, the ordered ligand map and the original pose and participant state identities. The bulk call keeps requested order and repetitions while reading the carrier once. |
+| `study.read_site_record(role, *, experimental=True)` and `study.verify_site_context(experimental=True)` | Read one historical native record independently or check all five records against their bundled original context. Both operations require explicit opt-in. |
+| `study.extract_asset(role, destination)` | Verify its digest and publish the original payload bytes to a new user-selected path. |
 
 Teach the first save operation with an existing recorded result and known
 bindings. The example should show how the original pose and molecular
@@ -144,25 +147,26 @@ and documented scope before use. A derivative needs explicit correspondence
 and validation through the owner API. Preserve the original record identity
 and source references alongside any new association.
 
-## Candidate file layout and compatibility
+## File layout and compatibility
 
 Use a distinct H5BDM type and explicit format version. Record the container
 version, content profile, record schema versions and producer versions
 separately. Use the H5MSM payload's native version and preserve the binding
 data recorded by the original native writers.
 
-The candidate HDF5 layout uses one-dimensional byte datasets for the
+The HDF5 layout uses one-dimensional byte datasets for the
 UTF-8 JSON manifest and for each asset.
 
 ```text
-root attributes  type = h5bdm, version = <assigned experimental revision>
+root attributes  type = h5bdm, version = 0.1
 /manifest         inventory, content profile, relationships and evidence
 /assets/<id>      original JSON, H5MSM or admitted audit payload bytes
 ```
 
-The manifest names each asset's identifier, kind and schema version where
-applicable, byte length and SHA-256. Its relationships express required roles
-for the selected profile and the explicit links among assets or records.
+The manifest fields are `profile`, `producer`, `assets` and `bindings`.
+Each asset key is its role and identifier. The entry records `kind`,
+`schema_version`, `bytes` and `sha256`. The profile supplies the required
+roles. Its bindings refer to those exact, checked inventory entries.
 An asset identifier addresses an internal dataset. Use generated temporary
 paths or explicit output paths when materializing it. Preserve the original
 files so established readers can recover them directly. Admit resident
@@ -173,6 +177,12 @@ nonvirtual datasets. This guard covers external links as well as local
 datasets with external or virtual backing.
 [h5py group and link semantics](https://docs.h5py.org/en/stable/high/group.html#external-links) ·
 [Dataset storage properties](https://docs.h5py.org/en/stable/high/dataset.html#h5py.Dataset.external).
+
+The public reader applies the resident-storage check inside a materialized
+H5MSM before giving it to MolSysMT. Opening bounds the manifest to 4 MiB.
+Typed JSON reads admit up to 64 MiB per record. Asset copying and extraction
+use 1 MiB buffers. Larger molecular payloads also require native decoding
+memory and filesystem scratch.
 
 Use the current JSON and H5MSM codecs. A saved docking result can contain
 coordinates already present in the carrier. This first profile preserves the
@@ -196,7 +206,7 @@ versions and identities.
   filesystem. Stream source assets with bounded buffers using dataset slices.
   Compute digests from the bytes as written and compare declared expected
   source digests when available. Validate the actual staged archive through
-  the candidate read path, including the required molecular associations,
+  the public read path, including the required molecular associations,
   before publication. Use exclusive publication with an existing destination
   preserved, including under a concurrent attempt. A failed publication
   removes owned staging files. Exercise the supported filesystem operation
@@ -267,21 +277,57 @@ the usual documentation and installed-test resource checks after adding
 tracked fixtures. Full package qualification and distribution decisions
 follow their own milestones.
 
-## Pending decisions and ownership
+## Ownership and future extensions
 
 - **BindingMT** owns the manifest, H5BDM profiles, validation of result-to-
-  structure bindings, writer and reader. Review the proposed API names,
-  public lifecycle and supported experimental revision before landing code.
+  structure bindings, writer and reader. The first revision is experimental
+  H5BDM 0.1. A new profile needs a saved receiving case and documented scope.
 - **MolSysMT** owns the H5MSM reader/writer, molecular operations and maps.
   Its [custom-columns proposal](https://git.uibcdf.org/MolI/molsysmt/issues/676)
   serves direct H5MSM queries on its own schedule.
 - **PyUnitWizard** owns any new quantity interchange encoding. The first
-  candidate preserves the owner-native scientific bytes and exercises the
+  implementation preserves the owner-native scientific bytes and exercises the
   public readers under the two policies.
 - **MolSysSuite** would own an eventual shared packaging contract if useful
   across components. The first H5BDM cases can supply evidence about asset
   identities, roles and portability.
 
-The actionable start is to review and admit the saved docking profile and
-its write/open contract. Preserve the original private transport receipts
-when registering the supported fixtures and opening the implementation work.
+## Implemented and received
+
+Both profiles use the same exclusive writer and read-only container. The
+docking writer preserves the original result and checks the selected ligand
+using MolSysMT's native coordinate accessor. The site/interface writer checks
+the saved source digest, site/region and contact/footprint relationships,
+selected state, and the native contact and burial contexts. Validation uses
+the existing owner checks and leaves the saved observations intact.
+
+The [installed-test fixtures](validation/data/h5bdm_0_1/fixture.json) retain
+the exact native complex and five site/interface records. The checked
+docking fixture is a reduced derivative of the synthetic quickstart result.
+It retains the original pose/protocol records and drops preparation and
+local-log details. Independent expected scores, ranks, IDs and source
+digests are declared in the fixture. The full original archives were
+checked separately from the frozen local inputs.
+
+The original cases passed fresh readback under Pint nm/ps and pm/fs after
+the writer's test-owned copies were removed. The two poses retained their
+exact mapped coordinates, the `[1, 0, 1]` ordering and original incomplete
+audit. The site/interface preserved all five IDs and the source's structure
+and chemical state 1. The first run exposed conversion rounding in the
+generic MolSysMT coordinate query under pm/fs. The native ordered accessor
+preserved the comparison exactly. Local receipts are in
+`.molsyssuite/t1-installed-20261125/h5bdm-runtime-first/` and
+`h5bdm-runtime-native-01/`. The successful run used MolSysMT
+`be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`, native extension SHA-256
+`baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce`,
+one logical CPU and a monitored 13 GiB memory reserve. It peaked at
+326 MiB RSS across the writer and independent reader and loaded no Vina.
+
+The final source selection passed 27 tests with Pytest Receptor. It covered
+relocated readback, mismatched frames and maps, corruption, unsupported
+layout and versions, writer cleanup and competing exclusive publication.
+The source run is in `.molsyssuite/t1-installed-20261125/h5bdm-source-local/`.
+
+The next expansion requires a measured larger carrier or an admitted
+independent study. Keep H5BDM 0.1 scoped to these two profiles until that
+evidence is available.

@@ -14,6 +14,8 @@ required_paths = [
   "site-packages/bindingmt/_private/argdigest/__init__.py",
   "site-packages/bindingmt/_private/argdigest/registry.py",
   "site-packages/bindingmt/_private/artifacts.py",
+  "site-packages/bindingmt/_private/h5bdm_io.py",
+  "site-packages/bindingmt/_private/h5bdm_profiles.py",
   "site-packages/bindingmt/_private/molsysmt_compat.py",
   "site-packages/bindingmt/_private/serialization.py",
   "site-packages/bindingmt/_private/symmetry.py",
@@ -45,6 +47,7 @@ required_paths = [
   "site-packages/bindingmt/engines/base.py",
   "site-packages/bindingmt/engines/vina.py",
   "site-packages/bindingmt/evaluation.py",
+  "site-packages/bindingmt/h5bdm.py",
   "site-packages/bindingmt/exceptions.py",
   "site-packages/bindingmt/interactions.py",
   "site-packages/bindingmt/preparation/__init__.py",
@@ -3640,3 +3643,43 @@ sha256 = "3430bbc803daf2427264b86fb9daf99eb921dee299ba13f753f8b07c45accaa6"
 source = "tests/data/site_footprint_compat/20261115/manifest.json"
 target = "tests/data/site_footprint_compat/20261115/manifest.json"
 sha256 = "88c199f7c790c00624330b7af2bad0741520fe813271b1eaee6203e244dc8514"
+
+[[installed_tests.support.files]]
+source = "devguide/validation/data/h5bdm_0_1/burial.json.gz"
+target = "bmt_test_support/h5bdm_0_1/burial.json.gz"
+sha256 = "26ddfcd4c9062778ee67451c26cbfd41ee5962755168561fe5ba9029231a3dbf"
+
+[[installed_tests.support.files]]
+source = "devguide/validation/data/h5bdm_0_1/complex.h5msm.gz"
+target = "bmt_test_support/h5bdm_0_1/complex.h5msm.gz"
+sha256 = "8dd4749faa46561af3f1e079031689a5413deadcfc8014de2984228e29b2e732"
+
+[[installed_tests.support.files]]
+source = "devguide/validation/data/h5bdm_0_1/contacts.json.gz"
+target = "bmt_test_support/h5bdm_0_1/contacts.json.gz"
+sha256 = "35c99c591b2283b5f8533ebd18e8584a1e95f22ccf765fa2d9abc3a19a18b3e6"
+
+[[installed_tests.support.files]]
+source = "devguide/validation/data/h5bdm_0_1/docking_result.json.gz"
+target = "bmt_test_support/h5bdm_0_1/docking_result.json.gz"
+sha256 = "021f05e9e53703aeac27b7079c4d02cf7bce745597e1db5a4aebb071d8b4f4aa"
+
+[[installed_tests.support.files]]
+source = "devguide/validation/data/h5bdm_0_1/fixture.json"
+target = "bmt_test_support/h5bdm_0_1/fixture.json"
+sha256 = "5b422e5fa94ffa51c0b9164d59632f25074541be1e68b2b692dd464871e8911f"
+
+[[installed_tests.support.files]]
+source = "devguide/validation/data/h5bdm_0_1/footprint.json.gz"
+target = "bmt_test_support/h5bdm_0_1/footprint.json.gz"
+sha256 = "ecb361b96f85899e1f8f12a1fc8ebf6091d26e4723411c9ceae6a2a969747ac8"
+
+[[installed_tests.support.files]]
+source = "devguide/validation/data/h5bdm_0_1/region.json.gz"
+target = "bmt_test_support/h5bdm_0_1/region.json.gz"
+sha256 = "b56a10869f00e6ed0827f987106cfaf904526d1c2aac8543fe800d92b3970ef7"
+
+[[installed_tests.support.files]]
+source = "devguide/validation/data/h5bdm_0_1/site.json.gz"
+target = "bmt_test_support/h5bdm_0_1/site.json.gz"
+sha256 = "edeb002fa06e49e7c93718d40028bb1572078ca4ecb5dcb5b9fface94b6567bc"

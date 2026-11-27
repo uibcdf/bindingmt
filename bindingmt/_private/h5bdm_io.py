@@ -1,0 +1,225 @@
+"""Byte transport for BindingMT's experimental HDF5 snapshots."""
+
+import json
+import os
+import re
+from contextlib import contextmanager
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import numpy as np
+
+from bindingmt._private.interface_records import _require, _unique_object
+from bindingmt._private.serialization import json_copy
+from bindingmt._private.smonitor import ArgumentError
+
+VERSION = '0.1'
+BLOCK_SIZE = 1024 * 1024
+MAX_MANIFEST_BYTES = 4 * BLOCK_SIZE
+
+DOCKING = 'docking'
+SITE_INTERFACE = 'site_interface'
+MOLECULAR_ROLE = {DOCKING: 'complex', SITE_INTERFACE: 'source'}
+KINDS = {
+    DOCKING: {'docking_result': 'docking_result', 'complex': 'h5msm'},
+    SITE_INTERFACE: {
+        'source': 'h5msm',
+        'site': 'binding_site',
+        'region': 'site_region',
+        'contacts': 'binding_interface',
+        'burial': 'binding_interface',
+        'footprint': 'contact_footprint',
+    },
+}
+
+
+def decode_json(data, field):
+    try:
+        record = json.loads(data.decode('utf-8'), object_pairs_hook=_unique_object)
+        return json_copy(record, field)
+    except (ValueError, RecursionError) as error:
+        raise ArgumentError(
+            arg_name=field, reason='Supply a finite UTF-8 JSON record.'
+        ) from error
+
+
+def schema_version(record):
+    return record.get('format_version', record.get('schema_version'))
+
+
+def _token(value):
+    return isinstance(value, str) and bool(re.fullmatch(r'[a-z][a-z0-9_]*', value))
+
+
+def _text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _digest(value):
+    return isinstance(value, str) and bool(re.fullmatch(r'[0-9a-f]{64}', value))
+
+
+def fields(record, required, field):
+    _require(
+        isinstance(record, dict) and set(record) == required,
+        field,
+        f'Expected fields {", ".join(sorted(required))}.',
+    )
+
+
+def _hard_link(group, name):
+    import h5py
+
+    _require(
+        isinstance(group.get(name, getlink=True), h5py.HardLink),
+        'path',
+        f'Expected a local HDF5 object for {name!r}.',
+    )
+    return group[name]
+
+
+def _is_resident(dataset):
+    return not dataset.is_virtual and not dataset.external
+
+
+def _byte_dataset(group, name):
+    import h5py
+
+    dataset = _hard_link(group, name)
+    _require(
+        isinstance(dataset, h5py.Dataset)
+        and dataset.ndim == 1
+        and dataset.dtype == np.dtype('uint8'),
+        'path',
+        f'Expected a one-dimensional uint8 dataset for {name!r}.',
+    )
+    _require(
+        _is_resident(dataset), 'path', f'Expected locally stored bytes at {name!r}.'
+    )
+    return dataset
+
+
+def read_manifest(stored):
+    import h5py
+
+    for key, expected in (('type', 'h5bdm'), ('version', VERSION)):
+        value = stored.attrs.get(key)
+        _require(
+            isinstance(value, str) and value == expected,
+            'path',
+            f'Expected H5BDM with {key} {expected!r}.',
+        )
+    dataset = _byte_dataset(stored, 'manifest')
+    _require(0 < dataset.size <= MAX_MANIFEST_BYTES, 'path', 'Invalid manifest size.')
+    manifest = decode_json(dataset[:].tobytes(), 'manifest')
+    fields(manifest, {'profile', 'producer', 'assets', 'bindings'}, 'manifest')
+    profile = manifest['profile']
+    _require(
+        isinstance(profile, str) and profile in KINDS,
+        'manifest',
+        'Unsupported H5BDM profile.',
+    )
+    _require(
+        _text(manifest['producer']), 'manifest', 'Declare a BindingMT producer version.'
+    )
+    assets = _hard_link(stored, 'assets')
+    inventory = manifest['assets']
+    _require(
+        isinstance(assets, h5py.Group)
+        and isinstance(inventory, dict)
+        and set(inventory) == set(assets)
+        and KINDS[profile].keys() <= inventory.keys(),
+        'manifest',
+        'The inventory must match the stored assets and include the required roles.',
+    )
+    for role, entry in inventory.items():
+        _require(_token(role), 'manifest', 'Use a simple asset identifier.')
+        fields(entry, {'kind', 'schema_version', 'bytes', 'sha256'}, 'manifest')
+        dataset = _byte_dataset(assets, role)
+        _require(
+            _token(entry['kind'])
+            and (entry['schema_version'] is None or _text(entry['schema_version']))
+            and type(entry['bytes']) is int
+            and entry['bytes'] == dataset.size
+            and _digest(entry['sha256']),
+            'manifest',
+            f'Invalid inventory entry for {role!r}.',
+        )
+        if role in KINDS[profile]:
+            _require(
+                entry['kind'] == KINDS[profile][role]
+                and _text(entry['schema_version']),
+                'manifest',
+                f'Invalid required payload declaration for {role!r}.',
+            )
+    return manifest
+
+
+def check_h5msm(path):
+    """Check the native carrier's version and ensure its HDF5 storage is resident."""
+    import h5py
+
+    with h5py.File(path, 'r') as stored:
+        for key, expected in (('type', 'h5msm'), ('version', '1.0')):
+            value = stored.attrs.get(key)
+            _require(
+                isinstance(value, str) and value == expected,
+                'path',
+                'The molecular carrier must be H5MSM 1.0.',
+            )
+
+        def first_nonlocal(name, link):
+            if not isinstance(link, h5py.HardLink):
+                return name
+            item = stored[name]
+            if isinstance(item, h5py.Dataset) and not _is_resident(item):
+                return name
+            return None
+
+        nonlocal_name = stored.visititems_links(first_nonlocal)
+        _require(
+            nonlocal_name is None,
+            'path',
+            f'Expected a local H5MSM object for {nonlocal_name!r}.',
+        )
+
+
+def verified_blocks(dataset, entry, role):
+    digest = sha256()
+    for start in range(0, dataset.size, BLOCK_SIZE):
+        block = dataset[start : start + BLOCK_SIZE].tobytes()
+        digest.update(block)
+        yield block
+    _require(
+        digest.hexdigest() == entry['sha256'], 'role', f'SHA-256 mismatch for {role!r}.'
+    )
+
+
+def copy_payload(assets, role, source):
+    """Copy through bounded slices and hash the exact bytes sent to HDF5."""
+    digest = sha256()
+    with Path(source).open('rb') as stream:
+        dataset = assets.create_dataset(
+            role, (0,), maxshape=(None,), chunks=(64 * 1024,), dtype='uint8'
+        )
+        size = 0
+        for block in iter(lambda: stream.read(BLOCK_SIZE), b''):
+            end = size + len(block)
+            dataset.resize((end,))
+            dataset[size:end] = np.frombuffer(block, dtype='uint8')
+            digest.update(block)
+            size = end
+    return size, digest.hexdigest()
+
+
+@contextmanager
+def publication(path):
+    """Stage beside the target, then publish exclusively with a hard link."""
+    target = Path(path)
+    if os.path.lexists(target):
+        raise FileExistsError(f'Destination already exists: {target}')
+    with TemporaryDirectory(prefix='.bindingmt-h5bdm-', dir=target.parent) as directory:
+        staged = Path(directory) / 'payload'
+        yield staged
+        os.link(staged, target)

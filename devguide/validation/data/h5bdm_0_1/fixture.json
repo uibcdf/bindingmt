@@ -1,0 +1,96 @@
+{
+  "description": "Synthetic controls for H5BDM 0.1. The docking result removes problem info and local producer log provenance from the frozen synthetic result. All pose/protocol records and the native carrier are preserved.",
+  "files": {
+    "complex": {
+      "file": "complex.h5msm.gz",
+      "sha256": "ce60f9dc8c64edb7b8275564632c196eeef50f61ae79fe203e34305212513041"
+    },
+    "docking_result": {
+      "file": "docking_result.json.gz",
+      "sha256": "556c82ce2421407394cfd93d8da5018c9f9d2fea34fc2ad84c30d8c64c86265e"
+    },
+    "site": {
+      "file": "site.json.gz",
+      "sha256": "453e4387902591abaf3cdf2018992403c2d4b1dc082b3e93330fb34ef61862f9"
+    },
+    "region": {
+      "file": "region.json.gz",
+      "sha256": "34bec7bbc719f87e711c07730dc769d9d1166abe9861ae1ecf63b47f29c15c72"
+    },
+    "contacts": {
+      "file": "contacts.json.gz",
+      "sha256": "10e1f54d71d1eb70fbbe0931122b89cc3d667b7c5409fcf7d9ce472358d74906"
+    },
+    "burial": {
+      "file": "burial.json.gz",
+      "sha256": "755ef9d59743296531c424bfeebf88acf77e56247e08587568fedfbe8f3d1907"
+    },
+    "footprint": {
+      "file": "footprint.json.gz",
+      "sha256": "89c2bf925ffeef6d0460a7bb9ece606edd3df9d3cfd563cfed81d9e1fbe8c5a2"
+    }
+  },
+  "docking": {
+    "ligand_atom_indices": [
+      3,
+      4,
+      5
+    ],
+    "poses": [
+      {
+        "pose_index": 0,
+        "pose_id": "pose_1",
+        "structure_index": 0,
+        "chemical_state_index": 0,
+        "atom_indices": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "pose_index": 1,
+        "pose_id": "pose_2",
+        "structure_index": 1,
+        "chemical_state_index": 0,
+        "atom_indices": [
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "selection": [
+      1,
+      0,
+      1
+    ],
+    "pose_ids": [
+      "pose_2",
+      "pose_1",
+      "pose_2"
+    ],
+    "scores": [
+      -0.331,
+      -0.332,
+      -0.331
+    ],
+    "ranks": [
+      2,
+      1,
+      2
+    ]
+  },
+  "site_interface": {
+    "source_sha256": "eb3174c05f4a9ab0a562eeb1fb151e3ca17c4e149af49ceb74de965613babe4d",
+    "structure_index": 1,
+    "chemical_state_index": 1,
+    "record_ids": {
+      "site": "28c6dc04-d6d9-4cba-b1cf-98ac5dcef171",
+      "region": "0dbf00e3-339d-4d12-91dc-848246b081bf",
+      "contacts": "8032cf31-6e76-43d0-933e-dffe255388fd",
+      "burial": "2f139df9-436f-4eed-8794-0c12c926a079",
+      "footprint": "1da7523e-104a-4ee2-9d46-3aedc4b46c8c"
+    }
+  }
+}

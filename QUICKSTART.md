@@ -211,3 +211,91 @@ print(with_site.site_region['projection']['exported_target_atom_indices'])
 The two directories are independent. This exchange ends at request validation.
 See the [sequence-first request contract](devguide/binding_site_owner_receiving.md#public-sequence-first-request-01)
 for supported chemistry fields and provider handoff boundaries.
+
+## Save and open an H5BDM study
+
+H5BDM 0.1 is experimental in the current development source. Move the
+`.h5bdm` file to exchange the saved study. It contains the original records
+and the molecular system in its native H5MSM format.
+
+### Open a saved docking study
+
+```python
+import bindingmt as bmt
+
+with bmt.h5bdm.read('study.h5bdm') as study:
+    print(study.format_version, study.profile)
+    print(study.manifest['assets'])
+    result = study.read_docking_result()
+    binding = study.verify_pose_binding(0)
+    complex_system = study.read_molecular_system()
+
+print(result.poses[0].scores, binding['structure_index'])
+```
+
+The returned result and complex remain usable after closing the archive.
+The binding checks the mapped ligand in the selected frame. The saved result
+retains its original score definitions, ranks and audit evidence. Call
+`study.verify_pose_bindings([1, 0, 1])` to verify an ordered selection in
+one carrier read. To recover native bytes, use
+`study.extract_asset('docking_result', 'recovered-result.json')`.
+
+### Save from existing files
+
+Choose a new output path. Supply a saved `DockingResult` JSON and the
+corresponding H5MSM 1.0 complex. Take the ligand selection and ordered
+atom map from the correspondence used to build the complex. For example,
+this mapping describes a one-pose result whose ligand occupies complex
+atoms 3, 4 and 5 in pose order and whose frame has chemical state 0.
+
+```python
+bmt.h5bdm.write_docking(
+    'study.h5bdm',
+    result_json='result.json',
+    complex_h5msm='complex.h5msm',
+    ligand_atom_indices=[3, 4, 5],
+    pose_bindings=[
+        {
+            'pose_index': 0,
+            'pose_id': 'pose_1',
+            'structure_index': 0,
+            'chemical_state_index': 0,
+            'atom_indices': [3, 4, 5],
+        },
+    ],
+)
+```
+
+Include one declaration per saved pose in result order. If a producer
+supplied original input or audit bytes, pass them by role in `assets`
+using `bmt.h5bdm.Asset(path, kind, schema_version)`. Pass
+`expected_sha256` by role to check independently recorded digests during
+publication.
+
+### Save a site and interface study
+
+This example packages the saved output directory from the
+[site/interface walkthrough](examples/site_interface/README.md) for frame 1.
+The five native records describe the same original source, structure and
+chemical state.
+
+```python
+from pathlib import Path
+
+saved = Path('/tmp/bindingmt-example-1')
+roles = ('site', 'region', 'contacts', 'burial', 'footprint')
+bmt.h5bdm.write_site_interface(
+    'site-study.h5bdm',
+    source_h5msm=saved / 'source.h5msm',
+    records={role: saved / f'{role}.json' for role in roles},
+    structure_index=1,
+    chemical_state_index=1,
+    experimental=True,
+)
+with bmt.h5bdm.read('site-study.h5bdm') as study:
+    site = study.read_site_record('site', experimental=True)
+    checked = study.verify_site_context(experimental=True)
+print(site.record_id, checked['chemical_state_index'])
+```
+
+[Format reference and receiving evidence](devguide/h5bdm_implementation_plan.md).

@@ -2,6 +2,7 @@
 from bindingmt._private.smonitor import LibraryNotFoundError
 
 LIBRARIES = {
+    'h5py': {'type': 'hard', 'pypi': 'h5py', 'conda': 'h5py'},
     'numpy': {'type': 'hard', 'pypi': 'numpy'},
     'molsysmt': {
         'type': 'hard',

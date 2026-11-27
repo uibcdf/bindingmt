@@ -15,11 +15,10 @@ The [native docking quickstart receipt](PUBLIC_API.md#native-docking-quickstart-
 covers one source search from H5MSM and replay of JSON and mapped H5MSM
 pose export without a new engine call.
 
-The [H5BDM implementation plan](h5bdm_implementation_plan.md) defines
-acceptance for a portable docking snapshot and a follow-up site/interface
-profile. The reviewed acceptance checks distinguish historical readback,
-checked molecular bindings and replay evidence. The two private transport
-probes supply reference evidence.
+The [H5BDM 0.1 receiving record](h5bdm_implementation_plan.md#implemented-and-received)
+covers portable docking and site/interface snapshots. The owner readers
+preserve native records and H5MSM inside the archive. Both workflows exercise
+native readback and checked molecular scope under two unit policies.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,

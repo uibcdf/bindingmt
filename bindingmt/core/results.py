@@ -230,7 +230,7 @@ def _atom_key(record: dict[str, str | None]) -> tuple[str | None, ...]:
 
 
 def _molecular_atom_keys(
-    molsys: Any, *, atom_indices: Any = None
+    molsys: Any, *, atom_indices: Any = None, structure_index: int = 0
 ) -> list[dict[str, str | None]]:
     """Read identities on an explicit BindingMT pose axis, preserving its order."""
     import molsysmt as msm
@@ -253,7 +253,7 @@ def _molecular_atom_keys(
         element='atom',
         atom_type=True,
         chemical_state='structure',
-        structure_indices=0,
+        structure_indices=structure_index,
     )
     group_ids = (
         msm.get(molsys, element='atom', group_id=True)

@@ -1,0 +1,383 @@
+"""File transport, independent receiving and failure controls for H5BDM 0.1."""
+
+import gzip
+import json
+import shutil
+import subprocess
+import sys
+from hashlib import sha256
+from pathlib import Path
+
+import h5py
+import numpy as np
+import pytest
+
+import bindingmt as bmt
+import bmt_test_support
+from bindingmt._private.smonitor import ArgumentError
+
+ROOT = Path(__file__).resolve().parents[1]
+SUPPORT = Path(bmt_test_support.__file__).parent
+DATA = SUPPORT / 'h5bdm_0_1'
+if not DATA.is_dir():
+    DATA = ROOT / 'devguide/validation/data/h5bdm_0_1'
+SOURCE = SUPPORT / 'site_interface/source.h5msm'
+if not SOURCE.is_file():
+    SOURCE = ROOT / 'examples/site_interface/source.h5msm'
+SITE_ROLES = ('site', 'region', 'contacts', 'burial', 'footprint')
+
+
+@pytest.fixture
+def inputs(tmp_path):
+    expected = json.loads((DATA / 'fixture.json').read_text())
+    native = tmp_path / 'inputs'
+    native.mkdir()
+    files = {}
+    for role, entry in expected['files'].items():
+        raw = gzip.decompress((DATA / entry['file']).read_bytes())
+        assert sha256(raw).hexdigest() == entry['sha256']
+        files[role] = native / Path(entry['file']).stem
+        files[role].write_bytes(raw)
+    files['source'] = native / 'source.h5msm'
+    shutil.copyfile(SOURCE, files['source'])
+    assert (
+        sha256(files['source'].read_bytes()).hexdigest()
+        == expected['site_interface']['source_sha256']
+    )
+    return native, files, expected
+
+
+def write_docking(inputs, destination, **overrides):
+    _, files, expected = inputs
+    options = {
+        'result_json': files['docking_result'],
+        'complex_h5msm': files['complex'],
+        'ligand_atom_indices': expected['docking']['ligand_atom_indices'],
+        'pose_bindings': expected['docking']['poses'],
+    }
+    return bmt.h5bdm.write_docking(destination, **(options | overrides))
+
+
+def write_site(inputs, destination, **overrides):
+    _, files, expected = inputs
+    settings = {
+        'source_h5msm': files['source'],
+        'records': {role: files[role] for role in SITE_ROLES},
+        'structure_index': expected['site_interface']['structure_index'],
+        'chemical_state_index': expected['site_interface']['chemical_state_index'],
+        'experimental': True,
+    }
+    return bmt.h5bdm.write_site_interface(destination, **(settings | overrides))
+
+
+@pytest.mark.parametrize('units', (['nm', 'ps'], ['pm', 'fs']))
+def test_relocated_studies_have_independent_readers(inputs, tmp_path, units):
+    native, files, expected = inputs
+    before = {
+        role: sha256(path.read_bytes()).hexdigest() for role, path in files.items()
+    }
+    dock = write_docking(inputs, native / 'docking.h5bdm')
+    site = write_site(inputs, native / 'site.h5bdm')
+    assert {
+        role: sha256(path.read_bytes()).hexdigest() for role, path in files.items()
+    } == before
+    output = tmp_path / 'relocated'
+    output.mkdir()
+    for path in (dock, site):
+        shutil.copyfile(path, output / path.name)
+    shutil.rmtree(native)
+    reader = """
+import json
+import sys
+from hashlib import sha256
+from pathlib import Path
+import numpy as np
+import pyunitwizard as puw
+import bindingmt as bmt
+import molsysmt as msm
+
+units, expected, hashes = json.loads(sys.argv[1])
+assert set(path.name for path in Path.cwd().iterdir()) == {'docking.h5bdm', 'site.h5bdm'}
+with puw.context(default_form='pint', default_parser='pint', standard_units=units):
+    policy = puw.configure.report()
+    with bmt.h5bdm.read('docking.h5bdm') as study:
+        assert study.profile == 'docking'
+        result = study.read_docking_result()
+        dock = expected['docking']
+        order = dock['selection']
+        aligned = study.verify_pose_bindings(order)
+        assert [row['pose_id'] for row in aligned] == dock['pose_ids']
+        assert all(row['verified_scope'] == 'ligand' for row in aligned)
+        assert [result.poses[i].scores['vina'] for i in order] == dock['scores']
+        assert [result.poses[i].rank for i in order] == dock['ranks']
+        carrier = study.read_molecular_system()
+        for role in study.manifest['assets']:
+            extracted = study.extract_asset(role, role)
+            assert sha256(extracted.read_bytes()).hexdigest() == hashes[role]
+            extracted.unlink()
+    assert msm.get(carrier, n_atoms=True) == 6
+    for row, i in zip(aligned, order):
+        coords = carrier.structures.get_coordinates(
+            indices=[3,4,5], structure_indices=[row['structure_index']]
+        )
+        np.testing.assert_array_equal(
+            puw.get_value(coords, to_unit='nm')[0],
+            puw.get_value(result.poses[i].coordinates, to_unit='nm'),
+        )
+    with bmt.h5bdm.read('site.h5bdm') as study:
+        checked = study.verify_site_context(experimental=True)
+        assert checked == expected['site_interface']
+        assert study.read_site_record('contacts', experimental=True).contact_calculation['local_pairs'] == [[2, 3]]
+        assert study.read_site_record('footprint', experimental=True).source_atom_indices == [2]
+        for role in study.manifest['assets']:
+            extracted = study.extract_asset(role, role)
+            assert sha256(extracted.read_bytes()).hexdigest() == hashes[role]
+            extracted.unlink()
+    assert puw.configure.report() == policy
+assert 'vina' not in sys.modules
+"""
+    run = subprocess.run(
+        [
+            sys.executable,
+            '-I',
+            '-B',
+            '-c',
+            reader,
+            json.dumps([units, expected, before]),
+        ],
+        cwd=output,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert run.returncode == 0, run.stderr
+    assert sorted(p.name for p in output.iterdir()) == ['docking.h5bdm', 'site.h5bdm']
+
+
+@pytest.mark.parametrize(
+    'change,reason',
+    [
+        ('wrong_map', 'ordered ligand map'),
+        ('wrong_participant', 'coordinates differ'),
+        ('wrong_keys', 'identities differ'),
+        ('wrong_atom', 'one existing ligand atom'),
+        ('wrong_frame', 'structure and chemical state'),
+        ('wrong_state', 'structure and chemical state'),
+        ('float_index', 'ordered ligand map'),
+        ('bool_index', 'ordered ligand map'),
+        ('incomplete', 'Cover the original poses'),
+        ('duplicate_pose', 'pose_id'),
+    ],
+)
+def test_docking_refuses_wrong_bindings_without_publishing(
+    inputs, tmp_path, change, reason
+):
+    native, _, expected = inputs
+    ligand = [3, 4, 5]
+    rows = expected['docking']['poses']
+    if change == 'wrong_map':
+        rows[0]['atom_indices'] = [0, 1, 2]
+    if change == 'wrong_participant':
+        ligand = [0, 1, 2]
+        for row in rows:
+            row['atom_indices'] = ligand
+    if change == 'wrong_keys':
+        rows[0]['atom_indices'] = [4, 3, 5]
+    if change == 'wrong_atom':
+        ligand = [3, 4, 6]
+        for row in rows:
+            row['atom_indices'] = ligand
+    if change == 'wrong_frame':
+        rows[0]['structure_index'] = 2
+    if change == 'wrong_state':
+        rows[0]['chemical_state_index'] = 1
+    if change == 'float_index':
+        rows[0]['structure_index'] = 0.0
+    if change == 'bool_index':
+        rows[0]['chemical_state_index'] = False
+    if change == 'incomplete':
+        rows.pop()
+    if change == 'duplicate_pose':
+        rows[1]['pose_id'] = rows[0]['pose_id']
+    with pytest.raises(ArgumentError, match=reason):
+        write_docking(inputs, tmp_path / 'bad.h5bdm', ligand_atom_indices=ligand)
+    assert list(tmp_path.iterdir()) == [native]
+
+
+def test_existing_destination_and_exclusive_publish_race(inputs, tmp_path, monkeypatch):
+    import os
+
+    archive = tmp_path / 'same.h5bdm'
+    archive.write_bytes(b'existing')
+    with pytest.raises(FileExistsError):
+        write_docking(inputs, archive)
+    assert archive.read_bytes() == b'existing'
+    archive.unlink()
+    link = os.link
+    observed = []
+
+    def finish_other_writer(first, target):
+        monkeypatch.setattr(os, 'link', link)
+        observed.append(write_docking(inputs, target))
+        link(first, target)
+
+    monkeypatch.setattr(os, 'link', finish_other_writer)
+    with pytest.raises(FileExistsError):
+        write_docking(inputs, archive)
+    assert observed == [archive]
+    with bmt.h5bdm.read(archive) as study:
+        assert len(study.read_docking_result()) == 2
+        assert (
+            study.manifest['assets']['docking_result']['sha256']
+            == sha256(inputs[1]['docking_result'].read_bytes()).hexdigest()
+        )
+    assert not list(tmp_path.glob('.bindingmt-h5bdm-*'))
+
+
+def test_optional_bytes_corruption_only_blocks_the_requested_asset(inputs, tmp_path):
+    original = tmp_path / 'audit.dat'
+    original.write_bytes(b'opaque-audit-data' * (2**17))
+    kind = bmt.h5bdm.Asset(original, 'other_owner_record', '999')
+    with pytest.raises(ArgumentError, match='expected SHA-256'):
+        write_docking(
+            inputs,
+            tmp_path / 'changed.h5bdm',
+            assets={'audit': kind},
+            expected_sha256={'audit': '0' * 64},
+        )
+    archive = write_docking(inputs, tmp_path / 'optional.h5bdm', assets={'audit': kind})
+    with bmt.h5bdm.read(archive) as study:
+        assert (
+            study.extract_asset('audit', tmp_path / 'copy').read_bytes()
+            == original.read_bytes()
+        )
+        assert 'ligand' not in study.manifest['assets']
+        with pytest.raises(ArgumentError, match='unavailable'):
+            study.extract_asset('ligand', tmp_path / 'missing')
+    with h5py.File(archive, 'r+') as stored:
+        stored['assets/audit'][-1] ^= 1
+    with bmt.h5bdm.read(archive) as study:
+        assert study.manifest['assets']['audit']['schema_version'] == '999'
+        with pytest.raises(ArgumentError, match='SHA-256'):
+            study.extract_asset('audit', tmp_path / 'damaged')
+        assert len(study.read_docking_result()) == 2
+    assert not (tmp_path / 'damaged').exists()
+    assert not (tmp_path / 'missing').exists()
+    assert not (tmp_path / 'changed.h5bdm').exists()
+    assert not list(tmp_path.glob('.bindingmt-h5bdm-*'))
+
+
+@pytest.mark.parametrize(
+    'change', ['revision', 'duplicate', 'required', 'soft', 'external', 'vds', 'raw']
+)
+def test_open_refuses_invalid_inventory(inputs, tmp_path, change):
+    archive = write_docking(inputs, tmp_path / 'bad.h5bdm')
+    with h5py.File(archive, 'r+') as stored:
+        if change == 'revision':
+            stored.attrs['version'] = '9.0'
+        elif change == 'duplicate':
+            manifest = stored['manifest'][:].tobytes()
+            del stored['manifest']
+            stored.create_dataset(
+                'manifest',
+                data=np.frombuffer(
+                    b'{"profile":"docking",' + manifest[1:],
+                    dtype='uint8',
+                ),
+            )
+        else:
+            assets = stored['assets']
+            size = assets['complex'].size
+            del assets['complex']
+            if change == 'soft':
+                assets['complex'] = h5py.SoftLink('/assets/docking_result')
+            elif change == 'external':
+                assets['complex'] = h5py.ExternalLink('elsewhere.h5', '/data')
+            elif change == 'vds':
+                layout = h5py.VirtualLayout(shape=(size,), dtype='uint8')
+                layout[:] = h5py.VirtualSource('elsewhere.h5', 'data', shape=(size,))
+                assets.create_virtual_dataset('complex', layout)
+            elif change == 'raw':
+                assets.create_dataset(
+                    'complex',
+                    (size,),
+                    dtype='uint8',
+                    external=[('elsewhere.raw', 0, size)],
+                )
+    with pytest.raises(ArgumentError):
+        bmt.h5bdm.read(archive)
+
+
+def test_asset_digest_failure_preserves_other_reads_and_releases_scratch(
+    inputs, tmp_path, monkeypatch
+):
+    import tempfile
+
+    monkeypatch.setattr(tempfile, 'tempdir', str(tmp_path))
+    archive = write_docking(inputs, tmp_path / 'bad.h5bdm')
+    with h5py.File(archive, 'r+') as stored:
+        stored['assets/complex'][-1] ^= 1
+    with bmt.h5bdm.read(archive) as study:
+        assert len(study.read_docking_result()) == 2
+        with pytest.raises(ArgumentError, match='SHA-256'):
+            study.read_molecular_system()
+    assert not list(tmp_path.glob('bindingmt-h5bdm-reader-*'))
+
+
+def test_carrier_with_nonlocal_storage_is_refused_before_owner_read(
+    inputs, tmp_path, monkeypatch
+):
+    import molsysmt as msm
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError('Nonlocal carrier reached the native molecular reader.')
+
+    carrier = inputs[1]['complex']
+    with h5py.File(carrier, 'r+') as stored:
+        stored['outside'] = h5py.ExternalLink('absent.h5', '/data')
+    monkeypatch.setattr(msm.h5msm, 'read', forbidden)
+    archive = tmp_path / 'bad.h5bdm'
+    with pytest.raises(ArgumentError, match='local H5MSM object'):
+        write_docking(inputs, archive)
+    assert not archive.exists()
+    assert not list(tmp_path.glob('.bindingmt-h5bdm-*'))
+
+
+def test_changed_ligand_coordinates_with_known_atom_keys_are_refused(inputs, tmp_path):
+    import molsysmt as msm
+    import pyunitwizard as puw
+
+    original = inputs[1]['complex']
+    carrier = msm.h5msm.read(str(original))
+    carrier.structures.set_coordinates(
+        indices=[3],
+        structure_indices=[0],
+        value=puw.quantity([[[5.0, 0.0, 0.0]]], 'nm'),
+    )
+    changed = tmp_path / 'changed.h5msm'
+    msm.h5msm.write(carrier, str(changed), format_version='1.0')
+    archive = tmp_path / 'wrong.h5bdm'
+    with pytest.raises(ArgumentError, match='coordinates differ'):
+        write_docking(inputs, archive, complex_h5msm=changed)
+    assert not archive.exists()
+
+
+def test_historical_site_read_and_molecular_refusals(inputs, tmp_path, monkeypatch):
+    import molsysmt as msm
+
+    with pytest.raises(ArgumentError, match='chemical state'):
+        write_site(inputs, tmp_path / 'wrong.h5bdm', chemical_state_index=0)
+    with pytest.raises(ArgumentError, match='structure and chemical state'):
+        write_site(inputs, tmp_path / 'wrong.h5bdm', source_h5msm=inputs[1]['complex'])
+    archive = write_site(inputs, tmp_path / 'site.h5bdm')
+    assert not (tmp_path / 'wrong.h5bdm').exists()
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError('A historical read queried molecular data.')
+
+    monkeypatch.setattr(msm.h5msm, 'read', forbidden)
+    with bmt.h5bdm.read(archive) as study:
+        with pytest.raises(ArgumentError, match='experimental=True'):
+            study.read_site_record('site')
+        site = study.read_site_record('site', experimental=True)
+    assert site.record_id == inputs[2]['site_interface']['record_ids']['site']
