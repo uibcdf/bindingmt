@@ -19,8 +19,9 @@ Experimental [H5BDM 0.1](h5bdm_implementation_plan.md#implemented-and-received)
 stores a saved docking result with a mapped H5MSM complex or a source with
 its site/interface records. Both profiles passed relocated readback under
 nm/ps and pm/fs. Use the [quickstart](../QUICKSTART.md#save-and-open-an-h5bdm-study)
-for the public route. A measured larger carrier or a new saved study will
-inform the next profile.
+for the public route. The [saved E4 receiving case](h5bdm_implementation_plan.md#next-receiving-case)
+supports the next proposed profile. Its five original poses have one
+verified complex structure. The preflight checked its native migration to H5MSM 1.0.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and

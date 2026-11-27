@@ -352,6 +352,42 @@ retired. Local receipts are in
 development configuration. The public Conda matrix and remote CI remain
 unexecuted for these commits.
 
-The next expansion requires a measured larger carrier or an admitted
-independent study. Keep H5BDM 0.1 scoped to these two profiles until that
-evidence is available.
+## Next receiving case
+
+The [saved E4 case](validation/e4_evidence_catalog_editable_2026-11-08.md)
+preserves the original five-pose docking result and a 3,238-atom complex
+with one structure. Its association maps the 13 pose atoms of original
+position 0 to that structure. The H5BDM 0.1 writer refused the single
+association because its docking profile requires a binding for every pose.
+It removed its staging files and left all three input digests unchanged.
+
+The preflight checked the original result, association and
+H5MSM 0.5 against the frozen inventory, SHA-256
+`df0a0f0299d298e282d54c4d8cc62703cc2c69a970876438cb5d8972bb14953c`.
+MolSysMT `be9aadc06` migrated the original carrier to a separate H5MSM 1.0
+file. The migrated carrier was 3,148,755 bytes. On reopen, the coordinates,
+structure-to-state index and both complete named analysis records matched
+exactly. Hydrogen-bond analysis coverage remained unevaluated and the
+hydrophobic analysis retained its evaluated coverage. This was one normal
+Pint nm/ps preflight at BindingMT `c785992`, with the same native extension
+as above. The migration cell used one logical CPU, a monitored 13 GiB
+reserve and 275 MiB peak group RSS. It retired its temporary source and
+migration copies. Local records are under
+`.molsyssuite/t1-installed-20261125/h5bdm-partial-saved-preflight-01/` and
+`h5bdm-partial-saved-migration-01/`.
+
+Propose a docking profile with explicit partial pose coverage. Retain the
+exact five-pose JSON and its original order. Record bindings by original
+position and pose ID, and make an absent binding visible to inspection.
+A request to verify a missing binding should explain its absence while
+the original result and its scores remain readable. Keep structure
+coverage distinct from the coverage of each native analysis. Preserve
+the migration provenance alongside the H5MSM 1.0 carrier.
+
+Qualify that profile by relocating the E4 archive and reopening it under
+both Pint unit policies. Check the original five positions and ranks, the
+verified mapped pose, the other four poses' absent structure bindings and
+both native analysis records. Compare opening the inventory, reading the
+native carrier directly and reading it from H5BDM, including scratch
+space and peak memory. Use that result to prioritize archive reads or
+simpler authoring. The local preflight establishes the receiving case.
