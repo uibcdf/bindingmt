@@ -17,8 +17,9 @@ pose export without a new engine call.
 
 The [H5BDM implementation plan](h5bdm_implementation_plan.md) defines
 acceptance for a portable docking snapshot and a follow-up site/interface
-profile. Both use existing native files and verified molecular bindings.
-The two private transport probes supply reference evidence.
+profile. The reviewed acceptance checks distinguish historical readback,
+checked molecular bindings and replay evidence. The two private transport
+probes supply reference evidence.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,

@@ -26,8 +26,9 @@ and H5MSM outputs. Reuse the saved result for persistence checks.
 The [H5BDM implementation plan](h5bdm_implementation_plan.md) starts with
 design admission of the finite docking profile. Use the exact
 [transport probe artifacts](ARCHITECTURE.md#executed-transport-probe)
-to register the supported test fixtures. The retained H5MSM study records
-the original pose and mechanics evidence and the separate provider direction.
+to register the supported test fixtures. The review receipt confirms
+duplicate atom labels across the two participants. Use scoped pose bindings
+and qualify portability in a fresh reader after retiring the source copies.
 
 [OpenPLBind v2 receiving](pending_proposals/qualify_openplbind_references.md)
 records exact catalog and coordinate hashes, three selected ligand instances

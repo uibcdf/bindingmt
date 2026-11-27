@@ -18,8 +18,9 @@ source check. PDBQT is available for Vina interchange and audit capture.
 The [H5BDM implementation plan](h5bdm_implementation_plan.md) puts a saved
 docking result with a mapped H5MSM complex first. The
 [two transport probes](ARCHITECTURE.md#executed-transport-probe) provide
-reference evidence. Review the file layout and public workflow before
-landing the first writer and reader.
+reference evidence. The review confirms that atom labels can repeat across
+participants. Admit scoped pose bindings, the file layout and the relocated
+reader test before landing the first writer and reader.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and
