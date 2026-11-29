@@ -37,8 +37,10 @@ concrete successor schema and its own receiving checks.
 The [named 5X72 docking study](h5bdm_implementation_plan.md#named-5x72-docking-study)
 preserves the original results, separate carrier associations and native E2
 outcomes in one 0.1 archive. The relocated reader verified five poses and
-the writer refused a crossed carrier. The installed candidate checkpoint
-will exercise this same readback.
+the writer refused a crossed carrier. The
+[private wheel check](h5bdm_implementation_plan.md#installed-development-check)
+reopened the same archive and passed the three targeted tests.
+Exact final candidate qualification retains its own checkpoint.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,

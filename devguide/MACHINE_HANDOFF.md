@@ -17,16 +17,17 @@ passed 54 tests using routine Pint nm/ps. The
 [quickstart](../QUICKSTART.md#save-and-open-several-named-docking-results)
 shows the public route for saving and reading those entries.
 
-Include `docking_study` and the relocated E2 readback in the next installed
-candidate checkpoint. The local file and receipts are in
-`/tmp/bindingmt-h5bdm-study.rBl39H/`. The
+The [private wheel check](h5bdm_implementation_plan.md#installed-development-check)
+reopened that exact archive and passed the three targeted tests from the
+installed `3147eaac` artifact. The wheel and receipt are in
+`/tmp/bindingmt-h5bdm-installed.sWjPpf/`. Carry this evidence into the next
+selected candidate validation. The
 [format support table](h5bdm_implementation_plan.md#current-h5bdm-support)
 records the supported profiles and the standalone archive readbacks.
 
-The source check is local. The full suite, installed qualification for the
-current development head and remote validation remain deferred to their
-checkpoints. The original scientific panel stays paused at its recorded
-template assessment.
+The full suite, exact final candidate qualification and remote validation
+remain deferred to their checkpoints. The original scientific panel stays
+paused at its recorded template assessment.
 
 ## Other active and historical workstreams
 

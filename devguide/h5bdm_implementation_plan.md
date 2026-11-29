@@ -774,6 +774,33 @@ reserve. The three cells peaked at 161, 168 and 180 MiB sampled process RSS.
 The archive, authoring reference and receipts are under
 `/tmp/bindingmt-h5bdm-study.rBl39H/`.
 
-BindingMT owns the next checkpoint. Include this readback and the targeted
-tests in installed qualification for the next chosen candidate. The full
-suite and remote CI remain deferred to the corresponding validation checkpoint.
+#### Installed development check
+
+The private Linux x86_64/Python 3.14.10 wheel
+`bindingmt-0.2.0+33.g3147eaac-py3-none-any.whl` was built from BindingMT
+`3147eaac983a463cbeaa9a2789a8da1f540083b1`, tree
+`7eb948f2dfdbed489bd1198632f63eae9d82f11a`. Its SHA-256 is
+`2aa3b9666f04d1c52330aa894c29eacd6b8b27c3efc4eda39e01e054f29bdb68`.
+The build compared the packaged source with the commit. All 97 runtime files
+matched the wheel in a disposable installation before and after the checks.
+BindingMT imports resolved to that installation. The MolSysMT and
+PyUnitWizard imports used the same development checkouts and native
+binary as the source readback.
+
+An independent reader opened a byte-identical copy of `5x72-e2.h5bdm`
+from a directory containing only the archive. It checked the five poses,
+the 12 entry assets, and all four E2 ledger and outcome assets. Three focused
+installed tests passed with Pytest Receptor 1.2.2. They cover complete and
+partial entries, refusal before publication for a crossed association, and
+refusal when two entries reference the same carrier asset. The tests used 709
+digest-checked support files staged and retired by the MolSysSuite SDK at
+`95f693be10c9205ab9b912cb53453710a207bf45`.
+
+The build, reader and tests ran serially on one logical CPU with one native
+worker and a monitored 13 GiB available-memory reserve. The reader and tests
+peaked at 175 and 187 MiB sampled process RSS. Both used routine Pint nm/ps.
+The exact wheel and receipt are in `/tmp/bindingmt-h5bdm-installed.sWjPpf/`.
+
+BindingMT owns the next checkpoint. Carry this archive and its receipt into
+the next selected candidate validation. Full-suite, remote CI and public
+Conda receiving follow the gates for that candidate.

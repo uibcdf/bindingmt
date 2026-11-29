@@ -33,9 +33,10 @@ The [format support table](h5bdm_implementation_plan.md#current-h5bdm-support)
 records 0.1 dispatch and the diagnostics for incompatible versions and profiles.
 The [named 5X72 docking study](h5bdm_implementation_plan.md#named-5x72-docking-study)
 opens P59 and P69 from one `docking_study` file. The relocated read verified
-five original pose associations and the exact E2 outcome ledger. Source
-verification is complete for the saved case. Include it in the next
-installed candidate checkpoint.
+five original pose associations and the exact E2 outcome ledger. The same
+archive passed [installed readback](h5bdm_implementation_plan.md#installed-development-check)
+from the private `3147eaac` wheel, with three focused installed tests.
+Carry the evidence into the next candidate validation.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and
