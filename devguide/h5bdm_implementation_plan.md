@@ -7,8 +7,9 @@ the molecular systems through its current H5MSM API. BindingMT reads its
 science records through the appropriate owner codecs.
 
 BindingMT implements experimental H5BDM 0.1 for saved docking with complete
-or partial pose coverage and for site/interface studies. The maintainer
-selected independent BindingMT snapshots containing existing H5MSM files. The
+or partial pose coverage, collections of named docking results, and
+site/interface studies. The maintainer selected independent BindingMT
+snapshots containing existing H5MSM files. The
 [quickstart](../QUICKSTART.md#save-and-open-an-h5bdm-study) shows the writers
 and the readback route.
 
@@ -74,18 +75,19 @@ saved scope and evidence needed for those operations.
 The writer validates the staged payloads and their required correspondence
 before publishing a new path. Scope checks remain explicit after opening.
 
-| Operation | Proposed contract |
+| Operation | Contract |
 | --- | --- |
 | `bindingmt.h5bdm.write_docking(path, *, result_json, complex_h5msm, ligand_atom_indices, pose_bindings, pose_coverage='complete', assets=None, expected_sha256=None)` | Create a new file from the saved result JSON, an H5MSM complex carrier and the explicit pose bindings. Select `'partial'` for a proper subset of original positions. Admit optional original inputs and audit artifacts by role. Return the published path. |
 | `bindingmt.h5bdm.write_docking_result(path, result, molecular_system, *, pose_to_structure, ligand_atom_indices)` | Save an in-memory result and an existing complex with a common ordered ligand axis. Resolve each mapped structure's state through MolSysMT. Set coverage from the explicit pose-to-structure map and retain the original complete result. |
 | `bindingmt.h5bdm.write_pose_interactions(path, pose_interactions)` | Save the complete result, existing carrier, pose map and association evidence from a `PoseInteractions` object. The profile follows the number of poses and the writer returns the new archive path. |
+| `bindingmt.h5bdm.write_docking_study(path, *, snapshots, assets=None, expected_sha256=None)` | Pack standalone docking snapshots in mapping order. Each named entry preserves its result, carrier, associations and optional assets. Keep study-level audit records with explicit roles and optional SHA-256 assertions. Return the new archive path. |
 | `bindingmt.h5bdm.write_site_interface(path, *, source_h5msm, records, structure_index, chemical_state_index, experimental=True)` | Archive the exact original H5MSM and five native JSON records, with a verified original structure and state. Optional assets and expected digests follow the docking writer. The caller supplies the experimental opt-in. |
-| `bindingmt.h5bdm.read(path)` | Open a read-only snapshot as a context manager. Validate the container header, manifest and profile. The study exposes `format_version`, `profile` and a detached `manifest` without decoding molecular assets or initializing a computational backend. |
-| `study.read_docking_result()` | Read and verify the identified result payload, then reconstruct it with `DockingResult.from_dict`. Return its original scores, ranks, protocol and provenance. |
-| `study.read_molecular_system(role=None)` | Verify the requested H5MSM 1.0, recover it through the public MolSysMT reader and return a detached system. The default is the primary complex or site/interface source. |
-| `study.verify_pose_binding(pose_index)` and `study.verify_pose_bindings(pose_indices=None)` | Return checked structure/state positions, the ordered ligand map and the original pose and participant state identities. The bulk call checks all saved bindings by default and keeps explicit selection order and repetitions while reading the carrier once. |
+| `bindingmt.h5bdm.read(path)` | Open a read-only snapshot as a context manager. Validate the container header, manifest and profile. The study exposes `format_version`, `profile`, `entry_names` and a detached `manifest` without decoding molecular assets or initializing a computational backend. |
+| `study.read_docking_result(*, entry=None)` | Read and verify the identified result payload, then reconstruct it with `DockingResult.from_dict`. Return its original scores, ranks, protocol and provenance. Select an entry by name for `docking_study`. |
+| `study.read_molecular_system(role=None, *, entry=None)` | Verify the requested H5MSM 1.0, recover it through the public MolSysMT reader and return a detached system. The default is the primary complex of a standalone result or named entry, or the site/interface source. |
+| `study.verify_pose_binding(pose_index, *, entry=None)` and `study.verify_pose_bindings(pose_indices=None, *, entry=None)` | Return checked structure/state positions, the ordered ligand map and the original pose and participant state identities. The bulk call checks all saved bindings by default and keeps explicit selection order and repetitions while reading the carrier once. Select an entry by name for `docking_study`. |
 | `study.read_site_record(role, *, experimental=True)` and `study.verify_site_context(experimental=True)` | Read one historical native record independently or check all five records against their bundled original context. Both operations require explicit opt-in. |
-| `study.extract_asset(role, destination)` | Verify its digest and publish the original payload bytes to a new user-selected path. |
+| `study.extract_asset(role, destination, *, entry=None)` | Verify its digest and publish the original payload bytes to a new user-selected path. With `entry=`, resolve the role within that entry. The default resolves the role from the top-level inventory. |
 
 Teach the first save operation with an existing recorded result and known
 bindings. The example should show how the original pose and molecular
@@ -166,9 +168,9 @@ root attributes  type = h5bdm, version = 0.1
 ```
 
 The manifest fields are `profile`, `producer`, `assets` and `bindings`.
-Each asset key is its role and identifier. The entry records `kind`,
-`schema_version`, `bytes` and `sha256`. The profile supplies the required
-roles. Its bindings refer to those exact, checked inventory entries.
+Each inventory entry records `kind`, `schema_version`, `bytes` and `sha256`.
+Standalone profiles use roles as asset identifiers. The `docking_study`
+profile maps each entry's roles to distinct identifiers in the same inventory.
 An asset identifier addresses an internal dataset. Use generated temporary
 paths or explicit output paths when materializing it. Preserve the original
 files so established readers can recover them directly. Admit resident
@@ -230,7 +232,7 @@ are in `.molsyssuite/t1-installed-20261125/h5bdm-format-lifecycle-review/`.
 
 | Container revision | Read | Write | Profiles |
 | --- | --- | --- | --- |
-| `0.1` (experimental) | Supported | Default | `docking`, `docking_partial`, `site_interface` |
+| `0.1` (experimental) | Supported | Default | `docking`, `docking_partial`, `site_interface`, `docking_study` |
 
 The root `version` is a `major.minor` string. The reader selects the
 manifest codec by that value and `Study.format_version` reports the value
@@ -671,3 +673,107 @@ The build checkout and the test environment were retired. Local receipts
 are in `h5bdm-docking-result-{wheel,installed}/`. The recorded validation
 covers this development composition. Remote CI and public package
 qualification remain separate.
+
+### Independent 5X72 docking archives
+
+The 2026-11-28 local check reuses the [accepted E2 study](validation/e2_native_collection_2026-11-07.md#original-native-selection-received--2026-11-07).
+The writer verified the stored and decoded digests of all 193 members of
+its [frozen inventory](validation/data/e2_native_collection_2026-11-07/manifest.json)
+before and after use. It recovered the 25 selected ligand atoms from each
+original SDF with its saved correspondence and imported the exact submitted
+receptor PDBQT. `DockingPose.to_molecular_system`, `msm.merge` and
+`msm.concatenate_structures` supplied the geometry carriers. The original
+SDF, submitted PDBQT bytes and original pose-read report travel with each
+snapshot. The combined H5MSM carriers omit partial charges and force-field
+types because the SDF-based ligand geometry has no such assignment. The
+submitted PDBQT retains those fields on its original axis.
+
+Each H5MSM 1.0 carrier has 1,506 atoms. Its ordered ligand indices are
+1,481 through 1,505 and all mapped structures have local chemical-state
+index 0. Both results contain `pose_1`. Their pose IDs, ranks, scores and
+result bytes remain bound to the respective result and carrier. In a
+partial-coverage control, the writer paired only P59 pose position 0 with
+the P69 carrier. It refused the mismatched coordinates before publication.
+
+| Result | Verified structures | H5BDM SHA-256 |
+| --- | ---: | --- |
+| P59 | 3 | `b60d4e52e27eb6beb6565befb1b30e7c15f04e7f3d4d96d9166205999d5deb4c` |
+| P69 | 2 | `71e3f4642a9c7022094970862efedb77861ca15a7d9c5fd00b313c77660d5cb9` |
+
+Two fresh readers received only the relocated snapshots and independently
+expected result and submitted-input hashes. Pint nm/ps and pm/fs yielded
+the same five verified bindings, exact mapped nanometer coordinates and
+original scores and ranks. Repeated pose selections retained order and
+all six assets in each snapshot passed extraction and checksum checks.
+
+The editable sources were BindingMT `d0c1ddd7`, MolSysMT `b8208fe8` and
+PyUnitWizard `3be57cec` in `MolI_dev@3.14`. The local receipt records the
+editable version stamps, native extension digest and raw attempts. The
+initial attempts stopped before full
+publication while selecting the SDF read options and the archived pose
+filename. The final writer and both readers ran serially on one logical
+CPU at low priority with a monitored 13 GiB available-memory reserve. The
+writer peaked at 201 MiB sampled RSS and the readers at 161 MiB. The local
+scripts, resource records and relocated archives are under
+`/tmp/bindingmt-h5bdm-e2.2aRkra/` for this development checkpoint. Installed
+and remote verification remain deferred.
+
+These snapshots supplied the reference for the
+[named 5X72 docking study](#named-5x72-docking-study).
+
+### Named 5X72 docking study
+
+The `docking_study` profile uses the experimental 0.1 container layout.
+Its `bindings.entries` is an ordered list. Each entry has a chosen `name`
+and preserves the `profile`, `producer`, asset roles and `bindings` from a
+complete or partial standalone docking snapshot. Names are distinct and
+nonempty. The `assets`
+map points from each local role to a distinct resident dataset in the root
+inventory. Each entry keeps its original pose coverage and scope. Extra
+root assets can carry the original study report and outcome records.
+Readers predating the profile report an unsupported profile for these files.
+
+The writer checks the original asset digests during staging, verifies every
+entry's result and carrier through the new file, and publishes exclusively
+to a new path. Repacking needs scratch for the original payload copies and
+the staged archive. The reader can inspect just the selected result and
+carrier. The [quickstart](../QUICKSTART.md#save-and-open-several-named-docking-results)
+shows how to select an entry and recover original bytes.
+
+The atomic write and independent Python readback passed for a relocated
+`5x72-e2.h5bdm` with SHA-256
+`6485f9e45beb107edecaa342603f22ca9aa3b5aa9cd4ad4c05c7d15eeaecdc4e`.
+The read verified three poses in `p59-main` and two in `p69-main`, each
+with its own carrier axis and `pose_1` at original position 0. It checked
+the exact mapped coordinates and atom order, the respective participant
+state declarations, and the original ranks and scores against the saved
+records. All 12 entry payloads match their standalone inventories. A writer
+control crossed the P59 first pose with the P69 carrier, with both input
+digests verified, and failed the coordinate check before publication.
+
+The four study-level assets preserve the E2 native study report and its
+three outcome records byte for byte. `outcome_ledger` has SHA-256
+`1a587f041de916e07a4af6c7251164f001bf43137d6bd2fba8c45d363a998953`.
+The assets `outcome_p59_main`, `outcome_p59_unsupported_intent_control`,
+and `outcome_p69_main` match the report's corresponding digests. The
+saved sequence is success, expected refusal, success. The middle record
+retains the producer's original `DMT-E003` and has no docking result.
+The results in the success records match the two extracted result files.
+The portable archive contains the original calculations. The check used
+saved inputs throughout. [Frozen E2 inventory](validation/data/e2_native_collection_2026-11-07/manifest.json).
+
+The checks used `MolI_dev@3.14` (Python 3.14.10), the BindingMT source
+increment based on `d0c1ddd7`, MolSysMT `b8208fe8` with native SHA-256
+`c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4`
+and PyUnitWizard `0be3c75a`. All checks used routine Pint nm/ps.
+The H5BDM source selection passed 54 tests with published Pytest Receptor
+1.2.2. One existing non-default unit regression was outside this selection.
+The writer, relocated reader and tests ran on one logical CPU at low
+priority with one native worker and a monitored 13 GiB available-memory
+reserve. The three cells peaked at 161, 168 and 180 MiB sampled process RSS.
+The archive, authoring reference and receipts are under
+`/tmp/bindingmt-h5bdm-study.rBl39H/`.
+
+BindingMT owns the next checkpoint. Include this readback and the targeted
+tests in installed qualification for the next chosen candidate. The full
+suite and remote CI remain deferred to the corresponding validation checkpoint.

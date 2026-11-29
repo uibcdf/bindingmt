@@ -754,6 +754,8 @@ ARGUMENT_DIGESTERS = {
     'pose_to_structure': _mapping('pose_to_structure'),
     'pose_coverage': _optional_string('pose_coverage'),
     'pose_indices': _declaration_value,
+    'entry': _optional_string('entry'),
+    'snapshots': _mapping('snapshots'),
     'assets': _optional_mapping('assets'),
     'expected_sha256': _optional_mapping('expected_sha256'),
     'records': _mapping('records'),

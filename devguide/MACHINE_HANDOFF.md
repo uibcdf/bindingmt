@@ -8,22 +8,20 @@ explains the editable installs, local custody and Forgejo-only route.
 
 H5BDM 0.1 has an explicit reader and writer default. The reader reports
 the stored container version and distinguishes malformed headers,
-unsupported revisions and unsupported profiles. The three existing
-profiles keep their embedded H5MSM and record associations. The [format
-contract and local evidence](h5bdm_implementation_plan.md#current-h5bdm-support)
-record 51 passing tests with Pint nm/ps and successful readback of three
-pre-existing 0.1 archives, including their verified associations and hashes.
-The [user quickstart](../QUICKSTART.md#save-and-open-an-h5bdm-study) shows
-how to open the result and the molecular system from a single file.
+unsupported revisions and unsupported profiles. Its `docking_study` profile
+opens multiple saved results by name. The [relocated 5X72 study](h5bdm_implementation_plan.md#named-5x72-docking-study)
+verified three P59 and two P69 poses, each entry's own carrier and maps,
+and the original E2 report and success/refusal/success outcomes. The writer
+refused a P59 pose paired with the P69 carrier. The local H5BDM selection
+passed 54 tests using routine Pint nm/ps. The
+[quickstart](../QUICKSTART.md#save-and-open-several-named-docking-results)
+shows the public route for saving and reading those entries.
 
-For the next H5BDM increment, start with a small saved case whose poses
-belong to independently mapped molecular systems. Record the source
-systems, ordered atom maps, structure and state positions, and original
-scores and ranks. Check whether the case needs an archive relation beyond
-the existing shared atom axis. A successor schema should follow a concrete
-storage requirement. At that point, qualify conversion to a new path and
-readback before announcing deprecation. Keep the original file intact and
-copy its embedded assets byte for byte during a container-only migration.
+Include `docking_study` and the relocated E2 readback in the next installed
+candidate checkpoint. The local file and receipts are in
+`/tmp/bindingmt-h5bdm-study.rBl39H/`. The
+[format support table](h5bdm_implementation_plan.md#current-h5bdm-support)
+records the supported profiles and the standalone archive readbacks.
 
 The source check is local. The full suite, installed qualification for the
 current development head and remote validation remain deferred to their

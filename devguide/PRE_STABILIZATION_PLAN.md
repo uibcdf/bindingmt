@@ -34,6 +34,11 @@ verified complete and partial coverage on the two-pose case in both Pint policie
 The [current format support table](h5bdm_implementation_plan.md#current-h5bdm-support)
 records the independent read revision and writer default. Migration requires a
 concrete successor schema and its own receiving checks.
+The [named 5X72 docking study](h5bdm_implementation_plan.md#named-5x72-docking-study)
+preserves the original results, separate carrier associations and native E2
+outcomes in one 0.1 archive. The relocated reader verified five poses and
+the writer refused a crossed carrier. The installed candidate checkpoint
+will exercise this same readback.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,

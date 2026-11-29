@@ -22,6 +22,7 @@ MAX_MANIFEST_BYTES = 4 * BLOCK_SIZE
 DOCKING = 'docking'
 DOCKING_PARTIAL = 'docking_partial'
 DOCKING_PROFILES = (DOCKING, DOCKING_PARTIAL)
+DOCKING_STUDY = 'docking_study'
 SITE_INTERFACE = 'site_interface'
 MOLECULAR_ROLE = {
     DOCKING: 'complex',
@@ -40,6 +41,7 @@ KINDS = {
         'burial': 'binding_interface',
         'footprint': 'contact_footprint',
     },
+    DOCKING_STUDY: {},
 }
 
 

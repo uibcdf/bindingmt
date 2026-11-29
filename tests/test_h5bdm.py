@@ -417,6 +417,130 @@ def test_partial_manifest_coverage_claim_is_checked_against_original_result(
             study.verify_pose_bindings()
 
 
+def test_named_docking_study_preserves_independent_bindings_and_bytes(
+    inputs, reordered_complex, tmp_path
+):
+    native, _, expected = inputs
+    result, system, atoms = reordered_complex
+    submitted = native / 'submitted.pdbqt'
+    submitted.write_bytes(b'Original submitted ligand bytes\n')
+    ledger = native / 'outcomes.json'
+    ledger.write_bytes(b'{"items": ["success", "refusal", "success"]}\n')
+    digest = sha256(ledger.read_bytes()).hexdigest()
+    snapshots = {
+        'full-run': write_docking(
+            inputs,
+            native / 'full.h5bdm',
+            assets={'submitted_ligand': bmt.h5bdm.Asset(submitted, 'pdbqt')},
+        ),
+        'partial-run': bmt.h5bdm.write_docking_result(
+            native / 'partial.h5bdm',
+            result,
+            system,
+            pose_to_structure={0: 1},
+            ligand_atom_indices=atoms,
+        ),
+    }
+    originals = {}
+    for name, path in snapshots.items():
+        with bmt.h5bdm.read(path) as study:
+            assert study.entry_names == ()
+            originals[name] = study.manifest
+    archive = bmt.h5bdm.write_docking_study(
+        tmp_path / 'study.h5bdm',
+        snapshots=snapshots,
+        assets={'outcome_ledger': bmt.h5bdm.Asset(ledger, 'outcome_ledger')},
+        expected_sha256={'outcome_ledger': digest},
+    )
+    receiver = tmp_path / 'receiver'
+    receiver.mkdir()
+    relocated = archive.rename(receiver / archive.name)
+    shutil.rmtree(native)
+
+    with bmt.h5bdm.read(relocated) as study:
+        assert (study.format_version, study.profile) == ('0.1', 'docking_study')
+        assert study.entry_names == tuple(snapshots)
+        with pytest.raises(ArgumentError, match='Select a docking entry by name'):
+            study.read_docking_result()
+        with pytest.raises(ArgumentError, match='Select a docking entry by name'):
+            study.read_molecular_system()
+        with pytest.raises(
+            ArgumentError, match="Docking entry 'unknown' is unavailable"
+        ):
+            study.read_docking_result(entry='unknown')
+        for name, frame in (
+            ('full-run', expected['docking']['poses'][0]['structure_index']),
+            ('partial-run', 1),
+        ):
+            assert study.read_docking_result(entry=name).to_dict() == result.to_dict()
+            first = study.verify_pose_binding(0, entry=name)
+            assert first['pose_id'] == 'pose_1'
+            assert first['structure_index'] == frame
+        assert len(study.verify_pose_bindings(entry='full-run')) == 2
+        assert len(study.verify_pose_bindings(entry='partial-run')) == 1
+        with pytest.raises(
+            ArgumentError, match='Pose position 1 has no saved structure'
+        ):
+            study.verify_pose_binding(1, entry='partial-run')
+        manifest = study.manifest
+        for entry in manifest['bindings']['entries']:
+            name = entry['name']
+            original = originals[name]
+            for field in ('profile', 'producer', 'bindings'):
+                assert entry[field] == original[field]
+            assert entry['assets'].keys() == original['assets'].keys()
+            for role, asset in entry['assets'].items():
+                assert manifest['assets'][asset] == original['assets'][role]
+                payload = study.extract_asset(role, receiver / asset, entry=name)
+                assert (
+                    sha256(payload.read_bytes()).hexdigest()
+                    == original['assets'][role]['sha256']
+                )
+        restored = study.extract_asset('outcome_ledger', receiver / ledger.name)
+        assert sha256(restored.read_bytes()).hexdigest() == digest
+
+
+def test_study_writer_refuses_incorrect_source_associations(inputs, tmp_path):
+    original = write_docking(inputs, tmp_path / 'original.h5bdm')
+    crossed = tmp_path / 'crossed.h5bdm'
+    shutil.copyfile(original, crossed)
+    with h5py.File(crossed, 'r+') as stored:
+        manifest = json.loads(stored['manifest'][:].tobytes())
+        first, second = manifest['bindings']['poses']
+        first['structure_index'], second['structure_index'] = (
+            second['structure_index'],
+            first['structure_index'],
+        )
+        del stored['manifest']
+        stored.create_dataset(
+            'manifest', data=np.frombuffer(json.dumps(manifest).encode(), dtype='uint8')
+        )
+    target = tmp_path / 'study.h5bdm'
+    with pytest.raises(ArgumentError, match='coordinates'):
+        bmt.h5bdm.write_docking_study(
+            target, snapshots={'correct': original, 'incorrect': crossed}
+        )
+    assert not target.exists()
+    assert not list(tmp_path.glob('.bindingmt-h5bdm-*'))
+
+
+def test_open_refuses_a_carrier_asset_shared_between_named_entries(inputs, tmp_path):
+    snapshot = write_docking(inputs, tmp_path / 'original.h5bdm')
+    archive = bmt.h5bdm.write_docking_study(
+        tmp_path / 'study.h5bdm', snapshots={'first': snapshot, 'second': snapshot}
+    )
+    with h5py.File(archive, 'r+') as stored:
+        manifest = json.loads(stored['manifest'][:].tobytes())
+        first, second = manifest['bindings']['entries']
+        second['assets']['complex'] = first['assets']['complex']
+        del stored['manifest']
+        stored.create_dataset(
+            'manifest', data=np.frombuffer(json.dumps(manifest).encode(), dtype='uint8')
+        )
+    with pytest.raises(ArgumentError, match="Bind 'complex' in 'second' to its own"):
+        bmt.h5bdm.read(archive)
+
+
 def test_relocated_studies_have_independent_readers(inputs, tmp_path):
     native, files, expected = inputs
     before = {
@@ -683,8 +807,9 @@ def test_open_diagnoses_unsupported_profile(tmp_path):
     with pytest.raises(ArgumentError) as caught:
         bmt.h5bdm.read(archive)
     assert "Unsupported H5BDM profile 'future'." in str(caught.value)
-    assert 'Supported profiles: docking, docking_partial, site_interface.' in str(
-        caught.value
+    assert (
+        'Supported profiles: docking, docking_partial, site_interface, docking_study.'
+        in str(caught.value)
     )
 
 

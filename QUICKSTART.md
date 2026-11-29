@@ -216,7 +216,7 @@ for supported chemistry fields and provider handoff boundaries.
 
 H5BDM 0.1 is experimental in the current development source. Move the
 `.h5bdm` file to exchange the saved study. It contains the original records
-and the molecular system in its native H5MSM format.
+and their associated molecular systems in native H5MSM format.
 
 ### Open a saved docking study
 
@@ -318,6 +318,34 @@ If a producer supplied original input or audit bytes, pass them by role in `asse
 using `bmt.h5bdm.Asset(path, kind, schema_version)`. Pass
 `expected_sha256` by role to check independently recorded digests during
 publication.
+
+### Save and open several named docking results
+
+Pass standalone docking snapshots in the order you want to see them in
+the study. Each entry keeps its own result, carrier, pose positions and
+optional original files. The study can also carry a shared audit record.
+
+```python
+bmt.h5bdm.write_docking_study(
+    '5x72-e2.h5bdm',
+    snapshots={'p59-main': 'p59.h5bdm', 'p69-main': 'p69.h5bdm'},
+    assets={'outcome_ledger': bmt.h5bdm.Asset('study_report.json', 'outcome_ledger')},
+)
+
+with bmt.h5bdm.read('5x72-e2.h5bdm') as study:
+    for name in study.entry_names:
+        result = study.read_docking_result(entry=name)
+        first = study.verify_pose_binding(0, entry=name)
+        print(name, len(result), first['pose_id'])
+    p69_complex = study.read_molecular_system(entry='p69-main')
+    study.extract_asset('docking_result', 'p69-result.json', entry='p69-main')
+    study.extract_asset('outcome_ledger', 'recovered-study-report.json')
+```
+
+Open a named result with `entry=`. A pose position and ID refer to that
+entry's original result, so each entry can have its own `pose_1`. A partial
+entry retains the complete result and its original subset of structure
+bindings. Once saved, the combined file is sufficient for readback.
 
 ### Save a site and interface study
 

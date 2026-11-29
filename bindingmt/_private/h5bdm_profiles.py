@@ -5,7 +5,15 @@ from numbers import Integral
 import numpy as np
 import pyunitwizard as puw
 
-from bindingmt._private.h5bdm_io import DOCKING_PARTIAL, SITE_INTERFACE, _text, fields
+from bindingmt._private.h5bdm_io import (
+    DOCKING_PARTIAL,
+    DOCKING_PROFILES,
+    KINDS,
+    SITE_INTERFACE,
+    _text,
+    _token,
+    fields,
+)
 from bindingmt._private.interface_records import _require
 from bindingmt.core.results import _atom_key, _molecular_atom_keys
 
@@ -136,6 +144,60 @@ def check_bindings(profile, bindings):
             'bindings',
             f'Use distinct values for {field!r} across poses.',
         )
+
+
+def docking_study_entries(manifest):
+    """Validate the named entries and index their local roles and bindings."""
+    bindings = manifest['bindings']
+    fields(bindings, {'entries'}, 'bindings')
+    entries = bindings['entries']
+    _require(
+        isinstance(entries, list) and bool(entries),
+        'bindings',
+        'Declare at least one named docking entry.',
+    )
+    indexed = {}
+    used = set()
+    inventory = manifest['assets']
+    for entry in entries:
+        fields(entry, {'name', 'profile', 'producer', 'assets', 'bindings'}, 'bindings')
+        name, profile, roles = entry['name'], entry['profile'], entry['assets']
+        _require(
+            _text(name) and name not in indexed,
+            'bindings',
+            'Use distinct, nonempty docking entry names.',
+        )
+        _require(
+            profile in DOCKING_PROFILES and _text(entry['producer']),
+            'bindings',
+            f'Declare a docking profile and its original producer for {name!r}.',
+        )
+        required = KINDS[profile]
+        _require(
+            isinstance(roles, dict) and required.keys() <= roles.keys(),
+            'bindings',
+            f'Declare the required asset roles for {name!r}.',
+        )
+        for role, asset in roles.items():
+            _require(
+                _token(role)
+                and _token(asset)
+                and asset in inventory
+                and asset not in used,
+                'bindings',
+                f'Bind {role!r} in {name!r} to its own inventoried asset.',
+            )
+            if role in required:
+                _require(
+                    inventory[asset]['kind'] == required[role]
+                    and _text(inventory[asset]['schema_version']),
+                    'bindings',
+                    f'Invalid required payload declaration for {role!r} in {name!r}.',
+                )
+            used.add(asset)
+        check_bindings(profile, entry['bindings'])
+        indexed[name] = entry
+    return indexed
 
 
 def _checked_frame(system, frame, state):

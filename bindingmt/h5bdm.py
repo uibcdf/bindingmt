@@ -14,6 +14,7 @@ from bindingmt._private.h5bdm_io import (
     DOCKING,
     DOCKING_PARTIAL,
     DOCKING_PROFILES,
+    DOCKING_STUDY,
     KINDS,
     MAX_MANIFEST_BYTES,
     MOLECULAR_ROLE,
@@ -34,6 +35,7 @@ from bindingmt._private.h5bdm_profiles import (
     _position,
     bindings_from_system,
     check_bindings,
+    docking_study_entries,
     verify_docking_result,
     verify_pose,
     verify_site_context,
@@ -56,6 +58,7 @@ __all__ = [
     'read',
     'write_docking',
     'write_docking_result',
+    'write_docking_study',
     'write_pose_interactions',
     'write_site_interface',
 ]
@@ -89,7 +92,11 @@ class Study:
         self._stored = h5py.File(path, 'r')
         try:
             self._format_version, self._manifest = read_manifest(self._stored)
-            check_bindings(self.profile, self._manifest['bindings'])
+            self._entries = {}
+            if self.profile == DOCKING_STUDY:
+                self._entries = docking_study_entries(self._manifest)
+            else:
+                check_bindings(self.profile, self._manifest['bindings'])
         except BaseException:
             self.close()
             raise
@@ -119,7 +126,38 @@ class Study:
         """Detached inventory and declarations. No payload data are read."""
         return json_copy(self._manifest, 'manifest')
 
-    def _entry(self, role):
+    @property
+    def entry_names(self):
+        """Named docking entries in stored order, or an empty tuple."""
+        return tuple(self._entries)
+
+    def _snapshot(self, entry):
+        if entry is None:
+            _require(
+                self.profile != DOCKING_STUDY,
+                'entry',
+                'Select a docking entry by name from study.entry_names.',
+            )
+            return self._manifest
+        _require(
+            isinstance(entry, str) and entry in self._entries,
+            'entry',
+            f'Docking entry {entry!r} is unavailable in this study.',
+        )
+        return self._entries[entry]
+
+    def _asset_role(self, role, entry):
+        if entry is None:
+            return role
+        roles = self._snapshot(entry)['assets']
+        _require(
+            role in roles,
+            'role',
+            f'Asset {role!r} is unavailable in entry {entry!r}.',
+        )
+        return roles[role]
+
+    def _asset(self, role):
         _require(bool(self._stored), 'path', 'The study is closed.')
         assets = self._manifest['assets']
         _require(
@@ -130,20 +168,20 @@ class Study:
         return assets[role]
 
     def _blocks(self, role):
-        entry = self._entry(role)
-        yield from verified_blocks(self._stored['assets'][role], entry, role)
+        asset = self._asset(role)
+        yield from verified_blocks(self._stored['assets'][role], asset, role)
 
     def _record(self, role):
-        entry = self._entry(role)
+        asset = self._asset(role)
         _require(
-            entry['bytes'] <= _MAX_RECORD_BYTES,
+            asset['bytes'] <= _MAX_RECORD_BYTES,
             'role',
             'This profile admits JSON records up to 64 MiB.',
         )
         record = decode_json(b''.join(self._blocks(role)), role)
         _require(
             isinstance(record, dict)
-            and schema_version(record) == entry['schema_version'],
+            and schema_version(record) == asset['schema_version'],
             'role',
             f'The native version for {role!r} differs from its inventory.',
         )
@@ -151,31 +189,39 @@ class Study:
 
     @signal(tags=['api', 'h5bdm', 'extract'])
     @arg_digest(config=_CONFIG)
-    def extract_asset(self, role, destination):
-        """Verify and recover one original payload to a new path."""
-        self._entry(role)
+    def extract_asset(self, role, destination, *, entry=None):
+        """Verify and recover original bytes by study or entry asset role."""
+        role = self._asset_role(role, entry)
+        self._asset(role)
         with publication(destination) as staged, staged.open('xb') as target:
             for block in self._blocks(role):
                 target.write(block)
         return Path(destination)
 
     @signal(tags=['api', 'h5bdm', 'docking'])
-    def read_docking_result(self):
-        """Return the original native result as a detached DockingResult."""
-        _require(self.profile in DOCKING_PROFILES, 'profile', 'Open a docking study.')
-        return DockingResult.from_dict(self._record('docking_result'))
+    @arg_digest(config=_CONFIG)
+    def read_docking_result(self, *, entry=None):
+        """Return the detached result for a standalone snapshot or named entry."""
+        snapshot = self._snapshot(entry)
+        _require(
+            snapshot['profile'] in DOCKING_PROFILES, 'profile', 'Open a docking study.'
+        )
+        return DockingResult.from_dict(
+            self._record(self._asset_role('docking_result', entry))
+        )
 
     @signal(tags=['api', 'h5bdm', 'molecular_system'])
     @arg_digest(config=_CONFIG)
-    def read_molecular_system(self, role=None):
+    def read_molecular_system(self, role=None, *, entry=None):
         """Read an embedded H5MSM 1.0, defaulting to the primary molecular role."""
         import molsysmt as msm
 
         if role is None:
-            role = MOLECULAR_ROLE[self.profile]
-        entry = self._entry(role)
+            role = MOLECULAR_ROLE[self._snapshot(entry)['profile']]
+        role = self._asset_role(role, entry)
+        asset = self._asset(role)
         _require(
-            entry['kind'] == 'h5msm' and entry['schema_version'] == '1.0',
+            asset['kind'] == 'h5msm' and asset['schema_version'] == '1.0',
             'role',
             'Select an embedded H5MSM 1.0 asset.',
         )
@@ -189,16 +235,16 @@ class Study:
 
     @signal(tags=['api', 'h5bdm', 'pose_binding'])
     @arg_digest(config=_CONFIG)
-    def verify_pose_binding(self, pose_index):
+    def verify_pose_binding(self, pose_index, *, entry=None):
         """Check the mapped ligand on an original zero-based pose position."""
-        return self.verify_pose_bindings([pose_index])[0]
+        return self.verify_pose_bindings([pose_index], entry=entry)[0]
 
     @signal(tags=['api', 'h5bdm', 'pose_bindings'])
     @arg_digest(config=_CONFIG)
-    def verify_pose_bindings(self, pose_indices=None):
+    def verify_pose_bindings(self, pose_indices=None, *, entry=None):
         """Check all saved bindings or an ordered selection with one carrier read."""
-        result = self.read_docking_result()
-        bindings = self._manifest['bindings']
+        result = self.read_docking_result(entry=entry)
+        bindings = self._snapshot(entry)['bindings']
         verify_docking_result(result, bindings)
         rows = bindings['poses']
         if pose_indices is not None:
@@ -217,7 +263,7 @@ class Study:
                     f'Pose position {index} has no saved structure binding.',
                 )
                 rows.append(by_position[index])
-        system = self.read_molecular_system()
+        system = self.read_molecular_system(entry=entry)
         return [verify_pose(result, system, json_copy(row, 'pose')) for row in rows]
 
     @signal(tags=['api', 'h5bdm', 'site_interface'])
@@ -313,7 +359,7 @@ def _pack(staged, profile, sources, bindings, expected_sha256):
 
 @dep_digest('h5py')
 def _write(path, profile, required, bindings, assets, expected_sha256):
-    if profile != DOCKING_PARTIAL:
+    if profile in (DOCKING, SITE_INTERFACE):
         check_bindings(profile, bindings)
     sources = {
         role: Asset(
@@ -343,10 +389,13 @@ def _write(path, profile, required, bindings, assets, expected_sha256):
     with publication(path) as staged:
         _pack(staged, profile, sources, bindings, expected)
         with read(staged) as study:
-            if profile in DOCKING_PROFILES:
-                study.verify_pose_bindings()
-            else:
+            if profile == SITE_INTERFACE:
                 study.verify_site_context(experimental=True)
+            elif profile == DOCKING_STUDY:
+                for entry in study.entry_names:
+                    study.verify_pose_bindings(entry=entry)
+            else:
+                study.verify_pose_bindings()
             for role in sources.keys() - required.keys():
                 for _ in study._blocks(role):
                     pass
@@ -473,6 +522,74 @@ def write_pose_interactions(path, pose_interactions: PoseInteractions) -> Path:
         association['pose_atom_indices'],
         association=association,
     )
+
+
+@signal(tags=['api', 'h5bdm', 'write_docking_study'])
+@arg_digest(config=_CONFIG)
+def write_docking_study(path, *, snapshots, assets=None, expected_sha256=None) -> Path:
+    """Pack named docking snapshots with independent results and carriers.
+
+    Pass a mapping of entry names to standalone H5BDM docking paths in the
+    desired order. Optional study-level assets can preserve the original
+    outcome ledger and other audit bytes.
+    """
+    _require(
+        bool(snapshots)
+        and all(
+            _text(name) and isinstance(source, (str, Path)) and str(source)
+            for name, source in snapshots.items()
+        ),
+        'snapshots',
+        'Map at least one nonempty entry name to a docking snapshot path.',
+    )
+    target = require_new_destination(path)
+    sources = dict(assets or {})
+    expected = dict(expected_sha256 or {})
+    _require(
+        expected.keys() <= sources.keys(),
+        'expected_sha256',
+        'Use study-level asset roles for the supplied digests.',
+    )
+    entries = []
+    with TemporaryDirectory(
+        prefix='.bindingmt-h5bdm-source-', dir=target.parent
+    ) as directory:
+        for index, (name, source) in enumerate(snapshots.items()):
+            with read(source) as snapshot:
+                _require(
+                    snapshot.profile in DOCKING_PROFILES,
+                    'snapshots',
+                    f'Supply a standalone docking snapshot for {name!r}.',
+                )
+                manifest = snapshot.manifest
+                roles = {}
+                for role, declaration in manifest['assets'].items():
+                    stored_role = f'entry_{index}_{role}'
+                    _require(
+                        stored_role not in sources,
+                        'assets',
+                        f'The asset role {stored_role!r} is already in use.',
+                    )
+                    payload = snapshot.extract_asset(
+                        role, Path(directory) / stored_role
+                    )
+                    roles[role] = stored_role
+                    sources[stored_role] = Asset(
+                        payload, declaration['kind'], declaration['schema_version']
+                    )
+                    expected[stored_role] = declaration['sha256']
+                entries.append(
+                    {
+                        'name': name,
+                        'profile': manifest['profile'],
+                        'producer': manifest['producer'],
+                        'assets': roles,
+                        'bindings': manifest['bindings'],
+                    }
+                )
+        return _write(
+            target, DOCKING_STUDY, {}, {'entries': entries}, sources, expected
+        )
 
 
 @signal(tags=['api', 'h5bdm', 'write_site_interface'])
