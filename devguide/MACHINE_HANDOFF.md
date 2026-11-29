@@ -28,10 +28,12 @@ All 55 previously failed items passed, as did all H5BDM checks. The run
 verified exact editable metadata and fixed provider inputs. The
 [installed successor](h5bdm_implementation_plan.md#installed-successor-wheel-and-5x72-chromium-readback)
 passed four tests and rendered the five verified 5X72 frames in Chromium.
-Ixtlilton released the turn. Reuse the wheel and receipt in
-`.molsyssuite/bindingmt-9442a721-wheel.Xidqln/` when joining the
-[3PTB workflow](validation/installed_3ptb_preparation.md) to pose inspection
-and portable study saving and reopening.
+Ixtlilton released the turn. The [3PTB walkthrough](../examples/docking_3ptb/README.md)
+used that wheel to dock from H5MSM, view five poses and reopen only the saved
+H5BDM in a fresh process. The [executed receipt](h5bdm_implementation_plan.md#3ptb-from-h5msm-to-a-portable-docking-study)
+identifies the artifacts in `.molsyssuite/bindingmt-3ptb.xdgXOO/`.
+Resume the independent 7U2Z pilot by recovering its prepared inputs and
+verifying their recorded hashes before reserving a search.
 
 The original scientific panel stays paused at its recorded template assessment.
 

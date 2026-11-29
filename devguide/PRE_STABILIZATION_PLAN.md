@@ -45,8 +45,9 @@ at `9442a721` passed the complete 4,254-item run with exact editable metadata
 and fixed providers. The 55 earlier failures passed along with all H5BDM
 tests. The [installed successor](h5bdm_implementation_plan.md#installed-successor-wheel-and-5x72-chromium-readback)
 preserved the named 5X72 study and rendered all five selected frames using
-the private wheel. Use the resulting installation and explicit ligand
-representation as the baseline for the end-to-end 3PTB example.
+the private wheel. The [3PTB receiving](h5bdm_implementation_plan.md#3ptb-from-h5msm-to-a-portable-docking-study)
+used the same wheel for one H5MSM-to-H5BDM docking walkthrough. The fresh
+reader verified all five stored poses and their frame and atom bindings.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,

@@ -8,6 +8,9 @@ go to [Export a binding request](#export-a-binding-request).
 
 ## Dock from MolSys or H5MSM
 
+For an end-to-end run with a declared molecular system, follow the
+[3PTB redocking and H5BDM walkthrough](examples/docking_3ptb/README.md).
+
 Start with a rigid receptor and a small-molecule ligand, each in a single
 structure with a chosen chemical state and explicit hydrogens. Use two H5MSM
 files or the equivalent `molsysmt.MolSys` objects already in memory. For PDB

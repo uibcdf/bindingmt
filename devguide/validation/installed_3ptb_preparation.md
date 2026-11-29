@@ -35,6 +35,12 @@ restored nor interpreted. Reading a scientific decision record with standard
 JSON/gzip is distinct from parsing a molecular format: MolSysMT handles the
 compressed molecular source, conversion and every molecular operation.
 
+The maintained notebook accepts the archived
+`dockingmt.3ptb_molecular_admission@1` identifier and the current
+`bindingmt.3ptb_molecular_admission@1` identifier after verifying the caller's
+file hashes. Continue to the [3PTB H5MSM walkthrough](../../examples/docking_3ptb/README.md)
+to export the two hydrogenated systems and use them as docking inputs.
+
 The installation qualified here is a private archive. Public dependency minima,
 installation coordinates, platform/minor admission and publication remain
 #30/#47; this guide supplies no public installation command or release claim.

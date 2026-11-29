@@ -997,6 +997,62 @@ was released at 12:27 CST. The wheel, readback, five captures, attempts and
 private installed composition and the Chromium HTML path. Public Conda and
 interactive host qualification retain their own evidence.
 
-Next, join the existing 3PTB preparation and docking example to pose
-navigation and H5BDM save and reopen in a new session. Show an explicit
-ligand representation for the inspected poses.
+#### 3PTB from H5MSM to a portable docking study
+
+The [3PTB walkthrough](../examples/docking_3ptb/README.md) links the existing
+admission notebook to a single declared-site rigid redocking, pose
+navigation, H5BDM writing and an independent installed reader.
+[BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2) tracks the
+associated source and workflow.
+
+On 2026-11-29, the current notebook initially stopped on the archived
+`dockingmt.3ptb_molecular_admission@1` declaration. The maintained reader
+now accepts that identifier and the current one. All nine cells then
+passed with the original, unchanged source and declaration hashes. The
+fresh run used notebook SHA-256
+`e0987b69eca5298ec540c1ef8365f9525b89295f6a837dca36ec086ed739d5da`.
+The H5MSM 1.0 exports reopened with one chemical state each and carried
+3,220 receptor and 18 benzamidinium atoms, including the explicitly placed
+hydrogens. Their SHA-256 values are
+`764eee94a68ceabb01200f86004b930141c9455405df57e12315e1217c19021e`
+and `d5e7d87729df6495766f577926ad64bfbd03fceb00e7a800314b91a31b9e07b6`
+respectively.
+
+The executed walkthrough used the verified private `9442a721` wheel
+and fixed providers above with Python 3.14.10 and routine Pint nm/ps.
+Vina 1.2.7 used the pinned extension with SHA-256
+`d911feae47031bb4ea148ea6bdc74f24117449af25db49f4c8768e7b79673143`.
+Both submitted PDBQT byte strings matched the current admission exports
+and remained captured in the result. The 20 Å box was centered at
+`[-1.759111, 14.461, 16.915778] Å` in the recorded backend call. One
+completed search returned five poses. The first original Vina score was
+−6.422 kcal/mol and the result audit was consistent.
+
+The saved `3ptb-study.h5bdm` has SHA-256
+`952a0f6b8a01c871a14014a4dd03fb1886340e2224f013547341beb3cde39285`.
+A fresh process with only that file in an external working directory
+recovered the exact original result JSON, five pose ranks and five
+structure bindings. MolSysViewer selected all five frames in reverse
+order. The coordinates of the 13 mapped ligand atoms matched each
+original pose exactly in their selected frame. Reopening used zero
+Vina calls. MolSysMT reported dropping the source-axis charge and typing
+assignment attributes during display assembly. The retained inputs and
+submitted records carry their original preparation evidence.
+
+Exports from the reopened Viewer displayed the first and fifth poses
+with their mapped ligand shown in ball-and-stick. Chromium
+158.0.8127.36 reported frames 0 and 4 and produced distinct 640 × 480
+canvas captures. The render receipt and the two PNGs accompany the
+reader evidence.
+
+The writer's first local cell reached its 120 s limit without a saved
+result. The separate preflight found matching prepared inputs and took
+114.5 s while the low-priority process averaged 9% of one CPU. On a
+less busy logical CPU the complete writer took 19.5 s and peaked at
+574 MiB sampled RSS. The fresh reader took 8.8 s. The cells ran
+serially with one native worker and a monitored 13 GiB available-memory
+reserve. The two H5MSM inputs, exact result JSON, archive, attempts and
+readback receipt are under `.molsyssuite/bindingmt-3ptb.xdgXOO/`. This
+scope covers the single installed dry redocking and portable study path.
+The registered benchmark, general chemistry and public delivery retain
+their own evidence.

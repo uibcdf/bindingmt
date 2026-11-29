@@ -42,8 +42,11 @@ and 82 provider-specific skips. It recovered all 55 previously failed items
 and passed the H5BDM checks. The
 [private successor wheel](h5bdm_implementation_plan.md#installed-successor-wheel-and-5x72-chromium-readback)
 passed four installed controls, 5X72 readback and five pose renders in
-Chromium. The next product checkpoint is a 3PTB example from H5MSM input
-through docking, pose inspection, and H5BDM save and reopen.
+Chromium. The [3PTB walkthrough](../examples/docking_3ptb/README.md) joins
+H5MSM input, one installed docking, pose inspection, and H5BDM save and
+reopen. The [executed receiving](h5bdm_implementation_plan.md#3ptb-from-h5msm-to-a-portable-docking-study)
+verified five poses. For the next scientific case, recover and verify the
+prepared inputs for the [7U2Z control](pending_proposals/qualify_openplbind_references.md).
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and
