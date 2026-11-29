@@ -1,7 +1,39 @@
 # New-machine development handoff
 
-Continue development on `main` from the
-[`0.2.0` source checkpoint](releases/0.2.0_candidate.md).
+## Current checkpoint — 2026-11-28
+
+Resume on `main` in `MolI_dev@3.14` with private Forgejo as `origin`.
+The [workspace continuity record](checkpoints/2026-11-19_forgejo_continuity.md)
+explains the editable installs, local custody and Forgejo-only route.
+
+H5BDM 0.1 has an explicit reader and writer default. The reader reports
+the stored container version and distinguishes malformed headers,
+unsupported revisions and unsupported profiles. The three existing
+profiles keep their embedded H5MSM and record associations. The [format
+contract and local evidence](h5bdm_implementation_plan.md#current-h5bdm-support)
+record 51 passing tests with Pint nm/ps and successful readback of three
+pre-existing 0.1 archives, including their verified associations and hashes.
+The [user quickstart](../QUICKSTART.md#save-and-open-an-h5bdm-study) shows
+how to open the result and the molecular system from a single file.
+
+For the next H5BDM increment, start with a small saved case whose poses
+belong to independently mapped molecular systems. Record the source
+systems, ordered atom maps, structure and state positions, and original
+scores and ranks. Check whether the case needs an archive relation beyond
+the existing shared atom axis. A successor schema should follow a concrete
+storage requirement. At that point, qualify conversion to a new path and
+readback before announcing deprecation. Keep the original file intact and
+copy its embedded assets byte for byte during a container-only migration.
+
+The source check is local. The full suite, installed qualification for the
+current development head and remote validation remain deferred to their
+checkpoints. The original scientific panel stays paused at its recorded
+template assessment.
+
+## Other active and historical workstreams
+
+The [`0.2.0` source checkpoint](releases/0.2.0_candidate.md) records the
+initial BindingSite and BindingInterface closeout.
 PeptideMT published the two outstanding acceptances in
 [BindingSite #43](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11738)
 and [BindingInterface #44](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11740).
@@ -22,19 +54,6 @@ the earlier occupancy loss. The
 The [native docking quickstart receipt](PUBLIC_API.md#native-docking-quickstart-receiving)
 identifies the exercised guide, exact provider composition and retained JSON
 and H5MSM outputs. Reuse the saved result for persistence checks.
-
-The [H5BDM 0.1 format and evidence](h5bdm_implementation_plan.md#implemented-and-received)
-record the docking and site/interface profiles, original custody and the
-relocated reader checks. Run `tests/test_h5bdm.py` with Pytest Receptor to
-replay the finite profiles and refusal controls. The
-[saved E4 case](h5bdm_implementation_plan.md#partial-pose-coverage) anchors
-partial docking coverage using five original poses and one mapped structure.
-The [public pose association writer](h5bdm_implementation_plan.md#authoring-from-a-pose-association)
-has [local receiving for the relocated E4 case](h5bdm_implementation_plan.md#public-writer-receiving).
-The [multi-structure writer receipt](h5bdm_implementation_plan.md#relocated-multi-structure-readback)
-records the saved two-pose result, the reversed complex and the wheel
-selection. Use an independently mapped carrier case to assess a subsequent
-extension.
 
 [OpenPLBind v2 receiving](pending_proposals/qualify_openplbind_references.md)
 records exact catalog and coordinate hashes, three selected ligand instances

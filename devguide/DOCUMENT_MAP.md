@@ -1,5 +1,8 @@
 # Document Map
 
+Begin with the [current handoff](MACHINE_HANDOFF.md#current-checkpoint--2026-11-28)
+for delivered work, local evidence and the next H5BDM case.
+
 The [GitHub recovery continuations](checkpoints/2026-11-23_github_recovery_followups.md)
 link the extended private archive and current owner issues. The
 [interim plan](github_partial_recovery_plan.md) covers reconciliation through
@@ -24,17 +27,16 @@ its owner's disposition are available.
 The maintainer has authorized and completed removal of `~/repos@uibcdf/bindingmt`.
 The [retirement checkpoint](checkpoints/2026-11-20_retired_checkout.md) supersedes
 earlier retain-old-source directions. Required data and referenced Git history
-remain here; `MolI_dev@3.14` continues to work. Development remains paused and
-GitHub remains prohibited. Historical receipts keep their original paths.
+remain here; `MolI_dev@3.14` continues to work. GitHub remains prohibited.
+Historical receipts keep their original paths.
 
 ## Historical maintainer pause — 2026-11-20
 
-**Development is paused.** Begin with the [current pause checkpoint](checkpoints/2026-11-20_pause.md)
-and its four-point closeout ledger. The Forgejo recovery and current
+The [pause checkpoint](checkpoints/2026-11-20_pause.md) records that pause and
+its four-point closeout ledger. The Forgejo recovery and current
 `MolI_dev@3.14` environment are retained; the reviewed old-cache cleanup is
-complete. Resume only on explicit maintainer instruction. GitHub remains
-prohibited, and pending Site/Interface scientific receiving is not a completed
-plan. Versioned work is synchronized to private Forgejo at closeout; raw
+complete. The maintainer subsequently resumed work in private Forgejo.
+Versioned work is synchronized to private Forgejo at closeout. Raw
 auxiliaries and the locally excluded human migration payload remain outside Git.
 The older dated next actions below are historical.
 
@@ -69,7 +71,7 @@ making a bounded contribution.
 
 | Document | Primary question |
 | --- | --- |
-| [H5BDM implementation plan](h5bdm_implementation_plan.md) | What is the first supported workflow and how will the file, mappings and native readers be qualified? |
+| [H5BDM implementation plan](h5bdm_implementation_plan.md) | Which workflows and file revisions are supported, what has been verified and when do migration and deprecation begin? |
 | [H5BDM storage direction](ARCHITECTURE.md#h5bdm-storage-direction) | How can BindingMT results and native H5MSM systems travel together, and what did the two relocated probes establish? |
 | [Binding data in MolSys and H5MSM](ARCHITECTURE.md#study-of-binding-data-in-molsys-and-h5msm) | What already travels with the molecular system, and what would an H5MSM extension entail? |
 | [checkpoints/2026-11-23_footprint_site.md](checkpoints/2026-11-23_footprint_site.md) | Which footprint-to-Site checks passed in the current workspace, and which owner inputs remain? |

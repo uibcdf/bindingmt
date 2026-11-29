@@ -1,6 +1,15 @@
 # BindingMT Development Guide
 
-## Next source milestone — 2026-11-24
+## Start here — 2026-11-28
+
+The [current handoff](MACHINE_HANDOFF.md#current-checkpoint--2026-11-28)
+records the H5BDM 0.1 format-version work, its local validation and the next
+storage case to assess. Use the [roadmap](ROADMAP.md) for priorities and the
+[document map](DOCUMENT_MAP.md#start-and-resume-development) to find the
+owning contracts and evidence. Development uses `MolI_dev@3.14` and private
+Forgejo.
+
+## Source milestone — 2026-11-24
 
 The [0.2.0 milestone record](releases/0.2.0_candidate.md) links the agreed
 BindingSite and BindingInterface closeout obligations, the preliminary native
@@ -29,17 +38,16 @@ the related owner requests.
 The maintainer has authorized and completed removal of `~/repos@uibcdf/bindingmt`.
 The [retirement checkpoint](checkpoints/2026-11-20_retired_checkout.md) supersedes
 earlier retain-old-source directions. Required data and referenced Git history
-remain here; `MolI_dev@3.14` continues to work. Development remains paused and
-GitHub remains prohibited. Historical receipts keep their original paths.
+remain here; `MolI_dev@3.14` continues to work. GitHub remains prohibited.
+Historical receipts keep their original paths.
 
 ## Historical maintainer pause — 2026-11-20
 
-**Development is paused.** Begin with the [current pause checkpoint](checkpoints/2026-11-20_pause.md)
-and its four-point closeout ledger. The Forgejo recovery and current
+The [pause checkpoint](checkpoints/2026-11-20_pause.md) records that pause and
+its four-point closeout ledger. The Forgejo recovery and current
 `MolI_dev@3.14` environment are retained; the reviewed old-cache cleanup is
-complete. Resume only on explicit maintainer instruction. GitHub remains
-prohibited, and pending Site/Interface scientific receiving is not a completed
-plan. Versioned work is synchronized to private Forgejo at closeout; raw
+complete. The maintainer subsequently resumed work in private Forgejo.
+Versioned work is synchronized to private Forgejo at closeout. Raw
 auxiliaries and the locally excluded human migration payload remain outside Git.
 The older dated next actions below are historical.
 

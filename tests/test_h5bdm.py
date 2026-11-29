@@ -103,7 +103,10 @@ def test_write_docking_result_uses_explicit_structure_positions(
     assert archive == tmp_path / 'mapped.h5bdm'
     assert result.to_dict() == original
     assert list(msm.get(system, structure_id=True)) == original_structures
+    with h5py.File(archive, 'r') as stored:
+        assert stored.attrs['version'] == '0.1'
     with bmt.h5bdm.read(archive) as study:
+        assert study.format_version == '0.1'
         expected_profile = 'docking' if len(covered) == 2 else 'docking_partial'
         assert study.profile == expected_profile
         assert study.read_docking_result().to_dict() == original
@@ -644,14 +647,54 @@ def test_writer_refuses_a_source_changed_during_copy(inputs, tmp_path, monkeypat
 
 
 @pytest.mark.parametrize(
-    'change', ['revision', 'duplicate', 'required', 'soft', 'external', 'vds', 'raw']
+    ('attributes', 'diagnostic'),
+    [
+        ({'type': 'h5msm', 'version': '1.0'}, "Expected H5BDM file type 'h5bdm'."),
+        ({'type': 'h5bdm'}, 'Malformed H5BDM version.'),
+        ({'type': 'h5bdm', 'version': 1}, 'Malformed H5BDM version.'),
+        ({'type': 'h5bdm', 'version': '0.1.0'}, 'Malformed H5BDM version.'),
+        (
+            {'type': 'h5bdm', 'version': '9.0'},
+            "Unsupported H5BDM version '9.0'. Supported versions: 0.1.",
+        ),
+    ],
+)
+def test_open_diagnoses_header_before_reading_manifest(
+    tmp_path, attributes, diagnostic
+):
+    archive = tmp_path / 'header-only.h5bdm'
+    with h5py.File(archive, 'x') as stored:
+        for key, value in attributes.items():
+            stored.attrs[key] = value
+    with pytest.raises(ArgumentError) as caught:
+        bmt.h5bdm.read(archive)
+    assert diagnostic in str(caught.value)
+
+
+def test_open_diagnoses_unsupported_profile(tmp_path):
+    archive = tmp_path / 'profile.h5bdm'
+    manifest = {'profile': 'future', 'producer': 'test', 'assets': {}, 'bindings': {}}
+    with h5py.File(archive, 'x') as stored:
+        stored.attrs['type'] = 'h5bdm'
+        stored.attrs['version'] = '0.1'
+        stored.create_dataset(
+            'manifest', data=np.frombuffer(json.dumps(manifest).encode(), dtype='uint8')
+        )
+    with pytest.raises(ArgumentError) as caught:
+        bmt.h5bdm.read(archive)
+    assert "Unsupported H5BDM profile 'future'." in str(caught.value)
+    assert 'Supported profiles: docking, docking_partial, site_interface.' in str(
+        caught.value
+    )
+
+
+@pytest.mark.parametrize(
+    'change', ['duplicate', 'required', 'soft', 'external', 'vds', 'raw']
 )
 def test_open_refuses_invalid_inventory(inputs, tmp_path, change):
     archive = write_docking(inputs, tmp_path / 'bad.h5bdm')
     with h5py.File(archive, 'r+') as stored:
-        if change == 'revision':
-            stored.attrs['version'] = '9.0'
-        elif change == 'duplicate':
+        if change == 'duplicate':
             manifest = stored['manifest'][:].tobytes()
             del stored['manifest']
             stored.create_dataset(

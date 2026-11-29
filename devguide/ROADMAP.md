@@ -29,6 +29,8 @@ The [in-memory writer](h5bdm_implementation_plan.md#authoring-from-a-mapped-mult
 saves a result and a multi-structure complex with explicitly mapped frames
 and a common ordered ligand axis. Its
 [two profiles passed relocated readback](h5bdm_implementation_plan.md#relocated-multi-structure-readback).
+The [format support table](h5bdm_implementation_plan.md#current-h5bdm-support)
+records 0.1 dispatch and the diagnostics for incompatible versions and profiles.
 Use a saved case with independent carriers to evaluate the next authoring boundary.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)

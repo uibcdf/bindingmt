@@ -31,6 +31,9 @@ The [in-memory result writer](h5bdm_implementation_plan.md#authoring-from-a-mapp
 accepts explicit pose-to-structure mappings on an existing complex.
 The [relocated check](h5bdm_implementation_plan.md#relocated-multi-structure-readback)
 verified complete and partial coverage on the two-pose case in both Pint policies.
+The [current format support table](h5bdm_implementation_plan.md#current-h5bdm-support)
+records the independent read revision and writer default. Migration requires a
+concrete successor schema and its own receiving checks.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,

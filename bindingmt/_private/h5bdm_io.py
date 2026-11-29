@@ -15,7 +15,7 @@ from bindingmt._private.interface_records import _require, _unique_object
 from bindingmt._private.serialization import json_copy
 from bindingmt._private.smonitor import ArgumentError
 
-VERSION = '0.1'
+DEFAULT_WRITE_VERSION = '0.1'
 BLOCK_SIZE = 1024 * 1024
 MAX_MANIFEST_BYTES = 4 * BLOCK_SIZE
 
@@ -109,25 +109,20 @@ def _byte_dataset(group, name):
     return dataset
 
 
-def read_manifest(stored):
+def _read_manifest_01(stored):
     import h5py
 
-    for key, expected in (('type', 'h5bdm'), ('version', VERSION)):
-        value = stored.attrs.get(key)
-        _require(
-            isinstance(value, str) and value == expected,
-            'path',
-            f'Expected H5BDM with {key} {expected!r}.',
-        )
     dataset = _byte_dataset(stored, 'manifest')
     _require(0 < dataset.size <= MAX_MANIFEST_BYTES, 'path', 'Invalid manifest size.')
     manifest = decode_json(dataset[:].tobytes(), 'manifest')
     fields(manifest, {'profile', 'producer', 'assets', 'bindings'}, 'manifest')
     profile = manifest['profile']
+    _require(_token(profile), 'manifest', 'Declare a valid H5BDM profile identifier.')
+    supported = ', '.join(KINDS)
     _require(
-        isinstance(profile, str) and profile in KINDS,
+        profile in KINDS,
         'manifest',
-        'Unsupported H5BDM profile.',
+        f'Unsupported H5BDM profile {profile!r}. Supported profiles: {supported}.',
     )
     _require(
         _text(manifest['producer']), 'manifest', 'Declare a BindingMT producer version.'
@@ -163,6 +158,34 @@ def read_manifest(stored):
                 f'Invalid required payload declaration for {role!r}.',
             )
     return manifest
+
+
+_MANIFEST_READERS = {'0.1': _read_manifest_01}
+
+
+def read_manifest(stored):
+    """Return the on-disk revision and the manifest admitted by its reader."""
+    file_type = stored.attrs.get('type')
+    _require(
+        isinstance(file_type, str) and file_type == 'h5bdm',
+        'path',
+        "Expected H5BDM file type 'h5bdm'.",
+    )
+    version = stored.attrs.get('version')
+    supported = ', '.join(_MANIFEST_READERS)
+    _require(
+        isinstance(version, str) and re.fullmatch(r'[0-9]+\.[0-9]+', version),
+        'path',
+        f'Malformed H5BDM version. Expected a major.minor string. '
+        f'Supported versions: {supported}.',
+    )
+    reader = _MANIFEST_READERS.get(version)
+    _require(
+        reader is not None,
+        'path',
+        f'Unsupported H5BDM version {version!r}. Supported versions: {supported}.',
+    )
+    return version, reader(stored)
 
 
 def check_h5msm(path):

@@ -226,25 +226,54 @@ message naming the expected H5BDM 0.1 version. The probe ran with the
 shared nm/ps policy and retired its output files. Its receipt and program
 are in `.molsyssuite/t1-installed-20261125/h5bdm-format-lifecycle-review/`.
 
-Adopt this lifecycle in H5BDM in the following order.
+#### Current H5BDM support
 
-1. Keep the container revision, content profile, native asset schemas and
-   producer version independent. Publish a small read/write table with an
-   explicit writer default. Experimental 0.1 currently has both read and
-   write support for the three implemented profiles. Admit new revisions
-   through their tested codecs. Reserve a new major for an incompatible
-   change in the stored contract, independent of BindingMT's package tag.
-2. Distinguish a malformed header, an unsupported revision and an
-   unsupported profile. Include the observed revision and the supported
-   choices in an actionable SMonitor diagnostic. A header inspection
-   operation can identify an unfamiliar version from its type and version
-   declarations without interpreting its manifest or payloads.
-3. When a successor format has a verified migration, an older revision can
-   remain readable with a named SMonitor warning. Document the migration
-   route and announce any removal against published reader releases. Keep
-   frozen original fixtures for every supported legacy route. A formal
-   notice period for removing a Python API is a separate policy decision.
-4. Once there is a concrete revision transition, provide an explicit
+| Container revision | Read | Write | Profiles |
+| --- | --- | --- | --- |
+| `0.1` (experimental) | Supported | Default | `docking`, `docking_partial`, `site_interface` |
+
+The root `version` is a `major.minor` string. The reader selects the
+manifest codec by that value and `Study.format_version` reports the value
+from the file. The writer has its own explicit default. The container
+revision, content profile, native asset schemas and producer version are
+independent. Admit new revisions through their tested codecs. Reserve a new
+major for an incompatible change in the stored contract, independently of
+BindingMT's package tag.
+
+The reader reports an invalid type or malformed revision before reading the
+manifest. An unfamiliar revision reports the observed and supported revisions.
+An unfamiliar profile in a supported manifest reports the observed and
+supported profiles before opening the asset inventory. These refusals use
+BindingMT's SMonitor-backed `ArgumentError`.
+
+The source check in `MolI_dev@3.14` (Python 3.14.10) passed 51 H5BDM tests
+with Pytest Receptor using Pint nm/ps, MolSysMT `be9aadc06` and PyUnitWizard
+`d9f7b23e`. Replay the same selection on one logical CPU at low priority
+with a monitored 13 GiB available-memory reserve. The test cell peaked at
+350 MiB sampled group RSS.
+
+```bash
+python -m pytest --receptor=llm tests/test_h5bdm.py -k 'not native_coordinate_precision_after_policy_change'
+```
+
+It covers the 0.1 writer header, readback, malformed revisions, unsupported
+revisions and profiles, and the existing checksum and extraction controls.
+The receipt is under `.molsyssuite/t1-installed-20261125/h5bdm-version-dispatch-tests/`.
+The same reader opened the two [existing relocated docking archives](#relocated-multi-structure-readback)
+and the previously saved site/interface archive with SHA-256
+`8203964c4ccfb8ddb63cc48c4e20ce1e746b74a146597adc4a0413a8dab654df`.
+All three retained their hashes and passed their profile association checks.
+Remote CI is deferred to the shared validation checkpoint.
+
+#### Deprecation and recovery at a revision transition
+
+1. Start deprecation once a successor format has a verified migration. Keep
+   the older revision readable during the announced period and issue a named
+   SMonitor warning with the migration route. Announce any removal against
+   published reader releases. Keep frozen original fixtures for every
+   supported legacy route. A formal notice period for removing a Python API
+   is a separate policy decision.
+2. Once there is a concrete revision transition, provide an explicit
    migration to a new destination with exclusive publication. Record the
    source digest, revision, profile and producer alongside the migration
    tool and destination revision. Reopen and validate the staged archive
@@ -259,9 +288,8 @@ BindingSite profile checks its source revision against the H5MSM digest.
 A replacement native payload needs a separately validated association and
 preserved historical references. The existing `extract_asset` operation
 already recovers verified bytes from an admitted envelope. Unsupported
-versions and checksum failures retain explicit refusal paths. The next
-implementation increment is explicit 0.1 dispatch and diagnostics. A
-migration implementation follows a genuine destination schema.
+versions and checksum failures retain explicit refusal paths. A migration
+implementation and deprecation schedule follow a genuine destination schema.
 
 ## File lifecycle and resource use
 

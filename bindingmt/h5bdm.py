@@ -10,6 +10,7 @@ from argdigest import arg_digest
 from depdigest import dep_digest
 
 from bindingmt._private.h5bdm_io import (
+    DEFAULT_WRITE_VERSION,
     DOCKING,
     DOCKING_PARTIAL,
     DOCKING_PROFILES,
@@ -17,7 +18,6 @@ from bindingmt._private.h5bdm_io import (
     MAX_MANIFEST_BYTES,
     MOLECULAR_ROLE,
     SITE_INTERFACE,
-    VERSION,
     _digest,
     _text,
     _token,
@@ -88,7 +88,7 @@ class Study:
 
         self._stored = h5py.File(path, 'r')
         try:
-            self._manifest = read_manifest(self._stored)
+            self._format_version, self._manifest = read_manifest(self._stored)
             check_bindings(self.profile, self._manifest['bindings'])
         except BaseException:
             self.close()
@@ -111,8 +111,8 @@ class Study:
 
     @property
     def format_version(self):
-        """Admitted H5BDM format revision."""
-        return VERSION
+        """H5BDM format revision recorded in the file."""
+        return self._format_version
 
     @property
     def manifest(self):
@@ -278,7 +278,7 @@ def _pack(staged, profile, sources, bindings, expected_sha256):
     }
     with h5py.File(staged, 'x') as stored:
         stored.attrs['type'] = 'h5bdm'
-        stored.attrs['version'] = VERSION
+        stored.attrs['version'] = DEFAULT_WRITE_VERSION
         group = stored.create_group('assets')
         for role, asset in sources.items():
             size, digest = copy_payload(group, role, asset.path)
