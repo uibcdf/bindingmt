@@ -1,6 +1,6 @@
 # New-machine development handoff
 
-## Current checkpoint — 2026-11-28
+## Current checkpoint — 2026-11-29
 
 Resume on `main` in `MolI_dev@3.14` with private Forgejo as `origin`.
 The [workspace continuity record](checkpoints/2026-11-19_forgejo_continuity.md)
@@ -20,15 +20,14 @@ shows the public route for saving and reading those entries.
 The [private wheel check](h5bdm_implementation_plan.md#installed-development-check)
 reopened that exact archive and passed the three targeted tests from the
 installed `3147eaac` artifact. The wheel and receipt are in
-`/tmp/bindingmt-h5bdm-installed.sWjPpf/`. The same SHA is pinned for the
-[completed source run](h5bdm_implementation_plan.md#manual-source-validation-result).
-All 55 H5BDM tests passed within the 4,254-item suite. The candidate failed
-the full suite with 39 failures and 16 setup errors and Ixtlilton released
-the turn. The [follow-up](h5bdm_implementation_plan.md#repairs-and-targeted-receiving)
-repairs multi-structure appends, historical registrations and BindingSite
-diagnostics. The targeted evidence covers 48 of the failed items and
-includes the staged document checks. Prepare exact editable metadata and
-fixed provider sources for the next candidate's complete Ixtlilton run.
+`/tmp/bindingmt-h5bdm-installed.sWjPpf/`. After the multi-structure,
+historical fixture and diagnostic repairs, the
+[successor source run](h5bdm_implementation_plan.md#successor-source-validation)
+at `9442a721` passed 4,172 items and skipped 82 provider-specific cases.
+All 55 previously failed items passed, as did all H5BDM checks. The run
+verified exact editable metadata and fixed provider inputs. Ixtlilton released
+the turn. Carry the source receipt and 5X72 archive into the installed-artifact
+checkpoint for the chosen candidate.
 
 The original scientific panel stays paused at its recorded template assessment.
 

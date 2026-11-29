@@ -891,9 +891,38 @@ bytes from the staged targets. Receipts are under
 `/tmp/bindingmt-receiving-repair.4mR6L1/`. The cells ran serially on one
 logical CPU at low priority with a monitored 13 GiB memory reserve.
 
-BindingMT owns the successor validation. Prepare its exact editable metadata
-in an isolated environment, pin provider inputs and reserve a new Ixtlilton
-window for one complete run. The prior full-suite failure and the scope of
-the installed H5BDM receipt are recorded at their tested SHA. Forgejo Actions
-and public platform checks remain deferred under the
-[interim validation policy](https://git.uibcdf.org/MolI/MolI/src/branch/main/devguide/policies/interim_linux_validation_and_conda.md).
+#### Successor source validation
+
+The complete Linux x86_64/Python 3.14.10 source suite passed at
+`9442a7218e0df7eb7e231c1867e440bb90aa209a`. JUnit and the finalized Pytest
+Receptor 1.2.2 artifact agree on **4,254 items**, with **4,172 passed**,
+82 skipped, zero failures and zero errors. The 55 items that failed or
+errored at `3147eaac` all passed. All 55 H5BDM tests and the dependency
+inventory check passed. The skips cover 71 cases requiring optional TopoMT
+support and 11 requiring the exact PharmacophoreMT #86 packet.
+
+The offline editable installation reported `0.2.0+37.g9442a721`. Its
+distribution metadata declared `h5py` and had SHA-256
+`32735e5f7fe6ae792ca961152b20d68307c5edef68013ca9adf62a17a0938d92`.
+The runner verified the metadata, editable source path and Pint nm/ps policy.
+It checked 6,910 files and links in the fixed provider and test dependency
+snapshots before and after pytest. The provider commits are MolSysMT
+`b8208fe8`, MolSysViewer `d9f5c1fe`, PyUnitWizard `e26492d6`, ArgDigest
+`81f1c55e`, DepDigest `5ef6b22c`, SMonitor `39b93d4d` and PharmacophoreMT
+`8a165bb9`. The snapshot manifest records the generated provider stamps,
+the native module digest and the published test dependencies carried into
+the local environment.
+
+Ixtlilton unit `bindingmt-9442a721-235622.service` ran from 23:58:09 on
+28 November to 00:16:58 on 29 November CST. It ran on one logical CPU with
+native thread limits set to one. The unit took 18 minutes and 49 seconds,
+peaked at 1.27 GiB without swap and kept at least 42.5 GiB of host RAM
+available. It exited 0 and its
+cgroup was removed. [Turn register](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
+· [BindingMT qualification #7](https://git.uibcdf.org/MolI/bindingmt/issues/7).
+
+The receipt `successor-validation.json`, provider manifest and raw artifacts
+are in `.molsyssuite/bindingmt-9442a721.CLH3Q2/`. Carry this source evidence
+and the relocated 5X72 archive into the installed-artifact checkpoint for
+the chosen candidate. Forgejo Actions and public platform checks remain
+deferred under the [interim validation policy](https://git.uibcdf.org/MolI/MolI/src/branch/main/devguide/policies/interim_linux_validation_and_conda.md).

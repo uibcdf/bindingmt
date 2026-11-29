@@ -40,12 +40,10 @@ outcomes in one 0.1 archive. The relocated reader verified five poses and
 the writer refused a crossed carrier. The
 [private wheel check](h5bdm_implementation_plan.md#installed-development-check)
 reopened the same archive and passed the three targeted tests.
-The [manual source result](h5bdm_implementation_plan.md#manual-source-validation-result)
-at that SHA passed all 55 H5BDM tests within the complete 4,254-item run.
-The candidate's full suite failed. The
-[targeted repairs and receiving](h5bdm_implementation_plan.md#repairs-and-targeted-receiving)
-cover 48 of the failed items and the three staged 3PTB documents. The successor
-needs its own source run with exact metadata and fixed providers.
+The [successor source result](h5bdm_implementation_plan.md#successor-source-validation)
+at `9442a721` passed the complete 4,254-item run with exact editable metadata
+and fixed providers. The 55 earlier failures passed along with all H5BDM
+tests. The next candidate check is installed-artifact qualification.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,
