@@ -802,5 +802,30 @@ peaked at 175 and 187 MiB sampled process RSS. Both used routine Pint nm/ps.
 The exact wheel and receipt are in `/tmp/bindingmt-h5bdm-installed.sWjPpf/`.
 
 BindingMT owns the next checkpoint. Carry this archive and its receipt into
-the next selected candidate validation. Full-suite, remote CI and public
-Conda receiving follow the gates for that candidate.
+the next selected candidate validation.
+
+#### Full source validation preflight
+
+The next manual development validation pins `3147eaac983a463cbeaa9a2789a8da1f540083b1`
+so the installed evidence applies to the exact candidate. An isolated
+checkout on `/fast_data` passed Ruff lint and format, report indexes, and
+the shared resource check for 77 runtime paths and 709 support files.
+The complete source suite collected **4,254 tests** with Python 3.14.10,
+published Pytest Receptor 1.2.2 and routine Pint nm/ps. This was collection
+only. The first collection hit 41 import errors because the development
+environment lacked Vina. The successful collection and a clean-directory
+child import used the verified Vina 1.2.7 and Boost 1.86 files recorded in
+the [OpenPLBind receiving receipt](validation/data/openplbind_7u2z_preparation_2026-11-26.json).
+The candidate interpreter also receives `unyt` 3.1.0 with SymPy and mpmath
+for the suite's existing backend controls. The overlays and interpreter
+are local to the candidate scratch directory.
+
+The current work area is `.molsyssuite/bindingmt-3147eaac.Qc4mpX/`. It retains
+the collection receipts, the dependency hashes, and `suite_guard.py` for
+the complete run. A short site user unit verified one-CPU affinity and the
+documented 4-CPU quota, 10/12 GiB memory limits and 128-task limit. The
+candidate suite waits for an operator-confirmed start and stop time in the
+[Ixtlilton turn register](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1).
+Run the full selection in that user unit and record its actual result under
+[BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7). Forgejo Actions
+remain deferred under the [interim validation policy](https://git.uibcdf.org/MolI/MolI/src/branch/main/devguide/policies/interim_linux_validation_and_conda.md).

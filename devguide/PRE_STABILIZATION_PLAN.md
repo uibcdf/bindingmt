@@ -40,7 +40,9 @@ outcomes in one 0.1 archive. The relocated reader verified five poses and
 the writer refused a crossed carrier. The
 [private wheel check](h5bdm_implementation_plan.md#installed-development-check)
 reopened the same archive and passed the three targeted tests.
-Exact final candidate qualification retains its own checkpoint.
+The [full source validation preflight](h5bdm_implementation_plan.md#full-source-validation-preflight)
+pins the same SHA and collects 4,254 tests. The complete run awaits the
+operator's Ixtlilton window.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,

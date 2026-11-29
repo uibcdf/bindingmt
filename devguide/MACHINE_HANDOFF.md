@@ -20,14 +20,16 @@ shows the public route for saving and reading those entries.
 The [private wheel check](h5bdm_implementation_plan.md#installed-development-check)
 reopened that exact archive and passed the three targeted tests from the
 installed `3147eaac` artifact. The wheel and receipt are in
-`/tmp/bindingmt-h5bdm-installed.sWjPpf/`. Carry this evidence into the next
-selected candidate validation. The
+`/tmp/bindingmt-h5bdm-installed.sWjPpf/`. The same SHA is pinned for the
+[full source validation](h5bdm_implementation_plan.md#full-source-validation-preflight).
+The isolated checkout collected 4,254 tests and the Ixtlilton user-unit
+limits were verified. Resume the complete run once the operator confirms
+its window in the [turn register](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1).
+The
 [format support table](h5bdm_implementation_plan.md#current-h5bdm-support)
 records the supported profiles and the standalone archive readbacks.
 
-The full suite, exact final candidate qualification and remote validation
-remain deferred to their checkpoints. The original scientific panel stays
-paused at its recorded template assessment.
+The original scientific panel stays paused at its recorded template assessment.
 
 ## Other active and historical workstreams
 
