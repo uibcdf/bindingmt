@@ -824,8 +824,40 @@ The current work area is `.molsyssuite/bindingmt-3147eaac.Qc4mpX/`. It retains
 the collection receipts, the dependency hashes, and `suite_guard.py` for
 the complete run. A short site user unit verified one-CPU affinity and the
 documented 4-CPU quota, 10/12 GiB memory limits and 128-task limit. The
-candidate suite waits for an operator-confirmed start and stop time in the
+confirmed window and its release are recorded in the
 [Ixtlilton turn register](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1).
-Run the full selection in that user unit and record its actual result under
-[BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7). Forgejo Actions
+
+#### Manual source validation result
+
+The complete source run on `3147eaac983a463cbeaa9a2789a8da1f540083b1`
+finished on 2026-11-28 under Python 3.14.10 and the routine Pint nm/ps baseline.
+The approved window was 23:12:08 to 23:42:08 CST. The unit
+`bindingmt-3147eaac-231208.service` finished at 23:30:59 after 17 minutes
+and 28 seconds, returned exit 1 and released the turn. Pytest Receptor and
+JUnit agree on **4,254 items** with **4,117 passed, 39 failed, 16 setup
+errors and 82 skipped**. All 55 H5BDM tests passed. The unit peaked at
+1.40 GiB with zero swap and 24 tasks. The host retained at least 43.2 GiB
+of available memory. [BindingMT qualification #7](https://git.uibcdf.org/MolI/bindingmt/issues/7).
+
+| Observed area | Count | Follow-up |
+| --- | ---: | --- |
+| Several structures in the Viewer adapter and test fixtures | 31 | The current MolSysMT `append_structures` returns a new object by default. The three BindingMT call sites discard the return. A control with explicit `in_place=True` reached two frames with identical coordinates to the returned object. |
+| Frozen 3PTB protocol and handoff documents | 18 | Recover the three exact originals from Git. Their bytes match the hashes in the registration and the harness. Keep their historical identities and stage them as immutable fixtures for both test routes. |
+| BindingSite version diagnostics | 4 | The invalid records raise the general format-version refusal. Reconcile the version wording expected by the tests with the reader's contract. |
+| Saved 5X72 contact schema | 1 | Compare the original `dockingmt.5x72_contact_audit@1` identifier with the archive's historical declaration. |
+| Distribution dependency inventory | 1 | The source launcher exposed metadata from an older editable BindingMT without `h5py`. The same control passed with the exact candidate wheel after an isolated install. Use fresh exact-candidate editable metadata for the next source run. |
+
+The 82 skips cover 71 optional TopoMT cases and 11 cases requiring the
+exact PharmacophoreMT #86 packet. MolSysMT `b8208fe8` and PyUnitWizard
+`e26492d6` supplied the molecular and quantity operations. The two preexisting
+MolSysViewer edits had matching file digests around the run. The ArgDigest
+change during the run was documentation-only. PharmacophoreMT's prepared
+screening implementation advanced from `8a165bb9` to `bc172570`. The result
+describes the observed development environment.
+
+The receipt `manual-validation.json` and the JUnit, Pytest Receptor, resource
+and targeted diagnostic records are retained in the preflight work area.
+BindingMT owns the follow-up. On the successor candidate, check the corrected
+call sites and historical fixture routes before a new operator-confirmed full
+run with fixed provider inputs. Forgejo Actions and public platform checks
 remain deferred under the [interim validation policy](https://git.uibcdf.org/MolI/MolI/src/branch/main/devguide/policies/interim_linux_validation_and_conda.md).

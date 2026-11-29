@@ -36,8 +36,10 @@ opens P59 and P69 from one `docking_study` file. The relocated read verified
 five original pose associations and the exact E2 outcome ledger. The same
 archive passed [installed readback](h5bdm_implementation_plan.md#installed-development-check)
 from the private `3147eaac` wheel, with three focused installed tests.
-The same SHA is pinned for [full source validation](h5bdm_implementation_plan.md#full-source-validation-preflight).
-The 4,254-test source selection is ready for an operator-confirmed Ixtlilton turn.
+The [complete source run](h5bdm_implementation_plan.md#manual-source-validation-result)
+at that SHA passed all 55 H5BDM tests. The full suite failed with 39 failures
+and 16 setup errors across 4,254 items. The next work is the affected
+multi-structure call sites, frozen references and version diagnostics.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and

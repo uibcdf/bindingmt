@@ -40,9 +40,11 @@ outcomes in one 0.1 archive. The relocated reader verified five poses and
 the writer refused a crossed carrier. The
 [private wheel check](h5bdm_implementation_plan.md#installed-development-check)
 reopened the same archive and passed the three targeted tests.
-The [full source validation preflight](h5bdm_implementation_plan.md#full-source-validation-preflight)
-pins the same SHA and collects 4,254 tests. The complete run awaits the
-operator's Ixtlilton window.
+The [manual source result](h5bdm_implementation_plan.md#manual-source-validation-result)
+at that SHA passed all 55 H5BDM tests within the complete 4,254-item run.
+The candidate's full suite failed. Resolve the logged multi-structure and
+historical fixture failures and the BindingSite diagnostics before the next
+candidate run.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,

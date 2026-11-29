@@ -21,13 +21,12 @@ The [private wheel check](h5bdm_implementation_plan.md#installed-development-che
 reopened that exact archive and passed the three targeted tests from the
 installed `3147eaac` artifact. The wheel and receipt are in
 `/tmp/bindingmt-h5bdm-installed.sWjPpf/`. The same SHA is pinned for the
-[full source validation](h5bdm_implementation_plan.md#full-source-validation-preflight).
-The isolated checkout collected 4,254 tests and the Ixtlilton user-unit
-limits were verified. Resume the complete run once the operator confirms
-its window in the [turn register](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1).
-The
-[format support table](h5bdm_implementation_plan.md#current-h5bdm-support)
-records the supported profiles and the standalone archive readbacks.
+[completed source run](h5bdm_implementation_plan.md#manual-source-validation-result).
+All 55 H5BDM tests passed within the 4,254-item suite. The candidate failed
+the full suite with 39 failures and 16 setup errors. Ixtlilton released the
+turn. Continue with the multi-structure call sites, historical fixtures and
+BindingSite diagnostics identified in the result. The exact wheel also passed
+the dependency inventory check after correcting the inherited metadata route.
 
 The original scientific panel stays paused at its recorded template assessment.
 
