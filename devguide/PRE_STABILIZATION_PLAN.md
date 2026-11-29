@@ -43,7 +43,10 @@ reopened the same archive and passed the three targeted tests.
 The [successor source result](h5bdm_implementation_plan.md#successor-source-validation)
 at `9442a721` passed the complete 4,254-item run with exact editable metadata
 and fixed providers. The 55 earlier failures passed along with all H5BDM
-tests. The next candidate check is installed-artifact qualification.
+tests. The [Viewer preflight](h5bdm_implementation_plan.md#5x72-viewer-preflight-for-the-successor-wheel)
+confirmed the five 5X72 pose selections from source. Install the private
+successor wheel and check the saved study and rendered frames on the next
+confirmed Ixtlilton turn.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,

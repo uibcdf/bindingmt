@@ -39,8 +39,11 @@ from the private `3147eaac` wheel, with three focused installed tests.
 The [successor source run](h5bdm_implementation_plan.md#successor-source-validation)
 at `9442a721` passed the complete Linux/Python 3.14 suite with 4,172 passes
 and 82 provider-specific skips. It recovered all 55 previously failed items
-and passed the H5BDM checks. Carry the exact source evidence into the
-installed-artifact checkpoint.
+and passed the H5BDM checks. The
+[5X72 Viewer preflight](h5bdm_implementation_plan.md#5x72-viewer-preflight-for-the-successor-wheel)
+matched all five selected frames to their original pose coordinates. Use
+the next confirmed Ixtlilton turn to qualify the successor wheel and
+render the selected frames from that installation.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and

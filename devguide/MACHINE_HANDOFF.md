@@ -25,9 +25,12 @@ historical fixture and diagnostic repairs, the
 [successor source run](h5bdm_implementation_plan.md#successor-source-validation)
 at `9442a721` passed 4,172 items and skipped 82 provider-specific cases.
 All 55 previously failed items passed, as did all H5BDM checks. The run
-verified exact editable metadata and fixed provider inputs. Ixtlilton released
-the turn. Carry the source receipt and 5X72 archive into the installed-artifact
-checkpoint for the chosen candidate.
+verified exact editable metadata and fixed provider inputs. The
+[5X72 Viewer preflight](h5bdm_implementation_plan.md#5x72-viewer-preflight-for-the-successor-wheel)
+matched five selected frames to the saved poses from that source environment.
+Resume the staged offline wheel and Viewer qualification when the
+[Ixtlilton operator](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
+confirms the turn and its end time.
 
 The original scientific panel stays paused at its recorded template assessment.
 

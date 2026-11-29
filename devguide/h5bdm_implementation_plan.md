@@ -926,3 +926,30 @@ are in `.molsyssuite/bindingmt-9442a721.CLH3Q2/`. Carry this source evidence
 and the relocated 5X72 archive into the installed-artifact checkpoint for
 the chosen candidate. Forgejo Actions and public platform checks remain
 deferred under the [interim validation policy](https://git.uibcdf.org/MolI/MolI/src/branch/main/devguide/policies/interim_linux_validation_and_conda.md).
+
+#### 5X72 Viewer preflight for the successor wheel
+
+On 2026-11-29 the fresh editable `9442a721` environment opened the
+digest-verified copy of `5x72-e2.h5bdm` using the successor provider pins.
+The check recovered the result and carrier for each named entry, picked the
+receptor and ordered ligand atoms from the verified bindings and opened the
+result with `bindingmt.view`. The BindingMT addon selected frames 2, 0, 1 for
+`p59-main` and 1, 0 for `p69-main`. For every selection the Viewer player's
+index matched the binding, and the loaded coordinates of all 25 ligand atoms
+matched both the saved frame and the original pose exactly in nanometers.
+
+The local preflight took 7.4 seconds on one logical CPU with one native
+worker at low priority. It peaked at 319 MiB sampled RSS and held the
+13 GiB available-memory reserve. The Python API receipt has SHA-256
+`155d956841eeaf729acbadf727fef8761ef423a5add975c033bdeb1deb1df7f9`.
+The archive copy, script, logs and draft wheel qualification are in
+`.molsyssuite/bindingmt-9442a721-wheel.Xidqln/`.
+
+Under [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7), build
+the offline private wheel after the next operator-confirmed
+[Ixtlilton turn](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
+opens. Use the same provider snapshots, verify the installed package bytes,
+repeat the named-study read and the focused tests outside the checkout, and
+render each selected frame with MolSysViewer. The wheel and rendered frames
+are pending that execution. Public package and interactive frontend
+qualification retain their own evidence.
