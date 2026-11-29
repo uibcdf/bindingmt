@@ -945,11 +945,58 @@ worker at low priority. It peaked at 319 MiB sampled RSS and held the
 The archive copy, script, logs and draft wheel qualification are in
 `.molsyssuite/bindingmt-9442a721-wheel.Xidqln/`.
 
-Under [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7), build
-the offline private wheel after the next operator-confirmed
-[Ixtlilton turn](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
-opens. Use the same provider snapshots, verify the installed package bytes,
-repeat the named-study read and the focused tests outside the checkout, and
-render each selected frame with MolSysViewer. The wheel and rendered frames
-are pending that execution. Public package and interactive frontend
-qualification retain their own evidence.
+The preflight was followed by the installed receiving below.
+
+#### Installed successor wheel and 5X72 Chromium readback
+
+On 2026-11-29, [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7)
+built `bindingmt-0.2.0+37.g9442a721-py3-none-any.whl` offline from
+`9442a7218e0df7eb7e231c1867e440bb90aa209a`. Its SHA-256 is
+`876db21e70d82e5cad7392bc48b225bd55b23fec44327fefb5ed798d08d23e71`.
+The private wheel installed into a fresh Linux x86_64/Python 3.14.10 venv
+with the seven fixed source providers above and explicit access to ordinary
+dependencies from `MolI_dev@3.14`. The checks verified all 97 runtime
+payloads, the wheel's installed archive identity, the `h5py` metadata
+requirement and the BindingMT MolSysViewer entry point. The 6,910 pinned
+inputs matched before and after the runs.
+
+The installed reader reopened the unchanged named 5X72 study, checked its
+native E2 outcome records and verified the five original poses, ranks,
+scores, mapped coordinates and chemical states. A temporary receiving
+directory outside the repository passed the same readback in 4.8 seconds
+and was removed after the check. All four focused installed
+tests passed under Pint nm/ps and Pytest Receptor 1.2.2. They cover the named
+archive, its cross-entry and shared-carrier refusal controls, and the
+multi-structure Viewer regression. The shared SDK verified and retired
+709 declared support files.
+
+The installed addon selected P59 frames 2, 0, 1 and P69 frames 1, 0. For each
+selection, the 25 ligand atom coordinates matched the pose and saved carrier
+exactly. Browser replay of the self-contained MolSysViewer exports reported
+the same active frames in local headless Chromium 158.0.8127.36. With the
+mapped ligand explicitly shown in ball-and-stick, all five WebGL canvas
+captures were nonblank and distinct within each entry. The Viewer receipt
+has SHA-256
+`25b7daf3f550a6d5cd6893751ef8885b3f371949c54f5abd8bf6a5bd00045d49`.
+
+The initial Qt offscreen image export could not create WebGL on this host.
+The first Chromium launch exceeded the POSIX socket path limit. A private
+short socket directory cleared startup. The default representation then
+produced identical image bytes for two P59 poses despite the correct
+frame indices. The final captures used the same wheel and the explicitly
+mapped ligand representation. Chromium reached the 128-task ceiling with a
+thread creation warning and completed every capture.
+
+The four serial units used one logical CPU, one native worker for the
+scientific code and low priority. They peaked at 873.5 MiB with zero unit
+swap and kept at least 43.9 GiB host RAM available. All units exited before
+the operator's deadline and the [Ixtlilton turn](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
+was released at 12:27 CST. The wheel, readback, five captures, attempts and
+`installed-qualification.json` are in
+`.molsyssuite/bindingmt-9442a721-wheel.Xidqln/`. This evidence covers the
+private installed composition and the Chromium HTML path. Public Conda and
+interactive host qualification retain their own evidence.
+
+Next, join the existing 3PTB preparation and docking example to pose
+navigation and H5BDM save and reopen in a new session. Show an explicit
+ligand representation for the inspected poses.

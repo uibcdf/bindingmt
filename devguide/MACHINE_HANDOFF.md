@@ -26,11 +26,12 @@ historical fixture and diagnostic repairs, the
 at `9442a721` passed 4,172 items and skipped 82 provider-specific cases.
 All 55 previously failed items passed, as did all H5BDM checks. The run
 verified exact editable metadata and fixed provider inputs. The
-[5X72 Viewer preflight](h5bdm_implementation_plan.md#5x72-viewer-preflight-for-the-successor-wheel)
-matched five selected frames to the saved poses from that source environment.
-Resume the staged offline wheel and Viewer qualification when the
-[Ixtlilton operator](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
-confirms the turn and its end time.
+[installed successor](h5bdm_implementation_plan.md#installed-successor-wheel-and-5x72-chromium-readback)
+passed four tests and rendered the five verified 5X72 frames in Chromium.
+Ixtlilton released the turn. Reuse the wheel and receipt in
+`.molsyssuite/bindingmt-9442a721-wheel.Xidqln/` when joining the
+[3PTB workflow](validation/installed_3ptb_preparation.md) to pose inspection
+and portable study saving and reopening.
 
 The original scientific panel stays paused at its recorded template assessment.
 
