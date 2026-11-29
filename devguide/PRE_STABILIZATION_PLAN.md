@@ -42,9 +42,10 @@ the writer refused a crossed carrier. The
 reopened the same archive and passed the three targeted tests.
 The [manual source result](h5bdm_implementation_plan.md#manual-source-validation-result)
 at that SHA passed all 55 H5BDM tests within the complete 4,254-item run.
-The candidate's full suite failed. Resolve the logged multi-structure and
-historical fixture failures and the BindingSite diagnostics before the next
-candidate run.
+The candidate's full suite failed. The
+[targeted repairs and receiving](h5bdm_implementation_plan.md#repairs-and-targeted-receiving)
+cover 48 of the failed items and the three staged 3PTB documents. The successor
+needs its own source run with exact metadata and fixed providers.
 
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,

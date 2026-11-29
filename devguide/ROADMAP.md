@@ -38,8 +38,10 @@ archive passed [installed readback](h5bdm_implementation_plan.md#installed-devel
 from the private `3147eaac` wheel, with three focused installed tests.
 The [complete source run](h5bdm_implementation_plan.md#manual-source-validation-result)
 at that SHA passed all 55 H5BDM tests. The full suite failed with 39 failures
-and 16 setup errors across 4,254 items. The next work is the affected
-multi-structure call sites, frozen references and version diagnostics.
+and 16 setup errors across 4,254 items. The
+[targeted repairs](h5bdm_implementation_plan.md#repairs-and-targeted-receiving)
+cover multi-structure appends, original registrations and version diagnostics.
+Prepare the successor candidate for its own complete check.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and

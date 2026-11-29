@@ -267,7 +267,8 @@ def validate(record):
                 record['format_version'] == '0.3' and view['kind'] in ('sphere', 'box')
             ),
             'format_version',
-            'Use the membership or geometry kind admitted by this version.',
+            'Use version 0.1 for residue annotation, 0.2, 0.4, 0.5 or 0.6 '
+            'for molecular membership, and 0.3 for sphere or box geometry.',
         )
         _require(
             view['key']

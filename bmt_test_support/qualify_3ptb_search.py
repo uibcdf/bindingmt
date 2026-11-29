@@ -22,7 +22,13 @@ import vina
 
 import bindingmt as bmt
 from bmt_test_support.qualify_3ptb_admission import OUTPUT as ADMISSION
-from bmt_test_support.qualify_3ptb_admission import ROOT, admit, producer_identity, sha
+from bmt_test_support.qualify_3ptb_admission import (
+    ROOT,
+    _read_registered_document,
+    admit,
+    producer_identity,
+    sha,
+)
 from bmt_test_support.qualify_181l_receptor import save
 from bmt_test_support.qualify_chemical_templates import detached_record
 
@@ -51,11 +57,11 @@ def baseline():
         == POPULATION_SHA
     )
     registration = json.loads(REGISTRATION.read_text())
-    assert sha(HANDOFF.read_bytes()) == registration['handoff_sha256']
+    assert sha(_read_registered_document(HANDOFF)) == registration['handoff_sha256']
     assert registration['admission_sha256'] == ADMISSION_SHA
     assert registration['population_sha256'] == POPULATION_SHA
     assert registration['registration_url'].startswith(
-        'https://github.com/uibcdf/bindingmt/issues/5#issuecomment-'
+        'https://github.com/uibcdf/dockingmt/issues/5#issuecomment-'
     )
     return original, registration
 

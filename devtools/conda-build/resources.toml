@@ -102,7 +102,7 @@ conda_dependencies = ["vina==1.2.7", "rdkit==2026.03.1", "openmm==8.6.1", "unyt=
 [installed_tests.support]
 schema = "molsyssuite.installed-test-support@1"
 namespace = "bmt_test_support"
-reason = "Unshipped qualification helpers and the frozen b74b4ad scientific fixture corpus; molecular operations stay provider-owned."
+reason = "Unshipped qualification helpers, the frozen b74b4ad scientific fixture corpus and the registered 3PTB documents. Suite providers own molecular operations."
 
 [[installed_tests.support.files]]
 source = "bmt_test_support/__init__.py"
@@ -157,12 +157,12 @@ sha256 = "b8d321ee98c9ab2124598cc2c804bb8ad15dcf6be290c6fc8d9e5319b6c05c43"
 [[installed_tests.support.files]]
 source = "bmt_test_support/qualify_3ptb_admission.py"
 target = "bmt_test_support/qualify_3ptb_admission.py"
-sha256 = "f961f3b714455d24749f447a80c40a0592f73bca65f9e768cbdcfb1aa0ef042b"
+sha256 = "4023c45e23ad63049c1e0838c05ea6b582f1f0a6be7bb199d6d70fdd737ae6d6"
 
 [[installed_tests.support.files]]
 source = "bmt_test_support/qualify_3ptb_search.py"
 target = "bmt_test_support/qualify_3ptb_search.py"
-sha256 = "aa98ddcae496fdf80e8fcf112733f81cc8cf92c459e1e29cbb9e25c38d72a893"
+sha256 = "8e92ed4a96c7ece127a84c64f57c406af61eeeed0e6ed23835afe5c411772516"
 
 [[installed_tests.support.files]]
 source = "bmt_test_support/qualify_5x72_contact.py"
@@ -315,14 +315,14 @@ target = "devguide/validation/3ptb_admission_2026-10-10.ipynb"
 sha256 = "186d33042158abea5c9bf1b4ca9bd1ec2880e0d08a1ab3ffc32eb883639a1cad"
 
 [[installed_tests.support.files]]
-source = "tests/data/installed_support/b74b4ad/3ptb_execution_handoff_2026-10-10.md.txt"
+source = "tests/data/installed_support/3ptb_2026-10-10/3ptb_execution_handoff_2026-10-10.md.txt"
 target = "devguide/validation/3ptb_execution_handoff_2026-10-10.md"
-sha256 = "a481cd4a807b042b5b08ca57869a47fdf752efb8d76ce6709dd4b2dabe0f40b1"
+sha256 = "92390e8e6a409767fcc7e8397967c896d82526bcd7e39aee16b5cfb3e030e323"
 
 [[installed_tests.support.files]]
-source = "tests/data/installed_support/b74b4ad/3ptb_prospective_protocol.md.txt"
+source = "tests/data/installed_support/3ptb_2026-10-10/3ptb_prospective_protocol.md.txt"
 target = "devguide/validation/3ptb_prospective_protocol.md"
-sha256 = "74329f06ed5ba55da0517215fb1f6e1c0340ff8454176716eab15c538b8f59d9"
+sha256 = "042fa8a871184ad30278565a8f517583b6079cd874d8d9b26e17159a8b4b49ad"
 
 [[installed_tests.support.files]]
 source = "tests/data/installed_support/b74b4ad/3ptb_scene.md.txt"
@@ -340,9 +340,9 @@ target = "devguide/validation/3ptb_search_2026-10-10.ipynb"
 sha256 = "5ea2f2654e7a7f7931b295f9392774369277f2d6eb9f9ee3987e5910fc1459b6"
 
 [[installed_tests.support.files]]
-source = "tests/data/installed_support/b74b4ad/3ptb_source_handoff_2026-10-10.md.txt"
+source = "tests/data/installed_support/3ptb_2026-10-10/3ptb_source_handoff_2026-10-10.md.txt"
 target = "devguide/validation/3ptb_source_handoff_2026-10-10.md"
-sha256 = "435566baccc72ca1fdd8bad1454eef76b144287aa2f7c367d8e26b39fa7fc78a"
+sha256 = "60e8b4ccfb873666885a570d339f1ddc34d1c630ebf779862f66aa2c665ecf32"
 
 [[installed_tests.support.files]]
 source = "tests/data/installed_support/b74b4ad/5x72_contact_workflow.md.txt"
@@ -3117,7 +3117,7 @@ sha256 = "c2a1add9789081d14f7045ec3d7c077bffa275a460074327667bce01b88b489f"
 [[installed_tests.support.files]]
 source = "bmt_test_support/problem_fixtures.py"
 target = "bmt_test_support/problem_fixtures.py"
-sha256 = "a1ebbb48b365d019a4e6e125cfb0d936183c05f51d73d3bf1147dc916368cca7"
+sha256 = "f07d6463e42161bb4f5eec59410b0ac34806a8c7e264b2ece428945c81fddcf5"
 
 [[installed_tests.support.files]]
 source = "bmt_test_support/torsion_reference_fixtures.py"

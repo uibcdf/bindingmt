@@ -23,10 +23,12 @@ installed `3147eaac` artifact. The wheel and receipt are in
 `/tmp/bindingmt-h5bdm-installed.sWjPpf/`. The same SHA is pinned for the
 [completed source run](h5bdm_implementation_plan.md#manual-source-validation-result).
 All 55 H5BDM tests passed within the 4,254-item suite. The candidate failed
-the full suite with 39 failures and 16 setup errors. Ixtlilton released the
-turn. Continue with the multi-structure call sites, historical fixtures and
-BindingSite diagnostics identified in the result. The exact wheel also passed
-the dependency inventory check after correcting the inherited metadata route.
+the full suite with 39 failures and 16 setup errors and Ixtlilton released
+the turn. The [follow-up](h5bdm_implementation_plan.md#repairs-and-targeted-receiving)
+repairs multi-structure appends, historical registrations and BindingSite
+diagnostics. The targeted evidence covers 48 of the failed items and
+includes the staged document checks. Prepare exact editable metadata and
+fixed provider sources for the next candidate's complete Ixtlilton run.
 
 The original scientific panel stays paused at its recorded template assessment.
 

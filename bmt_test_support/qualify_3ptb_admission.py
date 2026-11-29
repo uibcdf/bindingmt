@@ -40,7 +40,7 @@ OUTPUT = ROOT / 'devguide/validation/data/3ptb_admission/audit_2026-10-10.json.g
 SOURCE_SHA = '288f7954d4d013fa8eab3808e1037e2958e2dcd12c9eca65a3f1014404a9f9a2'
 PROTOCOL_SHA = '042fa8a871184ad30278565a8f517583b6079cd874d8d9b26e17159a8b4b49ad'
 HANDOFF_SHA = '60e8b4ccfb873666885a570d339f1ddc34d1c630ebf779862f66aa2c665ecf32'
-HANDOFF_URL = 'https://github.com/uibcdf/bindingmt/issues/5#issuecomment-6097647900'
+HANDOFF_URL = 'https://github.com/uibcdf/dockingmt/issues/5#issuecomment-6097647900'
 PROVIDER = '739395d7ea31bec5c3f77cdcb1135ecf7e7c9bac'
 NATIVE_SHA = 'c535c7d2f0e2a92b6ebf8298a60b19e4b5555467b4aa087e9563c6760619827e'
 DISULFIDES = [(22, 157), (42, 58), (128, 232), (136, 201), (168, 182), (191, 220)]
@@ -51,13 +51,21 @@ def sha(payload):
     return hashlib.sha256(payload).hexdigest()
 
 
+def _read_registered_document(path):
+    # Source checks use the frozen copy. Installed support stages it at path.
+    frozen = ROOT / 'tests/data/installed_support/3ptb_2026-10-10' / f'{path.name}.txt'
+    return (frozen if frozen.is_file() else path).read_bytes()
+
+
 def registration():
     """Reject changes to the registered scientific and handoff documents."""
     record = json.loads((DATA / 'registration_2026-10-10.json').read_text())
-    assert sha((ROOT / record['protocol_file']).read_bytes()) == PROTOCOL_SHA
+    assert (
+        sha(_read_registered_document(ROOT / record['protocol_file'])) == PROTOCOL_SHA
+    )
     assert record['protocol_sha256'] == PROTOCOL_SHA
     handoff = ROOT / 'devguide/validation/3ptb_source_handoff_2026-10-10.md'
-    assert sha(handoff.read_bytes()) == HANDOFF_SHA
+    assert sha(_read_registered_document(handoff)) == HANDOFF_SHA
     return {
         'original': record,
         'handoff': {

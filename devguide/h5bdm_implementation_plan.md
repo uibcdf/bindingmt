@@ -857,7 +857,43 @@ describes the observed development environment.
 
 The receipt `manual-validation.json` and the JUnit, Pytest Receptor, resource
 and targeted diagnostic records are retained in the preflight work area.
-BindingMT owns the follow-up. On the successor candidate, check the corrected
-call sites and historical fixture routes before a new operator-confirmed full
-run with fixed provider inputs. Forgejo Actions and public platform checks
-remain deferred under the [interim validation policy](https://git.uibcdf.org/MolI/MolI/src/branch/main/devguide/policies/interim_linux_validation_and_conda.md).
+
+#### Repairs and targeted receiving
+
+The Viewer adapter explicitly appends each pose to its owned complex. The
+two source test factories also request in-place appends. This preserves the
+intended frame order with the current MolSysMT default and with the earlier
+provider that already accepted `in_place=True`.
+
+The unshipped 3PTB helpers now read the three registered document snapshots
+from `tests/data/installed_support/3ptb_2026-10-10/`. The original bytes come
+from commits `a8129161` (protocol), `105dfc15` (admission handoff) and
+`bb522d66` (execution handoff). The SDK stages them at their existing target
+paths and both readers preserve the archived `dockingmt` registration URLs.
+The saved 5X72 contact test reads the original archive schema. BindingSite's
+format-version diagnostic names the admitted version for each kind of view.
+
+The targeted evidence covers 48 items from the failed full run. Pytest
+passed 28 multi-structure cases in one cell. The 20 reference and diagnostic
+cases passed across two cells. Nine passed after the first edits and the
+remaining 11 passed after restoring the original 3PTB registration URLs.
+Six explicitly non-default unit cases are outside this targeted selection.
+The cells used the routine Pint nm/ps session and published Pytest Receptor
+1.2.2. The first multi-structure pytest selection also passed. Its launcher
+incorrectly treated the addition of PyUnitWizard's `force_constant` fast
+track as a policy change. The corrected launcher verified the physical
+policy and saved the report difference.
+
+The SDK at `95f693be10c9205ab9b912cb53453710a207bf45` staged and retired
+709 digest-checked support files. Both 3PTB readers opened the exact document
+bytes from the staged targets. Receipts are under
+`/tmp/bindingmt-multistructure.MXwFIH/` and
+`/tmp/bindingmt-receiving-repair.4mR6L1/`. The cells ran serially on one
+logical CPU at low priority with a monitored 13 GiB memory reserve.
+
+BindingMT owns the successor validation. Prepare its exact editable metadata
+in an isolated environment, pin provider inputs and reserve a new Ixtlilton
+window for one complete run. The prior full-suite failure and the scope of
+the installed H5BDM receipt are recorded at their tested SHA. Forgejo Actions
+and public platform checks remain deferred under the
+[interim validation policy](https://git.uibcdf.org/MolI/MolI/src/branch/main/devguide/policies/interim_linux_validation_and_conda.md).

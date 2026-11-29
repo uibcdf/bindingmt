@@ -228,7 +228,7 @@ def test_all_saved_geometry_captures_components_and_matched_anchor_deltas(
         saved['consumer_source_sha256']['devtools/qualify_5x72_displacement.py']
         == PRODUCER_SHA
     )
-    assert load_contact()['schema'] == 'bindingmt.5x72_contact_audit@1'
+    assert load_contact()['schema'] == 'dockingmt.5x72_contact_audit@1'
     assert summarize(saved['points']) == saved['summaries']
     pairs = np.asarray(list(itertools.combinations(range(39), 2)))
     evaluations = 0

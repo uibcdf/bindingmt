@@ -11,7 +11,7 @@ import pyunitwizard as puw
 def _multi_structure_redocking_source():
     path = msm.systems['alanine dipeptide']['alanine_dipeptide.h5msm']
     molsys = msm.convert(path, to_form='molsysmt.MolSys')
-    msm.append_structures(molsys, msm.copy(molsys))
+    msm.append_structures(molsys, msm.copy(molsys), in_place=True)
     coordinates = np.array(
         puw.get_value(
             msm.get(molsys, element='atom', coordinates=True), to_unit='angstrom'
