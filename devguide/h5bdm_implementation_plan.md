@@ -1125,7 +1125,8 @@ score semantics, H5BDM and Viewer binding. One existing native multi-case
 Vina overlay used the original native binary with SHA-256
 `d911feae47031bb4ea148ea6bdc74f24117449af25db49f4c8768e7b79673143`.
 The cell ran in 77.9 s with one logical CPU, one native worker, 509 MiB peak
-RSS and a 13 GiB host reserve. The full Linux gate retains its scheduled turn.
+RSS and a 13 GiB host reserve. The [full Linux gate](RELEASE_MILESTONES.md#full-linux-qualification-of-the-030-source-candidate)
+later passed on selected source `f7e6df6b`.
 Earlier raw attempts record missing Vina in the editable prefix and, after
 adding the overlay, 402 passes and a metadata guard failure for the stale
 editable distribution. The installed run passed that guard with `h5py` in

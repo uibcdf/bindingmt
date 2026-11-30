@@ -64,10 +64,47 @@ result has a positional RMSD report tied to its saved pose and reference axes.
    was supplied separately.
 3. The [35-criterion Core review](CORE_MVP_STATUS.md#candidate-review-for-the-rigid-vina-profile)
    records the visual evidence and 403 checks against the private `a7ddbb3f`
-   wheel. Select the internal tag commit and schedule its full Linux
-   qualification. Record the exact outcome before creating the tag.
+   wheel. The [full Linux run](#full-linux-qualification-of-the-030-source-candidate)
+   passed on selected source `f7e6df6b`. The maintainer's decision on the
+   private `0.3.0` tag is next.
    The independent chemical panel remains a later scientific milestone
    under [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8).
+
+### Full Linux qualification of the 0.3.0 source candidate
+
+The Ixtlilton run on 2026-11-29 qualified source
+[`f7e6df6b41364e9b9802d128403a86f11d393e24`](https://git.uibcdf.org/MolI/bindingmt/src/commit/f7e6df6b41364e9b9802d128403a86f11d393e24),
+tree `227770d55f05b0d6dd5e363d09d603cee1561d14`. The isolated offline editable
+installation in `MolI_dev@3.14` reported `0.2.0+46.gf7e6df6b` and declared
+`h5py`. The complete serial `pytest --receptor=llm` selection on Linux x86_64
+and Python 3.14.10 returned **4,229 passed, 26 skipped, zero failures and zero
+errors** across 4,255 items. All 56 H5BDM tests, the dependency inventory and
+the native 181L, external 1IEP and displaced-box control passed. The skips
+are 15 cases requiring the exact TopoMT #73 owner archive and 11 requiring
+the exact PharmacophoreMT #86 packet.
+
+The seven-provider manifest retained the [previous fixed inputs](h5bdm_implementation_plan.md#successor-source-validation).
+All 6,910 files and links matched before and after pytest. TopoMT was
+available through the development environment and was outside that manifest.
+An immediate postflight identified the editable source at `8567b85` with
+its generated version stamp. The candidate worktree remained clean.
+
+The confirmed turn was 23:21:21–23:51:21 CST. The unit ran for 20m40s on one
+logical CPU and one native worker, peaked at 1.29 GiB with zero unit swap
+and kept 31.9 GiB available host memory. The unit exited 0 and its cgroup was
+removed before the turn was released. [Ixtlilton register](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
+· [BindingMT qualification #7](https://git.uibcdf.org/MolI/bindingmt/issues/7).
+
+JUnit and the integrity-verified terminal Pytest Receptor artifact agree.
+The JUnit SHA-256 is
+`6e8948279d41e30987cbd9b9954cb4a2e79ee260cd72ec0b710b419dfd1e9e5a`.
+The JSONL SHA-256 is
+`82df65bee17525b6aaa1236599304d0100ee021de94c634d0c9081afe4cc9a89`.
+Raw execution and provider receipts remain in
+`.molsyssuite/bindingmt-f7e6df6b.cl37_bsk/`. This completes the interim Linux
+source gate for the selected candidate. The private tag awaits the maintainer's
+decision. The earlier private wheel, hosted lanes and public Conda delivery
+retain their own scopes.
 
 ## Why consolidate intermediate versions
 

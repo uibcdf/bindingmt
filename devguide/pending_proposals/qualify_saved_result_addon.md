@@ -74,7 +74,8 @@ pixel comparison SHA-256 is
 `8db04885e8248d6e8f7c8356913ef275421ed2e206bc01911246f48800f91b96`.
 Two earlier editable runs captured both overlays before reaching their
 script timeout during an additional pose check. The installed visual scope
-is received for 3PTB. Final tag-commit Linux qualification remains open.
+is received for 3PTB. The [full Linux gate](../RELEASE_MILESTONES.md#full-linux-qualification-of-the-030-source-candidate)
+passed on selected source `f7e6df6b`.
 
 ## Studio addon title
 
@@ -415,8 +416,8 @@ guards are implemented. Immediate Python player notifications arrived with
 MolSysViewer #291. The live 3PTB notebook reviews exercise the table,
 navigation and overlay controls and check the rendered framing and reference
 comparison. Standalone HTML, Qt and popup-specific qualification retain
-their own host scope. Complete the final Linux qualification once the tag
-commit is selected.
+their own host scope. The private tag decision follows the full Linux run on
+selected source `f7e6df6b`.
 
 The historical scene review is tracked under #52. Public delivery stays with
 #30/#47, and molecular recovery/reader limits with #4/#49/#33 and the providers.

@@ -15,8 +15,11 @@ with the `MolI_dev@3.14` kernel to load the copied archive and explicit
 reference together. `live-visual-wheel/` holds the five canvas captures and
 independent pixel comparison. `private-wheel/` holds the exact `a7ddbb3f`
 artifact and its receipt, and `core-installed-suite.*` records 403 installed
-passes. The next gate is the complete Linux run for the selected tag commit,
-with the Ixtlilton operator turn confirmed. Conda delivery is deferred.
+passes. The [full Linux source gate](RELEASE_MILESTONES.md#full-linux-qualification-of-the-030-source-candidate)
+passed on selected `f7e6df6b` with 4,229 passes and 26 optional reference
+cases skipped. Its Ixtlilton unit exited and the turn is released.
+Raw evidence is in `.molsyssuite/bindingmt-f7e6df6b.cl37_bsk/`. Resume at the
+private tag decision. Conda delivery is deferred.
 
 The [installed Site and Interface check](releases/0.2.0_candidate.md#installed-site-and-interface-check-on-the-successor-wheel)
 records 126 tests and the original mapped T1 and PeptideMT exchanges on the

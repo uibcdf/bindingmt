@@ -12,9 +12,10 @@ is `0.3.0` for the declared Core profile. The
 [direct H5BDM reopen](h5bdm_implementation_plan.md#reopen-a-saved-docking-study-in-docking-explorer)
 connects the saved 3PTB and 5X72 studies to Docking Explorer. The
 [Core candidate review](CORE_MVP_STATUS.md#candidate-review-for-the-rigid-vina-profile)
-records the focused private wheel run and the same-result RMSD. Arrange the
-complete Linux validation for the selected tag commit. The maintainer deferred
-public Conda delivery.
+records the focused private wheel run and the same-result RMSD. The
+[complete Linux run](RELEASE_MILESTONES.md#full-linux-qualification-of-the-030-source-candidate)
+passed on selected `f7e6df6b`. The private tag decision is next. The maintainer
+deferred public Conda delivery.
 
 The [binding request quickstart](../QUICKSTART.md#export-a-binding-request)
 now covers export, inspection and validation with or without a supplied

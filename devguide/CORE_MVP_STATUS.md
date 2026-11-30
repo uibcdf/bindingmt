@@ -68,9 +68,9 @@ affinity, general model suitability or automatic preparation policy is inferred.
 profile. **Partial** identifies an actual remaining boundary. **Deferred** means
 the required observation is intentionally unperformed. These are evidence
 descriptions, not new report statuses or blanket acceptance of a whole gate.
-The bounded Core profile has local evidence. The tag decision and full
-qualification are still open. Broader scientific and public-boundary
-questions retain their owners.
+The bounded Core profile has local evidence, including the exact-candidate
+Linux source suite. The tag decision is still open. Broader scientific and
+public-boundary questions retain their owners.
 
 The later E5 receiving U below adds actual source-free reconstruction of one
 stored representative workflow without accepting additional Core criteria or
@@ -145,9 +145,11 @@ their original producers.
 | C5 · Provenance (6) | Installed audit and score semantics, captured configuration and complete saved records. |
 | C6 · Viewer (3) | Installed archive reconstruction without conversion, real browser navigation and a visibly distinguishable reference overlay confirmed by show/hide captures. |
 
-The full Linux qualification for the selected tag commit and the release
-decision remain open. The independent broader chemistry panel and Conda
-publication retain their own milestones.
+The [full Linux qualification](RELEASE_MILESTONES.md#full-linux-qualification-of-the-030-source-candidate)
+on selected commit `f7e6df6b` passed 4,229 tests with 26 optional reference
+cases skipped. The native redocking control that was outside the focused
+installed selection passed in this run. The private tag decision, broader
+chemistry panel and Conda publication retain their own milestones.
 
 ## All 35 Core criteria
 
@@ -214,8 +216,8 @@ the evidence keys above identify executed results and their limits.
    post-1.0 H5MSM 0.6 MolecularMechanics persistence, not a prerequisite for the
    declared linked-bundle workflow or a reason to invent a BindingMT archive.
 4. #52/#60 have 3PTB live notebook navigation, framing and visual comparison.
-   Use the 35-criterion review and the private wheel evidence to select a tag
-   commit and schedule its complete Linux qualification. The
+   The full local Linux suite passed for selected tag candidate `f7e6df6b`.
+   Use these receipts for the maintainer's private tag decision. The
    [public readiness review](validation/public_candidate_readiness.md)
    verifies current registry/archive facts and candidate controls; required
    MolSysMT APIs are absent from the inspected main/staging files. Public
