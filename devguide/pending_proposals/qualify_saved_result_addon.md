@@ -15,6 +15,16 @@ supersedes: []
 
 # Saved-result addon explorer
 
+## Studio addon title
+
+MolSysViewer's Studio Addons menu shows **BindingMT** from the workspace
+specification. Docking Explorer and Search Domain keep their panel titles.
+The `MolI_dev@3.14` editable check used the local MolSysViewer checkout
+based on `4aa8e3aa`. It passed all 15 addon and frontend contract tests,
+including the title assertion. A fresh view's workspace registry reported
+the expected title and both panel names. Hosted CI was deferred.
+Reopen the view from the updated editable checkout for the live review.
+
 ## Python panel shutdown received — 2026-11-24
 
 The [panel shutdown checkpoint](../checkpoints/2026-11-24_viewer_panel_shutdown.md)

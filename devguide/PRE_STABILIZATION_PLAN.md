@@ -129,7 +129,8 @@ problem persistence. Exact prepared payload and broader adoption stay in the pla
 
 The [viewer panel shutdown checkpoint](checkpoints/2026-11-24_viewer_panel_shutdown.md)
 qualifies explicit close and interpreter exit in the editable Viewer composition.
-The real browser/comm/canvas observation retains its separate gate.
+Use the [BindingMT workspace](pending_proposals/qualify_saved_result_addon.md#studio-addon-title)
+in Studio Addons for the pending browser review.
 
 The [reported Site application checkpoint](checkpoints/2026-11-24_reported_site_application.md)
 covers use and offline readback for the saved reported-contact Site profile.

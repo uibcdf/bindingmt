@@ -143,8 +143,9 @@ unit policy.
 
 The [viewer panel shutdown checkpoint](checkpoints/2026-11-24_viewer_panel_shutdown.md)
 records the Python exit reproduction, finalizer correction and the 35 passing
-widget/player checks under both unit policies. Browser observation is tracked in
-the saved-result explorer report.
+widget/player checks under both unit policies. Reopen Studio Addons from the
+editable checkout and select [BindingMT](pending_proposals/qualify_saved_result_addon.md#studio-addon-title)
+for the live 3PTB review.
 
 The [reported Site application checkpoint](checkpoints/2026-11-24_reported_site_application.md)
 records the saved A/B/mixed cases, their original native source and the exact

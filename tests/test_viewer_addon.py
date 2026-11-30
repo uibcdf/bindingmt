@@ -39,6 +39,7 @@ def test_addon_spec_matches_molsysviewer_contract():
 
     assert len(addon.workspaces) == 1
     assert addon.workspaces[0].id == 'bindingmt'
+    assert addon.workspaces[0].title == 'BindingMT'
     assert addon.workspaces[0].entry_panel == 'explorer'
 
     panel_ids = [p.id for p in addon.panels]

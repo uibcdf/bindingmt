@@ -113,7 +113,7 @@ def get_addon():
         workspaces=(
             AddonWorkspaceSpec(
                 id='bindingmt',
-                title='Docking',
+                title='BindingMT',
                 entry_panel='explorer',
                 description='Docking results, candidate pose navigation, and search domain inspection.',
                 order=30,
