@@ -7,6 +7,11 @@ passes 126 tests and receives mapped T1 and the PeptideMT exchanges on one
 private wheel from `9442a721`. Exact-tag validation and public Conda delivery
 retain their own evidence requirements.
 
+The next [development milestone](RELEASE_MILESTONES.md#development-toward-030)
+is `0.3.0` for the declared Core profile. Start with the live 3PTB Docking
+Explorer review. Open the saved H5BDM directly in that workspace as the first
+proposed implementation. The maintainer deferred public Conda delivery.
+
 The [binding request quickstart](../QUICKSTART.md#export-a-binding-request)
 now covers export, inspection and validation with or without a supplied
 site. The [operational plan](#current-operational-plan) tracks the next panel
@@ -46,8 +51,8 @@ passed four installed controls, 5X72 readback and five pose renders in
 Chromium. The [3PTB walkthrough](../examples/docking_3ptb/README.md) joins
 H5MSM input, one installed docking, pose inspection, and H5BDM save and
 reopen. The [executed receiving](h5bdm_implementation_plan.md#3ptb-from-h5msm-to-a-portable-docking-study)
-verified five poses. For the next scientific case, recover and verify the
-prepared inputs for the [7U2Z control](pending_proposals/qualify_openplbind_references.md).
+verified five poses. Reuse that archive for the
+[Core development milestone](RELEASE_MILESTONES.md#development-toward-030).
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and

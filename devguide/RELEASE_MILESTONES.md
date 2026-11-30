@@ -41,6 +41,37 @@ supplies preliminary local evidence. The first public Conda version follows
 that delivery's own qualification.
 [BindingMT #71](https://git.uibcdf.org/MolI/bindingmt/issues/71)
 
+## Development toward 0.3.0
+
+The maintainer deferred public Conda delivery and directed the next development
+toward `0.3.0`. The [Core acceptance map](CORE_MVP_STATUS.md) defines the scope.
+Use the [installed Site and Interface check](releases/0.2.0_candidate.md#installed-site-and-interface-check-on-the-successor-wheel)
+and the [3PTB walkthrough](../examples/docking_3ptb/README.md) as current
+development evidence. Public distribution remains tracked in
+[BindingMT #66](https://git.uibcdf.org/MolI/bindingmt/issues/66).
+
+1. Exercise the existing Docking Explorer live in JupyterLab with 3PTB.
+   Check that pose selection updates the selected row, original rank, score
+   and 3D frame together. Observe the search box and the explicitly supplied
+   crystallographic reference, including their visibility controls. Record
+   the host, exact inputs and observed results under the
+   [saved-result explorer review](pending_proposals/qualify_saved_result_addon.md#acceptance-criteria).
+2. The first proposed implementation is opening the saved 3PTB H5BDM in
+   Docking Explorer. Today the documented reopen path gives the verified
+   complex to the molecular viewer. The archive also has the result and all
+   five pose-to-structure bindings. Reuse the archive reader and addon to
+   show the saved result, scores, box and mapped poses from a copied file in
+   a fresh session. Report reference availability explicitly. The original
+   3PTB archive carries the complex and result, with no reference asset.
+   Once the single-result path works, exercise the two named 5X72 entries
+   and verify that switching entries preserves each entry's own bindings.
+3. Review the full 35-criterion Core ledger for the declared rigid Vina
+   profile. Tie the reference RMSD evaluation to the same 3PTB result with
+   explicit heavy-atom correspondence. Record the visible C4/C6 checks and
+   the focused exact-candidate receiving before selecting the internal tag.
+   The independent chemical panel remains a later scientific milestone
+   under [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8).
+
 ## Why consolidate intermediate versions
 
 BindingMT has meaningful software, workflow and scientific checkpoints worth

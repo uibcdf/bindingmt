@@ -6,6 +6,12 @@ Resume on `main` in `MolI_dev@3.14` with private Forgejo as `origin`.
 The [workspace continuity record](checkpoints/2026-11-19_forgejo_continuity.md)
 explains the editable installs, local custody and Forgejo-only route.
 
+Resume [development toward 0.3.0](RELEASE_MILESTONES.md#development-toward-030)
+with the 3PTB Docking Explorer live review. The original archive and the
+Python preflight are under `.molsyssuite/bindingmt-3ptb.xdgXOO/`. Use the
+existing bindings for the proposed direct H5BDM reopen in Docking Explorer.
+The maintainer deferred public Conda delivery.
+
 The [installed Site and Interface check](releases/0.2.0_candidate.md#installed-site-and-interface-check-on-the-successor-wheel)
 records 126 tests and the original mapped T1 and PeptideMT exchanges on the
 private `9442a721` wheel. Retain `.molsyssuite/site-interface-9442a721.wtoSuH/`
@@ -39,8 +45,9 @@ Ixtlilton released the turn. The [3PTB walkthrough](../examples/docking_3ptb/REA
 used that wheel to dock from H5MSM, view five poses and reopen only the saved
 H5BDM in a fresh process. The [executed receipt](h5bdm_implementation_plan.md#3ptb-from-h5msm-to-a-portable-docking-study)
 identifies the artifacts in `.molsyssuite/bindingmt-3ptb.xdgXOO/`.
-Resume the independent 7U2Z pilot by recovering its prepared inputs and
-verifying their recorded hashes before reserving a search.
+
+The independent [7U2Z pilot](pending_proposals/qualify_openplbind_references.md)
+is paused at prepared input recovery.
 
 The original scientific panel stays paused at its recorded template assessment.
 

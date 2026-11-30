@@ -5,6 +5,11 @@ initial receiving for BindingSite and BindingInterface at `7f870bf` in
 private Forgejo. Deferred validation and the Core-plus-Extended objective
 retain their respective evidence.
 
+The [0.3.0 development plan](RELEASE_MILESTONES.md#development-toward-030)
+starts with the live 3PTB Docking Explorer review and proposes direct H5BDM
+reopening in the addon. This is the next internal Core milestone. Conda
+delivery is deferred.
+
 The [installed Site and Interface check](releases/0.2.0_candidate.md#installed-site-and-interface-check-on-the-successor-wheel)
 receives the native, TopoMT and PharmacophoreMT profiles and the saved
 PeptideMT exchanges on `9442a721`. Carry the exact packets and the migrated
