@@ -14,8 +14,9 @@ connects the saved 3PTB and 5X72 studies to Docking Explorer. The
 [Core candidate review](CORE_MVP_STATUS.md#candidate-review-for-the-rigid-vina-profile)
 records the focused private wheel run and the same-result RMSD. The
 [complete Linux run](RELEASE_MILESTONES.md#full-linux-qualification-of-the-030-source-candidate)
-passed on the tagged commit. The next milestone is
-[bounded independent scientific qualification](RELEASE_MILESTONES.md#proposed-ladder).
+passed on the tagged commit. The next milestone has a
+[detailed 0.4.0 plan](validation/scientific_panel_plan_0.4.0.md) for the
+bounded independent panel.
 The maintainer deferred public Conda delivery.
 
 The [binding request quickstart](../QUICKSTART.md#export-a-binding-request)
@@ -489,10 +490,12 @@ records both compatible ligand assessments and one missing terminal oxygen
 per protein chain. The [terminal completion checkpoint](validation/panel_terminal_completion_2026-11-25.md)
 records the six generated oxygens and reusable maps. The
 [per-chain assessment](validation/panel_chain_assessment_2026-11-25.md)
-finds all six templates compatible with the stored graphs and records full
-atom coverage. The maintainer paused before applying templates. On resumption,
-verify template application on fresh copies. [MolSysMT #667](https://git.uibcdf.org/MolI/molsysmt/issues/667)
-owns the earlier assembly occupancy loss. Search admission is pending.
+finds all six templates compatible with the historical carriers.
+The [0.4.0 panel checkpoint](validation/scientific_panel_checkpoint_2026-11-30.md)
+verifies the #667 occupancy correction on both frozen assemblies and records
+the new terminal completions, template applications and exact PDBQT
+preparations. Vina parsed all four prepared arms. The first of 24 registered
+rows awaits a confirmed Ixtlilton turn under the [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md).
 
 [OpenPLBind v2 reference intake](pending_proposals/qualify_openplbind_references.md)
 is a separate pilot. The three RCSB originals and selected assay values are

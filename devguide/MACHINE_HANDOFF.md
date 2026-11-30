@@ -19,7 +19,7 @@ passes. The [full Linux source gate](RELEASE_MILESTONES.md#full-linux-qualificat
 passed on selected `f7e6df6b` with 4,229 passes and 26 optional reference
 cases skipped. Its Ixtlilton unit exited and the turn is released.
 Raw evidence is in `.molsyssuite/bindingmt-f7e6df6b.cl37_bsk/`. The next
-planned milestone is the [bounded scientific panel](RELEASE_MILESTONES.md#proposed-ladder).
+planned milestone follows the [0.4.0 scientific qualification plan](validation/scientific_panel_plan_0.4.0.md).
 Its resumption checkpoint is recorded below. Conda delivery is deferred.
 
 The [installed Site and Interface check](releases/0.2.0_candidate.md#installed-site-and-interface-check-on-the-successor-wheel)
@@ -72,13 +72,13 @@ The lightweight tag points to `7f870bf`. The complete suite and installed
 verification are [deferred validation](releases/0.2.0_candidate.md#deferred-validation).
 Preserve the `3b9f2a0` wheel and receipt as the preliminary baseline.
 
-The maintainer paused [panel admission](ROADMAP.md#current-operational-plan)
-before template application. The
-[per-chain assessment](validation/panel_chain_assessment_2026-11-25.md)
-records six compatible templates, exhaustive maps and the exact H5MSM inputs.
-On resumption, verify application on fresh copies.
-[MolSysMT #667](https://git.uibcdf.org/MolI/molsysmt/issues/667) owns
-the earlier occupancy loss. The
+The [0.4.0 panel checkpoint](validation/scientific_panel_checkpoint_2026-11-30.md)
+records the corrected occupancy round trip for both references, the reconstructed
+terminals and application of the archived templates. Both cases passed
+preparation and native Vina input parsing. Resume at 1HSG rigid, seed 7,
+exhaustiveness 1, under a confirmed Ixtlilton turn. The checkpoint records
+artifact and producer identities for the [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md).
+The
 [binding request quickstart](../QUICKSTART.md#export-a-binding-request) has
 [executed source evidence](binding_site_owner_receiving.md#public-request-quickstart).
 

@@ -1,0 +1,1996 @@
+{
+  "owner_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/8",
+  "checkout_relative_raw_directory": ".molsyssuite/bindingmt-panel-040.xVerSV",
+  "checkpoint": "2026-11-30",
+  "source_producers": [
+    {
+      "path": "devguide/validation/data/panel_0.4.0/apply_models.py",
+      "sha256": "40be1f2d6706a43dc36b3461c18a05c035f7f5ad4720a87a4633d7d7a6324dec",
+      "bytes": 14674
+    },
+    {
+      "path": "devguide/validation/data/panel_0.4.0/prepare_inputs.py",
+      "sha256": "0266cefe537fa6850d09cca89accf9b09c35c2a87afa11676cbd061424ea36e0",
+      "bytes": 16499
+    },
+    {
+      "path": "devguide/validation/data/panel_0.4.0/recover_assembly.py",
+      "sha256": "c3e87d075161d7589c2bbdd8621383f5bc026d0c331a219b0e717949aa0d69f3",
+      "bytes": 8274
+    },
+    {
+      "path": "devguide/validation/data/panel_0.4.0/registered_search.py",
+      "sha256": "f75b857bc91a3301d297ebe76e64a8933b803f4d7ee722e3555279656bcad180",
+      "bytes": 15689
+    }
+  ],
+  "cases": [
+    {
+      "entry": "1HSG",
+      "observed": {
+        "case": "1HSG",
+        "owner_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/8",
+        "source": {
+          "path": "1HSG.pdb.gz",
+          "bytes": 39388,
+          "sha256": "eef33be911e35b27f49b1ce97cde422ef4bb792af452959dd0c662957f7c2b3a",
+          "content_sha256": "d430675c358060808ef614002cfdcfcfa824714d89f1240adf5749d2ba60fed2"
+        },
+        "source_atoms": 1686,
+        "source_groups": 326,
+        "source_occupancy_sha256_f64le": "0b12e8bc7a77e93190be4c54ee3567d2c9c2e8779e151c404bdfa4748ea71476",
+        "source_occupancy_nonunit": 0,
+        "source_occupancy_minimum": 1.0,
+        "assembly": "1",
+        "structure_index": 0,
+        "assembly_atoms": 1686,
+        "operations": [
+          {
+            "index": 0,
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "translation_nm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "assembly_atom_range": [
+              0,
+              1686
+            ],
+            "source_atom_range": [
+              0,
+              1686
+            ]
+          }
+        ],
+        "verified_atom_labels": [
+          "atom_name",
+          "atom_type",
+          "group_id",
+          "group_name",
+          "chain_name"
+        ],
+        "operator_coordinates_nm_atol": 1e-12,
+        "verified": {
+          "occupancy_sha256_f64le": "0b12e8bc7a77e93190be4c54ee3567d2c9c2e8779e151c404bdfa4748ea71476",
+          "coordinates_nm_sha256_f64le": "0527560b520453682b739c9147634325a3c66ec98d3f8009762c846cc26d5734",
+          "target_atom_indices": [
+            1514,
+            1515,
+            1516,
+            1517,
+            1518,
+            1519,
+            1520,
+            1521,
+            1522,
+            1523,
+            1524,
+            1525,
+            1526,
+            1527,
+            1528,
+            1529,
+            1530,
+            1531,
+            1532,
+            1533,
+            1534,
+            1535,
+            1536,
+            1537,
+            1538,
+            1539,
+            1540,
+            1541,
+            1542,
+            1543,
+            1544,
+            1545,
+            1546,
+            1547,
+            1548,
+            1549,
+            1550,
+            1551,
+            1552,
+            1553,
+            1554,
+            1555,
+            1556,
+            1557,
+            1558
+          ],
+          "target_atom_names": [
+            "N1",
+            "C1",
+            "C2",
+            "C3",
+            "O1",
+            "N2",
+            "C4",
+            "C5",
+            "C6",
+            "C7",
+            "N3",
+            "C8",
+            "C9",
+            "C10",
+            "C11",
+            "O2",
+            "C12",
+            "C13",
+            "C14",
+            "C15",
+            "C16",
+            "C17",
+            "C18",
+            "C19",
+            "C20",
+            "C21",
+            "O3",
+            "N4",
+            "C22",
+            "C23",
+            "O4",
+            "C24",
+            "C25",
+            "C26",
+            "C27",
+            "C28",
+            "C29",
+            "C30",
+            "C31",
+            "C32",
+            "C33",
+            "N5",
+            "C34",
+            "C35",
+            "C36"
+          ],
+          "target_coordinates_nm_sha256_f64le": "719be8e2cd76a7d2a85db3e816069587a8160d1933b746c77e0c79093ed58716",
+          "target_group_index": 198,
+          "target_author_id": "902",
+          "all_ligand_group_indices": [
+            198
+          ],
+          "protein_chain_indices": [
+            0,
+            1
+          ],
+          "protein_atoms": 1514
+        },
+        "observed_h5msm_sha256": "a3ba08b68d1b6b952e49a81404e4033ed245acd0299accc3604bc12b504aca53",
+        "producer_sha256": "c3e87d075161d7589c2bbdd8621383f5bc026d0c331a219b0e717949aa0d69f3",
+        "bindingmt_base_commit": "b73a8f7b4528fb344a24c2eb16cd728ae1ed6b2e",
+        "molsysmt_commit": "cf88578e1243bef72d46e4ab0e3043994dbd8437",
+        "molsysmt_module": "/fast_data/home/diego/repos@MolI/molsysmt/molsysmt/__init__.py",
+        "molsysmt_extension": "/fast_data/home/diego/repos@MolI/molsysmt/molsysmt/_rust.abi3.so",
+        "molsysmt_extension_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+        "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+        "pyunitwizard_module": "/fast_data/home/diego/repos@MolI/pyunitwizard/pyunitwizard/__init__.py",
+        "units": "Pint, nm/ps"
+      },
+      "terminal": {
+        "terminal_groups": [
+          98,
+          197
+        ],
+        "generated_output_atom_indices": [
+          757,
+          1515
+        ],
+        "strict_refusal": "Structural inconsistency detected: Atom-domain expansion cannot retain attributes without new values: b_factor, occupancy. Check the reported reason for incompatible geometry, dimensions or index correspondence. When comparing or merging systems, also verify the selected atoms, groups and structures. Docs: https://www.uibcdf.org/MolSysMT",
+        "dropped_attributes": [
+          "b_factor",
+          "occupancy"
+        ],
+        "warnings": [
+          {
+            "category": "StructuralAttributeDropWarning",
+            "message": "Structural attributes were discarded during concatenation: b_factor, occupancy. Use attribute_policy='strict' to reject the operation instead. Docs: https://www.uibcdf.org/MolSysMT"
+          }
+        ],
+        "inference_report_sha256": "ea53e0070fc4a694cae0f7ce2a20c3b75565615937f9aaf86a7bfa01053e9a31",
+        "terminal_report_sha256": "9e1dfa964cf99e6891643043d9127bc4a4f5927a2557ac238286b53a2710e25a",
+        "assembly_to_terminal_map_sha256": "e7794dbed0421cd70de19593a807fcb16de165c33e62eb204e13843ce23fbf2b",
+        "h5msm_sha256": "0c456ad63dd53107228d3d0bdaad22e181509680c9c497962a3c7317567b7ba9"
+      },
+      "receptor_template_application": {
+        "chain_applications": [
+          {
+            "assembly_chain": 0,
+            "selection": {
+              "assessment_sha256": "0fbf5fa9045d4d89d8d806c8ff7774f43ec28e43d75de489235d7f48e311c19e",
+              "application_sha256": "99d54530758d68cc06b8681467fc060784376c225cda54bde41075eb8ac93297",
+              "mapped_atoms": 758,
+              "field_coverage": {
+                "atom_type": "present",
+                "atom_id": "present",
+                "isotope": "missing",
+                "formal_charge": "present",
+                "atom_is_aromatic": "present",
+                "n_unpaired_electrons": "present",
+                "n_implicit_hydrogens": "present",
+                "n_explicit_hydrogens": "present",
+                "allows_implicit_hydrogens": "present",
+                "atom_stereochemistry": "missing",
+                "bond_id": "missing",
+                "bond_type": "present",
+                "bond_order": "partial",
+                "bond_is_aromatic": "present",
+                "bond_stereochemistry": "missing",
+                "covalent_multiplicity": "present",
+                "coordinates": "present"
+              }
+            },
+            "template_sha256": "02314714521b01a6bd27bf9ee664d9c383519cdaa18ef0090f075777686a843d",
+            "group_declaration_sha256": "69baa9e62eac4164e29a4d47e962a2dc054e742b942af2f9712095b7108a5593",
+            "template_factory_report_sha256": "e4eadcb493a4f119a510437a0c4f813dad8e0044877458102355c08c226d17ba",
+            "correspondence_sha256": "395ead284b046b1045702a78c5f21994f9cd2d62d820a34491fecd5a283c48be"
+          },
+          {
+            "assembly_chain": 1,
+            "selection": {
+              "assessment_sha256": "0def7c1942db4ad4da43e33d135cf88ac32b67f723ac4838ea405d70e85d0861",
+              "application_sha256": "bab6140f246ad92a7934725bbeca4690953006743e99c94eca26f5da536c2c7e",
+              "mapped_atoms": 758,
+              "field_coverage": {
+                "atom_type": "present",
+                "atom_id": "present",
+                "isotope": "missing",
+                "formal_charge": "present",
+                "atom_is_aromatic": "present",
+                "n_unpaired_electrons": "present",
+                "n_implicit_hydrogens": "present",
+                "n_explicit_hydrogens": "present",
+                "allows_implicit_hydrogens": "present",
+                "atom_stereochemistry": "missing",
+                "bond_id": "missing",
+                "bond_type": "present",
+                "bond_order": "partial",
+                "bond_is_aromatic": "present",
+                "bond_stereochemistry": "missing",
+                "covalent_multiplicity": "present",
+                "coordinates": "present"
+              }
+            },
+            "template_sha256": "14ee28ce3e20195e7f6975f244fed368e14a4033c66e7d7becdc283dd4b775b5",
+            "group_declaration_sha256": "efaa1766c48134bc501d64f815e2276ab96b473f59a391a998cd2d003cf9e866",
+            "template_factory_report_sha256": "22d4dba07007ecc2d50c55421c2e4f0a3cd0e0572ab622cd0dd7e392e60b46b2",
+            "correspondence_sha256": "1bbf37876314893793f87f67f938480d475e6fd8163aed9a0e73f34c465ce8d1"
+          }
+        ],
+        "h5msm_sha256": "aa331eaa04e2efde2c27add5cb16f5e299271a7c14e2dfa008e0c9d8df80d599"
+      },
+      "ligand_template_application": {
+        "assessment_sha256": "20ab5a862befa5925dc7760d65486ef5dd0359807ba0ba4a38c85797b31b7e77",
+        "application_sha256": "7f40c05c5abaa4ca45cbeb5d11f03aa1ebb8e549f662d646ea2389b0c4f8af22",
+        "mapped_atoms": 45,
+        "field_coverage": {
+          "atom_type": "present",
+          "atom_id": "present",
+          "isotope": "missing",
+          "formal_charge": "present",
+          "atom_is_aromatic": "present",
+          "n_unpaired_electrons": "present",
+          "n_implicit_hydrogens": "present",
+          "n_explicit_hydrogens": "present",
+          "allows_implicit_hydrogens": "present",
+          "atom_stereochemistry": "partial",
+          "bond_id": "missing",
+          "bond_type": "present",
+          "bond_order": "present",
+          "bond_is_aromatic": "present",
+          "bond_stereochemistry": "missing",
+          "covalent_multiplicity": "present",
+          "coordinates": "present"
+        },
+        "template_source_sha256": "c1d46b02c24a3f7e6c089762a365c094078d9a00aee824131d75768d2805141a",
+        "h5msm_sha256": "e45c0f9b864fb945d57efc220b04bcb205b45ec06eae63c99fe0267c9ded12de"
+      },
+      "receptor_preparation": {
+        "case": "1HSG",
+        "source_model_sha256": "aa331eaa04e2efde2c27add5cb16f5e299271a7c14e2dfa008e0c9d8df80d599",
+        "input_map_sha256": "e7794dbed0421cd70de19593a807fcb16de165c33e62eb204e13843ce23fbf2b",
+        "source_connectivity_completeness": "partial",
+        "admitted_model_sha256": "f5ea7601752ae98bdd6ef77bce5483b813ba27d383f0517b65465d4258927fbb",
+        "bindingmt": "0.1.0+68.gb2bf853c",
+        "molsysmt_commit": "cf88578e1243bef72d46e4ab0e3043994dbd8437",
+        "molsysmt_extension_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+        "producer_sha256": "0266cefe537fa6850d09cca89accf9b09c35c2a87afa11676cbd061424ea36e0",
+        "preparation": {
+          "hydrogen": {
+            "n_added": 1613,
+            "attribute_policy": "strict",
+            "dropped_attributes": [],
+            "component_count": 2,
+            "expansion_report_sha256": "686dc8621879afe60138eff8a5e8ea6a68666e39d584c7d268b4254a7dfd8b88",
+            "hydrogen_labels_sha256": "aee612d21ead964276315d038b6212d3fb21c2d11d9bde0e353073ea03a30356",
+            "expanded_h5msm_sha256": "9570656cc89b16946ab91b8f73d69b0dcc9dd8458f6275ff8718b465b1cc2b5d"
+          },
+          "receptor": {
+            "sha256": "104c09ef155a6325cb57601425718c70920324ee6ca0151d3bfb380345e5e6bb",
+            "n_written_atoms": 1849,
+            "charge_audit": {
+              "assessment": "consistent",
+              "total_charge": 4.999999999999995,
+              "expected_total_charge": null,
+              "charge_unit": "elementary_charge"
+            },
+            "bindingmt_preparation_assessment": "unassessed",
+            "maximum_coordinate_error_nm": 4.995602752622119e-05,
+            "writer_map_sha256": "6d5961fa464c4eb856176e3cdf451b8768a67f41f2dc5893394f185ffb1d13c7",
+            "written_to_observed_sha256": "4f8caa4fb1fbcb9ed07e6b1011ee2f6e21c06dddac8a9eeae9683ef6c5e7f572",
+            "preparation_sha256": "f46730f2b0731a68473ad46467cc6bb592fc1e2acb5be69c6e6214769db28dc4",
+            "tree_sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        "engine_attempts": 0
+      },
+      "ligand_preparation": {
+        "case": "1HSG",
+        "source_model_sha256": "e45c0f9b864fb945d57efc220b04bcb205b45ec06eae63c99fe0267c9ded12de",
+        "input_map_sha256": "e9a1f738ac2df2b8916b6beb95ec3fa10256af7aeec668c8ce27ae298130a566",
+        "source_connectivity_completeness": "complete",
+        "admitted_model_sha256": "e45c0f9b864fb945d57efc220b04bcb205b45ec06eae63c99fe0267c9ded12de",
+        "bindingmt": "0.1.0+68.gb2bf853c",
+        "molsysmt_commit": "cf88578e1243bef72d46e4ab0e3043994dbd8437",
+        "molsysmt_extension_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+        "producer_sha256": "0266cefe537fa6850d09cca89accf9b09c35c2a87afa11676cbd061424ea36e0",
+        "preparation": {
+          "hydrogen": {
+            "n_added": 47,
+            "attribute_policy": "intersection",
+            "dropped_attributes": [
+              "b_factor",
+              "occupancy"
+            ],
+            "component_count": 1,
+            "expansion_report_sha256": "a3de269a29885feb4bfea5352c9d51fb3c761db06eaa5e1d02944284207c2c51",
+            "hydrogen_labels_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "expanded_h5msm_sha256": "8ac2d5d5170b1feb1a31a398235cacfd06c773e155e08dfcbdc1be20c5e5cd74"
+          },
+          "box": {
+            "schema_version": "1.0",
+            "type": "BoxRegion",
+            "name": null,
+            "center": {
+              "value": [
+                1.1634,
+                2.247,
+                0.58585
+              ],
+              "unit": "nanometer"
+            },
+            "lengths": {
+              "value": [
+                3.0854,
+                2.6214000000000004,
+                2.4635000000000002
+              ],
+              "unit": "nanometer"
+            },
+            "derivation": {
+              "schema": "bindingmt.box_derivation@1",
+              "method": "selection_bounds",
+              "source": {
+                "form": "molsysmt.MolSys",
+                "n_atoms": 45,
+                "fingerprint": null
+              },
+              "selection": "all",
+              "atom_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44
+              ],
+              "structure_indices": 0,
+              "structure_position": 0,
+              "selection_chemical_state": "reference",
+              "structure_chemical_state": {
+                "index": 0,
+                "id": null
+              },
+              "padding": {
+                "value": 0.8,
+                "unit": "nm"
+              },
+              "box": {
+                "center": [
+                  1.1634,
+                  2.247,
+                  0.58585
+                ],
+                "lengths": [
+                  3.0854,
+                  2.6214000000000004,
+                  2.4635000000000002
+                ],
+                "unit": "nm"
+              }
+            }
+          },
+          "box_lengths_angstrom": [
+            30.854,
+            26.214000000000006,
+            24.635
+          ],
+          "box_axes_above_30_angstrom": [
+            0
+          ],
+          "classification_sha256": "5d01ff47987a43314dec66c51dedb8b6eb8f3c330f13dd4b99ed3bd87bfa79be",
+          "cuts_on_expanded_axis": [
+            [
+              0,
+              38
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              10,
+              13
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              14,
+              16
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              17,
+              18
+            ],
+            [
+              17,
+              25
+            ],
+            [
+              18,
+              19
+            ],
+            [
+              27,
+              28
+            ],
+            [
+              38,
+              39
+            ]
+          ],
+          "cuts_on_observed_axis": [
+            [
+              1514,
+              1552
+            ],
+            [
+              1516,
+              1517
+            ],
+            [
+              1519,
+              1520
+            ],
+            [
+              1524,
+              1527
+            ],
+            [
+              1527,
+              1528
+            ],
+            [
+              1528,
+              1530
+            ],
+            [
+              1530,
+              1531
+            ],
+            [
+              1531,
+              1532
+            ],
+            [
+              1531,
+              1539
+            ],
+            [
+              1532,
+              1533
+            ],
+            [
+              1541,
+              1542
+            ],
+            [
+              1552,
+              1553
+            ]
+          ],
+          "rigid": {
+            "sha256": "62952adb162dab39c1dd9a2e94bec2ba5d0ff68c1baa742fdac8b0eee5fbddbc",
+            "n_written_atoms": 49,
+            "charge_audit": {
+              "assessment": "consistent",
+              "total_charge": 2.203098814490545e-16,
+              "expected_total_charge": null,
+              "charge_unit": "elementary_charge"
+            },
+            "bindingmt_preparation_assessment": "unassessed",
+            "maximum_coordinate_error_nm": 3.914912828761885e-05,
+            "writer_map_sha256": "da361aa2d6d324e2d084f60753f04a1b17d9f871a9f47dc288f2428887072780",
+            "written_to_observed_sha256": "3e8ff6798fdefefc0f745412639d62b729d3b0b428e87760e4b95fd3db65722c",
+            "preparation_sha256": "4b2de52c357d9e7b9d1096726fd299122c3b69277082ceb5c31dd8c5880d6dcf",
+            "tree_sha256": "c00ee9c2e2f0aecdd0d444ebb011375eb96eb99e2bffadf7610a815766f62b2e"
+          },
+          "cut": {
+            "sha256": "9c2f3b329a8ad7397dac4f541421b191f838b7bbbd9a4da67dbf97fc1b4cdd4e",
+            "n_written_atoms": 49,
+            "charge_audit": {
+              "assessment": "consistent",
+              "total_charge": 2.203098814490545e-16,
+              "expected_total_charge": null,
+              "charge_unit": "elementary_charge"
+            },
+            "bindingmt_preparation_assessment": "unassessed",
+            "maximum_coordinate_error_nm": 3.914912828761885e-05,
+            "writer_map_sha256": "686b13f64612458376b3eb395500bdbf244180219397d3baa14a19d18d29c844",
+            "written_to_observed_sha256": "61a7a349ef5cc038ca58ffb17fce653042250c417dd6e7e0b60dffb4f42936d9",
+            "preparation_sha256": "57023cf8e0cae02cf5cc459a4ff6e636f077e059449134808e11863a6135bc30",
+            "tree_sha256": "29fb3bb5d8ad78b7ff125e14a5dc0af6bedb70524f39b5e2a7ff4afb6eb7838e"
+          }
+        },
+        "engine_attempts": 0
+      },
+      "raw_receipts": [
+        {
+          "path": "1hsg-03/observed.json",
+          "sha256": "e9a1f738ac2df2b8916b6beb95ec3fa10256af7aeec668c8ce27ae298130a566",
+          "bytes": 3764
+        },
+        {
+          "path": "terminal-1hsg-02/terminal-summary.json",
+          "sha256": "4686ac11c3b709718b35e2fa2584bf78662341811ca352e5c0f7040122366261",
+          "bytes": 1202
+        },
+        {
+          "path": "receptor-1hsg-03/summary.json",
+          "sha256": "15bb4271d2c05d354a99e37cb1644d2c4c84a4d589f84d637887316b400be89e",
+          "bytes": 2935
+        },
+        {
+          "path": "ligand-1hsg-03/summary.json",
+          "sha256": "b05d75dc5e6a2845e037baaeb4d5f473cf5fffa59e15776bace0ad873ffc8aea",
+          "bytes": 990
+        },
+        {
+          "path": "prep-receptor-1hsg-06/summary.json",
+          "sha256": "4d3866596b6ed655ec21dbbffd3d68f1f678181e8e88618d830e698f19f5c691",
+          "bytes": 763943
+        },
+        {
+          "path": "prep-ligand-1hsg-06/summary.json",
+          "sha256": "2b4e0d135d73238e0f5a13fb8302271f097a1a2be8e8b722c1d8b6228a12c008",
+          "bytes": 57915
+        }
+      ]
+    },
+    {
+      "entry": "1STP",
+      "observed": {
+        "case": "1STP",
+        "owner_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/8",
+        "source": {
+          "path": "1STP.pdb.gz",
+          "bytes": 25709,
+          "sha256": "b774a319f3dd603fa3e056890e4b45a86c87ee0e45f248d7912e51b111d1a90c",
+          "content_sha256": "6fbb3d5c324e717fe7284703426e74ea58191431720daab1b2faa0bbb6430f30"
+        },
+        "source_atoms": 1001,
+        "source_groups": 206,
+        "source_occupancy_sha256_f64le": "3e6eb17c058944683e96237c9edeb7e873ac6ec248d3ee63199b1adeb85cd5b0",
+        "source_occupancy_nonunit": 71,
+        "source_occupancy_minimum": 0.42,
+        "assembly": "1",
+        "structure_index": 0,
+        "assembly_atoms": 4004,
+        "operations": [
+          {
+            "index": 0,
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "translation_nm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "assembly_atom_range": [
+              0,
+              1001
+            ],
+            "source_atom_range": [
+              0,
+              1001
+            ]
+          },
+          {
+            "index": 1,
+            "rotation": [
+              [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                -1.0
+              ]
+            ],
+            "translation_nm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "assembly_atom_range": [
+              1001,
+              2002
+            ],
+            "source_atom_range": [
+              0,
+              1001
+            ]
+          },
+          {
+            "index": 2,
+            "rotation": [
+              [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "translation_nm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "assembly_atom_range": [
+              2002,
+              3003
+            ],
+            "source_atom_range": [
+              0,
+              1001
+            ]
+          },
+          {
+            "index": 3,
+            "rotation": [
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                -1.0
+              ]
+            ],
+            "translation_nm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "assembly_atom_range": [
+              3003,
+              4004
+            ],
+            "source_atom_range": [
+              0,
+              1001
+            ]
+          }
+        ],
+        "verified_atom_labels": [
+          "atom_name",
+          "atom_type",
+          "group_id",
+          "group_name",
+          "chain_name"
+        ],
+        "operator_coordinates_nm_atol": 1e-12,
+        "verified": {
+          "occupancy_sha256_f64le": "b560f903f60ae0e5a5b0d8dda71c35b37735c8fece6318599b179b7d268d3eee",
+          "coordinates_nm_sha256_f64le": "3c19b1d509f78e605358b0a8b01c4588cb469fc0254c44b55967fa5f11efbe81",
+          "target_atom_indices": [
+            901,
+            902,
+            903,
+            904,
+            905,
+            906,
+            907,
+            908,
+            909,
+            910,
+            911,
+            912,
+            913,
+            914,
+            915,
+            916
+          ],
+          "target_atom_names": [
+            "C11",
+            "O11",
+            "O12",
+            "C10",
+            "C9",
+            "C8",
+            "C7",
+            "C2",
+            "S1",
+            "C6",
+            "C5",
+            "N1",
+            "C3",
+            "O3",
+            "N2",
+            "C4"
+          ],
+          "target_coordinates_nm_sha256_f64le": "253e29c379c9b56887dd457493616258c66264cf71a6d4b6c9da423a7785d0c0",
+          "target_group_index": 121,
+          "target_author_id": "300",
+          "all_ligand_group_indices": [
+            121,
+            327,
+            533,
+            739
+          ],
+          "protein_chain_indices": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "protein_atoms": 3604
+        },
+        "observed_h5msm_sha256": "751ba1b782a24993c01308c9ecc7eb8f2cfc60fe9ca2032a2c8c1cb3bc23c5fa",
+        "producer_sha256": "c3e87d075161d7589c2bbdd8621383f5bc026d0c331a219b0e717949aa0d69f3",
+        "bindingmt_base_commit": "b73a8f7b4528fb344a24c2eb16cd728ae1ed6b2e",
+        "molsysmt_commit": "cf88578e1243bef72d46e4ab0e3043994dbd8437",
+        "molsysmt_module": "/fast_data/home/diego/repos@MolI/molsysmt/molsysmt/__init__.py",
+        "molsysmt_extension": "/fast_data/home/diego/repos@MolI/molsysmt/molsysmt/_rust.abi3.so",
+        "molsysmt_extension_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+        "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+        "pyunitwizard_module": "/fast_data/home/diego/repos@MolI/pyunitwizard/pyunitwizard/__init__.py",
+        "units": "Pint, nm/ps"
+      },
+      "terminal": {
+        "terminal_groups": [
+          120,
+          241,
+          362,
+          483
+        ],
+        "generated_output_atom_indices": [
+          901,
+          1803,
+          2705,
+          3607
+        ],
+        "strict_refusal": "Structural inconsistency detected: Atom-domain expansion cannot retain attributes without new values: b_factor, occupancy. Check the reported reason for incompatible geometry, dimensions or index correspondence. When comparing or merging systems, also verify the selected atoms, groups and structures. Docs: https://www.uibcdf.org/MolSysMT",
+        "dropped_attributes": [
+          "b_factor",
+          "occupancy"
+        ],
+        "warnings": [
+          {
+            "category": "StructuralAttributeDropWarning",
+            "message": "Structural attributes were discarded during concatenation: b_factor, occupancy. Use attribute_policy='strict' to reject the operation instead. Docs: https://www.uibcdf.org/MolSysMT"
+          }
+        ],
+        "inference_report_sha256": "b04f7d68ce6c55d6a3fae4574782b5ba8dfa39178c5a57b4a240b053e6001647",
+        "terminal_report_sha256": "2293d8691230343a2d1e1367960c57733edd8f77a43c94b83d2c5c09797ff408",
+        "assembly_to_terminal_map_sha256": "9eaa684d193b9106825db4804500e989d3e4fc454553325d4e25975a0fb51f1a",
+        "h5msm_sha256": "341c36d7875a5960cb5f024e4b3e6e2b9bdb997fd4e33e9f7f4e34569bf6e8ea"
+      },
+      "receptor_template_application": {
+        "chain_applications": [
+          {
+            "assembly_chain": 0,
+            "selection": {
+              "assessment_sha256": "de8e3d58441003047b63491ccc422634361a91970713fbea11f2803f747292c0",
+              "application_sha256": "f7c30435764fea8a1f943054f9fbaf320db62940bbd798571e678fc9f84a2330",
+              "mapped_atoms": 902,
+              "field_coverage": {
+                "atom_type": "present",
+                "atom_id": "conflict",
+                "isotope": "missing",
+                "formal_charge": "present",
+                "atom_is_aromatic": "present",
+                "n_unpaired_electrons": "present",
+                "n_implicit_hydrogens": "present",
+                "n_explicit_hydrogens": "present",
+                "allows_implicit_hydrogens": "present",
+                "atom_stereochemistry": "missing",
+                "bond_id": "missing",
+                "bond_type": "present",
+                "bond_order": "partial",
+                "bond_is_aromatic": "present",
+                "bond_stereochemistry": "missing",
+                "covalent_multiplicity": "present",
+                "coordinates": "present"
+              }
+            },
+            "template_sha256": "8ba4dc5846ea52f35d22e575a358611e1cb7f59d2777a23d734af180dc8915ec",
+            "group_declaration_sha256": "8b5743e63eb95337067c946bb3bac56aecf80660f26c6dccf4e9c7d834becca2",
+            "template_factory_report_sha256": "991573d450cdb7f7bb9d501dd0ae479024eaac06f3e00702f2fde86106de5f0c",
+            "correspondence_sha256": "0677ba238e75ffa4d3195ddc4adc93331b0dc859e7f13fdc041a6cd22810a66b"
+          },
+          {
+            "assembly_chain": 2,
+            "selection": {
+              "assessment_sha256": "9797776b377959b69e5746ebddc63a85c1e9ae18c0535dc458f6372e9a35c6a3",
+              "application_sha256": "40ca839957fff3c0419090e9d2b23be07c367b41e3192b661c01f6680e02c002",
+              "mapped_atoms": 902,
+              "field_coverage": {
+                "atom_type": "present",
+                "atom_id": "conflict",
+                "isotope": "missing",
+                "formal_charge": "present",
+                "atom_is_aromatic": "present",
+                "n_unpaired_electrons": "present",
+                "n_implicit_hydrogens": "present",
+                "n_explicit_hydrogens": "present",
+                "allows_implicit_hydrogens": "present",
+                "atom_stereochemistry": "missing",
+                "bond_id": "missing",
+                "bond_type": "present",
+                "bond_order": "partial",
+                "bond_is_aromatic": "present",
+                "bond_stereochemistry": "missing",
+                "covalent_multiplicity": "present",
+                "coordinates": "present"
+              }
+            },
+            "template_sha256": "8ba4dc5846ea52f35d22e575a358611e1cb7f59d2777a23d734af180dc8915ec",
+            "group_declaration_sha256": "435e9d7359b4ce9741695aa76bb49d644f8b69a81988d90d9970694af6998e65",
+            "template_factory_report_sha256": "991573d450cdb7f7bb9d501dd0ae479024eaac06f3e00702f2fde86106de5f0c",
+            "correspondence_sha256": "9603100d5a9177e09736ffef68175c90ea0b2996e22ca708d2426fecdb97e762"
+          },
+          {
+            "assembly_chain": 4,
+            "selection": {
+              "assessment_sha256": "e9a6fe6950b92702c022c3901bab8f776a5229ac35e5141e3cb1599c0309966a",
+              "application_sha256": "e4c5e9feac4c2b664282e87dd2a380ca208536968aca37892b09a534f80b56ec",
+              "mapped_atoms": 902,
+              "field_coverage": {
+                "atom_type": "present",
+                "atom_id": "conflict",
+                "isotope": "missing",
+                "formal_charge": "present",
+                "atom_is_aromatic": "present",
+                "n_unpaired_electrons": "present",
+                "n_implicit_hydrogens": "present",
+                "n_explicit_hydrogens": "present",
+                "allows_implicit_hydrogens": "present",
+                "atom_stereochemistry": "missing",
+                "bond_id": "missing",
+                "bond_type": "present",
+                "bond_order": "partial",
+                "bond_is_aromatic": "present",
+                "bond_stereochemistry": "missing",
+                "covalent_multiplicity": "present",
+                "coordinates": "present"
+              }
+            },
+            "template_sha256": "8ba4dc5846ea52f35d22e575a358611e1cb7f59d2777a23d734af180dc8915ec",
+            "group_declaration_sha256": "0291458e301bd7a94deb0b0af438877d350f6800b4976abcaa40979a05ee1969",
+            "template_factory_report_sha256": "991573d450cdb7f7bb9d501dd0ae479024eaac06f3e00702f2fde86106de5f0c",
+            "correspondence_sha256": "59f7eff3933d9d46b3bb50b250d0745e7375d617a181183fd5ce243a4bbd215f"
+          },
+          {
+            "assembly_chain": 6,
+            "selection": {
+              "assessment_sha256": "e80ccdfbdaef3be44fa2443acdd731a4e71b0d064c62a068239be6b29ee073f0",
+              "application_sha256": "52d2a92214358a58a94484c9e338a732e7b99594bdd795f0a2547ec75f1d555c",
+              "mapped_atoms": 902,
+              "field_coverage": {
+                "atom_type": "present",
+                "atom_id": "conflict",
+                "isotope": "missing",
+                "formal_charge": "present",
+                "atom_is_aromatic": "present",
+                "n_unpaired_electrons": "present",
+                "n_implicit_hydrogens": "present",
+                "n_explicit_hydrogens": "present",
+                "allows_implicit_hydrogens": "present",
+                "atom_stereochemistry": "missing",
+                "bond_id": "missing",
+                "bond_type": "present",
+                "bond_order": "partial",
+                "bond_is_aromatic": "present",
+                "bond_stereochemistry": "missing",
+                "covalent_multiplicity": "present",
+                "coordinates": "present"
+              }
+            },
+            "template_sha256": "8ba4dc5846ea52f35d22e575a358611e1cb7f59d2777a23d734af180dc8915ec",
+            "group_declaration_sha256": "69600aa0e7f8962bf9251252c7ef1fa2e9dbb1055137527aab7ede025632775b",
+            "template_factory_report_sha256": "991573d450cdb7f7bb9d501dd0ae479024eaac06f3e00702f2fde86106de5f0c",
+            "correspondence_sha256": "aa43a560ebc5a66fd608a32247c1bbbc25c357910dec67a63ad03765504d5a04"
+          }
+        ],
+        "h5msm_sha256": "af6894a7802102f6a2f0fa6d84f393d51478431f6fc86f11001cd0fcfddcc030"
+      },
+      "ligand_template_application": {
+        "assessment_sha256": "6d1317d724ad511c39498b0f493b3f098c953f0aa1d64f24176ad184242e9b30",
+        "application_sha256": "fba8415f14bc478c4f0179772419114f9c82f4c1ddc257a1517316eaebdfa1c4",
+        "mapped_atoms": 16,
+        "field_coverage": {
+          "atom_type": "present",
+          "atom_id": "present",
+          "isotope": "missing",
+          "formal_charge": "present",
+          "atom_is_aromatic": "present",
+          "n_unpaired_electrons": "present",
+          "n_implicit_hydrogens": "present",
+          "n_explicit_hydrogens": "present",
+          "allows_implicit_hydrogens": "present",
+          "atom_stereochemistry": "partial",
+          "bond_id": "missing",
+          "bond_type": "present",
+          "bond_order": "present",
+          "bond_is_aromatic": "present",
+          "bond_stereochemistry": "missing",
+          "covalent_multiplicity": "present",
+          "coordinates": "present"
+        },
+        "template_source_sha256": "8ea3f64fc7bc3c7cfb6a9f32e34f3fa9b37a7ced1d4175738b1bccf7d77cbfe3",
+        "h5msm_sha256": "94d43acc4ada4116d2cf2c4dd3a88bd3623ae4ce9721a10d783b24fa3d50d790"
+      },
+      "receptor_preparation": {
+        "case": "1STP",
+        "source_model_sha256": "af6894a7802102f6a2f0fa6d84f393d51478431f6fc86f11001cd0fcfddcc030",
+        "input_map_sha256": "9eaa684d193b9106825db4804500e989d3e4fc454553325d4e25975a0fb51f1a",
+        "source_connectivity_completeness": "partial",
+        "admitted_model_sha256": "47a5bf1144921def52c2d834f50a1659c3f9b92772297e1cfee3ebd479a05197",
+        "bindingmt": "0.1.0+68.gb2bf853c",
+        "molsysmt_commit": "cf88578e1243bef72d46e4ab0e3043994dbd8437",
+        "molsysmt_extension_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+        "producer_sha256": "0266cefe537fa6850d09cca89accf9b09c35c2a87afa11676cbd061424ea36e0",
+        "preparation": {
+          "hydrogen": {
+            "n_added": 3368,
+            "attribute_policy": "strict",
+            "dropped_attributes": [],
+            "component_count": 4,
+            "expansion_report_sha256": "3dd026bae2c9f7f9e80e5a575f5ec90a65546bc07826c0552dd483116482f686",
+            "hydrogen_labels_sha256": "a55b2dd6330ceaeba361940f10fcc473cc6a96b01aa63e3f11933825192af093",
+            "expanded_h5msm_sha256": "c13f3777e770b2651e1b1823ba40201ae256d3d371f2a415b5af7212ad571bd4"
+          },
+          "receptor": {
+            "sha256": "b1b0ecf9a52ad613690728852ce8ed88aae2277bfa85bbd6ccec32a7a44b775d",
+            "n_written_atoms": 4460,
+            "charge_audit": {
+              "assessment": "consistent",
+              "total_charge": -7.9999999999999964,
+              "expected_total_charge": null,
+              "charge_unit": "elementary_charge"
+            },
+            "bindingmt_preparation_assessment": "unassessed",
+            "maximum_coordinate_error_nm": 4.9974765503946195e-05,
+            "writer_map_sha256": "76621c433c80970b218531510555a5136a6f6096ea5eeb16253296abe3011ef8",
+            "written_to_observed_sha256": "f14b76b253ebec7a06664252a5d49f1c6c16dabae67bd7dc82ee02d51e603089",
+            "preparation_sha256": "791ab587fc2c3625b9e9cd35227849b7f17a5a16cb9d5f3f3a47238878989a4f",
+            "tree_sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        "engine_attempts": 0
+      },
+      "ligand_preparation": {
+        "case": "1STP",
+        "source_model_sha256": "94d43acc4ada4116d2cf2c4dd3a88bd3623ae4ce9721a10d783b24fa3d50d790",
+        "input_map_sha256": "aef209fc9fe84f79ab6dfdd6ce7c31d4dd33ca186cd44738a835b24c9ab5afbf",
+        "source_connectivity_completeness": "complete",
+        "admitted_model_sha256": "94d43acc4ada4116d2cf2c4dd3a88bd3623ae4ce9721a10d783b24fa3d50d790",
+        "bindingmt": "0.1.0+68.gb2bf853c",
+        "molsysmt_commit": "cf88578e1243bef72d46e4ab0e3043994dbd8437",
+        "molsysmt_extension_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+        "producer_sha256": "0266cefe537fa6850d09cca89accf9b09c35c2a87afa11676cbd061424ea36e0",
+        "preparation": {
+          "hydrogen": {
+            "n_added": 15,
+            "attribute_policy": "intersection",
+            "dropped_attributes": [
+              "b_factor",
+              "occupancy"
+            ],
+            "component_count": 1,
+            "expansion_report_sha256": "854ae30ec9d89bcb3d97b08547d55d1c0eea18f778422d4b15833855c46a8fa1",
+            "hydrogen_labels_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "expanded_h5msm_sha256": "4949e8af6539478736a4408c179c242e563b6808093a3bcf1af582c8a0526929"
+          },
+          "box": {
+            "schema_version": "1.0",
+            "type": "BoxRegion",
+            "name": null,
+            "center": {
+              "value": [
+                1.14195,
+                0.2371,
+                -1.1372499999999999
+              ],
+              "unit": "nanometer"
+            },
+            "lengths": {
+              "value": [
+                2.2545,
+                2.2004,
+                2.3518999999999997
+              ],
+              "unit": "nanometer"
+            },
+            "derivation": {
+              "schema": "bindingmt.box_derivation@1",
+              "method": "selection_bounds",
+              "source": {
+                "form": "molsysmt.MolSys",
+                "n_atoms": 16,
+                "fingerprint": null
+              },
+              "selection": "all",
+              "atom_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "structure_indices": 0,
+              "structure_position": 0,
+              "selection_chemical_state": "reference",
+              "structure_chemical_state": {
+                "index": 0,
+                "id": null
+              },
+              "padding": {
+                "value": 0.8,
+                "unit": "nm"
+              },
+              "box": {
+                "center": [
+                  1.14195,
+                  0.2371,
+                  -1.1372499999999999
+                ],
+                "lengths": [
+                  2.2545,
+                  2.2004,
+                  2.3518999999999997
+                ],
+                "unit": "nm"
+              }
+            }
+          },
+          "box_lengths_angstrom": [
+            22.545,
+            22.004,
+            23.519
+          ],
+          "box_axes_above_30_angstrom": [],
+          "classification_sha256": "98b1aa41b1534037ee8c5b5cfbffaebd081baf128de9ea534a570c0ff346b0a4",
+          "cuts_on_expanded_axis": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "cuts_on_observed_axis": [
+            [
+              901,
+              904
+            ],
+            [
+              904,
+              905
+            ],
+            [
+              905,
+              906
+            ],
+            [
+              906,
+              907
+            ],
+            [
+              907,
+              908
+            ]
+          ],
+          "rigid": {
+            "sha256": "741bc0fc99aeb79e6b171dd2329d1d919a516453a10f3e9c013e10f649ec20eb",
+            "n_written_atoms": 18,
+            "charge_audit": {
+              "assessment": "consistent",
+              "total_charge": -0.9999999999999998,
+              "expected_total_charge": null,
+              "charge_unit": "elementary_charge"
+            },
+            "bindingmt_preparation_assessment": "unassessed",
+            "maximum_coordinate_error_nm": 4.548505693424687e-05,
+            "writer_map_sha256": "df05eaaf5f962fec100bdea1901b2998760af57ccee66261ffdf272664722626",
+            "written_to_observed_sha256": "f5d5c44f92e2ea32eef7675e007f6d89fa24b9abec9ae42126c95a240dffe3b3",
+            "preparation_sha256": "2d5d8c7b0bf60d7940f66c7f58ea41293e2ab0ff0fe062a65c7079525db3b39b",
+            "tree_sha256": "2c8065792034b6b9cba7edee631e1502b5b36933d43744d3a2429283c0c91d76"
+          },
+          "cut": {
+            "sha256": "ea3d06e70d74551321adf5f4ef863c72ed8afcac2684122a5fda98e0613a0c4a",
+            "n_written_atoms": 18,
+            "charge_audit": {
+              "assessment": "consistent",
+              "total_charge": -0.9999999999999998,
+              "expected_total_charge": null,
+              "charge_unit": "elementary_charge"
+            },
+            "bindingmt_preparation_assessment": "unassessed",
+            "maximum_coordinate_error_nm": 4.548505693424687e-05,
+            "writer_map_sha256": "c1aed99524fb84f94e889808c2c592ffbf3008d8f3bcf6babbad646637cdb8cc",
+            "written_to_observed_sha256": "973051d6588960285fa443b94d7a9e9825a20796e954c0438dd7b33febed42f5",
+            "preparation_sha256": "aedc9ed26b735edb48b51c0c92362d7b785c9976f048ffc915b3380be9882571",
+            "tree_sha256": "fc12b54440df488d6aca364fe9f881af93368d4cb5bfaa03c955116bb53636a2"
+          }
+        },
+        "engine_attempts": 0
+      },
+      "raw_receipts": [
+        {
+          "path": "1stp-03/observed.json",
+          "sha256": "aef209fc9fe84f79ab6dfdd6ce7c31d4dd33ca186cd44738a835b24c9ab5afbf",
+          "bytes": 4453
+        },
+        {
+          "path": "terminal-1stp-02/terminal-summary.json",
+          "sha256": "4a720521291e2bf9ad7dc35d756dd3c99dba7fc1fe91a3a99e203e1fe459b5ff",
+          "bytes": 1241
+        },
+        {
+          "path": "receptor-1stp-03/summary.json",
+          "sha256": "bd5b28dadb4196e1b8708398a76d923be2ca4a70697962962f9abf7cb245142a",
+          "bytes": 5755
+        },
+        {
+          "path": "ligand-1stp-03/summary.json",
+          "sha256": "9e939171aa01708412e3f626861812277cb408293afb784b6c5a5462bdb7ee33",
+          "bytes": 990
+        },
+        {
+          "path": "prep-receptor-1stp-06/summary.json",
+          "sha256": "5576a2c5f01552dda39bd99748c43f35adeba58b680bc5043f1e5132be8e8e71",
+          "bytes": 1710762
+        },
+        {
+          "path": "prep-ligand-1stp-06/summary.json",
+          "sha256": "f767e6b0179a87bf9299452ab952b6c603adef4d546c9e777d6a30dd6691c8d0",
+          "bytes": 29047
+        }
+      ]
+    }
+  ],
+  "registration": {
+    "path": "registration.json",
+    "sha256": "482487ab7a2bae590e739e202c1fbd62d4ccc40fecb1789407662333b7fb7510",
+    "bytes": 35913
+  },
+  "engine_attempts": 0,
+  "resources": [
+    {
+      "cell": "evaluation-controls-01",
+      "exit_code": 0,
+      "seconds": 3.507,
+      "minimum_kib": 45086544,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 283624,
+      "raw_log": {
+        "path": "evaluation-controls-01.log",
+        "sha256": "fe8b7e66c239541b3b148dc3a6381b9be5986c838f8ee69b358ff5d3eb8b6604",
+        "bytes": 1082
+      }
+    },
+    {
+      "cell": "first-row-dry-check",
+      "exit_code": 0,
+      "seconds": 10.769,
+      "minimum_kib": 44487036,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 285916,
+      "raw_log": {
+        "path": "first-row-dry-check.log",
+        "sha256": "1cc2769aa8be470c43501c583f7581ae306cdd7358319c27b3624b2c7ccceb25",
+        "bytes": 1540
+      }
+    },
+    {
+      "cell": "focused-pytest-01",
+      "exit_code": 2,
+      "seconds": 4.258,
+      "minimum_kib": 45817824,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 297520,
+      "raw_log": {
+        "path": "focused-pytest-01.log",
+        "sha256": "a34147e5a641835f8f667141ce0287c197ff75bcc31d9bd6d82f23d3fd58e0f7",
+        "bytes": 3870
+      }
+    },
+    {
+      "cell": "focused-pytest-02",
+      "exit_code": 0,
+      "seconds": 110.934,
+      "minimum_kib": 43737156,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 1001128,
+      "raw_log": {
+        "path": "focused-pytest-02.log",
+        "sha256": "58a312f1dc6d66c8bc519aead96cfca032ef1fc292d33e8cebeea2e64bcb341e",
+        "bytes": 1544
+      }
+    },
+    {
+      "cell": "focused-pytest-03",
+      "exit_code": 0,
+      "seconds": 13.524,
+      "minimum_kib": 44310548,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 323656,
+      "raw_log": {
+        "path": "focused-pytest-03.log",
+        "sha256": "e9a9c55d309f3b8c5ce92a5164ffa2c40ee172e19f05a8c25d63f78270490b41",
+        "bytes": 1025
+      }
+    },
+    {
+      "cell": "ligand-1hsg-02",
+      "exit_code": 1,
+      "seconds": 2.255,
+      "minimum_kib": 46437792,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 201864,
+      "raw_log": {
+        "path": "ligand-1hsg-02.log",
+        "sha256": "8399488fd2915e7d89d4547dedf3820fddf9346906a29ca4488d12a425414f48",
+        "bytes": 2085
+      },
+      "diagnostic": "KeyError: 'aromatic'"
+    },
+    {
+      "cell": "ligand-1hsg-03",
+      "exit_code": 0,
+      "seconds": 2.506,
+      "minimum_kib": 46097424,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 204000,
+      "raw_log": {
+        "path": "ligand-1hsg-03.log",
+        "sha256": "7925b18545cb8a67fb4e040304617540adcc2758937d6a9bb2e23751e3ea063f",
+        "bytes": 1218
+      }
+    },
+    {
+      "cell": "ligand-1stp-02",
+      "exit_code": 1,
+      "seconds": 2.005,
+      "minimum_kib": 46423416,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 170408,
+      "raw_log": {
+        "path": "ligand-1stp-02.log",
+        "sha256": "cdceda239a606314355452b16212ce1a3b26a90bd901c92aa32a3c4d78a65173",
+        "bytes": 2085
+      },
+      "diagnostic": "KeyError: 'aromatic'"
+    },
+    {
+      "cell": "ligand-1stp-03",
+      "exit_code": 0,
+      "seconds": 2.255,
+      "minimum_kib": 46149928,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 171972,
+      "raw_log": {
+        "path": "ligand-1stp-03.log",
+        "sha256": "73e0832a92b17c6ea7ac28adf39375a4180c894da21c18e3b22d66feb4f3d219",
+        "bytes": 1219
+      }
+    },
+    {
+      "cell": "prep-ligand-1hsg-01",
+      "exit_code": 1,
+      "seconds": 2.254,
+      "minimum_kib": 46404352,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 203068,
+      "raw_log": {
+        "path": "prep-ligand-1hsg-01.log",
+        "sha256": "84e35b4d2cb5713f6c5b8a558b79f5a6077da2c6440142d6f718ca4f4a75a440",
+        "bytes": 2034
+      }
+    },
+    {
+      "cell": "prep-ligand-1hsg-02",
+      "exit_code": 0,
+      "seconds": 3.506,
+      "minimum_kib": 46334448,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 205708,
+      "raw_log": {
+        "path": "prep-ligand-1hsg-02.log",
+        "sha256": "a448662b7eade7398d3e051a80290664a746883b5b3a7ec64a4b7469d727a849",
+        "bytes": 1419
+      }
+    },
+    {
+      "cell": "prep-ligand-1hsg-04",
+      "exit_code": 0,
+      "seconds": 3.507,
+      "minimum_kib": 45828276,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 205936,
+      "raw_log": {
+        "path": "prep-ligand-1hsg-04.log",
+        "sha256": "291ee6e116874d52776039e7a2fe9f04d7d70c4343a460535bf5a9f397fb593e",
+        "bytes": 1419
+      }
+    },
+    {
+      "cell": "prep-ligand-1hsg-06",
+      "exit_code": 0,
+      "seconds": 4.007,
+      "minimum_kib": 45966752,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 301376,
+      "raw_log": {
+        "path": "prep-ligand-1hsg-06.log",
+        "sha256": "780e568ff5d7428ced3abe0b9447e668cb01d0d54c710d92662dc261370e42eb",
+        "bytes": 1420
+      }
+    },
+    {
+      "cell": "prep-ligand-1stp-01",
+      "exit_code": 1,
+      "seconds": 3.006,
+      "minimum_kib": 46398040,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 204840,
+      "raw_log": {
+        "path": "prep-ligand-1stp-01.log",
+        "sha256": "a1ce0aa637259abedbdb02ee59848e997dcf23c0338995bbc3371ffc04da6c31",
+        "bytes": 3761
+      },
+      "diagnostic": "pyunitwizard._private.exceptions.not_implemented_form_error.NotImplementedFormError: The form '<class 'numpy.ndarray'>' is not implemented. Check supported forms in documentation. Docs: https://uibcdf.org/pyunitwizard"
+    },
+    {
+      "cell": "prep-ligand-1stp-02",
+      "exit_code": 0,
+      "seconds": 3.006,
+      "minimum_kib": 46478640,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 205004,
+      "raw_log": {
+        "path": "prep-ligand-1stp-02.log",
+        "sha256": "363e034cc46c76197e8b84999320e51e625804adb51d0c473af4406b63ab53ab",
+        "bytes": 1420
+      }
+    },
+    {
+      "cell": "prep-ligand-1stp-04",
+      "exit_code": 0,
+      "seconds": 3.257,
+      "minimum_kib": 44461712,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 205456,
+      "raw_log": {
+        "path": "prep-ligand-1stp-04.log",
+        "sha256": "2cdfe71e4daf4cc1a5e92f6cf473470596513d469c1b085d88d3a9da1f8d1b38",
+        "bytes": 1419
+      }
+    },
+    {
+      "cell": "prep-ligand-1stp-06",
+      "exit_code": 0,
+      "seconds": 4.258,
+      "minimum_kib": 44189460,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 302024,
+      "raw_log": {
+        "path": "prep-ligand-1stp-06.log",
+        "sha256": "9834ea49f277dc5580d67ccdcd8e87cac92f13ce628e3f3b6e9c660650bea20e",
+        "bytes": 1420
+      }
+    },
+    {
+      "cell": "prep-receptor-1hsg-01",
+      "exit_code": 1,
+      "seconds": 2.756,
+      "minimum_kib": 46349848,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 231940,
+      "raw_log": {
+        "path": "prep-receptor-1hsg-01.log",
+        "sha256": "95a3927d91827e75e2d3cfb272f2754b4f49ecef0752410b943d91c38e544052",
+        "bytes": 4121
+      },
+      "diagnostic": "molsysmt._private.smonitor.exceptions.StructuralInconsistencyError: Structural inconsistency detected: The declared hydrogen inventory is unresolved or conflicting: incomplete_connectivity. Check the reported reason for incompatible geometry, dimensions or index correspondence. When comparing or merging systems, also verify the selected atoms, groups and structures. Docs: https://www.uibcdf.org/MolSysMT"
+    },
+    {
+      "cell": "prep-receptor-1hsg-02",
+      "exit_code": 1,
+      "seconds": 17.779,
+      "minimum_kib": 46079760,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 461856,
+      "raw_log": {
+        "path": "prep-receptor-1hsg-02.log",
+        "sha256": "83a66e6ab5150cd5dd1a533f32994210efb438693c1fb73f43b8dee3076e9836",
+        "bytes": 3974
+      },
+      "diagnostic": "molsysmt._private.smonitor.exceptions.StructuralInconsistencyError: Structural inconsistency detected: Fixed-state hydrogen addition requires one connected isolated ligand.. Check the reported reason for incompatible geometry, dimensions or index correspondence. When comparing or merging systems, also verify the selected atoms, groups and structures. Docs: https://www.uibcdf.org/MolSysMT"
+    },
+    {
+      "cell": "prep-receptor-1hsg-03",
+      "exit_code": 1,
+      "seconds": 35.81,
+      "minimum_kib": 45436964,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 689760,
+      "raw_log": {
+        "path": "prep-receptor-1hsg-03.log",
+        "sha256": "9c33850701095e741dcd2e6b235301e27871823a09724f2459ddf6ca36e18818",
+        "bytes": 2296
+      },
+      "diagnostic": "UnboundLocalError: cannot access local variable 'report' where it is not associated with a value"
+    },
+    {
+      "cell": "prep-receptor-1hsg-04",
+      "exit_code": 0,
+      "seconds": 47.578,
+      "minimum_kib": 44514568,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 688824,
+      "raw_log": {
+        "path": "prep-receptor-1hsg-04.log",
+        "sha256": "b40518c2b9f9f59ae3f1f0e357deb246684a9c8d68dfad658af098d0f1dd48b7",
+        "bytes": 1276
+      }
+    },
+    {
+      "cell": "prep-receptor-1hsg-06",
+      "exit_code": 0,
+      "seconds": 28.798,
+      "minimum_kib": 45747860,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 449724,
+      "raw_log": {
+        "path": "prep-receptor-1hsg-06.log",
+        "sha256": "ec34e2a439e6c25fa45d97c28942fc0abb6e075e134b7172d26aab14832387ec",
+        "bytes": 1409
+      }
+    },
+    {
+      "cell": "prep-receptor-1stp-01",
+      "exit_code": 1,
+      "seconds": 4.008,
+      "minimum_kib": 46311488,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 309348,
+      "raw_log": {
+        "path": "prep-receptor-1stp-01.log",
+        "sha256": "936eaf05e9efb72732eba27c3df30c06fdf11ee073528915620c5c7e63bb78be",
+        "bytes": 4121
+      },
+      "diagnostic": "molsysmt._private.smonitor.exceptions.StructuralInconsistencyError: Structural inconsistency detected: The declared hydrogen inventory is unresolved or conflicting: incomplete_connectivity. Check the reported reason for incompatible geometry, dimensions or index correspondence. When comparing or merging systems, also verify the selected atoms, groups and structures. Docs: https://www.uibcdf.org/MolSysMT"
+    },
+    {
+      "cell": "prep-receptor-1stp-02",
+      "exit_code": 1,
+      "seconds": 55.84,
+      "minimum_kib": 45335036,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 1136672,
+      "raw_log": {
+        "path": "prep-receptor-1stp-02.log",
+        "sha256": "a024f7ea26e6b6108fe6475ccea52c876efc64b8c860d89410199b4df09bc471",
+        "bytes": 3976
+      },
+      "diagnostic": "molsysmt._private.smonitor.exceptions.StructuralInconsistencyError: Structural inconsistency detected: Fixed-state hydrogen addition requires one connected isolated ligand.. Check the reported reason for incompatible geometry, dimensions or index correspondence. When comparing or merging systems, also verify the selected atoms, groups and structures. Docs: https://www.uibcdf.org/MolSysMT"
+    },
+    {
+      "cell": "prep-receptor-1stp-03",
+      "exit_code": -15,
+      "seconds": 120.207,
+      "minimum_kib": 43428524,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": "two-minute cell limit reached",
+      "peak_rss_kib": null,
+      "raw_log": {
+        "path": "prep-receptor-1stp-03.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "cell": "prep-receptor-1stp-04",
+      "exit_code": -15,
+      "seconds": 120.202,
+      "minimum_kib": 43584008,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": "two-minute cell limit reached",
+      "peak_rss_kib": null,
+      "raw_log": {
+        "path": "prep-receptor-1stp-04.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "cell": "prep-receptor-1stp-05",
+      "exit_code": 0,
+      "seconds": 82.631,
+      "minimum_kib": 44882292,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 653032,
+      "raw_log": {
+        "path": "prep-receptor-1stp-05.log",
+        "sha256": "1071190b1c98ead0090ed6f3b63cb353b033eb4201e55524945e11b5c5d88d24",
+        "bytes": 1411
+      }
+    },
+    {
+      "cell": "prep-receptor-1stp-06",
+      "exit_code": 0,
+      "seconds": 80.133,
+      "minimum_kib": 43805448,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 669288,
+      "raw_log": {
+        "path": "prep-receptor-1stp-06.log",
+        "sha256": "5f67b552e95250728adb1021c1dea1d88bcc50a34c44b2da4ffbc694f628f98e",
+        "bytes": 1410
+      }
+    },
+    {
+      "cell": "receptor-1hsg-03",
+      "exit_code": 0,
+      "seconds": 13.021,
+      "minimum_kib": 46216536,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 277036,
+      "raw_log": {
+        "path": "receptor-1hsg-03.log",
+        "sha256": "cd9b36ea93ee8720aa8944d0d0ff62ca35d0bf7b278feb460e9a353b7941cbb8",
+        "bytes": 1225
+      }
+    },
+    {
+      "cell": "receptor-1stp-03",
+      "exit_code": 0,
+      "seconds": 30.549,
+      "minimum_kib": 45918128,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 384216,
+      "raw_log": {
+        "path": "receptor-1stp-03.log",
+        "sha256": "2c5da8b2e378255c640ca232c7fbfdb448bddf0103c4048c27d6cef8cbd23284",
+        "bytes": 1226
+      }
+    },
+    {
+      "cell": "recover-1hsg-03",
+      "exit_code": 0,
+      "seconds": 2.506,
+      "minimum_kib": 45976960,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 269184,
+      "raw_log": {
+        "path": "recover-1hsg-03.log",
+        "sha256": "89611c0b68bc4f953c8fee3e2c093aea2e5e41e4cc38ab02bf6cfa772a50a9f8",
+        "bytes": 1061
+      }
+    },
+    {
+      "cell": "recover-1stp-01",
+      "exit_code": 1,
+      "seconds": 3.257,
+      "minimum_kib": 45938792,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 167268,
+      "raw_log": {
+        "path": "recover-1stp-01.log",
+        "sha256": "323852261f88a034d5213124e731014b2c511c370e6616107bc2c9a76d2fc502",
+        "bytes": 44654
+      },
+      "diagnostic": "molsysmt._private.smonitor.exceptions.ArgumentError: 'selection' contains out-of-range chain indices [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 8"
+    },
+    {
+      "cell": "recover-1stp-02",
+      "exit_code": 1,
+      "seconds": 2.506,
+      "minimum_kib": 46343004,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 166308,
+      "raw_log": {
+        "path": "recover-1stp-02.log",
+        "sha256": "41310a03f5e6c39782a720f1a8bcc5538d5e339645cafb691353af76252d48c1",
+        "bytes": 1479
+      },
+      "diagnostic": "AttributeError: 'list' object has no attribute 'tolist'"
+    },
+    {
+      "cell": "recover-1stp-03",
+      "exit_code": 0,
+      "seconds": 3.257,
+      "minimum_kib": 45933976,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 271420,
+      "raw_log": {
+        "path": "recover-1stp-03.log",
+        "sha256": "0967c7a6d070a49992e071ce03ff8fc4101ff2a6de8bf05521693f6fdefcfb4d",
+        "bytes": 1063
+      }
+    },
+    {
+      "cell": "register-01",
+      "exit_code": 1,
+      "seconds": 1.003,
+      "minimum_kib": 45644896,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 160320,
+      "raw_log": {
+        "path": "register-01.log",
+        "sha256": "e673cb3a81dd21c910074439144593dec3bfcfecfa9628836e490dd0f57b4edf",
+        "bytes": 2815
+      }
+    },
+    {
+      "cell": "register-02",
+      "exit_code": 0,
+      "seconds": 5.011,
+      "minimum_kib": 43564940,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 804728,
+      "raw_log": {
+        "path": "register-02.log",
+        "sha256": "eab951ce704d91d5ec41049a228c8621dbfac0a8d0763d69c69a993a49153826",
+        "bytes": 1832
+      }
+    },
+    {
+      "cell": "terminal-1hsg-01",
+      "exit_code": 1,
+      "seconds": 3.257,
+      "minimum_kib": 46418540,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 184908,
+      "raw_log": {
+        "path": "terminal-1hsg-01.log",
+        "sha256": "5adae3b887f342a421aedb4b04441efb26d7ec851f90e3bd0b1d1c6ac3db7110",
+        "bytes": 2090
+      },
+      "diagnostic": "AttributeError: 'Bonds_DataFrame' object has no attribute 'pairs'"
+    },
+    {
+      "cell": "terminal-1hsg-02",
+      "exit_code": 0,
+      "seconds": 4.759,
+      "minimum_kib": 46387448,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 221124,
+      "raw_log": {
+        "path": "terminal-1hsg-02.log",
+        "sha256": "4babfd4b8121a1f3809ccd1fe3edccb17c8293dacefd772d27804d630cb60afb",
+        "bytes": 1098
+      }
+    },
+    {
+      "cell": "terminal-1stp-01",
+      "exit_code": 1,
+      "seconds": 4.759,
+      "minimum_kib": 46417988,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 207804,
+      "raw_log": {
+        "path": "terminal-1stp-01.log",
+        "sha256": "654ca8d54683eee787ef3378cac93c1868e06fe105f89f89fde61ba7bf1ae0f6",
+        "bytes": 2091
+      },
+      "diagnostic": "AttributeError: 'Bonds_DataFrame' object has no attribute 'pairs'"
+    },
+    {
+      "cell": "terminal-1stp-02",
+      "exit_code": 0,
+      "seconds": 8.265,
+      "minimum_kib": 46350920,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 250972,
+      "raw_log": {
+        "path": "terminal-1stp-02.log",
+        "sha256": "7d5f9cd848c10c1a4000303ebe43521d54d3f26f43e35c260277ef66e53bfdde",
+        "bytes": 1100
+      }
+    }
+  ]
+}

@@ -191,7 +191,9 @@ rigid/explicit-cut arms, three seeds and two effort levels (at most 24 searches)
 Their source files, assemblies, chemical states, maps and resource/producer
 identities are not yet admitted. This is a design, not an execution registration
 or new scientific result. Existing cases remain development/regression evidence
-with separate populations. The next step is source/admission review under #33.
+with separate populations. The [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md)
+takes up current admission work under
+[BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8).
 
 The [provider inventory](validation/molecular_plausibility_inventory_2026-11-04.md)
 records public MolSysMT coverage/CIP/geometry primitives and the distinction

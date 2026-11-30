@@ -1,0 +1,136 @@
+# 0.4.0 panel preparation checkpoint
+
+[BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8) owns the
+[0.4.0 qualification plan](scientific_panel_plan_0.4.0.md).
+The two assembly and chemistry checks use fresh derivatives from the
+archived sources. See the [execution receipt](data/panel_0.4.0/checkpoint_2026-11-30.json)
+for exact source, producer, artifact and resource identities.
+
+## Observed references
+
+The imported MolSysMT checkout was `cf88578e1243bef72d46e4ab0e3043994dbd8437`,
+a descendant of the [#667 occupancy fix](https://git.uibcdf.org/MolI/molsysmt/issues/667).
+The loaded native extension SHA-256 was
+`c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4`.
+
+| Assembly 1, structure 0 | Occupancy checked atom by atom | Selected target |
+| --- | --- | --- |
+| 1HSG | All 1,686 values passed through one operator and H5MSM 1.0 readback. | Group 198, MK1 author group 902, 45 heavy atoms. |
+| 1STP | All 4,004 values matched the 1,001 source values in each of four ordered operator blocks after readback. The source has 71 non-unit values and a minimum of 0.42. | Group 121, BTN author group 300, 16 heavy atoms. Other BTN groups 327, 533 and 739 remain in the observed reference. |
+
+The [assembly producer](data/panel_0.4.0/recover_assembly.py) verifies labels
+and operator-transformed coordinates for every atom. It checks exact
+coordinates and occupancies across the serialization boundary, with the
+operator comparison at an absolute tolerance of `1e-12 nm`.
+The observed assemblies preserve all their waters.
+
+## Models and preparation
+
+The [model producer](data/panel_0.4.0/apply_models.py) regenerated two 1HSG
+and four 1STP terminal `OXT` atoms. Each is bonded to the mapped observed
+terminal carbon, with an absent source index for the new oxygen. Strict
+completion refused the missing new-atom attributes. Under intersection,
+MolSysMT reported dropping `b_factor` and `occupancy` on the derived receptor.
+The exact original coordinates and the observed assembly records survive.
+
+All six archived peptide templates and both ligand hypotheses were applied
+after explicit map and graph assessment. Retained coordinates, labels,
+out-of-scope chemical assignments and the native history passed the
+correspondence and H5MSM checks. Case chemistry remains a declared model
+hypothesis. The source model digests and application reports are in the
+receipt.
+
+The whole receptor H-placement attempts refused `incomplete_connectivity`
+after the selected-chain transfers. MolSysMT independently certified each
+isolated chain through its complete template application. Merging those
+components retained their original labels, coordinates, graph and chemical
+field values. A second whole-receptor placement attempt refused because
+fixed-state placement requires a single isolated connected component.
+The [preparation producer](data/panel_0.4.0/prepare_inputs.py) therefore
+places declared H per chemically complete connected chain and merges those
+generated structures in verified order. It retains the native reports for
+the mapped component route and the raw logs preserve the original refusals.
+
+Two combined 1STP attempts reached the two-minute local cell limit with
+memory headroom. Using the detached post-terminal carriers for the separate
+template applications reduced repeated preparation histories. The verified
+receptor assembly retained the same coordinates, labels, bond pairs and
+chemical field values, and the 1STP preparation completed. The first
+registration also detected an intervening change in the shared MolSysMT
+checkout. Both cases were replayed against a private detached checkout
+of the observed source revision and its matching native extension.
+
+Both ligand arms share the same expanded fixed-state coordinates and
+chemical field values. The flexible arm selects the provider's complete
+`conjugation_restricted` set of eligible bonds. It records their observed
+atom pairs and verifies the actual written PDBQT branches on readback.
+The two receptors and four ligands retain all original heavy atoms.
+Ligand generation explicitly drops `b_factor` and `occupancy` from the
+expanded working copies. The strict receptor H stage reports no additional
+structural-attribute loss. PDBQT readback agrees with the full-precision
+native axes within `5.0001e-5 nm` for coordinates and `0.00050001 e`
+for partial charges. The BindingMT charge audit is consistent for all
+exports. Scientific readiness beyond the declared workflow remains open.
+
+| Case | Receptor H added | Receptor PDBQT atoms | Ligand H added | Ligand PDBQT atoms per arm | Active bonds in flexible arm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1HSG/MK1 | 1,613 | 1,849 | 47 | 49 | 12 |
+| 1STP/BTN | 3,368 | 4,460 | 15 | 18 | 5 |
+
+## Search domain review
+
+The two boxes derive from their mapped observed heavy-atom bounds with a
+fixed 8 Å padding on every side. The 1HSG X dimension reaches 30.854 Å.
+Its full box is 30.854 × 26.214 × 24.635 Å, about 19,925 Å³.
+The 1STP box is 22.545 × 22.004 × 23.519 Å. Keep the original bounds
+and apply the registered 600 s limit to the first eligible 1HSG row.
+Update subsequent timing estimates from measured rows.
+
+## Registered execution and replay controls
+
+Vina 1.2.7 accepted the exact receptor and ligand PDBQT inputs for all four
+arms during native input parsing. The
+[immutable registration](data/panel_0.4.0/registration_2026-11-30.json)
+binds those files, the native extension and linked libraries, both boxes,
+the producer, the protocol and 24 ordered eligible rows. All 24 rows
+remain unattempted. The same bytes are registered across seeds and effort
+levels within each arm.
+
+The [row producer and evaluator](data/panel_0.4.0/registered_search.py) verify
+that a reconstructed prepared problem reproduces the registered PDBQT bytes
+before dispatch. The evaluator first audits saved capture integrity and uses
+the native export and pose axes to construct the mapped heavy-atom
+comparison. Two synthetic controls on the registered flexible-arm axes
+reproduced a first-pose miss at 2.001 Å and a later recovery at 0 Å.
+The separate empty-result controls reported zero poses, and the capture
+mismatch controls refused substitution. The synthetic controls recorded zero
+panel searches.
+
+Local molecular work ran serially on Ixtlilton, logical CPU 6, nice 10,
+one worker and a monitored 13 GiB memory reserve. The
+[execution receipt](data/panel_0.4.0/checkpoint_2026-11-30.json) binds accepted
+outputs, diagnostics and interrupted attempts within
+`.molsyssuite/bindingmt-panel-040.xVerSV/`. The isolated MolSysMT checkout and
+pinned Vina environment are retained there or referenced by absolute path
+from the registration. The derived files remain in local checkout storage.
+Relocation and long-term custody are part of the scientific closeout.
+
+The row 0 dry check reconstructed the prepared inputs from the registered
+H5MSM files, reproduced both PDBQT byte strings and validated the restored
+`VinaProtocol`. The focused native export, mapped-pose, redocking and
+reporting selection passed 188 tests under the pinned provider. Its first
+collection attempted to import Vina before the optional module path was
+supplied. The corrected selection supplied the registered Vina distribution.
+Ruff, developer-guide indexes and shared resource validation also passed.
+This increment carries local evidence. Remote CI is skipped for the source
+checkpoint and the full release suite remains a later gate.
+
+The next action is row 0, 1HSG rigid, seed 7, exhaustiveness 1. Reserve an
+operator-confirmed heavy-work turn with enough time for the 600 s row and
+artifact verification. Use the registered interpreter and isolated MolSysMT
+source on `PYTHONPATH`, with the Vina shared-library paths in the registration.
+The `execute` subcommand takes the frozen registration, zero-based row
+index and a fresh result directory. The `evaluate` subcommand reopens a
+retained result. Keep the untouched result and the separate evaluation.
+Study relocation and matrix interpretation start from actual saved rows.
+[Ixtlilton scheduling procedure](https://git.uibcdf.org/MolI/MolI-Infraestructura/src/branch/main/operations/ixtlilton-local-ci.md#interim-manual-work-on-ixtlilton).

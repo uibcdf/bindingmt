@@ -10,7 +10,8 @@ points to `f7e6df6b` and includes [direct H5BDM reopening](h5bdm_implementation_
 and the matched 3PTB RMSD report. The [Core candidate review](CORE_MVP_STATUS.md#candidate-review-for-the-rigid-vina-profile)
 records 403 tests on the private `a7ddbb3f` wheel and evidence against the
 35 criteria. The [complete Linux run](RELEASE_MILESTONES.md#full-linux-qualification-of-the-030-source-candidate)
-passed on the tagged commit. Conda delivery is deferred.
+passed on the tagged commit. The [0.4.0 scientific plan](validation/scientific_panel_plan_0.4.0.md)
+carries the original two-case diagnostic panel forward. Conda delivery is deferred.
 
 The [installed Site and Interface check](releases/0.2.0_candidate.md#installed-site-and-interface-check-on-the-successor-wheel)
 receives the native, TopoMT and PharmacophoreMT profiles and the saved
@@ -18,9 +19,10 @@ PeptideMT exchanges on `9442a721`. Carry the exact packets and the migrated
 PeptideMT reader into the public candidate review under
 [BindingMT #66](https://git.uibcdf.org/MolI/bindingmt/issues/66).
 
-The [operational roadmap](ROADMAP.md#current-operational-plan) records the
-pause after [read-only per-chain template assessment](validation/panel_chain_assessment_2026-11-25.md)
-on the original scientific panel. The
+The [0.4.0 panel checkpoint](validation/scientific_panel_checkpoint_2026-11-30.md)
+records both verified assembly readbacks, six terminal additions and eight
+chemical applications, and the four eligible arms in the frozen 24-row
+search registration. The
 [binding request quickstart receipt](binding_site_owner_receiving.md#public-request-quickstart)
 records the source example under both Pint policies.
 
@@ -1904,19 +1906,13 @@ implemented API or record-only test is not acceptance of a scientific workflow.
    `2325038e8` receiving supersedes that one-carrier hold. Actual browser/comm/
    canvas stays under the maintainer's #52/#60 scheduling decision. Do not start
    a server/kernel/browser or re-evaluate the four unmeasured poses implicitly.
-5. On resumption, advance the original scientific panel in
-   [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8). Use the
-   received six-chain/ligand references and
-   [MolSysMT #558 map/history evidence](validation/panel_terminal_receiving_2026-11-11.md).
-   Carry the [recorded environment disposition](validation/scientific_panel_environment_disposition_2026-11-25.md)
-   and the [completed terminal maps](validation/panel_terminal_completion_2026-11-25.md)
-   into template application on fresh copies, using the completed
-   [read-only chain assessments](validation/panel_chain_assessment_2026-11-25.md).
-   [MolSysMT #667](https://git.uibcdf.org/MolI/molsysmt/issues/667)
-   owns the occupancy loss before terminal completion.
-   Keep the original panel and its
-   positive/adverse controls. General restoration and partial-input limits
-   under #599/#447/#521 retain provider owners.
+5. Continue the original scientific panel under the
+   [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md) and the
+   [executed checkpoint](validation/scientific_panel_checkpoint_2026-11-30.md).
+   [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8) owns admission.
+   Use the retained maps, exact preparation evidence and the declared panel
+   matrix. General restoration and partial-input limits under #599/#447/#521
+   retain provider owners.
 6. Keep routine work on participating editable source checkouts and verify
    changed boundaries with exact source/native identities. Current `efbe67e1` receives the new bounded E3 profile. The
    earlier `fab8cbccf` geometry/eight-cell E4 Python selections retain their

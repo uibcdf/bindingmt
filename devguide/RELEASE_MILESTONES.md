@@ -109,6 +109,19 @@ tag was read back at the exact qualified SHA. Forgejo reported zero Actions
 tasks and an empty Release list. The earlier private wheel and public delivery
 retain their evidence and scope.
 
+## Proposed objectives for 0.4.0
+
+Qualify known-site Vina redocking on **1HSG/MK1 and 1STP/BTN**. The
+[detailed scientific plan](validation/scientific_panel_plan_0.4.0.md) defines
+admission, the proposed 24-row matrix, the 2 Å positional RMSD and ranking
+criteria, resource limits, evidence readback and milestone completion.
+Panel admission is owned by [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8).
+
+The [2026-11-30 checkpoint](validation/scientific_panel_checkpoint_2026-11-30.md)
+verifies assembly occupancy and correspondence for both cases and records
+template application and preparation evidence. OpenPLBind, broader Extended
+MVP qualification and public Conda delivery have their own plans.
+
 ## Why consolidate intermediate versions
 
 BindingMT has meaningful software, workflow and scientific checkpoints worth
