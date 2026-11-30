@@ -416,8 +416,8 @@ guards are implemented. Immediate Python player notifications arrived with
 MolSysViewer #291. The live 3PTB notebook reviews exercise the table,
 navigation and overlay controls and check the rendered framing and reference
 comparison. Standalone HTML, Qt and popup-specific qualification retain
-their own host scope. The private tag decision follows the full Linux run on
-selected source `f7e6df6b`.
+their own host scope. The private `0.3.0` source tag points to `f7e6df6b`, which
+passed the full Linux run.
 
 The historical scene review is tracked under #52. Public delivery stays with
 #30/#47, and molecular recovery/reader limits with #4/#49/#33 and the providers.

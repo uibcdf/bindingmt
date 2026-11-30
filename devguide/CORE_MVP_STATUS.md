@@ -68,9 +68,10 @@ affinity, general model suitability or automatic preparation policy is inferred.
 profile. **Partial** identifies an actual remaining boundary. **Deferred** means
 the required observation is intentionally unperformed. These are evidence
 descriptions, not new report statuses or blanket acceptance of a whole gate.
-The bounded Core profile has local evidence, including the exact-candidate
-Linux source suite. The tag decision is still open. Broader scientific and
-public-boundary questions retain their owners.
+The bounded Core profile has local evidence, including the exact tagged
+Linux source suite. [Private source milestone 0.3.0](RELEASE_MILESTONES.md#development-toward-030)
+marks that profile on `f7e6df6b`. Broader scientific and public-boundary
+questions retain their owners.
 
 The later E5 receiving U below adds actual source-free reconstruction of one
 stored representative workflow without accepting additional Core criteria or
@@ -148,8 +149,9 @@ their original producers.
 The [full Linux qualification](RELEASE_MILESTONES.md#full-linux-qualification-of-the-030-source-candidate)
 on selected commit `f7e6df6b` passed 4,229 tests with 26 optional reference
 cases skipped. The native redocking control that was outside the focused
-installed selection passed in this run. The private tag decision, broader
-chemistry panel and Conda publication retain their own milestones.
+installed selection passed in this run. The private `0.3.0` tag points to
+that commit. The broader chemistry panel and Conda publication retain their
+own milestones.
 
 ## All 35 Core criteria
 
@@ -216,9 +218,8 @@ the evidence keys above identify executed results and their limits.
    post-1.0 H5MSM 0.6 MolecularMechanics persistence, not a prerequisite for the
    declared linked-bundle workflow or a reason to invent a BindingMT archive.
 4. #52/#60 have 3PTB live notebook navigation, framing and visual comparison.
-   The full local Linux suite passed for selected tag candidate `f7e6df6b`.
-   Use these receipts for the maintainer's private tag decision. The
-   [public readiness review](validation/public_candidate_readiness.md)
+   The full local Linux suite passed for private tag `0.3.0` at `f7e6df6b`.
+   The [public readiness review](validation/public_candidate_readiness.md)
    verifies current registry/archive facts and candidate controls; required
    MolSysMT APIs are absent from the inspected main/staging files. Public
    API minima, actual candidate/platform admission stay #30/#47 and do not

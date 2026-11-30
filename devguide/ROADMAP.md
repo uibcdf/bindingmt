@@ -7,15 +7,16 @@ passes 126 tests and receives mapped T1 and the PeptideMT exchanges on one
 private wheel from `9442a721`. Exact-tag validation and public Conda delivery
 retain their own evidence requirements.
 
-The next [development milestone](RELEASE_MILESTONES.md#development-toward-030)
-is `0.3.0` for the declared Core profile. The
+The [private 0.3.0 source milestone](RELEASE_MILESTONES.md#development-toward-030)
+points to `f7e6df6b` for the declared Core profile. The
 [direct H5BDM reopen](h5bdm_implementation_plan.md#reopen-a-saved-docking-study-in-docking-explorer)
 connects the saved 3PTB and 5X72 studies to Docking Explorer. The
 [Core candidate review](CORE_MVP_STATUS.md#candidate-review-for-the-rigid-vina-profile)
 records the focused private wheel run and the same-result RMSD. The
 [complete Linux run](RELEASE_MILESTONES.md#full-linux-qualification-of-the-030-source-candidate)
-passed on selected `f7e6df6b`. The private tag decision is next. The maintainer
-deferred public Conda delivery.
+passed on the tagged commit. The next milestone is
+[bounded independent scientific qualification](RELEASE_MILESTONES.md#proposed-ladder).
+The maintainer deferred public Conda delivery.
 
 The [binding request quickstart](../QUICKSTART.md#export-a-binding-request)
 now covers export, inspection and validation with or without a supplied

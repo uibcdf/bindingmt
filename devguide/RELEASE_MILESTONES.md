@@ -43,8 +43,10 @@ that delivery's own qualification.
 
 ## Development toward 0.3.0
 
-The maintainer deferred public Conda delivery and directed the next development
-toward `0.3.0`. The [Core acceptance map](CORE_MVP_STATUS.md) defines the scope.
+The maintainer approved [`0.3.0`](https://git.uibcdf.org/MolI/bindingmt/src/tag/0.3.0)
+as a lightweight private Forgejo development tag on `f7e6df6b` on 2026-11-29.
+The [Core acceptance map](CORE_MVP_STATUS.md) defines the declared rigid Vina
+profile. Public Conda delivery remains deferred.
 Use the [installed Site and Interface check](releases/0.2.0_candidate.md#installed-site-and-interface-check-on-the-successor-wheel)
 and the [3PTB walkthrough](../examples/docking_3ptb/README.md) as current
 development evidence. Public distribution remains tracked in
@@ -65,8 +67,7 @@ result has a positional RMSD report tied to its saved pose and reference axes.
 3. The [35-criterion Core review](CORE_MVP_STATUS.md#candidate-review-for-the-rigid-vina-profile)
    records the visual evidence and 403 checks against the private `a7ddbb3f`
    wheel. The [full Linux run](#full-linux-qualification-of-the-030-source-candidate)
-   passed on selected source `f7e6df6b`. The maintainer's decision on the
-   private `0.3.0` tag is next.
+   passed on the exact tagged source `f7e6df6b`.
    The independent chemical panel remains a later scientific milestone
    under [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8).
 
@@ -102,9 +103,11 @@ The JSONL SHA-256 is
 `82df65bee17525b6aaa1236599304d0100ee021de94c634d0c9081afe4cc9a89`.
 Raw execution and provider receipts remain in
 `.molsyssuite/bindingmt-f7e6df6b.cl37_bsk/`. This completes the interim Linux
-source gate for the selected candidate. The private tag awaits the maintainer's
-decision. The earlier private wheel, hosted lanes and public Conda delivery
-retain their own scopes.
+source gate for the tagged candidate. `versioningit` returned `0.3.0` in a
+disposable checkout at that commit with the same lightweight tag. The remote
+tag was read back at the exact qualified SHA. Forgejo reported zero Actions
+tasks and an empty Release list. The earlier private wheel and public delivery
+retain their evidence and scope.
 
 ## Why consolidate intermediate versions
 

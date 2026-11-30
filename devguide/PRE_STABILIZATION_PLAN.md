@@ -5,13 +5,12 @@ initial receiving for BindingSite and BindingInterface at `7f870bf` in
 private Forgejo. Deferred validation and the Core-plus-Extended objective
 retain their respective evidence.
 
-The [0.3.0 development plan](RELEASE_MILESTONES.md#development-toward-030)
-now has [direct H5BDM reopening](h5bdm_implementation_plan.md#reopen-a-saved-docking-study-in-docking-explorer)
+The [private 0.3.0 source milestone](RELEASE_MILESTONES.md#development-toward-030)
+points to `f7e6df6b` and includes [direct H5BDM reopening](h5bdm_implementation_plan.md#reopen-a-saved-docking-study-in-docking-explorer)
 and the matched 3PTB RMSD report. The [Core candidate review](CORE_MVP_STATUS.md#candidate-review-for-the-rigid-vina-profile)
 records 403 tests on the private `a7ddbb3f` wheel and evidence against the
 35 criteria. The [complete Linux run](RELEASE_MILESTONES.md#full-linux-qualification-of-the-030-source-candidate)
-passed on selected `f7e6df6b`. The private tag decision is next. Conda delivery
-is deferred.
+passed on the tagged commit. Conda delivery is deferred.
 
 The [installed Site and Interface check](releases/0.2.0_candidate.md#installed-site-and-interface-check-on-the-successor-wheel)
 receives the native, TopoMT and PharmacophoreMT profiles and the saved

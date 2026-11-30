@@ -6,8 +6,8 @@ Resume on `main` in `MolI_dev@3.14` with private Forgejo as `origin`.
 The [workspace continuity record](checkpoints/2026-11-19_forgejo_continuity.md)
 explains the editable installs, local custody and Forgejo-only route.
 
-Resume [development toward 0.3.0](RELEASE_MILESTONES.md#development-toward-030)
-with the Core acceptance review. The
+The [private 0.3.0 source milestone](RELEASE_MILESTONES.md#development-toward-030)
+points to `f7e6df6b` for the declared Core profile. The
 [direct H5BDM viewer intake](h5bdm_implementation_plan.md#reopen-a-saved-docking-study-in-docking-explorer)
 uses the original bindings. The 3PTB RMSD report and browser receipts are under
 `.molsyssuite/bindingmt-core-review.CnbNxq/`. Open `review/3ptb-review.ipynb`
@@ -18,8 +18,9 @@ artifact and its receipt, and `core-installed-suite.*` records 403 installed
 passes. The [full Linux source gate](RELEASE_MILESTONES.md#full-linux-qualification-of-the-030-source-candidate)
 passed on selected `f7e6df6b` with 4,229 passes and 26 optional reference
 cases skipped. Its Ixtlilton unit exited and the turn is released.
-Raw evidence is in `.molsyssuite/bindingmt-f7e6df6b.cl37_bsk/`. Resume at the
-private tag decision. Conda delivery is deferred.
+Raw evidence is in `.molsyssuite/bindingmt-f7e6df6b.cl37_bsk/`. The next
+planned milestone is the [bounded scientific panel](RELEASE_MILESTONES.md#proposed-ladder).
+Its resumption checkpoint is recorded below. Conda delivery is deferred.
 
 The [installed Site and Interface check](releases/0.2.0_candidate.md#installed-site-and-interface-check-on-the-successor-wheel)
 records 126 tests and the original mapped T1 and PeptideMT exchanges on the
