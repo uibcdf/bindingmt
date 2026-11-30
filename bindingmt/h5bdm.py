@@ -243,6 +243,10 @@ class Study:
     @arg_digest(config=_CONFIG)
     def verify_pose_bindings(self, pose_indices=None, *, entry=None):
         """Check all saved bindings or an ordered selection with one carrier read."""
+        return self._read_verified_docking(pose_indices, entry=entry)[2]
+
+    def _read_verified_docking(self, pose_indices=None, *, entry=None):
+        """Read the result and verify its bindings against the carrier returned here."""
         result = self.read_docking_result(entry=entry)
         bindings = self._snapshot(entry)['bindings']
         verify_docking_result(result, bindings)
@@ -264,7 +268,8 @@ class Study:
                 )
                 rows.append(by_position[index])
         system = self.read_molecular_system(entry=entry)
-        return [verify_pose(result, system, json_copy(row, 'pose')) for row in rows]
+        checked = [verify_pose(result, system, json_copy(row, 'pose')) for row in rows]
+        return result, system, checked
 
     @signal(tags=['api', 'h5bdm', 'site_interface'])
     @arg_digest(config=_CONFIG)

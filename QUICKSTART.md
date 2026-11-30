@@ -223,6 +223,35 @@ and their associated molecular systems in native H5MSM format.
 
 ### Open a saved docking study
 
+Open an archive in Docking Explorer to inspect its saved poses and scores.
+For a study with several results, select a named entry.
+
+```python
+import bindingmt as bmt
+
+view = bmt.view('study.h5bdm')
+view
+```
+
+Once the widget renders, open **Studio → Add-ons → BindingMT**. If the add-on
+is missing on a fresh notebook, run these commands in a second cell after the
+canvas appears.
+
+```python
+view.addons.enable('bindingmt')
+view.set_panel_mode('addons')
+view.set_workspace('bindingmt')
+view.set_workspace_panel('explorer', workspace='bindingmt')
+```
+
+For example, use `bmt.view('5x72-e2.h5bdm', entry='p59-main')` to open the
+P59 result of the named study. A partial archive keeps every pose in the
+table. Its geometry controls are available for the poses with saved frames.
+Supply `reference=` with an explicit ligand in the same coordinate frame
+when you want the reference overlay.
+
+Use the reader directly when you need the records and mappings in Python.
+
 ```python
 import bindingmt as bmt
 

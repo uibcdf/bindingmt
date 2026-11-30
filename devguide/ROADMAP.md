@@ -8,9 +8,12 @@ private wheel from `9442a721`. Exact-tag validation and public Conda delivery
 retain their own evidence requirements.
 
 The next [development milestone](RELEASE_MILESTONES.md#development-toward-030)
-is `0.3.0` for the declared Core profile. Start with the live 3PTB Docking
-Explorer review. Open the saved H5BDM directly in that workspace as the first
-proposed implementation. The maintainer deferred public Conda delivery.
+is `0.3.0` for the declared Core profile. The
+[direct H5BDM reopen](h5bdm_implementation_plan.md#reopen-a-saved-docking-study-in-docking-explorer)
+connects the saved 3PTB and 5X72 studies to Docking Explorer. Use the live
+3PTB controls receipt and the matched nine-atom RMSD in the Core receiving
+ledger. The next check is the visual framing and explicit reference comparison.
+The maintainer deferred public Conda delivery.
 
 The [binding request quickstart](../QUICKSTART.md#export-a-binding-request)
 now covers export, inspection and validation with or without a supplied

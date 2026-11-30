@@ -8,7 +8,7 @@ from typing import Any
 from bindingmt._private.smonitor import ViewerActionError, ViewerPosePositionError
 
 from .._presentation import pose_record
-from .._scene import sync_scene_state
+from .._scene import saved_pose_frames, sync_scene_state
 from ..adapters.complex import set_active_pose, set_reference_visibility
 from ..adapters.shapes import set_search_domain_visibility
 from ..runtime import ensure_runtime, record_event
@@ -88,7 +88,7 @@ export function render({ model, el }) {
   const interactionAnalyses = el.querySelector("#bmt-interaction-analyses");
 
   function applyState(s) {
-    state = { ...state, ...s };
+    state = { ...state, ...s, saved_geometry_note: s.saved_geometry_note ?? null };
 
     countEl.textContent = `${state.n_poses} pose${state.n_poses === 1 ? '' : 's'}`;
     poseInput.value = state.active_index === null ? '' : state.active_index + 1;
@@ -105,11 +105,11 @@ export function render({ model, el }) {
     toggleBoxBtn.disabled = !state.domain_available;
     toggleBoxBtn.title = state.domain_reason ?? '';
     comparisonEl.textContent = state.comparison_note;
-    interactionNote.textContent = limitedGeometry
+    interactionNote.textContent = state.saved_geometry_note ?? (limitedGeometry
       ? (state.interaction_geometry_available
         ? `Geometry is loaded for position ${state.active_index + 1}. Other poses remain listed.`
         : state.interaction_geometry_reason)
-      : '';
+      : '');
     interactionAnalyses.replaceChildren();
     if (limitedGeometry) {
       (state.interaction_analyses ?? []).forEach(analysis => {
@@ -360,6 +360,20 @@ class DockingExplorerPanel(_DockingPanel):
             set_active_pose(view, position)
             record_event(view, 'panel_set_pose', index=runtime.active_pose_index)
 
+        elif (
+            action_id in ('prev_pose', 'next_pose')
+            and runtime.saved_pose_frames is not None
+        ):
+            current = runtime.active_pose_rank
+            ranks = [index + 1 for index in saved_pose_frames(view)]
+            if action_id == 'prev_pose':
+                rank = max((rank for rank in ranks if rank < current), default=current)
+            else:
+                rank = min((rank for rank in ranks if rank > current), default=current)
+            if rank != current:
+                set_active_pose(view, rank)
+                record_event(view, f'panel_{action_id}', rank=rank)
+
         elif action_id == 'prev_pose':
             new_rank = max(1, runtime.active_pose_rank - 1)
             set_active_pose(view, new_rank)
@@ -393,7 +407,21 @@ class DockingExplorerPanel(_DockingPanel):
         index = runtime.active_pose_index
 
         records = [pose_record(pose, idx) for idx, pose in enumerate(poses)]
-        if runtime.interaction_binding is not None:
+        if runtime.saved_pose_frames is not None:
+            frames = saved_pose_frames(view)
+            if len(frames) < len(poses):
+                controls['saved_geometry_note'] = (
+                    f'Geometry is available for {len(frames)} of {len(poses)} saved poses.'
+                )
+                for record in records:
+                    available = record['index'] in frames
+                    record.update(
+                        geometry_available=available,
+                        geometry_reason=None
+                        if available
+                        else 'No saved geometry is loaded for this pose.',
+                    )
+        elif runtime.interaction_binding is not None:
             for record in records:
                 available = (
                     controls['interaction_geometry_available']

@@ -33,11 +33,14 @@ class BindingMTAddonRuntime:
     interaction_binding: Any = field(default=None, repr=False)
     interaction_carrier: Any = field(default=None, repr=False)
     interaction_layers: list[Any] = field(default_factory=list, repr=False)
+    saved_carrier: Any = field(default=None, repr=False)
+    saved_pose_frames: dict[int, int] | None = field(default=None, repr=False)
+    saved_ligand_region: Any = field(default=None, repr=False)
     _panels: WeakSet = field(default_factory=WeakSet, repr=False)
 
     @property
     def active_pose_index(self) -> int:
-        """Zero-based collection/frame index.
+        """Zero-based collection position.
 
         ``active_pose_rank`` is retained as the legacy one-based position;
         it does not describe the selected pose's scientific ``rank``.

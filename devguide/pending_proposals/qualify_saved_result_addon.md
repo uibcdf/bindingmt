@@ -15,6 +15,37 @@ supersedes: []
 
 # Saved-result addon explorer
 
+## Direct H5BDM reopen
+
+BindingMT opens a saved docking archive in Docking Explorer and selects
+the verified saved frame for each available row. See the
+[3PTB and 5X72 receiving](../h5bdm_implementation_plan.md#reopen-a-saved-docking-study-in-docking-explorer)
+and the [3PTB walkthrough](../../examples/docking_3ptb/README.md#reopen-the-h5bdm-in-another-session).
+
+### 3PTB notebook review — 2026-11-29
+
+JupyterLab 4.6.6 in Chrome 158.0.8127.36 rendered the copied study with the
+explicit nine-heavy-atom reference loaded. The initial browser run showed
+the receptor, search box and trajectory indicator `1 / 5`. Studio started
+collapsed. In the completed run the live Viewer add-on was enabled explicitly
+after the first canvas rendered, using the
+[documented second cell](../../QUICKSTART.md#open-a-saved-docking-study).
+
+Clicking poses 5 and 1 selected Mol* frames 4 and 0 (zero-based), matching the
+kernel's active pose and frame indices. The active rows showed `pose_5` and
+`pose_1`, ranks 5 and 1 and Vina scores of −3.51 and −6.42 kcal/mol. The
+browser buttons and the kernel agreed when
+the box and reference were each hidden and shown again. The run observed
+Mol* frame changes, control text and visibility state. Independent review
+of overlay framing and appearance remains open. The portable notebook and
+two original input copies are under
+`.molsyssuite/bindingmt-core-review.CnbNxq/review/`. The completed browser
+receipt (`observations.json`, SHA-256
+`90f7ec43c22fe271662e5c437fccaaea91382a7c1b931dd3558efd1f3d345054`) and
+screenshot are in the sibling `live-panel/` directory. Earlier
+attempts remain with their diagnostics. This is editable source receiving
+on one notebook host. Exact-candidate receiving remains open.
+
 ## Studio addon title
 
 MolSysViewer's Studio Addons menu shows **BindingMT** from the workspace
@@ -350,17 +381,11 @@ the original execution. The kernel is shut down after capture; no browser is
 connected. Actual frontend observation and the maintainer review remain deferred.
 
 Data fidelity, addon-origin synchronization, explicit readback and ownership
-guards are implemented. Immediate Python player notifications from MolSysViewer
-#291 are also received at the qualified `78ede79e` source; that source/private
-artifact evidence does not qualify a different public package. Keep this proposal
-partial until:
+guards are implemented. Immediate Python player notifications arrived with
+MolSysViewer #291. The live 3PTB notebook review above now exercises the table,
+navigation and overlay controls. The remaining C4/C6 review checks visible
+framing and reference comparison on the selected Core candidate. Standalone
+HTML, Qt and popup-specific qualification retain their own host scope.
 
-- A live Jupyter workflow exercises table/navigation/reference/domain controls
-  and observes the corresponding 3D scene using explicit molecular inputs and
-  the retained public five-pose 3PTB case, in its original coordinate frame.
-- The receipt records exact runtime/artifact identities and observed limits.
-  Standalone HTML, Qt and popup-specific qualification remain distinct.
-
-The historical scene review remains deferred under #52. Public delivery stays
-#30/#47, and molecular recovery/reader limits stay with #4/#49/#33 and their
-provider issues. Do not reinterpret these as addon blockers or accepted gates.
+The historical scene review is tracked under #52. Public delivery stays with
+#30/#47, and molecular recovery/reader limits with #4/#49/#33 and the providers.

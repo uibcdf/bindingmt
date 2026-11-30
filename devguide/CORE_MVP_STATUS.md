@@ -77,6 +77,12 @@ changing any original producer. Broader molecular persistence, every input diale
 not prerequisites for demonstrating the declared workflow. A source-qualified
 private wheel is also distinct from a publicly admitted distribution.
 
+The [0.3.0 development receiving](h5bdm_implementation_plan.md#reopen-a-saved-docking-study-in-docking-explorer)
+adds direct Docking Explorer reopening on the original pose bindings and
+positional RMSD against the nine mapped 3PTB BEN heavy atoms. The initial
+[live notebook review](pending_proposals/qualify_saved_result_addon.md#3ptb-notebook-review--2026-11-29)
+records the browser observations for C4/C6.
+
 ## Evidence used
 
 | Key | Evidence and actual boundary |
@@ -146,7 +152,7 @@ the evidence keys above identify executed results and their limits.
 | C3.2 Common result model | Supported: local docking/redocking share DockingResult; S/H/R. | Original scientific arms retain separate labels and denominators. |
 | C3.3 Inspectable conversion | Supported: physical geometry, numerical backend projection and resolved calls; D/S/H. | Conversion records do not certify a richer domain's approximation. |
 | C4.1 Deterministic derivation | Supported: source/selection/frame/padding recipe and detached geometry binding; D. | Earlier missing-provenance finding is resolved by #55. |
-| C4.2 Visualizable domain | Python geometry/state and DOM controls supported; V. | Rendered visibility/framing remains deferred (#52/#60). |
+| C4.2 Visualizable domain | Python geometry/state and DOM controls supported; V. The 3PTB notebook rendered the saved box and received both visibility actions. | Independent framing review remains pending (#52/#60). |
 | C4.3 Preserved domain provenance | Supported: recipe survives domain/problem/result serialization beside actual projection; D. | Explicit/legacy boxes honestly retain absent derivation. |
 | C5.1 Source molecules/states | Supported through linked source/admission/result records; P/H/R. | Missing standalone source fingerprints remain absent (#4). |
 | C5.2 Receptor state | Supported: original dry receptor, declared histidines/CYX/termini; P/H. | Water/cofactor/metal/environmental-state generality is outside the profile. |
@@ -154,9 +160,9 @@ the evidence keys above identify executed results and their limits.
 | C5.4 Search domain | Supported: physical/rounded domain, linked input evidence and derived recipe; D/H/P. | #55 is resolved; visual observation remains separate. |
 | C5.5 Backend/options/seed | Supported: actual backend/version, resolved options, seed and producer; S/H. | Historical producers are not relabelled as the current receiver. |
 | C5.6 Score producer | Supported: named method/version/unit/context and input hashes; [score contract](validation/score_semantics.md), S/H/V. | Scores are not affinity measurements; unknown descriptors remain unknown. |
-| C6.1 Receptor/domain/pose | Python scene coordinates/identity and real widget state supported; V. | Browser rendering/controls are deferred; whole criterion is partial (#60/#52). |
-| C6.2 Optional reference | Explicit reference and original-frame coordinate/identity checks supported; V. | Actual visual comparison remains deferred (#60/#52). |
-| C6.3 No ad hoc conversion | Supported Python route: [dmt.view](../bindingmt/view.py), explicit inputs and provider-owned molecular composition; V. | End-to-end frontend observation remains required for C6 acceptance. |
+| C6.1 Receptor/domain/pose | Verified saved-frame selection and real Mol* frame changes for the 3PTB pose 5 → 1 sequence in JupyterLab. | Exact-candidate visual review remains pending (#60/#52). |
+| C6.2 Optional reference | Explicit mapped reference, original-frame RMSD and live show/hide actions for the same 3PTB result. | Independent visual comparison remains pending (#60/#52). |
+| C6.3 No ad hoc conversion | Supported Python route: [bindingmt.view](../bindingmt/view.py), direct H5BDM reopen and live notebook rendering with provider-owned molecular composition. | Exact-candidate receiving remains pending. |
 
 ## Decisions for the active queue
 
@@ -178,8 +184,10 @@ the evidence keys above identify executed results and their limits.
    profile/refusal boundary; do not replace it locally. MolSysMT #256 is explicitly
    post-1.0 H5MSM 0.6 MolecularMechanics persistence, not a prerequisite for the
    declared linked-bundle workflow or a reason to invent a BindingMT archive.
-4. #52/#60 remain partial for visible C4/C6. Resume that observation on the
-   maintainer's decision. The [public readiness review](validation/public_candidate_readiness.md)
+4. #52/#60 have live notebook navigation and overlay control evidence for
+   3PTB. Use the copied notebook to review framing and visual reference
+   comparison, then audit the 35 criteria against the exact Core candidate. The
+   [public readiness review](validation/public_candidate_readiness.md)
    verifies current registry/archive facts and candidate controls; required
    MolSysMT APIs are absent from the inspected main/staging files. Public
    API minima, actual candidate/platform admission stay #30/#47 and do not

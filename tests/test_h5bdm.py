@@ -14,7 +14,7 @@ import pytest
 
 import bindingmt as bmt
 import bmt_test_support
-from bindingmt._private.smonitor import ArgumentError
+from bindingmt._private.smonitor import ArgumentError, ViewerStateError
 
 ROOT = Path(__file__).resolve().parents[1]
 SUPPORT = Path(bmt_test_support.__file__).parent
@@ -81,6 +81,83 @@ def reordered_complex(inputs):
     original = msm.h5msm.read(str(files['complex']))
     carrier = msm.extract(original, structure_indices=[1, 0])
     return result, carrier, expected['docking']['ligand_atom_indices']
+
+
+def test_view_saved_docking_uses_the_verified_carrier_mapping(
+    reordered_complex, tmp_path
+):
+    pytest.importorskip('molsysviewer')
+    import molsysmt as msm
+    import pyunitwizard as puw
+
+    from molsysviewer_bindingmt import set_active_pose
+
+    result, carrier, atoms = reordered_complex
+    archive = bmt.h5bdm.write_docking_result(
+        tmp_path / 'full.h5bdm',
+        result,
+        carrier,
+        pose_to_structure={0: 1, 1: 0},
+        ligand_atom_indices=atoms,
+    )
+    view = bmt.view(str(archive))
+    panel = view.addons.resolve_panel_widget('bindingmt', 'explorer')
+    try:
+        panel.on_mount(view)
+        assert view.player.index == 1 and panel.state['explorer']['active_index'] == 0
+        assert not panel.state['explorer']['reference_available']
+        assert view.regions.get('bindingmt:docked-ligand') is not None
+        panel.handle_action(view, 'set_pose', {'index': 1})
+        assert view.player.index == 0 and panel.state['explorer']['active_index'] == 1
+        row = panel.state['explorer']['poses'][1]
+        assert (row['pose_id'], row['rank']) == (result[1].pose_id, result[1].rank)
+        assert {score['name']: score['value'] for score in row['scores']} == result[
+            1
+        ].scores
+        a = msm.get(view.molsys, selection=atoms, structure_indices=0, coordinates=True)
+        b = msm.get(carrier, selection=atoms, structure_indices=0, coordinates=True)
+        np.testing.assert_array_equal(
+            puw.get_value(a, to_unit='nm'), puw.get_value(b, to_unit='nm')
+        )
+        view.player.go_to_structure(1)
+        assert panel.state['explorer']['active_index'] == 0
+
+        partial = bmt.h5bdm.write_docking_result(
+            tmp_path / 'partial.h5bdm',
+            result,
+            carrier,
+            pose_to_structure={1: 0},
+            ligand_atom_indices=atoms,
+        )
+        study = bmt.h5bdm.write_docking_study(
+            tmp_path / 'study.h5bdm',
+            snapshots={'full': archive, 'partial': partial},
+        )
+        with pytest.raises(ArgumentError, match='Select a docking entry by name'):
+            bmt.view(study, view=view)
+        with pytest.raises(ViewerStateError, match='pose position 1'):
+            bmt.view(study, view=view, entry='partial', pose_rank=1)
+        reference = msm.extract(carrier, selection=atoms, structure_indices=[0])
+        assert bmt.view(study, view=view, entry='partial', reference=reference) is view
+        state = panel.state['explorer']
+        assert view.player.index == 0 and state['active_index'] == 1
+        assert state['reference_available']
+        assert [row['geometry_available'] for row in state['poses']] == [False, True]
+        view.player.go_to_structure(1)
+        assert panel.state['explorer']['active_index'] is None
+        with pytest.raises(ViewerStateError, match='pose position 1'):
+            set_active_pose(view, 1)
+        view.load(carrier, label='caller', mode='replace')
+        panel.handle_action(view, 'refresh', {})
+        assert panel.state['explorer']['active_index'] is None
+        with pytest.raises(ViewerStateError, match='pose position 2'):
+            set_active_pose(view, 2)
+        assert bmt.view(study, view=view, entry='full') is view
+        assert view.player.index == 1 and panel.state['explorer']['active_index'] == 0
+        assert not panel.state['explorer']['reference_available']
+    finally:
+        panel.close()
+        view.close()
 
 
 @pytest.mark.parametrize('covered', [[0, 1], [1]])

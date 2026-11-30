@@ -16,7 +16,7 @@ from bindingmt._private.smonitor import (
     signal,
 )
 
-from .._scene import reference_region
+from .._scene import _clear_saved_docking, reference_region, saved_pose_frames
 from ..runtime import ensure_runtime, record_event
 from .interactions import _clear_interaction_layers
 from .shapes import _clear_domain_layers, render_search_domain
@@ -77,6 +77,16 @@ def _load_reference(view: Any, reference: Any) -> None:
     ):
         options['structure_pairing'] = 'by_index'
     view.load(reference, label='reference_ligand', mode='add', **options)
+
+
+def _result_search_domain(result: Any) -> Any:
+    if getattr(result, 'problem', None) is not None:
+        return getattr(result.problem, 'search_domain', None)
+    if 'search_domain' in getattr(result, 'provenance', {}):
+        from bindingmt.core.search_domain import BoxRegion
+
+        return BoxRegion.from_dict(result.provenance['search_domain'])
+    return None
 
 
 @signal(tags=['addon', 'viewer'])
@@ -206,13 +216,7 @@ def render_docking_result(
 
     # Resolve search domain
     if search_domain is None:
-        if getattr(result, 'problem', None) is not None:
-            search_domain = getattr(result.problem, 'search_domain', None)
-        elif 'search_domain' in getattr(result, 'provenance', {}):
-            from bindingmt.core.search_domain import BoxRegion
-
-            sd_info = result.provenance['search_domain']
-            search_domain = BoxRegion.from_dict(sd_info)
+        search_domain = _result_search_domain(result)
 
     ref_multi = (
         build_docking_reference_system(reference, len(result.poses) or 1)
@@ -222,6 +226,7 @@ def render_docking_result(
 
     # Build and load docking complex
     _clear_interaction_layers(view)
+    _clear_saved_docking(view)
     if receptor is not None and result.poses:
         complex_sys = build_docking_complex_system(
             receptor=receptor,
@@ -264,6 +269,54 @@ def render_docking_result(
     return view
 
 
+def render_saved_docking(view, result, carrier, bindings, pose_rank, reference):
+    """Display a verified H5BDM carrier on its original frame order."""
+    import molsysmt as msm
+
+    player = getattr(view, 'player', None)
+    if not callable(getattr(player, 'go_to_structure', None)):
+        raise ViewerCapabilityError(capability='player', operation='view_saved_docking')
+    frames = {row['pose_index']: row['structure_index'] for row in bindings}
+    domain = _result_search_domain(result)
+    paired_reference = (
+        build_docking_reference_system(reference, msm.get(carrier, n_structures=True))
+        if reference is not None
+        else None
+    )
+
+    runtime = ensure_runtime(view)
+    _clear_interaction_layers(view)
+    _clear_saved_docking(view)
+    _clear_domain_layers(view)
+    view.load(carrier, label='docking_complex', mode='replace')
+    if paired_reference is not None:
+        _load_reference(view, paired_reference)
+    ligand_atoms = sorted(bindings[0]['atom_indices'])
+    runtime.saved_ligand_region = view.regions.add(
+        atom_indices=ligand_atoms,
+        tag=f'{runtime.tag_prefix}:docked-ligand',
+        representation='ball-and-stick',
+        color='orange',
+    )
+    if domain is not None:
+        render_search_domain(view, domain)
+    player.go_to_structure(frames[pose_rank - 1])
+
+    runtime.result = result
+    runtime.interaction_binding = None
+    runtime.interaction_carrier = None
+    runtime.saved_carrier = view.molsys
+    runtime.saved_pose_frames = frames
+    runtime.search_domain = domain
+    runtime.reference = reference
+    runtime.reference_region = (
+        view.regions.get('reference_ligand') if paired_reference is not None else None
+    )
+    runtime.reference_visible = paired_reference is not None
+    runtime.active_pose_rank = pose_rank
+    record_event(view, 'render_saved_docking', n_poses=len(result.poses))
+
+
 @signal(tags=['addon', 'viewer'])
 def set_active_pose(view: Any, rank: int) -> None:
     """Activate a pose by one-based collection position.
@@ -291,7 +344,14 @@ def set_active_pose(view: Any, rank: int) -> None:
     rank = int(rank)
 
     frame = rank - 1
-    if runtime.interaction_binding is not None:
+    if runtime.saved_pose_frames is not None:
+        frame = saved_pose_frames(view).get(frame)
+        if frame is None:
+            raise ViewerStateError(
+                resource=f'loaded geometry for pose position {rank}',
+                operation='set_active_pose',
+            )
+    elif runtime.interaction_binding is not None:
         from .._scene import _interaction_carrier_available
 
         if rank - 1 != runtime.interaction_binding.pose_index or not (
@@ -342,6 +402,7 @@ def clear_docking(view: Any) -> None:
     runtime = ensure_runtime(view)
     _clear_interaction_layers(view)
     _clear_domain_layers(view)
+    _clear_saved_docking(view)
     runtime.result = None
     runtime.search_domain = None
     runtime.reference = None

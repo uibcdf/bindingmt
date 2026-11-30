@@ -1056,3 +1056,40 @@ readback receipt are under `.molsyssuite/bindingmt-3ptb.xdgXOO/`. This
 scope covers the single installed dry redocking and portable study path.
 The registered benchmark, general chemistry and public delivery retain
 their own evidence.
+
+#### Reopen a saved docking study in Docking Explorer
+
+`bindingmt.view('3ptb-study.h5bdm')` opens the original complex, table of poses,
+scores and recorded search box in BindingMT's MolSysViewer workspace. The
+reader verifies the pose-to-frame bindings against the same native system it
+passes to the Viewer. The ligand is highlighted by its stored atom indices.
+An explicit `reference=` follows the saved frame order. Partial archives
+show every pose in the table and disable selection for rows without a saved
+binding. Switching named entries uses `entry=` and can reuse an existing
+Viewer by passing `view=`. The original H5BDM remains readable as 0.1.
+
+The focused H5BDM, Viewer addon, Viewer state and frontend contract selection
+passed **93 tests** in `MolI_dev@3.14`. The regression mounted the public
+addon panel, checked reverse frame order, partial coverage, an independent
+player change and reloading a different carrier. Separate copies of the
+original 3PTB and 5X72 archives retained their SHA-256. The editable Viewer
+selected all five 3PTB poses and all five poses across the two named 5X72
+entries. The selected ligand coordinates exactly matched the saved poses.
+The [JupyterLab receipt](pending_proposals/qualify_saved_result_addon.md#3ptb-notebook-review--2026-11-29)
+also confirms 3PTB pose 5 → 1 through the browser and both overlay controls.
+
+The same 3PTB result, in archive `952a0f6b8a01c871a14014a4dd03fb1886340e2224f013547341beb3cde39285`,
+was evaluated against its nine deposited BEN heavy atoms. The ordered IDs,
+names, elements and group names agreed with the verified carrier selection.
+Positional RMSD in the original receptor frame was **1.93370 Å** for rank 1
+and **0.22835 Å** for rank 2. Both are within the registered 2 Å cutoff.
+The three remaining poses exceeded the cutoff. This evaluates the existing
+known-site 3PTB run. The comparison made zero new searches. The detached
+evaluation report SHA-256 is
+`b73e92f8b6a638ea56bed060537f6775701fabdd27de273794e7e2915cb34cb6`.
+
+The checks used the editable MolSysMT checkout based on `a8bf1f17`,
+MolSysViewer `825f125b` and PyUnitWizard `e26492d6` with Pint nm/ps. They ran
+serially on one logical CPU with one native worker and a monitored 13 GiB
+memory reserve. The relocated inputs, logs and evaluation are retained under
+`.molsyssuite/bindingmt-core-review.CnbNxq/`. Hosted CI is deferred.

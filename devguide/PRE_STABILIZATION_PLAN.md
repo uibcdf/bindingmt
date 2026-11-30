@@ -6,9 +6,10 @@ private Forgejo. Deferred validation and the Core-plus-Extended objective
 retain their respective evidence.
 
 The [0.3.0 development plan](RELEASE_MILESTONES.md#development-toward-030)
-starts with the live 3PTB Docking Explorer review and proposes direct H5BDM
-reopening in the addon. This is the next internal Core milestone. Conda
-delivery is deferred.
+now has [direct H5BDM reopening](h5bdm_implementation_plan.md#reopen-a-saved-docking-study-in-docking-explorer)
+and the matched 3PTB RMSD report. Live Docking Explorer navigation and both
+overlay controls passed in JupyterLab. Continue with the visual review and
+the 35-criterion Core acceptance ledger. Conda delivery is deferred.
 
 The [installed Site and Interface check](releases/0.2.0_candidate.md#installed-site-and-interface-check-on-the-successor-wheel)
 receives the native, TopoMT and PharmacophoreMT profiles and the saved

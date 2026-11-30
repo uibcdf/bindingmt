@@ -133,30 +133,33 @@ discards when assembling the display complex.
 ## Reopen the H5BDM in another session
 
 Copy `3ptb-study.h5bdm` into another directory and start a new kernel there.
-The mapped complex and saved results are in the study file.
+Open the file directly in BindingMT's Docking Explorer.
 
 ```python
 import bindingmt as bmt
-import molsysviewer as msv
 
-with bmt.h5bdm.read('3ptb-study.h5bdm') as study:
-    result = study.read_docking_result()
-    bindings = study.verify_pose_bindings()
-    complex_system = study.read_molecular_system()
-
-for binding in bindings:
-    pose = result.poses[binding['pose_index']]
-    print(pose.pose_id, pose.rank, pose.scores, binding['structure_index'])
-
-saved_view = msv.new_view(complex_system)
-saved_view.regions.add(
-    atom_indices=bindings[0]['atom_indices'], tag='docked-ligand',
-    representation='ball-and-stick', color='orange',
-)
-saved_view.player.go_to_structure(bindings[-1]['structure_index'])
+saved_view = bmt.view('3ptb-study.h5bdm', pose_rank=5)
 saved_view
 ```
 
-The docking scores describe the recorded Vina model. For a separate
+Once the canvas appears, open **Studio → Add-ons → BindingMT**. A fresh
+notebook may need the [explicit activation cell](../../QUICKSTART.md#open-a-saved-docking-study).
+
+Click a pose row to switch to its verified saved frame. The table keeps the
+original position, pose ID, rank and scores. The mapped ligand is highlighted
+and the search box is shown when it was recorded with the result.
+
+To compare visually with the crystallographic ligand, also copy `ligand.h5msm`
+from the preparation outputs and supply its nine observed heavy atoms.
+
+```python
+import molsysmt as msm
+
+ligand = msm.h5msm.read('ligand.h5msm')
+reference = msm.extract(ligand, selection="atom_type != 'H'")
+bmt.view('3ptb-study.h5bdm', reference=reference, view=saved_view)
+```
+
+The docking scores describe the recorded Vina model. For a numerical
 comparison against the original bound ligand, use the declared
 [nine-heavy-atom evaluation](../../devguide/validation/installed_3ptb_evaluation.md).

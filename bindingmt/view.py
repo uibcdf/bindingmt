@@ -2,13 +2,19 @@
 
 from __future__ import annotations
 
+from os import PathLike
+from pathlib import Path
 from typing import Any
 
 import smonitor
 from argdigest import arg_digest
 from depdigest import dep_digest
 
-from bindingmt._private.smonitor import ArgumentError, ViewerPosePositionError
+from bindingmt._private.smonitor import (
+    ArgumentError,
+    ViewerPosePositionError,
+    ViewerStateError,
+)
 from bindingmt.core.problem import DockingProblem
 from bindingmt.core.results import DockingResult
 from bindingmt.core.search_domain import SearchDomain
@@ -80,16 +86,18 @@ def view(
     reference: Any = None,
     receptor: Any = None,
     partner: Any = None,
-    pose_rank: int = 1,
+    pose_rank: int | None = None,
+    entry: str | None = None,
     view: Any = None,
     **kwargs: Any,
 ) -> Any:
-    """Display a docking result, problem, or search domain in MolSysViewer.
+    """Display an H5BDM docking study, result, problem, or search domain.
 
     Parameters
     ----------
     item : Any, optional
-        A DockingResult, PoseInteractions, DockingProblem, or SearchDomain.
+        An H5BDM docking path, DockingResult, PoseInteractions, DockingProblem,
+        or SearchDomain. A saved study supplies its own complex and domain.
         An interaction binding displays its admitted one-frame carrier and all
         original result records. Only its selected pose has loaded geometry;
         no analysis is projected onto other poses. Use the binding's original
@@ -102,15 +110,18 @@ def view(
     search_domain : SearchDomain | None, optional
         Explicit search domain or box region to render.
     reference : Any, optional
-        Reference ligand with one static structure or one structure per pose.
-        Static references are explicitly repeated; trajectories are paired by
-        index without alignment. Other structure counts raise ValueError.
+        Explicit reference ligand with one static structure or one structure
+        per loaded frame. For H5BDM, trajectories follow the saved carrier's
+        frame order. Static references are repeated without alignment.
     receptor : Any, optional
         Explicit receptor system if not attached to result or problem.
     partner : Any, optional
         Explicit partner system if not attached to result or problem.
-    pose_rank : int, default 1
+    pose_rank : int, optional
         Initial one-based collection position, independent of scientific pose rank.
+        The default selects the first available pose in a saved study.
+    entry : str, optional
+        Required name of an entry when opening an H5BDM with multiple results.
     view : MolSysView | None, optional
         An existing MolSysView instance to reuse. If None, a new view is created.
         Displaying a result replaces its molecular scene. Provider loading and
@@ -121,9 +132,39 @@ def view(
     MolSysView
         Interactive MolSysViewer widget with loaded docking components and addon.
     """
-    result, problem, search_domain, pose_rank = _resolve_view_inputs(
-        item, result, problem, search_domain, pose_rank
-    )
+    saved = isinstance(item, (str, PathLike)) and Path(item).suffix.lower() == '.h5bdm'
+    if saved:
+        for argument, value in (
+            ('result', result),
+            ('problem', problem),
+            ('receptor', receptor),
+            ('partner', partner),
+            ('search_domain', search_domain),
+        ):
+            if value is not None:
+                raise ArgumentError(
+                    arg_name=argument, reason='The H5BDM supplies its own scene.'
+                )
+        from bindingmt import h5bdm
+
+        with h5bdm.read(item) as study:
+            result, carrier, bindings = study._read_verified_docking(entry=entry)
+        if pose_rank is None:
+            pose_rank = bindings[0]['pose_index'] + 1
+        _, _, _, pose_rank = _resolve_view_inputs(None, result, None, None, pose_rank)
+        if all(row['pose_index'] != pose_rank - 1 for row in bindings):
+            raise ViewerStateError(
+                resource=f'loaded geometry for pose position {pose_rank}',
+                operation='view',
+            )
+    else:
+        if entry is not None:
+            raise ArgumentError(
+                arg_name='entry', reason='Supply an H5BDM docking path.'
+            )
+        result, problem, search_domain, pose_rank = _resolve_view_inputs(
+            item, result, problem, search_domain, 1 if pose_rank is None else pose_rank
+        )
     if isinstance(item, PoseInteractions):
         for argument, value in (
             ('receptor', receptor),
@@ -160,6 +201,15 @@ def view(
 
     # Enable BindingMT addon
     on_enable(view)
+
+    if saved:
+        from molsysviewer_bindingmt.adapters.complex import render_saved_docking
+
+        render_saved_docking(view, result, carrier, bindings, pose_rank, reference)
+        view.set_panel_mode('addons')
+        view.set_workspace('bindingmt')
+        view.set_workspace_panel('explorer', workspace='bindingmt')
+        return view
 
     if isinstance(item, PoseInteractions):
         from molsysviewer_bindingmt.adapters.interactions import (

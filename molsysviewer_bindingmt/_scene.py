@@ -21,6 +21,23 @@ def _interaction_carrier_available(view: Any) -> bool:
     )
 
 
+def saved_pose_frames(view: Any) -> dict[int, int]:
+    runtime = ensure_runtime(view)
+    if runtime.saved_carrier is None or view.molsys is not runtime.saved_carrier:
+        return {}
+    return runtime.saved_pose_frames or {}
+
+
+def _clear_saved_docking(view: Any) -> None:
+    runtime = ensure_runtime(view)
+    region = runtime.saved_ligand_region
+    if region is not None and view.regions.get(region.tag) is region:
+        region.delete()
+    runtime.saved_ligand_region = None
+    runtime.saved_carrier = None
+    runtime.saved_pose_frames = None
+
+
 def domain_layer(view: Any, tag: str | None = None) -> Any:
     runtime = ensure_runtime(view)
     shapes = getattr(view, 'shapes', None)
@@ -56,7 +73,16 @@ def sync_scene_state(view: Any, *, include_interactions: bool = True) -> Any:
         and isinstance(index, Integral)
         and not isinstance(index, bool)
     ):
-        if runtime.interaction_binding is None:
+        if runtime.saved_pose_frames is not None:
+            runtime.active_pose_rank = next(
+                (
+                    pose + 1
+                    for pose, frame in saved_pose_frames(view).items()
+                    if frame == index
+                ),
+                0,
+            )
+        elif runtime.interaction_binding is None:
             runtime.active_pose_rank = int(index) + 1
         elif _interaction_carrier_available(view) and index == 0:
             runtime.active_pose_rank = runtime.interaction_binding.pose_index + 1

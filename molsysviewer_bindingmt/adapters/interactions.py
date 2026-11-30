@@ -8,6 +8,7 @@ from bindingmt._private.smonitor import (
     signal,
 )
 
+from .._scene import _clear_saved_docking
 from ..runtime import ensure_runtime, record_event
 from .shapes import _clear_domain_layers, render_search_domain
 
@@ -52,6 +53,7 @@ def _render_pose_interactions(
     carrier = binding.to_molecular_system()
     _clear_interaction_layers(view)
     _clear_domain_layers(view)
+    _clear_saved_docking(view)
     view.load(carrier, label='docking_interactions', mode='replace')
     loaded = getattr(view, 'molsys', None)
     if loaded is None:

@@ -572,7 +572,7 @@ Private implementation names and arbitrary provider attributes are outside it.
 | [dock](../bindingmt/dock.py) | `dock(problem: DockingProblem, protocol: DockingProtocol \| None=None, backend: DockingBackend \| str \| None=None) -> DockingResult` |
 | [score](../bindingmt/score.py) | `score(problem: DockingProblem, protocol: DockingProtocol \| None=None, backend: DockingBackend \| str \| None=None, pose: DockingPose \| None=None, score_name: str='score') -> DockingPose` |
 | [show](../bindingmt/view.py) | Exact alias of `view`. |
-| [view](../bindingmt/view.py) | `view(item: Any=None, *, result: DockingResult \| None=None, problem: DockingProblem \| None=None, search_domain: SearchDomain \| None=None, reference: Any=None, receptor: Any=None, partner: Any=None, pose_rank: int=1, view: Any=None, **kwargs: Any) -> Any` |
+| [view](../bindingmt/view.py) | `view(item: Any=None, *, result: DockingResult \| None=None, problem: DockingProblem \| None=None, search_domain: SearchDomain \| None=None, reference: Any=None, receptor: Any=None, partner: Any=None, pose_rank: int \| None=None, entry: str \| None=None, view: Any=None, **kwargs: Any) -> Any` |
 
 ### Model and extension classes
 
