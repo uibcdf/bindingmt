@@ -160,6 +160,19 @@ reference = msm.extract(ligand, selection="atom_type != 'H'")
 bmt.view('3ptb-study.h5bdm', reference=reference, view=saved_view)
 ```
 
+To inspect the ligand overlay, select **pose 2** in Docking Explorer, hide
+the search box, then focus on the reference region. Collapse Studio for an
+unobstructed view of the pocket.
+
+```python
+saved_view.regions.get('reference_ligand').focus(extra_radius='4 angstrom')
+saved_view.set_panel_mode(None, expanded=False)
+```
+
+Reopen Studio and use **Hide Reference** and **Show Reference** to compare
+the two views at the same camera position. The orange representation is
+the selected docking pose.
+
 The docking scores describe the recorded Vina model. For a numerical
 comparison against the original bound ligand, use the declared
 [nine-heavy-atom evaluation](../../devguide/validation/installed_3ptb_evaluation.md).

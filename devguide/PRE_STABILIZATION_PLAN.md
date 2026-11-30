@@ -7,9 +7,10 @@ retain their respective evidence.
 
 The [0.3.0 development plan](RELEASE_MILESTONES.md#development-toward-030)
 now has [direct H5BDM reopening](h5bdm_implementation_plan.md#reopen-a-saved-docking-study-in-docking-explorer)
-and the matched 3PTB RMSD report. Live Docking Explorer navigation and both
-overlay controls passed in JupyterLab. Continue with the visual review and
-the 35-criterion Core acceptance ledger. Conda delivery is deferred.
+and the matched 3PTB RMSD report. The [Core candidate review](CORE_MVP_STATUS.md#candidate-review-for-the-rigid-vina-profile)
+records 403 tests on the private `a7ddbb3f` wheel and evidence against the
+35 criteria. Arrange the complete Linux run for the selected tag commit.
+Conda delivery is deferred.
 
 The [installed Site and Interface check](releases/0.2.0_candidate.md#installed-site-and-interface-check-on-the-successor-wheel)
 receives the native, TopoMT and PharmacophoreMT profiles and the saved

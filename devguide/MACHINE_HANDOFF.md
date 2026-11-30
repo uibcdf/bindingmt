@@ -9,11 +9,14 @@ explains the editable installs, local custody and Forgejo-only route.
 Resume [development toward 0.3.0](RELEASE_MILESTONES.md#development-toward-030)
 with the Core acceptance review. The
 [direct H5BDM viewer intake](h5bdm_implementation_plan.md#reopen-a-saved-docking-study-in-docking-explorer)
-uses the original bindings. The 3PTB RMSD report and browser receipt are under
+uses the original bindings. The 3PTB RMSD report and browser receipts are under
 `.molsyssuite/bindingmt-core-review.CnbNxq/`. Open `review/3ptb-review.ipynb`
 with the `MolI_dev@3.14` kernel to load the copied archive and explicit
-reference together. Use the completed controls receipt before reviewing
-the overlay framing and appearance. The maintainer deferred public Conda delivery.
+reference together. `live-visual-wheel/` holds the five canvas captures and
+independent pixel comparison. `private-wheel/` holds the exact `a7ddbb3f`
+artifact and its receipt, and `core-installed-suite.*` records 403 installed
+passes. The next gate is the complete Linux run for the selected tag commit,
+with the Ixtlilton operator turn confirmed. Conda delivery is deferred.
 
 The [installed Site and Interface check](releases/0.2.0_candidate.md#installed-site-and-interface-check-on-the-successor-wheel)
 records 126 tests and the original mapped T1 and PeptideMT exchanges on the

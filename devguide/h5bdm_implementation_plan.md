@@ -1093,3 +1093,43 @@ MolSysViewer `825f125b` and PyUnitWizard `e26492d6` with Pint nm/ps. They ran
 serially on one logical CPU with one native worker and a monitored 13 GiB
 memory reserve. The relocated inputs, logs and evaluation are retained under
 `.molsyssuite/bindingmt-core-review.CnbNxq/`. Hosted CI is deferred.
+
+#### Private wheel receiving for the Core checkpoint
+
+An isolated Linux/Python 3.14.10 check built and installed
+`bindingmt-0.2.0+45.ga7ddbb3f-py3-none-any.whl` from `a7ddbb3f`.
+SHA-256 `d539b562a0d8b841f6cf9bb1f887e5069562f2cfef0e0cc8f0090dcfccb9473e`.
+All 97 runtime files were checked against the source and installed wheel,
+including the generated version and the BindingMT add-on entry point.
+The pinned composition used MolSysMT `b8208fe8`, MolSysViewer `d9f5c1fe`,
+PyUnitWizard `e26492d6`, ArgDigest `81f1c55e`, DepDigest `5ef6b22c` and
+SMonitor `39b93d4d`. Both input archive hashes stayed unchanged.
+
+The installed add-on reopened and selected all ten bound poses across 3PTB
+and the two named 5X72 entries. Mapped coordinates and complete result records
+agreed with the archive. The nine-atom positional RMSD report agreed with the
+editable calculation and updated the BindingMT evaluator stamp. Its SHA-256
+is `a1725bb0c03683d129c44201014c0113e12a1e8a9a2500a9b0e136ae35d4f4a4`.
+The earlier editable prefix still had older distribution metadata. The
+installed retry used only the new private artifact. Missing optional sibling
+Viewer add-ons were logged and did not prevent the BindingMT entry point.
+The wheel and readback are under `private-wheel/` and `installed-reopen/`
+in the same review directory. The artifact is for development qualification.
+
+Pytest Receptor and JUnit agree on **403 passed** across 13 installed test
+modules with the exact wheel and staged test support. The selected modules
+cover API and dependency contracts, the Vina backend, native preparation
+and traceability, saved 3PTB recovery, domain derivation, evaluation, audit,
+score semantics, H5BDM and Viewer binding. One existing native multi-case
+181L/1IEP/displaced search test was deliberately outside the selection. The
+Vina overlay used the original native binary with SHA-256
+`d911feae47031bb4ea148ea6bdc74f24117449af25db49f4c8768e7b79673143`.
+The cell ran in 77.9 s with one logical CPU, one native worker, 509 MiB peak
+RSS and a 13 GiB host reserve. The full Linux gate retains its scheduled turn.
+Earlier raw attempts record missing Vina in the editable prefix and, after
+adding the overlay, 402 passes and a metadata guard failure for the stale
+editable distribution. The installed run passed that guard with `h5py` in
+the exact wheel metadata. `core-installed-suite.identity.json` binds the
+wheel, providers and selected modules. The independent JUnit is
+`core-installed-suite.junit.xml`, SHA-256
+`477ac60dc7d4b8e43aabac77b1f887f5e55eebd0bc1e9df75eae78c9ceab2814`.

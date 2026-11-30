@@ -10,10 +10,11 @@ retain their own evidence requirements.
 The next [development milestone](RELEASE_MILESTONES.md#development-toward-030)
 is `0.3.0` for the declared Core profile. The
 [direct H5BDM reopen](h5bdm_implementation_plan.md#reopen-a-saved-docking-study-in-docking-explorer)
-connects the saved 3PTB and 5X72 studies to Docking Explorer. Use the live
-3PTB controls receipt and the matched nine-atom RMSD in the Core receiving
-ledger. The next check is the visual framing and explicit reference comparison.
-The maintainer deferred public Conda delivery.
+connects the saved 3PTB and 5X72 studies to Docking Explorer. The
+[Core candidate review](CORE_MVP_STATUS.md#candidate-review-for-the-rigid-vina-profile)
+records the focused private wheel run and the same-result RMSD. Arrange the
+complete Linux validation for the selected tag commit. The maintainer deferred
+public Conda delivery.
 
 The [binding request quickstart](../QUICKSTART.md#export-a-binding-request)
 now covers export, inspection and validation with or without a supplied

@@ -56,15 +56,16 @@ result has a positional RMSD report tied to its saved pose and reference axes.
 
 1. The [live JupyterLab review](pending_proposals/qualify_saved_result_addon.md#3ptb-notebook-review--2026-11-29)
    verified pose 5 → 1, the selected row, recorded rank, displayed score and
-   Mol* frame, plus both overlay controls. Check framing and compare the
-   rendered pose against the explicit crystallographic reference.
+   Mol* frame, plus both overlay controls. The
+   [private wheel review](pending_proposals/qualify_saved_result_addon.md#3ptb-visual-framing-on-the-private-wheel--2026-11-29)
+   checked framing and the crystallographic overlay at pose 2.
 2. The copied 3PTB H5BDM and both named 5X72 entries reopened with verified
    coordinates, scores and mappings in Docking Explorer. The 3PTB reference
    was supplied separately.
-3. Review the full 35-criterion Core ledger for the declared rigid Vina
-   profile. Use the reference RMSD already tied to the same 3PTB result
-   with explicit heavy-atom correspondence. Record the remaining C4/C6 checks
-   and exact-candidate receiving before selecting the internal tag.
+3. The [35-criterion Core review](CORE_MVP_STATUS.md#candidate-review-for-the-rigid-vina-profile)
+   records the visual evidence and 403 checks against the private `a7ddbb3f`
+   wheel. Select the internal tag commit and schedule its full Linux
+   qualification. Record the exact outcome before creating the tag.
    The independent chemical panel remains a later scientific milestone
    under [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8).
 

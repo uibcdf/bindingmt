@@ -68,8 +68,9 @@ affinity, general model suitability or automatic preparation policy is inferred.
 profile. **Partial** identifies an actual remaining boundary. **Deferred** means
 the required observation is intentionally unperformed. These are evidence
 descriptions, not new report statuses or blanket acceptance of a whole gate.
-Core MVP completion is not declared: visible C4/C6, bounded scientific/profile
-questions and the stated public-boundary review retain their owners.
+The bounded Core profile has local evidence. The tag decision and full
+qualification are still open. Broader scientific and public-boundary
+questions retain their owners.
 
 The later E5 receiving U below adds actual source-free reconstruction of one
 stored representative workflow without accepting additional Core criteria or
@@ -81,7 +82,9 @@ The [0.3.0 development receiving](h5bdm_implementation_plan.md#reopen-a-saved-do
 adds direct Docking Explorer reopening on the original pose bindings and
 positional RMSD against the nine mapped 3PTB BEN heavy atoms. The initial
 [live notebook review](pending_proposals/qualify_saved_result_addon.md#3ptb-notebook-review--2026-11-29)
-records the browser observations for C4/C6.
+records the browser observations for C4/C6. The
+[private wheel visual review](pending_proposals/qualify_saved_result_addon.md#3ptb-visual-framing-on-the-private-wheel--2026-11-29)
+adds independent inspection and comparison of the actual rendered pixels.
 
 ## Evidence used
 
@@ -120,6 +123,32 @@ correction passes 16 checks and 12 adverse controls without a new search. This
 supports interface fidelity, not molecular mapping, model validity or another
 installed/scientific population. Original artifact qualification remains intact.
 
+### Candidate review for the rigid Vina profile
+
+The audit retains the 35 criteria below and the original identity of every
+scientific producer. C0 and C1 use the current public boundary, preparation and
+PDBQT correspondence checks. C2, C3 and C5 also use the preserved native
+and displaced-box redocking evidence, the recorded Vina projection and the
+auditable result. C4 and C6 use the current browser and saved-pose evidence.
+The [private wheel receiving](h5bdm_implementation_plan.md#private-wheel-receiving-for-the-core-checkpoint)
+on `a7ddbb3f` adds 403 installed checks and the relocated H5BDM replay. Evidence
+from the historical native positive and displaced controls remains tied to
+their original producers.
+
+| Gate | Candidate review for the declared profile |
+| --- | --- |
+| C0 · Foundations (11) | Installed dependency inventory, ArgDigest and SMonitor evidence, explicit quantities and the bounded Vina adapter. |
+| C1 · Preparation (4) | Installed preparation, native PDBQT axis and lineage. The original 3PTB receptor and ligand preparation retain their producer. |
+| C2 · Redocking (5) | All saved ranks, scores, state identifiers and pose bindings received. The installed evaluator reproduced the five nine-atom RMSDs. The original search and displaced controls supply the native observations. |
+| C3 · Local docking (3) | Shared result model, explicit box and projection checks. The original paired native and displaced runs supply the observed local-search outcomes. |
+| C4 · Domain (3) | Installed selection derivation and Vina projection checks, plus the framed and toggleable 3PTB wireframe in the browser. |
+| C5 · Provenance (6) | Installed audit and score semantics, captured configuration and complete saved records. |
+| C6 · Viewer (3) | Installed archive reconstruction without conversion, real browser navigation and a visibly distinguishable reference overlay confirmed by show/hide captures. |
+
+The full Linux qualification for the selected tag commit and the release
+decision remain open. The independent broader chemistry panel and Conda
+publication retain their own milestones.
+
 ## All 35 Core criteria
 
 Numbering follows the bullet order of each gate in `MVP.md`: 32 C0–C5 criteria
@@ -152,17 +181,17 @@ the evidence keys above identify executed results and their limits.
 | C3.2 Common result model | Supported: local docking/redocking share DockingResult; S/H/R. | Original scientific arms retain separate labels and denominators. |
 | C3.3 Inspectable conversion | Supported: physical geometry, numerical backend projection and resolved calls; D/S/H. | Conversion records do not certify a richer domain's approximation. |
 | C4.1 Deterministic derivation | Supported: source/selection/frame/padding recipe and detached geometry binding; D. | Earlier missing-provenance finding is resolved by #55. |
-| C4.2 Visualizable domain | Python geometry/state and DOM controls supported; V. The 3PTB notebook rendered the saved box and received both visibility actions. | Independent framing review remains pending (#52/#60). |
+| C4.2 Visualizable domain | The private 3PTB notebook showed the receptor and saved box together. Paired captures verify box visibility with fixed camera and frame. | 3PTB notebook host received (#52/#60). |
 | C4.3 Preserved domain provenance | Supported: recipe survives domain/problem/result serialization beside actual projection; D. | Explicit/legacy boxes honestly retain absent derivation. |
 | C5.1 Source molecules/states | Supported through linked source/admission/result records; P/H/R. | Missing standalone source fingerprints remain absent (#4). |
 | C5.2 Receptor state | Supported: original dry receptor, declared histidines/CYX/termini; P/H. | Water/cofactor/metal/environmental-state generality is outside the profile. |
 | C5.3 Preparation history | Supported: named H/Q/type/projection/torsion reports and maps; P/C/H. | Complete fields do not validate a scoring model (#33). |
-| C5.4 Search domain | Supported: physical/rounded domain, linked input evidence and derived recipe; D/H/P. | #55 is resolved; visual observation remains separate. |
+| C5.4 Search domain | Supported: physical/rounded domain, linked input evidence and derived recipe; D/H/P. | #55 is resolved. C4.2 records the visual check. |
 | C5.5 Backend/options/seed | Supported: actual backend/version, resolved options, seed and producer; S/H. | Historical producers are not relabelled as the current receiver. |
 | C5.6 Score producer | Supported: named method/version/unit/context and input hashes; [score contract](validation/score_semantics.md), S/H/V. | Scores are not affinity measurements; unknown descriptors remain unknown. |
-| C6.1 Receptor/domain/pose | Verified saved-frame selection and real Mol* frame changes for the 3PTB pose 5 → 1 sequence in JupyterLab. | Exact-candidate visual review remains pending (#60/#52). |
-| C6.2 Optional reference | Explicit mapped reference, original-frame RMSD and live show/hide actions for the same 3PTB result. | Independent visual comparison remains pending (#60/#52). |
-| C6.3 No ad hoc conversion | Supported Python route: [bindingmt.view](../bindingmt/view.py), direct H5BDM reopen and live notebook rendering with provider-owned molecular composition. | Exact-candidate receiving remains pending. |
+| C6.1 Receptor/domain/pose | Verified saved-frame selection and real Mol* frame changes for 3PTB pose 5 → 1. Private-wheel captures show the framed receptor, box and selected pose. | 3PTB notebook host received (#60/#52). |
+| C6.2 Optional reference | Explicit mapped reference, original-frame RMSD and fixed-camera show/hide/restoration in the private wheel's live 3PTB scene. | The visual check covers pose 2 on one host. |
+| C6.3 No ad hoc conversion | Supported Python route: [bindingmt.view](../bindingmt/view.py), direct H5BDM reopen and installed notebook rendering with provider-owned molecular composition. | Private development artifact received. |
 
 ## Decisions for the active queue
 
@@ -184,9 +213,9 @@ the evidence keys above identify executed results and their limits.
    profile/refusal boundary; do not replace it locally. MolSysMT #256 is explicitly
    post-1.0 H5MSM 0.6 MolecularMechanics persistence, not a prerequisite for the
    declared linked-bundle workflow or a reason to invent a BindingMT archive.
-4. #52/#60 have live notebook navigation and overlay control evidence for
-   3PTB. Use the copied notebook to review framing and visual reference
-   comparison, then audit the 35 criteria against the exact Core candidate. The
+4. #52/#60 have 3PTB live notebook navigation, framing and visual comparison.
+   Use the 35-criterion review and the private wheel evidence to select a tag
+   commit and schedule its complete Linux qualification. The
    [public readiness review](validation/public_candidate_readiness.md)
    verifies current registry/archive facts and candidate controls; required
    MolSysMT APIs are absent from the inspected main/staging files. Public

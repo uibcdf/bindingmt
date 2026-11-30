@@ -36,15 +36,45 @@ kernel's active pose and frame indices. The active rows showed `pose_5` and
 `pose_1`, ranks 5 and 1 and Vina scores of −3.51 and −6.42 kcal/mol. The
 browser buttons and the kernel agreed when
 the box and reference were each hidden and shown again. The run observed
-Mol* frame changes, control text and visibility state. Independent review
-of overlay framing and appearance remains open. The portable notebook and
-two original input copies are under
+Mol* frame changes, control text and visibility state. The portable notebook
+and two original input copies are under
 `.molsyssuite/bindingmt-core-review.CnbNxq/review/`. The completed browser
 receipt (`observations.json`, SHA-256
 `90f7ec43c22fe271662e5c437fccaaea91382a7c1b931dd3558efd1f3d345054`) and
 screenshot are in the sibling `live-panel/` directory. Earlier
 attempts remain with their diagnostics. This is editable source receiving
-on one notebook host. Exact-candidate receiving remains open.
+on one notebook host.
+
+### 3PTB visual framing on the private wheel — 2026-11-29
+
+JupyterLab 4.6.6 and Chrome 158.0.8127.36 loaded the same copies in the
+[isolated `a7ddbb3f` wheel](../h5bdm_implementation_plan.md#private-wheel-receiving-for-the-core-checkpoint).
+The collapsed Studio left an unobstructed 1003 × 479 Mol* canvas. At the
+initial pose, the receptor and wireframe fit in the viewport. At pose 2,
+focusing on the reference region made the reference distinguishable alongside
+the orange docking pose. The operator can repeat the camera action from the
+[3PTB example](../../examples/docking_3ptb/README.md#reopen-the-h5bdm-in-another-session).
+
+The Studio controls hid the box at frame 0 and hid and restored the reference
+at frame 1. Camera snapshots and current frames agreed within each capture
+pair. Decoding the PNGs independently and comparing pixels with a change of
+more than 80 on any 8-bit channel located the box inside the overview and
+the reference around the ligand. The reference masks before and after the
+toggle overlapped by 98.2% (intersection over union). This measures the
+rendered overlay under one camera and host. The separate positional RMSD
+remains the numerical pose-to-reference measurement.
+
+The [reference archive and ligand digests](../h5bdm_implementation_plan.md#reopen-a-saved-docking-study-in-docking-explorer)
+and their original pose identities remained fixed. The 80.1 s private
+wheel browser run kept one logical CPU, one native worker and a 13 GiB host
+reserve. Raw captures and diagnostics are under `live-visual-wheel/` in the
+review directory. The browser receipt SHA-256 is
+`fd104b631f9a1970e9b52709b7e096b3b9420b59db9e6ccb90a78cb5a6260694` and the
+pixel comparison SHA-256 is
+`8db04885e8248d6e8f7c8356913ef275421ed2e206bc01911246f48800f91b96`.
+Two earlier editable runs captured both overlays before reaching their
+script timeout during an additional pose check. The installed visual scope
+is received for 3PTB. Final tag-commit Linux qualification remains open.
 
 ## Studio addon title
 
@@ -382,10 +412,11 @@ connected. Actual frontend observation and the maintainer review remain deferred
 
 Data fidelity, addon-origin synchronization, explicit readback and ownership
 guards are implemented. Immediate Python player notifications arrived with
-MolSysViewer #291. The live 3PTB notebook review above now exercises the table,
-navigation and overlay controls. The remaining C4/C6 review checks visible
-framing and reference comparison on the selected Core candidate. Standalone
-HTML, Qt and popup-specific qualification retain their own host scope.
+MolSysViewer #291. The live 3PTB notebook reviews exercise the table,
+navigation and overlay controls and check the rendered framing and reference
+comparison. Standalone HTML, Qt and popup-specific qualification retain
+their own host scope. Complete the final Linux qualification once the tag
+commit is selected.
 
 The historical scene review is tracked under #52. Public delivery stays with
 #30/#47, and molecular recovery/reader limits with #4/#49/#33 and the providers.
