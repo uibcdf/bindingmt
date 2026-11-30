@@ -6,6 +6,13 @@ Resume on `main` in `MolI_dev@3.14` with private Forgejo as `origin`.
 The [workspace continuity record](checkpoints/2026-11-19_forgejo_continuity.md)
 explains the editable installs, local custody and Forgejo-only route.
 
+The [installed Site and Interface check](releases/0.2.0_candidate.md#installed-site-and-interface-check-on-the-successor-wheel)
+records 126 tests and the original mapped T1 and PeptideMT exchanges on the
+private `9442a721` wheel. Retain `.molsyssuite/site-interface-9442a721.wtoSuH/`
+for exact inputs and receipts. The public candidate review under
+[BindingMT #66](https://git.uibcdf.org/MolI/bindingmt/issues/66) can use
+these same checks when the provider combination is selected.
+
 H5BDM 0.1 has an explicit reader and writer default. The reader reports
 the stored container version and distinguishes malformed headers,
 unsupported revisions and unsupported profiles. Its `docking_study` profile

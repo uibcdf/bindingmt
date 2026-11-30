@@ -1,0 +1,154 @@
+{
+  "source": "9442a7218e0df7eb7e231c1867e440bb90aa209a",
+  "artifact": "bindingmt-0.2.0+37.g9442a721-py3-none-any.whl",
+  "wheel_sha256": "876db21e70d82e5cad7392bc48b225bd55b23fec44327fefb5ed798d08d23e71",
+  "runtime_payloads_verified": 97,
+  "provider_pins_sha256": "45a4d23fbbb1d72c90453a8ee2def81fa204a673ae2737edccc7835d7dcb0757",
+  "provider_inputs_verified": 6910,
+  "providers": {
+    "molsysmt": "b8208fe8dafcef58795870b156d80de8072ebd1b",
+    "molsysviewer": "d9f5c1fece647744bb11d3acc07d6072e11fd82b",
+    "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "argdigest": "81f1c55e59a00f5afa3d5469b43cb23fc53833fe",
+    "depdigest": "5ef6b22c8dc1ddec99cf33f030d9ec70d693bc4b",
+    "smonitor": "39b93d4de8c7ba4aa0f64a20c9c87ac973aebbaf",
+    "pharmacophoremt": "8a165bb91b0ce0f298b503e8e278c9ced7caef44"
+  },
+  "molsysmt_native_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+  "topomt_saved_result_reader": "f1caa85766315fbd9dae88c213852d309a872174",
+  "pharmacophoremt_case_h_commit": "d16d9a546f06cf395639808235ed8f4c0ca1d4b2",
+  "pharmacophoremt_case_h_input_sha256": "0e8d133a0a24b5b40c561a1514d7d405d366596c123854268608f10fe49cb1a6",
+  "pharmacophoremt_case_h_observation_sha256": "ceca608b28656b7a42e99173fcbc9bf421d767fb845cd52254a2a13f8edb7fb8",
+  "topomt_pocket_archive_sha256": "a795eb8778f861ddff39e1cfc86284b87c6c819b1b53b788ffb33865a413f1cb",
+  "python": "3.14.10",
+  "platform": "linux-x86_64",
+  "pytest_receptor": "1.2.2",
+  "routine_policy": {
+    "form": "pint",
+    "length": "nm",
+    "time": "ps"
+  },
+  "native_deselected_unyt_cases": 3,
+  "available_memory_reserve_kib": 13631488,
+  "provider_and_native_tests_passed": 126,
+  "results": {
+    "owners-passed": {
+      "wall_seconds": 33.308,
+      "minimum_available_kib": 47681320,
+      "max_rss_kib": 327596,
+      "log_sha256": "4efbfc3a380ffa7e6ef67a5de39f7ed2a4cc4a1c02a500dd783b6c47fa4b9b34",
+      "raw_receipt_sha256": "0e9dd9fbd010a6fa88c462e2c51256e81856b16f2fb58447eac7f286c1e31d54",
+      "tests": {
+        "test_site_topomt": {
+          "passed": 15,
+          "skipped": 0,
+          "failed": 0,
+          "errors": 0
+        },
+        "test_interface_topomt": {
+          "passed": 58,
+          "skipped": 0,
+          "failed": 0,
+          "errors": 0
+        },
+        "test_site_pharmacophore": {
+          "passed": 11,
+          "skipped": 0,
+          "failed": 0,
+          "errors": 0
+        }
+      },
+      "junit_sha256": "246760fc565b255cc776bdf217f5756f25f611120ed4d2c51b5e59864daf231f",
+      "events_sha256": "ce497822fb133c9c04b96301a8e718f66461baf40776d778285c4a6d9ab60bad"
+    },
+    "native-passed": {
+      "wall_seconds": 42.069,
+      "minimum_available_kib": 47003708,
+      "max_rss_kib": 280584,
+      "log_sha256": "40876dfd7c18c57398a2955a77a486782453a5155dd58cf7b260456d3771a18a",
+      "raw_receipt_sha256": "17fb1aa0c21bad23d438c2882518117d0337de94ac48ff02d897338f22eaaca3",
+      "tests": {
+        "test_binding_request": {
+          "passed": 14,
+          "skipped": 0,
+          "failed": 0,
+          "errors": 0
+        },
+        "test_site_interface_walkthrough": {
+          "passed": 26,
+          "skipped": 0,
+          "failed": 0,
+          "errors": 0
+        },
+        "test_h5bdm": {
+          "passed": 2,
+          "skipped": 0,
+          "failed": 0,
+          "errors": 0
+        }
+      },
+      "junit_sha256": "2debc5362fbfc4eb8ab4892dfe56f431c59f9eccd18109c49309f06447b2db40",
+      "events_sha256": "87134e3ed67296687ba9e0276eabbd0b451815c9e138ba406ef08946a3397291"
+    },
+    "mapped-t1-passed": {
+      "wall_seconds": 16.775,
+      "minimum_available_kib": 47380980,
+      "max_rss_kib": 258044,
+      "log_sha256": "2f23ad00b38c7f6478501d6b7e717152bb2da9115c76a011f4abf23d9ee50770",
+      "raw_receipt_sha256": "b3fb50c4646e708405230b22149d0d7213fe950198d606e1dc1e87dfa66b7661",
+      "archive_sha256": "18a2855b097464821d86e3b9071c480f0f5a998081ad54256b2b0ae35a260a59",
+      "pdbqt_sha256": "2da90e1c0fd16a9023096b57a4c281272cc8b98291213172c65acdd10de90b50",
+      "mapped_member_count": 84,
+      "native_engine_calls": 0,
+      "crossed_map_refusal": "Invalid argument 'receptor': Actual prepared full-precision support positions differ from the checked application."
+    },
+    "kn": {
+      "wall_seconds": 10.019,
+      "minimum_available_kib": 47685996,
+      "max_rss_kib": 160908,
+      "log_sha256": "a819dd2f9210f165f6e56d267d2995434dd9da8eb81648f20a1f0def64e4045e",
+      "raw_receipt_sha256": "dc62047b7139d45a5d69663d4885a05e30c270eb0ef13adfe664d87fe52acd1e",
+      "producer": "5b8ccb71b52382563d5ab5bb5caecc74cc1d0038",
+      "request_sha256": {
+        "K": "8970386374dccccf0d056a6743825b2ed7950ebc5ccda022e20ae85855ddb25c",
+        "N": "96a00d69dbe6834a0c5e8be8a6e4cf5fb102829957fb1ba4eed6f756fff76252"
+      },
+      "separate_export_and_relocated_reader_processes": 4
+    },
+    "p1a-migrated": {
+      "wall_seconds": 4.259,
+      "minimum_available_kib": 47802084,
+      "max_rss_kib": 162500,
+      "log_sha256": "861761fdbaa34a5b3c1dc88cec8d0987998900268074976f10436a81a2c5b21a",
+      "raw_receipt_sha256": "b1a8e779aab6c232f44bf6ce43207fa5811cb133c99c42b92bef641822ebaa18",
+      "producer": "aea4c1662fe7108fc047f549c2cb2e6a7a2e839c",
+      "reader": "b2d15eabd6e33da4ffe676ee12e990fb51203ef5",
+      "manifest_sha256": "b7bff6450bc720a68ad2033712e30924b99f515ffdfbf92787c8f3deb0d7dda3"
+    },
+    "p1b": {
+      "wall_seconds": 4.008,
+      "minimum_available_kib": 47767016,
+      "max_rss_kib": 168256,
+      "log_sha256": "d1625b0a1ca6e79d32cdfa403bb3155f3855d3a13335737e96f28b536df748e6",
+      "raw_receipt_sha256": "fefcc704c39df56de83476bf4af22bd3512020709af23ea12e420a2ac55b3eee",
+      "producer": "b2d15eabd6e33da4ffe676ee12e990fb51203ef5",
+      "manifest_sha256": "4d27ef87bb5ccdf7fdace61bb3a7ee1d5c0d3ba8fcd15aeebe681db0d8aacb72"
+    },
+    "p2p3-passed": {
+      "wall_seconds": 3.757,
+      "minimum_available_kib": 47451716,
+      "max_rss_kib": 185408,
+      "log_sha256": "e649e30232e2ccf0150ce8861365a59a762eb87d0f7afd94def5bef33b4ef4fd",
+      "raw_receipt_sha256": "46a294f5983f4fee0a36d732bb780b2dc50b68ae34721b0b6fbf90a3e05cb242",
+      "producer": "b2d15eabd6e33da4ffe676ee12e990fb51203ef5",
+      "validated_p2_pairs": 3,
+      "refused_cross_pairs": 6,
+      "p3_record_sha256": "7db41d135a09cc1cecc8b3d66da1d303707de0d089634dd6b5a6d5aee1f60391",
+      "p3_nm2": {
+        "core": 0.17801370077653222,
+        "terminal": 0.22837282887498464
+      },
+      "new_sasa_calls": 0
+    }
+  }
+}

@@ -5,6 +5,12 @@ initial receiving for BindingSite and BindingInterface at `7f870bf` in
 private Forgejo. Deferred validation and the Core-plus-Extended objective
 retain their respective evidence.
 
+The [installed Site and Interface check](releases/0.2.0_candidate.md#installed-site-and-interface-check-on-the-successor-wheel)
+receives the native, TopoMT and PharmacophoreMT profiles and the saved
+PeptideMT exchanges on `9442a721`. Carry the exact packets and the migrated
+PeptideMT reader into the public candidate review under
+[BindingMT #66](https://git.uibcdf.org/MolI/bindingmt/issues/66).
+
 The [operational roadmap](ROADMAP.md#current-operational-plan) records the
 pause after [read-only per-chain template assessment](validation/panel_chain_assessment_2026-11-25.md)
 on the original scientific panel. The

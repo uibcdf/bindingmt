@@ -2,9 +2,10 @@
 
 The [0.2.0 source milestone](releases/0.2.0_candidate.md) freezes the agreed
 BindingSite and BindingInterface closeout at `7f870bf` as a lightweight
-private Forgejo tag. The full regression and installed-artifact checks are
-[deferred](releases/0.2.0_candidate.md#deferred-validation).
-The `3b9f2a0` native workflow receipt remains preliminary evidence.
+private Forgejo tag. The [installed successor check](releases/0.2.0_candidate.md#installed-site-and-interface-check-on-the-successor-wheel)
+passes 126 tests and receives mapped T1 and the PeptideMT exchanges on one
+private wheel from `9442a721`. Exact-tag validation and public Conda delivery
+retain their own evidence requirements.
 
 The [binding request quickstart](../QUICKSTART.md#export-a-binding-request)
 now covers export, inspection and validation with or without a supplied
