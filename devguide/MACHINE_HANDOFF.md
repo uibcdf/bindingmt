@@ -79,11 +79,16 @@ preparation and native Vina input parsing. [Row 0](validation/scientific_panel_c
 completed, the relocated H5BDM reproduced its result and evaluation, and the
 turn was released. Resume at row 1, 1HSG rigid, seed 7, exhaustiveness 8,
 under a confirmed Ixtlilton turn. The [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md)
-fixes the remaining row order.
+fixes the remaining row order. The registered runtime tree is retained at
+`.molsyssuite/bindingmt-panel-040.xVerSV/bindingmt-source-b73a8f7b/`.
+Put that root on `PYTHONPATH` before the current BindingMT checkout when
+resuming the frozen matrix. It preserves the registered runtime while
+BindingSite ensemble work advances.
 
 The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) is available for [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103),
-with the exact ZIP identity and receipt. Resume the reusable profile with
-the next qualified ElastNetMT delivery and mapped open and closed controls.
+with the exact ZIP identity and reusable export receipt. Resume the
+accessibility qualification with the next qualified ElastNetMT delivery and
+mapped open and closed controls.
 
 The
 [binding request quickstart](../QUICKSTART.md#export-a-binding-request) has

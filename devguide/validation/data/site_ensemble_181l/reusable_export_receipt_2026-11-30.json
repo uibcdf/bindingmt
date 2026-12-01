@@ -1,0 +1,366 @@
+{
+  "owner_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/103",
+  "scope": "Accepted mapped occurrences. 181L archived benzene handoff replay.",
+  "source_base": "0c60ddcc34f6000c98794ed939b33694057a1ed1",
+  "implementation": {
+    "bindingmt/site_ensemble.py": {
+      "path": "bindingmt/site_ensemble.py",
+      "sha256": "b9557c1fee3da2e60d2901078adf3dc9eeb21485e4cebfc7ea0d3615762418e2",
+      "bytes": 17648
+    },
+    "bindingmt/_private/site_carrier.py": {
+      "path": "bindingmt/_private/site_carrier.py",
+      "sha256": "e8a0832d61e6edf51aabf5c2f907f6aa7888b01fc07e61998525dcec98f0b758",
+      "bytes": 2280
+    },
+    "bindingmt/_private/argdigest/registry.py": {
+      "path": "bindingmt/_private/argdigest/registry.py",
+      "sha256": "a73336dbf47db3ac04aeb908cfd5837fa66c0cc8e072465877f032b3d5a727f8",
+      "bytes": 31674
+    },
+    "tests/test_site_ensemble.py": {
+      "path": "tests/test_site_ensemble.py",
+      "sha256": "d60315a3bd917cf33b33e47c1e1ddf7afb9352187b46519ac86687b5cc3d09bc",
+      "bytes": 6181
+    }
+  },
+  "qualification_driver": {
+    "path": "devguide/validation/data/site_ensemble_181l/qualify_reusable_export.py",
+    "sha256": "2b7e4befeea9f68a1cc2f19b7b35bc60acb2930256ae29103c20ac4e1220c42e",
+    "bytes": 6424
+  },
+  "molsysmt_commit": "cf88578e1243bef72d46e4ab0e3043994dbd8437",
+  "molsysmt_extension": {
+    "path": ".molsyssuite/bindingmt-panel-040.xVerSV/molsysmt-source/molsysmt/_rust.abi3.so",
+    "sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+    "bytes": 97569896
+  },
+  "smonitor_commit": "38724ea58bff660fea3d9b695e4ccabac55919fa",
+  "pharmacophoremt_commit": "7011064f2bb5df32a8d535b4d07a180cfc362ea7",
+  "pharmacophoremt_pilot_receipt": {
+    "path": "/fast_data/home/diego/repos@MolI/pharmacophoremt/devguide/evidence/receptor_ensemble_l99a_occurrence_execution_20261130.json",
+    "sha256": "b5d534c72dbfa5708ccf50ca8e88a71313b08a6fdda0803c3981b5d8128751b9",
+    "bytes": 5708
+  },
+  "legacy_pilot_zip": {
+    "path": ".molsyssuite/bindingmt-site-ensemble-103.dLP4DH/bindingmt-103-181l-site-ensemble.zip",
+    "sha256": "3749d5acafd7c6b86248686283d6f9ed1eb8752202b4d57f31fe839d0d18f1a4",
+    "bytes": 3289597
+  },
+  "new_manifest": {
+    "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/181l-site-ensemble-0.1/ensemble.json",
+    "sha256": "cc7e82af3bbcb009f3c4ae837e899b5c7f3782e3c7928b19f285430863d8f571",
+    "bytes": 9785
+  },
+  "zip": {
+    "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/bindingmt-181l-site-ensemble-0.1.zip",
+    "sha256": "2456d893ee28d083ecd4f9c8959a23e11db3d113a0e4ab078b0f75cc9679795c",
+    "bytes": 1969490
+  },
+  "members": [
+    {
+      "id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1",
+      "directory": "receptor-000",
+      "sha256": "9fe51e658f51a0d492a76b0a3aa0350bf68f10130d444b4bf2e69c7edd53d062",
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "mapped_site_atoms": 35,
+      "archived_receptor_payload": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/181l-site-ensemble-0.1/receptor-000/receptor.h5msm",
+        "sha256": "2e8984d24dad35c0538ab2810e943cf489d137eb33d5dac1d84a3e6c3f38d1f0",
+        "bytes": 2326426
+      },
+      "archived_region_payload": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/181l-site-ensemble-0.1/receptor-000/provider-region.json",
+        "sha256": "52c013150fe4b1ede3af7265022f10312a0e103fede6cc5955c354fe6673c72d",
+        "bytes": 372139
+      }
+    },
+    {
+      "id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "directory": "receptor-001",
+      "sha256": "6a2fe888b680cf072ee0d590b90f0cc1aa0baeeccdbf162e74578009bad5323f",
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "mapped_site_atoms": 35,
+      "archived_receptor_payload": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/181l-site-ensemble-0.1/receptor-001/receptor.h5msm",
+        "sha256": "a1e45f9d0427404207f8415f5763251853296684cbeaf82bebf4ce413070a11b",
+        "bytes": 2313161
+      },
+      "archived_region_payload": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/181l-site-ensemble-0.1/receptor-001/provider-region.json",
+        "sha256": "3d9b74fb3cd1607fe74323f61573b25c08377c5de67e367839232f5c1a2911c7",
+        "bytes": 372139
+      }
+    },
+    {
+      "id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/2",
+      "directory": "receptor-002",
+      "sha256": "7d4500fb5fa03d0368d0757df6b007a76651601d5c595d6642bf5cdf0f17b435",
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "mapped_site_atoms": 35,
+      "archived_receptor_payload": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/181l-site-ensemble-0.1/receptor-002/receptor.h5msm",
+        "sha256": "fc0bfd92e0ab77c50f31add9ff37f8322c03510154e72661655d779377c3bf18",
+        "bytes": 2326483
+      },
+      "archived_region_payload": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/181l-site-ensemble-0.1/receptor-002/provider-region.json",
+        "sha256": "05b73af4cd1249654a13011774775355e11dfd04121070b4e695fac5356b17b4",
+        "bytes": 372139
+      }
+    },
+    {
+      "id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/3",
+      "directory": "receptor-003",
+      "sha256": "ef81bfd3ea1969f270d09b1868c25bd5f6d65a9614bfecdd71b7e70e93e38b1c",
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "mapped_site_atoms": 35,
+      "archived_receptor_payload": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/181l-site-ensemble-0.1/receptor-003/receptor.h5msm",
+        "sha256": "780bdedf90f34c3b2ae3a8f6ef5f63457f015678562e177faaa8632992ea8872",
+        "bytes": 2326462
+      },
+      "archived_region_payload": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/181l-site-ensemble-0.1/receptor-003/provider-region.json",
+        "sha256": "a32b8a2bee1a49051dc73e10b1c319eb0fea85477d1b7236ddaf0b4446d42dd8",
+        "bytes": 372139
+      }
+    }
+  ],
+  "local_replay": {
+    "manifest_sha256": "cc7e82af3bbcb009f3c4ae837e899b5c7f3782e3c7928b19f285430863d8f571",
+    "reference_occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+    "exported_ids": [
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1",
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/2",
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/3"
+    ],
+    "query_slot_ids": [
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1",
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/2",
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/3"
+    ],
+    "local_axes": {
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1": [
+        0,
+        0
+      ],
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0": [
+        0,
+        0
+      ],
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/2": [
+        0,
+        0
+      ],
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/3": [
+        0,
+        0
+      ]
+    },
+    "decisions_per_arm": {
+      "static": 96,
+      "ensemble": 96
+    },
+    "same_decisions_as_archived": true,
+    "prior_ledger_sha256": "c304b55bd7a0fa1576a8cd8e768f5b4f0d5424a8391849101cc8e8f5237af9cd",
+    "replayed_ledger_sha256": "34655dafb44dc9c3d16f72ed859983203dde235ce13b8e9fdb667d682f9eafc0"
+  },
+  "replayed_artifacts": {
+    "prior": {
+      "path": "/fast_data/home/diego/repos@MolI/pharmacophoremt/build/phmt-l99a-occurrence.mSjsTKSC/mapped/full/native-decisions.json",
+      "sha256": "c304b55bd7a0fa1576a8cd8e768f5b4f0d5424a8391849101cc8e8f5237af9cd",
+      "bytes": 44526
+    },
+    "output": {
+      "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/consumer-01/executed/native-decisions.json",
+      "sha256": "34655dafb44dc9c3d16f72ed859983203dde235ce13b8e9fdb667d682f9eafc0",
+      "bytes": 44526
+    },
+    "cohort": {
+      "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/consumer-01/cohort.json",
+      "sha256": "e922fd6af5e72c9f1b9d5a8217b410d29a294f6b700302b75a784b325eed9d91",
+      "bytes": 11894
+    },
+    "reference_plan": {
+      "path": "/fast_data/home/diego/repos@MolI/pharmacophoremt/build/phmt-l99a-occurrence.mSjsTKSC/mapped/plan.json",
+      "sha256": "2aa38f02e76bfcf88408ad4e51dfe42acde0940acde7c52a33eba1872efd0bbf",
+      "bytes": 1408
+    },
+    "consumer_attribution": {
+      "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/consumer-01/executed/attribution.json",
+      "sha256": "bedc7eb2e37407e7d99aa753df21cc721e293360270f787f9cf68a07d3eacfea",
+      "bytes": 8978
+    }
+  },
+  "verified_0_4_0_runtime": {
+    "commit": "b73a8f7b4528fb344a24c2eb16cd728ae1ed6b2e",
+    "runtime_tree": "35b2a507b35ca9b1d8a9c601e93b4834c153d4bc",
+    "row_index": 1,
+    "exact_input_bytes_reproduced": true,
+    "panel_searches": 0
+  },
+  "focused_tests_passed": 24,
+  "cells": [
+    {
+      "name": "focused-01",
+      "resources": {
+        "exit_code": 1,
+        "seconds": 5.76,
+        "minimum_kib": 38235640,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/focused-01.log",
+        "sha256": "a98352b2c4e80a13a6ed6b83696b4a502e080c04b9bafbfc2b9c5b16486d887c",
+        "bytes": 3910
+      }
+    },
+    {
+      "name": "focused-02",
+      "resources": {
+        "exit_code": 0,
+        "seconds": 9.266,
+        "minimum_kib": 38883976,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/focused-02.log",
+        "sha256": "5371db9eb7ecc2aa48e35bb28f90e25bcc2368246ed66254863016f8fe9260dd",
+        "bytes": 937
+      }
+    },
+    {
+      "name": "focused-final",
+      "resources": {
+        "exit_code": 0,
+        "seconds": 10.017,
+        "minimum_kib": 38385572,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/focused-final.log",
+        "sha256": "5eb0a2dc67a9d6a81fe9cd4b13206f6e98779b63e750cc4704dc0bde9b5439ba",
+        "bytes": 939
+      }
+    },
+    {
+      "name": "frozen-panel-runtime-01",
+      "resources": {
+        "exit_code": 1,
+        "seconds": 0.753,
+        "minimum_kib": 38542544,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/frozen-panel-runtime-01.log",
+        "sha256": "6d8613bdc516689c5fbdd5684991d6146eca834f5fe5c46c403cd856652d3e19",
+        "bytes": 1647
+      }
+    },
+    {
+      "name": "frozen-panel-runtime-02",
+      "resources": {
+        "exit_code": 0,
+        "seconds": 11.019,
+        "minimum_kib": 38641156,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/frozen-panel-runtime-02.log",
+        "sha256": "5ee2d535bf2ee9069745a88666b49c1e25ecf25d677ac2d271558ac30abefff0",
+        "bytes": 1496
+      }
+    },
+    {
+      "name": "pharmacophoremt-replay-01",
+      "resources": {
+        "exit_code": 0,
+        "seconds": 13.521,
+        "minimum_kib": 38778384,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/pharmacophoremt-replay-01.log",
+        "sha256": "1bdeaaffdf4497b4c5648f200957a5a60bb9ec2f9e84d9caf813be3ba72dc254",
+        "bytes": 1403
+      }
+    },
+    {
+      "name": "repack-01",
+      "resources": {
+        "exit_code": 0,
+        "seconds": 8.515,
+        "minimum_kib": 36731660,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/repack-01.log",
+        "sha256": "6abc5b8fbc9cd083830f6daa271263ed3de099707bd2ce04b34a9388ea802345",
+        "bytes": 1841
+      }
+    },
+    {
+      "name": "repack-final",
+      "resources": {
+        "exit_code": 0,
+        "seconds": 5.26,
+        "minimum_kib": 38898500,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/repack-final.log",
+        "sha256": "cf21a73634876513156c55297cc783dd7431452f327ec75706cb708f9e96358b",
+        "bytes": 1293
+      }
+    },
+    {
+      "name": "zip-readback-01",
+      "resources": {
+        "exit_code": 0,
+        "seconds": 5.511,
+        "minimum_kib": 38684084,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-receiving.NJ86S0/zip-readback-01.log",
+        "sha256": "17da36da78d5e2dc3d51f0a1cd2ffce279c714fb99c7199a2f8431a613059192",
+        "bytes": 1849
+      }
+    }
+  ],
+  "remote_ci": "skipped"
+}
