@@ -502,8 +502,12 @@ the [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md).
 The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) gives [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) a four-receptor prepared
 handoff with verified occurrences, a common placement transform and an
 independent PharmacophoreMT read. The experimental reusable exporter preserves
-occurrence and reference IDs across separate carrier axes. Mapped open and
-closed accessibility controls remain pending.
+occurrence and reference IDs across separate carrier axes. The
+[accessibility controls](pending_proposals/export_binding_site_ensembles.md#accessibility-qualification)
+now cover the mapped 4W52 and 4W59 crystal geometries and certified synthetic
+closure and access. Resume with PharmacophoreMT receiving and provider review
+of the crystal preparation conflicts. Physical access remains unresolved on
+both crystals.
 
 [OpenPLBind v2 reference intake](pending_proposals/qualify_openplbind_references.md)
 is a separate pilot. The three RCSB originals and selected assay values are

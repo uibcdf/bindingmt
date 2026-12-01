@@ -87,8 +87,12 @@ BindingSite ensemble work advances.
 
 The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) is available for [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103),
 with the exact ZIP identity and reusable export receipt. Resume the
-accessibility qualification with the next qualified ElastNetMT delivery and
-mapped open and closed controls.
+accessibility qualification from the
+[control manifest and ZIP](pending_proposals/export_binding_site_ensembles.md#accessibility-qualification).
+Ask the consuming workflow to check the geometry-only IDs, missing
+correspondence and synthetic physical certificates. Review the recorded
+crystal preparation conflicts with MolSysMT before admitting prepared
+crystal queries.
 
 The
 [binding request quickstart](../QUICKSTART.md#export-a-binding-request) has

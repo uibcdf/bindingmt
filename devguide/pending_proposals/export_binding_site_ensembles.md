@@ -174,12 +174,50 @@ check. Remote CI remains skipped for this increment.
 
 ## Accessibility qualification
 
-The accepted-occurrence profile supplies prepared receptors with complete
-maps. Close #103 after receiving the qualified
-[ElastNetMT #13](https://git.uibcdf.org/MolI/elastnetmt/issues/13) delivery and
-exercising mapped open and closed controls. Cover genuine inaccessibility,
-absent correspondence and refused receptor preparation as separate cases.
-Carry optional owner-measured TopoMT observations when their occurrence
-and probe scope are explicit.
-[TopoMT #154](https://git.uibcdf.org/MolI/topomt/issues/154)
-· [TopoMT #155](https://git.uibcdf.org/MolI/topomt/issues/155).
+PharmacophoreMT confirmed independent receiving of the exact experimental
+0.1 ZIP. The consumer joined the four queries by `occurrence_id`, selected
+the second member as reference by `reference_occurrence_id`, reproduced 192
+decisions, and reproduced the partial results under a simulated deadline.
+[Consumer receipt](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/227c90af4bfc208def3877740a6a294a86af34cf/devguide/evidence/receptor_ensemble_bindingmt_01_receiving_20261130.json).
+
+The [manifest](../validation/data/site_ensemble_181l/expected_accessibility_2026-11-30.json)
+gives the expected results by `occurrence_id`. The
+[control ZIP](../validation/data/site_ensemble_181l/181l-accessibility-controls.zip)
+contains the original manifest bytes, mapped observed H5MSM carriers,
+deposition maps, TopoMT observations and independent synthetic certificates.
+Both crystal carriers preserve all 35 observed site atoms. The original
+crystal alternate locations are fixed to chain A, location A. The 151
+common core Cα atoms define the fit to 181L. The observed 181L benzene
+centroid anchors the topography. The original 35-atom site centroid and
+transform still define placement in the 0.1 ensemble.
+
+| Occurrence | Expected result |
+| --- | --- |
+| `181l-accessibility/4W52/A/0` | Closed crystal conformation. The mapped DFND component has zero exterior links at 0.14 and 0.10 nm. Physical access is unresolved. |
+| `181l-accessibility/4W59/A/0` | Open crystal conformation. The mapped DFND component has one exterior link at each probe. Physical access is unresolved. |
+| `181l-accessibility/4W52/A/0/missing-member` | Complete projection refuses one intentionally absent correspondence. Partial projection retains 34 atoms. |
+| `topomt/closed_shell/origin` | A wall-coverage certificate proves the free origin is enclosed at 0.14 nm. |
+| `topomt/shell_with_opening/origin` | A ray certificate connects the free origin to the exterior at 0.14 nm. |
+
+The pinned fixed-state preparation trial refuses explicit bond-order
+conflicts on the crystal controls. Retain these carriers for geometry and
+preflight only. A scientific comparison using prepared crystal queries
+requires a provider-reviewed chemical preparation and an observed-to-prepared
+map. Keep the physical status of the crystal paths unresolved until the
+provider supplies a certificate for the chosen observed or prepared input.
+The five controls contain no held-out compound outcomes.
+[ElastNetMT #13](https://git.uibcdf.org/MolI/elastnetmt/issues/13) ·
+[TopoMT #154](https://git.uibcdf.org/MolI/topomt/issues/154) ·
+[PharmacophoreMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+
+Build the controls with
+[`accessibility_controls.py`](../validation/data/site_ensemble_181l/accessibility_controls.py)
+using `build CRYSTALS PILOT TOPOMT_ARCHIVE OUTPUT`. Supply the pinned
+ElastNetMT [calibration script](https://git.uibcdf.org/MolI/elastnetmt/src/commit/3198456551b9c4ac5c7a4e363a35861ae06e1d3e/examples/cavity_calibration_181l.py)
+and example checkout on `PYTHONPATH`, the verified 0.1 ensemble directory,
+and the three mmCIFs declared in the manifest. Use the TopoMT source archive
+at the manifest revision on `PYTHONPATH` and as `TOPOMT_ARCHIVE`. On a separate
+process use `verify EXTRACTED_DIRECTORY MANIFEST_SHA256` with BindingMT and
+MolSysMT. This receiving command does not run topography or chemistry.
+The [execution receipt](../validation/data/site_ensemble_181l/accessibility_receipt_2026-11-30.json)
+records exact artifact identities, local outcomes and surviving limits.

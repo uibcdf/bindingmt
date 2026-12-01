@@ -1,0 +1,115 @@
+{
+  "schema": "bindingmt.dev.181l_accessibility_receiving@1",
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/bindingmt/issues/103",
+  "bindingmt_parent": "60cced01ff914687aba7670aa81789b09688620f",
+  "files": {
+    "181l-accessibility-controls.zip": "99a3b9fcf22faefc8aad0e28789f7199d3b96b05f0337dd62beb3095f2ccb86c",
+    "expected_accessibility_2026-11-30.json": "60c19b83178f60ef7f779da43b5c43e728e74109e4058c1383a6a132f2f1ca27",
+    "accessibility_controls.py": "bb920259b5735c81c2ec4a0d63905525af6e4f3bede971089e3187da478049c4"
+  },
+  "accepted_pilot_consumer_receipt": {
+    "commit": "227c90af4bfc208def3877740a6a294a86af34cf",
+    "sha256": "7fe12d5fdfab863de5281700753af57c3ad0a4b236f398e4734e4d5266fc6bca",
+    "pilot_zip_sha256": "2456d893ee28d083ecd4f9c8959a23e11db3d113a0e4ab078b0f75cc9679795c",
+    "full_decisions": 192,
+    "timed_partial_results_reproduced": true
+  },
+  "providers": {
+    "python": "3.14.10",
+    "conda_environment": "MolI_dev@3.14",
+    "unit_policy": {
+      "backend": "pint",
+      "length": "nm",
+      "time": "ps"
+    },
+    "numpy": "2.5.5",
+    "pint": "0.26.2",
+    "pyunitwizard": "0.29.5+5.g4b68ca4",
+    "rdkit": "2026.9.2",
+    "h5py": "3.16.0",
+    "molsysmt_commit": "cf88578e1243bef72d46e4ab0e3043994dbd8437",
+    "molsysmt_native_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+    "smonitor_commit": "38724ea58bff660fea3d9b695e4ccabac55919fa",
+    "argdigest_commit": "81f1c55e59a00f5afa3d5469b43cb23fc53833fe",
+    "topomt_commit": "a67834f32021136a5a554333ba4debffc1dfaac2",
+    "elastnetmt_calibration_commit": "3198456551b9c4ac5c7a4e363a35861ae06e1d3e",
+    "elastnetmt_calibration_sha256": "021c21901c9c4c016789fd69209e7c28f19a98e620be059c1b97372fcda8a252",
+    "elastnetmt_support_git_blob": "94c71dac71c1190c11e9fe82e151bf0ae8847a7f"
+  },
+  "verification": {
+    "crystal_controls": 2,
+    "crystal_probe_observations": 4,
+    "site_atoms_per_crystal": 35,
+    "observed_coordinates_round_trip": "exact",
+    "crystal_preparation_refusals": 2,
+    "missing_correspondence_refusals": 1,
+    "independent_physical_certificates_received": 2,
+    "relocated_zip_readback": "passed",
+    "focused_tests_passed": 10,
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "remote_ci": "skipped_local_increment"
+  },
+  "local_resources": {
+    "accessibility-build-03": {
+      "exit_code": 0,
+      "seconds": 41.323,
+      "minimum_kib": 36685716,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 986800,
+      "workers": 1
+    },
+    "accessibility-receive-01": {
+      "exit_code": 0,
+      "seconds": 2.004,
+      "minimum_kib": 37522312,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 161380,
+      "workers": 1
+    },
+    "accessibility-tests-01": {
+      "exit_code": 0,
+      "seconds": 8.266,
+      "minimum_kib": 36238904,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 293292,
+      "workers": 1
+    }
+  },
+  "retention": {
+    "local_task_directory": ".molsyssuite/bindingmt-site-accessibility-103.ANKyLZ",
+    "main_logs": [
+      "accessibility-build-03.log",
+      "accessibility-receive-01.log",
+      "accessibility-tests-01.log"
+    ],
+    "diagnostic_logs": [
+      "inventory-01.log",
+      "inventory-02.log",
+      "chemistry-01.log",
+      "chemistry-02.log",
+      "topography-01.log",
+      "accessibility-build-01.log",
+      "accessibility-build-02.log"
+    ],
+    "earlier_failures": "The first inventory used the wrong attribute element. Two qualification attempts exposed index container and exception import errors. The final build reran the full selection. The chemistry trials are retained as preflight refusal evidence."
+  },
+  "limits": [
+    "The crystal observations describe the pinned DFND graph on the observed heavy receptor.",
+    "Physical access remains unresolved on both crystals at both probes.",
+    "The fixed chemical model refused explicit bond-order conflicts on both crystals.",
+    "The deposited geometry carriers are suitable for preflight. Prepared crystal queries remain unadmitted.",
+    "The 0.14 nm continuous-access controls are independent TopoMT synthetic certificates.",
+    "No held-out screening or comparison was performed."
+  ]
+}

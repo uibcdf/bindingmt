@@ -34,8 +34,12 @@ pose export without a new engine call.
 
 The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) supplies [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) with four prepared
 occurrences and an independently checked PharmacophoreMT handoff. The
-reusable export preserves the reference by occurrence ID. Keep the mapped
-accessibility qualification open.
+reusable export preserves the reference by occurrence ID. The
+[accessibility controls](pending_proposals/export_binding_site_ensembles.md#accessibility-qualification)
+supply occurrence-keyed results, deposited-to-carrier maps and a pair of
+physical certificates on synthetic inputs. Receive the preflight controls
+before the cohort comparison. Keep prepared crystal admission and physical
+qualification open.
 
 The [H5BDM 0.1 receiving record](h5bdm_implementation_plan.md#implemented-and-received)
 covers portable docking and site/interface snapshots. The owner readers
