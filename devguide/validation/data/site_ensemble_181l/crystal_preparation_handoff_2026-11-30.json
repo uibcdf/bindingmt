@@ -1,0 +1,160 @@
+{
+  "schema": "bindingmt.dev.181l_crystal_preparation_handoff@1",
+  "date": "2026-11-30",
+  "bindingmt_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/103",
+  "molsysmt_issue": "https://git.uibcdf.org/MolI/molsysmt/issues/702",
+  "frozen_observed_bundle": {
+    "commit": "aaad8570974da057782da1de718f7192625e819d",
+    "zip_sha256": "99a3b9fcf22faefc8aad0e28789f7199d3b96b05f0337dd62beb3095f2ccb86c",
+    "manifest_sha256": "60c19b83178f60ef7f779da43b5c43e728e74109e4058c1383a6a132f2f1ca27"
+  },
+  "consumer_receipt": {
+    "commit": "9a5a8b856810012e589d54f73e03b9d957fc291e",
+    "url": "https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/9a5a8b856810012e589d54f73e03b9d957fc291e/devguide/evidence/receptor_ensemble_bindingmt_accessibility_receiving_20261130.json",
+    "sha256": "5ee066492edb77f2c1fe3e5b402d6547f081c7c299a500d45f0829b1706cd14c",
+    "matched_occurrence_ids": [
+      "181l-accessibility/4W52/A/0",
+      "181l-accessibility/4W52/A/0/missing-member",
+      "181l-accessibility/4W59/A/0",
+      "topomt/closed_shell/origin",
+      "topomt/shell_with_opening/origin"
+    ]
+  },
+  "preparation_trial": {
+    "molsysmt_source": "cf88578e1243bef72d46e4ab0e3043994dbd8437",
+    "molsysmt_extension_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+    "python": "3.14.10",
+    "condition": "Pint nm/ps in MolI_dev@3.14",
+    "steps": [
+      "read frozen H5MSM",
+      "repair missing heavy atoms using rotamers",
+      "normalize declared aromatic bond orders",
+      "complete terminal OXT",
+      "assess mapped HIE/ammonium/carboxylate peptide template with require_same_graph"
+    ],
+    "by_occurrence_id": {
+      "181l-accessibility/4W52/A/0": {
+        "observed_h5msm_sha256": "cfc58e3bcca4250cca2fc480d1e26be96a36b85f2a841e76838306afc7f961c2",
+        "assessment_status": "conflict",
+        "observed_bond_order_conflicts": 22,
+        "arginine_group_ids": [
+          "8",
+          "14",
+          "52",
+          "76",
+          "95",
+          "96",
+          "119",
+          "137",
+          "145",
+          "148",
+          "154"
+        ],
+        "first_pair_of_conflicts": [
+          {
+            "preparation_bond_index": 70,
+            "atoms": [
+              "A:8:ARG:CZ",
+              "A:8:ARG:NH1"
+            ],
+            "observed_atom_indices": [
+              68,
+              69
+            ],
+            "observed_bond_order": 1,
+            "trial_bond_order": 1,
+            "template_bond_order": 2
+          },
+          {
+            "preparation_bond_index": 71,
+            "atoms": [
+              "A:8:ARG:CZ",
+              "A:8:ARG:NH2"
+            ],
+            "observed_atom_indices": [
+              68,
+              70
+            ],
+            "observed_bond_order": 2,
+            "trial_bond_order": 2,
+            "template_bond_order": 1
+          }
+        ],
+        "prepared_receptor_status": "awaiting_molsysmt_validation",
+        "physical_access": "unresolved"
+      },
+      "181l-accessibility/4W59/A/0": {
+        "observed_h5msm_sha256": "cc32f710a3e42b1edbfd78732bec72cf3321a4f958318c863682b843224bc64e",
+        "assessment_status": "conflict",
+        "observed_bond_order_conflicts": 26,
+        "arginine_group_ids": [
+          "8",
+          "14",
+          "52",
+          "76",
+          "80",
+          "95",
+          "96",
+          "119",
+          "125",
+          "137",
+          "145",
+          "148",
+          "154"
+        ],
+        "first_pair_of_conflicts": [
+          {
+            "preparation_bond_index": 70,
+            "atoms": [
+              "A:8:ARG:CZ",
+              "A:8:ARG:NH1"
+            ],
+            "observed_atom_indices": [
+              68,
+              69
+            ],
+            "observed_bond_order": 1,
+            "trial_bond_order": 1,
+            "template_bond_order": 2
+          },
+          {
+            "preparation_bond_index": 71,
+            "atoms": [
+              "A:8:ARG:CZ",
+              "A:8:ARG:NH2"
+            ],
+            "observed_atom_indices": [
+              68,
+              70
+            ],
+            "observed_bond_order": 2,
+            "trial_bond_order": 2,
+            "template_bond_order": 1
+          }
+        ],
+        "prepared_receptor_status": "awaiting_molsysmt_validation",
+        "physical_access": "unresolved"
+      }
+    },
+    "raw_assessment_sha256": "4bfd0f0bf599511bba11a26dc9eea4b5a071c70800501e37d87858b805eb0d04",
+    "resource_receipt": {
+      "exit_code": 0,
+      "seconds": 12.773,
+      "minimum_kib": 36597624,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "workers": 1,
+      "peak_rss_kib": 189400
+    },
+    "retained_local_directory": ".molsyssuite/bindingmt-crystal-preparation-103.vCL8YU",
+    "earlier_attempt": "The first inspection used a misspelled bond endpoint getter. The complete two-case selection was rerun."
+  },
+  "limits": [
+    "The results identify the bond assignments rejected by the pinned preparation.",
+    "Owner validation of the molecule preparation is outstanding.",
+    "The observed manifest and bundle have their original bytes.",
+    "The physical accessibility of each crystal remains unresolved."
+  ]
+}

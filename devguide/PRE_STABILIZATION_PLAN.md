@@ -37,9 +37,10 @@ occurrences and an independently checked PharmacophoreMT handoff. The
 reusable export preserves the reference by occurrence ID. The
 [accessibility controls](pending_proposals/export_binding_site_ensembles.md#accessibility-qualification)
 supply occurrence-keyed results, deposited-to-carrier maps and a pair of
-physical certificates on synthetic inputs. Receive the preflight controls
-before the cohort comparison. Keep prepared crystal admission and physical
-qualification open.
+physical certificates on synthetic inputs. PharmacophoreMT received all five
+controls. Prepared crystal admission for the cohort comparison awaits
+[MolSysMT #702](https://git.uibcdf.org/MolI/molsysmt/issues/702). Physical
+qualification of the crystal paths remains open.
 
 The [H5BDM 0.1 receiving record](h5bdm_implementation_plan.md#implemented-and-received)
 covers portable docking and site/interface snapshots. The owner readers

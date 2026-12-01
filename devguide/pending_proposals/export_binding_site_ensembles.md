@@ -8,7 +8,7 @@ verification: measured
 area: [binding-site, interoperability, scientific-validation]
 guard: tests/test_site_ensemble.py
 normative: devguide/pending_proposals/export_binding_site_ensembles.md
-blocked_by: [https://git.uibcdf.org/MolI/elastnetmt/issues/13]
+blocked_by: [https://git.uibcdf.org/MolI/elastnetmt/issues/13, https://git.uibcdf.org/MolI/molsysmt/issues/702]
 supersedes: []
 ---
 
@@ -221,3 +221,33 @@ process use `verify EXTRACTED_DIRECTORY MANIFEST_SHA256` with BindingMT and
 MolSysMT. This receiving command does not run topography or chemistry.
 The [execution receipt](../validation/data/site_ensemble_181l/accessibility_receipt_2026-11-30.json)
 records exact artifact identities, local outcomes and surviving limits.
+
+### Consumer confirmation and prepared crystal delivery
+
+PharmacophoreMT independently received all five accessibility controls by
+`occurrence_id` with reverse manifest traversal. Exchanging the crystal
+observations failed the consumer comparison. BindingMT confirmed that the
+consumer receipt binds the same ZIP, manifest, reference occurrence and site
+definition. [PharmacophoreMT receiving](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/9a5a8b856810012e589d54f73e03b9d957fc291e/devguide/receptor_ensemble_screening.md#bindingmt-accessibility-controls--2026-11-30).
+
+[MolSysMT #702](https://git.uibcdf.org/MolI/molsysmt/issues/702) owns the
+preparation review. A focused assessment from the frozen H5MSM files found
+22 explicit bond-order conflicts in 4W52 and 26 in 4W59. Every conflict
+affects a paired CZ–NH1 or CZ–NH2 assignment in an observed arginine.
+For example, A:ARG8 has orders 1 and 2 in both observed carriers while the
+template declares 2 and 1. Both observed orders survive heavy-atom repair
+and aromatic normalization. The owner will establish the supported
+interpretation and preparation route. [Assessment receipt](../validation/data/site_ensemble_181l/crystal_preparation_handoff_2026-11-30.json).
+
+Receive the owner-approved files into a new manifest revision that cites
+the frozen observed manifest SHA-256. For each existing crystal ID, attach
+the prepared H5MSM digest, local structure and chemical-state indices,
+declared chemical model, preparation provenance and bidirectional
+observed-to-prepared atom map. Identify generated atoms and the ordered 35
+prepared site indices explicitly. Verify the map against the observed
+carrier SHA-256 and compare retained atom identities and coordinates using
+the provenance for any declared changes. Reopen the prepared files after
+relocation and require a PharmacophoreMT read by the existing occurrence IDs
+before admitting the prepared crystal queries to the cohort comparison.
+The observed DFND and physical-access values retain their original input
+scope. Physical access remains unresolved on both crystals.

@@ -505,9 +505,10 @@ independent PharmacophoreMT read. The experimental reusable exporter preserves
 occurrence and reference IDs across separate carrier axes. The
 [accessibility controls](pending_proposals/export_binding_site_ensembles.md#accessibility-qualification)
 now cover the mapped 4W52 and 4W59 crystal geometries and certified synthetic
-closure and access. Resume with PharmacophoreMT receiving and provider review
-of the crystal preparation conflicts. Physical access remains unresolved on
-both crystals.
+closure and access. PharmacophoreMT verified all five controls by occurrence
+ID. Resume prepared crystal admission from
+[MolSysMT #702](https://git.uibcdf.org/MolI/molsysmt/issues/702). Physical
+access remains unresolved on both crystals.
 
 [OpenPLBind v2 reference intake](pending_proposals/qualify_openplbind_references.md)
 is a separate pilot. The three RCSB originals and selected assay values are
