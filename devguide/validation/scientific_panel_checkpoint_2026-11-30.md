@@ -446,3 +446,48 @@ exhaustiveness 1**, then row 13 at exhaustiveness 8 in a confirmed turn.
 Ruff lint and format, the developer-guide indexes, the two reporting
 tests and local validation of 79 runtime paths and 709 installed-test
 files passed. Remote CI is skipped for this source checkpoint.
+
+## First 1STP rigid pair — 2026-12-01
+
+Rows 12 and 13 started the 1STP/BTN case with the registered receptor,
+biotinate hypothesis, rigid ligand and seed 7. The dry check reproduced
+the receptor and ligand PDBQT bytes, verified the ordered map of the 16
+observed heavy atoms and made zero engine attempts. Each row ran once
+with Vina 1.2.7 and used positional RMSD in the original receptor frame,
+with the same inclusive 2 Å threshold as the 1HSG case.
+[Execution receipt and first 1STP readbacks](data/panel_0.4.0/execution_rows_012_013_2026-12-01.json).
+
+| Row | Exhaustiveness | Returned and evaluated | Rank-1 RMSD (Å) | Recovered at ≤2 Å | Native search (s) |
+| --- | ---: | ---: | ---: | --- | ---: |
+| 12 | 1 | 1 | 0.14706758650362067 | Yes, rank 1 | 0.86 |
+| 13 | 8 | 1 | 0.22001306779371071 | Yes, rank 1 | 7.03 |
+
+Both rows recovered the reference at their only returned pose. These
+measurements apply to the rigid 1STP preparation and seed 7. The other
+seeds, the declared-torsion arm and molecular plausibility remain pending.
+
+Both saved-input audits returned `consistent`. Independent reads of the
+relocated H5BDMs reproduced each result and evaluation byte for byte and
+verified the ligand-to-frame bindings. MolSysMT omitted the separate
+charge and atom-type assignment reports when composing the complexes.
+The original prepared inputs retain both reports. All 36 canonical
+results, evaluations and relocated archives for the twelve earlier
+1HSG rows still matched their recorded checksums. The receipt records
+the local 1STP archive paths and digests. Shared custody remains part of
+panel closeout.
+
+The Ixtlilton turn was confirmed from 17:48:40 to 18:13:40 UTC−06:00.
+BindingMT waited for the active Sabueso workload to finish before its
+dry check and searches. The bounded row workflows took 33.32 s and
+39.08 s. Packing and re-reading each H5BDM took about 71 s in its own
+unit. All ran serially on one logical CPU and one native worker with
+zero swap and no search memory-limit events. The four owned units
+had been collected when the turn was released at 17:54:19 UTC−06:00.
+
+The ledger has **14 of 24** rows completed and evaluated, with 52
+returned poses. Resume with **row 14, 1STP/BTN rigid, seed 42,
+exhaustiveness 1**, followed by row 15 at exhaustiveness 8 in a
+confirmed turn. Ruff lint and format, the developer-guide indexes,
+the two reporting tests and local validation of 79 runtime paths
+and 709 installed-test files passed. Remote CI is skipped for this
+source checkpoint.

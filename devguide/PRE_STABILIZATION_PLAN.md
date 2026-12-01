@@ -27,10 +27,12 @@ passed execution and custody checks with a measured nonrecovery.
 [Row 1](validation/scientific_panel_checkpoint_2026-11-30.md#second-registered-search-and-relocated-readback--2026-12-01)
 recovered the reference at rank 1 and reproduced both poses through
 relocated readback. The [completed 1HSG case](validation/scientific_panel_checkpoint_2026-11-30.md#completed-1hsg-case--2026-12-01)
-accounts for twelve of 24 rows. Both arms recovered in the first pose
+has twelve evaluated rows. Both arms recovered in the first pose
 for one of three seeds at exhaustiveness 1 and all three at
-exhaustiveness 8. Resume at row 12, 1STP/BTN rigid, seed 7, in the
-next confirmed turn. The
+exhaustiveness 8. The [first 1STP rigid pair](validation/scientific_panel_checkpoint_2026-11-30.md#first-1stp-rigid-pair--2026-12-01)
+recovered the reference at both efforts and brings the ledger to fourteen
+of 24 rows. Resume at row 14, 1STP/BTN rigid, seed 42, in the next
+confirmed turn. The
 [binding request quickstart receipt](binding_site_owner_receiving.md#public-request-quickstart)
 records the source example under both Pint policies.
 
