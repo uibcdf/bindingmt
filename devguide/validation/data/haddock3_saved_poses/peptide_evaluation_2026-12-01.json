@@ -1,0 +1,79 @@
+{
+  "schema": "bindingmt.dev.haddock3_peptide_evaluation_receipt@1",
+  "date": "2026-12-01",
+  "issue": "https://git.uibcdf.org/MolI/bindingmt/issues/54",
+  "receiving_source": {
+    "bindingmt_producer": "d3d872e5dbd3d7ee647399267139df4771617a32",
+    "peptidemt_criterion_commit": "b2843be9c4c4e8a860ba8b91e2b0e75e507bcd5e",
+    "peptidemt_criterion": "devguide/mdm2_pose_provider_discussion_2026_11_11.md#8-evaluation-and-interpretation-for-a-later-structural-study",
+    "script_sha256": "b3d841e069229a23e464ed5cc374ed3d7b94a34be48db70c2841936ec02618ef",
+    "unit_policy": "Pint nm/ps",
+    "molsysmt_source": "cf88578e1243bef72d46e4ab0e3043994dbd8437",
+    "molsysmt_native_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+    "python": "3.14.10"
+  },
+  "verification": {
+    "h5bdm_sha256": "42357ca1c57157b4472f3238c64a16697d8e25b9408c1675a9bf1ba701bd175c",
+    "moving_pose_id": "run1/03_flexref/flexref_2.pdb",
+    "reference_pose_id": "run1/03_flexref/flexref_1.pdb",
+    "local_frames_by_pose_id": {
+      "run1/03_flexref/flexref_2.pdb": 0,
+      "run1/03_flexref/flexref_1.pdb": 1
+    },
+    "gemmi_version": "0.7.5",
+    "max_coordinate_error_nm": {
+      "run1/03_flexref/flexref_2.pdb": {
+        "receptor": 0.0,
+        "peptide": 0.0
+      },
+      "run1/03_flexref/flexref_1.pdb": {
+        "receptor": 0.0,
+        "peptide": 0.0
+      }
+    },
+    "measurements": {
+      "receptor_ca": {
+        "atoms": 84,
+        "molsysmt_rmsd_nm": 0.09335088248456883,
+        "independent_pdb_svd_rmsd_nm": 0.09335088248456846
+      },
+      "peptide_backbone": {
+        "atoms": 60,
+        "molsysmt_rmsd_nm": 0.796385020958103,
+        "independent_pdb_svd_rmsd_nm": 0.7963850209581028
+      }
+    },
+    "numerical_tolerance_nm": 1e-06
+  },
+  "controls": {
+    "exchange_only_the_receptor_coordinates": "rejected after both ligand bindings passed",
+    "wrong_h5bdm_digest": "rejected at intake",
+    "missing_peptide_O_B_15": "rejected at evaluation axis selection"
+  },
+  "resources": {
+    "verify-final": {
+      "exit_code": 0,
+      "seconds": 3.006,
+      "minimum_kib": 34413736,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 282296,
+      "workers": 1
+    },
+    "negative-final": {
+      "exit_code": 0,
+      "seconds": 2.255,
+      "minimum_kib": 34426284,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 166560,
+      "workers": 1
+    }
+  },
+  "local_evidence_directory": ".molsyssuite/bindingmt-54-peptide-evaluation.q5OGMj",
+  "scope": "Local receiving of two tutorial poses using the documented PeptideMT geometry; PeptideMT owner acceptance remains pending."
+}
