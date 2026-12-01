@@ -494,8 +494,10 @@ finds all six templates compatible with the historical carriers.
 The [0.4.0 panel checkpoint](validation/scientific_panel_checkpoint_2026-11-30.md)
 verifies the #667 occupancy correction on both frozen assemblies and records
 the new terminal completions, template applications and exact PDBQT
-preparations. Vina parsed all four prepared arms. The first of 24 registered
-rows awaits a confirmed Ixtlilton turn under the [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md).
+preparations. [Row 0](validation/scientific_panel_checkpoint_2026-11-30.md#first-registered-search-and-relocated-readback)
+completed with one evaluated 1HSG pose above the 2 Å cutoff and a verified
+relocated snapshot. Resume at row 1, the first exhaustiveness-8 search, under
+the [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md).
 
 [OpenPLBind v2 reference intake](pending_proposals/qualify_openplbind_references.md)
 is a separate pilot. The three RCSB originals and selected assay values are

@@ -22,7 +22,9 @@ PeptideMT reader into the public candidate review under
 The [0.4.0 panel checkpoint](validation/scientific_panel_checkpoint_2026-11-30.md)
 records both verified assembly readbacks, six terminal additions and eight
 chemical applications, and the four eligible arms in the frozen 24-row
-search registration. The
+search registration. [The first search and independent relocated readback](validation/scientific_panel_checkpoint_2026-11-30.md#first-registered-search-and-relocated-readback)
+passed execution and custody checks with a measured nonrecovery. Row 1 is
+the next eligible search. The
 [binding request quickstart receipt](binding_site_owner_receiving.md#public-request-quickstart)
 records the source example under both Pint policies.
 

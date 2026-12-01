@@ -75,9 +75,11 @@ Preserve the `3b9f2a0` wheel and receipt as the preliminary baseline.
 The [0.4.0 panel checkpoint](validation/scientific_panel_checkpoint_2026-11-30.md)
 records the corrected occupancy round trip for both references, the reconstructed
 terminals and application of the archived templates. Both cases passed
-preparation and native Vina input parsing. Resume at 1HSG rigid, seed 7,
-exhaustiveness 1, under a confirmed Ixtlilton turn. The checkpoint records
-artifact and producer identities for the [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md).
+preparation and native Vina input parsing. [Row 0](validation/scientific_panel_checkpoint_2026-11-30.md#first-registered-search-and-relocated-readback)
+completed, the relocated H5BDM reproduced its result and evaluation, and the
+turn was released. Resume at row 1, 1HSG rigid, seed 7, exhaustiveness 8,
+under a confirmed Ixtlilton turn. The [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md)
+fixes the remaining row order.
 The
 [binding request quickstart](../QUICKSTART.md#export-a-binding-request) has
 [executed source evidence](binding_site_owner_receiving.md#public-request-quickstart).

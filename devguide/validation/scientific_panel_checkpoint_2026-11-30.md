@@ -93,7 +93,7 @@ arms during native input parsing. The
 [immutable registration](data/panel_0.4.0/registration_2026-11-30.json)
 binds those files, the native extension and linked libraries, both boxes,
 the producer, the protocol and 24 ordered eligible rows. All 24 rows
-remain unattempted. The same bytes are registered across seeds and effort
+were unattempted at registration. The same bytes are registered across seeds and effort
 levels within each arm.
 
 The [row producer and evaluator](data/panel_0.4.0/registered_search.py) verify
@@ -125,12 +125,66 @@ Ruff, developer-guide indexes and shared resource validation also passed.
 This increment carries local evidence. Remote CI is skipped for the source
 checkpoint and the full release suite remains a later gate.
 
-The next action is row 0, 1HSG rigid, seed 7, exhaustiveness 1. Reserve an
-operator-confirmed heavy-work turn with enough time for the 600 s row and
-artifact verification. Use the registered interpreter and isolated MolSysMT
+Start each search in an operator-confirmed heavy-work turn with enough
+time for the 600 s row and artifact verification. Use the registered interpreter and isolated MolSysMT
 source on `PYTHONPATH`, with the Vina shared-library paths in the registration.
 The `execute` subcommand takes the frozen registration, zero-based row
 index and a fresh result directory. The `evaluate` subcommand reopens a
 retained result. Keep the untouched result and the separate evaluation.
 Study relocation and matrix interpretation start from actual saved rows.
 [Ixtlilton scheduling procedure](https://git.uibcdf.org/MolI/MolI-Infraestructura/src/branch/main/operations/ixtlilton-local-ci.md#interim-manual-work-on-ixtlilton).
+
+## First registered search and relocated readback
+
+The first row completed on 2026-11-30 in the operator-approved window
+21:58:17 to 22:13:17 (UTC−06:00). BindingMT source
+`95e2e73abf7061b235a574e6bb16abc9f9080b09`, MolSysMT source
+`cf88578e1243bef72d46e4ab0e3043994dbd8437` and Vina 1.2.7 matched the
+registered runtime tree, providers and binaries. The receipt preserves
+the separate editable version strings reported by the runtime.
+[Execution receipt and current ledger](data/panel_0.4.0/execution_row_000_2026-11-30.json).
+
+| Row | Returned and evaluated | First and minimum positional RMSD | Recovered at ≤2 Å |
+| --- | ---: | ---: | --- |
+| 0 · 1HSG/MK1 rigid · seed 7 · exhaustiveness 1 | 1 | 10.649651396485552 Å | No at position 1, within the top five, or anywhere in the returned set |
+
+The sole pose scored −11.653 kcal/mol on the Vina scale. Its RMSD used
+45 mapped observed heavy atoms in the original receptor frame with
+alignment and symmetry correction disabled. The row records observed
+nonrecovery. Sampling, preparation, scoring and output filtering remain
+undistinguished by this one returned pose. The ledger accounts for all
+24 eligible rows, with one attempted, completed and evaluated.
+
+The saved-result audit returned `consistent`. The capture contains the
+registered receptor and ligand byte strings, and the MolSysMT native pose
+reader verified the written ligand axis. A separate packing process saved
+the canonical JSON and its mapped complex in H5BDM. The first packing attempt
+used the wrong receptor accessor and stopped before producing a carrier.
+The corrected route used the prepared receptor supplied in the original
+problem. When composing the two native participants, MolSysMT reported
+discarding the separate partial-charge and atom-type assignment reports
+from the combined carrier. The registered inputs retain their original
+assignments and the saved result retains its exact capture. A fresh
+process verified pose `pose_1` in frame 0, recovered the original result
+bytes and reproduced the evaluation byte for byte from a relocated copy.
+[Snapshot producer and reader](data/panel_0.4.0/verify_saved_row.py).
+
+Vina's search took 3.57 s, the BindingMT call took 6.97 s and the bounded
+row workflow took 19.80 s. The search unit used logical CPU 6, one native
+worker, nice 10 and a 16 GiB monitored host memory reserve. It reached
+927.8 MiB peak cgroup memory with zero swap and no memory events. The
+search unit was collected and the turn released at 22:02:29 (UTC−06:00)
+after verifying the snapshot. The canonical result, logs, H5MSM and
+relocated H5BDM are in local checkout storage under
+`.molsyssuite/bindingmt-panel-040.xVerSV/row-000-turn-20261130T215817/`.
+The receipt records their individual hashes. Durable custody beyond this
+checkout remains part of the panel closeout.
+
+The focused reporting and H5BDM tests passed 13 checks. Ruff, the developer
+guide indexes and shared source resource validation passed. This increment
+records local execution evidence with remote CI skipped.
+
+Resume at **row 1, 1HSG/MK1 rigid, seed 7, exhaustiveness 8** in the next
+operator-approved window. Use the measured row times to plan sequential
+batches while keeping enough margin for the registered 600 s per row and
+evidence closeout.

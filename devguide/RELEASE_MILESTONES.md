@@ -119,8 +119,10 @@ Panel admission is owned by [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt
 
 The [2026-11-30 checkpoint](validation/scientific_panel_checkpoint_2026-11-30.md)
 verifies assembly occupancy and correspondence for both cases and records
-template application and preparation evidence. OpenPLBind, broader Extended
-MVP qualification and public Conda delivery have their own plans.
+template application and preparation evidence. The
+[first registered search and readback](validation/scientific_panel_checkpoint_2026-11-30.md#first-registered-search-and-relocated-readback)
+completed, with 23 searches still eligible. OpenPLBind, broader Extended MVP
+qualification and public Conda delivery have their own plans.
 
 ## Why consolidate intermediate versions
 
