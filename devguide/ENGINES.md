@@ -59,6 +59,12 @@ Candidates worth keeping architecturally possible include:
 
 No future backend is committed by this document.
 
+The [HADDOCK3 saved-pose receiving example](validation/haddock3_saved_pose_receiving.md)
+reads two original protein–peptide poses from an archived tutorial. It
+qualifies H5BDM transport and whole-complex readback for that sample.
+The optional execution adapter remains a proposal in
+[BindingMT #54](https://git.uibcdf.org/MolI/bindingmt/issues/54).
+
 ## Rust question
 
 Do not rewrite Vina in Rust for the MVP.

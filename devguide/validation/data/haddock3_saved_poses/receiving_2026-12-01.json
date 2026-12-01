@@ -1,0 +1,138 @@
+{
+  "schema": "bindingmt.dev.haddock3_saved_pose_receiving_receipt@1",
+  "date": "2026-12-01",
+  "issue": "https://git.uibcdf.org/MolI/bindingmt/issues/54",
+  "source": {
+    "tutorial": "https://www.bonvinlab.org/education/HADDOCK3/HADDOCK3-protein-peptide/",
+    "zip_url": "https://surfdrive.surf.nl/public.php/dav/files/3GE8k07b8EtuVK8",
+    "zip_sha256": "c097e496fd55b93cd7e148fe4cf868e7ceae1a819fd911c3ae8a1338ad3b0d38",
+    "zip_bytes": 241474807,
+    "stage_index_sha256": "c19ac5368479802ae4b61ada1a3bbe12df078de51a74a4aa8521b12ec89fdd9b",
+    "run_log_sha256": "d96505154784461f784dfb3a0b5b9370df77f574c36a25dc8e58c160e50a83a3",
+    "haddock3_producer": "2025.5.0",
+    "native_stage_model_count": 999
+  },
+  "composition": {
+    "python": "3.14.10",
+    "conda_environment": "MolI_dev@3.14",
+    "unit_policy": "Pint nm/ps",
+    "molsysmt_source": "cf88578e1243bef72d46e4ab0e3043994dbd8437",
+    "molsysmt_native_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+    "smonitor_source": "38724ea58bff660fea3d9b695e4ccabac55919fa",
+    "haddock3_installed_in_receiver": false,
+    "recipe_sha256": "a01fa68cc378233dd191b8f8008d9bec0184b1e302b64605f92a1f6f5d7ff959"
+  },
+  "verified_readback": {
+    "h5bdm_sha256": "42357ca1c57157b4472f3238c64a16697d8e25b9408c1675a9bf1ba701bd175c",
+    "poses": [
+      {
+        "pose_id": "run1/03_flexref/flexref_1.pdb",
+        "stage": "03_flexref",
+        "model_name": "flexref_1.pdb",
+        "stage_input_model": "rigidbody_1.pdb",
+        "stage_score": -82.698114,
+        "stage_seed": 918,
+        "archive_member": "HADDOCK3-protein-peptide/runs/run1/03_flexref/flexref_1.pdb.gz",
+        "native_asset_role": "native_model_1",
+        "native_pdb_gz_sha256": "b7a3642d96d38ae0e916331c3bf00eeddced9ec2326bc0d6943e9f1a1910de97",
+        "native_pdb_sha256": "7248c309b0a8eeaf6abe30f82ee5959278f87e9b4c66d78c45cde3333ca9f96f",
+        "carrier_structure_index": 1,
+        "carrier_chemical_state_index": 0
+      },
+      {
+        "pose_id": "run1/03_flexref/flexref_2.pdb",
+        "stage": "03_flexref",
+        "model_name": "flexref_2.pdb",
+        "stage_input_model": "rigidbody_2.pdb",
+        "stage_score": -40.30209,
+        "stage_seed": 919,
+        "archive_member": "HADDOCK3-protein-peptide/runs/run1/03_flexref/flexref_2.pdb.gz",
+        "native_asset_role": "native_model_2",
+        "native_pdb_gz_sha256": "565c9d7aa1dc8ec59c212d5cab7350e56530b2a3a9bbf21c8e6515ea9c54b45a",
+        "native_pdb_sha256": "241b8189d8a6e1ea4223d73fb35f9d854be10691726d5554e231f70fba30a202",
+        "carrier_structure_index": 0,
+        "carrier_chemical_state_index": 0
+      }
+    ],
+    "receptor_atoms": 849,
+    "peptide_atoms": 144,
+    "evaluation": {
+      "scope": "tutorial pose 2 compared to tutorial pose 1 after receptor fit",
+      "receptor_fit_atoms": 84,
+      "peptide_backbone_atoms": 60,
+      "peptide_backbone_rmsd_nm": 0.796385020958103,
+      "receptor_ca_rmsd_nm": 0.09335088248456883
+    },
+    "exact_native_atom_positions": 1986,
+    "h5bdm_bytes": 415256
+  },
+  "control": {
+    "intervention": "exchange only receptor coordinates between carrier structures",
+    "h5bdm_ligand_bindings": "passed",
+    "whole_complex_receiver": "rejected",
+    "reason": "The receptor coordinates differ from the native PDB."
+  },
+  "qualification": {
+    "focused_local_tests_passed": 66,
+    "local_tests": [
+      "tests/test_h5bdm.py",
+      "tests/test_results.py",
+      "tests/test_reporting_protocol.py"
+    ],
+    "remote_ci": "skipped_local_increment",
+    "earlier_attempt": "The initial writer reached the H5BDM requirement for participant state IDs. Explicit native geometry IDs were supplied and both poses were rerun."
+  },
+  "resources": {
+    "build-02": {
+      "exit_code": 0,
+      "seconds": 3.257,
+      "minimum_kib": 37255628,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 186724,
+      "workers": 1
+    },
+    "verify-final": {
+      "exit_code": 0,
+      "seconds": 3.007,
+      "minimum_kib": 36898548,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 276608,
+      "workers": 1
+    },
+    "negative-final": {
+      "exit_code": 0,
+      "seconds": 2.756,
+      "minimum_kib": 36913356,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 161820,
+      "workers": 1
+    },
+    "pytest-01": {
+      "exit_code": 0,
+      "seconds": 21.285,
+      "minimum_kib": 37253716,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 479684,
+      "workers": 1
+    }
+  },
+  "local_h5bdm": ".molsyssuite/bindingmt-haddock3-54.cBiF0x/readback-02/haddock3-protein-peptide.h5bdm",
+  "limits": [
+    "Received two fixed-axis geometries from the native tutorial archive.",
+    "Only native-output-to-carrier maps are qualified.",
+    "The selected poses exercise readback and pose-to-pose geometry.",
+    "Live engine execution, 1YCR preparation and qualified PeptideMT receiving remain open."
+  ]
+}
