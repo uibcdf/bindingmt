@@ -32,6 +32,10 @@ The [native docking quickstart receipt](PUBLIC_API.md#native-docking-quickstart-
 covers one source search from H5MSM and replay of JSON and mapped H5MSM
 pose export without a new engine call.
 
+The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) supplies [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) with four prepared
+occurrences and an independently checked PharmacophoreMT handoff. Keep
+the general export and accessibility qualification open.
+
 The [H5BDM 0.1 receiving record](h5bdm_implementation_plan.md#implemented-and-received)
 covers portable docking and site/interface snapshots. The owner readers
 preserve native records and H5MSM inside the archive. Both workflows exercise

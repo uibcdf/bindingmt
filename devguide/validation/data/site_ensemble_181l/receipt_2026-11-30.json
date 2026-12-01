@@ -1,0 +1,614 @@
+{
+  "owner_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/103",
+  "profile": "bindingmt.dev.site_ensemble_181l@1",
+  "bindingmt_checkout": "5fb1f7c103077b7d8a0658822b37bb83e606c978",
+  "molsysmt_checkout": "cf88578e1243bef72d46e4ab0e3043994dbd8437",
+  "molsysmt_extension": {
+    "path": ".molsyssuite/bindingmt-panel-040.xVerSV/molsysmt-source/molsysmt/_rust.abi3.so",
+    "sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+    "bytes": 97569896
+  },
+  "smonitor_checkout": "38724ea58bff660fea3d9b695e4ccabac55919fa",
+  "pharmacophoremt_checkout": "6b1b147cec184904124eb99bfe232fa4d807ac29",
+  "ackredit_checkout": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+  "archived_elastnetmt_producer": "b61276ffaa2601f633024c8e9718cff8abf22666",
+  "archived_elastnetmt_report": {
+    "path": "/fast_data/home/diego/repos@MolI/pharmacophoremt/build/phmt-181l-receiving.vMMbr7/pilot/report.json",
+    "sha256": "5cf38a554024a54a7fdf316bc62ea42a9fbef968936d1273fb445e78a1348cfe",
+    "bytes": 29289
+  },
+  "archived_elastnetmt_ensemble": {
+    "path": "/fast_data/home/diego/repos@MolI/pharmacophoremt/build/phmt-181l-receiving.vMMbr7/pilot/181l-site-ensemble.npz",
+    "sha256": "f778aefd81486f0d8a17dd7728b66f4e6e96565ac00d0d56b4105581f9bf45d1",
+    "bytes": 183912
+  },
+  "archived_pdb_sha256": "77018feaaa65bb22dea47c784e8c059b0ccc09cd6dc7442b79cce83f3170985f",
+  "producer": {
+    "path": "devguide/validation/data/site_ensemble_181l/export_181l.py",
+    "sha256": "071056908831d3822743d48c5e7dd504eaa52ad0c60855dec70d8fe45af65d5e",
+    "bytes": 20734
+  },
+  "independent_receiver": {
+    "path": "devguide/validation/data/site_ensemble_181l/receive_pharmacophoremt.py",
+    "sha256": "43feb6d2bad3efcb8fa3ff8fbb22869756bf38b26fee5a3aa5a47c039142fe0b",
+    "bytes": 4655
+  },
+  "site_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945",
+  "site_heavy_atom_rmsd_nm": [
+    0.0,
+    0.034964216396477725,
+    0.020435060044042556,
+    0.024977828512882407
+  ],
+  "site_to_receptor": {
+    "reference_occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+    "coordinate_convention": "active rotation, row vectors times R transpose then translated",
+    "alignment": "common archived 181L Cartesian axes preserved",
+    "origin_method": "uniform centroid of the ordered observed reference site heavy atoms",
+    "rotation": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "translation": {
+      "value": [
+        2.4839914285714273,
+        0.6929914285714288,
+        0.3505085714285714
+      ],
+      "unit": "nm"
+    },
+    "relative_landmarks": {
+      "value": [
+        [
+          -0.4465914285714274,
+          -0.01699142857142888,
+          0.2525914285714286
+        ],
+        [
+          -0.31419142857142734,
+          -0.07739142857142889,
+          0.2513914285714286
+        ],
+        [
+          -0.3092914285714272,
+          -0.2267914285714288,
+          0.28119142857142865
+        ],
+        [
+          -0.23429142857142748,
+          -0.30249142857142886,
+          0.22089142857142863
+        ],
+        [
+          -0.2156914285714273,
+          -0.001191428571428843,
+          0.3448914285714286
+        ],
+        [
+          -0.19459142857142764,
+          0.14490857142857116,
+          0.3099914285714287
+        ],
+        [
+          -0.09969142857142721,
+          0.20660857142857125,
+          0.41319142857142854
+        ],
+        [
+          -0.13149142857142726,
+          0.15940857142857112,
+          0.17139142857142864
+        ],
+        [
+          -0.3283914285714271,
+          -0.4910914285714288,
+          0.0034914285714285898
+        ],
+        [
+          -0.20969142857142753,
+          -0.4966914285714288,
+          -0.0802085714285714
+        ],
+        [
+          -0.09549142857142723,
+          -0.5678914285714288,
+          -0.0073085714285713865
+        ],
+        [
+          -0.028491428571427502,
+          -0.6593914285714289,
+          -0.05550857142857135
+        ],
+        [
+          -0.16319142857142754,
+          -0.3571914285714288,
+          -0.12280857142857138
+        ],
+        [
+          -0.05249142857142708,
+          -0.3694914285714288,
+          -0.2280085714285714
+        ],
+        [
+          -0.2813914285714274,
+          -0.2756914285714288,
+          -0.1755085714285714
+        ],
+        [
+          0.7261085714285724,
+          -0.23219142857142883,
+          0.15949142857142862
+        ],
+        [
+          0.6058085714285726,
+          -0.15769142857142882,
+          0.1909914285714286
+        ],
+        [
+          0.6212085714285727,
+          -0.08769142857142886,
+          0.32349142857142865
+        ],
+        [
+          0.5752085714285724,
+          0.024608571428571202,
+          0.33959142857142854
+        ],
+        [
+          0.4800085714285727,
+          -0.24719142857142878,
+          0.19519142857142857
+        ],
+        [
+          0.15170857142857264,
+          0.7166085714285712,
+          0.15919142857142865
+        ],
+        [
+          0.1468085714285725,
+          0.596908571428571,
+          0.0759914285714286
+        ],
+        [
+          0.012408571428572657,
+          0.5691085714285712,
+          0.013091428571428643
+        ],
+        [
+          0.001908571428572703,
+          0.5342085714285713,
+          -0.10590857142857138
+        ],
+        [
+          0.18880857142857277,
+          0.47870857142857115,
+          0.1586914285714286
+        ],
+        [
+          0.19910857142857274,
+          0.3571085714285712,
+          0.06659142857142863
+        ],
+        [
+          0.3254085714285728,
+          0.5094085714285711,
+          0.21559142857142854
+        ],
+        [
+          -0.03849142857142729,
+          0.09740857142857118,
+          -0.6042085714285714
+        ],
+        [
+          -0.09249142857142756,
+          0.0002085714285712248,
+          -0.5108085714285714
+        ],
+        [
+          -0.1682914285714272,
+          -0.11139142857142881,
+          -0.5858085714285715
+        ],
+        [
+          -0.1493914285714273,
+          -0.23069142857142877,
+          -0.5628085714285714
+        ],
+        [
+          -0.1784914285714274,
+          0.06400857142857119,
+          -0.3967085714285714
+        ],
+        [
+          -0.10349142857142724,
+          0.1547085714285712,
+          -0.2960085714285714
+        ],
+        [
+          -0.20199142857142727,
+          0.21660857142857115,
+          -0.1953085714285714
+        ],
+        [
+          0.0031085714285725707,
+          0.07860857142857125,
+          -0.2200085714285714
+        ]
+      ],
+      "unit": "nm"
+    }
+  },
+  "development_ligand_inventory": [
+    "181L:BNZ"
+  ],
+  "receptors": [
+    {
+      "identity": {
+        "directory": "receptor-000",
+        "occurrence_sha256": "2d542564cdee2562bf084e8d33ccd9dd470b4e01f1bc0d1124e12cafca52f8ad",
+        "provider_region_sha256": "3d9b74fb3cd1607fe74323f61573b25c08377c5de67e367839232f5c1a2911c7",
+        "structure_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0/structure",
+        "chemical_state_id": "181L-explicit-HIE-ammonium-carboxylate"
+      },
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "source_structure_index": 0,
+      "receptor_atoms": 2603,
+      "site_atoms": 35,
+      "mapping_status": "complete",
+      "preparation_status": "accepted",
+      "accessibility": "unassessed",
+      "new_terminal_atoms": 1,
+      "new_hydrogens": 1313,
+      "exclusions": 35,
+      "files": {
+        "receptor.h5msm": "a1e45f9d0427404207f8415f5763251853296684cbeaf82bebf4ce413070a11b",
+        "region.json": "327725a286e096e4f9c8b019f236db6223d83b835d14a63f32806188a7756c3a",
+        "preparation.json": "35c0d5aa26a2a35f099f837e59101729a2bacad851b4f6eeeb65a639642bab9b",
+        "attribution.json": "41ae6730e1a5c592ee43230cb2d7d654e40e5f529d2a2f66f8842cc3159e6915"
+      }
+    },
+    {
+      "identity": {
+        "directory": "receptor-001",
+        "occurrence_sha256": "f63dd42c21b76fdcb1250a48f4be9a46ec6f7cb02a36939ba717a6d99f34af14",
+        "provider_region_sha256": "52c013150fe4b1ede3af7265022f10312a0e103fede6cc5955c354fe6673c72d",
+        "structure_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1/structure",
+        "chemical_state_id": "181L-explicit-HIE-ammonium-carboxylate"
+      },
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1",
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "source_structure_index": 0,
+      "receptor_atoms": 2603,
+      "site_atoms": 35,
+      "mapping_status": "complete",
+      "preparation_status": "accepted",
+      "accessibility": "unassessed",
+      "new_terminal_atoms": 1,
+      "new_hydrogens": 1313,
+      "exclusions": 35,
+      "files": {
+        "receptor.h5msm": "2e8984d24dad35c0538ab2810e943cf489d137eb33d5dac1d84a3e6c3f38d1f0",
+        "region.json": "111ba11e959a49b591139870be33bfb6564443b44163417a50196d4efe743443",
+        "preparation.json": "35c0d5aa26a2a35f099f837e59101729a2bacad851b4f6eeeb65a639642bab9b",
+        "attribution.json": "41ae6730e1a5c592ee43230cb2d7d654e40e5f529d2a2f66f8842cc3159e6915"
+      }
+    },
+    {
+      "identity": {
+        "directory": "receptor-002",
+        "occurrence_sha256": "d3c5f7672153012a6b6d53ca1c275d476f0b1ad79b6d777d9a78cf6172f97df6",
+        "provider_region_sha256": "05b73af4cd1249654a13011774775355e11dfd04121070b4e695fac5356b17b4",
+        "structure_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/2/structure",
+        "chemical_state_id": "181L-explicit-HIE-ammonium-carboxylate"
+      },
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/2",
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "source_structure_index": 0,
+      "receptor_atoms": 2603,
+      "site_atoms": 35,
+      "mapping_status": "complete",
+      "preparation_status": "accepted",
+      "accessibility": "unassessed",
+      "new_terminal_atoms": 1,
+      "new_hydrogens": 1313,
+      "exclusions": 35,
+      "files": {
+        "receptor.h5msm": "fc0bfd92e0ab77c50f31add9ff37f8322c03510154e72661655d779377c3bf18",
+        "region.json": "ad454ab788a296fd500527052d210605b8cf23d2034c925396e3ec4a5621ffc7",
+        "preparation.json": "35c0d5aa26a2a35f099f837e59101729a2bacad851b4f6eeeb65a639642bab9b",
+        "attribution.json": "41ae6730e1a5c592ee43230cb2d7d654e40e5f529d2a2f66f8842cc3159e6915"
+      }
+    },
+    {
+      "identity": {
+        "directory": "receptor-003",
+        "occurrence_sha256": "899de58b79cc4066b4c195ebd91b5a11a481cf224e61293310016a14f39b72c9",
+        "provider_region_sha256": "a32b8a2bee1a49051dc73e10b1c319eb0fea85477d1b7236ddaf0b4446d42dd8",
+        "structure_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/3/structure",
+        "chemical_state_id": "181L-explicit-HIE-ammonium-carboxylate"
+      },
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/3",
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "source_structure_index": 0,
+      "receptor_atoms": 2603,
+      "site_atoms": 35,
+      "mapping_status": "complete",
+      "preparation_status": "accepted",
+      "accessibility": "unassessed",
+      "new_terminal_atoms": 1,
+      "new_hydrogens": 1313,
+      "exclusions": 35,
+      "files": {
+        "receptor.h5msm": "780bdedf90f34c3b2ae3a8f6ef5f63457f015678562e177faaa8632992ea8872",
+        "region.json": "d474f4f351711a43f82b282d1f9f508ab23dc5877f8c66b6753b7e14a0504fc9",
+        "preparation.json": "35c0d5aa26a2a35f099f837e59101729a2bacad851b4f6eeeb65a639642bab9b",
+        "attribution.json": "41ae6730e1a5c592ee43230cb2d7d654e40e5f529d2a2f66f8842cc3159e6915"
+      }
+    }
+  ],
+  "readback": {
+    "zip": {
+      "path": ".molsyssuite/bindingmt-site-ensemble-103.dLP4DH/bindingmt-103-181l-site-ensemble.zip",
+      "sha256": "3749d5acafd7c6b86248686283d6f9ed1eb8752202b4d57f31fe839d0d18f1a4",
+      "bytes": 3289597
+    },
+    "manifest": {
+      "path": ".molsyssuite/bindingmt-site-ensemble-103.dLP4DH/zip-readback/181l-binding-site-ensemble/ensemble.json",
+      "sha256": "baf7081d32dcaad8ece04c0da434b1e42bd15aeb0e8147fe5aecb63e0b456217",
+      "bytes": 10321
+    },
+    "consumer_receipt": {
+      "path": ".molsyssuite/bindingmt-site-ensemble-103.dLP4DH/pharmacophoremt-receipt.json",
+      "sha256": "a623030316a4cef27ba336885c98925a8fe62cc289d043b09789583d3b21d55a",
+      "bytes": 8270
+    },
+    "negative_controls": {
+      "exchanged_receptor": "Mapped coordinates disagree with the occurrence",
+      "missing_occurrence": "Missing archived occurrence",
+      "modified_receptor": "Checksum mismatch for receptor.h5msm",
+      "wrong_state": "Region is not bound to the occurrence site, structure and state"
+    }
+  },
+  "cells": [
+    {
+      "name": "assemble-01",
+      "resource": {
+        "exit_code": 0,
+        "seconds": 3.507,
+        "minimum_kib": 34953628,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "raw_log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-103.dLP4DH/assemble-01.log",
+        "sha256": "8c6f64b95c0fdf460e4937119d7117ec6efa71e10ceab614d93397094e4935a6",
+        "bytes": 1203
+      }
+    },
+    {
+      "name": "inspect-01",
+      "resource": {
+        "exit_code": 1,
+        "seconds": 0.252,
+        "minimum_kib": 36931052,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "raw_log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-103.dLP4DH/inspect-01.log",
+        "sha256": "98504c7313b1101807f93c9d35b6ebcb5e84520a1c0efd73147d6ca0f2715581",
+        "bytes": 4014
+      }
+    },
+    {
+      "name": "inspect-02",
+      "resource": {
+        "exit_code": 0,
+        "seconds": 3.758,
+        "minimum_kib": 36396148,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "raw_log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-103.dLP4DH/inspect-02.log",
+        "sha256": "e5a1bcb1a2cfde693f2ab4eb1580f8f772b4fdd722a7caac8ee5088bb58ad45d",
+        "bytes": 3663
+      }
+    },
+    {
+      "name": "pharmacophoremt-01",
+      "resource": {
+        "exit_code": 0,
+        "seconds": 10.268,
+        "minimum_kib": 34517708,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "raw_log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-103.dLP4DH/pharmacophoremt-01.log",
+        "sha256": "13699444d8da90e95c232a9722dd9a5abbe5b25d8e5e456cf8ee7d8eb7f90cb3",
+        "bytes": 1470
+      }
+    },
+    {
+      "name": "prepare-frame0-01",
+      "resource": {
+        "exit_code": 1,
+        "seconds": 3.257,
+        "minimum_kib": 34993724,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "raw_log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-103.dLP4DH/prepare-frame0-01.log",
+        "sha256": "a44cb8af2e6103946542d5269fbcef18b38fe42cdf6fc65023d5a0fce1b2af61",
+        "bytes": 2069
+      }
+    },
+    {
+      "name": "prepare-frame0-02",
+      "resource": {
+        "exit_code": 0,
+        "seconds": 10.269,
+        "minimum_kib": 34932908,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "raw_log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-103.dLP4DH/prepare-frame0-02.log",
+        "sha256": "4808577d505ed1054569d981c27d31ecba81f129808bbdd646c0353956490700",
+        "bytes": 1113
+      }
+    },
+    {
+      "name": "prepare-frame1-01",
+      "resource": {
+        "exit_code": 0,
+        "seconds": 10.018,
+        "minimum_kib": 35195776,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "raw_log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-103.dLP4DH/prepare-frame1-01.log",
+        "sha256": "5e538a2c7fc3e93a0e339e797b86601437cf3603bbbd06d0c845b958b6eec80b",
+        "bytes": 1111
+      }
+    },
+    {
+      "name": "prepare-frame2-01",
+      "resource": {
+        "exit_code": 0,
+        "seconds": 10.268,
+        "minimum_kib": 34717876,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "raw_log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-103.dLP4DH/prepare-frame2-01.log",
+        "sha256": "800469836cc74de95fda0fc38771aaec01fe258c65723f27fa0a77a6f86716f1",
+        "bytes": 1112
+      }
+    },
+    {
+      "name": "prepare-frame3-01",
+      "resource": {
+        "exit_code": 0,
+        "seconds": 10.518,
+        "minimum_kib": 34913696,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "raw_log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-103.dLP4DH/prepare-frame3-01.log",
+        "sha256": "5ceeaad0faa26f1f9afcd98bc5d9ce9463d7afcbd7a9ea68a62531e18ec551bf",
+        "bytes": 1112
+      }
+    },
+    {
+      "name": "refusal-controls-01",
+      "resource": {
+        "exit_code": 0,
+        "seconds": 5.509,
+        "minimum_kib": 34975852,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "raw_log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-103.dLP4DH/refusal-controls-01.log",
+        "sha256": "913a99b99575df4ad4cda3f931af1ce913c1087349ed318be730cb53f606f368",
+        "bytes": 1405
+      }
+    },
+    {
+      "name": "verify-relocated-01",
+      "resource": {
+        "exit_code": 0,
+        "seconds": 6.262,
+        "minimum_kib": 34938580,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "raw_log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-103.dLP4DH/verify-relocated-01.log",
+        "sha256": "a60ca792f9cc5e7a1bb54ef4696ee21585971c7e0e02677643211cea50466b86",
+        "bytes": 1316
+      }
+    },
+    {
+      "name": "verify-zip-01",
+      "resource": {
+        "exit_code": 0,
+        "seconds": 5.511,
+        "minimum_kib": 35027340,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      },
+      "raw_log": {
+        "path": ".molsyssuite/bindingmt-site-ensemble-103.dLP4DH/verify-zip-01.log",
+        "sha256": "e88f2b31fd682d97cbe18dca2d886fe0fc824dd3fe8cf6ec1fa633d70d89b9ed",
+        "bytes": 1319
+      }
+    }
+  ],
+  "qualification": {
+    "focused_tests_passed": 7,
+    "raw_log": {
+      "path": ".molsyssuite/bindingmt-site-ensemble-103.dLP4DH/focused-pytest-01.log",
+      "sha256": "51ecbdbcdfdee2ad1da1b220c996531e36ce701344034b6af0b3ed8f08e2afe0",
+      "bytes": 1233
+    },
+    "resources": {
+      "exit_code": 0,
+      "seconds": 4.007,
+      "minimum_kib": 34677780,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "remote_ci": "skipped"
+  }
+}

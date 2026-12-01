@@ -9,12 +9,13 @@ Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 - [`binding_interface_public_contract.md`](binding_interface_public_contract.md) — [#112](https://github.com/uibcdf/bindingmt/issues/112) — Local footprint-to-Site 0.5 qualification complete in the Forgejo workspace; independent owner and consumer receiving pending. *(active, reproduced)*
 - [`binding_site_public_contract.md`](binding_site_public_contract.md) — [#111](https://github.com/uibcdf/bindingmt/issues/111) — Local footprint-to-Site 0.5 qualification complete in the Forgejo workspace; independent owner and consumer receiving pending. *(active, reproduced)*
 
-### Partial (16)
+### Partial (17)
 
 - [`adopt_python_distribution_controls.md`](adopt_python_distribution_controls.md) — [#47](https://github.com/uibcdf/bindingmt/issues/47) — Adopt distribution controls and the agreed first noarch Conda route. *(partial, measured)*
 - [`adopt_required_python_314.md`](adopt_required_python_314.md) — [#30](https://github.com/uibcdf/bindingmt/issues/30) — Adopt the mandatory four-minor contract and qualify normal installed delivery *(partial, inspected)*
 - [`consolidate_versioned_milestones.md`](consolidate_versioned_milestones.md) — [#73](https://github.com/uibcdf/bindingmt/issues/73) — Consolidate meaningful intermediate source and package releases toward 1.0.0. *(partial, inspected)*
 - [`define_ligand_torsion_policy_across_rdkit_and_vina_references.md`](define_ligand_torsion_policy_across_rdkit_and_vina_references.md) — [#17](https://github.com/uibcdf/bindingmt/issues/17) — Define ligand torsion policy across RDKit and Vina reference differences *(partial, measured)*
+- [`export_binding_site_ensembles.md`](export_binding_site_ensembles.md) — [#103](https://git.uibcdf.org/MolI/bindingmt/issues/103) — Export prepared and mapped occurrences of one binding site for receptor pharmacophore screening. *(partial, measured)*
 - [`qualify_3ptb_scene.md`](qualify_3ptb_scene.md) — [#52](https://github.com/uibcdf/bindingmt/issues/52) — Qualify the saved 3PTB human scene through MolSysViewer. *(partial, measured)*
 - [`qualify_openplbind_references.md`](qualify_openplbind_references.md) — [#100](https://git.uibcdf.org/MolI/bindingmt/issues/100) — Qualify a bounded OpenPLBind v2 reference intake and decide whether to expose selective access. *(partial, measured)*
 - [`qualify_saved_result_addon.md`](qualify_saved_result_addon.md) — [#60](https://github.com/uibcdf/bindingmt/issues/60) — Complete and qualify the existing MolSysViewer saved-result explorer. *(partial, measured)*

@@ -80,6 +80,11 @@ completed, the relocated H5BDM reproduced its result and evaluation, and the
 turn was released. Resume at row 1, 1HSG rigid, seed 7, exhaustiveness 8,
 under a confirmed Ixtlilton turn. The [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md)
 fixes the remaining row order.
+
+The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) is available for [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103),
+with the exact ZIP identity and receipt. Resume the reusable profile with
+the next qualified ElastNetMT delivery and mapped open and closed controls.
+
 The
 [binding request quickstart](../QUICKSTART.md#export-a-binding-request) has
 [executed source evidence](binding_site_owner_receiving.md#public-request-quickstart).
