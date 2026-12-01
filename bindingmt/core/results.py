@@ -581,7 +581,8 @@ class DockingPose:
     def _verified_atom_keys(self) -> list[dict[str, str | None]]:
         keys = self.metadata.get('source_atom_keys')
         if (
-            self.metadata.get('pose_atom_order') != 'verified_pdbqt_order'
+            self.metadata.get('pose_atom_order')
+            not in ('verified_pdbqt_order', 'verified_native_order')
             or not isinstance(keys, list)
             or len(keys) != self.n_atoms
             or any(not isinstance(record, dict) for record in keys)

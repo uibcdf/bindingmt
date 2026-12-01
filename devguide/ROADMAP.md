@@ -541,6 +541,11 @@ accounts for 24 evaluated searches and 91 poses, with all matched pairs
 evaluable. The [0.4.0 record](releases/0.4.0.md) links shared custody,
 the provider-scoped review and private source-candidate qualification.
 
+[HADDOCK3 saved-pose receiving](validation/haddock3_saved_pose_receiving.md)
+supplies two native protein–peptide poses for [BindingMT #54](https://git.uibcdf.org/MolI/bindingmt/issues/54).
+Resume with PeptideMT's independent check of both participants and the
+receptor-aligned peptide comparison. Live adapter qualification is separate.
+
 The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) gives [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) a four-receptor prepared
 handoff with verified occurrences, a common placement transform and an
 independent PharmacophoreMT read. The experimental reusable exporter preserves

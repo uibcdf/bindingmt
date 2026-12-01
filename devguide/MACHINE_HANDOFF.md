@@ -146,6 +146,12 @@ The registered runtime tree is retained at
 Put that root on `PYTHONPATH` before the current checkout when replaying
 a row with the registered BindingMT runtime.
 
+For [BindingMT #54](https://git.uibcdf.org/MolI/bindingmt/issues/54), use the
+[saved HADDOCK3 example and receipt](validation/haddock3_saved_pose_receiving.md).
+The two tutorial poses have verified maps for both participants. Pass the
+relocated H5BDM to PeptideMT to check the same-complex readback and
+receptor-based comparison.
+
 The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) is available for [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103),
 with the exact ZIP identity and reusable export receipt. Resume the
 accessibility qualification from the

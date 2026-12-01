@@ -205,6 +205,31 @@ def test_write_docking_result_uses_explicit_structure_positions(
     assert not list(tmp_path.glob('.bindingmt-h5bdm-*'))
 
 
+def test_write_docking_result_accepts_verified_native_order(
+    reordered_complex, tmp_path
+):
+    result, system, atoms = reordered_complex
+    for pose in result:
+        pose.metadata['pose_atom_order'] = 'verified_native_order'
+
+    archive = bmt.h5bdm.write_docking_result(
+        tmp_path / 'native-order.h5bdm',
+        result,
+        system,
+        pose_to_structure={0: 1, 1: 0},
+        ligand_atom_indices=atoms,
+    )
+
+    with bmt.h5bdm.read(archive) as study:
+        assert study.read_docking_result()[0].metadata['pose_atom_order'] == (
+            'verified_native_order'
+        )
+        assert [row['structure_index'] for row in study.verify_pose_bindings()] == [
+            1,
+            0,
+        ]
+
+
 @pytest.mark.parametrize(
     'mapping,reason',
     [
