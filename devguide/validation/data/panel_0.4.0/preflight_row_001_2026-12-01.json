@@ -1,0 +1,62 @@
+{
+  "schema": "bindingmt.dev.panel_0.4.0_row_preflight@1",
+  "date": "2026-12-01",
+  "issue": "https://git.uibcdf.org/MolI/bindingmt/issues/8",
+  "registered_row_index": 1,
+  "checks": {
+    "registration_sha256": "482487ab7a2bae590e739e202c1fbd62d4ccc40fecb1789407662333b7fb7510",
+    "row_0_receipt_sha256": "f714255429315a825b8c77740f758c6592fa869bd73a4e5f4cd7c324cf8e6656",
+    "row_0_retained_files_verified": 17,
+    "row": {
+      "case": "1HSG",
+      "arm": "rigid",
+      "seed": 7,
+      "exhaustiveness": 8,
+      "status": "eligible_unattempted"
+    },
+    "producer_sha256": "f75b857bc91a3301d297ebe76e64a8933b803f4d7ee722e3555279656bcad180",
+    "registered_bindingmt_tree": "35b2a507b35ca9b1d8a9c601e93b4834c153d4bc",
+    "active_bindingmt_checkout": "b73a8f7b4528fb344a24c2eb16cd728ae1ed6b2e",
+    "molsysmt_commit": "cf88578e1243bef72d46e4ab0e3043994dbd8437",
+    "molsysmt_extension_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+    "vina_version": "1.2.7",
+    "vina_extension_sha256": "d911feae47031bb4ea148ea6bdc74f24117449af25db49f4c8768e7b79673143",
+    "vina_linked_libraries_verified": 8,
+    "receptor_pdbqt_sha256": "104c09ef155a6325cb57601425718c70920324ee6ca0151d3bfb380345e5e6bb",
+    "ligand_pdbqt_sha256": "62952adb162dab39c1dd9a2e94bec2ba5d0ff68c1baa742fdac8b0eee5fbddbc",
+    "checks": [
+      "registered runtime composition and defaults",
+      "retained row 0 byte identities",
+      "row 1 H5MSM-to-PDBQT byte equality",
+      "row 1 protocol/problem validation"
+    ],
+    "new_engine_attempts": 0
+  },
+  "execution_status": {
+    "prior_completed_rows": 1,
+    "planned_rows": 24,
+    "row_1_new_engine_attempts": 0,
+    "operator_turn": "awaiting_confirmation",
+    "registered_ceiling_seconds": 600
+  },
+  "resources": {
+    "exit_code": 0,
+    "seconds": 13.274,
+    "minimum_kib": 36381740,
+    "reserve_kib": 13631488,
+    "cpu": 6,
+    "nice": 10,
+    "interruption": null,
+    "worker_limit": 1,
+    "peak_rss_kib": 288952
+  },
+  "custody": {
+    "local_directory": ".molsyssuite/bindingmt-040-row1-preflight.3d1Tgb",
+    "evidence": [
+      "check_row1.py",
+      "preflight-01.log",
+      "report-01.json"
+    ]
+  },
+  "remote_ci": "skipped_local_increment"
+}

@@ -188,3 +188,17 @@ Resume at **row 1, 1HSG/MK1 rigid, seed 7, exhaustiveness 8** in the next
 operator-approved window. Use the measured row times to plan sequential
 batches while keeping enough margin for the registered 600 s per row and
 evidence closeout.
+
+### Row 1 preflight — 2026-12-01
+
+The registered runtime and Vina extension, its eight linked libraries,
+the provider composition and all 17 retained row 0 files match the
+recorded digests. Reconstructing the rigid row 1 problem reproduced both
+registered PDBQT inputs byte for byte and passed protocol validation.
+The check took 13.274 s on logical CPU 6 with one worker and a monitored
+13 GiB available-memory reserve. Zero docking calls were dispatched.
+[Preflight receipt](data/panel_0.4.0/preflight_row_001_2026-12-01.json).
+
+Row 1 remains unattempted with one of 24 planned rows complete. Resume it
+in a fresh result directory during the next operator-confirmed turn and
+retain the result, evaluation and relocated H5BDM.

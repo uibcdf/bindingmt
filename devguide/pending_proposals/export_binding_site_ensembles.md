@@ -8,7 +8,7 @@ verification: measured
 area: [binding-site, interoperability, scientific-validation]
 guard: tests/test_site_ensemble.py
 normative: devguide/pending_proposals/export_binding_site_ensembles.md
-blocked_by: [https://git.uibcdf.org/MolI/elastnetmt/issues/13, https://git.uibcdf.org/MolI/molsysmt/issues/702]
+blocked_by: [https://git.uibcdf.org/MolI/elastnetmt/issues/13]
 supersedes: []
 ---
 
@@ -236,8 +236,9 @@ preparation review. A focused assessment from the frozen H5MSM files found
 affects a paired CZ–NH1 or CZ–NH2 assignment in an observed arginine.
 For example, A:ARG8 has orders 1 and 2 in both observed carriers while the
 template declares 2 and 1. Both observed orders survive heavy-atom repair
-and aromatic normalization. The owner will establish the supported
-interpretation and preparation route. [Assessment receipt](../validation/data/site_ensemble_181l/crystal_preparation_handoff_2026-11-30.json).
+and aromatic normalization. The refusal prompted owner review. The later
+prepared and consumer receipts resolve that dependency for both crystal
+occurrences. [Assessment receipt](../validation/data/site_ensemble_181l/crystal_preparation_handoff_2026-11-30.json).
 
 Receive the owner-approved files into a new manifest revision that cites
 the frozen observed manifest SHA-256. For each existing crystal ID, attach
@@ -278,3 +279,37 @@ recorded digest. Repair dropped the occupancy and B-factor columns on
 the prepared carriers. These columns remain available in the frozen
 observed files. Physical access remains unresolved for both crystal
 occurrences. The prepared readback does not include a cohort screen.
+
+### PharmacophoreMT receiving and paired comparison — 2026-12-01
+
+PharmacophoreMT independently accepted the prepared 4W52 and 4W59 carriers
+by occurrence ID. Both use local structure and chemical-state index 0.
+The consumer recovered all 35 ordered site atoms and used them as centers
+for 35 exclusions of radius 0.12 nm per query. The frozen comparison
+combines those two queries and the four archived 181L occurrences. The
+static arm chooses the same 181L reference by occurrence ID. Both arms
+use the same positive aromatic site. BindingMT checked the prepared
+archive and manifest hashes, the ordered query identities, the 12 frozen
+query and region files, and the native decision archive.
+[Consumer receiving](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/cf5379b2185e64f4ef438d8041501b2a5bba8147/devguide/receptor_ensemble_screening.md#prepared-crystals-and-development-ligand-review--2026-12-01) ·
+[BindingMT receiving receipt](../validation/data/site_ensemble_181l/pharmacophoremt_comparison_receipt_2026-12-01.json).
+
+The fixed-query comparison accounted for all 1,824 calls in each arm
+across 19 compounds and 16 chemical series. Binary calls agreed for all
+19 compounds. Each arm called all four assay binders and 14 of the 15
+assay nondetections positive. Ensemble rankings had higher point estimates
+for top-four enrichment and binder recovery at a matched false-positive
+rate. Both paired 95% difference intervals include zero. The saved results
+therefore describe this fixed aromatic-site hypothesis and compound set.
+[Published comparison](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/a5ba9a86e7c1510d5df9ccaa24dbe8b0d7cb0930/devguide/receptor_ensemble_screening.md#paired-l99a-result--2026-12-01).
+
+The later geometric confinement trial used the separate development
+partition. It preserved all nine binder hits in each arm and reduced the
+ensemble's positive calls on assay nondetections from six to five. A
+confirmatory panel of independent chemical series remains with
+[PharmacophoreMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+BindingMT's prepared-carrier delivery and consumer readback are complete
+for this six-receptor profile. Physical access remains unresolved on both
+crystals. The broader sampling qualification remains tracked at
+[ElastNetMT #13](https://git.uibcdf.org/MolI/elastnetmt/issues/13).
+[Development trial](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/86fd594f8c1614dfda87d7f7b8c06229b7e97eb5/devguide/receptor_ensemble_screening.md#ligand-confinement-development-trial--2026-12-01).

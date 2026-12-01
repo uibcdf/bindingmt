@@ -1,0 +1,118 @@
+{
+  "schema": "bindingmt.dev.l99a_consumer_comparison_receiving@1",
+  "date": "2026-12-01",
+  "issue": "https://git.uibcdf.org/MolI/bindingmt/issues/103",
+  "bindingmt_prepared_source": "d23fea52d3f3622ee4b97a25c8944513a9d314d0",
+  "consumer_receipts": {
+    "prepared_crystals": {
+      "commit": "cf5379b2185e64f4ef438d8041501b2a5bba8147",
+      "path": "devguide/evidence/receptor_ensemble_l99a_prepared_crystals_receiving_20261201.json",
+      "sha256": "d2650acabebee294e53abce07be5cea31383dcb40349f88c80f1d6fdb2433764"
+    },
+    "frozen_input": {
+      "commit": "9fce658e754ea5c5e283817879202004a73239f4",
+      "path": "devguide/evidence/receptor_ensemble_l99a_frozen_inputs_20261201.json",
+      "sha256": "35021adfd14126dea967913c8a456f35a70dc89d4f3c98b657b30f410d4cd6c0"
+    },
+    "paired_result": {
+      "commit": "a5ba9a86e7c1510d5df9ccaa24dbe8b0d7cb0930",
+      "path": "devguide/evidence/receptor_ensemble_l99a_paired_result_20261201.json",
+      "sha256": "d10fd330914df7e3f3d22e69cf5f2ddc45e24dd3298c6136058da67b9dd0764a"
+    },
+    "development_followup": {
+      "commit": "86fd594f8c1614dfda87d7f7b8c06229b7e97eb5",
+      "path": "devguide/evidence/receptor_ensemble_l99a_confinement_development_20261201.json",
+      "sha256": "98ef825ffb5700853a808f9d553a6ef839edfe651422360d6afca9335c842649"
+    }
+  },
+  "intake": {
+    "zip_sha256": "1b954cd2e6f485d246244a470112207d969ca96bcfb3376cbe7f40f0dc84127a",
+    "prepared_manifest_sha256": "c717426529ad874c25b0fb48fb8c8ff3484b848e6d780bceb192c2a6bff96002",
+    "observed_manifest_sha256": "60c19b83178f60ef7f779da43b5c43e728e74109e4058c1383a6a132f2f1ca27",
+    "occurrences": {
+      "181l-accessibility/4W52/A/0": {
+        "prepared_receptor_sha256": "134ae1eb757e5058d2f7c80ea2373b6e87f513d9dc77b7037fe0c000d3ddca9a",
+        "map_sha256": "d99a415f519d14528351197618d59c020b7a4fe6b4c0c356c8d50f59b1bde642",
+        "structure_index": 0,
+        "chemical_state_index": 0,
+        "exclusion_count": 35,
+        "exclusion_radius_nm": 0.12,
+        "physical_access": [
+          "unresolved"
+        ]
+      },
+      "181l-accessibility/4W59/A/0": {
+        "prepared_receptor_sha256": "bd55b866dc0ba2f441f9c783536cdb5feb8f2d1ae4bfb0b11cbcdd44d18092de",
+        "map_sha256": "481c368702580efadafaefc704b966b5e05ee09c4981cf091703f20efa5543d9",
+        "structure_index": 0,
+        "chemical_state_index": 0,
+        "exclusion_count": 35,
+        "exclusion_radius_nm": 0.12,
+        "physical_access": [
+          "unresolved"
+        ]
+      }
+    }
+  },
+  "verified_native_comparison": {
+    "ledger_sha256": "ae832e4900172df4a734f203cf65495ae41f7913e874c0dbd743b582877680dd",
+    "compound_count": 19,
+    "series_count": 16,
+    "query_occurrence_ids": [
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1",
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/2",
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/3",
+      "181l-accessibility/4W52/A/0",
+      "181l-accessibility/4W59/A/0"
+    ],
+    "outcomes_by_arm": {
+      "static": {
+        "attempted": 1824,
+        "missing": 0,
+        "failed": 0,
+        "matched": 83
+      },
+      "ensemble": {
+        "attempted": 1824,
+        "missing": 0,
+        "failed": 0,
+        "matched": 79
+      }
+    },
+    "identical_binary_calls": true,
+    "hits_per_arm_by_assay_label": {
+      "binder": 4,
+      "binding_not_detected": 14
+    },
+    "ranking_deltas": {
+      "enrichment_factor": 0.59375,
+      "binder_recovery_at_matched_rate": 0.1875
+    },
+    "ranking_intervals": {
+      "enrichment_factor": [
+        0.0,
+        1.7999999999999998
+      ],
+      "binder_recovery_at_matched_rate": [
+        0.0,
+        0.5240277777777774
+      ]
+    },
+    "checked_frozen_query_and_region_files": 12,
+    "query_slots_match_ordered_occurrence_ids": true
+  },
+  "development_followup": {
+    "scope": "separate development compounds",
+    "ensemble_nondetection_hits_before": 6,
+    "ensemble_nondetection_hits_after": 5,
+    "binders_lost": 0,
+    "confirmatory_panel_status": "awaiting independently admitted assay nondetections and binders"
+  },
+  "disposition": [
+    "Consumer receiving and fixed-query comparison complete for the prepared six-receptor export.",
+    "Physical access remains unresolved on the crystal scope.",
+    "The independent confirmatory panel belongs to PharmacophoreMT. Provider sampling and physical qualification remain open."
+  ],
+  "new_native_calls": 0
+}

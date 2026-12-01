@@ -77,8 +77,10 @@ records the corrected occupancy round trip for both references, the reconstructe
 terminals and application of the archived templates. Both cases passed
 preparation and native Vina input parsing. [Row 0](validation/scientific_panel_checkpoint_2026-11-30.md#first-registered-search-and-relocated-readback)
 completed, the relocated H5BDM reproduced its result and evaluation, and the
-turn was released. Resume at row 1, 1HSG rigid, seed 7, exhaustiveness 8,
-under a confirmed Ixtlilton turn. The [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md)
+turn was released. The [row 1 preflight](validation/scientific_panel_checkpoint_2026-11-30.md#row-1-preflight--2026-12-01)
+verified the inputs and runtime. Resume at row 1, 1HSG rigid, seed 7,
+exhaustiveness 8, under a confirmed Ixtlilton turn. The
+[0.4.0 plan](validation/scientific_panel_plan_0.4.0.md)
 fixes the remaining row order. The registered runtime tree is retained at
 `.molsyssuite/bindingmt-panel-040.xVerSV/bindingmt-source-b73a8f7b/`.
 Put that root on `PYTHONPATH` before the current BindingMT checkout when
@@ -94,8 +96,11 @@ The [prepared manifest revision](pending_proposals/export_binding_site_ensembles
 now carries the H5MSMs and maps from
 [MolSysMT #702](https://git.uibcdf.org/MolI/molsysmt/issues/702). The
 relocated readback verified both chemical states and all 35 ordered
-site atoms per crystal. Resume with the prepared query admission for the
-cohort comparison. Physical access remains unresolved.
+site atoms per crystal. PharmacophoreMT completed the
+[prepared query intake and fixed-query comparison](pending_proposals/export_binding_site_ensembles.md#pharmacophoremt-receiving-and-paired-comparison--2026-12-01).
+Use the confirmed 19-compound results as a frozen baseline. Independent
+confirmation belongs to PharmacophoreMT and physical access remains
+unresolved for the observed crystals.
 
 The
 [binding request quickstart](../QUICKSTART.md#export-a-binding-request) has
