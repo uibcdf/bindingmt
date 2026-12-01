@@ -75,9 +75,10 @@ pose export without a new engine call.
 The [HADDOCK3 saved-pose example](validation/haddock3_saved_pose_receiving.md)
 qualifies the relocated geometry and native identity of two whole complexes.
 The local consumer rehearsal checks the documented PeptideMT observable
-and rejects missing peptide backbone coverage. PeptideMT owner readback
-remains pending for #54. An executable adapter and complete 1YCR preparation
-keep their separate admission scope.
+and rejects missing peptide backbone coverage. The stage audit composes
+the archived input and prepared atom maps to the two saved poses. PeptideMT
+owner readback remains pending for #54. An executable adapter and complete
+1YCR preparation keep their separate admission scope.
 
 The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) supplies [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) with four prepared
 occurrences and an independently checked PharmacophoreMT handoff. The

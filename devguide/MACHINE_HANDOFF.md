@@ -151,7 +151,10 @@ For [BindingMT #54](https://git.uibcdf.org/MolI/bindingmt/issues/54), use the
 The two tutorial poses have verified maps for both participants. The
 [consumer rehearsal](validation/haddock3_saved_pose_receiving.md#rehearsal-of-the-peptidemt-evaluation)
 reproduces the receptor-based comparison. The owner receiving input is the
-same H5BDM, the consumer script and its receipt.
+same H5BDM, the consumer script and its receipt. The
+[stage audit](validation/haddock3_saved_pose_receiving.md#atom-correspondence-through-the-archived-stages)
+adds submitted-to-saved maps, native model ancestry and unmatched hydrogen
+indices as a companion manifest.
 
 The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) is available for [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103),
 with the exact ZIP identity and reusable export receipt. Resume the

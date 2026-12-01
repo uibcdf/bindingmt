@@ -45,8 +45,8 @@ gzip files, verifies their hashes and native names, then checks atom
 identities and coordinates for both participants using the recorded maps.
 Comparing the PDB columns independently of the molecular importer verifies
 all 1,986 saved atom positions in nanometers. The maps connect native PDB
-atom positions to the saved H5MSM. Maps from original input chemistry
-through an executable adapter remain future work.
+atom positions to the saved H5MSM. The stage audit below connects those
+geometries to the archived run inputs.
 
 After relocation, the example receiver recovered the archived pose IDs
 while visiting them in reverse order. Fitting 84 receptor Cα atoms from
@@ -90,6 +90,38 @@ an incorrect H5BDM digest, and a missing peptide backbone oxygen. The
 records both calculations and the rejection points. This is a BindingMT-run
 rehearsal of the documented consumer method. PeptideMT's owner readback
 remains pending.
+
+## Atom correspondence through the archived stages
+
+The [stage audit](data/haddock3_saved_poses/audit_stage_lineage.py) binds the
+same H5BDM digest to the original tutorial ZIP. The native `traceback.tsv`,
+`flexref/io.json` and PDB parent lines agree on the model ancestry.
+`flexref_1.pdb` descends from `rigidbody_1.pdb`, and `flexref_2.pdb` from
+`rigidbody_2.pdb`. Both use the same `topoaa` receptor and the first,
+helical conformer of the archived peptide ensemble. The record preserves
+the original stage ranks and the hashes of the prepared PDB and PSF files.
+
+| Participant | Archived input atoms | Prepared atoms | Exact atom identities across preparation | Unmatched archived / prepared identities |
+| --- | ---: | ---: | ---: | --- |
+| Receptor | 691 | 849 | 691 | 0 / 158 H |
+| Peptide | 241 | 144 | 124 | 117 H / 20 H |
+
+The submitted-to-split map preserves all identities and coordinates.
+Every unmatched identity belongs to a hydrogen. Hydrogen name equivalence
+and the survival of individual atoms through preparation remain unassessed.
+The prepared-to-rigidbody, rigidbody-to-flexref
+and flexref-to-H5MSM maps cover both participants completely in each pose.
+The saved position check uses the mapped `flexref` coordinates. The report
+composes the maps through the public MolSysMT operation and retains each
+unmatched index explicitly.
+
+The [lineage manifest](data/haddock3_saved_poses/stage_lineage_2026-12-01.json.gz)
+is a companion to the original H5BDM. Run the stage audit with
+`HADDOCK3-protein-peptide.zip example.h5bdm stage-lineage.json` to regenerate
+it. The [audit receipt](data/haddock3_saved_poses/stage_lineage_receipt_2026-12-01.json)
+gives the source identities and outcomes. This verifies correspondence on
+the saved tutorial stages. Chemical interpretation of the PSFs and live
+adapter qualification retain their own scope.
 
 A subsequent executable profile requires a separately
 qualified input-chemistry contract, execution bounds, original stage and

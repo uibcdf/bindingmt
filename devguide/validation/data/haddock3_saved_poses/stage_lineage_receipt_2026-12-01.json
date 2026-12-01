@@ -1,0 +1,164 @@
+{
+  "schema": "bindingmt.dev.haddock3_tutorial_stage_lineage_receipt@1",
+  "issue": "https://git.uibcdf.org/MolI/bindingmt/issues/54",
+  "date": "2026-12-01",
+  "source": {
+    "example_source": "d3d872e5dbd3d7ee647399267139df4771617a32",
+    "source_zip_sha256": "c097e496fd55b93cd7e148fe4cf868e7ceae1a819fd911c3ae8a1338ad3b0d38",
+    "h5bdm_sha256": "42357ca1c57157b4472f3238c64a16697d8e25b9408c1675a9bf1ba701bd175c",
+    "traceback": {
+      "archive_member": "HADDOCK3-protein-peptide/runs/run1/traceback/traceback.tsv",
+      "archive_member_sha256": "2b0e9c1e4f76eabcb7613795cef12cf72c563c270619f38bbd6b765243465f5a",
+      "uncompressed_sha256": "2b0e9c1e4f76eabcb7613795cef12cf72c563c270619f38bbd6b765243465f5a"
+    },
+    "topoaa_stage_index": {
+      "archive_member": "HADDOCK3-protein-peptide/runs/run1/00_topoaa/io.json",
+      "archive_member_sha256": "a6b065ac4b72dc16cdc058527c83b6e453eadfb399cc2e1fa7c95f02317710d0",
+      "uncompressed_sha256": "a6b065ac4b72dc16cdc058527c83b6e453eadfb399cc2e1fa7c95f02317710d0"
+    },
+    "flexref_stage_index": {
+      "archive_member": "HADDOCK3-protein-peptide/runs/run1/03_flexref/io.json",
+      "archive_member_sha256": "c19ac5368479802ae4b61ada1a3bbe12df078de51a74a4aa8521b12ec89fdd9b",
+      "uncompressed_sha256": "c19ac5368479802ae4b61ada1a3bbe12df078de51a74a4aa8521b12ec89fdd9b"
+    },
+    "topology_files": {
+      "receptor": {
+        "archive_member": "HADDOCK3-protein-peptide/runs/run1/00_topoaa/AF_MDM2_26_109_1_haddock.psf.gz",
+        "archive_member_sha256": "30487c828f139647748e32b2c60464e3d2ce3b129da9340ea399cb42170ecb6b",
+        "uncompressed_sha256": "f79278a153e9a7dc2ce76b1459024aab6b0e13531f4d071d2a3cb102283b5051"
+      },
+      "peptide": {
+        "archive_member": "HADDOCK3-protein-peptide/runs/run1/00_topoaa/peptide_helix_from_peptide_ens_1_haddock.psf.gz",
+        "archive_member_sha256": "79ceab47517d31b9c154a9a9e4983a7736ec522d4abead4b3a803241bebc712e",
+        "uncompressed_sha256": "a4fb54e0d969695ef707ebcb80dd1245ee7dbd85d095aff220b86acd6abfc80b"
+      }
+    }
+  },
+  "output": {
+    "manifest_name": "stage_lineage_2026-12-01.json.gz",
+    "manifest_compressed_sha256": "1aad80084f71144fb053c84c4a90cb9335717749ffde3f43fb502621ebf9ecd0",
+    "manifest_uncompressed_sha256": "2be8df892b9d951225be8d1c821430eef929cac5ac5ed84b2fd3a2d60d8526c6",
+    "recipe_sha256": "8a204089f5d7f5f72da2e88c7f9d2cb8260da17d4e565944e4e2c6dd0a8b5a41"
+  },
+  "checks": {
+    "native_parent_links": "traceback table, stage indices and embedded parent remarks agree",
+    "by_pose_id": {
+      "run1/03_flexref/flexref_1.pdb": {
+        "rigidbody": {
+          "archive_member": "HADDOCK3-protein-peptide/runs/run1/01_rigidbody/rigidbody_1.pdb.gz",
+          "archive_member_sha256": "9b85ae71ddd476f9ddfd38cf3207a17006738e3687d409f4954bfc6219e0a2c9",
+          "uncompressed_sha256": "66de8b9b7e936a208fb103ca5ffcb2936617df31171286d436ab8f10df9f1a8f"
+        },
+        "flexref": {
+          "archive_member": "HADDOCK3-protein-peptide/runs/run1/03_flexref/flexref_1.pdb.gz",
+          "archive_member_sha256": "b7a3642d96d38ae0e916331c3bf00eeddced9ec2326bc0d6943e9f1a1910de97",
+          "uncompressed_sha256": "7248c309b0a8eeaf6abe30f82ee5959278f87e9b4c66d78c45cde3333ca9f96f"
+        },
+        "native_traceback_ranks": {
+          "rigidbody": 913,
+          "flexref": 500
+        },
+        "h5msm_structure_index": 1,
+        "h5msm_chemical_state_index": 0
+      },
+      "run1/03_flexref/flexref_2.pdb": {
+        "rigidbody": {
+          "archive_member": "HADDOCK3-protein-peptide/runs/run1/01_rigidbody/rigidbody_2.pdb.gz",
+          "archive_member_sha256": "52ae50e2002594fb40337995bb5e409e30cb256d7ac053d2cb712dddaba26c39",
+          "uncompressed_sha256": "288498864961b29d9c54a0f557755df00740a73f0d44276e21b82f6a100b82a0"
+        },
+        "flexref": {
+          "archive_member": "HADDOCK3-protein-peptide/runs/run1/03_flexref/flexref_2.pdb.gz",
+          "archive_member_sha256": "565c9d7aa1dc8ec59c212d5cab7350e56530b2a3a9bbf21c8e6515ea9c54b45a",
+          "uncompressed_sha256": "241b8189d8a6e1ea4223d73fb35f9d854be10691726d5554e231f70fba30a202"
+        },
+        "native_traceback_ranks": {
+          "rigidbody": 759,
+          "flexref": 942
+        },
+        "h5msm_structure_index": 0,
+        "h5msm_chemical_state_index": 0
+      }
+    },
+    "preparation_identity_coverage": {
+      "receptor": {
+        "matched": 691,
+        "source_unmatched_by_element": {},
+        "target_unmatched_by_element": {
+          "H": 158
+        }
+      },
+      "peptide": {
+        "matched": 124,
+        "source_unmatched_by_element": {
+          "H": 117
+        },
+        "target_unmatched_by_element": {
+          "H": 20
+        }
+      }
+    },
+    "submitted_to_split_coordinates": "exact",
+    "mapped_flexref_to_carrier_coordinates": "exact for 1,986 atom positions",
+    "byte_identical_replay": true,
+    "negative_controls": {
+      "wrong_model_name": "refused against the native PDB header",
+      "missing_atom_in_declared_complete_map": "refused",
+      "receptor_exchanged_in_h5bdm": "refused against native flexref coordinates"
+    }
+  },
+  "runtime": {
+    "molsysmt_source": "cf88578e1243bef72d46e4ab0e3043994dbd8437",
+    "molsysmt_native_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+    "gemmi": "0.7.5",
+    "python": "3.14.10",
+    "unit_policy": "Pint nm/ps",
+    "haddock3_route": "saved files only"
+  },
+  "resources": {
+    "audit-final": {
+      "exit_code": 0,
+      "seconds": 3.257,
+      "minimum_kib": 35095764,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 188860,
+      "workers": 1
+    },
+    "controls-02": {
+      "exit_code": 0,
+      "seconds": 3.257,
+      "minimum_kib": 30415696,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 198924,
+      "workers": 1
+    },
+    "replay-01": {
+      "exit_code": 0,
+      "seconds": 3.257,
+      "minimum_kib": 30447888,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 188364,
+      "workers": 1
+    }
+  },
+  "custody": {
+    "local_manifest": ".molsyssuite/bindingmt-54-haddock3-lineage.Q4mRDg/haddock3-stage-lineage.json",
+    "local_log_directory": ".molsyssuite/bindingmt-54-haddock3-lineage.Q4mRDg",
+    "earlier_attempt": "The first control runner shadowed the standard inspect module from its scratch directory. Renamed that scratch helper and reran the full controls."
+  },
+  "status": {
+    "chemical_equivalence_and_hydrogen_aliases": "unassessed",
+    "peptidemt_owner_readback": "pending",
+    "live_haddock3_execution": "unqualified",
+    "remote_ci": "skipped_local_increment"
+  }
+}
