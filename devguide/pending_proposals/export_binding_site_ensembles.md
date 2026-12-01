@@ -251,3 +251,30 @@ relocation and require a PharmacophoreMT read by the existing occurrence IDs
 before admitting the prepared crystal queries to the cohort comparison.
 The observed DFND and physical-access values retain their original input
 scope. Physical access remains unresolved on both crystals.
+
+### Prepared crystal manifests — 2026-12-01
+
+The prepared revision binds the original observed manifest SHA-256 and
+keeps all five occurrence IDs. For 4W52 and 4W59 it links a prepared
+H5MSM 1.0, its local structure and chemical-state indices, the declared
+chemical model, the preparation record and the bidirectional atom map.
+The archive contains both manifests and the files needed to verify them after
+relocation. [Prepared manifest](../validation/data/site_ensemble_181l/prepared_accessibility_2026-12-01.json) ·
+[Prepared ZIP](../validation/data/site_ensemble_181l/181l-accessibility-prepared.zip) ·
+[Readback receipt](../validation/data/site_ensemble_181l/prepared_accessibility_receipt_2026-12-01.json).
+
+MolSysMT used an exact peptide template with HIE histidines, an ammonium
+N-terminus and a carboxylate C-terminus. It paired the template's two
+terminal nitrogen assignments in 11 arginine groups of 4W52 and 13 of
+4W59 with the observed CZ–NH1 and CZ–NH2 orders. Atom names, coordinates
+and explicit order assignments were preserved at those sites. Native
+heavy-atom repair and terminal completion generated 19 and 11 atoms,
+respectively. RDKit placed 1,328 hydrogens in each fixed chemical state.
+
+The relocated readback retained every observed atom and its coordinates
+exactly and projected all 35 site atoms in their original order for each
+prepared state. It rejected a carrier from the other crystal using the
+recorded digest. Repair dropped the occupancy and B-factor columns on
+the prepared carriers. These columns remain available in the frozen
+observed files. Physical access remains unresolved for both crystal
+occurrences. The prepared readback does not include a cohort screen.

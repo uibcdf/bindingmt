@@ -1,0 +1,58 @@
+{
+  "prepared_manifest_sha256": "c717426529ad874c25b0fb48fb8c8ff3484b848e6d780bceb192c2a6bff96002",
+  "crossed_prepared_carrier_rejected": true,
+  "by_occurrence_id": {
+    "181l-accessibility/4W59/A/0": {
+      "n_prepared_atoms": 2634,
+      "retained_observed_arginine_bond_orders": 26,
+      "n_retained_atoms": 1295,
+      "n_generated_heavy_atoms": 11,
+      "n_generated_hydrogens": 1328,
+      "n_prepared_site_atoms": 35,
+      "formal_charge_elementary_charge": 8,
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "retained_coordinates_bitwise_equal": true,
+      "physical_access": "unresolved"
+    },
+    "181l-accessibility/4W52/A/0": {
+      "n_prepared_atoms": 2634,
+      "retained_observed_arginine_bond_orders": 22,
+      "n_retained_atoms": 1287,
+      "n_generated_heavy_atoms": 19,
+      "n_generated_hydrogens": 1328,
+      "n_prepared_site_atoms": 35,
+      "formal_charge_elementary_charge": 8,
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "retained_coordinates_bitwise_equal": true,
+      "physical_access": "unresolved"
+    }
+  },
+  "schema": "bindingmt.dev.181l_prepared_accessibility_receipt@1",
+  "date": "2026-12-01",
+  "owner": "https://git.uibcdf.org/MolI/molsysmt/issues/702",
+  "consumer_handoff": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/194",
+  "bindingmt_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/103",
+  "observed_manifest_sha256": "60c19b83178f60ef7f779da43b5c43e728e74109e4058c1383a6a132f2f1ca27",
+  "prepared_zip_sha256": "1b954cd2e6f485d246244a470112207d969ca96bcfb3376cbe7f40f0dc84127a",
+  "software": {
+    "MolSysMT": "a8bf1f17a94032216e7dcd9b924b2fdba6892375",
+    "MolSysMT_native_extension_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+    "BindingMT": "bd22be3878109074475e8454b60fa8336979d597",
+    "PharmacophoreMT": "9a5a8b856810012e589d54f73e03b9d957fc291e",
+    "Python": "3.14.10",
+    "unit_system": "Pint nm/ps"
+  },
+  "verification": [
+    "Reopened a relocated copy with the existing BindingMT observation verifier and PharmacophoreMT asset reader.",
+    "Checked both directions of the map, observed identities and coordinates, observed ARG terminal nitrogen bond orders, ordered prepared site indices and the local structure-to-state association.",
+    "Ran complete BindingSite projection with the frozen 0.1 reference occurrence and verified both prepared targets.",
+    "Checked all original occurrence observations and rejected a cross-crystal prepared carrier substitution."
+  ],
+  "limits": [
+    "State selected by explicit peptide template, without pH inference.",
+    "Native heavy-atom completion dropped occupancy and B factors from the prepared carriers.",
+    "Physical access remains unresolved. No prepared topography or cohort screening was evaluated."
+  ]
+}

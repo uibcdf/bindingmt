@@ -89,11 +89,13 @@ The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) is 
 with the exact ZIP identity and reusable export receipt. Resume the
 accessibility qualification from the
 [control manifest and ZIP](pending_proposals/export_binding_site_ensembles.md#accessibility-qualification).
-PharmacophoreMT verified all five controls by occurrence ID. Resume when
-[MolSysMT #702](https://git.uibcdf.org/MolI/molsysmt/issues/702) supplies
-qualified H5MSMs and observed-to-prepared maps. Add a manifest revision
-linked to the received observed bytes and check both state and site axes
-before admitting prepared crystal queries.
+PharmacophoreMT verified all five observed controls by occurrence ID.
+The [prepared manifest revision](pending_proposals/export_binding_site_ensembles.md#prepared-crystal-manifests--2026-12-01)
+now carries the H5MSMs and maps from
+[MolSysMT #702](https://git.uibcdf.org/MolI/molsysmt/issues/702). The
+relocated readback verified both chemical states and all 35 ordered
+site atoms per crystal. Resume with the prepared query admission for the
+cohort comparison. Physical access remains unresolved.
 
 The
 [binding request quickstart](../QUICKSTART.md#export-a-binding-request) has
