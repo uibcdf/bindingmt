@@ -184,10 +184,8 @@ The focused reporting and H5BDM tests passed 13 checks. Ruff, the developer
 guide indexes and shared source resource validation passed. This increment
 records local execution evidence with remote CI skipped.
 
-Resume at **row 1, 1HSG/MK1 rigid, seed 7, exhaustiveness 8** in the next
-operator-approved window. Use the measured row times to plan sequential
-batches while keeping enough margin for the registered 600 s per row and
-evidence closeout.
+The registered successor was **row 1, 1HSG/MK1 rigid, seed 7,
+exhaustiveness 8**. Its preflight and execution follow below.
 
 ### Row 1 preflight — 2026-12-01
 
@@ -199,6 +197,46 @@ The check took 13.274 s on logical CPU 6 with one worker and a monitored
 13 GiB available-memory reserve. Zero docking calls were dispatched.
 [Preflight receipt](data/panel_0.4.0/preflight_row_001_2026-12-01.json).
 
-Row 1 remains unattempted with one of 24 planned rows complete. Resume it
-in a fresh result directory during the next operator-confirmed turn and
-retain the result, evaluation and relocated H5BDM.
+At preflight, row 1 was unattempted and one of 24 planned rows was complete.
+
+## Second registered search and relocated readback — 2026-12-01
+
+Row 1 executed once during the operator-confirmed window 11:56:19 to
+12:11:19 UTC−06:00. It used the registered 1HSG/MK1 rigid inputs, seed 7,
+Vina 1.2.7 and exhaustiveness 8. The captured receptor and ligand hashes
+match those of row 0. Both returned poses were evaluated over the same
+45 mapped observed heavy atoms with positional RMSD in the original
+receptor frame.
+[Execution receipt](data/panel_0.4.0/execution_row_001_2026-12-01.json).
+
+| Pose | Positional RMSD (Å) | Vina score (kcal/mol) | Recovered at ≤2 Å |
+| --- | ---: | ---: | --- |
+| `pose_1` | 0.17134766477026245 | −19.650 | Yes |
+| `pose_2` | 10.999686224817708 | −17.304 | No |
+
+The returned set contains a recovery at native rank 1 and within the
+first five available ranks. For this registered rigid arm and seed, row 0
+at exhaustiveness 1 had one evaluated pose at 10.649651396485552 Å. These
+two measurements form the first matched effort pair in the panel.
+
+The saved-input audit returned `consistent`. The two structures were
+bound to `pose_1` and `pose_2` in frames 0 and 1 and local chemical state 0.
+An independent process opened the relocated H5BDM and reproduced the
+saved result and evaluation byte for byte. The merged complex omitted
+the separate `partial_charge_assignment` and `atom_type_assignment`
+reports during concatenation. The original prepared inputs preserve
+those reports, and the result preserves the exact submitted bytes.
+
+Vina reported 31.92 s for its search, the BindingMT call took 35.39 s,
+and the bounded row workflow took 49.62 s. The search unit's peak was
+1,047.5 MiB with zero swap and no memory events. The packing and readback
+service finished in 24.93 s. Both units were collected before the turn
+release at 11:59:24 UTC−06:00. Eleven focused reporting and H5BDM tests,
+Ruff, the developer-guide indexes and the shared source resource check
+passed locally. Remote CI was skipped. The artifacts are retained under
+`.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/`.
+
+The ledger has **2 of 24** eligible rows attempted, completed and evaluated,
+with three returned poses. Resume at **row 2, 1HSG/MK1 rigid, seed 42,
+exhaustiveness 1** in the next operator-confirmed window. Reserve the
+registered 600 s per row and time for artifact verification.

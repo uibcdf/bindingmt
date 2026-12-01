@@ -77,9 +77,10 @@ records the corrected occupancy round trip for both references, the reconstructe
 terminals and application of the archived templates. Both cases passed
 preparation and native Vina input parsing. [Row 0](validation/scientific_panel_checkpoint_2026-11-30.md#first-registered-search-and-relocated-readback)
 completed, the relocated H5BDM reproduced its result and evaluation, and the
-turn was released. The [row 1 preflight](validation/scientific_panel_checkpoint_2026-11-30.md#row-1-preflight--2026-12-01)
-verified the inputs and runtime. Resume at row 1, 1HSG rigid, seed 7,
-exhaustiveness 8, under a confirmed Ixtlilton turn. The
+turn was released. [Row 1](validation/scientific_panel_checkpoint_2026-11-30.md#second-registered-search-and-relocated-readback--2026-12-01)
+recovered the reference at rank 1. The relocated H5BDM reproduced both
+poses and the original evaluation. Resume at row 2, 1HSG rigid, seed 42,
+exhaustiveness 1, under a confirmed Ixtlilton turn. The
 [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md)
 fixes the remaining row order. The registered runtime tree is retained at
 `.molsyssuite/bindingmt-panel-040.xVerSV/bindingmt-source-b73a8f7b/`.

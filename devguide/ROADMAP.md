@@ -496,10 +496,10 @@ verifies the #667 occupancy correction on both frozen assemblies and records
 the new terminal completions, template applications and exact PDBQT
 preparations. [Row 0](validation/scientific_panel_checkpoint_2026-11-30.md#first-registered-search-and-relocated-readback)
 completed with one evaluated 1HSG pose above the 2 Å cutoff and a verified
-relocated snapshot. The [row 1 preflight](validation/scientific_panel_checkpoint_2026-11-30.md#row-1-preflight--2026-12-01)
-reproduced both inputs and verified the frozen runtime and row 0 records.
-Resume the first exhaustiveness-8 search in a confirmed turn under the
-[0.4.0 plan](validation/scientific_panel_plan_0.4.0.md).
+relocated snapshot. [Row 1](validation/scientific_panel_checkpoint_2026-11-30.md#second-registered-search-and-relocated-readback--2026-12-01)
+completed the first matched effort pair with a rank-1 recovery at 0.171 Å
+and a verified two-pose archive. Resume at row 2, 1HSG rigid, seed 42,
+exhaustiveness 1, under the [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md).
 
 The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) gives [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) a four-receptor prepared
 handoff with verified occurrences, a common placement transform and an

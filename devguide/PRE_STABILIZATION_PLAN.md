@@ -23,9 +23,11 @@ The [0.4.0 panel checkpoint](validation/scientific_panel_checkpoint_2026-11-30.m
 records both verified assembly readbacks, six terminal additions and eight
 chemical applications, and the four eligible arms in the frozen 24-row
 search registration. [The first search and independent relocated readback](validation/scientific_panel_checkpoint_2026-11-30.md#first-registered-search-and-relocated-readback)
-passed execution and custody checks with a measured nonrecovery. The
-[row 1 preflight](validation/scientific_panel_checkpoint_2026-11-30.md#row-1-preflight--2026-12-01)
-passed. Row 1 is the next eligible search in a confirmed turn. The
+passed execution and custody checks with a measured nonrecovery.
+[Row 1](validation/scientific_panel_checkpoint_2026-11-30.md#second-registered-search-and-relocated-readback--2026-12-01)
+recovered the reference at rank 1 and reproduced both poses through
+relocated readback. Two of 24 rows are complete. Row 2 is the next
+eligible search in a confirmed turn. The
 [binding request quickstart receipt](binding_site_owner_receiving.md#public-request-quickstart)
 records the source example under both Pint policies.
 

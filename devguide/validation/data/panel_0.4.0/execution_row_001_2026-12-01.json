@@ -1,0 +1,365 @@
+{
+  "schema": "bindingmt.dev.panel_0.4.0_execution_row@1",
+  "date": "2026-12-01",
+  "owner_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/8",
+  "registration": {
+    "path": "/fast_data/home/diego/repos@MolI/bindingmt/devguide/validation/data/panel_0.4.0/registration_2026-11-30.json",
+    "sha256": "482487ab7a2bae590e739e202c1fbd62d4ccc40fecb1789407662333b7fb7510",
+    "bytes": 35913
+  },
+  "prior_row_receipt": {
+    "path": "/fast_data/home/diego/repos@MolI/bindingmt/devguide/validation/data/panel_0.4.0/execution_row_000_2026-11-30.json",
+    "sha256": "f714255429315a825b8c77740f758c6592fa869bd73a4e5f4cd7c324cf8e6656",
+    "bytes": 23411
+  },
+  "preflight_receipt": {
+    "path": "/fast_data/home/diego/repos@MolI/bindingmt/devguide/validation/data/panel_0.4.0/preflight_row_001_2026-12-01.json",
+    "sha256": "6ea5e1b87bb9185f309bb3f7a94fa5a4920974d94d7d61349aa53427ae9bdd3b",
+    "bytes": 2241
+  },
+  "search_producer": {
+    "path": "/fast_data/home/diego/repos@MolI/bindingmt/devguide/validation/data/panel_0.4.0/registered_search.py",
+    "sha256": "f75b857bc91a3301d297ebe76e64a8933b803f4d7ee722e3555279656bcad180",
+    "bytes": 15689
+  },
+  "snapshot_producer": {
+    "path": "/fast_data/home/diego/repos@MolI/bindingmt/devguide/validation/data/panel_0.4.0/verify_saved_row.py",
+    "sha256": "1b3bc4d56f8ef6591971cf67c1e89b98b21e556dfc32aa26ff479f3fa82fd9be",
+    "bytes": 4867
+  },
+  "runtime": {
+    "bindingmt_registered_runtime_tree": "35b2a507b35ca9b1d8a9c601e93b4834c153d4bc",
+    "bindingmt_frozen_checkout": "b73a8f7b4528fb344a24c2eb16cd728ae1ed6b2e",
+    "molsysmt_commit": "cf88578e1243bef72d46e4ab0e3043994dbd8437",
+    "vina": "1.2.7",
+    "bindingmt_reported_version": "0.1.0+68.gb2bf853c",
+    "molsysmt_reported_version": "0.23.0+1045.gbe9aadc06"
+  },
+  "completed_row": {
+    "index": 1,
+    "case": "1HSG",
+    "arm": "rigid",
+    "seed": 7,
+    "exhaustiveness": 8,
+    "resolved_native_calls": {
+      "compute_vina_maps": {
+        "center": [
+          11.634,
+          22.47,
+          5.8585
+        ],
+        "box_size": [
+          30.854,
+          26.214,
+          24.635
+        ],
+        "spacing": 0.375,
+        "force_even_voxels": false
+      },
+      "dock": {
+        "exhaustiveness": 8,
+        "n_poses": 9,
+        "min_rmsd": 1.0,
+        "max_evals": 0
+      },
+      "energies": {
+        "n_poses": 9,
+        "energy_range": 3.0
+      }
+    },
+    "captured_receptor_sha256": "104c09ef155a6325cb57601425718c70920324ee6ca0151d3bfb380345e5e6bb",
+    "captured_ligand_sha256": "62952adb162dab39c1dd9a2e94bec2ba5d0ff68c1baa742fdac8b0eee5fbddbc",
+    "saved_result_audit": "consistent",
+    "native_search_seconds": 31.919790719999924,
+    "bindingmt_call_seconds": 35.39043902399999,
+    "row_workflow_seconds": 49.61634227700006,
+    "criterion": {
+      "metric": "positional_rmsd",
+      "unit": "angstrom",
+      "cutoff": 2.0,
+      "comparison": "<=",
+      "alignment": "none",
+      "symmetry_correction": "none",
+      "coordinate_frame": "caller_declared_shared_receptor_frame",
+      "atom_scope": "retained_pose_atoms",
+      "atom_correspondence": "caller_declared_positional",
+      "top_n_basis": "result_order"
+    },
+    "poses": [
+      {
+        "native_position": 1,
+        "pose_id": "pose_1",
+        "n_mapped_heavy_atoms": 45,
+        "rmsd_angstrom": 0.17134766477026245,
+        "recovered": true,
+        "vina_kcal_per_mol": -19.65
+      },
+      {
+        "native_position": 2,
+        "pose_id": "pose_2",
+        "n_mapped_heavy_atoms": 45,
+        "rmsd_angstrom": 10.999686224817708,
+        "recovered": false,
+        "vina_kcal_per_mol": -17.304
+      }
+    ],
+    "observed_top_n": [
+      {
+        "requested": 1,
+        "considered": 1,
+        "recovered": true
+      },
+      {
+        "requested": 5,
+        "considered": 2,
+        "recovered": true
+      }
+    ],
+    "relocated_bindings": [
+      {
+        "pose_id": "pose_1",
+        "pose_index": 0,
+        "structure_index": 0,
+        "chemical_state_index": 0,
+        "verified_scope": "ligand"
+      },
+      {
+        "pose_id": "pose_2",
+        "pose_index": 1,
+        "structure_index": 1,
+        "chemical_state_index": 0,
+        "verified_scope": "ligand"
+      }
+    ],
+    "relocated_result_and_evaluation_byte_identical": true,
+    "merged_carrier_omitted_assignment_reports": [
+      "partial_charge_assignment",
+      "atom_type_assignment"
+    ],
+    "assignment_reports_retained_on_registered_inputs": true
+  },
+  "ledger": {
+    "eligible": 24,
+    "attempted": 2,
+    "completed": 2,
+    "evaluated": 2,
+    "returned_poses": 3,
+    "next_row_index": 2,
+    "next_row": {
+      "case": "1HSG",
+      "arm": "rigid",
+      "seed": 42,
+      "exhaustiveness": 1,
+      "status": "eligible_unattempted"
+    }
+  },
+  "turn": {
+    "approved_from": "2026-12-01T11:56:19-06:00",
+    "approved_until": "2026-12-01T12:11:19-06:00",
+    "released_at": "2026-12-01T11:59:24-06:00",
+    "coordination_issue": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1",
+    "execution_cgroup": {
+      "exit_code": 0,
+      "interruption": null,
+      "completed_at": "2026-12-01T11:57:59.854888-06:00",
+      "seconds": 49.61634227700006,
+      "minimum_mem_available_kib": 57504160,
+      "sampled_peak_unit_memory_bytes": 1085042688,
+      "cgroup_peak_memory_bytes": 1098383360,
+      "cgroup_memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "final_host_pressure": {
+        "cpu": "some avg10=1.46 avg60=3.65 avg300=3.70 total=26717220\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+        "memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=63286\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=62916\n",
+        "io": "some avg10=0.18 avg60=0.12 avg300=0.81 total=29412974\nfull avg10=0.18 avg60=0.11 avg300=0.77 total=28753225\n"
+      },
+      "owned_child_exited": true
+    },
+    "packing_resources": {
+      "exit_code": 0,
+      "seconds": 17.772,
+      "minimum_kib": 58089724,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "readback_resources": {
+      "exit_code": 0,
+      "seconds": 7.009,
+      "minimum_kib": 58171644,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "units_collected": true
+  },
+  "local_directory": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619",
+  "retained_files": {
+    "supervise.py": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/supervise.py",
+      "sha256": "1a35f9568825d30a35ec1e23ceda6049ad16c07856076895d85e8c51b3eafc48",
+      "bytes": 4059
+    },
+    "run_cell.py": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/run_cell.py",
+      "sha256": "13608d4a1476086f91316bdd6d432474f0e6eab547dddffee50666976723b20e",
+      "bytes": 2402
+    },
+    "archive.sh": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/archive.sh",
+      "sha256": "ff2a033169b763edd60a00175d9c51a14f29a623b9346edf2fbcd13c6fb3b75a",
+      "bytes": 538
+    },
+    "admission.json": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/admission.json",
+      "sha256": "bf32a32027f4342cb2270ea08e868f4fc47e57229f14b0b92f6056b501dc9bf8",
+      "bytes": 1449
+    },
+    "turn-announcement.md": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/turn-announcement.md",
+      "sha256": "36b5a1a58f71614bf37db4191a054e5ed7ce7721c29c1337a90ffe0877c8a8c0",
+      "bytes": 820
+    },
+    "turn-release.md": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/turn-release.md",
+      "sha256": "7e0346e66cce9171f7ec1b5847e769e37e9ae0a71912a2d94bd804b264a02414",
+      "bytes": 760
+    },
+    "released-at.txt": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/released-at.txt",
+      "sha256": "72f479409c659cc06a8f1095ea733ba06e30d02da9001649d66f43d7a191f67e",
+      "bytes": 26
+    },
+    "execution.log": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/execution.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "resources.json": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/resources.json",
+      "sha256": "91ad6d945945d3f4250d4c7685c7b42ae815d24f23e0a7f270e2b40ea81ad5fe",
+      "bytes": 794
+    },
+    "unit-closeout.txt": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/unit-closeout.txt",
+      "sha256": "b7d79a7170f71e0857737a2d47c209c486807940a9bbdd30566cae4281d59ca9",
+      "bytes": 260
+    },
+    "row/dispatch.json": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/row/dispatch.json",
+      "sha256": "71216215867b48d88a0934afbc0b856121c61eb6bfc72e0264a908adb1a7d3d7",
+      "bytes": 598
+    },
+    "row/engine-return.json": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/row/engine-return.json",
+      "sha256": "8d178a8501c86fd2ec93462fba8dabac80d6152186d7016b5dc2c030387ff817",
+      "bytes": 122
+    },
+    "row/result.json": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/row/result.json",
+      "sha256": "b1522acd8865943d0b3501c83d8a63809f6e6064a7ab37e7988f268aefa5ff47",
+      "bytes": 8569758
+    },
+    "row/audit.json": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/row/audit.json",
+      "sha256": "b9eccd24e5e5de17bfa86f359169f9e68d06b5b43cf3ab6ab500b5256be806c5",
+      "bytes": 26751
+    },
+    "row/redocking.json": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/row/redocking.json",
+      "sha256": "8dd4c6acb0a51bda072e16d2c6310d7c78becf393866d83d94e1f3e54b6ec809",
+      "bytes": 4102784
+    },
+    "archive-01/receipt.json": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/archive-01/receipt.json",
+      "sha256": "8722aed5b729e2716fe82e3da986a6a542f7be5e78b0df491289210e6478708b",
+      "bytes": 3002
+    },
+    "archive-01/complex.h5msm": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/archive-01/complex.h5msm",
+      "sha256": "44af3ae449fef692f69546b83fe03709e4d7f5ea54a98186da967f0d5e5ef416",
+      "bytes": 6944725
+    },
+    "archive-01/docking.h5bdm": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/archive-01/docking.h5bdm",
+      "sha256": "99888cbb8e0b35d783b725b86a74ee138bd7dc89b78f7f146b8b6d82350f0336",
+      "bytes": 15524207
+    },
+    "archive-01/relocated/docking.h5bdm": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/archive-01/relocated/docking.h5bdm",
+      "sha256": "99888cbb8e0b35d783b725b86a74ee138bd7dc89b78f7f146b8b6d82350f0336",
+      "bytes": 15524207
+    },
+    "pack-01.log": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/pack-01.log",
+      "sha256": "f03e84043e9bdcf979f3fa95df26431748801eb213adffb5a6576b04538a6c19",
+      "bytes": 1733
+    },
+    "pack-01-resources.json": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/pack-01-resources.json",
+      "sha256": "99bca231640baba39904f215f985b7b91848423d3a9dec0c725bbdb6c56e8db5",
+      "bytes": 146
+    },
+    "readback-01.log": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/readback-01.log",
+      "sha256": "b1295215096781d588ecfad764bb7acb51a5f0f6c87ce9ba36467988b840fd7a",
+      "bytes": 1265
+    },
+    "readback-01-resources.json": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/readback-01-resources.json",
+      "sha256": "3b6dedb90a58f2e2b67b4b8e675fd6780468d6ab0755cf4a7f92c9c976c9b412",
+      "bytes": 145
+    },
+    "replay-01/receipt.json": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/replay-01/receipt.json",
+      "sha256": "7cc86281beeee3b2ef4fd864159c67cf02157d82d5984c2e3229a164fc637bf7",
+      "bytes": 2493
+    },
+    "replay-01/result.json": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/replay-01/result.json",
+      "sha256": "b1522acd8865943d0b3501c83d8a63809f6e6064a7ab37e7988f268aefa5ff47",
+      "bytes": 8569758
+    },
+    "replay-01/audit.json": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/replay-01/audit.json",
+      "sha256": "b9eccd24e5e5de17bfa86f359169f9e68d06b5b43cf3ab6ab500b5256be806c5",
+      "bytes": 26751
+    },
+    "replay-01/redocking.json": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/replay-01/redocking.json",
+      "sha256": "8dd4c6acb0a51bda072e16d2c6310d7c78becf393866d83d94e1f3e54b6ec809",
+      "bytes": 4102784
+    },
+    "focused-final.log": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/focused-final.log",
+      "sha256": "6340e9d0d259c0020444d5e8092a7d3a44467a2b03965b85b9546efa74079529",
+      "bytes": 993
+    },
+    "focused-final-resources.json": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/focused-final-resources.json",
+      "sha256": "071bf6d23aafd794fb9b4d1590e2550cfe23ccee9a2ad3bb7b100bd0a08ef6c2",
+      "bytes": 145
+    },
+    "check_resources.py": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/check_resources.py",
+      "sha256": "e8e4b8ae922c76ecefcb52524a2f7ae68827f27e8a9417b8d810a0a81492aab7",
+      "bytes": 1137
+    }
+  },
+  "remote_ci": "skipped_local_increment",
+  "qualification": {
+    "focused_tests": {
+      "passed": 11,
+      "deselected": 48,
+      "reporter": "pytest-receptor llm"
+    },
+    "ruff": "check and format check passed",
+    "devguide_index": "current",
+    "shared_source_validator_commit": "698fbdfd4b0a53b6b7cc49815e1102cd9c117749",
+    "shared_source_resources": {
+      "runtime_paths": 79,
+      "installed_test_support_files": 709
+    }
+  }
+}
