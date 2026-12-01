@@ -306,3 +306,46 @@ torsions, seed 7, exhaustiveness 1**. The dry preflight for rows 6 and 7
 reproduced the registered receptor and cut ligand PDBQT bytes and verified
 the 12 declared cuts and the 45-atom observed correspondence. It made zero
 new engine attempts. Resume in a confirmed turn under the same registration.
+
+## First 1HSG declared-torsion pair — 2026-12-01
+
+Rows 6 and 7 used the registered 1HSG/MK1 ligand model with 12 declared
+torsion cuts, seed 7 and the receptor and box from the rigid arm. Each row
+executed once with Vina 1.2.7. Positional RMSD uses the same 45 observed
+heavy atoms, the original receptor frame and the inclusive 2 Å threshold.
+[Execution receipt and comparison](data/panel_0.4.0/execution_rows_006_007_2026-12-01.json).
+
+| Row | Exhaustiveness | Returned and evaluated | Rank-1 RMSD (Å) | Minimum RMSD (Å) | Recovered at ≤2 Å | Native search (s) |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| 6 | 1 | 6 | 10.323900351449867 | 8.37198599165362 | No | 37.23 |
+| 7 | 8 | 9 | 0.452847435677845 | 0.452847435677845 | Yes, rank 1 | 307.57 |
+
+At the same seed, the rigid arm's rank-1 RMSDs were 10.649651396485552 Å
+and 0.17134766477026245 Å, respectively. For both search spaces, the lower
+effort yielded an evaluated nonrecovery and the higher effort yielded a
+rank-1 recovery. The first recovered pose was closer to the reference in
+the rigid arm for this seed. Molecular plausibility and the other two
+declared-torsion seeds remain unassessed in this increment.
+
+Both saved-input audits returned `consistent`. Independent reads of the
+relocated H5BDMs reproduced the original result and evaluation bytes and
+verified 15 pose-to-frame bindings. The combined carriers omitted the
+separate charge and atom-type assignment reports during concatenation.
+The frozen prepared inputs retain both reports. All 18 canonical results,
+evaluations and relocated archive files from the six earlier rows matched
+their recorded SHA-256 digests. The receipt identifies the local archive
+paths and digests. Shared custody remains part of the panel closeout.
+
+The confirmed Ixtlilton window ran from 16:24:37 to 16:49:37 UTC−06:00.
+BindingMT waited for the active job to finish before launching row 6.
+The two bounded row workflows took 53.88 s and 323.95 s with one logical
+CPU and one native worker. Peak unit memory was under 930 MiB, with zero
+swap and no memory-limit events in either search. All four owned units
+were collected before the turn release at 16:33:21 UTC−06:00.
+
+The ledger now has **8 of 24** rows completed and evaluated, with 24
+returned poses. Resume with **row 8, 1HSG/MK1 with declared torsions,
+seed 42, exhaustiveness 1**, followed by row 9 at exhaustiveness 8 in a
+confirmed turn. Ruff lint and format, the developer-guide indexes, the two
+reporting tests and the local validation of 79 runtime paths and 709
+installed-test files passed. Remote CI is skipped for this source checkpoint.
