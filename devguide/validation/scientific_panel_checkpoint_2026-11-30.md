@@ -393,3 +393,56 @@ in a confirmed turn. Those rows complete the 1HSG case. Ruff lint and
 format, the developer-guide indexes, the two reporting tests and local
 validation of 79 runtime paths and 709 installed-test files passed.
 Remote CI is skipped for this source checkpoint.
+
+## Completed 1HSG case — 2026-12-01
+
+Rows 10 and 11 completed the declared-torsion arm for 1HSG/MK1 with seed
+2026. The dry check reproduced both registered PDBQT files and verified
+the 12 declared torsion cuts and the 45 observed heavy atoms. Each row
+ran once with Vina 1.2.7. The evaluation uses positional RMSD in the
+original receptor frame and the registered inclusive 2 Å threshold.
+[Execution receipt and 1HSG summary](data/panel_0.4.0/execution_rows_010_011_2026-12-01.json).
+
+| Row | Exhaustiveness | Returned and evaluated | Rank-1 RMSD (Å) | Recovered at ≤2 Å | Native search (s) |
+| --- | ---: | ---: | ---: | --- | ---: |
+| 10 | 1 | 4 | 4.755310995788463 | No | 42.85 |
+| 11 | 8 | 9 | 0.4203702336433126 | Yes, rank 1 | 335.09 |
+
+For seed 2026, the corresponding rigid first poses were
+0.20071881935793787 Å and 0.2065303313747828 Å. All six matched pairs between
+arms are evaluable. The three registered seeds give the following
+first-pose recovery counts. The top-five and any-returned counts coincide
+with the first-pose counts in each group.
+
+| 1HSG/MK1 arm | Exhaustiveness 1 | Exhaustiveness 8 |
+| --- | ---: | ---: |
+| Rigid | 1/3 | 3/3 |
+| Declared torsions | 1/3 | 3/3 |
+
+At exhaustiveness 1, seed 7 missed in both arms, seed 42 recovered in the
+declared-torsion arm, and seed 2026 recovered in the rigid arm. At
+exhaustiveness 8 all six rows recovered in first position. These are
+observations for the registered preparation and search spaces of 1HSG/MK1.
+Molecular plausibility and the 1STP searches remain pending.
+
+Both saved-input audits returned `consistent`. Independent reads of the
+relocated H5BDMs reproduced the original results and evaluations
+byte for byte and verified all 13 pose-to-frame bindings. The combined
+carriers omitted the separate charge and atom-type assignment reports.
+The original prepared inputs retain them. All 30 canonical results,
+evaluations and relocated archives from the ten earlier rows matched
+their recorded checksums. The receipt records local custody and digests.
+Shared custody remains part of panel closeout.
+
+The Ixtlilton turn was confirmed from 17:36:55 to 18:01:55 UTC−06:00.
+The bounded row workflows took 58.89 s and 351.06 s on one logical CPU
+with one native worker. Search unit memory peaks were under 930 MiB with
+zero swap and no memory-limit events. The four owned units had been
+collected at turn release, 17:45:59 UTC−06:00.
+
+The ledger now has **12 of 24** rows completed and evaluated, with 50
+returned poses. Resume with **row 12, 1STP/BTN rigid, seed 7,
+exhaustiveness 1**, then row 13 at exhaustiveness 8 in a confirmed turn.
+Ruff lint and format, the developer-guide indexes, the two reporting
+tests and local validation of 79 runtime paths and 709 installed-test
+files passed. Remote CI is skipped for this source checkpoint.

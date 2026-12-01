@@ -26,11 +26,11 @@ search registration. [The first search and independent relocated readback](valid
 passed execution and custody checks with a measured nonrecovery.
 [Row 1](validation/scientific_panel_checkpoint_2026-11-30.md#second-registered-search-and-relocated-readback--2026-12-01)
 recovered the reference at rank 1 and reproduced both poses through
-relocated readback. The [completed rigid arm](validation/scientific_panel_checkpoint_2026-11-30.md#completed-1hsg-rigid-arm--2026-12-01)
-and the first two declared-torsion pairs account for ten of 24 rows.
-The [seed-42 declared-torsion pair](validation/scientific_panel_checkpoint_2026-11-30.md#seed-42-1hsg-declared-torsion-pair--2026-12-01)
-recovered the reference at both registered efforts. Resume at row 10
-with seed 2026 in the next confirmed turn. The
+relocated readback. The [completed 1HSG case](validation/scientific_panel_checkpoint_2026-11-30.md#completed-1hsg-case--2026-12-01)
+accounts for twelve of 24 rows. Both arms recovered in the first pose
+for one of three seeds at exhaustiveness 1 and all three at
+exhaustiveness 8. Resume at row 12, 1STP/BTN rigid, seed 7, in the
+next confirmed turn. The
 [binding request quickstart receipt](binding_site_owner_receiving.md#public-request-quickstart)
 records the source example under both Pint policies.
 

@@ -80,11 +80,10 @@ completed, the relocated H5BDM reproduced its result and evaluation, and the
 turn was released. [Row 1](validation/scientific_panel_checkpoint_2026-11-30.md#second-registered-search-and-relocated-readback--2026-12-01)
 recovered the reference at rank 1. The relocated H5BDM reproduced both
 poses and the original evaluation. The [completed 1HSG rigid arm](validation/scientific_panel_checkpoint_2026-11-30.md#completed-1hsg-rigid-arm--2026-12-01)
-accounts for six rows. The [seed-7](validation/scientific_panel_checkpoint_2026-11-30.md#first-1hsg-declared-torsion-pair--2026-12-01)
-and [seed-42](validation/scientific_panel_checkpoint_2026-11-30.md#seed-42-1hsg-declared-torsion-pair--2026-12-01)
-declared-torsion pairs bring the panel to ten evaluated rows with archived
-poses. Resume at row 10, 1HSG with declared torsions, seed 2026,
-exhaustiveness 1, under a confirmed Ixtlilton turn. The
+accounts for six rows. The [completed 1HSG case](validation/scientific_panel_checkpoint_2026-11-30.md#completed-1hsg-case--2026-12-01)
+includes all six matched arm pairs and verified archives for all twelve
+rows. Resume at row 12, 1STP/BTN rigid, seed 7, exhaustiveness 1, under a
+confirmed Ixtlilton turn. The
 [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md)
 fixes the remaining row order. The registered runtime tree is retained at
 `.molsyssuite/bindingmt-panel-040.xVerSV/bindingmt-source-b73a8f7b/`.
