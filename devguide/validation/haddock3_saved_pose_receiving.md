@@ -70,8 +70,28 @@ The [local execution receipt](data/haddock3_saved_poses/receiving_2026-12-01.jso
 identifies the archive and measurements. The locally generated H5BDM and
 upstream tutorial archive remain in the task directory.
 
-PeptideMT can now try the paired native-model readback and receptor-based
-comparison. A subsequent executable profile requires a separately
+## Rehearsal of the PeptideMT evaluation
+
+BindingMT exercised the [PeptideMT geometry criterion](https://git.uibcdf.org/MolI/peptidemt/src/commit/b2843be9c4c4e8a860ba8b91e2b0e75e507bcd5e/devguide/mdm2_pose_provider_discussion_2026_11_11.md#8-evaluation-and-interpretation-for-a-later-structural-study)
+in a separate consumer script. It joins the public H5BDM result and bindings
+by pose ID, uses Gemmi to reopen the embedded PDBs, and checks the full
+receptor and peptide identities and coordinates. MolSysMT fits the receptor
+and measures the peptide backbone in that frame. An independent SVD fit and
+numerical check use the original PDB coordinates. The script requires full
+coverage of the 84 receptor Cα and 60 peptide N/CA/C/O atoms in this tutorial
+example. Both calculations agree within the documented 10⁻⁶ nm numerical
+tolerance. Both original poses match the carrier with zero coordinate error.
+
+The [consumer script](data/haddock3_saved_poses/verify_peptide_evaluation.py)
+takes `example.h5bdm --sha256 DIGEST` and needs BindingMT, MolSysMT, and Gemmi.
+The controls reject a crossed receptor after peptide binding has passed,
+an incorrect H5BDM digest, and a missing peptide backbone oxygen. The
+[consumer rehearsal receipt](data/haddock3_saved_poses/peptide_evaluation_2026-12-01.json)
+records both calculations and the rejection points. This is a BindingMT-run
+rehearsal of the documented consumer method. PeptideMT's owner readback
+remains pending.
+
+A subsequent executable profile requires a separately
 qualified input-chemistry contract, execution bounds, original stage and
 preparation maps, and review of the chosen provider distribution. See
 [the upstream CNS documentation](https://www.bonvinlab.org/haddock3-user-manual/install-cns.html).
