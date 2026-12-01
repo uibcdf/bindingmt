@@ -236,7 +236,42 @@ Ruff, the developer-guide indexes and the shared source resource check
 passed locally. Remote CI was skipped. The artifacts are retained under
 `.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/`.
 
-The ledger has **2 of 24** eligible rows attempted, completed and evaluated,
-with three returned poses. Resume at **row 2, 1HSG/MK1 rigid, seed 42,
-exhaustiveness 1** in the next operator-confirmed window. Reserve the
-registered 600 s per row and time for artifact verification.
+At this checkpoint the ledger had **2 of 24** completed rows and three
+returned poses. The registered successor was row 2, the first seed-42 row.
+
+## Seed 42 matched effort pair — 2026-12-01
+
+Rows 2 and 3 completed sequentially in the operator-confirmed window
+12:05:40 to 12:30:40 UTC−06:00. They used the registered 1HSG/MK1 rigid
+case and seed 42. The receptor and ligand PDBQT bytes and the 45-atom
+evaluation domain were the same as for the seed-7 pair. Each search was
+attempted once with Vina 1.2.7.
+[Execution and readback receipt](data/panel_0.4.0/execution_rows_002_003_2026-12-01.json).
+
+| Row | Exhaustiveness | Returned and evaluated | Rank-1 positional RMSD (Å) | Recovered at ≤2 Å | Native search (s) |
+| --- | ---: | ---: | ---: | --- | ---: |
+| 2 | 1 | 1 | 10.646258848377991 | No | 3.82 |
+| 3 | 8 | 2 | 0.20731377185319838 | Yes | 30.66 |
+
+The second pose in row 3 was at 11.000191244802167 Å. The two completed
+seeds each had a rank-1 recovery at exhaustiveness 8 and a miss at
+exhaustiveness 1, within this registered case and arm. The positional
+comparison uses the original receptor frame without alignment or symmetry
+correction. The receipt preserves each pose and its original Vina score.
+
+Both saved-result audits returned `consistent`. The two relocated H5BDMs
+reproduced the original results and evaluations byte for byte. The
+readbacks verified one pose binding for row 2 and two for row 3. The merged
+molecular carriers omitted the separate charge and atom-type assignment
+reports. The frozen original inputs retain them.
+
+The search workflows took 22.30 s and 48.11 s. Their unit memory peaks
+were 927.7 MiB and 928.9 MiB, with zero swap. Both archives were packed
+and replayed in separate processes. All four units were collected before
+turn release at 12:09:45 UTC−06:00. The receipt lists the local custody
+paths and SHA-256 digests. This increment carries local qualification only.
+
+The panel now has **4 of 24** eligible rows attempted, completed and
+evaluated, with six returned poses. The next row is **4, 1HSG/MK1 rigid,
+seed 2026, exhaustiveness 1**. Use the next confirmed turn and reserve the
+registered 600 s per search plus time for artifact verification.

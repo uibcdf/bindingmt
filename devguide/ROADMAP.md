@@ -497,8 +497,10 @@ the new terminal completions, template applications and exact PDBQT
 preparations. [Row 0](validation/scientific_panel_checkpoint_2026-11-30.md#first-registered-search-and-relocated-readback)
 completed with one evaluated 1HSG pose above the 2 Å cutoff and a verified
 relocated snapshot. [Row 1](validation/scientific_panel_checkpoint_2026-11-30.md#second-registered-search-and-relocated-readback--2026-12-01)
-completed the first matched effort pair with a rank-1 recovery at 0.171 Å
-and a verified two-pose archive. Resume at row 2, 1HSG rigid, seed 42,
+completed the first matched effort pair with a rank-1 recovery at 0.171 Å.
+The [seed-42 paired rows](validation/scientific_panel_checkpoint_2026-11-30.md#seed-42-matched-effort-pair--2026-12-01)
+verified both saved archives and a rank-1 recovery at 0.207 Å in row 3.
+Four of 24 rows are complete. Resume at row 4, 1HSG rigid, seed 2026,
 exhaustiveness 1, under the [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md).
 
 The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) gives [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) a four-receptor prepared
