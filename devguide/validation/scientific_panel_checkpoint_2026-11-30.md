@@ -349,3 +349,47 @@ seed 42, exhaustiveness 1**, followed by row 9 at exhaustiveness 8 in a
 confirmed turn. Ruff lint and format, the developer-guide indexes, the two
 reporting tests and the local validation of 79 runtime paths and 709
 installed-test files passed. Remote CI is skipped for this source checkpoint.
+
+## Seed 42 1HSG declared-torsion pair — 2026-12-01
+
+Rows 8 and 9 applied the same frozen 1HSG/MK1 preparation with 12 declared
+torsion cuts, now with seed 42. The dry preflight reproduced both PDBQT
+inputs and checked the 45-atom map with zero engine attempts. Each
+registered row then ran once with Vina 1.2.7. Evaluation used positional
+RMSD over those 45 observed heavy atoms in the original receptor frame.
+[Execution receipt and comparison](data/panel_0.4.0/execution_rows_008_009_2026-12-01.json).
+
+| Row | Exhaustiveness | Returned and evaluated | Rank-1 RMSD (Å) | Recovered at ≤2 Å | Native search (s) |
+| --- | ---: | ---: | ---: | --- | ---: |
+| 8 | 1 | 4 | 0.7799522350047395 | Yes, rank 1 | 44.67 |
+| 9 | 8 | 9 | 0.4140225168326529 | Yes, rank 1 | 330.88 |
+
+For seed 42, the rigid arm's rank-1 RMSDs were 10.646258848377991 Å and
+0.20731377185319838 Å at exhaustiveness 1 and 8, respectively. The
+declared-torsion arm recovered at both efforts for this seed. Across
+the first two seeds in that arm, rank-1 recovery is 1 of 2 at
+exhaustiveness 1 and 2 of 2 at exhaustiveness 8. Seed 2026 and
+molecular plausibility checks remain pending for this arm.
+
+Both saved-input audits returned `consistent`. Independent reads of the
+relocated H5BDMs reproduced the original result and evaluation bytes
+and checked all 13 pose-to-frame bindings. MolSysMT omitted the separate
+charge and atom-type assignment reports when composing the complex.
+The frozen inputs retain them. All 24 canonical results, evaluations
+and relocated archives for the eight preceding rows matched their
+recorded checksums. This receipt includes the local archive paths
+and digests. Shared custody remains part of panel closeout.
+
+The confirmed Ixtlilton window ran from 17:08:46 to 17:33:46 UTC−06:00.
+The bounded row workflows took 61.64 s and 346.77 s on one logical CPU
+with one native worker. Peak search unit memory was under 930 MiB with
+zero swap and no memory-limit events. The four owned units had been
+collected when the turn was released at 17:19:56 UTC−06:00.
+
+The ledger now has **10 of 24** rows completed and evaluated, with 37
+returned poses. Resume with **row 10, 1HSG/MK1 with declared torsions,
+seed 2026, exhaustiveness 1**, followed by row 11 at exhaustiveness 8
+in a confirmed turn. Those rows complete the 1HSG case. Ruff lint and
+format, the developer-guide indexes, the two reporting tests and local
+validation of 79 runtime paths and 709 installed-test files passed.
+Remote CI is skipped for this source checkpoint.

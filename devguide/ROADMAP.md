@@ -501,10 +501,10 @@ completed the first matched effort pair with a rank-1 recovery at 0.171 Å.
 The [completed 1HSG rigid arm](validation/scientific_panel_checkpoint_2026-11-30.md#completed-1hsg-rigid-arm--2026-12-01)
 has verified archives for six rows. Rank-1 recovery was 1 of 3 at
 exhaustiveness 1 and 3 of 3 at exhaustiveness 8. The
-[first declared-torsion pair](validation/scientific_panel_checkpoint_2026-11-30.md#first-1hsg-declared-torsion-pair--2026-12-01)
-adds two verified rows and recovers the reference at 0.453 Å in rank 1
-with exhaustiveness 8 and seed 7. Resume at row 8, 1HSG with declared
-torsions, seed 42, exhaustiveness 1, under the
+[seed-42 declared-torsion pair](validation/scientific_panel_checkpoint_2026-11-30.md#seed-42-1hsg-declared-torsion-pair--2026-12-01)
+brings the ledger to ten evaluated rows with rank-1 recoveries at
+0.780 Å and 0.414 Å. Resume at row 10, 1HSG with declared torsions,
+seed 2026, exhaustiveness 1, under the
 [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md).
 
 The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) gives [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) a four-receptor prepared
