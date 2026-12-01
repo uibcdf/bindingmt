@@ -271,7 +271,38 @@ and replayed in separate processes. All four units were collected before
 turn release at 12:09:45 UTC−06:00. The receipt lists the local custody
 paths and SHA-256 digests. This increment carries local qualification only.
 
-The panel now has **4 of 24** eligible rows attempted, completed and
-evaluated, with six returned poses. The next row is **4, 1HSG/MK1 rigid,
-seed 2026, exhaustiveness 1**. Use the next confirmed turn and reserve the
-registered 600 s per search plus time for artifact verification.
+At this checkpoint the panel had **4 of 24** completed rows and six
+returned poses. The registered successor was row 4, the first seed-2026 row.
+
+## Completed 1HSG rigid arm — 2026-12-01
+
+Rows 4 and 5 completed the rigid 1HSG/MK1 arm with the frozen inputs and
+seed 2026. The reserved window ran from 14:46:39 to 15:11:39 UTC−06:00.
+Both rows used Vina 1.2.7 and the unchanged 45-heavy-atom positional RMSD
+criterion in the original receptor frame.
+[Execution receipt and rigid-arm summary](data/panel_0.4.0/execution_rows_004_005_2026-12-01.json).
+
+| Row | Exhaustiveness | Returned and evaluated | Rank-1 positional RMSD (Å) | Recovered at ≤2 Å | Native search (s) |
+| --- | ---: | ---: | ---: | --- | ---: |
+| 4 | 1 | 1 | 0.20071881935793787 | Yes | 2.82 |
+| 5 | 8 | 2 | 0.2065303313747828 | Yes | 30.59 |
+
+The second pose in row 5 was at 10.99937094160894 Å. Across the three
+registered seeds of the rigid arm, rank-1 recovery was 1 of 3 at
+exhaustiveness 1 and 3 of 3 at exhaustiveness 8. Seed 2026 recovered at
+both settings. These are results for this case, chemical model and arm.
+
+Both archived results passed the saved-input audit. Independent readback
+from each relocated H5BDM reproduced the original result and evaluation
+bytes and checked all three pose bindings. The combined carriers omitted
+the separate charge and atom-type assignment reports during merge. The
+original prepared inputs retain those reports.
+
+The row workflows took 18.79 s and 46.34 s. The four search and archive
+units were collected before the turn release at 14:49:16 UTC−06:00. The
+ledger has **6 of 24** eligible rows completed and evaluated, with nine
+returned poses. The next eligible row is **6, 1HSG/MK1 with declared
+torsions, seed 7, exhaustiveness 1**. The dry preflight for rows 6 and 7
+reproduced the registered receptor and cut ligand PDBQT bytes and verified
+the 12 declared cuts and the 45-atom observed correspondence. It made zero
+new engine attempts. Resume in a confirmed turn under the same registration.

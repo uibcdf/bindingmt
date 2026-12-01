@@ -498,10 +498,11 @@ preparations. [Row 0](validation/scientific_panel_checkpoint_2026-11-30.md#first
 completed with one evaluated 1HSG pose above the 2 Å cutoff and a verified
 relocated snapshot. [Row 1](validation/scientific_panel_checkpoint_2026-11-30.md#second-registered-search-and-relocated-readback--2026-12-01)
 completed the first matched effort pair with a rank-1 recovery at 0.171 Å.
-The [seed-42 paired rows](validation/scientific_panel_checkpoint_2026-11-30.md#seed-42-matched-effort-pair--2026-12-01)
-verified both saved archives and a rank-1 recovery at 0.207 Å in row 3.
-Four of 24 rows are complete. Resume at row 4, 1HSG rigid, seed 2026,
-exhaustiveness 1, under the [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md).
+The [completed 1HSG rigid arm](validation/scientific_panel_checkpoint_2026-11-30.md#completed-1hsg-rigid-arm--2026-12-01)
+has verified archives for six rows. Rank-1 recovery was 1 of 3 at
+exhaustiveness 1 and 3 of 3 at exhaustiveness 8. Resume at row 6,
+1HSG with declared torsions, seed 7, exhaustiveness 1, under the
+[0.4.0 plan](validation/scientific_panel_plan_0.4.0.md).
 
 The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) gives [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) a four-receptor prepared
 handoff with verified occurrences, a common placement transform and an
