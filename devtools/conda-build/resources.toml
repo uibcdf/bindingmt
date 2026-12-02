@@ -485,6 +485,11 @@ target = "devguide/validation/data/free_energy_openmm_2026-12-01/receipt.json"
 sha256 = "1233e7f5078439f5b75f9f156caf0ed8ebe7176d7b5327a00745da284eadf84f"
 
 [[installed_tests.support.files]]
+source = "devguide/validation/data/free_energy_reported_2026-12-02/endpoint.json"
+target = "devguide/validation/data/free_energy_reported_2026-12-02/endpoint.json"
+sha256 = "080c465e1c94c4800829a95bac860b2de4af2fc5f219293f5540c3d50e52d66e"
+
+[[installed_tests.support.files]]
 source = "devguide/validation/data/free_energy_reported_2026-12-02/inputs/carrier.h5msm"
 target = "devguide/validation/data/free_energy_reported_2026-12-02/inputs/carrier.h5msm"
 sha256 = "d502fd2c5d14cf3488d94522c338bb47e4bcfd4b5a718cb4f78a016dd3e550de"

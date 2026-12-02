@@ -51,8 +51,23 @@ the digest of the H5MSM bytes written by that installation.
 
 The checks ran serially on Linux with Python 3.14.10, one logical CPU,
 one native worker and a monitored 13 GiB host reserve. The selected
-MM/GBSA, argument-contract and reporting tests passed 66 cases in
-3.33 s with the pinned [MolSysMT source](https://git.uibcdf.org/MolI/molsysmt/src/commit/b8208fe8dafcef58795870b156d80de8072ebd1b).
-Peak RSS was 251,372 KiB. The real protein–ligand comparison still needs a MolSysMT
+MM/GBSA, argument-contract and reporting tests passed 67 cases in
+3.22 s with the pinned [MolSysMT source](https://git.uibcdf.org/MolI/molsysmt/src/commit/b8208fe8dafcef58795870b156d80de8072ebd1b).
+Peak RSS was 251,320 KiB. The real protein–ligand comparison still needs a MolSysMT
 AMBER model report, a matched triplet and independently registered
 per-system energies. [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).
+
+## Independent installation
+
+Source commit `f0ce7e8a4d7111a37d455f99c29e159f80cc804b` produced the
+[archived endpoint](endpoint.json). A separate Python 3.14 environment
+read it from the local wheel built at the same commit. The receiver ran
+outside the checkout, verified the four relocated files and recovered
+the same role axes and mean. The original wheel SHA-256 is
+`33312b6a47a114f3aa969a1aac94a42680bf4d89e6cdb84886616eebf3b23f67`.
+The saved JSON file SHA-256 is
+`080c465e1c94c4800829a95bac860b2de4af2fc5f219293f5540c3d50e52d66e`.
+Creating a new result assigns a new record ID. Reading the archived file
+preserves its original ID, producer and content digest. The 31 MM/GBSA
+regressions passed against the installed module in 2.87 s, including
+readback of this original record. Peak RSS was 250,892 KiB.

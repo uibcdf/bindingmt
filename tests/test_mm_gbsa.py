@@ -350,6 +350,20 @@ def test_reader_preserves_original_roundoff_and_digest(arguments):
     assert MMGBSAResult.from_dict(record, experimental=True).to_dict() == record
 
 
+def test_read_first_archived_endpoint():
+    path = INPUTS.parent / 'endpoint.json'
+    report = MMGBSAResult.read(path, experimental=True).to_dict()
+    assert (
+        report['content_sha256']
+        == 'b8f783940040851840894817e954d130582e7c93d6487d2b1184f015f6998200'
+    )
+    assert report['producer'] == {'name': 'BindingMT', 'version': '0.4.0+3.gf0ce7e8a'}
+    assert report['structure_indices'] == [2, 1, 0]
+    assert report['summary']['mean']['total'] == pytest.approx(
+        -0.3794156893894088, abs=1e-14
+    )
+
+
 def test_detached_read_without_engine(arguments, tmp_path):
     result = MMGBSAResult.from_components(**arguments)
     path = tmp_path / 'endpoint.json'

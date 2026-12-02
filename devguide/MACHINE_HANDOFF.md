@@ -23,9 +23,10 @@ uses the native OpenMM 8.6.1 controls for its first MM/GBSA operation.
 The [runnable endpoint control](../examples/mm_gbsa_components.py) verifies
 the manifest and role maps, computes the three-state differences and
 reopens the saved result. The [receiving record](validation/data/free_energy_reported_2026-12-02/README.md)
-covers live MolSysMT queries and cold JSON readback. Receive MolSysMT's
-report on AMBER atom maps and parameters
-and the 3PTB or lysozyme–p-xylene reference before the first molecular run.
+covers live MolSysMT queries and readback on an independently installed wheel.
+Resume on `dev/mmgbsa-endpoint` with the [archived endpoint](validation/data/free_energy_reported_2026-12-02/endpoint.json).
+Receive MolSysMT's AMBER atom maps and parameter report and the 3PTB
+or lysozyme–p-xylene reference before the first molecular run.
 [AMBER model request](https://git.uibcdf.org/MolI/molsysmt/issues/711) ·
 [Selection defect](https://git.uibcdf.org/MolI/molsysmt/issues/710) ·
 [Provider controls](validation/data/free_energy_openmm_2026-12-01/README.md#molsysmt-provider-operations-on-2026-12-02).
