@@ -1,5 +1,33 @@
 # New-machine development handoff
 
+## 0.4.0 closeout and 0.5.0 planning
+
+The [0.4.0 source record](releases/0.4.0.md) describes the shared 24-row
+redocking panel, its independent saved-result replays and the bounded
+molecular review. Exact-source admission and the private tag follow the
+Ixtlilton suite on the prepared 0.4.0 candidate under
+[BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7).
+
+The [0.5.0 work plan](releases/0.5.0_plan.md) pairs the live 3PTB E4
+review with a comparative docking study on the verified 181L ensemble.
+Recover the original 3PTB binding and coverage controls and register
+the browser walkthrough under
+[BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76).
+For 181L, reopen the verified export, check the common domain on its
+four carriers and rehearse the archive route before the first timed
+docking slice. The 7U2Z control, PeptideMT receiving of HADDOCK3 and the
+multi-mode ranking comparison each have their own acceptance evidence.
+
+The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
+uses the native OpenMM 8.6.1 controls for its first MM/GBSA operation.
+Start with manifest admission, role assignment, three-state arithmetic and
+offline result readback. The ordered H5MSM and live energy queries already
+work through MolSysMT. Receive its report on AMBER atom maps and parameters
+and the 3PTB or lysozyme–p-xylene reference before the first molecular run.
+[AMBER model request](https://git.uibcdf.org/MolI/molsysmt/issues/711) ·
+[Selection defect](https://git.uibcdf.org/MolI/molsysmt/issues/710) ·
+[Provider controls](validation/data/free_energy_openmm_2026-12-01/README.md#molsysmt-provider-operations-on-2026-12-02).
+
 ## Current checkpoint — 2026-11-29
 
 Resume on `main` in `MolI_dev@3.14` with private Forgejo as `origin`.

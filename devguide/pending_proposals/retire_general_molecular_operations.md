@@ -14,6 +14,19 @@ supersedes: []
 
 # General molecular operations belong to their provider
 
+## Binding free-energy input and evaluation on 2026-12-02
+
+The [MM/GBSA plan](../binding_free_energy_implementation_plan.md) uses
+MolSysMT for molecular queries, atom maps, parameterized models and
+per-force energies. The ordered H5MSM query and two live Context updates
+were exercised through its public API. The planned first AMBER example
+requires provider-verified parameter inheritance and OBC2/ACE import.
+BindingMT owns the role assignment, endpoint arithmetic and result record.
+[Provider evidence](../validation/data/free_energy_openmm_2026-12-01/README.md#molsysmt-provider-operations-on-2026-12-02) ·
+[Consumer tracking](https://git.uibcdf.org/MolI/bindingmt/issues/67) ·
+[Selected-reader defect](https://git.uibcdf.org/MolI/molsysmt/issues/710) ·
+[Mapped AMBER proposal](https://git.uibcdf.org/MolI/molsysmt/issues/711).
+
 ## Terminal maps/history received in development — 2026-11-11
 
 **Work paused at the maintainer's request after this checkpoint.** Resume the

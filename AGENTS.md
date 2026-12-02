@@ -32,6 +32,12 @@ requires.
 the preserved BindingMT seed. Treat
 those documents as the living design authority.
 
+Use MolSysMT's public operations for molecular-system management, queries and
+manipulation, including chemical states, atom correspondence, coordinates and
+parameterized models. When a binding workflow needs a missing molecular
+operation, reproduce the need, open or update its MolSysMT issue and link it
+from the BindingMT plan. BindingMT owns the binding question, protocol and result.
+
 `GH_RUN_RECEPTOR_GUIDE.md` is the synchronized copy of the guide governing
 GitHub Actions inspection. Propose changes at its canonical source repository.
 

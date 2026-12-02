@@ -1,0 +1,143 @@
+{
+  "schema": "bindingmt.openmm_endpoint_feasibility@1",
+  "date": "2026-12-01",
+  "molsysmt_input_source": "4326f837d9d8d6cbd3643fc4a4e4b933e571b8d3",
+  "pyunitwizard": "0.29.5+5.g4b68ca4",
+  "cpu_affinity": [
+    6
+  ],
+  "process_nice": 10,
+  "maximum_worker_threads": 1,
+  "observed_available_ram_kib": [
+    51206208,
+    51067096,
+    51026896
+  ],
+  "synthetic": {
+    "python": "3.14.10",
+    "openmm": "8.6.1",
+    "platform": "Reference",
+    "fixture": "two unbonded synthetic particles, no integration",
+    "systems_sha256": {
+      "complex": "0589d4534e3da72517c48eefa49a97e330c49299e73fd007eecaf57396c1479f",
+      "receptor": "3eb267f8b550401fe5cc07de016e9e6776caff05ce8aaebcc28d314f96d5a55d",
+      "ligand": "f439a769fee702aee7c8aa2b1a1c9c7b8b0f618d7d67150ec74e380f4c0781c1"
+    },
+    "analytical_isolated_gbsa_kj_per_mol": {
+      "receptor": -40.315068774507274,
+      "ligand": -37.26059647778025
+    },
+    "frames": [
+      {
+        "separation_nm": 0.4,
+        "system_energies_kj_per_mol": {
+          "complex": {
+            "mm": -31.55308229718779,
+            "gbsa": -46.87579356017756,
+            "total": -78.42887585736536
+          },
+          "receptor": {
+            "mm": 0.0,
+            "gbsa": -40.31506877450727,
+            "total": -40.31506877450727
+          },
+          "ligand": {
+            "mm": 0.0,
+            "gbsa": -37.26059647778024,
+            "total": -37.26059647778024
+          }
+        },
+        "delta_kj_per_mol": {
+          "mm": -31.55308229718779,
+          "gbsa": 30.699871692109944,
+          "total": -0.8532106050778481
+        },
+        "analytical_mm_kj_per_mol": -31.553082297187785,
+        "absolute_mm_error_kj_per_mol": 3.552713678800501e-15
+      },
+      {
+        "separation_nm": 0.6,
+        "system_energies_kj_per_mol": {
+          "complex": {
+            "mm": -20.8710803654073,
+            "gbsa": -56.98165691856826,
+            "total": -77.85273728397556
+          },
+          "receptor": {
+            "mm": 0.0,
+            "gbsa": -40.31506877450727,
+            "total": -40.31506877450727
+          },
+          "ligand": {
+            "mm": 0.0,
+            "gbsa": -37.26059647778024,
+            "total": -37.26059647778024
+          }
+        },
+        "delta_kj_per_mol": {
+          "mm": -20.8710803654073,
+          "gbsa": 20.594008333719245,
+          "total": -0.27707203168804995
+        },
+        "analytical_mm_kj_per_mol": -20.8710803654073,
+        "absolute_mm_error_kj_per_mol": 0.0
+      },
+      {
+        "separation_nm": 20.0,
+        "system_energies_kj_per_mol": {
+          "complex": {
+            "mm": -0.6252095594225001,
+            "gbsa": -76.95842012426733,
+            "total": -77.58362968368984
+          },
+          "receptor": {
+            "mm": 0.0,
+            "gbsa": -40.31506877450727,
+            "total": -40.31506877450727
+          },
+          "ligand": {
+            "mm": 0.0,
+            "gbsa": -37.26059647778024,
+            "total": -37.26059647778024
+          }
+        },
+        "delta_kj_per_mol": {
+          "mm": -0.6252095594225001,
+          "gbsa": 0.6172451280201727,
+          "total": -0.007964431402328387
+        },
+        "analytical_mm_kj_per_mol": -0.6252095594225001,
+        "absolute_mm_error_kj_per_mol": 0.0
+      }
+    ],
+    "producer_sha256": "51d016e7d2e9d66006b0d207facca0c3501d33f1d2fc1286e7039e65c2e31dcc",
+    "elapsed_seconds": 0.7,
+    "peak_rss_kib": 127528
+  },
+  "amber": {
+    "control": "stripped pentalanine, one solute, no integration",
+    "openmm": "8.6.1",
+    "parmed": "4.3.1",
+    "platform": "Reference",
+    "particles": 62,
+    "radii": "mbondi2, explicitly assigned with ParmEd",
+    "forces": [
+      "HarmonicBondForce",
+      "HarmonicAngleForce",
+      "PeriodicTorsionForce",
+      "CustomNonbondedForce",
+      "NonbondedForce",
+      "GBSAOBCForce"
+    ],
+    "nonbonded_exceptions": 310,
+    "total_kj_per_mol": -79.14171416789267,
+    "sha256": {
+      "pentalanine.prmtop": "48f7b419740653785c397ebdeedcd83cebba15985a7a93f1345ef9fa85d2ccbc",
+      "pentalanine.inpcrd": "12c17ae311be78d93407267c04cc892929c19f96694b20d2a8eb3bcf1171948c",
+      "dry.prmtop": "d931c70b9a12005c6f9c6489157739d5f1bd897dd9ca7a08cbb4b19e9759f52c"
+    },
+    "producer_sha256": "1d286e5a71a19ef0604651e462a012c75ccd233b9c482a9844a522486d55eb67",
+    "elapsed_seconds": 0.79,
+    "peak_rss_kib": 186376
+  }
+}

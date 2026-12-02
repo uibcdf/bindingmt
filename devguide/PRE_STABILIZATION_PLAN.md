@@ -1,5 +1,20 @@
 # Core and Extended delivery before stabilization
 
+The [0.5.0 work plan](releases/0.5.0_plan.md) sets the evidence and order
+for the complete functional objective and the comparative 181L docking
+study. The live E4 review and the saved ensemble admission start the work.
+The accepted E1, E2, E3 and E5 cases supply the rest of the Extended
+walkthrough and the independent receiving controls.
+
+The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
+defines an experimental 0.5.0 extension with its own evidence. Its first
+milestone is a received OpenMM MM/GBSA operation and a reproducible
+protein–ligand endpoint example. Implement the role manifest, arithmetic
+and result using existing MolSysMT position and energy queries. Receive
+the provider's fixed-state AMBER triplet and compare with independent
+per-system references and the analytical receptor–ligand mechanical
+difference. [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).
+
 The [0.2.0 source milestone](releases/0.2.0_candidate.md) marks the agreed
 initial receiving for BindingSite and BindingInterface at `7f870bf` in
 private Forgejo. Deferred validation and the Core-plus-Extended objective

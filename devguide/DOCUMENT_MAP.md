@@ -1,7 +1,7 @@
 # Document Map
 
-Begin with the [current handoff](MACHINE_HANDOFF.md#current-checkpoint--2026-11-28)
-for delivered work, local evidence and the next H5BDM case.
+Begin with the [current handoff](MACHINE_HANDOFF.md#040-closeout-and-050-planning)
+for delivered work, local evidence and the next workflow to qualify.
 
 The [GitHub recovery continuations](checkpoints/2026-11-23_github_recovery_followups.md)
 link the extended private archive and current owner issues. The
@@ -129,6 +129,7 @@ making a bounded contribution.
 | [RELEASE_MILESTONES.md](RELEASE_MILESTONES.md) | How do evidence-based 0.x increments, functional delivery, stabilization and eventual 1.0.0 differ from an actual release? |
 | [releases/0.2.0_candidate.md](releases/0.2.0_candidate.md) | What must close in both plans before selecting the `0.2.0` candidate, and which native baseline passed? |
 | [releases/0.4.0.md](releases/0.4.0.md) | What does the private 0.4.0 source milestone cover, and where are the shared panel and exact-source evidence? |
+| [releases/0.5.0_plan.md](releases/0.5.0_plan.md) | How do we deliver a portable comparative receptor-ensemble docking study and qualify the complete Core-plus-Extended workflows? |
 | [releases/0.1.0.md](releases/0.1.0.md) | What is the fixed private source candidate, its received evidence and its still-unpublished disposition? |
 | [archive/qualify_same_state_rescoring.md](archive/qualify_same_state_rescoring.md) | Which bounded E1/#78 profile is accepted, with which original evidence, failures and remaining broader limits? |
 | [archive/qualify_small_ligand_collection.md](archive/qualify_small_ligand_collection.md) | Which bounded E2/#81 collection, adverse control and empirical study order are accepted, and which broader scientific/public/full-plan gates remain? |
@@ -209,6 +210,8 @@ Provider-owned root guides are read-only copies, not local policy forks.
 | [MOLSYSSUITE_CONTRACT.md](MOLSYSSUITE_CONTRACT.md) | What does BindingMT inherit and what must be delegated to MolSysMT or another provider? |
 | [GLOSSARY.md](GLOSSARY.md) | What do the central terms mean? |
 | [SCIENTIFIC_MODEL.md](SCIENTIFIC_MODEL.md) | What scientific concepts must BindingMT represent? |
+| [binding_free_energy_design.md](binding_free_energy_design.md) | How should BindingMT introduce MM/GBSA with OpenMM and prepare for PBSA, standard-state calculations and model inference? |
+| [binding_free_energy_implementation_plan.md](binding_free_energy_implementation_plan.md) | What will the first MM/GBSA operation accept and return, how will it be qualified, and how will the section grow? |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Where is the current code, and which architecture diagrams remain conceptual? |
 | [ENGINES.md](ENGINES.md) | How do Vina and future backends/providers fit? |
 | [MVP.md](MVP.md) | What workflows define the Core and Extended MVPs? |

@@ -59,6 +59,15 @@ Candidates worth keeping architecturally possible include:
 
 No future backend is committed by this document.
 
+## OpenMM for endpoint energy evaluation
+
+The [binding free-energy study](binding_free_energy_design.md) proposes a
+MolSysMT-backed MM/GBSA endpoint with prepared AMBER inputs. MolSysMT
+owns model preparation, coordinate queries, optional OpenMM activation
+and per-force energy queries. BindingMT requests the physical profile
+and combines the returned terms. Direct OpenMM probes provide independent
+Reference-platform evidence. [AMBER provider request](https://git.uibcdf.org/MolI/molsysmt/issues/711).
+
 ## Rust question
 
 Do not rewrite Vina in Rust for the MVP.

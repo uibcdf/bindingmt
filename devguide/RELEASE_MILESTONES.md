@@ -124,6 +124,15 @@ readbacks and molecular review limits for the private source milestone.
 OpenPLBind, broader Extended MVP qualification and public Conda delivery
 have their own plans.
 
+## 0.5.0 development plan
+
+The [0.5.0 plan](releases/0.5.0_plan.md) adds a portable comparison of
+single-receptor and ensemble docking on the verified 181L site. It couples
+that workflow to the live E4 review, independent receiving and exact-candidate
+qualification of Core plus Extended. Public installation and support retain
+their completion requirements in the release ladder. Conda publication
+remains deferred under [BindingMT #66](https://git.uibcdf.org/MolI/bindingmt/issues/66).
+
 ## Why consolidate intermediate versions
 
 BindingMT has meaningful software, workflow and scientific checkpoints worth

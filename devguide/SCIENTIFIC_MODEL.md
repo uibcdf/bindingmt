@@ -19,6 +19,10 @@ class names remain appropriate for docking.
   question, molecular states, thermodynamic/standard-state conventions, conditions
   and physical/statistical protocol. Estimates retain physical units, method and
   available uncertainty/convergence evidence.
+- **Endpoint binding estimate** receives mapped bound configurations and the
+  declared energy model for the complex and separate participants. It returns
+  the paired energy differences, model terms and sampling scope.
+  [First MM/GBSA design](binding_free_energy_design.md).
 - **Binding free-energy prediction** receives a defined endpoint and model
   applicability profile. Predicted quantities/evidence remain distinct from
   calculated values and measured affinity; unrelated assay/model output is never

@@ -1,0 +1,258 @@
+# Binding Free Energies implementation plan
+
+Introduce `bindingmt.free_energy` with an experimental MM/GBSA
+operation. The first delivery is an executable protein–small-molecule
+example with a matched AMBER parameter triplet, checked atom maps,
+per-frame mechanical and solvation energies, and a result another
+installation can reopen and reproduce. Keep this work in the
+[0.5.0 plan](releases/0.5.0_plan.md#5-introduce-binding-free-energy-methods)
+with its own acceptance evidence.
+
+The [design study](binding_free_energy_design.md) records the scientific
+distinctions and the executed OpenMM 8.6.1 probes. These measured
+three-system arithmetic on two synthetic particles and loaded a dry
+62-atom AMBER solute. The next milestone is one complete real binding
+calculation. Its output is the single-trajectory endpoint estimate
+`ΔE_MM + ΔG_GBSA` for the supplied bound snapshots. Record solute
+entropy and the standard-state correction as omitted in this profile.
+[Probe receipt](validation/data/free_energy_openmm_2026-12-01/receipt.json).
+
+BindingMT chooses the binding states, endpoint model and sampling, combines
+energies and saves the result. MolSysMT manages the molecular inputs,
+maps, parameterized models, coordinates and queries to the OpenMM engine.
+The parameterized AMBER input is the outstanding provider capability.
+[BindingMT ownership record](https://git.uibcdf.org/MolI/bindingmt/issues/67) ·
+[MolSysMT AMBER proposal](https://git.uibcdf.org/MolI/molsysmt/issues/711).
+
+## 1. Register the first molecular example
+
+Start with one dry, noncovalent protein–ligand complex in a verified
+chemical state and Cartesian frame. Use the mapped 3PTB system if its
+all-atom AMBER parameterization and independent numerical reference
+meet the contract below. Its [current walkthrough](../examples/docking_3ptb/README.md)
+supplies a named benzamidinium state and prepared geometry for docking.
+The parameter triplet and reference energies are separate inputs to
+prepare or receive.
+
+Register the following package before the real energy comparison.
+
+| Input | Required evidence |
+| --- | --- |
+| Bound coordinates | One H5MSM 1.0 carrier, the ordered structure selection and a trusted chemistry record. Use one frame for the first reference comparison and an ordered set of frames to exercise the same-state evaluation loop. |
+| MM and GB parameters | Three dry AMBER `.prmtop` files derived from one force-field preparation. Record the receptor and ligand force fields, charge assignment, explicit hydrogen inventory, GB radii and scales, and tool versions. The initial radius policy is `mbondi2` on the admitted composition. |
+| Atom axes | The preparation manifest binds the four expected input SHA-256 values (H5MSM and three topologies), stable atom identities, the fixed state and all three ordered maps. Verify the supplied files against this record before evaluating them. |
+| Numerical reference | Freeze the expected MM and GBSA component values, the numerical recipe, units and tolerances before receiving the BindingMT output. An independent OpenMM script on the same files checks the energies returned through MolSysMT. Use another implementation to cross-check the terms with matching numerical conventions. |
+
+Receive the supplied triplet with a MolSysMT report of its maps and
+inherited parameters. Deriving partners from one parameterized complex
+is a later MolSysMT operation. Keep the preparation recipe and independent
+reference with the fixture. The 3PTB preparation excludes
+crystallographic calcium and waters. Preserve that choice and register
+the all-atom force-field charges for trypsin and benzamidinium. Trace
+the selected frame back to its prepared or docked source.
+[3PTB preparation](validation/installed_3ptb_preparation.md) ·
+[Executed AMBER import probe](validation/data/free_energy_openmm_2026-12-01/README.md#amber-input-check).
+
+If the 3PTB triplet is unavailable at intake, start the molecular example
+from the OpenMMTools T4 lysozyme L99A–p-xylene fixture. Its authors identify
+`complex.prmtop` and `complex.crd` under `data/T4-lysozyme-L99A-implicit/`
+and describe ff96 for the protein and GAFF/AM1-BCC for the ligand.
+Pin the source revision and files. Request the matched partners,
+qualified `mbondi2` radii, all-atom H5MSM and maps through MolSysMT.
+Evaluate with the BindingMT OBC2/ACE settings. The upstream constructor
+defaults to OBC1 and constrains covalent
+bonds involving hydrogen. Its BindingMT triplet and component reference
+still need qualification.
+[OpenMMTools fixture source](https://openmmtools.readthedocs.io/en/stable/_modules/openmmtools/testsystems.html#LysozymeImplicit).
+
+## 2. Implement the first operation
+
+Keep the ordered maps in one preparation manifest. Callers supply the
+current paths by role, which lets a second installation relocate the files.
+The example evaluates one frame and reopens its saved result.
+
+```python
+import json
+from pathlib import Path
+
+from bindingmt.free_energy import MMGBSAResult, estimate_mm_gbsa
+
+result = estimate_mm_gbsa(
+    Path("complex.h5msm"),
+    topologies={
+        "complex": Path("complex.prmtop"),
+        "receptor": Path("receptor.prmtop"),
+        "ligand": Path("ligand.prmtop"),
+    },
+    structure_indices=[0],
+    preparation=json.loads(Path("preparation.json").read_text(encoding="utf-8")),
+    experimental=True,
+)
+result.save("endpoint.json")
+reopened = MMGBSAResult.read("endpoint.json", experimental=True)
+```
+
+The proposed `bindingmt.mm_gbsa_preparation` 0.1 record binds the inputs
+by role and SHA-256. It references MolSysMT's chemical-state, preparation
+and model reports. Retain the provider's `molsysmt.atom_map@1` records for
+carrier to complex, complex to receptor and complex to ligand. In each
+map, `output_to_source_atom_indices[i]` identifies the source atom of
+output particle `i`. Preserve the origin of added H and the provider's
+charge, radius and force-field evidence. Every particle on the final
+prepared axis must have coordinates in the fixed-state H5MSM.
+
+### Admit the geometry and parameters
+
+1. Read the carrier with `msm.h5msm.read` and query
+   `structure_chemical_state_index=True` with `msm.get`. BindingMT selects
+   a nonempty, ordered set of unique structures in one declared state.
+   Ask MolSysMT for chemical-state evidence and any required image
+   reconstruction. The estimate requires both partners in the same Cartesian
+   image, with finite coordinates and a complete explicit H inventory.
+2. Compose the supplied maps through `msm.element.atom.compose_atom_maps`.
+   Check that the two named partners give a disjoint, complete partition
+   of the complex. For each role pass its output-to-carrier atom indices
+   directly to `msm.get(carrier, element="atom", selection=indices,
+   structure_indices=[i], coordinates=True)`. This explicit, unmasked
+   numeric query preserves the requested order. Whole-axis permutation, if
+   preparation needs it, belongs to `msm.permute_atoms(..., return_report=True)`.
+   [Provider receiving evidence](validation/data/free_energy_openmm_2026-12-01/README.md#molsysmt-provider-operations-on-2026-12-02).
+3. Ask MolSysMT to receive each complete AMBER model with `NoCutoff`,
+   OBC2/ACE, dielectric constants 1.0 and 78.5, zero ionic screening,
+   unconstrained bonds, `rigidWater=False` and `removeCMMotion=False`.
+   Verify the returned model settings and evidence against the endpoint
+   request before evaluation. The existing MolSysMT native-plus-XML builder
+   returns a parameterized model and maps for its own input recipe. Its
+   compact model inspection does not certify AMBER parameter inheritance.
+   The public selected AMBER reader currently returns the full input in
+   the reproduced water control. The first planned profile receives three
+   complete files. [Mapped XML models](https://git.uibcdf.org/MolI/molsysmt/issues/671) ·
+   [Selected-reader defect](https://git.uibcdf.org/MolI/molsysmt/issues/710) ·
+   [Requested AMBER route](https://git.uibcdf.org/MolI/molsysmt/issues/711).
+4. Consume MolSysMT's mapped parameter checks for partial and net charges,
+   GB radii and screening, bonds, angles, torsions, ordinary 12–6 pairs,
+   exclusions and 1–4 exceptions. Require the resolved ACE coefficient of
+   2.25936 kJ mol⁻¹ nm⁻² and matching MM and GBSA charges. Check the
+   admissible profile reported by the provider, including any tabulated
+   12–6 terms. A failed inheritance check, cross-partner bonded term or
+   exception, virtual site or unsupported potential precludes this estimate.
+   The analytical and modified-parameter fixtures verify this contract.
+   [Checked AMBER representation](validation/data/free_energy_openmm_2026-12-01/README.md#force-inspection-on-2026-12-02).
+
+### Evaluate and record
+
+1. Reuse one MolSysMT-created OpenMM Context per admitted model. On the
+   initial Reference platform, use `msm.convert(model, to_form="openmm.Context",
+   platform="Reference")`, then `msm.set(context, element="atom",
+   coordinates=xyz)` for each structure. Query totals and individual terms
+   with `msm.molecular_mechanics.get_potential_energy`. Its
+   `decomposition=True` route on a live Context requires a distinct group for
+   each force. Receive the prepared model and its force identities with this
+   grouping established by MolSysMT before Context creation. BindingMT
+   collects each identified contribution once under MM or GBSA and checks
+   their sum against the total. Each model recomputes its own Born radii.
+   The alternative grouped query remains under MolSysMT #692. MolSysMT owns
+   optional OpenMM activation and availability diagnostics. Check detached
+   result reading in a cold process with the engine unavailable.
+   [Per-force evaluation](https://git.uibcdf.org/MolI/molsysmt/issues/629) ·
+   [Grouped-energy proposal](https://git.uibcdf.org/MolI/molsysmt/issues/692).
+2. Convert through PyUnitWizard. Compute `C − R − L` per frame for
+   both terms and the total before rounding. Report the arithmetic
+   mean of the paired differences with equal weight per supplied frame.
+   Store the sample standard deviation of each paired difference for two
+   or more frames (`ddof=1`), and `null` for one frame. Statistical
+   uncertainty of the mean is unassessed in this profile.
+   Preserve whether the inputs are trajectory frames, selected poses
+   or another documented population.
+3. Return a detached `MMGBSAResult` with `format="bindingmt.mm_gbsa_result"`
+   and `format_version="0.1"`. Use the existing exclusive save, digest
+   and strict JSON read conventions. Include the endpoint definition,
+   preparation manifest digest, input roles and digests,
+   atom maps, chemical-state and frame IDs, preparation, evaluator,
+   resolved settings, all three systems' term energies and the
+   per-frame differences and summary, with an explicit `kJ/mol` unit on
+   each energy block. Bind a pose ID and its artifact digest when the
+   caller supplies an auditable source pose. Save the result after complete
+   validation and verify its readback in a fresh process. On read, verify
+   the content digest, units, finite rows, frame order and summaries against the stored
+   components. Reading uses the JSON alone. Replaying verifies the
+   registered preparation and the four external inputs at their new
+   locations against the saved digests. [Existing record I/O](../bindingmt/_private/interface_records.py).
+4. Use existing typed diagnostics for missing input, invalid mapping,
+   unsupported parameters and failed evaluation. A failed frame
+   identifies its index and stage and preserves the original exception
+   as its cause where applicable. Preserve filesystem errors and resource
+   interruptions. The successful summary requires every requested frame
+   to complete with finite energies.
+
+BindingMT owns the endpoint calculation, including its role assignments,
+subtractions, uncertainties when supported, and saved result. Direct OpenMM
+and ParmEd use in the independent reference scripts stays in validation.
+[Method design](binding_free_energy_design.md#first-implementation) ·
+[Optional engine contract](../MOLSYSSUITE_GUIDE.md#optional-engines-and-external-methods).
+
+## 3. Qualify the first delivery
+
+Start with the BindingMT manifest, role checks, endpoint arithmetic and
+detached result. Use MolSysMT's measured query and live-energy paths on the
+numerical controls. In parallel receive the AMBER operation and a real
+triplet with independent component references. Once the provider reports
+the mapped parameters and actual model settings, run the public function
+on one registered molecular structure and reproduce it on a second installation.
+
+| Increment | Pass evidence |
+| --- | --- |
+| Input admission and import | Accept permuted particles with correct maps. Refuse a swapped H5MSM, missing H, overlapping map, unknown state, nonfinite coordinate, changed charge/radius or 1–4 term, and unsupported force. Regenerate expected file hashes in deliberately altered parameter fixtures so the parameter check itself is exercised. |
+| Numerical operation | Reproduce the synthetic Coulomb/Lennard-Jones and isolated OBC2/ACE references and the long-separation control. Request distinct-energy frames in reverse order and verify their IDs, signed differences, mean and sample deviation. Check equivalent Å/nm and kJ/mol/kcal/mol only at the affected boundary. |
+| Real molecular case | Compare `E_MM` and combined GBSA for each of C, R and L to the preregistered raw values. Compare their signed differences separately. Register absolute tolerances in kJ/mol for the per-system terms and for the smaller differences, using reference precision. |
+| Independent use | Reopen the JSON alone in a cold process with OpenMM unavailable. Reject inconsistent arithmetic even in a rehashed record. From a separate installation, replay the relocated inputs and preparation, compare every row within tolerance, and record provider revisions, time and peak memory. |
+| Experimental milestone | Deliver the public calculation and readback, one runnable example, the real reference comparison and receiving receipts. State the bounded chemistry, sampling and installed-platform evidence. Run the affected source and installed-optional-engine gates on the selected candidate. |
+
+For the molecular reference, a direct OpenMM script reads the frozen
+files independently of BindingMT and records all six component
+energies. For the admitted noncovalent 12–6 profile, a separate sum of
+receptor–ligand Coulomb and Lennard-Jones pairs from the AMBER parameters
+must also reproduce `ΔE_MM`. The shared bound coordinates and inherited
+parameters cancel the intrapartner mechanics. Compare polar GB with a
+second implementation under matched radii, dielectric, screening and
+distance treatment. AMBER `igb=5` is the candidate OBC2 reference.
+For a reference using another nonpolar surface model,
+isolate polar GB in a reference-only evaluation with the ACE coefficient set
+to zero. Report the terms actually compared and the coverage of ACE.
+The production result retains the combined OBC2/ACE energy.
+[OpenMM GBSA force](https://docs.openmm.org/latest/api-python/generated/openmm.openmm.GBSAOBCForce.html) ·
+[OpenMM AMBER implicit solvent](https://docs.openmm.org/latest/userguide/application/02_running_sims.html#amber-implicit-solvent).
+
+Schedule the first molecular run on one logical CPU at low priority
+with one native worker and the monitored host reserve. Measure the
+cost of the three Contexts and a frame before sizing a longer study.
+Select scientific tolerances for the actual observable and reference
+precision before evaluation. The [existing probes](validation/data/free_energy_openmm_2026-12-01/README.md)
+can run as early numerical controls while the real preparations are
+being received.
+
+The result is an endpoint estimate on supplied bound snapshots with
+the declared continuum-solvent model. Evidence for prediction of
+relative ligand preferences needs an independent chemical series
+and appropriate experimental conditions.
+[Endpoint definition](binding_free_energy_design.md#what-the-first-number-means).
+
+## 4. Grow the section by qualified workflow
+
+| Order | New user capability | Evidence for admission |
+| --- | --- | --- |
+| 1. Compare compatible MM/GBSA results | Compare named poses or ligand states under a matched protocol. Pair across calculations only when the observations have an explicit shared identity. Compare independent trajectory means with their own sampling uncertainties. | Preserve raw results, source pose IDs and sensitivity to frame selection. Register a chemical series and a baseline such as Vina or single-frame MM/GBSA. Report agreement on that population and use correlation-aware statistics when the sampling supports them. |
+| 2. Add MM/PBSA | Evaluate the same mapped snapshots with OpenMM mechanical terms and APBS polar solvation. Define the nonpolar model and its coefficients. | Freeze radii, dielectric, ions, reference solvent calculation and grids. Match the Coulomb convention between MM and PB. Check the analytic ion and documented binding controls, grid refinement and the per-frame difference against the registered values. [PBSA design](binding_free_energy_design.md#follow-on-methods). |
+| 3. Calculate relative standard free energies | Receive an OpenFE/OpenMM profile for one pair of related ligands with the same net charge. Transform A to B in the bound and solvent phases and report `ΔΔG°bind(B−A)`. | Save atom correspondence, phase inputs, lambda schedule, window and replicate evidence, overlap and estimator settings. Check the direction and sign, then grow to a three-edge cycle with qualified edges and report the closure residual with its uncertainty. |
+| 4. Calculate absolute standard free energies | Receive a neutral ligand example with bound and solvent decoupling, orientational restraints and an explicit 1 M standard-state correction. Report `ΔG°bind` and its contributions. | Check restraint work and the correction against a reference. Verify overlap, replicate agreement and sensitivity to the initial pose. Record state, temperature, solution conditions, uncertainties and any relevant symmetry convention. |
+| In parallel when model evidence is available | Infer a defined binding free-energy endpoint from a selected model. Qualify absolute or relative predictions according to its actual labels and applicable states. | Pin weights, features, endpoint and conditions. Use target and chemical-series splits appropriate to the intended use, compare to a declared baseline and evaluate calibration and abstention. Keep the predicted endpoint, method and uncertainty in the saved result. |
+
+Each extension starts with a concrete input and a numerical or
+experimental reference. Continue using MolSysMT for molecular selections,
+mapping, geometry, preparation and reusable mechanics queries for PBSA,
+alchemical protocols and model inference. The first portable result format
+is a detached record. Extend H5BDM when a verified workflow needs a single archive
+containing the result and its carriers. The same source references allow
+later comparison in Docking Explorer with the pose and interaction
+records that produced the binding question.
+[H5BDM contracts](h5bdm_implementation_plan.md).

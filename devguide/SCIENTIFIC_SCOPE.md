@@ -13,8 +13,8 @@ component, broader than a docking method or any initial provider.
 | Molecular docking | Explore relative placements and allowed conformations of declared partners, with explicit preparation, constraints and search information. | Implemented Vina/Vinardo profiles; broader flexibility/partner/provider support needs its own receiving. |
 | Fixed-identity complex prediction | Predict complete multicomponent structures from declared identities, sequences and optional structural/prior information. Every partner may move. | Accepted domain; Boltz-2 proposal [#110](https://github.com/uibcdf/bindingmt/issues/110), no received prediction runtime/API. |
 | Complex refinement | Transform a declared complex through an explicit physical or model-based protocol, preserving correspondence and changes. | Accepted domain; provider-specific design/qualification pending. HADDOCK3 [#109](https://github.com/uibcdf/bindingmt/issues/109) proposes a physical docking/refinement route. |
-| Binding free-energy calculation | Estimate a declared binding thermodynamic quantity with a physical/statistical method, states, conditions, units and available uncertainty/convergence evidence. Absolute and relative binding questions belong here. | Accepted future capability; no provider, implementation or scientific profile qualified. |
-| Binding free-energy prediction | Predict a defined binding free-energy endpoint using an applicable model, retaining domain limitations, conditions, scale and supplied uncertainty. | Accepted future capability; not implied by structural confidence or generic affinity output. |
+| Binding free-energy calculation | Estimate a declared binding thermodynamic quantity with a physical/statistical method, states, conditions, units and available uncertainty/convergence evidence. Absolute and relative binding questions belong here. | The [first design](binding_free_energy_design.md) proposes an OpenMM endpoint estimate and records native feasibility checks. Standard-state absolute and relative methods remain future profiles. |
+| Binding free-energy prediction | Predict a defined binding free-energy endpoint using an applicable model, retaining domain limitations, conditions, scale and supplied uncertainty. | The [model-inference design](binding_free_energy_design.md#follow-on-methods) defines the admission evidence for a future concrete model. |
 | Binding-interface characterization | Investigate contacts, geometry/topography, physicochemical organization and changes at a declared interface through explicit native calculations and composition of owner-provided molecular analyses. | The first Cartesian contact/footprint source profile is implemented through MolSysMT under #112. Fixed-input SASA/burial and bounded native ionic/H0/H1 source profiles are also implemented; richer profiles remain pending; source receiving is not broad scientific or public-package qualification. |
 
 Future domain acceptance neither implements an operation nor makes it a new
@@ -63,6 +63,9 @@ is available. Do not relabel an empirical docking score, interaction energy,
 confidence, dissociation constant or assay endpoint as a binding free energy
 without a scientifically justified relation and its assumptions. An affinity
 predictor is admitted only for its actual endpoint and applicability profile.
+The [first endpoint method](binding_free_energy_design.md#what-the-first-number-means)
+reports a bound-snapshot MM/GBSA estimate, with its energy terms and sampling
+scope. The standard-state questions have their own method definitions.
 
 Interface geometry, contact counts, buried/exposed surfaces, interaction networks
 and energetic descriptors remain method-specific observations. They do not alone
@@ -106,8 +109,10 @@ interface/landscape analyses and meaningful uncertainty. Add concrete operations
 when accepted workflows need them. Preserve public contracts; do not implement a
 universal framework or rewrite numerical engines without a measured need.
 
-- MolSysMT owns molecular representations, chemistry, preparation, selections,
-  transformations, formats, maps and general interaction analysis.
+- MolSysMT owns molecular representations, chemistry, preparation, queries,
+  selections, transformations, formats, atom maps, parameterized molecular
+  models, reusable energy queries and general interaction analysis. BindingMT
+  chooses the binding states and protocol and derives the binding observable.
 - TopoMT owns topography and physicochemical observations on its own supported
   spatial regions; BindingMT consumes them for association-specific questions
   or directly composes MolSysMT. Specialized suite components retain pharmacophore,

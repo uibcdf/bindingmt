@@ -1,13 +1,13 @@
 # BindingMT Development Guide
 
-## Start here — 2026-11-28
+## Start here
 
-The [current handoff](MACHINE_HANDOFF.md#current-checkpoint--2026-11-28)
-records the H5BDM 0.1 format-version work, its local validation and the next
-storage case to assess. Use the [roadmap](ROADMAP.md) for priorities and the
-[document map](DOCUMENT_MAP.md#start-and-resume-development) to find the
-owning contracts and evidence. Development uses `MolI_dev@3.14` and private
-Forgejo.
+The [current handoff](MACHINE_HANDOFF.md#040-closeout-and-050-planning)
+records the 0.4.0 closeout and the next interaction-view workflow to qualify.
+Use the [0.5.0 plan](releases/0.5.0_plan.md) for the functional milestones
+and the [document map](DOCUMENT_MAP.md#start-and-resume-development) for
+the owning contracts and evidence. Development uses `MolI_dev@3.14`
+and private Forgejo.
 
 ## Source milestone — 2026-11-24
 

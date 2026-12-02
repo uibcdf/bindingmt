@@ -479,6 +479,22 @@ The roadmap defines direction and gates, not dates.
 
 ## Current operational plan
 
+The [0.5.0 work plan](releases/0.5.0_plan.md) follows the private 0.4.0
+source closeout. Its main delivery is a portable comparative docking
+study of the reference 181L receptor and its verified ensemble.
+Recover the saved E4 interaction binding and register its live review under
+[BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76).
+While the review host is scheduled, rehearse the 181L input and
+archive round trip by occurrence ID. Register the matched search
+counts and timing before the first timed docking slice.
+
+The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
+starts with an optional MM/GBSA operation using OpenMM OBC2/ACE.
+Implement the binding manifest, endpoint arithmetic and detached result
+on the existing controls. Use MolSysMT for the molecular operations.
+Receive the AMBER model report for 3PTB or lysozyme–p-xylene with its
+independent component references. [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).
+
 Panel admission is tracked in [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8).
 The original [receptor and ligand reference receiving](validation/panel_references_editable_2026-11-08.md)
 and [terminal map/history receiving](validation/panel_terminal_receiving_2026-11-11.md)
