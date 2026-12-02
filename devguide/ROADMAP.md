@@ -499,10 +499,11 @@ failure and five sequence-matched ligand structures for later prediction.
 BindingMT has saved and independently reopened the [matched p-xylene
 endpoint](validation/data/free_energy_lysozyme_positive_2026-12-02/README.md).
 Receive MolSysMT's AMBER import and inheritance check on the two archived
-controls, then reproduce the one-frame endpoint through the live operation.
-For subsequent snapshots, the [Ixtlilton comparison](validation/data/free_energy_lysozyme_cuda_2026-12-02/README.md)
-records the fixed-frame errors and the cost of reusing CUDA contexts against
-one optimized CPU thread.
+controls, then reproduce the four [p-xylene relaxation checkpoints](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md)
+through the live operation. CUDA double, CPU Reference and AMBER have qualified
+the frozen geometries, including the change in sign as the original short
+contacts relax. The [Ixtlilton platform comparison](validation/data/free_energy_lysozyme_cuda_2026-12-02/README.md)
+records the cost of reusing the three contexts.
 [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).
 
 Panel admission is tracked in [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8).

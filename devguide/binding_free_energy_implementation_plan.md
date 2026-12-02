@@ -11,9 +11,9 @@ with its own acceptance evidence.
 The [design study](binding_free_energy_design.md) records the scientific
 distinctions and the executed OpenMM 8.6.1 probes. These measured
 three-system arithmetic on two synthetic particles and loaded a dry
-62-atom AMBER solute. BindingMT has since received and saved the single-frame
-lysozyme–p-xylene endpoint from independently calculated components. The
-next milestone evaluates this frame through the public MolSysMT AMBER
+62-atom AMBER solute. BindingMT has since saved independently checked
+lysozyme–p-xylene results for four bound geometries in one chemical state. The
+next milestone evaluates these structures through the public MolSysMT AMBER
 operation. Its output is the single-trajectory endpoint estimate
 `ΔE_MM + ΔG_GBSA` for the supplied bound snapshots. Record solute
 entropy and the standard-state correction as omitted in this profile.
@@ -31,11 +31,14 @@ AmberTools supplied a matched pair from the same complex. BindingMT recorded
 ΔMM +200.077864 and ΔGBSA +1.099535 kJ/mol for structure 0. The
 [matched reference and portable example](validation/data/free_energy_lysozyme_positive_2026-12-02/README.md)
 give MolSysMT positive and negative inputs for its AMBER operation.
-An [Ixtlilton OpenMM platform comparison](validation/data/free_energy_lysozyme_cuda_2026-12-02/README.md)
-now measures the real frame through MolSysMT energy queries. Use CUDA double
-and reuse the three contexts for the next multi-frame study. CPU Reference
-supplies strict replay on selected structures. On the original frame all
-platforms passed the independent AMBER checks for MM and polar GB.
+The [Ixtlilton platform comparison](validation/data/free_energy_lysozyme_cuda_2026-12-02/README.md)
+established the CUDA double setup. Reusing three contexts for four
+[bound-complex relaxation checkpoints](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md)
+gave endpoints from +201.18 to −81.46 kJ/mol. CPU Reference reproduced
+each CUDA endpoint within 0.000173 kJ/mol, and AMBER corroborated the
+mechanical and polar GB changes. A second GPU reproduced the archived
+energies exactly. Use the four distinct structures to qualify the live
+provider path in order `[3, 0, 2, 1]`.
 [BindingMT ownership record](https://git.uibcdf.org/MolI/bindingmt/issues/67) ·
 [MolSysMT AMBER proposal](https://git.uibcdf.org/MolI/molsysmt/issues/711).
 
@@ -108,8 +111,8 @@ report and live AMBER energy query. 3PTB remains the charged-site alternative.
 
 ## 2. Implement the first operation
 
-The planned `estimate_mm_gbsa` entry point will evaluate one structure
-from three supplied AMBER files and return the existing result type.
+The planned `estimate_mm_gbsa` entry point will evaluate an ordered selection
+of bound structures from the same three supplied AMBER files and return the existing result type.
 Its molecular run depends on MolSysMT's verified AMBER import and
 parameter-inheritance report. Callers will provide the files by role.
 
@@ -235,9 +238,9 @@ and ParmEd use in the independent reference scripts stays in validation.
 
 ## 3. Qualify the first delivery
 
-The synthetic control exercises live MolSysMT energy queries. The real
-p-xylene frame exercises the manifest, role checks, endpoint arithmetic
-and detached result on two installations using reported components. Once
+The synthetic control exercises live MolSysMT energy queries. The four
+real p-xylene geometries exercise the manifest, role checks, ordered endpoint
+arithmetic and detached result on two installations using reported components. Once
 MolSysMT reports the mapped AMBER parameters and model settings, run
 `estimate_mm_gbsa` on the archived molecular inputs, compare each term
 with the frozen reference and replay the live operation on a second installation.
@@ -279,8 +282,10 @@ relative ligand preferences needs an independent chemical series
 and appropriate experimental conditions.
 Start with the five registered lysozyme structures with matching observed
 protein sequences, anchored at 181L. Their experimental ΔG° values,
-uncertainties and 302 K assay temperature are archived per ligand. The
-4W52–4W54 deposits introduce a second construct and are tracked separately.
+uncertainties and 302 K assay temperature are archived per ligand.
+Prescribe one preparation and equilibrium sampling protocol with independent
+replicates across the five ligands before comparing their endpoint means to experiment.
+The 4W52–4W54 deposits introduce a second construct and are tracked separately.
 [Registered affinity series and 3PTB assay](validation/data/free_energy_lysozyme_2026-12-02/README.md#affinity-series-anchored-at-181l) ·
 [Endpoint definition](binding_free_energy_design.md#what-the-first-number-means).
 

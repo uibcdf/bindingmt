@@ -213,6 +213,7 @@ Provider-owned root guides are read-only copies, not local policy forks.
 | [binding_free_energy_design.md](binding_free_energy_design.md) | How should BindingMT introduce MM/GBSA with OpenMM and prepare for PBSA, standard-state calculations and model inference? |
 | [binding_free_energy_implementation_plan.md](binding_free_energy_implementation_plan.md) | How do I receive reported MM/GBSA components today, and what remains for a qualified protein–ligand calculation? |
 | [Matched lysozyme–p-xylene example](validation/data/free_energy_lysozyme_positive_2026-12-02/README.md) | How do I reproduce the molecular MM/GBSA endpoint, reopen the result and exercise both parameter-inheritance controls? |
+| [Four lysozyme–p-xylene geometries](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md) | How much does relaxation change the endpoint, and how do I reproduce the CUDA, Reference and AMBER checks or reopen the four-frame result? |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Where is the current code, and which architecture diagrams remain conceptual? |
 | [ENGINES.md](ENGINES.md) | How do Vina and future backends/providers fit? |
 | [MVP.md](MVP.md) | What workflows define the Core and Extended MVPs? |

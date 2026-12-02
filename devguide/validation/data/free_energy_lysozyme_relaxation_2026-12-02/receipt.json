@@ -1,0 +1,406 @@
+{
+  "case": "Fixed-state T4 lysozyme L99A and p-xylene, successive bound-complex relaxation checkpoints",
+  "date": "2026-12-02",
+  "owner": "https://git.uibcdf.org/MolI/bindingmt/issues/67",
+  "preregistered_commit": "b89f37a13514f7983f298489071dccb60de925a1",
+  "prescription_sha256": "467b2ebf8d23e99675cafc2d92da5c5b7cc294519a6a3da91e08be01fa07bf8f",
+  "base_commit": "a28c16ef892fb092035678c3bbbbcf35e73a648e",
+  "openmmtools_source_commit": "a42cbdc862a0a4fe996a579dd1b04611ce9916a4",
+  "geometry": {
+    "parent_carrier_sha256": "8d80820a7fa014362d0ba6b4ed759e28f750e004e0450ed854cb80c4463ce207",
+    "chemical_state": 0,
+    "role_atom_counts": {
+      "complex": 2621,
+      "receptor": 2603,
+      "ligand": 18
+    },
+    "role_hydrogen_counts": {
+      "complex": 1323,
+      "receptor": 1313,
+      "ligand": 10
+    },
+    "role_bond_counts": {
+      "complex": 2641,
+      "receptor": 2623,
+      "ligand": 18
+    },
+    "state_evidence": {
+      "id": "chemistry.json",
+      "sha256": "f07a0748c2a3acea7398161af371852e09d8291c4ad94df996b7e2466ec35269"
+    },
+    "topology_sha256": {
+      "complex": "b63a05ad70c60fb94895532f28c7fd9579463230a1af3859b0c65e9e8085e758",
+      "receptor": "b95828c77f59a0f6fdf838dedf1361430a0eb1abda4f2d57c840df4a333123c6",
+      "ligand": "860dda1ca23731263856293521cf848899df6c3ba2f543127551c572ef3273a6"
+    },
+    "method": "Minimize only the bound complex in a MolSysMT-created CUDA double OpenMM Context with public MolSysMT L-BFGS. Start each successive call from the preceding positions. Optimizer history restarts at each call.",
+    "force_tolerance_kJ_per_mol_nm": 10.0,
+    "frames": [
+      {
+        "structure_index": 0,
+        "cumulative_iterations": 0,
+        "coordinates_nm_f64le_sha256": "6a47674e883e3c6f4c8346bb32229c2d525f248eaf1ed818e10cd9053e133513",
+        "cuda_signed_kJ_per_mol": {
+          "mm": 200.0780450695581,
+          "gbsa": 1.0995262571536824,
+          "total": 201.17757132671724,
+          "polar_gb": 18.536726851418457,
+          "ace": -17.437200594264773
+        },
+        "reference_signed_total_kJ_per_mol": 201.1773989846395,
+        "independent_cross_pairs_kJ_per_mol": {
+          "coulomb": -6.748263812781168,
+          "lennard_jones": 206.82612811110525,
+          "mm": 200.07786429832407
+        },
+        "minimum_interpartner_heavy_distance_nm": 0.2761304401908637
+      },
+      {
+        "structure_index": 1,
+        "cumulative_iterations": 5,
+        "budget": 5,
+        "iterations": 5,
+        "stop_reason": "iteration_budget",
+        "converged": false,
+        "force_measure": "final_physical_force_rms",
+        "force_rms_kJ_per_mol_nm": 209.39152205420868,
+        "coordinates_nm_f64le_sha256": "7ce1e785e70e0e04319506241b83fc9a690891e54208b165f51c68ddfe44e90e",
+        "cuda_signed_kJ_per_mol": {
+          "mm": 13.060886319326094,
+          "gbsa": 1.9290163598269423,
+          "total": 14.989902679134868,
+          "polar_gb": 18.553823178657318,
+          "ace": -16.624806818830372
+        },
+        "reference_signed_total_kJ_per_mol": 14.9898276308692,
+        "independent_cross_pairs_kJ_per_mol": {
+          "coulomb": -7.255651405022668,
+          "lennard_jones": 20.316454404142917,
+          "mm": 13.060802999120249
+        },
+        "minimum_interpartner_heavy_distance_nm": 0.282493923505742
+      },
+      {
+        "structure_index": 2,
+        "cumulative_iterations": 20,
+        "budget": 15,
+        "iterations": 15,
+        "stop_reason": "iteration_budget",
+        "converged": false,
+        "force_measure": "final_physical_force_rms",
+        "force_rms_kJ_per_mol_nm": 50.53411066066728,
+        "coordinates_nm_f64le_sha256": "ab0bede720a15cc345872f06d6c59da3f3dd8ecb3587efea19ffbae87ebb1ac8",
+        "cuda_signed_kJ_per_mol": {
+          "mm": -45.602212174931346,
+          "gbsa": 2.1419709355511785,
+          "total": -43.46024123936926,
+          "polar_gb": 18.88165236757235,
+          "ace": -16.73968143202117
+        },
+        "reference_signed_total_kJ_per_mol": -43.4602825691132,
+        "independent_cross_pairs_kJ_per_mol": {
+          "coulomb": -6.2841592311824,
+          "lennard_jones": -39.31810266229589,
+          "mm": -45.60226189347829
+        },
+        "minimum_interpartner_heavy_distance_nm": 0.2974224494668253
+      },
+      {
+        "structure_index": 3,
+        "cumulative_iterations": 60,
+        "budget": 40,
+        "iterations": 40,
+        "stop_reason": "iteration_budget",
+        "converged": false,
+        "force_measure": "final_physical_force_rms",
+        "force_rms_kJ_per_mol_nm": 41.28661557828156,
+        "coordinates_nm_f64le_sha256": "387315245b546e13eefa049cf8aacf10242d665daf7a307d1fe24728592619eb",
+        "cuda_signed_kJ_per_mol": {
+          "mm": -84.42256993572362,
+          "gbsa": 2.9585915445134763,
+          "total": -81.46397839120831,
+          "polar_gb": 19.890400483648115,
+          "ace": -16.93180893913464
+        },
+        "reference_signed_total_kJ_per_mol": -81.46399779372484,
+        "independent_cross_pairs_kJ_per_mol": {
+          "coulomb": -7.808598748874471,
+          "lennard_jones": -76.61399830981712,
+          "mm": -84.4225970586916
+        },
+        "minimum_interpartner_heavy_distance_nm": 0.306913934326106
+      }
+    ]
+  },
+  "energy_checks": {
+    "all_passed": true,
+    "role_geometries": 12,
+    "absolute_error_maxima_kJ_per_mol": {
+      "cuda_reference_signed_total": 0.00017234207774663446,
+      "cuda_reference_any_signed_MM_GBSA_total": 0.00018073018568998123,
+      "cuda_reference_any_role_MM_GBSA_total": 0.0032617857978038955,
+      "reference_signed_MM_vs_cross_pairs": 4.104833806195529e-08,
+      "sander_vs_either_platform_signed_MM_polar_GB": 0.0009400373603440926,
+      "sander_vs_either_platform_any_role_MM_polar_GB": 0.8243435809927178,
+      "structure_0_vs_previous_reference": 0.0
+    },
+    "registered_bounds_kJ_per_mol": {
+      "reference_pairs_abs_kJ_per_mol": 1e-06,
+      "cuda_vs_reference_each_role_MM_GBSA_total_abs_kJ_per_mol": 0.03,
+      "cuda_vs_reference_each_signed_MM_GBSA_total_abs_kJ_per_mol": 0.01,
+      "sander_vs_each_platform_MM_and_polar_each_role_abs_kJ_per_mol": 2.0,
+      "sander_vs_each_platform_MM_and_polar_each_signed_difference_abs_kJ_per_mol": 0.03
+    },
+    "energy_files_sha256": {
+      "CUDA": "69ff23f62d7106a86929f7ba9801416d387c80079b3ad7caa165106c09334f27",
+      "Reference": "22fc5988781cd104542cf33f1f563ca03b15be66c1b3f4c9654cd1ce4454750a"
+    },
+    "independent_coverage": "sander igb=5 for MM and polar GB. OpenMM CUDA/Reference for MM and complete OBC2/ACE. Explicit cross-partner Coulomb and Lennard-Jones sum for MM."
+  },
+  "environment": {
+    "host": {
+      "hostname": "ixtlilton",
+      "os": "Linux x86_64",
+      "python": "3.14.10",
+      "gpu_model": "NVIDIA GeForce RTX 2080 Ti",
+      "memory_per_gpu_MiB": 11264,
+      "compute_capability": "7.5",
+      "driver": "580.178.04",
+      "driver_reported_cuda": "13.0"
+    },
+    "producer_physical_gpu": 1,
+    "replay_physical_gpu": 2,
+    "visible_cuda_device": 0,
+    "process_nvrtc": "13.0.88",
+    "openmm": "8.6.1.dev-b399af4",
+    "molsysmt": {
+      "molsysmt_commit": "b8208fe8dafcef58795870b156d80de8072ebd1b",
+      "matching_tracked_python_files": 3140,
+      "distribution_stamp": "0.23.0+1045.gbe9aadc06",
+      "native_module_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4"
+    },
+    "ambertools_conda_build": "24.8 cuda_None_nompi_py312hbe1986e_101",
+    "sander_binary_sha256": "47eb82263e302b84583bdcb3338fb348d5a7b763fe7fe1006c9c0020dab9f6de",
+    "sander_input_sha256": "59fe7a2ecf92a90c8b06722e7d99f96c5b1d517879dcc8537bc5ee77c77f4801",
+    "parmed": "4.3.0"
+  },
+  "artifacts": {
+    "base_archive_url": "https://git.uibcdf.org/attachments/82c8a662-8656-4f7e-a910-b27bfd8b5632",
+    "base_archive_sha256": "4eb20c74b158587f86264d52338f933a5b80e9bd320f67abd69c1eb9c21eb462",
+    "supplement_url": "https://git.uibcdf.org/attachments/56dc29a0-5a7f-4f79-aa83-b4c7faa59ed8",
+    "supplement_sha256": "13e6694a0e5a73ad086b7744608d850ea42775f5486db7a38416efc404784725",
+    "forgejo_download_sha256": "13e6694a0e5a73ad086b7744608d850ea42775f5486db7a38416efc404784725",
+    "supplement_bytes": 369271,
+    "supplement_members": 20,
+    "series_h5msm_sha256": "8ee3e112e5b95d4aaaecd82bfee516366cdbd768499ce8c04566656107d25e8e",
+    "comparison_sha256": "cb4e7a5b2665e640b816ccc46a3fc402d86f16bedb577e99e6836a71708ef9d6",
+    "registration_and_scripts_match_packaged_copies": true
+  },
+  "bindingmt_result": {
+    "source_commit": "f0ce7e8a4d7111a37d455f99c29e159f80cc804b",
+    "version": "0.4.0+3.gf0ce7e8a",
+    "wheel": "bindingmt-0.4.0+3.gf0ce7e8a-py3-none-any.whl",
+    "wheel_sha256": "33312b6a47a114f3aa969a1aac94a42680bf4d89e6cdb84886616eebf3b23f67",
+    "record_id": "2a15bbe8-a42b-42ea-8fb1-d0904054a3f0",
+    "endpoint_file_sha256": "c5566c71685c55a6f2cfc02d66d7cf1c101af7d426e72f7263e96033ac4bb474",
+    "origin": "reported_components",
+    "order": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "summary": {
+      "n_structures": 4,
+      "mean": {
+        "unit": "kJ/mol",
+        "mm": 20.77853731955731,
+        "gbsa": 2.03227627426132,
+        "total": 22.810813593818633
+      },
+      "sample_standard_deviation": {
+        "unit": "kJ/mol",
+        "mm": 126.0708167229053,
+        "gbsa": 0.7639323929426206,
+        "total": 125.35410093531843
+      },
+      "weighting": "uniform",
+      "uncertainty_of_mean": "unassessed"
+    },
+    "cold_read_without_openmm": true,
+    "relocated_source_replay": {
+      "identical_fields": [
+        "preparation",
+        "evaluator",
+        "structure_indices",
+        "frames",
+        "summary",
+        "population",
+        "origin"
+      ],
+      "source_replay_id": "2a59088a-f390-4196-9bb0-81d78fbe2475",
+      "detached_original_id": "2a15bbe8-a42b-42ea-8fb1-d0904054a3f0",
+      "all_four_external_inputs_verified": true,
+      "independent_order_mismatch_rejected": true,
+      "second_gpu_frozen_energy_file_sha256": "69ff23f62d7106a86929f7ba9801416d387c80079b3ad7caa165106c09334f27",
+      "independent_minimization_displacements_nm": [
+        {
+          "structure_index": 0,
+          "max_atom_displacement_nm": 0.0,
+          "rms_atom_displacement_nm": 0.0
+        },
+        {
+          "structure_index": 1,
+          "max_atom_displacement_nm": 6.836666485528232e-15,
+          "rms_atom_displacement_nm": 5.232956501721704e-16
+        },
+        {
+          "structure_index": 2,
+          "max_atom_displacement_nm": 1.9722611285215042e-13,
+          "rms_atom_displacement_nm": 2.805688451452465e-14
+        },
+        {
+          "structure_index": 3,
+          "max_atom_displacement_nm": 1.4866246734043819e-09,
+          "rms_atom_displacement_nm": 1.3804285225335755e-10
+        }
+      ]
+    }
+  },
+  "qualification_cells": {
+    "pxylene-series-relax-01": {
+      "exit_code": 0,
+      "seconds": 5.761,
+      "minimum_kib": 48999812,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 428000
+    },
+    "pxylene-series-cuda-01": {
+      "exit_code": 0,
+      "seconds": 5.514,
+      "minimum_kib": 48170452,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 584160
+    },
+    "pxylene-series-reference-01": {
+      "exit_code": 0,
+      "seconds": 39.335,
+      "minimum_kib": 47986984,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 272476
+    },
+    "pxylene-series-amber-01": {
+      "exit_code": 0,
+      "seconds": 12.538,
+      "minimum_kib": 47798964,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 323780
+    },
+    "pxylene-series-amber-02": {
+      "exit_code": 0,
+      "seconds": 12.028,
+      "minimum_kib": 46167192,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 323580
+    },
+    "pxylene-series-wheel-01": {
+      "exit_code": 0,
+      "seconds": 2.255,
+      "minimum_kib": 48412612,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 160892
+    },
+    "pxylene-series-wheel-02": {
+      "exit_code": 0,
+      "seconds": 2.255,
+      "minimum_kib": 46892488,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 161292
+    },
+    "pxylene-series-rebuild-gpu2-01": {
+      "exit_code": 0,
+      "seconds": 4.762,
+      "minimum_kib": 48006280,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 380212
+    },
+    "pxylene-series-offline-gpu2-01": {
+      "exit_code": 0,
+      "seconds": 6.012,
+      "minimum_kib": 44708108,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 584180
+    },
+    "pxylene-series-offline-read-01": {
+      "exit_code": 0,
+      "seconds": 1.255,
+      "minimum_kib": 45139960,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 104652
+    },
+    "pxylene-series-relocated-01": {
+      "exit_code": 0,
+      "seconds": 3.76,
+      "minimum_kib": 44200812,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 164588
+    },
+    "pxylene-series-tests-01": {
+      "exit_code": 0,
+      "seconds": 5.261,
+      "minimum_kib": 46660996,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 251988
+    }
+  },
+  "source_tests": {
+    "files": [
+      "tests/test_mm_gbsa.py",
+      "tests/test_reporting_protocol.py"
+    ],
+    "passed": 33
+  },
+  "interpretation": "This is a geometry sensitivity and receiving test. Report all selected frames regardless of the sign or monotonicity of the endpoint. Optimizer checkpoints have no elapsed simulation time and supply no equilibrium population, affinity or uncertainty of the mean.",
+  "next": {
+    "provider": "https://git.uibcdf.org/MolI/molsysmt/issues/711",
+    "provider_main_checked": "6ed2cbec963ef574cc9aa0fa714b48f8e9e01e24",
+    "software": "Verify inheritance for the positive and negative AMBER triplets and reproduce all four archived geometries with the live estimator.",
+    "affinity": "Prescribe matched preparations and equilibrium sampling with replicates for five lysozyme ligands at 302 K."
+  }
+}

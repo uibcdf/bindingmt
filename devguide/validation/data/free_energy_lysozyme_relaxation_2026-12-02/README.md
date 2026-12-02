@@ -1,0 +1,53 @@
+# Four bound geometries of T4 lysozyme L99A and p-xylene
+
+Under the same chemical state and AMBER parameters, the MM/GBSA endpoint changed from **+201.18 to −81.46 kJ/mol** over 60 iterations of bound-complex minimization. Most of that change came from the receptor–ligand Lennard-Jones term. The largest difference in the total endpoint between CUDA double and OpenMM Reference on the same geometry was 0.00017234 kJ/mol. This experiment measures the sensitivity of a single-trajectory endpoint to the supplied coordinates. [Preregistered question and criteria](prescription.json) · [Execution receipt](receipt.json).
+
+| Structure | Cumulative iterations | ΔMM (kJ/mol) | ΔGBSA (kJ/mol) | ΔMM + ΔGBSA (kJ/mol) | Interpartner Lennard-Jones (kJ/mol) | Closest interpartner heavy atoms (nm) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | +200.078 | +1.100 | +201.178 | +206.826 | 0.27613 |
+| 1 | 5 | +13.061 | +1.929 | +14.990 | +20.316 | 0.28249 |
+| 2 | 20 | −45.602 | +2.142 | −43.460 | −39.318 | 0.29742 |
+| 3 | 60 | −84.423 | +2.959 | −81.464 | −76.614 | 0.30691 |
+
+Each Δ is complex minus receptor minus ligand, with each partner at its coordinates in that bound structure. The first three energy columns use CUDA double. The Lennard-Jones column comes from a separate sum of cross-partner AMBER pairs. The mechanical contribution changed by −284.50 kJ/mol. The GBSA contribution changed by +1.86 kJ/mol. [Raw energies, AMBER and pair sums](relaxation.zip).
+
+## Coordinates and force field
+
+The starting structure is the matched OpenMMTools lysozyme–p-xylene preparation. All four structures share chemical state 0, the same three topology files and the same maps for 2,603 receptor atoms and 18 ligand atoms. The triplet supplies the partial charges. The 1,323 explicit hydrogens and the covalent graph come from the original bound preparation. The model uses ff96/GAFF, `mbondi2`, OBC2/ACE, zero salt, solute and solvent dielectric constants of 1 and 78.5, and unconstrained, nonperiodic interactions without a cutoff. [Matched preparation](../free_energy_lysozyme_positive_2026-12-02/README.md).
+
+MolSysMT minimized the intact complex, starting each L-BFGS call from the preceding positions, with successive budgets of 5, 15 and 40 iterations. Each call restarted the optimizer history and used its full budget. The final RMS forces after the three stages were 209.39, 50.53 and 41.29 kJ/(mol nm), above the target of 10. MolSysMT wrote and reopened four distinct coordinate arrays in H5MSM 1.0 and verified their ordered atom axes, state and coordinate digests. These checkpoints have no elapsed simulation time. Equilibrium populations, sampling uncertainty and experimental affinity require a separate study. The endpoint also omits solute entropy and the standard-state correction. [Coordinate and energy recipe](series.py) · [OpenMM minimizer](https://docs.openmm.org/latest/api-python/generated/openmm.openmm.LocalEnergyMinimizer.html).
+
+## Independent checks on the four structures
+
+MolSysMT queried persistent complex, receptor and ligand contexts in OpenMM, once with CUDA double on Ixtlilton GPU 1 and independently on CPU Reference. AMBER `sander` evaluated 12 role geometries at the same double-precision coordinates. A polar-only OpenMM query isolated the term matching AMBER `igb=5`. The ACE contribution is covered by the two OpenMM platforms. The original Reference frame also reproduced the previously frozen component values exactly. [Independent AMBER and pair-sum recipe](qualify.py) · [Platform and compiler setup](../free_energy_lysozyme_cuda_2026-12-02/README.md).
+
+| Largest absolute difference across the four structures (kJ/mol) | Observed | Registered limit |
+| --- | ---: | ---: |
+| CUDA versus Reference, any role MM, GBSA or total | 0.003262 | 0.03 |
+| CUDA versus Reference, any signed MM, GBSA or total | 0.000181 | 0.01 |
+| Reference ΔMM versus independent Coulomb plus Lennard-Jones pairs | 4.105 × 10⁻⁸ | 10⁻⁶ |
+| Either OpenMM platform versus AMBER, any role MM or polar GB | 0.824344 | 2 |
+| Either OpenMM platform versus AMBER, signed MM or polar GB | 0.00094004 | 0.03 |
+
+A second RTX 2080 Ti (GPU 2) reevaluated the four archived geometries and produced a byte-identical CUDA energy file. Independently repeating minimization from the starting structure on GPU 2 produced a maximum per-atom displacement of 1.49 × 10⁻⁹ nm from the archived coordinates at iteration 60. The fixed coordinates are the reference for energy replay. [Per-structure differences and resource measurements](receipt.json).
+
+## Reopen or reproduce the result
+
+Download and extract the [matched topology package](https://git.uibcdf.org/attachments/82c8a662-8656-4f7e-a910-b27bfd8b5632) into `base/` and the [four-structure supplement](https://git.uibcdf.org/attachments/56dc29a0-5a7f-4f79-aa83-b4c7faa59ed8) into `series/`. The supplement is 369,271 bytes and has SHA-256 `13e6694a0e5a73ad086b7744608d850ea42775f5486db7a38416efc404784725`. Both archives include member checksums. From their common parent, use the BindingMT development installation containing `bindingmt.free_energy`.
+
+```bash
+(cd base && sha256sum -c SHA256SUMS)
+(cd series && sha256sum -c SHA256SUMS)
+python series/mm_gbsa_relaxation.py base series replayed-endpoint.json
+```
+
+The [receiver](../../../../examples/mm_gbsa_relaxation.py) checks the preparation and ordered, independently qualified measurements, then constructs and saves a BindingMT result from the reported components. An installed wheel produced the archived record in order `[3, 0, 2, 1]`. A separate source installation reproduced each row and the summary after relocating the inputs. Swapping two indices in the independent comparison caused the receiver to reject it. A cold process with OpenMM imports disabled opened the original JSON alone and preserved its record ID. This minimal read uses the saved file.
+
+```python
+from bindingmt.free_energy import MMGBSAResult
+
+record = MMGBSAResult.read("series/endpoint.json", experimental=True)
+assert record.to_dict()["structure_indices"] == [3, 0, 2, 1]
+```
+
+The next software check is to accept the matched AMBER triplet and reject the altered impropers through MolSysMT's public parameter-inheritance operation, then run these four structures through BindingMT's planned `estimate_mm_gbsa`. The five-ligand affinity study has a separate population and requires matched preparation and equilibrium sampling at 302 K. [BindingMT work item](https://git.uibcdf.org/MolI/bindingmt/issues/67) · [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711) · [Registered experimental series](../free_energy_lysozyme_2026-12-02/README.md#affinity-series-anchored-at-181l).
