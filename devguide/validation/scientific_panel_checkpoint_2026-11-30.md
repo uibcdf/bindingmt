@@ -524,3 +524,36 @@ exhaustiveness 8** to complete the matched effort pair. Ruff lint and
 format, the developer-guide indexes, the two reporting tests and local
 validation of 79 runtime paths and 709 installed-test files passed.
 Remote CI is skipped for this source checkpoint.
+
+## Completed 1STP rigid seed-42 pair — 2026-12-01
+
+Row 15 used the same frozen 1STP/BTN receptor and rigid ligand PDBQT,
+reference, box and 16-heavy-atom correspondence as row 14. With seed 42
+and exhaustiveness 8, Vina 1.2.7 returned one pose and recovered the
+reference in first position at 0.16147852024340573 Å. At exhaustiveness
+1, all five poses from row 14 exceeded 2 Å (minimum
+8.404488034675284 Å). The two rows complete the effort comparison for
+this seed and preparation.
+[Execution receipt and matched pair](data/panel_0.4.0/execution_row_015_2026-12-01.json).
+
+The saved-input audit returned `consistent`. An independent process
+reopened the relocated H5BDM, verified its ligand-to-frame binding and
+reproduced the original result and evaluation byte for byte. The merged
+carrier omitted the separate charge and atom-type assignment reports.
+The original inputs retain both reports. Before execution, all 45
+canonical results, evaluations and relocated archives from the
+preceding 15 rows matched their recorded digests. Shared custody and
+molecular plausibility remain work for panel closeout.
+
+The approved Ixtlilton window was 18:32:24–18:47:24 UTC−06:00.
+The native search took 6.35 s. The row workflow took 36.32 s and
+the archive check took 67.84 s. Both units used one logical CPU
+and one native worker, with zero swap. The units were collected
+before the turn was released at 18:35:12 UTC−06:00.
+
+The ledger has **16 of 24** rows completed and evaluated, with 58 returned
+poses. Resume with **row 16, 1STP/BTN rigid, seed 2026, exhaustiveness 1**,
+then row 17 at exhaustiveness 8 to complete the rigid arm. Ruff lint and
+format, the developer-guide indexes, the two reporting tests and local
+validation of 79 runtime paths and 709 installed-test files passed.
+Remote CI is skipped for this source checkpoint.

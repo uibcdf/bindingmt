@@ -1,0 +1,365 @@
+{
+  "schema": "bindingmt.dev.panel_0.4.0_execution_batch@1",
+  "date": "2026-12-01",
+  "owner_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/8",
+  "registration": {
+    "sha256": "482487ab7a2bae590e739e202c1fbd62d4ccc40fecb1789407662333b7fb7510",
+    "bytes": 35913
+  },
+  "prior_row_receipt": {
+    "sha256": "8cd0766c05d74207f1cc9f4c651754c9b9d573aa318d19806a395e5a37af06af",
+    "bytes": 14930
+  },
+  "runtime": {
+    "bindingmt_registered_runtime_tree": "35b2a507b35ca9b1d8a9c601e93b4834c153d4bc",
+    "bindingmt_frozen_checkout": "b73a8f7b4528fb344a24c2eb16cd728ae1ed6b2e",
+    "molsysmt_commit": "cf88578e1243bef72d46e4ab0e3043994dbd8437",
+    "vina": "1.2.7",
+    "bindingmt_reported_version": "0.1.0+68.gb2bf853c",
+    "molsysmt_reported_version": "0.23.0+1045.gbe9aadc06"
+  },
+  "source_checkout": "75e064a9756e2af45c6293b030c7d371ad40fbb9",
+  "captured_receptor_sha256": "b1b0ecf9a52ad613690728852ce8ed88aae2277bfa85bbd6ccec32a7a44b775d",
+  "captured_ligand_sha256": "741bc0fc99aeb79e6b171dd2329d1d919a516453a10f3e9c013e10f649ec20eb",
+  "observed_case": {
+    "observed_h5msm_sha256": "751ba1b782a24993c01308c9ecc7eb8f2cfc60fe9ca2032a2c8c1cb3bc23c5fa",
+    "observed_comparison_atoms": 16,
+    "written_to_observed_sha256": "f5d5c44f92e2ea32eef7675e007f6d89fa24b9abec9ae42126c95a240dffe3b3",
+    "box": {
+      "center": [
+        11.4195,
+        2.371,
+        -11.3725
+      ],
+      "size": [
+        22.545,
+        22.004,
+        23.519
+      ]
+    }
+  },
+  "completed_rows": [
+    {
+      "index": 15,
+      "case": "1STP",
+      "arm": "rigid",
+      "seed": 42,
+      "exhaustiveness": 8,
+      "local_directory": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-015-turn-20261201T183224",
+      "captured_input_audit": "consistent",
+      "native_search_seconds": 6.348392569998396,
+      "bindingmt_call_seconds": 9.060837285000162,
+      "row_workflow_seconds": 36.32044656300059,
+      "criterion": {
+        "metric": "positional_rmsd",
+        "unit": "angstrom",
+        "cutoff": 2.0,
+        "comparison": "<=",
+        "alignment": "none",
+        "symmetry_correction": "none",
+        "coordinate_frame": "caller_declared_shared_receptor_frame",
+        "atom_scope": "retained_pose_atoms",
+        "atom_correspondence": "caller_declared_positional",
+        "top_n_basis": "result_order"
+      },
+      "poses": [
+        {
+          "id": "pose_1",
+          "position": 1,
+          "rank": 1,
+          "mapped_atoms": 16,
+          "rmsd_angstrom": 0.16147852024340573,
+          "vina_kcal_per_mol": -10.197,
+          "recovered": true
+        }
+      ],
+      "top_n": [
+        {
+          "requested": 1,
+          "considered": 1,
+          "recovered": true
+        },
+        {
+          "requested": 5,
+          "considered": 1,
+          "recovered": true
+        }
+      ],
+      "merged_carrier_omitted_assignment_reports": [
+        "partial_charge_assignment",
+        "atom_type_assignment"
+      ],
+      "row_admission": {
+        "owner": "BindingMT / Diego Prada Gracia",
+        "repository": "MolI/bindingmt",
+        "start": "2026-12-01T18:32:24-06:00",
+        "stop": "2026-12-01T18:47:24-06:00",
+        "unit": "bindingmt-panel-row015-20261201t183224",
+        "checkout": "75e064a9756e2af45c6293b030c7d371ad40fbb9",
+        "command": [
+          "/fast_data/home/diego/miniconda3/envs/MolI_dev@3.14/bin/python",
+          "-B",
+          "/fast_data/home/diego/repos@MolI/bindingmt/devguide/validation/data/panel_0.4.0/registered_search.py",
+          "execute",
+          "/fast_data/home/diego/repos@MolI/bindingmt/devguide/validation/data/panel_0.4.0/registration_2026-11-30.json",
+          "15",
+          "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-015-turn-20261201T183224/row"
+        ],
+        "starting_mem_available_kib": 57932408,
+        "scratch_free_bytes": 87257546752,
+        "reserve_kib": 16777216,
+        "row_ceiling_s": 600,
+        "limits": {
+          "cpu.max": "100000 100000",
+          "memory.high": "10737418240",
+          "memory.max": "12884901888",
+          "memory.swap.max": "0",
+          "pids.max": "128"
+        },
+        "cpu": 6,
+        "initial_host_pressure": {
+          "cpu": "some avg10=0.00 avg60=0.15 avg300=0.64 total=606910310\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+          "memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=23100920\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=21379670\n",
+          "io": "some avg10=0.00 avg60=0.00 avg300=0.00 total=70914497\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=68846313\n"
+        }
+      },
+      "execution_resources": {
+        "exit_code": 0,
+        "interruption": null,
+        "completed_at": "2026-12-01T18:33:45.252886-06:00",
+        "seconds": 36.32044656300059,
+        "minimum_mem_available_kib": 57091848,
+        "sampled_peak_unit_memory_bytes": 759484416,
+        "cgroup_peak_memory_bytes": 759484416,
+        "cgroup_memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "final_host_pressure": {
+          "cpu": "some avg10=0.18 avg60=0.11 avg300=0.56 total=607017571\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+          "memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=23100920\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=21379670\n",
+          "io": "some avg10=0.00 avg60=0.00 avg300=0.00 total=70918238\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=68849795\n"
+        },
+        "owned_child_exited": true
+      },
+      "readback_and_archive": {
+        "h5bdm_path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-015-turn-20261201T183224/archive-01/relocated/docking.h5bdm",
+        "h5bdm": {
+          "sha256": "9146e5c965422d9de6c2c827d31fafcb24dbaaac37a07c596c747931e6c0da72",
+          "bytes": 44124004
+        },
+        "result_and_evaluation_byte_identical": true,
+        "verified_pose_bindings": [
+          {
+            "pose_id": "pose_1",
+            "pose_index": 0,
+            "structure_index": 0,
+            "chemical_state_index": 0,
+            "verified_scope": "ligand"
+          }
+        ],
+        "packing": {
+          "exit_code": 0,
+          "seconds": 49.552,
+          "minimum_kib": 52616988,
+          "reserve_kib": 13631488,
+          "cpu": 6,
+          "nice": 10,
+          "interruption": null
+        },
+        "readback": {
+          "exit_code": 0,
+          "seconds": 18.023,
+          "minimum_kib": 52279208,
+          "reserve_kib": 13631488,
+          "cpu": 6,
+          "nice": 10,
+          "interruption": null
+        }
+      },
+      "retained_files": {
+        "supervise.py": {
+          "sha256": "ef7a43aeceaa8ca7950e83d2a3b1c1e62887a6d2a7a555aba60cac008304a8c1",
+          "bytes": 4062
+        },
+        "run_cell.py": {
+          "sha256": "13608d4a1476086f91316bdd6d432474f0e6eab547dddffee50666976723b20e",
+          "bytes": 2402
+        },
+        "admission.json": {
+          "sha256": "5125c1e8c6eaae0b94d4a3bda2b9800cff63325c6a17597811ae32170f87fc79",
+          "bytes": 1456
+        },
+        "execution.log": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "resources.json": {
+          "sha256": "e9feaff4072f19e501059ff4d68ea3fda319befb5c465145b7f1faa8615d8844",
+          "bytes": 799
+        },
+        "row/dispatch.json": {
+          "sha256": "298211e99158ebd84cc63583b7ae9006c871356cc83215ccaf20f1ce7ce481fe",
+          "bytes": 600
+        },
+        "row/engine-return.json": {
+          "sha256": "a7ed3c7ac81a708c0be6c8c2dda79305db8098ad4f2bd6668cc822fd41da5c35",
+          "bytes": 122
+        },
+        "row/result.json": {
+          "sha256": "79ead9042c5359396c78af6e65f24959999a3711a4635d6b4e1eeb38b31bde99",
+          "bytes": 18466717
+        },
+        "row/audit.json": {
+          "sha256": "31b1fccb89f5a0437d45f2ec19314ebe3e2d4c189290a710e263844c8389347c",
+          "bytes": 14154
+        },
+        "row/redocking.json": {
+          "sha256": "08c22ba5222303f03c1ab6653bb3de5a4cad360e56692069df1ea6f129fbcc72",
+          "bytes": 8834133
+        },
+        "archive-01/receipt.json": {
+          "sha256": "cbb9f638f5265af886c897b47daa7508d7e1b4ac2a59bcb1c0b1ad98dad3895a",
+          "bytes": 1727
+        },
+        "archive-01/complex.h5msm": {
+          "sha256": "e41627a6893ef7ad10a9bb2551f67fad37cd80c869320005e3be48ca56cc1f76",
+          "bytes": 25648334
+        },
+        "archive-01/docking.h5bdm": {
+          "sha256": "9146e5c965422d9de6c2c827d31fafcb24dbaaac37a07c596c747931e6c0da72",
+          "bytes": 44124004
+        },
+        "archive-01/relocated/docking.h5bdm": {
+          "sha256": "9146e5c965422d9de6c2c827d31fafcb24dbaaac37a07c596c747931e6c0da72",
+          "bytes": 44124004
+        },
+        "pack-01.log": {
+          "sha256": "c78aebb2be682e87145cd09854fb91f7f0c206f9e0d9c505b713477e27729249",
+          "bytes": 1490
+        },
+        "pack-01-resources.json": {
+          "sha256": "576812daf35388bc7dc3f4d00b5e85af5feadf852647e51fd7bc8b7617fe4de0",
+          "bytes": 146
+        },
+        "readback-01.log": {
+          "sha256": "46d016b9683fce4cd74f302cd838b1ca1a33d0c94a9c22458b0660c6fc3c1b59",
+          "bytes": 1270
+        },
+        "readback-01-resources.json": {
+          "sha256": "33808fe442049fe77fd56c5961b82374dde2e4ee7a115a570cd7dffde3205e24",
+          "bytes": 146
+        },
+        "replay-01/receipt.json": {
+          "sha256": "7c22cd755826497f5fd82a1f115f6170402c0894b3f2e5741c4879241b796d89",
+          "bytes": 1081
+        },
+        "replay-01/result.json": {
+          "sha256": "79ead9042c5359396c78af6e65f24959999a3711a4635d6b4e1eeb38b31bde99",
+          "bytes": 18466717
+        },
+        "replay-01/audit.json": {
+          "sha256": "31b1fccb89f5a0437d45f2ec19314ebe3e2d4c189290a710e263844c8389347c",
+          "bytes": 14154
+        },
+        "replay-01/redocking.json": {
+          "sha256": "08c22ba5222303f03c1ab6653bb3de5a4cad360e56692069df1ea6f129fbcc72",
+          "bytes": 8834133
+        }
+      }
+    }
+  ],
+  "matched_effort_pair": [
+    {
+      "row_index": 14,
+      "exhaustiveness": 1,
+      "returned": 5,
+      "first_pose_rmsd_angstrom": 8.404488034675284,
+      "minimum_rmsd_angstrom": 8.404488034675284,
+      "first_pose_recovered": false,
+      "top_five_recovered": false,
+      "any_returned_recovered": false
+    },
+    {
+      "row_index": 15,
+      "exhaustiveness": 8,
+      "returned": 1,
+      "first_pose_rmsd_angstrom": 0.16147852024340573,
+      "minimum_rmsd_angstrom": 0.16147852024340573,
+      "first_pose_recovered": true,
+      "top_five_recovered": true,
+      "any_returned_recovered": true
+    }
+  ],
+  "preflight": {
+    "earlier_dry_control": {
+      "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/rows-014-015-turn-20261201T180326/verify-rigid.log",
+      "sha256": "9c9e27dd43c9c657670d0bc8844df1d73729951df696ee38ff7fdbf02c4f6878",
+      "bytes": 1795
+    },
+    "engine_attempts": 0,
+    "verified_prior_artifacts": 45,
+    "verified_identical_inputs_and_maps": 5
+  },
+  "qualification": {
+    "scope": "completed matched effort pair of 1STP/BTN, rigid arm, seed 42",
+    "molecular_plausibility": "unassessed in this increment",
+    "assignment_reports_retained_on_registered_inputs": true,
+    "durable_archive_custody": "local checkout; shared custody pending panel closeout"
+  },
+  "ledger": {
+    "eligible": 24,
+    "attempted": 16,
+    "completed": 16,
+    "evaluated": 16,
+    "returned_poses": 58,
+    "next_row_index": 16,
+    "next_row": {
+      "case": "1STP",
+      "arm": "rigid",
+      "seed": 2026,
+      "exhaustiveness": 1,
+      "status": "eligible_unattempted"
+    }
+  },
+  "turn": {
+    "approved_from": "2026-12-01T18:32:24-06:00",
+    "approved_until": "2026-12-01T18:47:24-06:00",
+    "released_at": "2026-12-01T18:35:12-06:00",
+    "coordination_issue": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1",
+    "owned_units_collected": true,
+    "local_directory": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-015-batch-20261201T183224",
+    "retained_files": {
+      "execute.sh": {
+        "sha256": "55f5fe6d53256215f5c3e6c60054fb08a4f51cc3cc1f2cef7d9be5f951f29e60",
+        "bytes": 1940
+      },
+      "archive.sh": {
+        "sha256": "932c59147f918c606b5623487349d4181a0e51c20e7a6ecb4d1dee51b5854c8f",
+        "bytes": 987
+      },
+      "turn-announcement.md": {
+        "sha256": "4e3c8c371d85c600ba705bacf1b55a671eb838ae4b5aed0a9faad46149873efb",
+        "bytes": 740
+      },
+      "turn-release.md": {
+        "sha256": "5d955cb6aef9df2ad4afc3b62d42301b74f07246a96cbb5e41301d913f3974b9",
+        "bytes": 601
+      },
+      "turn.log": {
+        "sha256": "a9400ece798e003bac4dec0f74a04ab7fdad1855f1e996f23a2b49feeed2737e",
+        "bytes": 3728
+      },
+      "unit-closeout.txt": {
+        "sha256": "e69012679e4625404525f82b2c9fd99a09201ef840f932d93a11116800160fd1",
+        "bytes": 260
+      },
+      "released-at.txt": {
+        "sha256": "cb4a81ed9deee57dd85cfa5550afa8bc7eccbcca463539937e616414c87afe3d",
+        "bytes": 26
+      },
+      "prior-artifact-check.txt": {
+        "sha256": "14aed0199ec5861e9e287a94dff7af2333f2b2d997c61112ce131bbac5fa51da",
+        "bytes": 9943
+      }
+    }
+  },
+  "remote_ci": "skipped_local_increment"
+}

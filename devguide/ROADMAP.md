@@ -503,9 +503,9 @@ has verified archives for all twelve rows. In both arms, rank-1 recovery
 was 1 of 3 at exhaustiveness 1 and 3 of 3 at exhaustiveness 8. The
 [first 1STP rigid pair](validation/scientific_panel_checkpoint_2026-11-30.md#first-1stp-rigid-pair--2026-12-01)
 adds two verified rows with rank-1 recoveries at 0.147 Å and 0.220 Å.
-[Row 14](validation/scientific_panel_checkpoint_2026-11-30.md#1stp-rigid-seed-42-at-exhaustiveness-1--2026-12-01)
-recorded an evaluated nonrecovery with its relocated archive. Resume at
-row 15, 1STP/BTN rigid, seed 42, exhaustiveness 8, under the
+The [completed 1STP seed-42 pair](validation/scientific_panel_checkpoint_2026-11-30.md#completed-1stp-rigid-seed-42-pair--2026-12-01)
+recovered at exhaustiveness 8 and brings the ledger to sixteen rows.
+Resume at row 16, 1STP/BTN rigid, seed 2026, exhaustiveness 1, under the
 [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md).
 
 The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) gives [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) a four-receptor prepared

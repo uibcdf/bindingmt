@@ -30,10 +30,10 @@ relocated readback. The [completed 1HSG case](validation/scientific_panel_checkp
 has twelve evaluated rows. Both arms recovered in the first pose
 for one of three seeds at exhaustiveness 1 and all three at
 exhaustiveness 8. The [first 1STP rigid pair](validation/scientific_panel_checkpoint_2026-11-30.md#first-1stp-rigid-pair--2026-12-01)
-recovered the reference at both efforts. [Row 14](validation/scientific_panel_checkpoint_2026-11-30.md#1stp-rigid-seed-42-at-exhaustiveness-1--2026-12-01)
-recorded a nonrecovery at exhaustiveness 1 with seed 42 and brings the
-ledger to fifteen of 24 rows. Resume at row 15 with exhaustiveness 8 in
-the next confirmed turn. The
+recovered the reference at both efforts. The [completed 1STP seed-42 pair](validation/scientific_panel_checkpoint_2026-11-30.md#completed-1stp-rigid-seed-42-pair--2026-12-01)
+recovered the reference at exhaustiveness 8 and brings the ledger to
+sixteen of 24 rows. Resume at row 16 with seed 2026 and exhaustiveness 1
+in the next confirmed turn. The
 [binding request quickstart receipt](binding_site_owner_receiving.md#public-request-quickstart)
 records the source example under both Pint policies.
 
