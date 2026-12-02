@@ -16,15 +16,17 @@ cross-checks p-xylene MM and polar GB in two engines. Four changed
 impropers cause the published partners to fail parameter inheritance.
 The [matched positive control](validation/data/free_energy_lysozyme_positive_2026-12-02/README.md)
 reproduces the cross-pair sum within 4.11 × 10⁻⁸ kJ/mol and supplies
-the first saved molecular endpoint from reported components. Verify
-MolSysMT's public AMBER model import against the two controls and replay
-the four frozen p-xylene structures through BindingMT. The five-ligand experimental series
-anchored at 181L follows the live calculation.
+the first saved molecular endpoint from reported components. BindingMT
+reproduced the four archived structures through MolSysMT's public AMBER
+importer and saved the result. The public cross-model inheritance check
+is the remaining provider dependency for `estimate_mm_gbsa`. The
+five-ligand experimental series anchored at 181L follows the live calculation.
 The [CUDA evaluation](validation/data/free_energy_lysozyme_cuda_2026-12-02/README.md)
 qualifies the local GPU route against the AMBER MM and polar-GB checks on
 this frame. For the [four distinct bound geometries](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md),
 CUDA double and Reference agree on every total endpoint within 0.000173 kJ/mol.
 The independently installed BindingMT receiver preserved the requested order.
+[Importer replay](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#replay-through-the-public-amber-importer) ·
 [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).
 
 The [0.2.0 source milestone](releases/0.2.0_candidate.md) marks the agreed

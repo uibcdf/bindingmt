@@ -498,12 +498,15 @@ register the raw AMBER/OpenMM comparison, a real parameter-inheritance
 failure and five sequence-matched ligand structures for later prediction.
 BindingMT has saved and independently reopened the [matched p-xylene
 endpoint](validation/data/free_energy_lysozyme_positive_2026-12-02/README.md).
-Receive MolSysMT's AMBER import and inheritance check on the two archived
-controls, then reproduce the four [p-xylene relaxation checkpoints](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md)
-through the live operation. CUDA double, CPU Reference and AMBER have qualified
+The public AMBER importer reproduced the four p-xylene relaxation
+checkpoints and supplied a saved Reference result in the requested order.
+Receive the cross-model parameter-inheritance check on the two archived
+controls, then run the same geometries through `estimate_mm_gbsa`.
+CUDA double, CPU Reference and AMBER have qualified
 the frozen geometries, including the change in sign as the original short
 contacts relax. The [Ixtlilton platform comparison](validation/data/free_energy_lysozyme_cuda_2026-12-02/README.md)
 records the cost of reusing the three contexts.
+[Importer replay](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#replay-through-the-public-amber-importer) ·
 [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).
 
 Panel admission is tracked in [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8).

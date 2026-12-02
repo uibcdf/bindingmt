@@ -12,9 +12,9 @@ The [design study](binding_free_energy_design.md) records the scientific
 distinctions and the executed OpenMM 8.6.1 probes. These measured
 three-system arithmetic on two synthetic particles and loaded a dry
 62-atom AMBER solute. BindingMT has since saved independently checked
-lysozyme–p-xylene results for four bound geometries in one chemical state. The
-next milestone evaluates these structures through the public MolSysMT AMBER
-operation. Its output is the single-trajectory endpoint estimate
+lysozyme–p-xylene results for four bound geometries in one chemical state,
+including a replay through the public MolSysMT AMBER importer. The result
+is the single-trajectory endpoint estimate
 `ΔE_MM + ΔG_GBSA` for the supplied bound snapshots. Record solute
 entropy and the standard-state correction as omitted in this profile.
 [Probe receipt](validation/data/free_energy_openmm_2026-12-01/receipt.json).
@@ -22,7 +22,8 @@ entropy and the standard-state correction as omitted in this profile.
 BindingMT chooses the binding states, endpoint model and sampling, combines
 energies and saves the result. MolSysMT manages the molecular inputs,
 maps, parameterized models, coordinates and queries to the OpenMM engine.
-The parameterized AMBER input is the outstanding provider capability.
+The outstanding provider capability is the inheritance check across the
+three parameterized AMBER inputs.
 The [molecular reference](validation/data/free_energy_lysozyme_2026-12-02/README.md)
 now reproduces the three raw p-xylene energies in OpenMM and cross-checks
 MM and polar GB with AMBER. Four reordered improper torsions disqualify
@@ -37,8 +38,10 @@ established the CUDA double setup. Reusing three contexts for four
 gave endpoints from +201.18 to −81.46 kJ/mol. CPU Reference reproduced
 each CUDA endpoint within 0.000173 kJ/mol, and AMBER corroborated the
 mechanical and polar GB changes. A second GPU reproduced the archived
-energies exactly. Use the four distinct structures to qualify the live
-provider path in order `[3, 0, 2, 1]`.
+energies exactly. The public importer at MolSysMT `ab434ec69` then
+reproduced all 36 archived Reference energies in order `[3, 0, 2, 1]`
+and supplied the effective profile and force groups. BindingMT saved this
+run through its reported-component result API. [Live importer replay](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#replay-through-the-public-amber-importer).
 [BindingMT ownership record](https://git.uibcdf.org/MolI/bindingmt/issues/67) ·
 [MolSysMT AMBER proposal](https://git.uibcdf.org/MolI/molsysmt/issues/711).
 
@@ -113,8 +116,10 @@ report and live AMBER energy query. 3PTB remains the charged-site alternative.
 
 The planned `estimate_mm_gbsa` entry point will evaluate an ordered selection
 of bound structures from the same three supplied AMBER files and return the existing result type.
-Its molecular run depends on MolSysMT's verified AMBER import and
-parameter-inheritance report. Callers will provide the files by role.
+Callers will provide the files by role. The public MolSysMT importer and
+energy queries have a replay on the fixed fixture. Admission of a triplet
+through this entry point still requires the provider comparison of
+intrapartner parameters.
 
 ```python
 import json
@@ -162,18 +167,16 @@ prepared axis must have coordinates in the fixed-state H5MSM.
    numeric query preserves the requested order. Whole-axis permutation, if
    preparation needs it, belongs to `msm.permute_atoms(..., return_report=True)`.
    [Provider receiving evidence](validation/data/free_energy_openmm_2026-12-01/README.md#molsysmt-provider-operations-on-2026-12-02).
-3. Ask MolSysMT to receive each complete AMBER model with `NoCutoff`,
-   OBC2/ACE, dielectric constants 1.0 and 78.5, zero ionic screening,
-   unconstrained bonds, `rigidWater=False` and `removeCMMotion=False`.
-   Verify the returned model settings and evidence against the endpoint
-   request before evaluation. The existing MolSysMT native-plus-XML builder
-   returns a parameterized model and maps for its own input recipe. Its
-   compact model inspection does not certify AMBER parameter inheritance.
-   The AMBER reader at `4326f837` returned the full input in the
-   three-atom water control. The first planned profile receives three
-   complete files. [Mapped XML models](https://git.uibcdf.org/MolI/molsysmt/issues/671) ·
-   [Selected-reader defect](https://git.uibcdf.org/MolI/molsysmt/issues/710) ·
-   [Requested AMBER route](https://git.uibcdf.org/MolI/molsysmt/issues/711).
+3. Import each complete model with
+   `msm.molecular_mechanics.import_amber_model(carrier, topology, atom_map, structure_indices=indices)`.
+   Pass a map from the carrier to the requested role, composing the complex
+   map with the partner map for each isolated model. The importer returns
+   `system`, `atom_map` and `report` using
+   `molsysmt.amber_obc2_ace_model@1`. Verify the scope and the effective
+   settings against the endpoint request before evaluation. The fixed
+   profile is `NoCutoff`, OBC2/ACE, dielectric constants 1.0 and 78.5,
+   zero ionic screening, unconstrained bonds, `rigid_water=False` and
+   `remove_center_of_mass_motion=False`. [Provider import](https://git.uibcdf.org/MolI/molsysmt/commit/ab434ec69df2d9a103ece089abf56dbeb5d9c96d).
 4. Consume MolSysMT's mapped parameter checks for partial and net charges,
    GB radii and screening, bonds, angles, torsions, ordinary 12–6 pairs,
    exclusions and 1–4 exceptions. Require the resolved ACE coefficient of
@@ -240,8 +243,9 @@ and ParmEd use in the independent reference scripts stays in validation.
 
 The synthetic control exercises live MolSysMT energy queries. The four
 real p-xylene geometries exercise the manifest, role checks, ordered endpoint
-arithmetic and detached result on two installations using reported components. Once
-MolSysMT reports the mapped AMBER parameters and model settings, run
+arithmetic and detached result on two installations using reported components.
+The same inputs now pass through the public MolSysMT AMBER importer.
+Once MolSysMT compares the parameters across the three mapped models, run
 `estimate_mm_gbsa` on the archived molecular inputs, compare each term
 with the frozen reference and replay the live operation on a second installation.
 

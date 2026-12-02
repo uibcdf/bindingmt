@@ -50,4 +50,16 @@ record = MMGBSAResult.read("series/endpoint.json", experimental=True)
 assert record.to_dict()["structure_indices"] == [3, 0, 2, 1]
 ```
 
-The next software check is to accept the matched AMBER triplet and reject the altered impropers through MolSysMT's public parameter-inheritance operation, then run these four structures through BindingMT's planned `estimate_mm_gbsa`. The five-ligand affinity study has a separate population and requires matched preparation and equilibrium sampling at 302 K. [BindingMT work item](https://git.uibcdf.org/MolI/bindingmt/issues/67) · [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711) · [Registered experimental series](../free_energy_lysozyme_2026-12-02/README.md#affinity-series-anchored-at-181l).
+## Replay through the public AMBER importer
+
+MolSysMT `ab434ec69` imported the matched `.prmtop` files and supplied the effective OBC2/ACE models, maps and force groups. From the independently installed BindingMT wheel, the replay queried the imported models and matched all 36 archived Reference energies exactly in state 0 and order `[3, 0, 2, 1]`. The largest absolute difference across the signed MM, GBSA and total terms versus CUDA double was 0.00018073 kJ/mol, below the limit of 0.01. BindingMT saved the new endpoint from these reported components, reopened it and verified the four input identities. [MolSysMT importer](https://git.uibcdf.org/MolI/molsysmt/commit/ab434ec69df2d9a103ece089abf56dbeb5d9c96d) · [Import replay receipt](import-receipt.json) · [Full reports and saved result](import-replay.zip).
+
+BindingMT's preparation manifest links the carrier to the complex, then the complex to each partner. Compose those maps in MolSysMT before calling the importer, which takes one map from the carrier to the requested role. Reversing the carrier's full atom axis for structure 3 reproduced each of the nine role energies exactly with composed maps. The same carrier with the old complex map raised a structural inconsistency.
+
+With the provider source and BindingMT's `free_energy` API installed, run the replay from the common parent of the extracted inputs. Use a new directory for the output. The script is alongside this guide in the BindingMT checkout.
+
+```bash
+python /path/to/replay_imported_amber.py base series imported-result
+```
+
+The provider's independent control found two reordered improper torsions in each original partner. The matched partners preserved their improper terms. The importer validates individual models. MolSysMT #711 still owns the public comparison of bonded and nonbonded terms between each model and the corresponding atoms of the complex. That comparison is required to accept supplied triplets through BindingMT's planned `estimate_mm_gbsa`. The five-ligand affinity study requires matched preparation and equilibrium sampling at 302 K. [BindingMT work item](https://git.uibcdf.org/MolI/bindingmt/issues/67) · [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711) · [Registered experimental series](../free_energy_lysozyme_2026-12-02/README.md#affinity-series-anchored-at-181l).

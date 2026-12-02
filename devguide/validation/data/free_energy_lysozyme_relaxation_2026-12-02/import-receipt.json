@@ -1,0 +1,193 @@
+{
+  "owner": "https://git.uibcdf.org/MolI/bindingmt/issues/67",
+  "case": "Fixed-state T4 lysozyme L99A and p-xylene, successive bound-complex relaxation checkpoints",
+  "provider_issue": "https://git.uibcdf.org/MolI/molsysmt/issues/711",
+  "provider": {
+    "runtime_source_commit": "ab434ec69df2d9a103ece089abf56dbeb5d9c96d",
+    "distribution_stamp": "0.23.0+1045.gbe9aadc06",
+    "runtime_native_module_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+    "importer_sha256": "3d777d67fb557c31fd0817d2504142243dc80aa09a6ab91771db80833c4f82c1",
+    "control_script_sha256": "852616df67cc5be8c337e6ff6ac3a06396873ab4e49b452bf5b8ca7bdd84ec37",
+    "model_report_schema": "molsysmt.amber_obc2_ace_model@1",
+    "comparison_scope": "The live import checks an individual role. The provider control script compares this fixture’s ordered impropers. General cross-model parameter inheritance remains open."
+  },
+  "bindingmt": {
+    "source_commit": "f0ce7e8a4d7111a37d455f99c29e159f80cc804b",
+    "version": "0.4.0+3.gf0ce7e8a",
+    "wheel": "bindingmt-0.4.0+3.gf0ce7e8a-py3-none-any.whl",
+    "wheel_sha256": "33312b6a47a114f3aa969a1aac94a42680bf4d89e6cdb84886616eebf3b23f67"
+  },
+  "inputs": {
+    "base_archive_sha256": "4eb20c74b158587f86264d52338f933a5b80e9bd320f67abd69c1eb9c21eb462",
+    "supplement_sha256": "13e6694a0e5a73ad086b7744608d850ea42775f5486db7a38416efc404784725",
+    "series_h5msm_sha256": "8ee3e112e5b95d4aaaecd82bfee516366cdbd768499ce8c04566656107d25e8e"
+  },
+  "host": {
+    "hostname": "ixtlilton",
+    "python": "3.14.10",
+    "platform": "Reference",
+    "openmm": "8.6.1"
+  },
+  "replay": {
+    "platform": "Reference",
+    "unit": "kJ/mol",
+    "structure_indices": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "max_abs_reference_role_error": 0.0,
+    "reference_role_limit": 1e-06,
+    "max_abs_cuda_signed_error": 0.00018073018568998123,
+    "cuda_signed_limit": 0.01,
+    "reversed_carrier_axis": {
+      "structure_index": 3,
+      "role_errors": {
+        "complex": 0.0,
+        "receptor": 0.0,
+        "ligand": 0.0
+      },
+      "stale_map_rejected": true
+    },
+    "endpoint_record_id": "e8d00874-566e-4808-a5a5-efc32675233e",
+    "endpoint_sha256": "5dcce593f511a5aeebf4edef1731cfd28b93800b49bc13e23b86a399aa740785",
+    "energy_sha256": "ff7fa3148f5cc23f4d3323e77f15fedbc993d856c97e3acd1b92fa95d0da8012",
+    "chemical_state_index": 0,
+    "source_recipe_sha256": "e5225668e959b28cf42b44e44ed3d6fbc1c57ce02daa66473a4d60dbf809190b",
+    "role_atom_counts": {
+      "complex": 2621,
+      "receptor": 2603,
+      "ligand": 18
+    },
+    "measured_reference_role_terms": 36,
+    "endpoint_totals_kJ_per_mol": [
+      -81.46399779372484,
+      201.1773989846395,
+      -43.4602825691132,
+      14.9898276308692
+    ],
+    "endpoint_readback_exact": true,
+    "relocated_inputs_verified": true
+  },
+  "independent_control": {
+    "comparison_frame_terms_agree": true,
+    "model_reports_identical": true,
+    "negative_reordered_impropers": {
+      "receptor": [
+        {
+          "complex_carrier_order": [
+            2517,
+            2520,
+            2534,
+            2521
+          ],
+          "negative_carrier_order": [
+            2521,
+            2520,
+            2517,
+            2534
+          ]
+        },
+        {
+          "complex_carrier_order": [
+            1994,
+            1993,
+            1990,
+            2007
+          ],
+          "negative_carrier_order": [
+            1990,
+            1993,
+            2007,
+            1994
+          ]
+        }
+      ],
+      "ligand": [
+        {
+          "complex_carrier_order": [
+            2607,
+            2608,
+            2609,
+            2610
+          ],
+          "negative_carrier_order": [
+            2608,
+            2609,
+            2607,
+            2610
+          ]
+        },
+        {
+          "complex_carrier_order": [
+            2605,
+            2603,
+            2604,
+            2606
+          ],
+          "negative_carrier_order": [
+            2604,
+            2605,
+            2603,
+            2606
+          ]
+        }
+      ]
+    }
+  },
+  "evidence_archive": {
+    "file": "import-replay.zip",
+    "sha256": "dadcfdc056ecfb780e4c83ae379e343e17a53e560b97f636305d445c5e3d2063",
+    "size_bytes": 26542
+  },
+  "qualification_cells": {
+    "pxylene-provider-import-wheel-01": {
+      "exit_code": 0,
+      "seconds": 30.618,
+      "minimum_kib": 42956916,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 269268
+    },
+    "pxylene-provider-import-wheel-02": {
+      "exit_code": 0,
+      "seconds": 38.371,
+      "minimum_kib": 40842948,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 274904
+    },
+    "pxylene-provider-independent-control-01": {
+      "exit_code": 0,
+      "seconds": 33.334,
+      "minimum_kib": 42973680,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 345852
+    },
+    "pxylene-provider-source-tests-01": {
+      "exit_code": 0,
+      "seconds": 5.514,
+      "minimum_kib": 44390560,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 250952
+    }
+  },
+  "source_tests": {
+    "files": [
+      "tests/test_mm_gbsa.py",
+      "tests/test_reporting_protocol.py"
+    ],
+    "passed": 33
+  }
+}
