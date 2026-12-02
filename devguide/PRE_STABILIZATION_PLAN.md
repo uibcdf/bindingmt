@@ -33,9 +33,9 @@ exhaustiveness 8. The [first 1STP rigid pair](validation/scientific_panel_checkp
 recovered the reference at both efforts. The [completed 1STP rigid arm](validation/scientific_panel_checkpoint_2026-11-30.md#completed-1stp-rigid-arm--2026-12-01)
 establishes the rigid baseline. The [completed saved comparison](validation/scientific_panel_checkpoint_2026-11-30.md#completed-saved-panel-comparison--2026-12-01)
 accounts for all 24 rows. All four arms recovered in the first pose at
-exhaustiveness 8 for all three seeds. Shared archive custody,
-provider-scoped plausibility and exact-candidate qualification remain
-pending. The
+exhaustiveness 8 for all three seeds. The [0.4.0 record](releases/0.4.0.md)
+links the shared archives, provider-scoped review and private source
+qualification. The
 [binding request quickstart receipt](binding_site_owner_receiving.md#public-request-quickstart)
 records the source example under both Pint policies.
 

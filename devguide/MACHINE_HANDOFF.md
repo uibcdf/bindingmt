@@ -85,10 +85,10 @@ includes all six matched arm pairs and verified archives. The
 [first 1STP rigid pair](validation/scientific_panel_checkpoint_2026-11-30.md#first-1stp-rigid-pair--2026-12-01)
 recovered the reference at both efforts. The [completed 1STP rigid arm](validation/scientific_panel_checkpoint_2026-11-30.md#completed-1stp-rigid-arm--2026-12-01)
 establishes the rigid baseline. The [completed saved comparison](validation/scientific_panel_checkpoint_2026-11-30.md#completed-saved-panel-comparison--2026-12-01)
-accounts for all 24 evaluated rows and 91 poses. Resume with shared
-archive custody and the provider-scoped plausibility review before
-qualifying the exact private source candidate under the
-[0.4.0 plan](validation/scientific_panel_plan_0.4.0.md).
+accounts for all 24 evaluated rows and 91 poses. The
+[0.4.0 record](releases/0.4.0.md) gives the shared archive and the
+provider-scoped review. It is the entry point for the private exact-source
+qualification.
 The registered runtime tree is retained at
 `.molsyssuite/bindingmt-panel-040.xVerSV/bindingmt-source-b73a8f7b/`.
 Put that root on `PYTHONPATH` before the current checkout when replaying

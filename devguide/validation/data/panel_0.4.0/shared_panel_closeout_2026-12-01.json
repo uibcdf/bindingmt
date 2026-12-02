@@ -1,0 +1,2096 @@
+{
+  "schema": "bindingmt.panel_0.4.0_closeout@1",
+  "scientific_checkpoint_commit": "bc24ea0ac93489a03d7be50b0cd2cabedcb7e06a",
+  "panel_custody": {
+    "path": "/fast_data_2/MolI/bindingmt/local_data/redocking-panel-0.4.0-20261201",
+    "manifest_sha256": "cf682006e41f620f65c9c85ef645102a74f235fb4ef39b47f758f20b9768a189",
+    "sha256sums_sha256": "a26c3484aa7fbbf7d7fd9b0ad5fc01efb7ad8169104775d5c09ea881edb22fcb",
+    "files": 285,
+    "bytes": 1350501088,
+    "method": "source and copied checksums verified for each complete file"
+  },
+  "review_custody": {
+    "path": "/fast_data_2/MolI/bindingmt/local_data/redocking-panel-0.4.0-20261201-review",
+    "manifest_sha256": "273c4201dc3761f0bfedc07fbfaacb6c085afe9eb1b65e23cbb52175185ec905",
+    "sha256sums_sha256": "7b3f3f9665fe3ea560f28b2be2de1de77e018332df309b4ea5528ee406e92b59",
+    "files": 8
+  },
+  "review": {
+    "schema": "bindingmt.panel_0.4.0_provider_review@1",
+    "shared_manifest_sha256": "cf682006e41f620f65c9c85ef645102a74f235fb4ef39b47f758f20b9768a189",
+    "provider": {
+      "molsysmt_commit": "cf88578e1243bef72d46e4ab0e3043994dbd8437",
+      "extension_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+      "standard_units": {
+        "nm": {
+          "[L]": 1,
+          "[M]": 0,
+          "[T]": 0,
+          "[K]": 0,
+          "[mol]": 0,
+          "[A]": 0,
+          "[Cd]": 0
+        },
+        "ps": {
+          "[L]": 0,
+          "[M]": 0,
+          "[T]": 1,
+          "[K]": 0,
+          "[mol]": 0,
+          "[A]": 0,
+          "[Cd]": 0
+        },
+        "K": {
+          "[L]": 0,
+          "[M]": 0,
+          "[T]": 0,
+          "[K]": 1,
+          "[mol]": 0,
+          "[A]": 0,
+          "[Cd]": 0
+        },
+        "mole": {
+          "[L]": 0,
+          "[M]": 0,
+          "[T]": 0,
+          "[K]": 0,
+          "[mol]": 1,
+          "[A]": 0,
+          "[Cd]": 0
+        },
+        "dalton": {
+          "[L]": 0,
+          "[M]": 1,
+          "[T]": 0,
+          "[K]": 0,
+          "[mol]": 0,
+          "[A]": 0,
+          "[Cd]": 0
+        },
+        "e": {
+          "[L]": 0,
+          "[M]": 0,
+          "[T]": 1,
+          "[K]": 0,
+          "[mol]": 0,
+          "[A]": 1,
+          "[Cd]": 0
+        },
+        "kJ/mol": {
+          "[L]": 2,
+          "[M]": 1,
+          "[T]": -2,
+          "[K]": 0,
+          "[mol]": -1,
+          "[A]": 0,
+          "[Cd]": 0
+        },
+        "kJ/(mol*nm)": {
+          "[L]": 1,
+          "[M]": 1,
+          "[T]": -2,
+          "[K]": 0,
+          "[mol]": -1,
+          "[A]": 0,
+          "[Cd]": 0
+        },
+        "kJ/(mol*nm**2)": {
+          "[L]": 0,
+          "[M]": 1,
+          "[T]": -2,
+          "[K]": 0,
+          "[mol]": -1,
+          "[A]": 0,
+          "[Cd]": 0
+        },
+        "radians": {
+          "[L]": 0,
+          "[M]": 0,
+          "[T]": 0,
+          "[K]": 0,
+          "[mol]": 0,
+          "[A]": 0,
+          "[Cd]": 0
+        }
+      }
+    },
+    "controls": {
+      "provider_fixture": "MolSysMT caffeine.sdf",
+      "positive_formal_charge_and_connectivity": "present",
+      "finite_reference_distance_angstrom": 1.465057551770578,
+      "coincident_endpoint_distance_angstrom": 0.0,
+      "nonfinite_coordinate_conflict_source_indices": [
+        0
+      ]
+    },
+    "shared_replay": [
+      {
+        "case": "1HSG",
+        "row": 0,
+        "h5bdm_sha256": "40697c3ec036fd0533c9ec19c25695be48d27704553dfe43dd8e6f4922a064c4",
+        "result_sha256": "82a850135476a42519f7adfd2e9ee350415e7a44ee55cf09e92244cfba08be11",
+        "evaluation_sha256": "6c273f89b257409c174a9a71e895df62d953030b1c7bf73f2b7dba9dbd5df95d",
+        "pose_bindings": 1
+      },
+      {
+        "case": "1STP",
+        "row": 12,
+        "h5bdm_sha256": "517abbe29ab1c26e04a56dc9f4f8c4a0d27f4784d258524cf809713c3548e73b",
+        "result_sha256": "1494f04c8e2e9f121397c5d1d83e28d13e2b379e9ffb9e0154244eb2410411a5",
+        "evaluation_sha256": "662ce69bf4c9113f3416e7a7adf5440126f494c878a505a5080571cfc52b7cd4",
+        "pose_bindings": 1
+      }
+    ],
+    "summary": {
+      "1HSG": {
+        "poses": 50,
+        "finite_measured_ligand_coordinate_coverage": 50,
+        "formal_charge_coverage": [
+          "present"
+        ],
+        "bond_order_coverage": [
+          "present"
+        ],
+        "structure_states_resolved": 50,
+        "minimum_heavy_atom_distance_range_angstrom": [
+          2.4360461818282504,
+          3.1757898230204082
+        ]
+      },
+      "1STP": {
+        "poses": 41,
+        "finite_measured_ligand_coordinate_coverage": 41,
+        "formal_charge_coverage": [
+          "present"
+        ],
+        "bond_order_coverage": [
+          "present"
+        ],
+        "structure_states_resolved": 41,
+        "minimum_heavy_atom_distance_range_angstrom": [
+          2.6593583812641737,
+          3.2742429659388446
+        ]
+      }
+    },
+    "observations": [
+      {
+        "row": 0,
+        "case": "1HSG",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.7784090771518883,
+        "minimum_distance_carrier_atom_indices": [
+          373,
+          1876
+        ]
+      },
+      {
+        "row": 1,
+        "case": "1HSG",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.7374968493132563,
+        "minimum_distance_carrier_atom_indices": [
+          1122,
+          1864
+        ]
+      },
+      {
+        "row": 1,
+        "case": "1HSG",
+        "pose_id": "pose_2",
+        "frame": 1,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.6431880372005336,
+        "minimum_distance_carrier_atom_indices": [
+          1122,
+          1864
+        ]
+      },
+      {
+        "row": 2,
+        "case": "1HSG",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.7752956599252636,
+        "minimum_distance_carrier_atom_indices": [
+          373,
+          1876
+        ]
+      },
+      {
+        "row": 3,
+        "case": "1HSG",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.754202062304072,
+        "minimum_distance_carrier_atom_indices": [
+          197,
+          1864
+        ]
+      },
+      {
+        "row": 3,
+        "case": "1HSG",
+        "pose_id": "pose_2",
+        "frame": 1,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.6487380013885886,
+        "minimum_distance_carrier_atom_indices": [
+          1122,
+          1864
+        ]
+      },
+      {
+        "row": 4,
+        "case": "1HSG",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.750275258951368,
+        "minimum_distance_carrier_atom_indices": [
+          197,
+          1864
+        ]
+      },
+      {
+        "row": 5,
+        "case": "1HSG",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.7536889802590254,
+        "minimum_distance_carrier_atom_indices": [
+          197,
+          1864
+        ]
+      },
+      {
+        "row": 5,
+        "case": "1HSG",
+        "pose_id": "pose_2",
+        "frame": 1,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.6448759895314575,
+        "minimum_distance_carrier_atom_indices": [
+          1122,
+          1864
+        ]
+      },
+      {
+        "row": 6,
+        "case": "1HSG",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.846227151862619,
+        "minimum_distance_carrier_atom_indices": [
+          209,
+          1879
+        ]
+      },
+      {
+        "row": 6,
+        "case": "1HSG",
+        "pose_id": "pose_2",
+        "frame": 1,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.718772884961156,
+        "minimum_distance_carrier_atom_indices": [
+          1123,
+          1864
+        ]
+      },
+      {
+        "row": 6,
+        "case": "1HSG",
+        "pose_id": "pose_3",
+        "frame": 2,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.69987703423693,
+        "minimum_distance_carrier_atom_indices": [
+          1123,
+          1864
+        ]
+      },
+      {
+        "row": 6,
+        "case": "1HSG",
+        "pose_id": "pose_4",
+        "frame": 3,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.9637410480674586,
+        "minimum_distance_carrier_atom_indices": [
+          223,
+          1853
+        ]
+      },
+      {
+        "row": 6,
+        "case": "1HSG",
+        "pose_id": "pose_5",
+        "frame": 4,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 3.1757898230204082,
+        "minimum_distance_carrier_atom_indices": [
+          209,
+          1864
+        ]
+      },
+      {
+        "row": 6,
+        "case": "1HSG",
+        "pose_id": "pose_6",
+        "frame": 5,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 3.006305706344585,
+        "minimum_distance_carrier_atom_indices": [
+          230,
+          1864
+        ]
+      },
+      {
+        "row": 7,
+        "case": "1HSG",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.718243918414976,
+        "minimum_distance_carrier_atom_indices": [
+          1122,
+          1864
+        ]
+      },
+      {
+        "row": 7,
+        "case": "1HSG",
+        "pose_id": "pose_2",
+        "frame": 1,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.7426536420044005,
+        "minimum_distance_carrier_atom_indices": [
+          198,
+          1864
+        ]
+      },
+      {
+        "row": 7,
+        "case": "1HSG",
+        "pose_id": "pose_3",
+        "frame": 2,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.846227151862619,
+        "minimum_distance_carrier_atom_indices": [
+          209,
+          1879
+        ]
+      },
+      {
+        "row": 7,
+        "case": "1HSG",
+        "pose_id": "pose_4",
+        "frame": 3,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.830351214955485,
+        "minimum_distance_carrier_atom_indices": [
+          373,
+          1879
+        ]
+      },
+      {
+        "row": 7,
+        "case": "1HSG",
+        "pose_id": "pose_5",
+        "frame": 4,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.993258258152813,
+        "minimum_distance_carrier_atom_indices": [
+          1123,
+          1878
+        ]
+      },
+      {
+        "row": 7,
+        "case": "1HSG",
+        "pose_id": "pose_6",
+        "frame": 5,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.69987703423693,
+        "minimum_distance_carrier_atom_indices": [
+          1123,
+          1864
+        ]
+      },
+      {
+        "row": 7,
+        "case": "1HSG",
+        "pose_id": "pose_7",
+        "frame": 6,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.744483557975891,
+        "minimum_distance_carrier_atom_indices": [
+          373,
+          1876
+        ]
+      },
+      {
+        "row": 7,
+        "case": "1HSG",
+        "pose_id": "pose_8",
+        "frame": 7,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.6466227536239453,
+        "minimum_distance_carrier_atom_indices": [
+          997,
+          1864
+        ]
+      },
+      {
+        "row": 7,
+        "case": "1HSG",
+        "pose_id": "pose_9",
+        "frame": 8,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.9637410480674586,
+        "minimum_distance_carrier_atom_indices": [
+          223,
+          1853
+        ]
+      },
+      {
+        "row": 8,
+        "case": "1HSG",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.760478943951576,
+        "minimum_distance_carrier_atom_indices": [
+          1122,
+          1864
+        ]
+      },
+      {
+        "row": 8,
+        "case": "1HSG",
+        "pose_id": "pose_2",
+        "frame": 1,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.733827536623332,
+        "minimum_distance_carrier_atom_indices": [
+          1134,
+          1879
+        ]
+      },
+      {
+        "row": 8,
+        "case": "1HSG",
+        "pose_id": "pose_3",
+        "frame": 2,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.4360461818282504,
+        "minimum_distance_carrier_atom_indices": [
+          1298,
+          1876
+        ]
+      },
+      {
+        "row": 8,
+        "case": "1HSG",
+        "pose_id": "pose_4",
+        "frame": 3,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.9818874894938627,
+        "minimum_distance_carrier_atom_indices": [
+          1298,
+          1879
+        ]
+      },
+      {
+        "row": 9,
+        "case": "1HSG",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.800947875273655,
+        "minimum_distance_carrier_atom_indices": [
+          1122,
+          1864
+        ]
+      },
+      {
+        "row": 9,
+        "case": "1HSG",
+        "pose_id": "pose_2",
+        "frame": 1,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.831454396595502,
+        "minimum_distance_carrier_atom_indices": [
+          198,
+          1864
+        ]
+      },
+      {
+        "row": 9,
+        "case": "1HSG",
+        "pose_id": "pose_3",
+        "frame": 2,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.8953103460596425,
+        "minimum_distance_carrier_atom_indices": [
+          197,
+          1864
+        ]
+      },
+      {
+        "row": 9,
+        "case": "1HSG",
+        "pose_id": "pose_4",
+        "frame": 3,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.794871374500088,
+        "minimum_distance_carrier_atom_indices": [
+          373,
+          1876
+        ]
+      },
+      {
+        "row": 9,
+        "case": "1HSG",
+        "pose_id": "pose_5",
+        "frame": 4,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.836676576559267,
+        "minimum_distance_carrier_atom_indices": [
+          1123,
+          1864
+        ]
+      },
+      {
+        "row": 9,
+        "case": "1HSG",
+        "pose_id": "pose_6",
+        "frame": 5,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.9151938185993735,
+        "minimum_distance_carrier_atom_indices": [
+          1303,
+          1864
+        ]
+      },
+      {
+        "row": 9,
+        "case": "1HSG",
+        "pose_id": "pose_7",
+        "frame": 6,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.733827536623332,
+        "minimum_distance_carrier_atom_indices": [
+          1134,
+          1879
+        ]
+      },
+      {
+        "row": 9,
+        "case": "1HSG",
+        "pose_id": "pose_8",
+        "frame": 7,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.7971138696878257,
+        "minimum_distance_carrier_atom_indices": [
+          198,
+          1875
+        ]
+      },
+      {
+        "row": 9,
+        "case": "1HSG",
+        "pose_id": "pose_9",
+        "frame": 8,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.4360461818282504,
+        "minimum_distance_carrier_atom_indices": [
+          1298,
+          1876
+        ]
+      },
+      {
+        "row": 10,
+        "case": "1HSG",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.8900538057274976,
+        "minimum_distance_carrier_atom_indices": [
+          72,
+          1879
+        ]
+      },
+      {
+        "row": 10,
+        "case": "1HSG",
+        "pose_id": "pose_2",
+        "frame": 1,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.5732704871427687,
+        "minimum_distance_carrier_atom_indices": [
+          1298,
+          1876
+        ]
+      },
+      {
+        "row": 10,
+        "case": "1HSG",
+        "pose_id": "pose_3",
+        "frame": 2,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.56434982012985,
+        "minimum_distance_carrier_atom_indices": [
+          1298,
+          1876
+        ]
+      },
+      {
+        "row": 10,
+        "case": "1HSG",
+        "pose_id": "pose_4",
+        "frame": 3,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.7120232299890046,
+        "minimum_distance_carrier_atom_indices": [
+          1295,
+          1879
+        ]
+      },
+      {
+        "row": 11,
+        "case": "1HSG",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.763901951951264,
+        "minimum_distance_carrier_atom_indices": [
+          1122,
+          1864
+        ]
+      },
+      {
+        "row": 11,
+        "case": "1HSG",
+        "pose_id": "pose_2",
+        "frame": 1,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.824992389370281,
+        "minimum_distance_carrier_atom_indices": [
+          1123,
+          1864
+        ]
+      },
+      {
+        "row": 11,
+        "case": "1HSG",
+        "pose_id": "pose_3",
+        "frame": 2,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.7103809695317747,
+        "minimum_distance_carrier_atom_indices": [
+          383,
+          1879
+        ]
+      },
+      {
+        "row": 11,
+        "case": "1HSG",
+        "pose_id": "pose_4",
+        "frame": 3,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.907263145984553,
+        "minimum_distance_carrier_atom_indices": [
+          198,
+          1864
+        ]
+      },
+      {
+        "row": 11,
+        "case": "1HSG",
+        "pose_id": "pose_5",
+        "frame": 4,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.7369360606342257,
+        "minimum_distance_carrier_atom_indices": [
+          1134,
+          1879
+        ]
+      },
+      {
+        "row": 11,
+        "case": "1HSG",
+        "pose_id": "pose_6",
+        "frame": 5,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.9001579267343356,
+        "minimum_distance_carrier_atom_indices": [
+          198,
+          1875
+        ]
+      },
+      {
+        "row": 11,
+        "case": "1HSG",
+        "pose_id": "pose_7",
+        "frame": 6,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.8900538057274976,
+        "minimum_distance_carrier_atom_indices": [
+          72,
+          1879
+        ]
+      },
+      {
+        "row": 11,
+        "case": "1HSG",
+        "pose_id": "pose_8",
+        "frame": 7,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.8560402658225965,
+        "minimum_distance_carrier_atom_indices": [
+          1123,
+          1864
+        ]
+      },
+      {
+        "row": 11,
+        "case": "1HSG",
+        "pose_id": "pose_9",
+        "frame": 8,
+        "comparison_atom_count": 45,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.5732704871427687,
+        "minimum_distance_carrier_atom_indices": [
+          1298,
+          1876
+        ]
+      },
+      {
+        "row": 12,
+        "case": "1STP",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.715674501850323,
+        "minimum_distance_carrier_atom_indices": [
+          557,
+          4461
+        ]
+      },
+      {
+        "row": 13,
+        "case": "1STP",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.6633854396237893,
+        "minimum_distance_carrier_atom_indices": [
+          557,
+          4461
+        ]
+      },
+      {
+        "row": 14,
+        "case": "1STP",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 3.028799597200185,
+        "minimum_distance_carrier_atom_indices": [
+          540,
+          4473
+        ]
+      },
+      {
+        "row": 14,
+        "case": "1STP",
+        "pose_id": "pose_2",
+        "frame": 1,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 3.0841107308266347,
+        "minimum_distance_carrier_atom_indices": [
+          475,
+          4461
+        ]
+      },
+      {
+        "row": 14,
+        "case": "1STP",
+        "pose_id": "pose_3",
+        "frame": 2,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 3.074994959345463,
+        "minimum_distance_carrier_atom_indices": [
+          3039,
+          4473
+        ]
+      },
+      {
+        "row": 14,
+        "case": "1STP",
+        "pose_id": "pose_4",
+        "frame": 3,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.870857363227926,
+        "minimum_distance_carrier_atom_indices": [
+          231,
+          4474
+        ]
+      },
+      {
+        "row": 14,
+        "case": "1STP",
+        "pose_id": "pose_5",
+        "frame": 4,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.9834587310703657,
+        "minimum_distance_carrier_atom_indices": [
+          741,
+          4471
+        ]
+      },
+      {
+        "row": 15,
+        "case": "1STP",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.7031361415955364,
+        "minimum_distance_carrier_atom_indices": [
+          557,
+          4461
+        ]
+      },
+      {
+        "row": 16,
+        "case": "1STP",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.9719547439353784,
+        "minimum_distance_carrier_atom_indices": [
+          540,
+          4473
+        ]
+      },
+      {
+        "row": 16,
+        "case": "1STP",
+        "pose_id": "pose_2",
+        "frame": 1,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.8010844328581026,
+        "minimum_distance_carrier_atom_indices": [
+          741,
+          4474
+        ]
+      },
+      {
+        "row": 16,
+        "case": "1STP",
+        "pose_id": "pose_3",
+        "frame": 2,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 3.028925552072881,
+        "minimum_distance_carrier_atom_indices": [
+          250,
+          4473
+        ]
+      },
+      {
+        "row": 16,
+        "case": "1STP",
+        "pose_id": "pose_4",
+        "frame": 3,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.782021746859646,
+        "minimum_distance_carrier_atom_indices": [
+          540,
+          4473
+        ]
+      },
+      {
+        "row": 16,
+        "case": "1STP",
+        "pose_id": "pose_5",
+        "frame": 4,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 3.0620726640626907,
+        "minimum_distance_carrier_atom_indices": [
+          741,
+          4465
+        ]
+      },
+      {
+        "row": 16,
+        "case": "1STP",
+        "pose_id": "pose_6",
+        "frame": 5,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 3.0060662002025174,
+        "minimum_distance_carrier_atom_indices": [
+          741,
+          4471
+        ]
+      },
+      {
+        "row": 16,
+        "case": "1STP",
+        "pose_id": "pose_7",
+        "frame": 6,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.9465737730455683,
+        "minimum_distance_carrier_atom_indices": [
+          741,
+          4471
+        ]
+      },
+      {
+        "row": 16,
+        "case": "1STP",
+        "pose_id": "pose_8",
+        "frame": 7,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.8359100832008037,
+        "minimum_distance_carrier_atom_indices": [
+          3039,
+          4462
+        ]
+      },
+      {
+        "row": 17,
+        "case": "1STP",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.6593583812641737,
+        "minimum_distance_carrier_atom_indices": [
+          557,
+          4461
+        ]
+      },
+      {
+        "row": 18,
+        "case": "1STP",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.7199577202596386,
+        "minimum_distance_carrier_atom_indices": [
+          109,
+          4473
+        ]
+      },
+      {
+        "row": 18,
+        "case": "1STP",
+        "pose_id": "pose_2",
+        "frame": 1,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.87584787497531,
+        "minimum_distance_carrier_atom_indices": [
+          557,
+          4461
+        ]
+      },
+      {
+        "row": 19,
+        "case": "1STP",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.74887631587891,
+        "minimum_distance_carrier_atom_indices": [
+          109,
+          4473
+        ]
+      },
+      {
+        "row": 19,
+        "case": "1STP",
+        "pose_id": "pose_2",
+        "frame": 1,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.8714905537020337,
+        "minimum_distance_carrier_atom_indices": [
+          233,
+          4462
+        ]
+      },
+      {
+        "row": 19,
+        "case": "1STP",
+        "pose_id": "pose_3",
+        "frame": 2,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.9592125641798708,
+        "minimum_distance_carrier_atom_indices": [
+          233,
+          4462
+        ]
+      },
+      {
+        "row": 19,
+        "case": "1STP",
+        "pose_id": "pose_4",
+        "frame": 3,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 3.0600728749492228,
+        "minimum_distance_carrier_atom_indices": [
+          233,
+          4462
+        ]
+      },
+      {
+        "row": 19,
+        "case": "1STP",
+        "pose_id": "pose_5",
+        "frame": 4,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.87584787497531,
+        "minimum_distance_carrier_atom_indices": [
+          557,
+          4461
+        ]
+      },
+      {
+        "row": 19,
+        "case": "1STP",
+        "pose_id": "pose_6",
+        "frame": 5,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.938418111841812,
+        "minimum_distance_carrier_atom_indices": [
+          741,
+          4473
+        ]
+      },
+      {
+        "row": 20,
+        "case": "1STP",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.8498612246914776,
+        "minimum_distance_carrier_atom_indices": [
+          233,
+          4462
+        ]
+      },
+      {
+        "row": 20,
+        "case": "1STP",
+        "pose_id": "pose_2",
+        "frame": 1,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.859312679648729,
+        "minimum_distance_carrier_atom_indices": [
+          741,
+          4473
+        ]
+      },
+      {
+        "row": 20,
+        "case": "1STP",
+        "pose_id": "pose_3",
+        "frame": 2,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.946127797635398,
+        "minimum_distance_carrier_atom_indices": [
+          741,
+          4474
+        ]
+      },
+      {
+        "row": 20,
+        "case": "1STP",
+        "pose_id": "pose_4",
+        "frame": 3,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 3.1460785114170307,
+        "minimum_distance_carrier_atom_indices": [
+          250,
+          4473
+        ]
+      },
+      {
+        "row": 20,
+        "case": "1STP",
+        "pose_id": "pose_5",
+        "frame": 4,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 3.2742429659388446,
+        "minimum_distance_carrier_atom_indices": [
+          3039,
+          4473
+        ]
+      },
+      {
+        "row": 20,
+        "case": "1STP",
+        "pose_id": "pose_6",
+        "frame": 5,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 3.005251071042153,
+        "minimum_distance_carrier_atom_indices": [
+          250,
+          4473
+        ]
+      },
+      {
+        "row": 21,
+        "case": "1STP",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.742154627295845,
+        "minimum_distance_carrier_atom_indices": [
+          109,
+          4473
+        ]
+      },
+      {
+        "row": 21,
+        "case": "1STP",
+        "pose_id": "pose_2",
+        "frame": 1,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.882293704673417,
+        "minimum_distance_carrier_atom_indices": [
+          233,
+          4462
+        ]
+      },
+      {
+        "row": 21,
+        "case": "1STP",
+        "pose_id": "pose_3",
+        "frame": 2,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.9928992632562834,
+        "minimum_distance_carrier_atom_indices": [
+          233,
+          4462
+        ]
+      },
+      {
+        "row": 21,
+        "case": "1STP",
+        "pose_id": "pose_4",
+        "frame": 3,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.890950881630474,
+        "minimum_distance_carrier_atom_indices": [
+          233,
+          4467
+        ]
+      },
+      {
+        "row": 22,
+        "case": "1STP",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.716105115786207,
+        "minimum_distance_carrier_atom_indices": [
+          109,
+          4473
+        ]
+      },
+      {
+        "row": 22,
+        "case": "1STP",
+        "pose_id": "pose_2",
+        "frame": 1,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.9238826925853227,
+        "minimum_distance_carrier_atom_indices": [
+          741,
+          4471
+        ]
+      },
+      {
+        "row": 23,
+        "case": "1STP",
+        "pose_id": "pose_1",
+        "frame": 0,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 2.716105115786207,
+        "minimum_distance_carrier_atom_indices": [
+          109,
+          4473
+        ]
+      },
+      {
+        "row": 23,
+        "case": "1STP",
+        "pose_id": "pose_2",
+        "frame": 1,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 3.0266742474207593,
+        "minimum_distance_carrier_atom_indices": [
+          233,
+          4462
+        ]
+      },
+      {
+        "row": 23,
+        "case": "1STP",
+        "pose_id": "pose_3",
+        "frame": 2,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 3.002428850114521,
+        "minimum_distance_carrier_atom_indices": [
+          233,
+          4461
+        ]
+      },
+      {
+        "row": 23,
+        "case": "1STP",
+        "pose_id": "pose_4",
+        "frame": 3,
+        "comparison_atom_count": 16,
+        "chemical_state_index": 0,
+        "chemical_state_status": "resolved",
+        "field_coverage": {
+          "coordinates": "present",
+          "formal_charge": "present",
+          "bond_order": "present"
+        },
+        "coordinates_conflicts": [],
+        "connectivity_declaration": "complete",
+        "minimum_interparticipant_heavy_atom_distance_angstrom": 3.0106358132461013,
+        "minimum_distance_carrier_atom_indices": [
+          233,
+          4462
+        ]
+      }
+    ],
+    "unassessed": [
+      "valence and stereochemical classification",
+      "aromatic planarity",
+      "radius and exclusion-based steric assessment",
+      "explicit-H output geometry"
+    ]
+  }
+}

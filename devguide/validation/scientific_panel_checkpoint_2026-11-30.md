@@ -715,3 +715,12 @@ exact private source candidate remain pending. Ruff lint and format,
 the developer-guide indexes, the two reporting tests and local validation
 of 79 runtime paths and 709 installed-test files passed. Remote CI is
 skipped for this source checkpoint.
+
+## Shared custody and provider review — 2026-12-01
+
+The [0.4.0 private source record](../releases/0.4.0.md) gives the exact
+shared archive and the completed limited molecular review. The relocated
+readbacks from shared storage reproduced the first evaluable row of
+each complex. The [closeout receipt](data/panel_0.4.0/shared_panel_closeout_2026-12-01.json)
+binds that evidence, all 91 measurements, the provider identities and
+unassessed checks to the completed search panel.
