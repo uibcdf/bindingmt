@@ -84,16 +84,15 @@ accounts for six rows. The [completed 1HSG case](validation/scientific_panel_che
 includes all six matched arm pairs and verified archives. The
 [first 1STP rigid pair](validation/scientific_panel_checkpoint_2026-11-30.md#first-1stp-rigid-pair--2026-12-01)
 recovered the reference at both efforts. The [completed 1STP rigid arm](validation/scientific_panel_checkpoint_2026-11-30.md#completed-1stp-rigid-arm--2026-12-01)
-establishes the rigid baseline. The [first 1STP declared-torsion pair](validation/scientific_panel_checkpoint_2026-11-30.md#first-1stp-declared-torsion-pair--2026-12-01)
-brings the panel to twenty evaluated rows. Resume at row 20, 1STP/BTN
-with five declared torsions, seed 42, exhaustiveness 1, in a confirmed
-Ixtlilton turn. The
-[0.4.0 plan](validation/scientific_panel_plan_0.4.0.md)
-fixes the remaining row order. The registered runtime tree is retained at
+establishes the rigid baseline. The [completed saved comparison](validation/scientific_panel_checkpoint_2026-11-30.md#completed-saved-panel-comparison--2026-12-01)
+accounts for all 24 evaluated rows and 91 poses. Resume with shared
+archive custody and the provider-scoped plausibility review before
+qualifying the exact private source candidate under the
+[0.4.0 plan](validation/scientific_panel_plan_0.4.0.md).
+The registered runtime tree is retained at
 `.molsyssuite/bindingmt-panel-040.xVerSV/bindingmt-source-b73a8f7b/`.
-Put that root on `PYTHONPATH` before the current BindingMT checkout when
-resuming the frozen matrix. It preserves the registered runtime while
-BindingSite ensemble work advances.
+Put that root on `PYTHONPATH` before the current checkout when replaying
+a row with the registered BindingMT runtime.
 
 The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) is available for [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103),
 with the exact ZIP identity and reusable export receipt. Resume the

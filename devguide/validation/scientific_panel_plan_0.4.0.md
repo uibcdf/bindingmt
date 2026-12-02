@@ -18,8 +18,9 @@ MVP qualification and public Conda delivery have their own plans.
 [Milestones](../RELEASE_MILESTONES.md#proposed-ladder)
 · [OpenPLBind pilot](../pending_proposals/qualify_openplbind_references.md).
 
-Execution began on 2026-11-30. The [first checkpoint](scientific_panel_checkpoint_2026-11-30.md)
-records the actual inputs, outcomes and resumption point.
+Execution began on 2026-11-30. The [completed saved comparison](scientific_panel_checkpoint_2026-11-30.md#completed-saved-panel-comparison--2026-12-01)
+records all 24 evaluated rows, the per-complex comparisons and the
+remaining closeout work.
 
 ## Starting evidence and case identity
 

@@ -640,3 +640,78 @@ rows 22 and 23 with seed 2026. Ruff lint and format, the developer-guide
 indexes, the two reporting tests and local validation of 79 runtime
 paths and 709 installed-test files passed. Remote CI is skipped for this
 source checkpoint.
+
+## Final 1STP declared-torsion pairs — 2026-12-01
+
+Rows 20 through 23 completed the 1STP/BTN arm with five declared
+torsions. They reused the registered receptor, ligand, box and reference
+from rows 18 and 19. The exact inputs and maps matched their registered
+digests and all 60 preceding result, evaluation and relocated archive
+files matched their recorded checksums before execution.
+[Execution and readback receipt](data/panel_0.4.0/execution_rows_020_023_2026-12-01.json).
+
+| Row | Seed | Exhaustiveness | Returned and evaluated | Rank-1 RMSD (Å) | Minimum RMSD (Å) | Recovered at ≤2 Å |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 20 | 42 | 1 | 6 | 8.046452036456813 | 7.7802312345135345 | No |
+| 21 | 42 | 8 | 4 | 1.0443078748625807 | 1.0443078748625807 | Yes, rank 1 |
+| 22 | 2026 | 1 | 2 | 1.0353277258916613 | 1.0353277258916613 | Yes, rank 1 |
+| 23 | 2026 | 8 | 4 | 1.0353277258916613 | 1.0353277258916613 | Yes, rank 1 |
+
+Each executed row has a `consistent` saved-input audit. Independent
+reopens of all four relocated H5BDMs reproduced the results and
+evaluations byte for byte and verified 16 ligand-to-frame bindings.
+The combined carriers omitted the separate charge and atom-type
+assignment reports. The original prepared inputs retain them.
+
+The confirmed window was 19:46:57–20:36:57 UTC−06:00. The prior
+MolSysMT turn release was observed at 20:01:03 and confirmed by the
+operator before launch. The source receipts preserve the timings and
+resource readings for each search and archive unit. All eight units
+ran in series on one logical CPU and one native worker and had been
+collected at turn release, 20:10:11 UTC−06:00.
+
+## Completed saved panel comparison — 2026-12-01
+
+All **24 registered searches** completed and were evaluated. The two
+complexes contributed 50 measured poses for 1HSG/MK1 and 41 for
+1STP/BTN. Each case has six evaluable arm pairs at fixed seed and effort
+and six effort pairs at fixed arm and seed. The
+[saved comparison](data/panel_0.4.0/saved_panel_comparison_2026-12-01.json)
+lists each pair, the exact rank-1 and minimum RMSD values and the
+result, evaluation and relocated archive digests for every row.
+
+| Complex | Ligand arm | First-pose recovery at exhaustiveness 1 | First-pose recovery at exhaustiveness 8 |
+| --- | --- | ---: | ---: |
+| 1HSG/MK1 | Rigid | 1/3 | 3/3 |
+| 1HSG/MK1 | Declared torsions | 1/3 | 3/3 |
+| 1STP/BTN | Rigid | 1/3 | 3/3 |
+| 1STP/BTN | Declared torsions | 2/3 | 3/3 |
+
+The first-pose, top-five and any-returned recovery counts coincide in
+each group. At exhaustiveness 1, the two 1HSG arms recovered different
+seeds. In 1STP, the declared-torsion arm also recovered seed 2026 at
+that effort. At exhaustiveness 8 every first pose was within 2 Å, and
+in each of the six matched arm pairs the rigid first pose had the lower
+positional RMSD. These observations apply to the registered
+preparations and search spaces of the two complexes.
+
+The [saved-evidence reader](data/panel_0.4.0/summarize_saved_panel.py)
+checks the registered preparations and maps, the original result and
+evaluation digests, the exact relocated readbacks and the recovery
+threshold on every saved pose. A deliberate check with the rigid ligand
+digest and the declared-torsion payload was rejected. From the checkout
+with the retained artifacts, the following command reproduces the
+committed comparison byte for byte.
+
+```bash
+python -B devguide/validation/data/panel_0.4.0/summarize_saved_panel.py --check
+```
+
+The first evaluable rows were 0 and 12 for 1HSG and 1STP, respectively.
+Their independent readbacks are linked in the manifest. The H5BDM
+artifacts remain in local checkout storage. Shared custody, the
+provider-scoped molecular plausibility review and qualification of the
+exact private source candidate remain pending. Ruff lint and format,
+the developer-guide indexes, the two reporting tests and local validation
+of 79 runtime paths and 709 installed-test files passed. Remote CI is
+skipped for this source checkpoint.

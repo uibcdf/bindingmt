@@ -1,0 +1,2194 @@
+{
+  "schema": "bindingmt.dev.panel_0.4.0_saved_comparison@1",
+  "date": "2026-12-01",
+  "owner_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/8",
+  "registration": {
+    "path": "devguide/validation/data/panel_0.4.0/registration_2026-11-30.json",
+    "sha256": "482487ab7a2bae590e739e202c1fbd62d4ccc40fecb1789407662333b7fb7510",
+    "bytes": 35913
+  },
+  "execution_receipts": [
+    {
+      "path": "devguide/validation/data/panel_0.4.0/execution_row_000_2026-11-30.json",
+      "sha256": "f714255429315a825b8c77740f758c6592fa869bd73a4e5f4cd7c324cf8e6656",
+      "bytes": 23411
+    },
+    {
+      "path": "devguide/validation/data/panel_0.4.0/execution_row_001_2026-12-01.json",
+      "sha256": "684b681cf7be10217b3626d78f53e11255c04797803c11fffb04788da71b6828",
+      "bytes": 15639
+    },
+    {
+      "path": "devguide/validation/data/panel_0.4.0/execution_row_014_2026-12-01.json",
+      "sha256": "8cd0766c05d74207f1cc9f4c651754c9b9d573aa318d19806a395e5a37af06af",
+      "bytes": 14930
+    },
+    {
+      "path": "devguide/validation/data/panel_0.4.0/execution_row_015_2026-12-01.json",
+      "sha256": "2264290d08d57c46dc686a94b993fc332edc6ba5681c10513205cbfbc72dda8a",
+      "bytes": 13521
+    },
+    {
+      "path": "devguide/validation/data/panel_0.4.0/execution_rows_002_003_2026-12-01.json",
+      "sha256": "a3231fe04ee048f23270b1dedb1b0f8581ae711c325308f5c84068a70f3978a5",
+      "bytes": 21462
+    },
+    {
+      "path": "devguide/validation/data/panel_0.4.0/execution_rows_004_005_2026-12-01.json",
+      "sha256": "0c1f379e78d7b074d1d604ac7ca27fa8a4d75c890a859893905be34013c6966b",
+      "bytes": 23781
+    },
+    {
+      "path": "devguide/validation/data/panel_0.4.0/execution_rows_006_007_2026-12-01.json",
+      "sha256": "8298b2672f8f03cef5567a91c9b4f711f14c1469f65af8aa88ff72bc9c1bbbb0",
+      "bytes": 27694
+    },
+    {
+      "path": "devguide/validation/data/panel_0.4.0/execution_rows_008_009_2026-12-01.json",
+      "sha256": "b55b42d896a58cfdd65f82396a3a7551aa89bbb9a452b8e10ad28b34b1942c7c",
+      "bytes": 27154
+    },
+    {
+      "path": "devguide/validation/data/panel_0.4.0/execution_rows_010_011_2026-12-01.json",
+      "sha256": "cc4136efc1d4154099dab17b1872ccc6a93fff8a3615510211571cf6f01c0535",
+      "bytes": 32892
+    },
+    {
+      "path": "devguide/validation/data/panel_0.4.0/execution_rows_012_013_2026-12-01.json",
+      "sha256": "4def779cc771fa013d132ec50d58d03046ae4d96cbd40582f30026c612020e00",
+      "bytes": 21553
+    },
+    {
+      "path": "devguide/validation/data/panel_0.4.0/execution_rows_016_017_2026-12-01.json",
+      "sha256": "63b9943cf9f8091205187306010e3f8c1bcb9afe1dc0c3e71bccc905ccac54db",
+      "bytes": 27533
+    },
+    {
+      "path": "devguide/validation/data/panel_0.4.0/execution_rows_018_019_2026-12-01.json",
+      "sha256": "a2c18396723f8dda811ef0559d75d6b081ea9dab748a53921fc0af4aefd56a6f",
+      "bytes": 25387
+    },
+    {
+      "path": "devguide/validation/data/panel_0.4.0/execution_rows_020_023_2026-12-01.json",
+      "sha256": "9082abd2d07d2d96757e3779b08dacf875226e60f2942990212e43551f2b12d9",
+      "bytes": 44238
+    }
+  ],
+  "ledger": {
+    "planned": 24,
+    "eligible": 24,
+    "attempted": 24,
+    "completed": 24,
+    "evaluated": 24,
+    "returned_and_measured_poses": 91
+  },
+  "cases": {
+    "1HSG": {
+      "registered_inputs": {
+        "observed": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/1hsg-03/observed.json",
+          "sha256": "e9a1f738ac2df2b8916b6beb95ec3fa10256af7aeec668c8ce27ae298130a566",
+          "bytes": 3764
+        },
+        "observed_h5msm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/1hsg-03/observed.h5msm",
+          "sha256": "a3ba08b68d1b6b952e49a81404e4033ed245acd0299accc3604bc12b504aca53",
+          "bytes": 626330
+        },
+        "receptor_summary": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-receptor-1hsg-06/summary.json",
+          "sha256": "4d3866596b6ed655ec21dbbffd3d68f1f678181e8e88618d830e698f19f5c691",
+          "bytes": 763943
+        },
+        "ligand_summary": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-ligand-1hsg-06/summary.json",
+          "sha256": "2b4e0d135d73238e0f5a13fb8302271f097a1a2be8e8b722c1d8b6228a12c008",
+          "bytes": 57915
+        },
+        "expanded_receptor": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-receptor-1hsg-06/expanded.h5msm",
+          "sha256": "9570656cc89b16946ab91b8f73d69b0dcc9dd8458f6275ff8718b465b1cc2b5d",
+          "bytes": 7003080
+        },
+        "expanded_ligand": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-ligand-1hsg-06/expanded.h5msm",
+          "sha256": "8ac2d5d5170b1feb1a31a398235cacfd06c773e155e08dfcbdc1be20c5e5cd74",
+          "bytes": 499685
+        },
+        "receptor_pdbqt": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-receptor-1hsg-06/receptor.pdbqt",
+          "sha256": "104c09ef155a6325cb57601425718c70920324ee6ca0151d3bfb380345e5e6bb",
+          "bytes": 148588
+        },
+        "arms": {
+          "rigid": {
+            "ligand_pdbqt": {
+              "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-ligand-1hsg-06/rigid.pdbqt",
+              "sha256": "62952adb162dab39c1dd9a2e94bec2ba5d0ff68c1baa742fdac8b0eee5fbddbc",
+              "bytes": 5796
+            },
+            "written_to_observed": {
+              "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-ligand-1hsg-06/rigid-to-observed.json",
+              "sha256": "3e8ff6798fdefefc0f745412639d62b729d3b0b428e87760e4b95fd3db65722c",
+              "bytes": 395
+            },
+            "writer_map": {
+              "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-ligand-1hsg-06/rigid-writer-map.json",
+              "sha256": "da361aa2d6d324e2d084f60753f04a1b17d9f871a9f47dc288f2428887072780",
+              "bytes": 9305
+            }
+          },
+          "cut": {
+            "ligand_pdbqt": {
+              "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-ligand-1hsg-06/cut.pdbqt",
+              "sha256": "9c2f3b329a8ad7397dac4f541421b191f838b7bbbd9a4da67dbf97fc1b4cdd4e",
+              "bytes": 6143
+            },
+            "written_to_observed": {
+              "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-ligand-1hsg-06/cut-to-observed.json",
+              "sha256": "61a7a349ef5cc038ca58ffb17fce653042250c417dd6e7e0b60dffb4f42936d9",
+              "bytes": 395
+            },
+            "writer_map": {
+              "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-ligand-1hsg-06/cut-writer-map.json",
+              "sha256": "686b13f64612458376b3eb395500bdbf244180219397d3baa14a19d18d29c844",
+              "bytes": 10461
+            }
+          }
+        },
+        "box": {
+          "schema_version": "1.0",
+          "type": "BoxRegion",
+          "name": null,
+          "center": {
+            "value": [
+              1.1634,
+              2.247,
+              0.58585
+            ],
+            "unit": "nanometer"
+          },
+          "lengths": {
+            "value": [
+              3.0854,
+              2.6214000000000004,
+              2.4635000000000002
+            ],
+            "unit": "nanometer"
+          },
+          "derivation": {
+            "schema": "bindingmt.box_derivation@1",
+            "method": "selection_bounds",
+            "source": {
+              "form": "molsysmt.MolSys",
+              "n_atoms": 45,
+              "fingerprint": null
+            },
+            "selection": "all",
+            "atom_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44
+            ],
+            "structure_indices": 0,
+            "structure_position": 0,
+            "selection_chemical_state": "reference",
+            "structure_chemical_state": {
+              "index": 0,
+              "id": null
+            },
+            "padding": {
+              "value": 0.8,
+              "unit": "nm"
+            },
+            "box": {
+              "center": [
+                1.1634,
+                2.247,
+                0.58585
+              ],
+              "lengths": [
+                3.0854,
+                2.6214000000000004,
+                2.4635000000000002
+              ],
+              "unit": "nm"
+            }
+          }
+        }
+      },
+      "planned": 12,
+      "evaluated": 12,
+      "returned_and_measured_poses": 50,
+      "recovery_counts": {
+        "rigid": {
+          "1": {
+            "evaluated": 3,
+            "rank_one_recovered": 1,
+            "top_five_recovered": 1,
+            "any_returned_recovered": 1
+          },
+          "8": {
+            "evaluated": 3,
+            "rank_one_recovered": 3,
+            "top_five_recovered": 3,
+            "any_returned_recovered": 3
+          }
+        },
+        "cut": {
+          "1": {
+            "evaluated": 3,
+            "rank_one_recovered": 1,
+            "top_five_recovered": 1,
+            "any_returned_recovered": 1
+          },
+          "8": {
+            "evaluated": 3,
+            "rank_one_recovered": 3,
+            "top_five_recovered": 3,
+            "any_returned_recovered": 3
+          }
+        }
+      },
+      "matched_arms_rigid_then_cut": [
+        {
+          "seed": 7,
+          "exhaustiveness": 1,
+          "left_row": 0,
+          "right_row": 6,
+          "rank_one_rmsd_angstrom": [
+            10.649651396485552,
+            10.323900351449867
+          ],
+          "minimum_rmsd_angstrom": [
+            10.649651396485552,
+            8.37198599165362
+          ],
+          "rank_one_recovered": [
+            false,
+            false
+          ],
+          "top_five_recovered": [
+            false,
+            false
+          ],
+          "any_returned_recovered": [
+            false,
+            false
+          ]
+        },
+        {
+          "seed": 7,
+          "exhaustiveness": 8,
+          "left_row": 1,
+          "right_row": 7,
+          "rank_one_rmsd_angstrom": [
+            0.17134766477026245,
+            0.452847435677845
+          ],
+          "minimum_rmsd_angstrom": [
+            0.17134766477026245,
+            0.452847435677845
+          ],
+          "rank_one_recovered": [
+            true,
+            true
+          ],
+          "top_five_recovered": [
+            true,
+            true
+          ],
+          "any_returned_recovered": [
+            true,
+            true
+          ]
+        },
+        {
+          "seed": 42,
+          "exhaustiveness": 1,
+          "left_row": 2,
+          "right_row": 8,
+          "rank_one_rmsd_angstrom": [
+            10.646258848377991,
+            0.7799522350047395
+          ],
+          "minimum_rmsd_angstrom": [
+            10.646258848377991,
+            0.7799522350047395
+          ],
+          "rank_one_recovered": [
+            false,
+            true
+          ],
+          "top_five_recovered": [
+            false,
+            true
+          ],
+          "any_returned_recovered": [
+            false,
+            true
+          ]
+        },
+        {
+          "seed": 42,
+          "exhaustiveness": 8,
+          "left_row": 3,
+          "right_row": 9,
+          "rank_one_rmsd_angstrom": [
+            0.20731377185319838,
+            0.4140225168326529
+          ],
+          "minimum_rmsd_angstrom": [
+            0.20731377185319838,
+            0.4140225168326529
+          ],
+          "rank_one_recovered": [
+            true,
+            true
+          ],
+          "top_five_recovered": [
+            true,
+            true
+          ],
+          "any_returned_recovered": [
+            true,
+            true
+          ]
+        },
+        {
+          "seed": 2026,
+          "exhaustiveness": 1,
+          "left_row": 4,
+          "right_row": 10,
+          "rank_one_rmsd_angstrom": [
+            0.20071881935793787,
+            4.755310995788463
+          ],
+          "minimum_rmsd_angstrom": [
+            0.20071881935793787,
+            4.755310995788463
+          ],
+          "rank_one_recovered": [
+            true,
+            false
+          ],
+          "top_five_recovered": [
+            true,
+            false
+          ],
+          "any_returned_recovered": [
+            true,
+            false
+          ]
+        },
+        {
+          "seed": 2026,
+          "exhaustiveness": 8,
+          "left_row": 5,
+          "right_row": 11,
+          "rank_one_rmsd_angstrom": [
+            0.2065303313747828,
+            0.4203702336433126
+          ],
+          "minimum_rmsd_angstrom": [
+            0.2065303313747828,
+            0.4203702336433126
+          ],
+          "rank_one_recovered": [
+            true,
+            true
+          ],
+          "top_five_recovered": [
+            true,
+            true
+          ],
+          "any_returned_recovered": [
+            true,
+            true
+          ]
+        }
+      ],
+      "matched_effort_1_then_8": [
+        {
+          "arm": "rigid",
+          "seed": 7,
+          "left_row": 0,
+          "right_row": 1,
+          "rank_one_rmsd_angstrom": [
+            10.649651396485552,
+            0.17134766477026245
+          ],
+          "minimum_rmsd_angstrom": [
+            10.649651396485552,
+            0.17134766477026245
+          ],
+          "rank_one_recovered": [
+            false,
+            true
+          ],
+          "top_five_recovered": [
+            false,
+            true
+          ],
+          "any_returned_recovered": [
+            false,
+            true
+          ]
+        },
+        {
+          "arm": "rigid",
+          "seed": 42,
+          "left_row": 2,
+          "right_row": 3,
+          "rank_one_rmsd_angstrom": [
+            10.646258848377991,
+            0.20731377185319838
+          ],
+          "minimum_rmsd_angstrom": [
+            10.646258848377991,
+            0.20731377185319838
+          ],
+          "rank_one_recovered": [
+            false,
+            true
+          ],
+          "top_five_recovered": [
+            false,
+            true
+          ],
+          "any_returned_recovered": [
+            false,
+            true
+          ]
+        },
+        {
+          "arm": "rigid",
+          "seed": 2026,
+          "left_row": 4,
+          "right_row": 5,
+          "rank_one_rmsd_angstrom": [
+            0.20071881935793787,
+            0.2065303313747828
+          ],
+          "minimum_rmsd_angstrom": [
+            0.20071881935793787,
+            0.2065303313747828
+          ],
+          "rank_one_recovered": [
+            true,
+            true
+          ],
+          "top_five_recovered": [
+            true,
+            true
+          ],
+          "any_returned_recovered": [
+            true,
+            true
+          ]
+        },
+        {
+          "arm": "cut",
+          "seed": 7,
+          "left_row": 6,
+          "right_row": 7,
+          "rank_one_rmsd_angstrom": [
+            10.323900351449867,
+            0.452847435677845
+          ],
+          "minimum_rmsd_angstrom": [
+            8.37198599165362,
+            0.452847435677845
+          ],
+          "rank_one_recovered": [
+            false,
+            true
+          ],
+          "top_five_recovered": [
+            false,
+            true
+          ],
+          "any_returned_recovered": [
+            false,
+            true
+          ]
+        },
+        {
+          "arm": "cut",
+          "seed": 42,
+          "left_row": 8,
+          "right_row": 9,
+          "rank_one_rmsd_angstrom": [
+            0.7799522350047395,
+            0.4140225168326529
+          ],
+          "minimum_rmsd_angstrom": [
+            0.7799522350047395,
+            0.4140225168326529
+          ],
+          "rank_one_recovered": [
+            true,
+            true
+          ],
+          "top_five_recovered": [
+            true,
+            true
+          ],
+          "any_returned_recovered": [
+            true,
+            true
+          ]
+        },
+        {
+          "arm": "cut",
+          "seed": 2026,
+          "left_row": 10,
+          "right_row": 11,
+          "rank_one_rmsd_angstrom": [
+            4.755310995788463,
+            0.4203702336433126
+          ],
+          "minimum_rmsd_angstrom": [
+            4.755310995788463,
+            0.4203702336433126
+          ],
+          "rank_one_recovered": [
+            false,
+            true
+          ],
+          "top_five_recovered": [
+            false,
+            true
+          ],
+          "any_returned_recovered": [
+            false,
+            true
+          ]
+        }
+      ],
+      "missing_pairs": {
+        "arms": 0,
+        "effort": 0
+      },
+      "first_evaluable_row": 0,
+      "first_independent_relocated_readback": {
+        "h5bdm": {
+          "path": ".molsyssuite/bindingmt-panel-040.xVerSV/row-000-turn-20261130T215817/archive-02/relocated/docking.h5bdm",
+          "sha256": "40697c3ec036fd0533c9ec19c25695be48d27704553dfe43dd8e6f4922a064c4",
+          "bytes": 15469026
+        },
+        "result": {
+          "path": ".molsyssuite/bindingmt-panel-040.xVerSV/row-000-turn-20261130T215817/replay-02/result.json",
+          "sha256": "82a850135476a42519f7adfd2e9ee350415e7a44ee55cf09e92244cfba08be11",
+          "bytes": 8545687
+        },
+        "evaluation": {
+          "path": ".molsyssuite/bindingmt-panel-040.xVerSV/row-000-turn-20261130T215817/replay-02/redocking.json",
+          "sha256": "6c273f89b257409c174a9a71e895df62d953030b1c7bf73f2b7dba9dbd5df95d",
+          "bytes": 4096766
+        }
+      }
+    },
+    "1STP": {
+      "registered_inputs": {
+        "observed": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/1stp-03/observed.json",
+          "sha256": "aef209fc9fe84f79ab6dfdd6ce7c31d4dd33ca186cd44738a835b24c9ab5afbf",
+          "bytes": 4453
+        },
+        "observed_h5msm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/1stp-03/observed.h5msm",
+          "sha256": "751ba1b782a24993c01308c9ecc7eb8f2cfc60fe9ca2032a2c8c1cb3bc23c5fa",
+          "bytes": 1277620
+        },
+        "receptor_summary": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-receptor-1stp-06/summary.json",
+          "sha256": "5576a2c5f01552dda39bd99748c43f35adeba58b680bc5043f1e5132be8e8e71",
+          "bytes": 1710762
+        },
+        "ligand_summary": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-ligand-1stp-06/summary.json",
+          "sha256": "f767e6b0179a87bf9299452ab952b6c603adef4d546c9e777d6a30dd6691c8d0",
+          "bytes": 29047
+        },
+        "expanded_receptor": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-receptor-1stp-06/expanded.h5msm",
+          "sha256": "c13f3777e770b2651e1b1823ba40201ae256d3d371f2a415b5af7212ad571bd4",
+          "bytes": 26053067
+        },
+        "expanded_ligand": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-ligand-1stp-06/expanded.h5msm",
+          "sha256": "4949e8af6539478736a4408c179c242e563b6808093a3bcf1af582c8a0526929",
+          "bytes": 560177
+        },
+        "receptor_pdbqt": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-receptor-1stp-06/receptor.pdbqt",
+          "sha256": "b1b0ecf9a52ad613690728852ce8ed88aae2277bfa85bbd6ccec32a7a44b775d",
+          "bytes": 355842
+        },
+        "arms": {
+          "rigid": {
+            "ligand_pdbqt": {
+              "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-ligand-1stp-06/rigid.pdbqt",
+              "sha256": "741bc0fc99aeb79e6b171dd2329d1d919a516453a10f3e9c013e10f649ec20eb",
+              "bytes": 3338
+            },
+            "written_to_observed": {
+              "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-ligand-1stp-06/rigid-to-observed.json",
+              "sha256": "f5d5c44f92e2ea32eef7675e007f6d89fa24b9abec9ae42126c95a240dffe3b3",
+              "bytes": 131
+            },
+            "writer_map": {
+              "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-ligand-1stp-06/rigid-writer-map.json",
+              "sha256": "df05eaaf5f962fec100bdea1901b2998760af57ccee66261ffdf272664722626",
+              "bytes": 4330
+            }
+          },
+          "cut": {
+            "ligand_pdbqt": {
+              "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-ligand-1stp-06/cut.pdbqt",
+              "sha256": "ea3d06e70d74551321adf5f4ef863c72ed8afcac2684122a5fda98e0613a0c4a",
+              "bytes": 3481
+            },
+            "written_to_observed": {
+              "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-ligand-1stp-06/cut-to-observed.json",
+              "sha256": "973051d6588960285fa443b94d7a9e9825a20796e954c0438dd7b33febed42f5",
+              "bytes": 131
+            },
+            "writer_map": {
+              "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/prep-ligand-1stp-06/cut-writer-map.json",
+              "sha256": "c1aed99524fb84f94e889808c2c592ffbf3008d8f3bcf6babbad646637cdb8cc",
+              "bytes": 4880
+            }
+          }
+        },
+        "box": {
+          "schema_version": "1.0",
+          "type": "BoxRegion",
+          "name": null,
+          "center": {
+            "value": [
+              1.14195,
+              0.2371,
+              -1.1372499999999999
+            ],
+            "unit": "nanometer"
+          },
+          "lengths": {
+            "value": [
+              2.2545,
+              2.2004,
+              2.3518999999999997
+            ],
+            "unit": "nanometer"
+          },
+          "derivation": {
+            "schema": "bindingmt.box_derivation@1",
+            "method": "selection_bounds",
+            "source": {
+              "form": "molsysmt.MolSys",
+              "n_atoms": 16,
+              "fingerprint": null
+            },
+            "selection": "all",
+            "atom_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "structure_indices": 0,
+            "structure_position": 0,
+            "selection_chemical_state": "reference",
+            "structure_chemical_state": {
+              "index": 0,
+              "id": null
+            },
+            "padding": {
+              "value": 0.8,
+              "unit": "nm"
+            },
+            "box": {
+              "center": [
+                1.14195,
+                0.2371,
+                -1.1372499999999999
+              ],
+              "lengths": [
+                2.2545,
+                2.2004,
+                2.3518999999999997
+              ],
+              "unit": "nm"
+            }
+          }
+        }
+      },
+      "planned": 12,
+      "evaluated": 12,
+      "returned_and_measured_poses": 41,
+      "recovery_counts": {
+        "rigid": {
+          "1": {
+            "evaluated": 3,
+            "rank_one_recovered": 1,
+            "top_five_recovered": 1,
+            "any_returned_recovered": 1
+          },
+          "8": {
+            "evaluated": 3,
+            "rank_one_recovered": 3,
+            "top_five_recovered": 3,
+            "any_returned_recovered": 3
+          }
+        },
+        "cut": {
+          "1": {
+            "evaluated": 3,
+            "rank_one_recovered": 2,
+            "top_five_recovered": 2,
+            "any_returned_recovered": 2
+          },
+          "8": {
+            "evaluated": 3,
+            "rank_one_recovered": 3,
+            "top_five_recovered": 3,
+            "any_returned_recovered": 3
+          }
+        }
+      },
+      "matched_arms_rigid_then_cut": [
+        {
+          "seed": 7,
+          "exhaustiveness": 1,
+          "left_row": 12,
+          "right_row": 18,
+          "rank_one_rmsd_angstrom": [
+            0.14706758650362067,
+            1.0191238884453644
+          ],
+          "minimum_rmsd_angstrom": [
+            0.14706758650362067,
+            1.0191238884453644
+          ],
+          "rank_one_recovered": [
+            true,
+            true
+          ],
+          "top_five_recovered": [
+            true,
+            true
+          ],
+          "any_returned_recovered": [
+            true,
+            true
+          ]
+        },
+        {
+          "seed": 7,
+          "exhaustiveness": 8,
+          "left_row": 13,
+          "right_row": 19,
+          "rank_one_rmsd_angstrom": [
+            0.22001306779371071,
+            1.0450311897259332
+          ],
+          "minimum_rmsd_angstrom": [
+            0.22001306779371071,
+            1.0450311897259332
+          ],
+          "rank_one_recovered": [
+            true,
+            true
+          ],
+          "top_five_recovered": [
+            true,
+            true
+          ],
+          "any_returned_recovered": [
+            true,
+            true
+          ]
+        },
+        {
+          "seed": 42,
+          "exhaustiveness": 1,
+          "left_row": 14,
+          "right_row": 20,
+          "rank_one_rmsd_angstrom": [
+            8.404488034675284,
+            8.046452036456813
+          ],
+          "minimum_rmsd_angstrom": [
+            8.404488034675284,
+            7.7802312345135345
+          ],
+          "rank_one_recovered": [
+            false,
+            false
+          ],
+          "top_five_recovered": [
+            false,
+            false
+          ],
+          "any_returned_recovered": [
+            false,
+            false
+          ]
+        },
+        {
+          "seed": 42,
+          "exhaustiveness": 8,
+          "left_row": 15,
+          "right_row": 21,
+          "rank_one_rmsd_angstrom": [
+            0.16147852024340573,
+            1.0443078748625807
+          ],
+          "minimum_rmsd_angstrom": [
+            0.16147852024340573,
+            1.0443078748625807
+          ],
+          "rank_one_recovered": [
+            true,
+            true
+          ],
+          "top_five_recovered": [
+            true,
+            true
+          ],
+          "any_returned_recovered": [
+            true,
+            true
+          ]
+        },
+        {
+          "seed": 2026,
+          "exhaustiveness": 1,
+          "left_row": 16,
+          "right_row": 22,
+          "rank_one_rmsd_angstrom": [
+            8.394546388132,
+            1.0353277258916613
+          ],
+          "minimum_rmsd_angstrom": [
+            8.332759863184586,
+            1.0353277258916613
+          ],
+          "rank_one_recovered": [
+            false,
+            true
+          ],
+          "top_five_recovered": [
+            false,
+            true
+          ],
+          "any_returned_recovered": [
+            false,
+            true
+          ]
+        },
+        {
+          "seed": 2026,
+          "exhaustiveness": 8,
+          "left_row": 17,
+          "right_row": 23,
+          "rank_one_rmsd_angstrom": [
+            0.15449635918040291,
+            1.0353277258916613
+          ],
+          "minimum_rmsd_angstrom": [
+            0.15449635918040291,
+            1.0353277258916613
+          ],
+          "rank_one_recovered": [
+            true,
+            true
+          ],
+          "top_five_recovered": [
+            true,
+            true
+          ],
+          "any_returned_recovered": [
+            true,
+            true
+          ]
+        }
+      ],
+      "matched_effort_1_then_8": [
+        {
+          "arm": "rigid",
+          "seed": 7,
+          "left_row": 12,
+          "right_row": 13,
+          "rank_one_rmsd_angstrom": [
+            0.14706758650362067,
+            0.22001306779371071
+          ],
+          "minimum_rmsd_angstrom": [
+            0.14706758650362067,
+            0.22001306779371071
+          ],
+          "rank_one_recovered": [
+            true,
+            true
+          ],
+          "top_five_recovered": [
+            true,
+            true
+          ],
+          "any_returned_recovered": [
+            true,
+            true
+          ]
+        },
+        {
+          "arm": "rigid",
+          "seed": 42,
+          "left_row": 14,
+          "right_row": 15,
+          "rank_one_rmsd_angstrom": [
+            8.404488034675284,
+            0.16147852024340573
+          ],
+          "minimum_rmsd_angstrom": [
+            8.404488034675284,
+            0.16147852024340573
+          ],
+          "rank_one_recovered": [
+            false,
+            true
+          ],
+          "top_five_recovered": [
+            false,
+            true
+          ],
+          "any_returned_recovered": [
+            false,
+            true
+          ]
+        },
+        {
+          "arm": "rigid",
+          "seed": 2026,
+          "left_row": 16,
+          "right_row": 17,
+          "rank_one_rmsd_angstrom": [
+            8.394546388132,
+            0.15449635918040291
+          ],
+          "minimum_rmsd_angstrom": [
+            8.332759863184586,
+            0.15449635918040291
+          ],
+          "rank_one_recovered": [
+            false,
+            true
+          ],
+          "top_five_recovered": [
+            false,
+            true
+          ],
+          "any_returned_recovered": [
+            false,
+            true
+          ]
+        },
+        {
+          "arm": "cut",
+          "seed": 7,
+          "left_row": 18,
+          "right_row": 19,
+          "rank_one_rmsd_angstrom": [
+            1.0191238884453644,
+            1.0450311897259332
+          ],
+          "minimum_rmsd_angstrom": [
+            1.0191238884453644,
+            1.0450311897259332
+          ],
+          "rank_one_recovered": [
+            true,
+            true
+          ],
+          "top_five_recovered": [
+            true,
+            true
+          ],
+          "any_returned_recovered": [
+            true,
+            true
+          ]
+        },
+        {
+          "arm": "cut",
+          "seed": 42,
+          "left_row": 20,
+          "right_row": 21,
+          "rank_one_rmsd_angstrom": [
+            8.046452036456813,
+            1.0443078748625807
+          ],
+          "minimum_rmsd_angstrom": [
+            7.7802312345135345,
+            1.0443078748625807
+          ],
+          "rank_one_recovered": [
+            false,
+            true
+          ],
+          "top_five_recovered": [
+            false,
+            true
+          ],
+          "any_returned_recovered": [
+            false,
+            true
+          ]
+        },
+        {
+          "arm": "cut",
+          "seed": 2026,
+          "left_row": 22,
+          "right_row": 23,
+          "rank_one_rmsd_angstrom": [
+            1.0353277258916613,
+            1.0353277258916613
+          ],
+          "minimum_rmsd_angstrom": [
+            1.0353277258916613,
+            1.0353277258916613
+          ],
+          "rank_one_recovered": [
+            true,
+            true
+          ],
+          "top_five_recovered": [
+            true,
+            true
+          ],
+          "any_returned_recovered": [
+            true,
+            true
+          ]
+        }
+      ],
+      "missing_pairs": {
+        "arms": 0,
+        "effort": 0
+      },
+      "first_evaluable_row": 12,
+      "first_independent_relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-012-turn-20261201T174840/archive-01/relocated/docking.h5bdm",
+          "sha256": "517abbe29ab1c26e04a56dc9f4f8c4a0d27f4784d258524cf809713c3548e73b",
+          "bytes": 44124064
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-012-turn-20261201T174840/replay-01/result.json",
+          "sha256": "1494f04c8e2e9f121397c5d1d83e28d13e2b379e9ffb9e0154244eb2410411a5",
+          "bytes": 18466771
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-012-turn-20261201T174840/replay-01/redocking.json",
+          "sha256": "662ce69bf4c9113f3416e7a7adf5440126f494c878a505a5080571cfc52b7cd4",
+          "bytes": 8834132
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "index": 0,
+      "case": "1HSG",
+      "arm": "rigid",
+      "seed": 7,
+      "exhaustiveness": 1,
+      "status": "completed_evaluated",
+      "pose_count": 1,
+      "comparison_atom_count": 45,
+      "rank_one_rmsd_angstrom": 10.649651396485552,
+      "minimum_rmsd_angstrom": 10.649651396485552,
+      "rank_one_recovered": false,
+      "top_five_recovered": false,
+      "any_returned_recovered": false,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_row_000_2026-11-30.json",
+      "result": {
+        "path": ".molsyssuite/bindingmt-panel-040.xVerSV/row-000-turn-20261130T215817/row/result.json",
+        "sha256": "82a850135476a42519f7adfd2e9ee350415e7a44ee55cf09e92244cfba08be11",
+        "bytes": 8545687
+      },
+      "evaluation": {
+        "path": ".molsyssuite/bindingmt-panel-040.xVerSV/row-000-turn-20261130T215817/row/redocking.json",
+        "sha256": "6c273f89b257409c174a9a71e895df62d953030b1c7bf73f2b7dba9dbd5df95d",
+        "bytes": 4096766
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": ".molsyssuite/bindingmt-panel-040.xVerSV/row-000-turn-20261130T215817/archive-02/relocated/docking.h5bdm",
+          "sha256": "40697c3ec036fd0533c9ec19c25695be48d27704553dfe43dd8e6f4922a064c4",
+          "bytes": 15469026
+        },
+        "result": {
+          "path": ".molsyssuite/bindingmt-panel-040.xVerSV/row-000-turn-20261130T215817/replay-02/result.json",
+          "sha256": "82a850135476a42519f7adfd2e9ee350415e7a44ee55cf09e92244cfba08be11",
+          "bytes": 8545687
+        },
+        "evaluation": {
+          "path": ".molsyssuite/bindingmt-panel-040.xVerSV/row-000-turn-20261130T215817/replay-02/redocking.json",
+          "sha256": "6c273f89b257409c174a9a71e895df62d953030b1c7bf73f2b7dba9dbd5df95d",
+          "bytes": 4096766
+        }
+      }
+    },
+    {
+      "index": 1,
+      "case": "1HSG",
+      "arm": "rigid",
+      "seed": 7,
+      "exhaustiveness": 8,
+      "status": "completed_evaluated",
+      "pose_count": 2,
+      "comparison_atom_count": 45,
+      "rank_one_rmsd_angstrom": 0.17134766477026245,
+      "minimum_rmsd_angstrom": 0.17134766477026245,
+      "rank_one_recovered": true,
+      "top_five_recovered": true,
+      "any_returned_recovered": true,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_row_001_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/row/result.json",
+        "sha256": "b1522acd8865943d0b3501c83d8a63809f6e6064a7ab37e7988f268aefa5ff47",
+        "bytes": 8569758
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/row/redocking.json",
+        "sha256": "8dd4c6acb0a51bda072e16d2c6310d7c78becf393866d83d94e1f3e54b6ec809",
+        "bytes": 4102784
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/archive-01/relocated/docking.h5bdm",
+          "sha256": "99888cbb8e0b35d783b725b86a74ee138bd7dc89b78f7f146b8b6d82350f0336",
+          "bytes": 15524207
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/replay-01/result.json",
+          "sha256": "b1522acd8865943d0b3501c83d8a63809f6e6064a7ab37e7988f268aefa5ff47",
+          "bytes": 8569758
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-001-turn-20261201T115619/replay-01/redocking.json",
+          "sha256": "8dd4c6acb0a51bda072e16d2c6310d7c78becf393866d83d94e1f3e54b6ec809",
+          "bytes": 4102784
+        }
+      }
+    },
+    {
+      "index": 2,
+      "case": "1HSG",
+      "arm": "rigid",
+      "seed": 42,
+      "exhaustiveness": 1,
+      "status": "completed_evaluated",
+      "pose_count": 1,
+      "comparison_atom_count": 45,
+      "rank_one_rmsd_angstrom": 10.646258848377991,
+      "minimum_rmsd_angstrom": 10.646258848377991,
+      "rank_one_recovered": false,
+      "top_five_recovered": false,
+      "any_returned_recovered": false,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_002_003_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-002-turn-20261201T120540/row/result.json",
+        "sha256": "57776c9555707b8ebaf33b1aa1e525929addff5125f22dfce834a618f5b9e8d0",
+        "bytes": 8545767
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-002-turn-20261201T120540/row/redocking.json",
+        "sha256": "10503594107d58ddb335bc7b51cd5e3db61b9778e58c3393074f78dbce6488ac",
+        "bytes": 4096767
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-002-turn-20261201T120540/archive-01/relocated/docking.h5bdm",
+          "sha256": "2951cf4c174462294c0c04c5966800c7f40191708cc9768e0e8c81e7c62b868d",
+          "bytes": 15469105
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-002-turn-20261201T120540/replay-01/result.json",
+          "sha256": "57776c9555707b8ebaf33b1aa1e525929addff5125f22dfce834a618f5b9e8d0",
+          "bytes": 8545767
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-002-turn-20261201T120540/replay-01/redocking.json",
+          "sha256": "10503594107d58ddb335bc7b51cd5e3db61b9778e58c3393074f78dbce6488ac",
+          "bytes": 4096767
+        }
+      }
+    },
+    {
+      "index": 3,
+      "case": "1HSG",
+      "arm": "rigid",
+      "seed": 42,
+      "exhaustiveness": 8,
+      "status": "completed_evaluated",
+      "pose_count": 2,
+      "comparison_atom_count": 45,
+      "rank_one_rmsd_angstrom": 0.20731377185319838,
+      "minimum_rmsd_angstrom": 0.20731377185319838,
+      "rank_one_recovered": true,
+      "top_five_recovered": true,
+      "any_returned_recovered": true,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_002_003_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-003-turn-20261201T120540/row/result.json",
+        "sha256": "3cdd8822c38235a5c4be57338dbafed634daf7d530710c9ebea5798fbae48b33",
+        "bytes": 8569525
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-003-turn-20261201T120540/row/redocking.json",
+        "sha256": "0ba4d3c508e59c1ccb838a262e4bd71e2590837637463d6f0a9608f503e1f383",
+        "bytes": 4102792
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-003-turn-20261201T120540/archive-01/relocated/docking.h5bdm",
+          "sha256": "2a52b550d1c45fd71466bfca652e246182c5e046a9ac1bca48b5ba0dedefb3d0",
+          "bytes": 15523983
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-003-turn-20261201T120540/replay-01/result.json",
+          "sha256": "3cdd8822c38235a5c4be57338dbafed634daf7d530710c9ebea5798fbae48b33",
+          "bytes": 8569525
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-003-turn-20261201T120540/replay-01/redocking.json",
+          "sha256": "0ba4d3c508e59c1ccb838a262e4bd71e2590837637463d6f0a9608f503e1f383",
+          "bytes": 4102792
+        }
+      }
+    },
+    {
+      "index": 4,
+      "case": "1HSG",
+      "arm": "rigid",
+      "seed": 2026,
+      "exhaustiveness": 1,
+      "status": "completed_evaluated",
+      "pose_count": 1,
+      "comparison_atom_count": 45,
+      "rank_one_rmsd_angstrom": 0.20071881935793787,
+      "minimum_rmsd_angstrom": 0.20071881935793787,
+      "rank_one_recovered": true,
+      "top_five_recovered": true,
+      "any_returned_recovered": true,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_004_005_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-004-turn-20261201T144639/row/result.json",
+        "sha256": "d6d55b5d285abede0f2ba2c6d18def4120cb97160c68adf283c5e5a25fba1eb5",
+        "bytes": 8545608
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-004-turn-20261201T144639/row/redocking.json",
+        "sha256": "87722ddea92e66cbc2ecc2910002b309e801d92c641a4885e158ea427040ecd8",
+        "bytes": 4096767
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-004-turn-20261201T144639/archive-01/relocated/docking.h5bdm",
+          "sha256": "09f2be67f8b10df5fe165418e64204e865e7607507b79b1d384e880e4ce543f1",
+          "bytes": 15468937
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-004-turn-20261201T144639/replay-01/result.json",
+          "sha256": "d6d55b5d285abede0f2ba2c6d18def4120cb97160c68adf283c5e5a25fba1eb5",
+          "bytes": 8545608
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-004-turn-20261201T144639/replay-01/redocking.json",
+          "sha256": "87722ddea92e66cbc2ecc2910002b309e801d92c641a4885e158ea427040ecd8",
+          "bytes": 4096767
+        }
+      }
+    },
+    {
+      "index": 5,
+      "case": "1HSG",
+      "arm": "rigid",
+      "seed": 2026,
+      "exhaustiveness": 8,
+      "status": "completed_evaluated",
+      "pose_count": 2,
+      "comparison_atom_count": 45,
+      "rank_one_rmsd_angstrom": 0.2065303313747828,
+      "minimum_rmsd_angstrom": 0.2065303313747828,
+      "rank_one_recovered": true,
+      "top_five_recovered": true,
+      "any_returned_recovered": true,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_004_005_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-005-turn-20261201T144639/row/result.json",
+        "sha256": "feedd7750667e286f13307a156aa89a9142b6b4d8f7e79b1ad8b0bf4af30d677",
+        "bytes": 8569732
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-005-turn-20261201T144639/row/redocking.json",
+        "sha256": "3ca3e725da74c2e2f46463129a0e9cf4eed5705d967910fd4ed433e570f5fe56",
+        "bytes": 4102790
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-005-turn-20261201T144639/archive-01/relocated/docking.h5bdm",
+          "sha256": "c8d67aa7810ccf9ebeeb56ba476be0c03f9b60eb8ac35aeb80e2e9e2c871996a",
+          "bytes": 15524184
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-005-turn-20261201T144639/replay-01/result.json",
+          "sha256": "feedd7750667e286f13307a156aa89a9142b6b4d8f7e79b1ad8b0bf4af30d677",
+          "bytes": 8569732
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-005-turn-20261201T144639/replay-01/redocking.json",
+          "sha256": "3ca3e725da74c2e2f46463129a0e9cf4eed5705d967910fd4ed433e570f5fe56",
+          "bytes": 4102790
+        }
+      }
+    },
+    {
+      "index": 6,
+      "case": "1HSG",
+      "arm": "cut",
+      "seed": 7,
+      "exhaustiveness": 1,
+      "status": "completed_evaluated",
+      "pose_count": 6,
+      "comparison_atom_count": 45,
+      "rank_one_rmsd_angstrom": 10.323900351449867,
+      "minimum_rmsd_angstrom": 8.37198599165362,
+      "rank_one_recovered": false,
+      "top_five_recovered": false,
+      "any_returned_recovered": false,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_006_007_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-006-turn-20261201T162437/row/result.json",
+        "sha256": "a6e43a074917f28ec3eaacf43f34d565a212b05ec717bd56736174f0e6bf88c9",
+        "bytes": 8735485
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-006-turn-20261201T162437/row/redocking.json",
+        "sha256": "47cfb66a744df21df87c6074e70b73d9a9d1f8bc1d536853dfed45a44580c2d0",
+        "bytes": 4160663
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-006-turn-20261201T162437/archive-01/relocated/docking.h5bdm",
+          "sha256": "2d9ead413255085b7b9b9b5985bdc49cdda2df74aa470513ca62d322e8109f3f",
+          "bytes": 15799782
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-006-turn-20261201T162437/replay-01/result.json",
+          "sha256": "a6e43a074917f28ec3eaacf43f34d565a212b05ec717bd56736174f0e6bf88c9",
+          "bytes": 8735485
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-006-turn-20261201T162437/replay-01/redocking.json",
+          "sha256": "47cfb66a744df21df87c6074e70b73d9a9d1f8bc1d536853dfed45a44580c2d0",
+          "bytes": 4160663
+        }
+      }
+    },
+    {
+      "index": 7,
+      "case": "1HSG",
+      "arm": "cut",
+      "seed": 7,
+      "exhaustiveness": 8,
+      "status": "completed_evaluated",
+      "pose_count": 9,
+      "comparison_atom_count": 45,
+      "rank_one_rmsd_angstrom": 0.452847435677845,
+      "minimum_rmsd_angstrom": 0.452847435677845,
+      "rank_one_recovered": true,
+      "top_five_recovered": true,
+      "any_returned_recovered": true,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_006_007_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-007-turn-20261201T162437/row/result.json",
+        "sha256": "fcfdb8d20334cf97d80c526f9c13331d1927f69aa4e5d5404ce8f5da067abc94",
+        "bytes": 8807337
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-007-turn-20261201T162437/row/redocking.json",
+        "sha256": "59af52b822bbcae643f702defa91e8f2b0fba7167c54957424958b6990a1b97c",
+        "bytes": 4178747
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-007-turn-20261201T162437/archive-01/relocated/docking.h5bdm",
+          "sha256": "3c2f83b9c26564ba4b540d062e3923e5d6195a22215ecee7f46a5696754ee2d3",
+          "bytes": 15954023
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-007-turn-20261201T162437/replay-01/result.json",
+          "sha256": "fcfdb8d20334cf97d80c526f9c13331d1927f69aa4e5d5404ce8f5da067abc94",
+          "bytes": 8807337
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-007-turn-20261201T162437/replay-01/redocking.json",
+          "sha256": "59af52b822bbcae643f702defa91e8f2b0fba7167c54957424958b6990a1b97c",
+          "bytes": 4178747
+        }
+      }
+    },
+    {
+      "index": 8,
+      "case": "1HSG",
+      "arm": "cut",
+      "seed": 42,
+      "exhaustiveness": 1,
+      "status": "completed_evaluated",
+      "pose_count": 4,
+      "comparison_atom_count": 45,
+      "rank_one_rmsd_angstrom": 0.7799522350047395,
+      "minimum_rmsd_angstrom": 0.7799522350047395,
+      "rank_one_recovered": true,
+      "top_five_recovered": true,
+      "any_returned_recovered": true,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_008_009_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-008-turn-20261201T170846/row/result.json",
+        "sha256": "8f4995867873d6faf74d198a48ae71915cee84a275344f9dd826e2e48a054317",
+        "bytes": 8687922
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-008-turn-20261201T170846/row/redocking.json",
+        "sha256": "71736815e37fb04b5bc7f5d75124c4c9c9bb7b24dc6b3c843bc628074fc5a4b0",
+        "bytes": 4148603
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-008-turn-20261201T170846/archive-01/relocated/docking.h5bdm",
+          "sha256": "8707cb0de044c45209781454176a0ffa238427b405d98885f0f0668444ef129b",
+          "bytes": 15697286
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-008-turn-20261201T170846/replay-01/result.json",
+          "sha256": "8f4995867873d6faf74d198a48ae71915cee84a275344f9dd826e2e48a054317",
+          "bytes": 8687922
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-008-turn-20261201T170846/replay-01/redocking.json",
+          "sha256": "71736815e37fb04b5bc7f5d75124c4c9c9bb7b24dc6b3c843bc628074fc5a4b0",
+          "bytes": 4148603
+        }
+      }
+    },
+    {
+      "index": 9,
+      "case": "1HSG",
+      "arm": "cut",
+      "seed": 42,
+      "exhaustiveness": 8,
+      "status": "completed_evaluated",
+      "pose_count": 9,
+      "comparison_atom_count": 45,
+      "rank_one_rmsd_angstrom": 0.4140225168326529,
+      "minimum_rmsd_angstrom": 0.4140225168326529,
+      "rank_one_recovered": true,
+      "top_five_recovered": true,
+      "any_returned_recovered": true,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_008_009_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-009-turn-20261201T170846/row/result.json",
+        "sha256": "8f849d88b9ad31da6deaf2da5ea519c147c00b7e7ff2f30e7645b4ec88ba6dbc",
+        "bytes": 8807559
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-009-turn-20261201T170846/row/redocking.json",
+        "sha256": "753f7d9ba5b77eca412aaebf2852a484ef8944a5ca845d7707f4682a206a2101",
+        "bytes": 4178761
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-009-turn-20261201T170846/archive-01/relocated/docking.h5bdm",
+          "sha256": "b365f2b850a961c3fb37612ba11cefe06b0d64ee38112997d58a611c4297299b",
+          "bytes": 15954213
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-009-turn-20261201T170846/replay-01/result.json",
+          "sha256": "8f849d88b9ad31da6deaf2da5ea519c147c00b7e7ff2f30e7645b4ec88ba6dbc",
+          "bytes": 8807559
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-009-turn-20261201T170846/replay-01/redocking.json",
+          "sha256": "753f7d9ba5b77eca412aaebf2852a484ef8944a5ca845d7707f4682a206a2101",
+          "bytes": 4178761
+        }
+      }
+    },
+    {
+      "index": 10,
+      "case": "1HSG",
+      "arm": "cut",
+      "seed": 2026,
+      "exhaustiveness": 1,
+      "status": "completed_evaluated",
+      "pose_count": 4,
+      "comparison_atom_count": 45,
+      "rank_one_rmsd_angstrom": 4.755310995788463,
+      "minimum_rmsd_angstrom": 4.755310995788463,
+      "rank_one_recovered": false,
+      "top_five_recovered": false,
+      "any_returned_recovered": false,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_010_011_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-010-turn-20261201T173655/row/result.json",
+        "sha256": "5156e4d1b0ba8235e46391a6155d3738f7b1168e42698cf4af76eefa0fcbcb0f",
+        "bytes": 8688019
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-010-turn-20261201T173655/row/redocking.json",
+        "sha256": "01265f3dde64a72790050f4abd156e656fa74e59e3fc5dd3f4d1a88d2a5fd0e1",
+        "bytes": 4148603
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-010-turn-20261201T173655/archive-01/relocated/docking.h5bdm",
+          "sha256": "85f2e2ac17bcee5c31d11c7c3505bc5be0ce88f5198be30ad7fa54954f84d658",
+          "bytes": 15697385
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-010-turn-20261201T173655/replay-01/result.json",
+          "sha256": "5156e4d1b0ba8235e46391a6155d3738f7b1168e42698cf4af76eefa0fcbcb0f",
+          "bytes": 8688019
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-010-turn-20261201T173655/replay-01/redocking.json",
+          "sha256": "01265f3dde64a72790050f4abd156e656fa74e59e3fc5dd3f4d1a88d2a5fd0e1",
+          "bytes": 4148603
+        }
+      }
+    },
+    {
+      "index": 11,
+      "case": "1HSG",
+      "arm": "cut",
+      "seed": 2026,
+      "exhaustiveness": 8,
+      "status": "completed_evaluated",
+      "pose_count": 9,
+      "comparison_atom_count": 45,
+      "rank_one_rmsd_angstrom": 0.4203702336433126,
+      "minimum_rmsd_angstrom": 0.4203702336433126,
+      "rank_one_recovered": true,
+      "top_five_recovered": true,
+      "any_returned_recovered": true,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_010_011_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-011-turn-20261201T173655/row/result.json",
+        "sha256": "637b7088425b4eefe21a4d390901498718dcec74da38f24a8110c08e6559c3c7",
+        "bytes": 8807186
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-011-turn-20261201T173655/row/redocking.json",
+        "sha256": "33d265299c1e3035a6b642aa18a5e1a3dabfb78a86b3cf960f46232ec6cc8b46",
+        "bytes": 4178761
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-011-turn-20261201T173655/archive-01/relocated/docking.h5bdm",
+          "sha256": "dd0faa8db601b1eb8a3c8e0c647adc32f85a895c1ef627ab266bb5feaa9eeeaf",
+          "bytes": 15953867
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-011-turn-20261201T173655/replay-01/result.json",
+          "sha256": "637b7088425b4eefe21a4d390901498718dcec74da38f24a8110c08e6559c3c7",
+          "bytes": 8807186
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-011-turn-20261201T173655/replay-01/redocking.json",
+          "sha256": "33d265299c1e3035a6b642aa18a5e1a3dabfb78a86b3cf960f46232ec6cc8b46",
+          "bytes": 4178761
+        }
+      }
+    },
+    {
+      "index": 12,
+      "case": "1STP",
+      "arm": "rigid",
+      "seed": 7,
+      "exhaustiveness": 1,
+      "status": "completed_evaluated",
+      "pose_count": 1,
+      "comparison_atom_count": 16,
+      "rank_one_rmsd_angstrom": 0.14706758650362067,
+      "minimum_rmsd_angstrom": 0.14706758650362067,
+      "rank_one_recovered": true,
+      "top_five_recovered": true,
+      "any_returned_recovered": true,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_012_013_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-012-turn-20261201T174840/row/result.json",
+        "sha256": "1494f04c8e2e9f121397c5d1d83e28d13e2b379e9ffb9e0154244eb2410411a5",
+        "bytes": 18466771
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-012-turn-20261201T174840/row/redocking.json",
+        "sha256": "662ce69bf4c9113f3416e7a7adf5440126f494c878a505a5080571cfc52b7cd4",
+        "bytes": 8834132
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-012-turn-20261201T174840/archive-01/relocated/docking.h5bdm",
+          "sha256": "517abbe29ab1c26e04a56dc9f4f8c4a0d27f4784d258524cf809713c3548e73b",
+          "bytes": 44124064
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-012-turn-20261201T174840/replay-01/result.json",
+          "sha256": "1494f04c8e2e9f121397c5d1d83e28d13e2b379e9ffb9e0154244eb2410411a5",
+          "bytes": 18466771
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-012-turn-20261201T174840/replay-01/redocking.json",
+          "sha256": "662ce69bf4c9113f3416e7a7adf5440126f494c878a505a5080571cfc52b7cd4",
+          "bytes": 8834132
+        }
+      }
+    },
+    {
+      "index": 13,
+      "case": "1STP",
+      "arm": "rigid",
+      "seed": 7,
+      "exhaustiveness": 8,
+      "status": "completed_evaluated",
+      "pose_count": 1,
+      "comparison_atom_count": 16,
+      "rank_one_rmsd_angstrom": 0.22001306779371071,
+      "minimum_rmsd_angstrom": 0.22001306779371071,
+      "rank_one_recovered": true,
+      "top_five_recovered": true,
+      "any_returned_recovered": true,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_012_013_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-013-turn-20261201T174840/row/result.json",
+        "sha256": "147934b550629f587eeeefd913c2fac31e9f1f41d19b3cbd1185cfe0df7a350d",
+        "bytes": 18466783
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-013-turn-20261201T174840/row/redocking.json",
+        "sha256": "52144741b79c9b54eec5c2c9f8615364775bcf12c15e51cb84c1c67591f8930b",
+        "bytes": 8834132
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-013-turn-20261201T174840/archive-01/relocated/docking.h5bdm",
+          "sha256": "681bec802594f942896648bef6c1023f0e81bf6ab2d19ba9e40fc2e60db7a9bc",
+          "bytes": 44124079
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-013-turn-20261201T174840/replay-01/result.json",
+          "sha256": "147934b550629f587eeeefd913c2fac31e9f1f41d19b3cbd1185cfe0df7a350d",
+          "bytes": 18466783
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-013-turn-20261201T174840/replay-01/redocking.json",
+          "sha256": "52144741b79c9b54eec5c2c9f8615364775bcf12c15e51cb84c1c67591f8930b",
+          "bytes": 8834132
+        }
+      }
+    },
+    {
+      "index": 14,
+      "case": "1STP",
+      "arm": "rigid",
+      "seed": 42,
+      "exhaustiveness": 1,
+      "status": "completed_evaluated",
+      "pose_count": 5,
+      "comparison_atom_count": 16,
+      "rank_one_rmsd_angstrom": 8.404488034675284,
+      "minimum_rmsd_angstrom": 8.404488034675284,
+      "rank_one_recovered": false,
+      "top_five_recovered": false,
+      "any_returned_recovered": false,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_row_014_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-014-turn-20261201T180326/row/result.json",
+        "sha256": "45c61bd69b253478978366019b4f70853537cca88375637654c3e9357382f25b",
+        "bytes": 18524967
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-014-turn-20261201T180326/row/redocking.json",
+        "sha256": "d1620337c84fa2d2a27d8ccb55a817b5c0db6c254c9ce54356701a9c236d8642",
+        "bytes": 8858267
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-014-turn-20261201T180326/archive-01/relocated/docking.h5bdm",
+          "sha256": "44c8101c472f1f16948ae365496baeba59626aa1e349a47f721585977a20c1c3",
+          "bytes": 44371694
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-014-turn-20261201T180326/replay-01/result.json",
+          "sha256": "45c61bd69b253478978366019b4f70853537cca88375637654c3e9357382f25b",
+          "bytes": 18524967
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-014-turn-20261201T180326/replay-01/redocking.json",
+          "sha256": "d1620337c84fa2d2a27d8ccb55a817b5c0db6c254c9ce54356701a9c236d8642",
+          "bytes": 8858267
+        }
+      }
+    },
+    {
+      "index": 15,
+      "case": "1STP",
+      "arm": "rigid",
+      "seed": 42,
+      "exhaustiveness": 8,
+      "status": "completed_evaluated",
+      "pose_count": 1,
+      "comparison_atom_count": 16,
+      "rank_one_rmsd_angstrom": 0.16147852024340573,
+      "minimum_rmsd_angstrom": 0.16147852024340573,
+      "rank_one_recovered": true,
+      "top_five_recovered": true,
+      "any_returned_recovered": true,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_row_015_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-015-turn-20261201T183224/row/result.json",
+        "sha256": "79ead9042c5359396c78af6e65f24959999a3711a4635d6b4e1eeb38b31bde99",
+        "bytes": 18466717
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-015-turn-20261201T183224/row/redocking.json",
+        "sha256": "08c22ba5222303f03c1ab6653bb3de5a4cad360e56692069df1ea6f129fbcc72",
+        "bytes": 8834133
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-015-turn-20261201T183224/archive-01/relocated/docking.h5bdm",
+          "sha256": "9146e5c965422d9de6c2c827d31fafcb24dbaaac37a07c596c747931e6c0da72",
+          "bytes": 44124004
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-015-turn-20261201T183224/replay-01/result.json",
+          "sha256": "79ead9042c5359396c78af6e65f24959999a3711a4635d6b4e1eeb38b31bde99",
+          "bytes": 18466717
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-015-turn-20261201T183224/replay-01/redocking.json",
+          "sha256": "08c22ba5222303f03c1ab6653bb3de5a4cad360e56692069df1ea6f129fbcc72",
+          "bytes": 8834133
+        }
+      }
+    },
+    {
+      "index": 16,
+      "case": "1STP",
+      "arm": "rigid",
+      "seed": 2026,
+      "exhaustiveness": 1,
+      "status": "completed_evaluated",
+      "pose_count": 8,
+      "comparison_atom_count": 16,
+      "rank_one_rmsd_angstrom": 8.394546388132,
+      "minimum_rmsd_angstrom": 8.332759863184586,
+      "rank_one_recovered": false,
+      "top_five_recovered": false,
+      "any_returned_recovered": false,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_016_017_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-016-turn-20261201T183843/row/result.json",
+        "sha256": "5dfd1704cfa770eeecde63bd7da733100f659254b76e6315de9e948c916ed3ed",
+        "bytes": 18568673
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-016-turn-20261201T183843/row/redocking.json",
+        "sha256": "c3861959580d376f99a9930026160e98de15fa3e2e4df314d7e7df8a21dd22d9",
+        "bytes": 8876367
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-016-turn-20261201T183843/archive-01/relocated/docking.h5bdm",
+          "sha256": "9373c10f0b3d44cb6a665ac21eb5e0c260d94424c846616fe1c154162da971e8",
+          "bytes": 44554649
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-016-turn-20261201T183843/replay-01/result.json",
+          "sha256": "5dfd1704cfa770eeecde63bd7da733100f659254b76e6315de9e948c916ed3ed",
+          "bytes": 18568673
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-016-turn-20261201T183843/replay-01/redocking.json",
+          "sha256": "c3861959580d376f99a9930026160e98de15fa3e2e4df314d7e7df8a21dd22d9",
+          "bytes": 8876367
+        }
+      }
+    },
+    {
+      "index": 17,
+      "case": "1STP",
+      "arm": "rigid",
+      "seed": 2026,
+      "exhaustiveness": 8,
+      "status": "completed_evaluated",
+      "pose_count": 1,
+      "comparison_atom_count": 16,
+      "rank_one_rmsd_angstrom": 0.15449635918040291,
+      "minimum_rmsd_angstrom": 0.15449635918040291,
+      "rank_one_recovered": true,
+      "top_five_recovered": true,
+      "any_returned_recovered": true,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_016_017_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-017-turn-20261201T183843/row/result.json",
+        "sha256": "b44f1aa4c1846f17844e47888c4f186411680997c2caba2a0a51665306e46dcf",
+        "bytes": 18466832
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-017-turn-20261201T183843/row/redocking.json",
+        "sha256": "a67599b0ebbf1410aecdc26f2eb270db7b2b4479420c60768d882a7e58a059a4",
+        "bytes": 8834135
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-017-turn-20261201T183843/archive-01/relocated/docking.h5bdm",
+          "sha256": "0ec29243858f972c872abba09e4356bbb28c9d958deed350b2d1fc8ae13282a2",
+          "bytes": 44124121
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-017-turn-20261201T183843/replay-01/result.json",
+          "sha256": "b44f1aa4c1846f17844e47888c4f186411680997c2caba2a0a51665306e46dcf",
+          "bytes": 18466832
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-017-turn-20261201T183843/replay-01/redocking.json",
+          "sha256": "a67599b0ebbf1410aecdc26f2eb270db7b2b4479420c60768d882a7e58a059a4",
+          "bytes": 8834135
+        }
+      }
+    },
+    {
+      "index": 18,
+      "case": "1STP",
+      "arm": "cut",
+      "seed": 7,
+      "exhaustiveness": 1,
+      "status": "completed_evaluated",
+      "pose_count": 2,
+      "comparison_atom_count": 16,
+      "rank_one_rmsd_angstrom": 1.0191238884453644,
+      "minimum_rmsd_angstrom": 1.0191238884453644,
+      "rank_one_recovered": true,
+      "top_five_recovered": true,
+      "any_returned_recovered": true,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_018_019_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-018-turn-20261201T193852/row/result.json",
+        "sha256": "e91d16bb317323fd189b3cace8b19fa2eb9ff97b9234763cad9cb61b67fc0570",
+        "bytes": 18514181
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-018-turn-20261201T193852/row/redocking.json",
+        "sha256": "015add5216c28d220f35fee269db28e6282979048b5ebea1302780ee6854366e",
+        "bytes": 8855865
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-018-turn-20261201T193852/archive-01/relocated/docking.h5bdm",
+          "sha256": "81567842370d6c9df6f28ad6abdc69b84b23fc59a2fe037d772defe134bcd3a8",
+          "bytes": 44221582
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-018-turn-20261201T193852/replay-01/result.json",
+          "sha256": "e91d16bb317323fd189b3cace8b19fa2eb9ff97b9234763cad9cb61b67fc0570",
+          "bytes": 18514181
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-018-turn-20261201T193852/replay-01/redocking.json",
+          "sha256": "015add5216c28d220f35fee269db28e6282979048b5ebea1302780ee6854366e",
+          "bytes": 8855865
+        }
+      }
+    },
+    {
+      "index": 19,
+      "case": "1STP",
+      "arm": "cut",
+      "seed": 7,
+      "exhaustiveness": 8,
+      "status": "completed_evaluated",
+      "pose_count": 6,
+      "comparison_atom_count": 16,
+      "rank_one_rmsd_angstrom": 1.0450311897259332,
+      "minimum_rmsd_angstrom": 1.0450311897259332,
+      "rank_one_recovered": true,
+      "top_five_recovered": true,
+      "any_returned_recovered": true,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_018_019_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-019-turn-20261201T193852/row/result.json",
+        "sha256": "e0af97c2c036bccb69e7aac428a704b8ea203719d7aad41219d4aa404681015c",
+        "bytes": 18572385
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-019-turn-20261201T193852/row/redocking.json",
+        "sha256": "3217f2fea4ef5c1db0e9bce7cdd4f0cae26bd41cbc7456936da057d8fe836601",
+        "bytes": 8880022
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-019-turn-20261201T193852/archive-01/relocated/docking.h5bdm",
+          "sha256": "74713fff7609e8e650ccb666f7d3f240094503b190b88bafddd98dff714f27c3",
+          "bytes": 44465491
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-019-turn-20261201T193852/replay-01/result.json",
+          "sha256": "e0af97c2c036bccb69e7aac428a704b8ea203719d7aad41219d4aa404681015c",
+          "bytes": 18572385
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-019-turn-20261201T193852/replay-01/redocking.json",
+          "sha256": "3217f2fea4ef5c1db0e9bce7cdd4f0cae26bd41cbc7456936da057d8fe836601",
+          "bytes": 8880022
+        }
+      }
+    },
+    {
+      "index": 20,
+      "case": "1STP",
+      "arm": "cut",
+      "seed": 42,
+      "exhaustiveness": 1,
+      "status": "completed_evaluated",
+      "pose_count": 6,
+      "comparison_atom_count": 16,
+      "rank_one_rmsd_angstrom": 8.046452036456813,
+      "minimum_rmsd_angstrom": 7.7802312345135345,
+      "rank_one_recovered": false,
+      "top_five_recovered": false,
+      "any_returned_recovered": false,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_020_023_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-020-turn-20261201T194657/row/result.json",
+        "sha256": "aac5069b6c942a9bbf6ae32f2f33d96f7052e76314993611d36d72d559035622",
+        "bytes": 18572498
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-020-turn-20261201T194657/row/redocking.json",
+        "sha256": "28cf3b4584da9f51b0bd33eeef75c3372fba03262614290faac669832f28768c",
+        "bytes": 8880027
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-020-turn-20261201T194657/archive-01/relocated/docking.h5bdm",
+          "sha256": "6508416fda48a12775281c96c280aad3e698d7bf364c0967034caf48358afc03",
+          "bytes": 44465585
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-020-turn-20261201T194657/replay-01/result.json",
+          "sha256": "aac5069b6c942a9bbf6ae32f2f33d96f7052e76314993611d36d72d559035622",
+          "bytes": 18572498
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-020-turn-20261201T194657/replay-01/redocking.json",
+          "sha256": "28cf3b4584da9f51b0bd33eeef75c3372fba03262614290faac669832f28768c",
+          "bytes": 8880027
+        }
+      }
+    },
+    {
+      "index": 21,
+      "case": "1STP",
+      "arm": "cut",
+      "seed": 42,
+      "exhaustiveness": 8,
+      "status": "completed_evaluated",
+      "pose_count": 4,
+      "comparison_atom_count": 16,
+      "rank_one_rmsd_angstrom": 1.0443078748625807,
+      "minimum_rmsd_angstrom": 1.0443078748625807,
+      "rank_one_recovered": true,
+      "top_five_recovered": true,
+      "any_returned_recovered": true,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_020_023_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-021-turn-20261201T194657/row/result.json",
+        "sha256": "33db5a92ea30a401375abc59514ee078a743390b13e9324d5d92312b9c6abbf1",
+        "bytes": 18543337
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-021-turn-20261201T194657/row/redocking.json",
+        "sha256": "e7ffc91f25fb5fd2987379df87807230ac284e174009b357f70bb169d5ce1b41",
+        "bytes": 8867950
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-021-turn-20261201T194657/archive-01/relocated/docking.h5bdm",
+          "sha256": "4af5ad37e09bde7b02967958ed3eb685863725625e7d025ce95985c4eaa4ef13",
+          "bytes": 44343583
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-021-turn-20261201T194657/replay-01/result.json",
+          "sha256": "33db5a92ea30a401375abc59514ee078a743390b13e9324d5d92312b9c6abbf1",
+          "bytes": 18543337
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-021-turn-20261201T194657/replay-01/redocking.json",
+          "sha256": "e7ffc91f25fb5fd2987379df87807230ac284e174009b357f70bb169d5ce1b41",
+          "bytes": 8867950
+        }
+      }
+    },
+    {
+      "index": 22,
+      "case": "1STP",
+      "arm": "cut",
+      "seed": 2026,
+      "exhaustiveness": 1,
+      "status": "completed_evaluated",
+      "pose_count": 2,
+      "comparison_atom_count": 16,
+      "rank_one_rmsd_angstrom": 1.0353277258916613,
+      "minimum_rmsd_angstrom": 1.0353277258916613,
+      "rank_one_recovered": true,
+      "top_five_recovered": true,
+      "any_returned_recovered": true,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_020_023_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-022-turn-20261201T194657/row/result.json",
+        "sha256": "70b9683f3e39087bf73a1cf285d368cd867a43b5f0e3265e0cfaee06db934285",
+        "bytes": 18514274
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-022-turn-20261201T194657/row/redocking.json",
+        "sha256": "60b928d541f36d23f2f042801760b5364b003ee1357dca52c7ad2526ba2c4cc4",
+        "bytes": 8855868
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-022-turn-20261201T194657/archive-01/relocated/docking.h5bdm",
+          "sha256": "f4458ad7c22d65652d56bd8d6e78715c2b8272440de0f09bf2488b3f5227f3e4",
+          "bytes": 44221656
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-022-turn-20261201T194657/replay-01/result.json",
+          "sha256": "70b9683f3e39087bf73a1cf285d368cd867a43b5f0e3265e0cfaee06db934285",
+          "bytes": 18514274
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-022-turn-20261201T194657/replay-01/redocking.json",
+          "sha256": "60b928d541f36d23f2f042801760b5364b003ee1357dca52c7ad2526ba2c4cc4",
+          "bytes": 8855868
+        }
+      }
+    },
+    {
+      "index": 23,
+      "case": "1STP",
+      "arm": "cut",
+      "seed": 2026,
+      "exhaustiveness": 8,
+      "status": "completed_evaluated",
+      "pose_count": 4,
+      "comparison_atom_count": 16,
+      "rank_one_rmsd_angstrom": 1.0353277258916613,
+      "minimum_rmsd_angstrom": 1.0353277258916613,
+      "rank_one_recovered": true,
+      "top_five_recovered": true,
+      "any_returned_recovered": true,
+      "receipt": "devguide/validation/data/panel_0.4.0/execution_rows_020_023_2026-12-01.json",
+      "result": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-023-turn-20261201T194657/row/result.json",
+        "sha256": "87b83b01f83d8826305412e92f860054e3113d91cede9fd560a7f8fbf4ca7ef7",
+        "bytes": 18543368
+      },
+      "evaluation": {
+        "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-023-turn-20261201T194657/row/redocking.json",
+        "sha256": "a496b2ddad1f0e90b009844f85f4e98e87b0110c0f89dc91630620254817ed85",
+        "bytes": 8867948
+      },
+      "relocated_readback": {
+        "h5bdm": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-023-turn-20261201T194657/archive-01/relocated/docking.h5bdm",
+          "sha256": "016b61e56a827d6a737d7b1943f573ae64bbb1dceca5b22954f6e4c58bd577a0",
+          "bytes": 44343609
+        },
+        "result": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-023-turn-20261201T194657/replay-01/result.json",
+          "sha256": "87b83b01f83d8826305412e92f860054e3113d91cede9fd560a7f8fbf4ca7ef7",
+          "bytes": 18543368
+        },
+        "evaluation": {
+          "path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-023-turn-20261201T194657/replay-01/redocking.json",
+          "sha256": "a496b2ddad1f0e90b009844f85f4e98e87b0110c0f89dc91630620254817ed85",
+          "bytes": 8867948
+        }
+      }
+    }
+  ],
+  "scope": {
+    "comparison": "positional RMSD within each registered complex, seed, arm and effort",
+    "molecular_plausibility": "unassessed by this panel comparison",
+    "archive_custody": "verified local checkout archives; shared custody pending",
+    "source_candidate": "full candidate qualification pending"
+  }
+}
