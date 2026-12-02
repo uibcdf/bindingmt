@@ -68,6 +68,8 @@ The provider's independent control found two reordered improper torsions in each
 
 `estimate_mm_gbsa` uses the public importer and parameter comparator from MolSysMT `0771b0d7c`. On OpenMM Reference it reproduced all 36 archived role energies exactly and saved structure order `[3, 0, 2, 1]`. Each negative was tried separately using a matching file digest in the manifest. The operation raised `MMGBSAInheritanceError` with two ordered improper discrepancies and created zero evaluation Contexts. A 0.2 result retains the effective models, both successful inheritance reports and the per-role energies. Its reader also supports archived 0.1 results.
 
+The installed Linux wheel built from BindingMT `446cf241` reproduced the source result and both refusals. A cold process reopened the endpoint alone with OpenMM and ParmEd imports blocked. The focused unit check used one structure with pm, fs and kcal/mol as the application policy. The saved energies remained in kJ/mol and differed from Reference by at most 2.81 × 10⁻¹⁰ kJ/mol. All 45 selected source tests passed. Hosted CI and the 0.5.0 release matrix are pending. [Exact producer, checks and limits](live-receipt.json) · [Results and qualification recipes](live-endpoint.zip).
+
 With the two input archives extracted and the compatible provider installed, run the [qualification script](qualify_endpoint.py) from their common parent. Choose a new output directory.
 
 ```bash

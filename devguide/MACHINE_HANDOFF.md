@@ -35,7 +35,8 @@ reproduced ΔMM +200.077864 and ΔGBSA +1.099535 kJ/mol. The public AMBER
 importer at MolSysMT `ab434ec69` now reproduces all 36 Reference energies.
 The public BindingMT `estimate_mm_gbsa` now combines it with MolSysMT's
 inheritance check at `0771b0d7c`. Both altered partners fail before energy
-evaluation. Resume with Reference release qualification and the common
+evaluation. The installed Linux wheel verifies calculation and detached
+readback. Resume with the 0.5.0 release matrix and the common
 preparation for the five crystals starting at 181L. [Live endpoint](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#bindingmt-live-endpoint).
 Local execution receipts are in `.molsyssuite/bindingmt-release-040.zhFwb4/`.
 Ixtlilton's RTX 2080 Ti can run the real OBC2/ACE models with process-local

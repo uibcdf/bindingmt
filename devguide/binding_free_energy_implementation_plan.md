@@ -220,8 +220,8 @@ prepared axis must have coordinates in the fixed-state H5MSM.
    uncertainty of the mean is unassessed in this profile.
    Preserve whether the inputs are trajectory frames, selected poses
    or another documented population.
-3. Return a detached `MMGBSAResult` with `format="bindingmt.mm_gbsa_result"`
-   and `format_version="0.2"` and `origin="evaluated_amber"`. Use the existing exclusive save, digest
+3. Return a detached `MMGBSAResult` with `format="bindingmt.mm_gbsa_result"`,
+   `format_version="0.2"` and `origin="evaluated_amber"`. Use the existing exclusive save, digest
    and strict JSON read conventions. Include the endpoint definition,
    preparation manifest digest, input roles and digests,
    atom maps, chemical-state and frame IDs, preparation, evaluator,
@@ -254,8 +254,10 @@ The synthetic control exercises live MolSysMT energy queries. The four
 real p-xylene geometries exercise the manifest, role checks, ordered endpoint
 arithmetic and detached result on two installations using reported components.
 `estimate_mm_gbsa` reproduced the 36 role energies in order `[3, 0, 2, 1]`
-and independently rejected each altered partner before creating a Context.
-Complete the release matrix when selecting the 0.5.0 candidate. [Live molecular qualification](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#bindingmt-live-endpoint).
+and independently rejected each altered partner before creating a Context
+from both source and an independently installed Linux wheel. The wheel
+also reopened the saved result with OpenMM and ParmEd disabled. Complete
+the release matrix when selecting the 0.5.0 candidate. [Live molecular qualification](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#bindingmt-live-endpoint).
 
 | Increment | Pass evidence |
 | --- | --- |

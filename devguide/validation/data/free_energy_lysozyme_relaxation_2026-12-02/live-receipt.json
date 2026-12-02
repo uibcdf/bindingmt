@@ -1,0 +1,355 @@
+{
+  "owner": "https://git.uibcdf.org/MolI/bindingmt/issues/67",
+  "provider_issue": "https://git.uibcdf.org/MolI/molsysmt/issues/711",
+  "case": "Fixed-state T4 lysozyme L99A and p-xylene, successive bound-complex relaxation checkpoints",
+  "bindingmt": {
+    "runtime_source_commit": "446cf241b394b58add3fb7faeac618746d05ae5b",
+    "wheel": "bindingmt-0.4.0+13.g446cf241-py3-none-any.whl",
+    "wheel_sha256": "0d82f799b42c124bd65ec0b5e7f7d1fc5654195eff03fe6baa89b0ae082d4257",
+    "wheel_runtime_files_verified": 4,
+    "installed_producer": {
+      "name": "BindingMT",
+      "version": "0.4.0+13.g446cf241"
+    }
+  },
+  "molsysmt": {
+    "runtime_source_commit": "0771b0d7c46bdaea7b096d0728f6d2be11c05515",
+    "distribution_stamp": "0.23.0+1045.gbe9aadc06",
+    "parameter_comparator_sha256": "a86c711a7678af72fc3e0dd2d06c886fc10f8a1ec4df51fce64362e7510e9008",
+    "native_module_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+    "amber_importer_sha256": "c2735dc60c32316ba64b7071e8abf23f5cf0ada80de297d617d0baa58496208e"
+  },
+  "runtime": {
+    "host": "ixtlilton",
+    "python": "3.14.10",
+    "openmm": "8.6.1",
+    "platform": "Reference",
+    "default_units": [
+      "nm",
+      "ps",
+      "kJ/mol"
+    ]
+  },
+  "inputs": {
+    "base_archive_sha256": "4eb20c74b158587f86264d52338f933a5b80e9bd320f67abd69c1eb9c21eb462",
+    "supplement_sha256": "13e6694a0e5a73ad086b7744608d850ea42775f5486db7a38416efc404784725",
+    "series_h5msm_sha256": "8ee3e112e5b95d4aaaecd82bfee516366cdbd768499ce8c04566656107d25e8e"
+  },
+  "measured": {
+    "structure_indices": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "chemical_state_index": 0,
+    "endpoint_record_id": "8cfd5952-0d9f-46b0-91f0-8ee536de0461",
+    "endpoint_sha256": "b68bc08177ce07e164d7bd412eca26236b6d7b95a7a7add56bf77c6bbb922e8d",
+    "endpoint_totals_kJ_per_mol": [
+      -81.46399779372484,
+      201.1773989846395,
+      -43.4602825691132,
+      14.9898276308692
+    ],
+    "max_abs_reference_role_error_kJ_per_mol": 0.0,
+    "max_abs_cuda_signed_error_kJ_per_mol": 0.00018073018568998123,
+    "negative_contexts_created": 0,
+    "rehashed_failed_inheritance_rejected": true
+  },
+  "positive_inheritance": {
+    "receptor": {
+      "n_particles": 2603,
+      "bonded_terms": {
+        "angle": 4734,
+        "bond": 2623,
+        "improper": 516,
+        "torsion": 7875
+      },
+      "n_exclusions": 14172,
+      "n_scaled_14": 6815,
+      "n_accessible_lj_pairs": 3372331
+    },
+    "ligand": {
+      "n_particles": 18,
+      "bonded_terms": {
+        "angle": 30,
+        "bond": 18,
+        "improper": 6,
+        "torsion": 36
+      },
+      "n_exclusions": 81,
+      "n_scaled_14": 33,
+      "n_accessible_lj_pairs": 72
+    }
+  },
+  "negative_impropers_on_carrier_axis": {
+    "receptor": [
+      {
+        "kind": "improper",
+        "carrier_atom_indices": [
+          1990,
+          1993,
+          1994,
+          2007
+        ],
+        "reference": [
+          {
+            "atom_indices": [
+              1994,
+              1993,
+              1990,
+              2007
+            ],
+            "parameters": [
+              1.1,
+              2,
+              180.00007714362235
+            ],
+            "multiplicity": 1
+          }
+        ],
+        "partner": [
+          {
+            "atom_indices": [
+              1990,
+              1993,
+              2007,
+              1994
+            ],
+            "parameters": [
+              1.1,
+              2,
+              180.00007714362235
+            ],
+            "multiplicity": 1
+          }
+        ]
+      },
+      {
+        "kind": "improper",
+        "carrier_atom_indices": [
+          2517,
+          2520,
+          2521,
+          2534
+        ],
+        "reference": [
+          {
+            "atom_indices": [
+              2517,
+              2520,
+              2534,
+              2521
+            ],
+            "parameters": [
+              1.1,
+              2,
+              180.00007714362235
+            ],
+            "multiplicity": 1
+          }
+        ],
+        "partner": [
+          {
+            "atom_indices": [
+              2521,
+              2520,
+              2517,
+              2534
+            ],
+            "parameters": [
+              1.1,
+              2,
+              180.00007714362235
+            ],
+            "multiplicity": 1
+          }
+        ]
+      }
+    ],
+    "ligand": [
+      {
+        "kind": "improper",
+        "carrier_atom_indices": [
+          2603,
+          2604,
+          2605,
+          2606
+        ],
+        "reference": [
+          {
+            "atom_indices": [
+              2605,
+              2603,
+              2604,
+              2606
+            ],
+            "parameters": [
+              1.1,
+              2,
+              180.00007714362235
+            ],
+            "multiplicity": 1
+          }
+        ],
+        "partner": [
+          {
+            "atom_indices": [
+              2604,
+              2605,
+              2603,
+              2606
+            ],
+            "parameters": [
+              1.1,
+              2,
+              180.00007714362235
+            ],
+            "multiplicity": 1
+          }
+        ]
+      },
+      {
+        "kind": "improper",
+        "carrier_atom_indices": [
+          2607,
+          2608,
+          2609,
+          2610
+        ],
+        "reference": [
+          {
+            "atom_indices": [
+              2607,
+              2608,
+              2609,
+              2610
+            ],
+            "parameters": [
+              1.1,
+              2,
+              180.00007714362235
+            ],
+            "multiplicity": 1
+          }
+        ],
+        "partner": [
+          {
+            "atom_indices": [
+              2608,
+              2609,
+              2607,
+              2610
+            ],
+            "parameters": [
+              1.1,
+              2,
+              180.00007714362235
+            ],
+            "multiplicity": 1
+          }
+        ]
+      }
+    ]
+  },
+  "source_and_installed_match_except_producer_and_record_identity": true,
+  "detached_read_without_openmm_and_parmed": true,
+  "single_frame_application_unit_check": {
+    "standard_units": [
+      "pm",
+      "fs",
+      "kcal/mol"
+    ],
+    "persisted_unit": "kJ/mol",
+    "structure_index": 3,
+    "max_abs_reference_role_error_kJ_per_mol": 2.801243681460619e-10
+  },
+  "targeted_source_tests": {
+    "files": [
+      "tests/test_mm_gbsa.py",
+      "tests/test_molecular_delegation.py",
+      "tests/test_reporting_protocol.py"
+    ],
+    "passed": 45
+  },
+  "qualification_cells": {
+    "pxylene-live-estimator-source-01": {
+      "exit_code": 1,
+      "seconds": 1.504,
+      "minimum_kib": 49305340,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 108856
+    },
+    "pxylene-live-estimator-source-02": {
+      "exit_code": 0,
+      "seconds": 33.053,
+      "minimum_kib": 48419560,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 363684
+    },
+    "pxylene-live-affected-tests-01": {
+      "exit_code": 0,
+      "seconds": 7.514,
+      "minimum_kib": 48781056,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 295948
+    },
+    "pxylene-live-wheel-build-01": {
+      "exit_code": 0,
+      "seconds": 3.757,
+      "minimum_kib": 48086812,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 57756
+    },
+    "pxylene-live-estimator-wheel-01": {
+      "exit_code": 0,
+      "seconds": 34.821,
+      "minimum_kib": 47223020,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 363592
+    },
+    "pxylene-live-detached-01": {
+      "exit_code": 0,
+      "seconds": 1.254,
+      "minimum_kib": 47220896,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 105784
+    },
+    "pxylene-live-units-01": {
+      "exit_code": 0,
+      "seconds": 11.02,
+      "minimum_kib": 47009268,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 343140
+    }
+  },
+  "corrected_preliminary_attempt": "The first source attempt stopped during argument digestion because skip_digestion lacked a BindingMT registry entry. The registered boolean corrected the public entry point before any molecular operation was attempted.",
+  "evidence_archive": {
+    "filename": "live-endpoint.zip",
+    "sha256": "24fdea413b9a5e4f3f41e1eec2e876e5b8aa1486c7fb29f8cb7d3761c9944e94",
+    "size_bytes": 40220,
+    "recipe_sha256": "f4c2faa5cc3ee453c6b3844f7d1b5f03cd9dc3eaef521d1285fcb2123511d905"
+  },
+  "delivery": "Local source and Linux wheel qualification with the pinned provider source. Hosted CI and the 0.5.0 release matrix are pending."
+}
