@@ -83,8 +83,10 @@ poses and the original evaluation. The [completed 1HSG rigid arm](validation/sci
 accounts for six rows. The [completed 1HSG case](validation/scientific_panel_checkpoint_2026-11-30.md#completed-1hsg-case--2026-12-01)
 includes all six matched arm pairs and verified archives. The
 [first 1STP rigid pair](validation/scientific_panel_checkpoint_2026-11-30.md#first-1stp-rigid-pair--2026-12-01)
-brings the panel to fourteen evaluated rows. Resume at row 14, 1STP/BTN
-rigid, seed 42, exhaustiveness 1, under a confirmed Ixtlilton turn. The
+recovered the reference at both efforts. [Row 14](validation/scientific_panel_checkpoint_2026-11-30.md#1stp-rigid-seed-42-at-exhaustiveness-1--2026-12-01)
+adds a verified nonrecovery and brings the panel to fifteen evaluated
+rows. Resume at row 15, 1STP/BTN rigid, seed 42, exhaustiveness 8, in a
+confirmed Ixtlilton turn. The
 [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md)
 fixes the remaining row order. The registered runtime tree is retained at
 `.molsyssuite/bindingmt-panel-040.xVerSV/bindingmt-source-b73a8f7b/`.

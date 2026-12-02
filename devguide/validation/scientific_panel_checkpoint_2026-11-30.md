@@ -491,3 +491,36 @@ confirmed turn. Ruff lint and format, the developer-guide indexes,
 the two reporting tests and local validation of 79 runtime paths
 and 709 installed-test files passed. Remote CI is skipped for this
 source checkpoint.
+
+## 1STP rigid seed 42 at exhaustiveness 1 — 2026-12-01
+
+Row 14 used the registered 1STP/BTN rigid inputs and seed 42 at
+exhaustiveness 1. The dry control reproduced both PDBQT inputs and
+verified the reference map of 16 observed heavy atoms. The row ran once
+with Vina 1.2.7. All five returned poses had a positional RMSD above
+2 Å in the original receptor frame. The first pose was the closest
+at 8.404488034675284 Å.
+[Execution and readback receipt](data/panel_0.4.0/execution_row_014_2026-12-01.json).
+
+The native search took 0.81 s and the row workflow took 34.58 s.
+The saved-input audit returned `consistent`. Independent reading
+of the relocated H5BDM reproduced the result and evaluation bytes
+and verified all five pose-to-frame bindings. The combined carrier
+omitted the separate partial-charge and atom-type assignment reports.
+The original prepared inputs retain them. All 42 canonical results,
+evaluations and relocated archives for the preceding 14 rows still
+matched their checksums. Shared custody remains part of panel closeout.
+
+The Ixtlilton window was confirmed from 18:03:26 to 18:28:26 UTC−06:00.
+The active PharmacophoreMT turn was released at 18:12:02 UTC−06:00.
+BindingMT completed row 14 and its 78.90 s archive verification. The
+remaining time was below the registered 720 s needed to start a row.
+Row 15 stayed eligible and unattempted. Both owned units were collected
+before the turn release at 18:17:05 UTC−06:00.
+
+The ledger has **15 of 24** rows completed and evaluated, with 57
+returned poses. Resume at **row 15, 1STP/BTN rigid, seed 42,
+exhaustiveness 8** to complete the matched effort pair. Ruff lint and
+format, the developer-guide indexes, the two reporting tests and local
+validation of 79 runtime paths and 709 installed-test files passed.
+Remote CI is skipped for this source checkpoint.
