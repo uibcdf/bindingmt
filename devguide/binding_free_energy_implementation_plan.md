@@ -40,8 +40,8 @@ standalone JSON file. `verify_inputs` separately checks relocated files.
 The manifest explicitly selects `bindingmt.mm_gbsa.obc2_ace@1` and names
 the model format, fixed chemical state, four input digests, three
 MolSysMT maps and the chemical-state, parameterization and model evidence.
-The result preserves those declarations and identifies the evaluator
-and its energy source by ID and digest. Each supplied energy block has
+The result preserves those declarations, the BindingMT producing version,
+the evaluator and its energy source ID and digest. Each supplied energy block has
 an explicit molar energy unit. At receipt, per-system totals must agree
 with MM plus GBSA within 10⁻⁸ kJ/mol or relative tolerance 10⁻¹².
 The separately subtracted total must agree with the sum of the differences
@@ -153,8 +153,8 @@ prepared axis must have coordinates in the fixed-state H5MSM.
    request before evaluation. The existing MolSysMT native-plus-XML builder
    returns a parameterized model and maps for its own input recipe. Its
    compact model inspection does not certify AMBER parameter inheritance.
-   The public selected AMBER reader currently returns the full input in
-   the reproduced water control. The first planned profile receives three
+   The AMBER reader at `4326f837` returned the full input in the
+   three-atom water control. The first planned profile receives three
    complete files. [Mapped XML models](https://git.uibcdf.org/MolI/molsysmt/issues/671) ·
    [Selected-reader defect](https://git.uibcdf.org/MolI/molsysmt/issues/710) ·
    [Requested AMBER route](https://git.uibcdf.org/MolI/molsysmt/issues/711).

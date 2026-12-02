@@ -14,6 +14,7 @@ from bindingmt._private.serialization import json_copy
 from bindingmt._private.site_records import keys, text
 from bindingmt._private.smonitor import ArgumentError, signal
 from bindingmt._pyunitwizard import pyunitwizard as puw
+from bindingmt._version import __version__
 
 from ._preparation import (
     ROLES,
@@ -138,12 +139,25 @@ def _checked_derived(block, expected, field):
 
 
 def _record(
-    record_id, preparation, structure_indices, frames, evaluator, population, *, saved
+    record_id,
+    preparation,
+    structure_indices,
+    frames,
+    evaluator,
+    population,
+    *,
+    producer_version,
+    saved,
 ):
     _require(
         text(record_id) and text(population),
         'record',
         'Identify the record and describe the source population of bound structures.',
+    )
+    _require(
+        text(producer_version),
+        'producer',
+        'Retain the version of BindingMT that combined the energies.',
     )
     manifest = json_copy(preparation, 'preparation')
     role_axes(manifest)
@@ -189,6 +203,7 @@ def _record(
         'experimental': True,
         'record_id': record_id,
         'origin': 'reported_components',
+        'producer': {'name': 'BindingMT', 'version': producer_version},
         'endpoint': _ENDPOINT,
         'preparation': manifest,
         'preparation_sha256': _digest(manifest),
@@ -226,6 +241,7 @@ class MMGBSAResult(_InterfaceRecordIO):
                 'experimental',
                 'record_id',
                 'origin',
+                'producer',
                 'endpoint',
                 'preparation',
                 'preparation_sha256',
@@ -245,6 +261,7 @@ class MMGBSAResult(_InterfaceRecordIO):
             'record',
             'Supply an intact MM/GBSA result 0.1 with its content digest.',
         )
+        keys(record['producer'], {'name', 'version'}, 'producer')
         expected = _record(
             record['record_id'],
             record['preparation'],
@@ -252,6 +269,7 @@ class MMGBSAResult(_InterfaceRecordIO):
             record['frames'],
             record['evaluator'],
             record['population'],
+            producer_version=record['producer']['version'],
             saved=True,
         )
         for stored, rebuilt in zip(record['frames'], expected['frames']):
@@ -298,6 +316,7 @@ class MMGBSAResult(_InterfaceRecordIO):
             frames,
             evaluator,
             population,
+            producer_version=__version__,
             saved=False,
         )
         result = cls.__new__(cls)

@@ -40,8 +40,9 @@ alternative energy units, component cancellation and inconsistent
 statistics under a recomputed digest.
 [Public-API regressions](../../../../tests/test_mm_gbsa.py).
 
-The preparation's `evidence_refs` identify the synthetic state, the
-original parameterization code and the model report. The XML digests
+The result keeps the producing BindingMT version when another installation
+reads it. The preparation's `evidence_refs` identify the synthetic state,
+the original parameterization code and the model report. The XML digests
 match the original producer. To regenerate the inputs with that producer
 and OpenMM 8.6.1, pass a new destination to the build script. It records
 the digest of the H5MSM bytes written by that installation.
@@ -51,7 +52,7 @@ the digest of the H5MSM bytes written by that installation.
 The checks ran serially on Linux with Python 3.14.10, one logical CPU,
 one native worker and a monitored 13 GiB host reserve. The selected
 MM/GBSA, argument-contract and reporting tests passed 66 cases in
-3.34 s with the pinned [MolSysMT source](https://git.uibcdf.org/MolI/molsysmt/src/commit/b8208fe8dafcef58795870b156d80de8072ebd1b).
-Peak RSS was 250,808 KiB. The real protein–ligand comparison still needs a MolSysMT
+3.33 s with the pinned [MolSysMT source](https://git.uibcdf.org/MolI/molsysmt/src/commit/b8208fe8dafcef58795870b156d80de8072ebd1b).
+Peak RSS was 251,372 KiB. The real protein–ligand comparison still needs a MolSysMT
 AMBER model report, a matched triplet and independently registered
 per-system energies. [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).

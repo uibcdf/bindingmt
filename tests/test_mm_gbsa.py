@@ -75,6 +75,7 @@ def test_signed_components_reversed_frames_and_relocation(arguments, tmp_path):
     expected = json.loads(RECEIPT.read_text())['synthetic']['frames'][::-1]
     assert [row['structure_index'] for row in record['frames']] == [2, 1, 0]
     assert record['origin'] == 'reported_components'
+    assert record['producer'] == {'name': 'BindingMT', 'version': bmt.__version__}
     assert record['endpoint']['standard_state_correction'] == 'omitted'
     assert record['frames'][0]['pose_ref'] == arguments['frames'][0]['pose_ref']
     for term in TERMS:
@@ -342,6 +343,7 @@ def test_rehashed_inconsistent_record(arguments, field):
 
 def test_reader_preserves_original_roundoff_and_digest(arguments):
     record = MMGBSAResult.from_components(**arguments).to_dict()
+    record['producer']['version'] = '0.5.0.dev1'
     average = record['summary']['mean']
     average['total'] = nextafter(average['total'], inf)
     rehash(record)
