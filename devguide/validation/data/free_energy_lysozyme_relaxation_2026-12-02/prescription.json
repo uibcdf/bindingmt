@@ -1,0 +1,26 @@
+{
+  "case": "Fixed-state T4 lysozyme L99A and p-xylene, successive bound-complex relaxation checkpoints",
+  "question": "How do the signed MM and OBC2/ACE terms change as the original repulsive bound geometry relaxes, and can a receiver reproduce each distinct frame in the requested order?",
+  "base_commit": "a28c16ef892fb092035678c3bbbbcf35e73a648e",
+  "base_archive_sha256": "4eb20c74b158587f86264d52338f933a5b80e9bd320f67abd69c1eb9c21eb462",
+  "parent_carrier_sha256": "8d80820a7fa014362d0ba6b4ed759e28f750e004e0450ed854cb80c4463ce207",
+  "model": "Unchanged dry matched AMBER ff96/GAFF models, mbondi2, unconstrained, nonperiodic, OBC2/ACE, zero salt and dielectric constants 1 and 78.5",
+  "geometry_producer": "Minimize only the bound complex in a MolSysMT-created CUDA double OpenMM Context with public MolSysMT L-BFGS. Start each successive call from the preceding positions. Optimizer history restarts at each call.",
+  "force_tolerance_kJ_per_mol_nm": 10.0,
+  "successive_iteration_budgets": [5, 15, 40],
+  "carrier_structure_indices": [0, 1, 2, 3],
+  "requested_order": [3, 0, 2, 1],
+  "chemical_state_index": 0,
+  "checks": {
+    "geometry": "Record actual iterations and stop reasons. Require distinct coordinate hashes, exact H5MSM readback, the original geometry at index 0, the same 2621 atom axis and state 0 throughout. Partners receive their mapped coordinates from each bound frame.",
+    "openmm": "Evaluate MM, GBSA and independently queried total on each role with persistent contexts and public MolSysMT energy queries. Separate polar GB from ACE for an independent AMBER comparison.",
+    "reference_pairs_abs_kJ_per_mol": 0.000001,
+    "cuda_vs_reference_each_role_MM_GBSA_total_abs_kJ_per_mol": 0.03,
+    "cuda_vs_reference_each_signed_MM_GBSA_total_abs_kJ_per_mol": 0.01,
+    "sander_vs_each_platform_MM_and_polar_each_role_abs_kJ_per_mol": 2.0,
+    "sander_vs_each_platform_MM_and_polar_each_signed_difference_abs_kJ_per_mol": 0.03,
+    "tolerance_basis": "Reuse the registered strict Reference pair sum and AMBER limits. The new CUDA/Reference checks cover MM, GBSA and total on distinct geometries. The preceding one-frame CUDA double run had a maximum role error of 0.00327 and a total endpoint error of 0.000173 kJ/mol.",
+    "result": "Preserve order, role energies, signed terms, uniform mean and sample standard deviation over the four selected checkpoints. Reopen the JSON alone and verify relocated inputs."
+  },
+  "interpretation": "This is a geometry sensitivity and receiving test. Report all selected frames regardless of the sign or monotonicity of the endpoint. Optimizer checkpoints have no elapsed simulation time and supply no equilibrium population, affinity or uncertainty of the mean."
+}
