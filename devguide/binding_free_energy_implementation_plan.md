@@ -31,6 +31,11 @@ AmberTools supplied a matched pair from the same complex. BindingMT recorded
 ΔMM +200.077864 and ΔGBSA +1.099535 kJ/mol for structure 0. The
 [matched reference and portable example](validation/data/free_energy_lysozyme_positive_2026-12-02/README.md)
 give MolSysMT positive and negative inputs for its AMBER operation.
+An [Ixtlilton OpenMM platform comparison](validation/data/free_energy_lysozyme_cuda_2026-12-02/README.md)
+now measures the real frame through MolSysMT energy queries. Use CUDA double
+and reuse the three contexts for the next multi-frame study. CPU Reference
+supplies strict replay on selected structures. On the original frame all
+platforms passed the independent AMBER checks for MM and polar GB.
 [BindingMT ownership record](https://git.uibcdf.org/MolI/bindingmt/issues/67) ·
 [MolSysMT AMBER proposal](https://git.uibcdf.org/MolI/molsysmt/issues/711).
 

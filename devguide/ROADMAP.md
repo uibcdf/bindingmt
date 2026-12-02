@@ -500,6 +500,9 @@ BindingMT has saved and independently reopened the [matched p-xylene
 endpoint](validation/data/free_energy_lysozyme_positive_2026-12-02/README.md).
 Receive MolSysMT's AMBER import and inheritance check on the two archived
 controls, then reproduce the one-frame endpoint through the live operation.
+For subsequent snapshots, the [Ixtlilton comparison](validation/data/free_energy_lysozyme_cuda_2026-12-02/README.md)
+records the fixed-frame errors and the cost of reusing CUDA contexts against
+one optimized CPU thread.
 [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).
 
 Panel admission is tracked in [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8).

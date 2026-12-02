@@ -36,6 +36,11 @@ public AMBER import against the attached positive and negative files, then
 evaluate structure 0 through `estimate_mm_gbsa`. Five crystals starting
 at 181L are registered for the subsequent comparison. Local execution
 receipts are in `.molsyssuite/bindingmt-release-040.zhFwb4/`.
+Ixtlilton's RTX 2080 Ti can run the real OBC2/ACE models with process-local
+NVRTC 13.0.88. Recover the [GPU comparison and invocation](validation/data/free_energy_lysozyme_cuda_2026-12-02/README.md)
+for the next multi-frame comparison. Keep CPU Reference for strict checks.
+The verified compiler and caches are in
+`.molsyssuite/bindingmt-release-040.zhFwb4/free-energy-study/gpu-pxylene-2gbSL2/`.
 [AMBER model request](https://git.uibcdf.org/MolI/molsysmt/issues/711) ·
 [Selection defect](https://git.uibcdf.org/MolI/molsysmt/issues/710) ·
 [Provider controls](validation/data/free_energy_openmm_2026-12-01/README.md#molsysmt-provider-operations-on-2026-12-02).

@@ -1,0 +1,700 @@
+{
+  "source_case_commit": "5ce72c0f0e3a6f7b7deb7cf7ac1f7a582fc37191",
+  "case_archive_sha256": "4eb20c74b158587f86264d52338f933a5b80e9bd320f67abd69c1eb9c21eb462",
+  "recipe_sha256": "7a955be8dd13fc25f9cb692f52f6ef9b2f40f5f536800a06ca77e2747667642e",
+  "registered_tolerances_kJ_per_mol": {
+    "openmm_reference_replay_role": 1e-05,
+    "openmm_reference_replay_difference": 1e-05,
+    "cross_pair_sum_delta_mm": 1e-06,
+    "sander_mm_and_polar_each_role": 2.0,
+    "sander_mm_and_polar_each_difference": 0.03
+  },
+  "host": {
+    "hostname": "ixtlilton",
+    "os": "Linux x86_64",
+    "python": "3.14.10",
+    "installed_gpus": 3,
+    "gpu_model": "NVIDIA GeForce RTX 2080 Ti",
+    "memory_per_gpu_MiB": 11264,
+    "compute_capability": "7.5",
+    "driver": "580.178.04",
+    "driver_reported_cuda": "13.0",
+    "physical_pci_bus_id": "00000000:03:00.0",
+    "visible_device_index_in_OpenMM": 0,
+    "nvidia_inventory_before_run": {
+      "utilization_percent": [
+        0,
+        0,
+        0
+      ],
+      "memory_used_MiB": [
+        4,
+        4,
+        4
+      ],
+      "compute_processes": 0
+    },
+    "physical_index_for_timing_table": 1
+  },
+  "model_reader": "Fixed-state H5MSM and role maps through public MolSysMT, runtime source b8208fe8dafcef58795870b156d80de8072ebd1b. The independent OpenMM AMBER recipe constructed the supplied models.",
+  "nvidia_runtime": {
+    "shared_environment": "MolI_dev@3.14",
+    "shared_openmm_conda_build": "8.6.1 py314h9eae95d_1",
+    "original_nvrtc": "13.5.37",
+    "shared_environment_probe": "CUDA_ERROR_UNSUPPORTED_PTX_VERSION (222)",
+    "process_scoped_nvrtc": "13.0.88",
+    "vendor_url": "https://files.pythonhosted.org/packages/c3/68/483a78f5e8f31b08fb1bb671559968c0ca3a065ac7acabfc7cee55214fd6/nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl",
+    "wheel_sha256": "ad9b6d2ead2435f11cbb6868809d2adeeee302e9bb94bcf0539c7a40d80e8575",
+    "libnvrtc_sha256": "a49e67e8e74590f1e98de55c39c6287efd3f59e3c3797464d7bbe0fe01349b11",
+    "libnvrtc_builtins_sha256": "91dcd944d01da9c0f08fff5d779db136a47f6d62bdb63bae900d2f481e92c3a2",
+    "single_particle_probe": {
+      "observed_kJ_per_mol": 0.0625,
+      "expected_kJ_per_mol": 0.0625,
+      "platform": "CUDA",
+      "precision": "double"
+    }
+  },
+  "timed_work": "Update the same one bound geometry for all three persistent contexts, request all per-force and total energies via MolSysMT, and convert them to kJ/mol. Five complete evaluations follow the first. Model/context setup, the untimed polar-only query, and file I/O are excluded from the warm timings.",
+  "preliminary_attempts": {
+    "pxylene-cuda-driver-probe-01": {
+      "exit_code": 1,
+      "seconds": 1.503,
+      "minimum_kib": 48373256,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 240488
+    },
+    "pxylene-cuda-driver-probe-02": {
+      "exit_code": 0,
+      "seconds": 2.508,
+      "minimum_kib": 48021880,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 271384
+    },
+    "pxylene-platform-reference-01": "The validation process initially declared length and time standards only. The provider also needs a molar-energy standard. With kJ/mol set, the complete Reference run passed."
+  },
+  "profiles": {
+    "Reference": {
+      "reference_sha256": "c19845b9ad2c2c514f3f0a118dd80f98c76a0752bd87f8871b618a1862295938",
+      "profile": "Reference",
+      "openmm": "8.6.1.dev-b399af4",
+      "molsysmt": "0.23.0+1045.gbe9aadc06",
+      "properties_by_role": {
+        "complex": {},
+        "receptor": {},
+        "ligand": {}
+      },
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "unit": "kJ/mol",
+      "roles": {
+        "complex": {
+          "mm": -15648.951533062143,
+          "gbsa": -9945.022918040166,
+          "total": -25593.97445110231,
+          "polar_gb": -10216.277517941191,
+          "ace": 271.25459990102536
+        },
+        "receptor": {
+          "mm": -15853.488982849924,
+          "gbsa": -9946.439494783252,
+          "total": -25799.928477633177,
+          "polar_gb": -10220.786448492334,
+          "ace": 274.3469537090823
+        },
+        "ligand": {
+          "mm": 4.459585448407715,
+          "gbsa": 0.3170420978206314,
+          "total": 4.7766275462283465,
+          "polar_gb": -14.027802284051612,
+          "ace": 14.344844381872242
+        }
+      },
+      "difference": {
+        "mm": 200.0778643393724,
+        "gbsa": 1.0995346452652663,
+        "total": 201.1773989846395,
+        "polar_gb": 18.53673283519445,
+        "ace": -17.437198189929184
+      },
+      "errors_against_reference": {
+        "roles": {
+          "complex": {
+            "mm": 0.0,
+            "gbsa": 0.0,
+            "total": 0.0,
+            "polar_gb": 0.0,
+            "ace": 0.0
+          },
+          "receptor": {
+            "mm": 0.0,
+            "gbsa": 0.0,
+            "total": 0.0,
+            "polar_gb": 0.0,
+            "ace": 0.0
+          },
+          "ligand": {
+            "mm": 0.0,
+            "gbsa": 0.0,
+            "total": 0.0,
+            "polar_gb": 0.0,
+            "ace": 0.0
+          }
+        },
+        "difference": {
+          "mm": 0.0,
+          "gbsa": 0.0,
+          "total": 0.0,
+          "polar_gb": 0.0,
+          "ace": 0.0
+        }
+      },
+      "mm_minus_independent_pairs": 4.104688855477434e-08,
+      "strict_checks": {
+        "role_terms": true,
+        "endpoint_terms": true,
+        "independent_pairs": true
+      },
+      "largest_warm_repeat_difference": 0.0,
+      "seconds": {
+        "model_and_context_setup": 0.4775250979982957,
+        "first_evaluation": 5.358409399002994,
+        "warm_evaluations": [
+          5.362769163999474,
+          5.5848617010015005,
+          5.524136617001204,
+          5.743974737000826,
+          5.467166956997971
+        ],
+        "median_warm_evaluation": 5.524136617001204
+      },
+      "independent_sander_check": {
+        "MM_and_polar_GB_role_errors_kJ_per_mol": {
+          "complex": {
+            "mm": -0.7793994621442835,
+            "polar_gb": -0.35324994119037
+          },
+          "receptor": {
+            "mm": -0.7786620499282435,
+            "polar_gb": -0.35350209233365604
+          },
+          "ligand": {
+            "mm": -0.0005585515922881257,
+            "polar_gb": -0.0005238840516117449
+          }
+        },
+        "MM_and_polar_GB_difference_errors_kJ_per_mol": {
+          "mm": -0.00017886062374827816,
+          "polar_gb": 0.0007760351948959965
+        },
+        "all_within_registered_tolerances": true
+      },
+      "resources": {
+        "exit_code": 0,
+        "seconds": 39.844,
+        "minimum_kib": 48185748,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null,
+        "maximum_rss_KiB": 272620
+      },
+      "warm_speed_ratio_over_one_optimized_CPU_thread": 0.3092377688022906
+    },
+    "CPU": {
+      "reference_sha256": "c19845b9ad2c2c514f3f0a118dd80f98c76a0752bd87f8871b618a1862295938",
+      "profile": "CPU",
+      "openmm": "8.6.1.dev-b399af4",
+      "molsysmt": "0.23.0+1045.gbe9aadc06",
+      "properties_by_role": {
+        "complex": {
+          "Threads": "1"
+        },
+        "receptor": {
+          "Threads": "1"
+        },
+        "ligand": {
+          "Threads": "1"
+        }
+      },
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "unit": "kJ/mol",
+      "roles": {
+        "complex": {
+          "mm": -15648.942818357544,
+          "gbsa": -9945.01171875,
+          "total": -25593.954537107544,
+          "polar_gb": -10216.265625,
+          "ace": 271.25390625
+        },
+        "receptor": {
+          "mm": -15853.480059025478,
+          "gbsa": -9946.4306640625,
+          "total": -25799.910723087978,
+          "polar_gb": -10220.77734375,
+          "ace": 274.3466796875
+        },
+        "ligand": {
+          "mm": 4.459572060702129,
+          "gbsa": 0.3170739412307739,
+          "total": 4.776646001932904,
+          "polar_gb": -14.027785301208496,
+          "ace": 14.34485924243927
+        }
+      },
+      "difference": {
+        "mm": 200.07766860723225,
+        "gbsa": 1.101871371269226,
+        "total": 201.17953997850148,
+        "polar_gb": 18.539504051208496,
+        "ace": -17.43763267993927
+      },
+      "errors_against_reference": {
+        "roles": {
+          "complex": {
+            "mm": 0.008714704599697143,
+            "gbsa": 0.011199290165677667,
+            "total": 0.01991399476537481,
+            "polar_gb": 0.011892941191035789,
+            "ace": -0.0006936510253581218
+          },
+          "receptor": {
+            "mm": 0.008923824445446371,
+            "gbsa": 0.008830720751575427,
+            "total": 0.017754545198840788,
+            "polar_gb": 0.009104742333875038,
+            "ace": -0.0002740215822996106
+          },
+          "ligand": {
+            "mm": -1.3387705585898857e-05,
+            "gbsa": 3.184341014250691e-05,
+            "total": 1.8455704557496233e-05,
+            "polar_gb": 1.698284311579812e-05,
+            "ace": 1.4860567027596971e-05
+          }
+        },
+        "difference": {
+          "mm": -0.00019573214015622398,
+          "gbsa": 0.0023367260039597326,
+          "total": 0.0021409938619854074,
+          "polar_gb": 0.002771216014046729,
+          "ace": -0.0004344900100861082
+        }
+      },
+      "mm_minus_independent_pairs": -0.0001956910932676692,
+      "strict_checks": {
+        "role_terms": false,
+        "endpoint_terms": false,
+        "independent_pairs": false
+      },
+      "largest_warm_repeat_difference": 0.0,
+      "seconds": {
+        "model_and_context_setup": 0.4806680520014197,
+        "first_evaluation": 1.7290954390009574,
+        "warm_evaluations": [
+          1.7386410679973778,
+          1.7119303299987223,
+          1.7082716820004862,
+          1.7007393060011964,
+          1.6928876910023973
+        ],
+        "median_warm_evaluation": 1.7082716820004862
+      },
+      "independent_sander_check": {
+        "MM_and_polar_GB_role_errors_kJ_per_mol": {
+          "complex": {
+            "mm": -0.7706847575445863,
+            "polar_gb": -0.3413569999993342
+          },
+          "receptor": {
+            "mm": -0.7697382254827971,
+            "polar_gb": -0.344397349999781
+          },
+          "ligand": {
+            "mm": -0.0005719392978740245,
+            "polar_gb": -0.0005069012084959468
+          }
+        },
+        "MM_and_polar_GB_difference_errors_kJ_per_mol": {
+          "mm": -0.00037459276390450214,
+          "polar_gb": 0.0035472512089427255
+        },
+        "all_within_registered_tolerances": true
+      },
+      "resources": {
+        "exit_code": 1,
+        "seconds": 14.53,
+        "minimum_kib": 48396916,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null,
+        "maximum_rss_KiB": 276480
+      },
+      "warm_speed_ratio_over_one_optimized_CPU_thread": 1.0
+    },
+    "CUDA-double": {
+      "reference_sha256": "c19845b9ad2c2c514f3f0a118dd80f98c76a0752bd87f8871b618a1862295938",
+      "profile": "CUDA-double",
+      "openmm": "8.6.1.dev-b399af4",
+      "molsysmt": "0.23.0+1045.gbe9aadc06",
+      "properties_by_role": {
+        "complex": {
+          "Precision": "double",
+          "DeviceIndex": "0",
+          "UseBlockingSync": "true",
+          "DeviceName": "NVIDIA GeForce RTX 2080 Ti"
+        },
+        "receptor": {
+          "Precision": "double",
+          "DeviceIndex": "0",
+          "UseBlockingSync": "true",
+          "DeviceName": "NVIDIA GeForce RTX 2080 Ti"
+        },
+        "ligand": {
+          "Precision": "double",
+          "DeviceIndex": "0",
+          "UseBlockingSync": "true",
+          "DeviceName": "NVIDIA GeForce RTX 2080 Ti"
+        }
+      },
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "unit": "kJ/mol",
+      "roles": {
+        "complex": {
+          "mm": -15648.948577831703,
+          "gbsa": -9945.02261148481,
+          "total": -25593.97118931651,
+          "polar_gb": -10216.277240440782,
+          "ace": 271.2546289559723
+        },
+        "receptor": {
+          "mm": -15853.48622447735,
+          "gbsa": -9946.439181446196,
+          "total": -25799.92540592355,
+          "polar_gb": -10220.786164643012,
+          "ace": 274.3469831968159
+        },
+        "ligand": {
+          "mm": 4.459601576089219,
+          "gbsa": 0.31704370423222095,
+          "total": 4.776645280321446,
+          "polar_gb": -14.027802649188919,
+          "ace": 14.34484635342114
+        }
+      },
+      "difference": {
+        "mm": 200.0780450695581,
+        "gbsa": 1.0995262571536824,
+        "total": 201.17757132671724,
+        "polar_gb": 18.536726851418457,
+        "ace": -17.437200594264773
+      },
+      "errors_against_reference": {
+        "roles": {
+          "complex": {
+            "mm": 0.0029552304404205643,
+            "gbsa": 0.0003065553555643419,
+            "total": 0.0032617857978038955,
+            "polar_gb": 0.00027750040862883907,
+            "ace": 2.9054946935502812e-05
+          },
+          "receptor": {
+            "mm": 0.0027583725732256426,
+            "gbsa": 0.0003133370555588044,
+            "total": 0.0030717096269654576,
+            "polar_gb": 0.00028384932193148416,
+            "ace": 2.9487733627320267e-05
+          },
+          "ligand": {
+            "mm": 1.6127681504052305e-05,
+            "gbsa": 1.6064115895275677e-06,
+            "total": 1.773409309979712e-05,
+            "polar_gb": -3.6513730705678427e-07,
+            "ace": 1.9715488974725304e-06
+          }
+        },
+        "difference": {
+          "mm": 0.00018073018568998123,
+          "gbsa": -8.38811158399011e-06,
+          "total": 0.00017234207774663446,
+          "polar_gb": -5.983775992035589e-06,
+          "ace": -2.4043355892899854e-06
+        }
+      },
+      "mm_minus_independent_pairs": 0.000180771232578536,
+      "strict_checks": {
+        "role_terms": false,
+        "endpoint_terms": false,
+        "independent_pairs": false
+      },
+      "largest_warm_repeat_difference": 0.0,
+      "seconds": {
+        "model_and_context_setup": 5.761173102000612,
+        "first_evaluation": 5.7264269849983975,
+        "warm_evaluations": [
+          0.09638049699788098,
+          0.08240337199822534,
+          0.0673774989991216,
+          0.06222145100036869,
+          0.0591356690019893
+        ],
+        "median_warm_evaluation": 0.0673774989991216
+      },
+      "independent_sander_check": {
+        "MM_and_polar_GB_role_errors_kJ_per_mol": {
+          "complex": {
+            "mm": -0.7764442317038629,
+            "polar_gb": -0.35297244078174117
+          },
+          "receptor": {
+            "mm": -0.7759036773550179,
+            "polar_gb": -0.35321824301172455
+          },
+          "ligand": {
+            "mm": -0.0005424239107840734,
+            "polar_gb": -0.0005242491889188017
+          }
+        },
+        "MM_and_polar_GB_difference_errors_kJ_per_mol": {
+          "mm": 1.8695619417030684e-06,
+          "polar_gb": 0.0007700514189039609
+        },
+        "all_within_registered_tolerances": true
+      },
+      "resources": {
+        "exit_code": 1,
+        "seconds": 16.284,
+        "minimum_kib": 47607696,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null,
+        "maximum_rss_KiB": 628408
+      },
+      "warm_speed_ratio_over_one_optimized_CPU_thread": 25.35374134357164
+    },
+    "CUDA-mixed": {
+      "reference_sha256": "c19845b9ad2c2c514f3f0a118dd80f98c76a0752bd87f8871b618a1862295938",
+      "profile": "CUDA-mixed",
+      "openmm": "8.6.1.dev-b399af4",
+      "molsysmt": "0.23.0+1045.gbe9aadc06",
+      "properties_by_role": {
+        "complex": {
+          "Precision": "mixed",
+          "DeviceIndex": "0",
+          "UseBlockingSync": "true",
+          "DeviceName": "NVIDIA GeForce RTX 2080 Ti"
+        },
+        "receptor": {
+          "Precision": "mixed",
+          "DeviceIndex": "0",
+          "UseBlockingSync": "true",
+          "DeviceName": "NVIDIA GeForce RTX 2080 Ti"
+        },
+        "ligand": {
+          "Precision": "mixed",
+          "DeviceIndex": "0",
+          "UseBlockingSync": "true",
+          "DeviceName": "NVIDIA GeForce RTX 2080 Ti"
+        }
+      },
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "unit": "kJ/mol",
+      "roles": {
+        "complex": {
+          "mm": -15648.948769252078,
+          "gbsa": -9945.008136395685,
+          "total": -25593.956905647752,
+          "polar_gb": -10216.252287098274,
+          "ace": 271.24415070258874
+        },
+        "receptor": {
+          "mm": -15853.487821020975,
+          "gbsa": -9946.427993033898,
+          "total": -25799.915814054875,
+          "polar_gb": -10220.764451832123,
+          "ace": 274.33645879822507
+        },
+        "ligand": {
+          "mm": 4.460126071781588,
+          "gbsa": 0.317059437433878,
+          "total": 4.7771861648665634,
+          "polar_gb": -14.027767539024353,
+          "ace": 14.344826976458231
+        }
+      },
+      "difference": {
+        "mm": 200.0789256971159,
+        "gbsa": 1.1027972007789995,
+        "total": 201.1817222422565,
+        "polar_gb": 18.539932272873557,
+        "ace": -17.437135072094556
+      },
+      "errors_against_reference": {
+        "roles": {
+          "complex": {
+            "mm": 0.0027638100655167364,
+            "gbsa": 0.01478164448053576,
+            "total": 0.017545454556966433,
+            "polar_gb": 0.025230842917153495,
+            "ace": -0.010449198436617735
+          },
+          "receptor": {
+            "mm": 0.001161828948170296,
+            "gbsa": 0.011501749353556079,
+            "total": 0.012663578301726375,
+            "polar_gb": 0.021996660210788832,
+            "ace": -0.010494910857232753
+          },
+          "ligand": {
+            "mm": 0.0005406233738725064,
+            "gbsa": 1.733961324656974e-05,
+            "total": 0.0005586186382169345,
+            "polar_gb": 3.4745027258864525e-05,
+            "ace": -1.7405414011406606e-05
+          }
+        },
+        "difference": {
+          "mm": 0.0010613577434810395,
+          "gbsa": 0.003262555513733112,
+          "total": 0.004323257617016907,
+          "polar_gb": 0.003199437679107575,
+          "ace": 6.311783462820131e-05
+        }
+      },
+      "mm_minus_independent_pairs": 0.0010613987903695943,
+      "strict_checks": {
+        "role_terms": false,
+        "endpoint_terms": false,
+        "independent_pairs": false
+      },
+      "largest_warm_repeat_difference": 0.0,
+      "seconds": {
+        "model_and_context_setup": 5.943084558999544,
+        "first_evaluation": 3.928896077999525,
+        "warm_evaluations": [
+          0.014449501999479253,
+          0.014048772998648928,
+          0.01417548499739496,
+          0.014029280999238836,
+          0.013937228999566287
+        ],
+        "median_warm_evaluation": 0.014048772998648928
+      },
+      "independent_sander_check": {
+        "MM_and_polar_GB_role_errors_kJ_per_mol": {
+          "complex": {
+            "mm": -0.7766356520787667,
+            "polar_gb": -0.3280190982732165
+          },
+          "receptor": {
+            "mm": -0.7775002209800732,
+            "polar_gb": -0.3315054321228672
+          },
+          "ligand": {
+            "mm": -1.7928218415619313e-05,
+            "polar_gb": -0.0004891390243528804
+          }
+        },
+        "MM_and_polar_GB_difference_errors_kJ_per_mol": {
+          "mm": 0.0008824971197327613,
+          "polar_gb": 0.003975472874003572
+        },
+        "all_within_registered_tolerances": true
+      },
+      "resources": {
+        "exit_code": 1,
+        "seconds": 14.277,
+        "minimum_kib": 47696980,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null,
+        "maximum_rss_KiB": 630048
+      },
+      "warm_speed_ratio_over_one_optimized_CPU_thread": 121.59579218518022
+    }
+  },
+  "additional_cuda_double_receiving_on_each_device": {
+    "0": {
+      "pci_bus_id": "00000000:02:00.0",
+      "per_role_energies_json_sha256": "b7fcb54c4f3216ceb6fd93513373f1af5b8ac8e9c23c582d4748b52e8b792e32",
+      "max_role_difference_to_card_1_kJ_per_mol": 0.0,
+      "max_signed_difference_to_card_1_kJ_per_mol": 0.0,
+      "endpoint_kJ_per_mol": 201.17757132671724,
+      "median_seconds": 0.07245776299896534,
+      "resources": {
+        "exit_code": 1,
+        "seconds": 5.509,
+        "minimum_kib": 47507044,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null,
+        "maximum_rss_KiB": 584336
+      }
+    },
+    "1": {
+      "pci_bus_id": "00000000:03:00.0",
+      "per_role_energies_json_sha256": "b7fcb54c4f3216ceb6fd93513373f1af5b8ac8e9c23c582d4748b52e8b792e32",
+      "max_role_difference_to_card_1_kJ_per_mol": 0.0,
+      "max_signed_difference_to_card_1_kJ_per_mol": 0.0,
+      "endpoint_kJ_per_mol": 201.17757132671724,
+      "median_seconds": 0.0673774989991216,
+      "resources": {
+        "exit_code": 1,
+        "seconds": 16.284,
+        "minimum_kib": 47607696,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null,
+        "maximum_rss_KiB": 628408
+      }
+    },
+    "2": {
+      "pci_bus_id": "00000000:82:00.0",
+      "per_role_energies_json_sha256": "b7fcb54c4f3216ceb6fd93513373f1af5b8ac8e9c23c582d4748b52e8b792e32",
+      "max_role_difference_to_card_1_kJ_per_mol": 0.0,
+      "max_signed_difference_to_card_1_kJ_per_mol": 0.0,
+      "endpoint_kJ_per_mol": 201.17757132671724,
+      "median_seconds": 0.06751283300036448,
+      "resources": {
+        "exit_code": 1,
+        "seconds": 5.51,
+        "minimum_kib": 47130464,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null,
+        "maximum_rss_KiB": 584760
+      }
+    }
+  },
+  "source_regressions": {
+    "selection": [
+      "tests/test_mm_gbsa.py",
+      "tests/test_reporting_protocol.py"
+    ],
+    "passed": 33,
+    "pytest_seconds": 4.31,
+    "resource_receipt": {
+      "exit_code": 0,
+      "seconds": 5.514,
+      "minimum_kib": 47050656,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    }
+  }
+}
