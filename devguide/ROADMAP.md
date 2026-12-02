@@ -493,8 +493,11 @@ starts with an optional MM/GBSA operation using OpenMM OBC2/ACE.
 The binding manifest, arithmetic and detached result now reproduce the
 [three-structure numerical control](validation/data/free_energy_reported_2026-12-02/README.md).
 MolSysMT supplies the molecular operations.
-Receive the AMBER model report for 3PTB or lysozyme–p-xylene with its
-independent component references. [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).
+The [p-xylene reference and 181L affinity series](validation/data/free_energy_lysozyme_2026-12-02/README.md)
+register the raw AMBER/OpenMM comparison, a real parameter-inheritance
+failure and five sequence-matched ligand structures for later prediction.
+Receive the verified positive model triplet and H5MSM from MolSysMT for
+the first molecular endpoint. [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).
 
 Panel admission is tracked in [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8).
 The original [receptor and ligand reference receiving](validation/panel_references_editable_2026-11-08.md)

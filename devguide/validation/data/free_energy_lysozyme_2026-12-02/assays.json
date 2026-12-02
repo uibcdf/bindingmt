@@ -1,0 +1,33 @@
+{
+  "t4_lysozyme_l99a": {
+    "observable": "experimental standard binding free energy",
+    "unit": "kcal/mol",
+    "temperature_K": 302,
+    "method": "isothermal titration calorimetry",
+    "primary_study": "https://doi.org/10.1021/bi00027a006",
+    "table_and_temperature": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2104542/#T1",
+    "curated_series": "https://github.com/MobleyLab/lysozyme_binding/tree/f139751deb753d8d6205a751a8d7616ed2fa85a9/L99A",
+    "curated_T4_ligand_information_json_sha256": "77b745f78a44aea31151db77939ca13ab196d152452ea990b705a7c5d7224222",
+    "uncertainty": "as published in the experimental column of Table 1",
+    "ligands": [
+      {"name": "benzene", "ccd": "BNZ", "structures": ["181L", "4W52"], "value": -5.19, "uncertainty": 0.16},
+      {"name": "p-xylene", "ccd": "PXY", "structures": ["187L"], "value": -4.67, "uncertainty": 0.06},
+      {"name": "o-xylene", "ccd": "OXE", "structures": ["188L"], "value": -4.60, "uncertainty": 0.06},
+      {"name": "ethylbenzene", "ccd": "PYJ", "structures": ["1NHB", "4W54"], "value": -5.76, "uncertainty": 0.07},
+      {"name": "n-butylbenzene", "ccd": "N4B", "structures": ["186L"], "value": -6.70, "uncertainty": 0.02},
+      {"name": "toluene", "ccd": "MBN", "structures": ["4W53"], "value": -5.52, "uncertainty": 0.06}
+    ]
+  },
+  "bovine_beta_trypsin": {
+    "observable": "experimental association constant",
+    "unit": "1/M",
+    "method": "isothermal titration calorimetry",
+    "temperature_K": 298.15,
+    "pH": 8.0,
+    "CaCl2_mM": 25,
+    "primary_study": "https://pubmed.ncbi.nlm.nih.gov/16258627/",
+    "ligands": [
+      {"name": "benzamidine", "ccd": "BEN", "structures": ["3PTB"], "value": 49513, "uncertainty": 2732}
+    ]
+  }
+}

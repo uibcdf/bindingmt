@@ -25,8 +25,14 @@ the manifest and role maps, computes the three-state differences and
 reopens the saved result. The [receiving record](validation/data/free_energy_reported_2026-12-02/README.md)
 covers live MolSysMT queries and readback on an independently installed wheel.
 Resume on `dev/mmgbsa-endpoint` with the [archived endpoint](validation/data/free_energy_reported_2026-12-02/endpoint.json).
-Receive MolSysMT's AMBER atom maps and parameter report and the 3PTB
-or lysozyme–p-xylene reference before the first molecular run.
+The [real molecular reference](validation/data/free_energy_lysozyme_2026-12-02/README.md)
+reproduces OpenMM and AMBER on the original OpenMMTools p-xylene frame.
+Four changed improper torsions make the supplied partners a negative
+control. Receive MolSysMT's positive partners, fixed-state H5MSM and
+atom maps, then compare ΔMM against +200.077864 kJ/mol on this frame.
+The same record identifies five sequence-matched crystals starting at 181L
+for later affinity comparisons. Local raw receipts are in
+`.molsyssuite/bindingmt-release-040.zhFwb4/free-energy-study/lysozyme-reference/`.
 [AMBER model request](https://git.uibcdf.org/MolI/molsysmt/issues/711) ·
 [Selection defect](https://git.uibcdf.org/MolI/molsysmt/issues/710) ·
 [Provider controls](validation/data/free_energy_openmm_2026-12-01/README.md#molsysmt-provider-operations-on-2026-12-02).

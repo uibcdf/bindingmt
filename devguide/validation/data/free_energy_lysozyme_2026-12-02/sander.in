@@ -1,0 +1,6 @@
+OBC2 polar energy at the unminimized input coordinates
+ &cntrl
+   imin=1, maxcyc=0, ntb=0, ntc=1, ntf=1,
+   igb=5, gbsa=0, intdiel=1.0, extdiel=78.5, saltcon=0.0,
+   cut=999.0, rgbmax=999.0,
+ /

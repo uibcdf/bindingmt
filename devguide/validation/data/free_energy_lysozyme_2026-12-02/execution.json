@@ -1,0 +1,107 @@
+{
+  "prescription_commit": "453ef6bf3cb45e5a23652451f5039240669ef874",
+  "openmmtools_commit": "a42cbdc862a0a4fe996a579dd1b04611ce9916a4",
+  "sander": {
+    "ambertools_conda_build": "24.8 cuda_None_nompi_py312hbe1986e_101",
+    "banner": "Amber 24 SANDER",
+    "executable_sha256": "47eb82263e302b84583bdcb3338fb348d5a7b763fe7fe1006c9c0020dab9f6de",
+    "input_sha256": "59fe7a2ecf92a90c8b06722e7d99f96c5b1d517879dcc8537bc5ee77c77f4801",
+    "original_mdout_sha256": {
+      "complex": "0c59bff68f92214be08233818a5c9195b988be578e9e1746f2c91bb204f6b436",
+      "receptor": "9aafb0eb3908a6f37d279ec34985026e85d05ed80068fd44783b6849e51706d8",
+      "ligand": "ab280ae865884dd0d558efc9f4755a340b421bdc5595949ed3f7489839a16ab8"
+    }
+  },
+  "crystal_reader": {
+    "molsysmt_commit": "b8208fe8dafcef58795870b156d80de8072ebd1b",
+    "matching_tracked_python_files": 3140,
+    "distribution_stamp": "0.23.0+1045.gbe9aadc06",
+    "native_module_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4"
+  },
+  "openmm_original_and_replay_sha256": "d5a246f5ffd725ef5e752d84a2ba71831b90282ab85077e794f3f6874e6a1e6b",
+  "platform": "Linux x86_64; OpenMM Reference, Python 3.14.10",
+  "cells": {
+    "lysozyme-sander-singlepoint-01": {
+      "exit_code": 0,
+      "seconds": 2.004,
+      "minimum_kib": 59110876,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 25132
+    },
+    "lysozyme-openmm-reference-01": {
+      "exit_code": 1,
+      "seconds": 6.011,
+      "minimum_kib": 58951224,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 242184
+    },
+    "lysozyme-openmm-torsions-01": {
+      "exit_code": 0,
+      "seconds": 6.761,
+      "minimum_kib": 57676180,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 242692
+    },
+    "lysozyme-independent-replay-01": {
+      "exit_code": 0,
+      "seconds": 9.266,
+      "minimum_kib": 57374212,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 242752
+    },
+    "lysozyme-crystal-series-02": {
+      "exit_code": 0,
+      "seconds": 3.757,
+      "minimum_kib": 53882612,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 184228
+    },
+    "lysozyme-offline-receiving-01": {
+      "exit_code": 0,
+      "seconds": 13.274,
+      "minimum_kib": 54204508,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 243136
+    },
+    "lysozyme-reports-and-endpoint-regressions-01": {
+      "exit_code": 0,
+      "seconds": 5.26,
+      "minimum_kib": 54639500,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 250868,
+      "pytest_selected": [
+        "tests/test_mm_gbsa.py",
+        "tests/test_reporting_protocol.py"
+      ],
+      "tests_passed": 33
+    }
+  },
+  "offline_input_archive": {
+    "name": "inputs.zip",
+    "bytes": 828156,
+    "sha256": "e0b23298f100d78efea30fb3736d02dcb0eaeca4948091e51fdb3f8c16ccd4c1",
+    "openmmtools_inputs": 16,
+    "mmcif_files": 9
+  }
+}

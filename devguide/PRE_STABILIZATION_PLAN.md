@@ -11,10 +11,13 @@ defines an experimental 0.5.0 extension with its own evidence. Its first
 milestone is a received OpenMM MM/GBSA operation and a reproducible
 protein–ligand endpoint example. The [numerical control](validation/data/free_energy_reported_2026-12-02/README.md)
 exercises the implemented role manifest, arithmetic and detached result
-through the public API. Receive
-the provider's fixed-state AMBER triplet and compare with independent
-per-system references and the analytical receptor–ligand mechanical
-difference. [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).
+through the public API. The [molecular receiving record](validation/data/free_energy_lysozyme_2026-12-02/README.md)
+cross-checks p-xylene MM and polar GB in two engines. Four changed
+impropers cause the published partners to fail parameter inheritance.
+Receive the positive fixed-state triplet from MolSysMT and check its
+mechanical difference against the registered cross-pair sum. The record
+also identifies the five-ligand experimental series anchored at 181L.
+[MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).
 
 The [0.2.0 source milestone](releases/0.2.0_candidate.md) marks the agreed
 initial receiving for BindingSite and BindingInterface at `7f870bf` in

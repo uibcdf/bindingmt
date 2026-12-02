@@ -1,0 +1,76 @@
+{
+  "amber_printed_kcal_per_mol": {
+    "complex": {
+      "BOND": 503.9962,
+      "ANGLE": 774.3296,
+      "DIHED": 1010.0504,
+      "VDWAALS": -1226.3873,
+      "EEL": -10603.3601,
+      "EGB": -2441.6645,
+      "1-4 VDW": 586.0961,
+      "1-4 EEL": 5215.2722,
+      "RESTRAINT": 0.0
+    },
+    "receptor": {
+      "BOND": 502.4959,
+      "ANGLE": 774.168,
+      "DIHED": 1010.0278,
+      "VDWAALS": -1275.3928,
+      "EEL": -10605.1853,
+      "EGB": -2442.7421,
+      "1-4 VDW": 581.5276,
+      "1-4 EEL": 5223.4476,
+      "RESTRAINT": 0.0
+    },
+    "ligand": {
+      "BOND": 1.5003,
+      "ANGLE": 0.1617,
+      "DIHED": 0.0,
+      "VDWAALS": -0.4271,
+      "EEL": 3.438,
+      "EGB": -3.3526,
+      "1-4 VDW": 4.5686,
+      "1-4 EEL": -8.1755,
+      "RESTRAINT": 0.0
+    }
+  },
+  "amber_kJ_per_mol": {
+    "complex": {
+      "mm": -15648.1721336,
+      "polar_gb": -10215.924268
+    },
+    "receptor": {
+      "mm": -15852.804460799995,
+      "polar_gb": -10220.4329464
+    },
+    "ligand": {
+      "mm": 4.460144000000003,
+      "polar_gb": -14.0272784
+    }
+  },
+  "amber_signed_differences_kJ_per_mol": {
+    "mm": 200.1721831999954,
+    "polar_gb": 18.535956799999553
+  },
+  "amber_minus_openmm_kJ_per_mol": {
+    "complex": {
+      "mm": 0.7793994621442835,
+      "polar_gb": 0.35324994119037
+    },
+    "receptor": {
+      "mm": 0.7787721722743299,
+      "polar_gb": 0.35350209233365604
+    },
+    "ligand": {
+      "mm": 0.0005585535014249743,
+      "polar_gb": 0.0005238840516117449
+    }
+  },
+  "amber_minus_openmm_signed_differences_kJ_per_mol": {
+    "mm": 6.873636851878473e-05,
+    "polar_gb": -0.0007760351948959965
+  },
+  "cross_pair_residual_kJ_per_mol": 0.09425016530136077,
+  "attributed_to_changed_torsions_kJ_per_mol": 0.09425012106572235,
+  "inherited_endpoint_disposition": "reject_published_partners"
+}

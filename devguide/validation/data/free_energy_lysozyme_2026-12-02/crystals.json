@@ -1,0 +1,203 @@
+[
+  {
+    "pdb": "181L",
+    "mmcif_sha256": "7ef097473b7f0c906f10e4016e4b6e5973abf4e47bf910699912913404dbb671",
+    "source_url": "https://files.rcsb.org/download/181L.cif",
+    "ccd": "BNZ",
+    "selected_atom_names": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+    ],
+    "observed_protein_groups": 162,
+    "ordered_group_id_and_name_sha256": "3e082259d58384161a8102f8c83919e67d7e124012e0c7080b48e7b0dafea3d2",
+    "residues_54_97_99": [
+      "THR",
+      "ALA",
+      "ALA"
+    ]
+  },
+  {
+    "pdb": "4W52",
+    "mmcif_sha256": "29636d4be96bd30079007ffd65835fc351bf751238e701068d1b4d924aaf8a22",
+    "source_url": "https://files.rcsb.org/download/4W52.cif",
+    "ccd": "BNZ",
+    "selected_atom_names": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+    ],
+    "observed_protein_groups": 164,
+    "ordered_group_id_and_name_sha256": "779946a9e99c363348b03694f42da1e72bdb4f418731ae9d8e62f58cc142f317",
+    "residues_54_97_99": [
+      "CYS",
+      "CYS",
+      "ALA"
+    ]
+  },
+  {
+    "pdb": "187L",
+    "mmcif_sha256": "8db78482b0138092a1c8bb134fb9fc18466a25fb2393d366a645af9d64275bde",
+    "source_url": "https://files.rcsb.org/download/187L.cif",
+    "ccd": "PXY",
+    "selected_atom_names": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C1'",
+      "C4'"
+    ],
+    "observed_protein_groups": 162,
+    "ordered_group_id_and_name_sha256": "3e082259d58384161a8102f8c83919e67d7e124012e0c7080b48e7b0dafea3d2",
+    "residues_54_97_99": [
+      "THR",
+      "ALA",
+      "ALA"
+    ]
+  },
+  {
+    "pdb": "188L",
+    "mmcif_sha256": "749cad63ab6b99c61622cbe8bd13dc47f3dd7b38c3756b76cf42412cd99f08da",
+    "source_url": "https://files.rcsb.org/download/188L.cif",
+    "ccd": "OXE",
+    "selected_atom_names": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C1'",
+      "C2'"
+    ],
+    "observed_protein_groups": 162,
+    "ordered_group_id_and_name_sha256": "3e082259d58384161a8102f8c83919e67d7e124012e0c7080b48e7b0dafea3d2",
+    "residues_54_97_99": [
+      "THR",
+      "ALA",
+      "ALA"
+    ]
+  },
+  {
+    "pdb": "1NHB",
+    "mmcif_sha256": "41a76422dccfc0af744ebda5ebf2682f3b14eedda73722ec11502b6f0b5475b9",
+    "source_url": "https://files.rcsb.org/download/1NHB.cif",
+    "ccd": "PYJ",
+    "selected_atom_names": [
+      "CB",
+      "CX",
+      "CG",
+      "CD1",
+      "CD2",
+      "CE1",
+      "CE2",
+      "CZ"
+    ],
+    "observed_protein_groups": 162,
+    "ordered_group_id_and_name_sha256": "3e082259d58384161a8102f8c83919e67d7e124012e0c7080b48e7b0dafea3d2",
+    "residues_54_97_99": [
+      "THR",
+      "ALA",
+      "ALA"
+    ]
+  },
+  {
+    "pdb": "4W54",
+    "mmcif_sha256": "e9a4807f1517a2faea469bab88b1d4c021ce19f6185f32b86d39b07c6cdbb9fb",
+    "source_url": "https://files.rcsb.org/download/4W54.cif",
+    "ccd": "PYJ",
+    "selected_atom_names": [
+      "CB",
+      "CX",
+      "CG",
+      "CD1",
+      "CD2",
+      "CE1",
+      "CE2",
+      "CZ"
+    ],
+    "observed_protein_groups": 164,
+    "ordered_group_id_and_name_sha256": "779946a9e99c363348b03694f42da1e72bdb4f418731ae9d8e62f58cc142f317",
+    "residues_54_97_99": [
+      "CYS",
+      "CYS",
+      "ALA"
+    ]
+  },
+  {
+    "pdb": "186L",
+    "mmcif_sha256": "91a24b4eecf6b39200a6a4845701fc24c8ad032a5de0f810cc39648416b13481",
+    "source_url": "https://files.rcsb.org/download/186L.cif",
+    "ccd": "N4B",
+    "selected_atom_names": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C1'",
+      "C2'",
+      "C3'",
+      "C4'"
+    ],
+    "observed_protein_groups": 162,
+    "ordered_group_id_and_name_sha256": "3e082259d58384161a8102f8c83919e67d7e124012e0c7080b48e7b0dafea3d2",
+    "residues_54_97_99": [
+      "THR",
+      "ALA",
+      "ALA"
+    ]
+  },
+  {
+    "pdb": "4W53",
+    "mmcif_sha256": "9c9600b7f7050aeab6fc09daf2ac4ac6d14ebb1ccb26c647ebb1633cb9c098e6",
+    "source_url": "https://files.rcsb.org/download/4W53.cif",
+    "ccd": "MBN",
+    "selected_atom_names": [
+      "C",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+    ],
+    "observed_protein_groups": 164,
+    "ordered_group_id_and_name_sha256": "779946a9e99c363348b03694f42da1e72bdb4f418731ae9d8e62f58cc142f317",
+    "residues_54_97_99": [
+      "CYS",
+      "CYS",
+      "ALA"
+    ]
+  },
+  {
+    "pdb": "3PTB",
+    "mmcif_sha256": "d2744dbacfb97ec9b4ff7f5cf4b204418bccf92e46b63130bfebb3916260232f",
+    "source_url": "https://files.rcsb.org/download/3PTB.cif",
+    "ccd": "BEN",
+    "selected_atom_names": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C",
+      "N1",
+      "N2"
+    ],
+    "observed_protein_groups": 223,
+    "ordered_group_id_and_name_sha256": "df376eed0b80a86e6b9a381b19197b87a90025ced78bdd00a08b4a49523b98af",
+    "deposited_calcium_atoms": 1
+  }
+]

@@ -1,0 +1,208 @@
+{
+  "engine": "8.6.1.dev-b399af4",
+  "platform": "Reference",
+  "parmed": "4.3.1",
+  "pyunitwizard": "0.29.5+5.g4b68ca4",
+  "unit": "kJ/mol",
+  "roles": {
+    "complex": {
+      "mm": -15648.951533062143,
+      "gbsa": -9945.022918040166,
+      "total": -25593.97445110231,
+      "polar_gb": -10216.277517941191,
+      "ace": 271.25459990102536
+    },
+    "receptor": {
+      "mm": -15853.583232972269,
+      "gbsa": -9946.439494783252,
+      "total": -25800.02272775552,
+      "polar_gb": -10220.786448492334,
+      "ace": 274.3469537090823
+    },
+    "ligand": {
+      "mm": 4.459585446498578,
+      "gbsa": 0.3170420978206314,
+      "total": 4.77662754431921,
+      "polar_gb": -14.027802284051612,
+      "ace": 14.344844381872242
+    }
+  },
+  "complex_minus_receptor_minus_ligand": {
+    "mm": 200.17211446362688,
+    "gbsa": 1.0995346452652663,
+    "total": 201.27164910889215,
+    "polar_gb": 18.53673283519445,
+    "ace": -17.437198189929184
+  },
+  "independent_cross_pairs": {
+    "coulomb": -6.748263812781191,
+    "lennard_jones": 206.82612811110673,
+    "mm": 200.07786429832552
+  },
+  "changed_torsions": {
+    "receptor": {
+      "complex": [
+        {
+          "partner_atom_indices": [
+            1994,
+            1993,
+            1990,
+            2007
+          ],
+          "improper": true,
+          "k_kcal_per_mol": 1.1,
+          "periodicity": 2,
+          "phase_degrees": 180.00007714362235,
+          "multiplicity": 1,
+          "energy_kJ_per_mol": 0.3131918661185268
+        },
+        {
+          "partner_atom_indices": [
+            2517,
+            2520,
+            2534,
+            2521
+          ],
+          "improper": true,
+          "k_kcal_per_mol": 1.1,
+          "periodicity": 2,
+          "phase_degrees": 180.00007714362235,
+          "multiplicity": 1,
+          "energy_kJ_per_mol": 0.0037696310792410307
+        }
+      ],
+      "partner": [
+        {
+          "partner_atom_indices": [
+            1990,
+            1993,
+            2007,
+            1994
+          ],
+          "improper": true,
+          "k_kcal_per_mol": 1.1,
+          "periodicity": 2,
+          "phase_degrees": 180.00007714362235,
+          "multiplicity": 1,
+          "energy_kJ_per_mol": 0.2173197179080646
+        },
+        {
+          "partner_atom_indices": [
+            2521,
+            2520,
+            2517,
+            2534
+          ],
+          "improper": true,
+          "k_kcal_per_mol": 1.1,
+          "periodicity": 2,
+          "phase_degrees": 180.00007714362235,
+          "multiplicity": 1,
+          "energy_kJ_per_mol": 0.005391657458972868
+        }
+      ]
+    },
+    "ligand": {
+      "complex": [
+        {
+          "partner_atom_indices": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "improper": true,
+          "k_kcal_per_mol": 1.1,
+          "periodicity": 2,
+          "phase_degrees": 180.00007714362235,
+          "multiplicity": 1,
+          "energy_kJ_per_mol": 8.072170108976097e-07
+        },
+        {
+          "partner_atom_indices": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "improper": true,
+          "k_kcal_per_mol": 1.1,
+          "periodicity": 2,
+          "phase_degrees": 180.00007714362235,
+          "multiplicity": 1,
+          "energy_kJ_per_mol": 7.6938456747655e-07
+        }
+      ],
+      "partner": [
+        {
+          "partner_atom_indices": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "improper": true,
+          "k_kcal_per_mol": 1.1,
+          "periodicity": 2,
+          "phase_degrees": 180.00007714362235,
+          "multiplicity": 1,
+          "energy_kJ_per_mol": 8.074967873993977e-07
+        },
+        {
+          "partner_atom_indices": [
+            5,
+            6,
+            4,
+            7
+          ],
+          "improper": true,
+          "k_kcal_per_mol": 1.1,
+          "periodicity": 2,
+          "phase_degrees": 180.00007714362235,
+          "multiplicity": 1,
+          "energy_kJ_per_mol": 7.698697990106141e-07
+        }
+      ]
+    }
+  },
+  "pair_residual_kJ_per_mol": 0.09425016530136077,
+  "passes_cross_pair_check": false,
+  "forces": {
+    "complex": [
+      "HarmonicBondForce",
+      "HarmonicAngleForce",
+      "PeriodicTorsionForce",
+      "NonbondedForce",
+      "GBSAOBCForce"
+    ],
+    "receptor": [
+      "HarmonicBondForce",
+      "HarmonicAngleForce",
+      "PeriodicTorsionForce",
+      "NonbondedForce",
+      "GBSAOBCForce"
+    ],
+    "ligand": [
+      "HarmonicBondForce",
+      "HarmonicAngleForce",
+      "PeriodicTorsionForce",
+      "NonbondedForce",
+      "GBSAOBCForce"
+    ]
+  },
+  "atoms": {
+    "complex": 2621,
+    "receptor": 2603,
+    "ligand": 18
+  },
+  "hydrogens": {
+    "complex": 1323,
+    "receptor": 1313,
+    "ligand": 10
+  },
+  "net_partial_charge_e": {
+    "complex": 8.000199929207623,
+    "receptor": 7.999999929207623,
+    "ligand": 0.00020000000000000573
+  }
+}

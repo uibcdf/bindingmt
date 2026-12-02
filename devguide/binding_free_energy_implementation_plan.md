@@ -21,6 +21,10 @@ BindingMT chooses the binding states, endpoint model and sampling, combines
 energies and saves the result. MolSysMT manages the molecular inputs,
 maps, parameterized models, coordinates and queries to the OpenMM engine.
 The parameterized AMBER input is the outstanding provider capability.
+The [molecular reference](validation/data/free_energy_lysozyme_2026-12-02/README.md)
+now reproduces the three raw p-xylene energies in OpenMM and cross-checks
+MM and polar GB with AMBER. Four reordered improper torsions disqualify
+the published partners from the inherited single-trajectory estimate.
 [BindingMT ownership record](https://git.uibcdf.org/MolI/bindingmt/issues/67) ·
 [MolSysMT AMBER proposal](https://git.uibcdf.org/MolI/molsysmt/issues/711).
 
@@ -81,17 +85,15 @@ the selected frame back to its prepared or docked source.
 [3PTB preparation](validation/installed_3ptb_preparation.md) ·
 [Executed AMBER import probe](validation/data/free_energy_openmm_2026-12-01/README.md#amber-input-check).
 
-If the 3PTB triplet is unavailable at intake, start the molecular example
-from the OpenMMTools T4 lysozyme L99A–p-xylene fixture. Its authors identify
-`complex.prmtop` and `complex.crd` under `data/T4-lysozyme-L99A-implicit/`
-and describe ff96 for the protein and GAFF/AM1-BCC for the ligand.
-Pin the source revision and files. Request the matched partners,
-qualified `mbondi2` radii, all-atom H5MSM and maps through MolSysMT.
-Evaluate with the BindingMT OBC2/ACE settings. The upstream constructor
-defaults to OBC1 and constrains covalent
-bonds involving hydrogen. Its BindingMT triplet and component reference
-still need qualification.
-[OpenMMTools fixture source](https://openmmtools.readthedocs.io/en/stable/_modules/openmmtools/testsystems.html#LysozymeImplicit).
+The first numerical receiving target is the published OpenMMTools T4 lysozyme
+L99A–p-xylene complex. Its original `mbondi2` triplet provides a negative
+inheritance control. Verify that MolSysMT identifies the altered atom order
+in two receptor and two ligand impropers. For a positive triplet with the
+same complex coordinates and parameters, ΔMM must recover the independent
+cross-partner sum of +200.077864 kJ/mol within the registered tolerance.
+Receive MolSysMT's verified partners, maps and fixed-state H5MSM before
+the BindingMT calculation. 3PTB remains the charged-site alternative.
+[Preregistered inputs, six component energies and provider follow-up](validation/data/free_energy_lysozyme_2026-12-02/README.md#p-xylene-tests-parameter-inheritance).
 
 ## 2. Implement the first operation
 
@@ -264,6 +266,11 @@ The result is an endpoint estimate on supplied bound snapshots with
 the declared continuum-solvent model. Evidence for prediction of
 relative ligand preferences needs an independent chemical series
 and appropriate experimental conditions.
+Start with the five registered lysozyme structures with matching observed
+protein sequences, anchored at 181L. Their experimental ΔG° values,
+uncertainties and 302 K assay temperature are archived per ligand. The
+4W52–4W54 deposits introduce a second construct and are tracked separately.
+[Registered affinity series and 3PTB assay](validation/data/free_energy_lysozyme_2026-12-02/README.md#affinity-series-anchored-at-181l) ·
 [Endpoint definition](binding_free_energy_design.md#what-the-first-number-means).
 
 ## 4. Grow the section by qualified workflow
