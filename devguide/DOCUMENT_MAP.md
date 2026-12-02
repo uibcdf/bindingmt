@@ -211,7 +211,7 @@ Provider-owned root guides are read-only copies, not local policy forks.
 | [GLOSSARY.md](GLOSSARY.md) | What do the central terms mean? |
 | [SCIENTIFIC_MODEL.md](SCIENTIFIC_MODEL.md) | What scientific concepts must BindingMT represent? |
 | [binding_free_energy_design.md](binding_free_energy_design.md) | How should BindingMT introduce MM/GBSA with OpenMM and prepare for PBSA, standard-state calculations and model inference? |
-| [binding_free_energy_implementation_plan.md](binding_free_energy_implementation_plan.md) | What will the first MM/GBSA operation accept and return, how will it be qualified, and how will the section grow? |
+| [binding_free_energy_implementation_plan.md](binding_free_energy_implementation_plan.md) | How do I receive reported MM/GBSA components today, and what remains for a qualified protein–ligand calculation? |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Where is the current code, and which architecture diagrams remain conceptual? |
 | [ENGINES.md](ENGINES.md) | How do Vina and future backends/providers fit? |
 | [MVP.md](MVP.md) | What workflows define the Core and Extended MVPs? |

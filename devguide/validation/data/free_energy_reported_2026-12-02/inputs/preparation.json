@@ -1,0 +1,66 @@
+{
+  "format": "bindingmt.mm_gbsa_preparation",
+  "format_version": "0.1",
+  "endpoint_profile": "bindingmt.mm_gbsa.obc2_ace@1",
+  "model_format": "openmm_system_xml",
+  "input_sha256": {
+    "complex": "0589d4534e3da72517c48eefa49a97e330c49299e73fd007eecaf57396c1479f",
+    "receptor": "3eb267f8b550401fe5cc07de016e9e6776caff05ce8aaebcc28d314f96d5a55d",
+    "ligand": "f439a769fee702aee7c8aa2b1a1c9c7b8b0f618d7d67150ec74e380f4c0781c1",
+    "carrier": "d502fd2c5d14cf3488d94522c338bb47e4bcfd4b5a718cb4f78a016dd3e550de"
+  },
+  "chemical_state_index": 0,
+  "atom_maps": {
+    "complex": {
+      "schema": "molsysmt.atom_map@1",
+      "n_source_atoms": 2,
+      "n_output_atoms": 2,
+      "source_to_output_atom_indices": [
+        1,
+        0
+      ],
+      "output_to_source_atom_indices": [
+        1,
+        0
+      ]
+    },
+    "receptor": {
+      "schema": "molsysmt.atom_map@1",
+      "n_source_atoms": 2,
+      "n_output_atoms": 1,
+      "source_to_output_atom_indices": [
+        0,
+        -1
+      ],
+      "output_to_source_atom_indices": [
+        0
+      ]
+    },
+    "ligand": {
+      "schema": "molsysmt.atom_map@1",
+      "n_source_atoms": 2,
+      "n_output_atoms": 1,
+      "source_to_output_atom_indices": [
+        -1,
+        0
+      ],
+      "output_to_source_atom_indices": [
+        1
+      ]
+    }
+  },
+  "evidence_refs": {
+    "chemical_state": {
+      "id": "carrier.h5msm#state-0",
+      "sha256": "d502fd2c5d14cf3488d94522c338bb47e4bcfd4b5a718cb4f78a016dd3e550de"
+    },
+    "parameterization": {
+      "id": "openmm_gbsa_probe.py",
+      "sha256": "51d016e7d2e9d66006b0d207facca0c3501d33f1d2fc1286e7039e65c2e31dcc"
+    },
+    "model": {
+      "id": "receipt.json#synthetic",
+      "sha256": "1233e7f5078439f5b75f9f156caf0ed8ebe7176d7b5327a00745da284eadf84f"
+    }
+  }
+}

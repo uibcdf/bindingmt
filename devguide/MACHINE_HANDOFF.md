@@ -20,9 +20,11 @@ multi-mode ranking comparison each have their own acceptance evidence.
 
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
 uses the native OpenMM 8.6.1 controls for its first MM/GBSA operation.
-Start with manifest admission, role assignment, three-state arithmetic and
-offline result readback. The ordered H5MSM and live energy queries already
-work through MolSysMT. Receive its report on AMBER atom maps and parameters
+The [runnable endpoint control](../examples/mm_gbsa_components.py) verifies
+the manifest and role maps, computes the three-state differences and
+reopens the saved result. The [receiving record](validation/data/free_energy_reported_2026-12-02/README.md)
+covers live MolSysMT queries and cold JSON readback. Receive MolSysMT's
+report on AMBER atom maps and parameters
 and the 3PTB or lysozyme–p-xylene reference before the first molecular run.
 [AMBER model request](https://git.uibcdf.org/MolI/molsysmt/issues/711) ·
 [Selection defect](https://git.uibcdf.org/MolI/molsysmt/issues/710) ·

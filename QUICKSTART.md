@@ -406,3 +406,27 @@ print(site.record_id, checked['chemical_state_index'])
 ```
 
 [Format reference and receiving evidence](devguide/h5bdm_implementation_plan.md).
+
+## Combine reported MM/GBSA energies
+
+From the source checkout, run the two-particle control with a new output
+filename. The example verifies a prepared coordinate file and three model
+files, then combines reported OBC2/ACE energies for three bound structures.
+
+```bash
+python -m examples.mm_gbsa_components endpoint.json
+```
+
+The result records the mechanical, GBSA and total energy differences in
+kJ/mol. To inspect it later, copy just the JSON file and read it with
+BindingMT.
+
+```python
+from bindingmt.free_energy import MMGBSAResult
+
+result = MMGBSAResult.read("endpoint.json", experimental=True)
+print(result.to_dict()["summary"])
+```
+
+[Example source](examples/mm_gbsa_components.py) ·
+[Input files and numerical reference](devguide/validation/data/free_energy_reported_2026-12-02/README.md).

@@ -490,8 +490,9 @@ counts and timing before the first timed docking slice.
 
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
 starts with an optional MM/GBSA operation using OpenMM OBC2/ACE.
-Implement the binding manifest, endpoint arithmetic and detached result
-on the existing controls. Use MolSysMT for the molecular operations.
+The binding manifest, arithmetic and detached result now reproduce the
+[three-structure numerical control](validation/data/free_energy_reported_2026-12-02/README.md).
+MolSysMT supplies the molecular operations.
 Receive the AMBER model report for 3PTB or lysozyme–p-xylene with its
 independent component references. [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).
 

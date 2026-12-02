@@ -49,6 +49,9 @@ required_paths = [
   "site-packages/bindingmt/engines/base.py",
   "site-packages/bindingmt/engines/vina.py",
   "site-packages/bindingmt/evaluation.py",
+  "site-packages/bindingmt/free_energy/__init__.py",
+  "site-packages/bindingmt/free_energy/_preparation.py",
+  "site-packages/bindingmt/free_energy/_result.py",
   "site-packages/bindingmt/h5bdm.py",
   "site-packages/bindingmt/exceptions.py",
   "site-packages/bindingmt/interactions.py",
@@ -475,6 +478,36 @@ sha256 = "c26dfd616022553b4eaa512ada550037a0e13364546962c10347d6d5459376b1"
 source = "tests/data/installed_support/b74b4ad/core_mvp_audit_2026-10-28.md.txt"
 target = "devguide/validation/core_mvp_audit_2026-10-28.md"
 sha256 = "355e2caa3af7e4ad00ca4c5a18397a861b2e09f0bcc9241998a3e1b98404e197"
+
+[[installed_tests.support.files]]
+source = "devguide/validation/data/free_energy_openmm_2026-12-01/receipt.json"
+target = "devguide/validation/data/free_energy_openmm_2026-12-01/receipt.json"
+sha256 = "1233e7f5078439f5b75f9f156caf0ed8ebe7176d7b5327a00745da284eadf84f"
+
+[[installed_tests.support.files]]
+source = "devguide/validation/data/free_energy_reported_2026-12-02/inputs/carrier.h5msm"
+target = "devguide/validation/data/free_energy_reported_2026-12-02/inputs/carrier.h5msm"
+sha256 = "d502fd2c5d14cf3488d94522c338bb47e4bcfd4b5a718cb4f78a016dd3e550de"
+
+[[installed_tests.support.files]]
+source = "devguide/validation/data/free_energy_reported_2026-12-02/inputs/complex.xml"
+target = "devguide/validation/data/free_energy_reported_2026-12-02/inputs/complex.xml"
+sha256 = "0589d4534e3da72517c48eefa49a97e330c49299e73fd007eecaf57396c1479f"
+
+[[installed_tests.support.files]]
+source = "devguide/validation/data/free_energy_reported_2026-12-02/inputs/ligand.xml"
+target = "devguide/validation/data/free_energy_reported_2026-12-02/inputs/ligand.xml"
+sha256 = "f439a769fee702aee7c8aa2b1a1c9c7b8b0f618d7d67150ec74e380f4c0781c1"
+
+[[installed_tests.support.files]]
+source = "devguide/validation/data/free_energy_reported_2026-12-02/inputs/preparation.json"
+target = "devguide/validation/data/free_energy_reported_2026-12-02/inputs/preparation.json"
+sha256 = "1ebcbffdfbfb47c607478d295b8cc56fcb3eb71d8d28b5359a10853bc0d04158"
+
+[[installed_tests.support.files]]
+source = "devguide/validation/data/free_energy_reported_2026-12-02/inputs/receptor.xml"
+target = "devguide/validation/data/free_energy_reported_2026-12-02/inputs/receptor.xml"
+sha256 = "3eb267f8b550401fe5cc07de016e9e6776caff05ce8aaebcc28d314f96d5a55d"
 
 [[installed_tests.support.files]]
 source = "devguide/validation/data/181l_receptor/audit_2026-10-06.json.gz"

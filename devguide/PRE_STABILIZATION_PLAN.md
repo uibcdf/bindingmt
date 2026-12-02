@@ -9,8 +9,9 @@ walkthrough and the independent receiving controls.
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
 defines an experimental 0.5.0 extension with its own evidence. Its first
 milestone is a received OpenMM MM/GBSA operation and a reproducible
-protein–ligand endpoint example. Implement the role manifest, arithmetic
-and result using existing MolSysMT position and energy queries. Receive
+protein–ligand endpoint example. The [numerical control](validation/data/free_energy_reported_2026-12-02/README.md)
+exercises the implemented role manifest, arithmetic and detached result
+through the public API. Receive
 the provider's fixed-state AMBER triplet and compare with independent
 per-system references and the analytical receptor–ligand mechanical
 difference. [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).

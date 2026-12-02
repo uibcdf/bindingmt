@@ -24,6 +24,34 @@ The parameterized AMBER input is the outstanding provider capability.
 [BindingMT ownership record](https://git.uibcdf.org/MolI/bindingmt/issues/67) ·
 [MolSysMT AMBER proposal](https://git.uibcdf.org/MolI/molsysmt/issues/711).
 
+## Available on the 0.5.0 development branch
+
+`bindingmt.free_energy.validate_mm_gbsa_preparation` verifies the four
+input digests and the self-contained H5MSM 1.0 carrier. MolSysMT composes
+the saved atom maps and supplies the selected coordinates and states.
+BindingMT checks the receptor–ligand partition and returns each model's
+ordered carrier indices. `MMGBSAResult.from_components` takes MM, GBSA
+and total energies reported for those roles. It computes the paired
+differences and the equal-weight summary. `save` and `read` exchange a
+standalone JSON file. `verify_inputs` separately checks relocated files.
+[Runnable example](../examples/mm_gbsa_components.py) ·
+[Numerical and readback evidence](validation/data/free_energy_reported_2026-12-02/README.md).
+
+The manifest explicitly selects `bindingmt.mm_gbsa.obc2_ace@1` and names
+the model format, fixed chemical state, four input digests, three
+MolSysMT maps and the chemical-state, parameterization and model evidence.
+The result preserves those declarations and identifies the evaluator
+and its energy source by ID and digest. Each supplied energy block has
+an explicit molar energy unit. At receipt, per-system totals must agree
+with MM plus GBSA within 10⁻⁸ kJ/mol or relative tolerance 10⁻¹².
+The separately subtracted total must agree with the sum of the differences
+within 3 × 10⁻⁸ kJ/mol or the same relative tolerance. These thresholds
+check internal arithmetic. The detached reader verifies the original digest
+and preserves the persisted numbers. It allows roundoff of 10⁻¹⁴ kJ/mol
+or 10⁻¹⁵ relative when recomputing differences and statistics. The real-case
+comparison will set its own tolerances against an independent physical reference.
+[Example manifest](validation/data/free_energy_reported_2026-12-02/inputs/preparation.json).
+
 ## 1. Register the first molecular example
 
 Start with one dry, noncovalent protein–ligand complex in a verified
@@ -67,9 +95,10 @@ still need qualification.
 
 ## 2. Implement the first operation
 
-Keep the ordered maps in one preparation manifest. Callers supply the
-current paths by role, which lets a second installation relocate the files.
-The example evaluates one frame and reopens its saved result.
+The planned `estimate_mm_gbsa` entry point will evaluate one structure
+from three supplied AMBER files and return the existing result type.
+Its molecular run depends on MolSysMT's verified AMBER import and
+parameter-inheritance report. Callers will provide the files by role.
 
 ```python
 import json
@@ -92,7 +121,7 @@ result.save("endpoint.json")
 reopened = MMGBSAResult.read("endpoint.json", experimental=True)
 ```
 
-The proposed `bindingmt.mm_gbsa_preparation` 0.1 record binds the inputs
+The implemented `bindingmt.mm_gbsa_preparation` 0.1 record binds the inputs
 by role and SHA-256. It references MolSysMT's chemical-state, preparation
 and model reports. Retain the provider's `molsysmt.atom_map@1` records for
 carrier to complex, complex to receptor and complex to ligand. In each
@@ -193,10 +222,10 @@ and ParmEd use in the independent reference scripts stays in validation.
 
 ## 3. Qualify the first delivery
 
-Start with the BindingMT manifest, role checks, endpoint arithmetic and
-detached result. Use MolSysMT's measured query and live-energy paths on the
-numerical controls. In parallel receive the AMBER operation and a real
-triplet with independent component references. Once the provider reports
+The BindingMT manifest, role checks, endpoint arithmetic and detached result
+are exercised by the synthetic control, including live MolSysMT energy
+queries. Receive the AMBER operation and a real triplet with independent
+component references. Once the provider reports
 the mapped parameters and actual model settings, run the public function
 on one registered molecular structure and reproduce it on a second installation.
 
