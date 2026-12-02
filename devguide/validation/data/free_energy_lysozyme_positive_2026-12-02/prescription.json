@@ -1,0 +1,51 @@
+{
+  "case": "T4 lysozyme and p-xylene, original OpenMMTools bound frame, inherited-partner reference",
+  "basis": "Independent external AMBER reference produced by ante-MMPBSA.py on the frozen original complex with ligand mask :TMP and unchanged mbondi2.",
+  "original_commit": "fe080f0c",
+  "original_openmm_sha256": "d5a246f5ffd725ef5e752d84a2ba71831b90282ab85077e794f3f6874e6a1e6b",
+  "complex_prmtop_sha256": "b63a05ad70c60fb94895532f28c7fd9579463230a1af3859b0c65e9e8085e758",
+  "coordinates_sha256": {
+    "complex": "91dc19bad16bc1554436694a91ea5b183ea9a8ae0de012499d64d889a5f49819",
+    "receptor": "420f6fc765d9db2694d4393c80024dfe23c1befcb3b34e03e172dbd78dc9d5ab",
+    "ligand": "d110084d4f3abffd47f62f8e48e2834cb3222f88df2d753ccd54ce1b9467ae82"
+  },
+  "observable": "single-trajectory MM plus OBC2/ACE at structure 0 (solute entropy and standard-state correction omitted)",
+  "unit": "kJ/mol",
+  "expected_by_role": {
+    "complex": {
+      "mm": -15648.951533062143,
+      "gbsa": -9945.022918040166,
+      "total": -25593.97445110231,
+      "polar_gb": -10216.277517941191,
+      "ace": 271.25459990102536
+    },
+    "receptor": {
+      "mm": -15853.488982850438,
+      "gbsa": -9946.439494783252,
+      "total": -25799.92847763369,
+      "polar_gb": -10220.786448492334,
+      "ace": 274.3469537090823
+    },
+    "ligand": {
+      "mm": 4.459585445733571,
+      "gbsa": 0.3170420978206314,
+      "total": 4.776627543554202,
+      "polar_gb": -14.027802284051612,
+      "ace": 14.344844381872242
+    }
+  },
+  "expected_difference": {
+    "mm": 200.07786429832552,
+    "gbsa": 1.0995346452652663,
+    "total": 201.1773989435908
+  },
+  "expectation_source": "Frozen complex energies and cross-partner pair sum. In each isolated partner add the archived energy of original-complex impropers and subtract that of the replaced partner impropers. Atomic GB inputs and coordinates are preserved.",
+  "absolute_tolerances_kJ_per_mol": {
+    "openmm_reference_replay_role": 1e-05,
+    "openmm_reference_replay_difference": 1e-05,
+    "cross_pair_sum_delta_mm": 1e-06,
+    "sander_mm_and_polar_each_role": 2.0,
+    "sander_mm_and_polar_each_difference": 0.03
+  },
+  "acceptance": "All three supplied maps and coordinates agree. No changed partner torsions. Per-role OpenMM values, the cross-partner MM difference, and sander MM/polar GB checks all pass the original absolute tolerances. The published negative triplet must fail the same check."
+}
