@@ -217,8 +217,27 @@ The first `0.1.0` is therefore a useful **next candidate to prepare**, not a tag
 to push immediately. A source-only delivery could precede the first Conda package;
 whether to use it is decided in the actual release record. If the public closure
 arrives first, the source and package milestones can be consolidated instead.
-An archive tag has a different historical purpose and is not this version ladder;
-this repository's older policy caller has not adopted the archive-tag capability.
+Archive tags preserve bounded development checkpoints. The shared policy
+caller covers all tag pushes, and Versioningit excludes `archive/*` when
+deriving package versions from Git.
+
+### MM/GBSA Reference checkpoint
+
+`archive/mmgbsa-reference` preserves the first implemented
+`estimate_mm_gbsa` profile using MolSysMT's mapped AMBER model import
+and parameter comparison. The four T4 lysozyme L99A–p-xylene structures
+reproduced all 36 archived OpenMM Reference energies from source and an
+installed Linux wheel. Both altered AMBER partners were refused before
+energy evaluation. The saved result retains both inheritance reports and
+can be reopened with OpenMM and ParmEd unavailable.
+[Implementation and executed evidence](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#bindingmt-live-endpoint) ·
+[BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/issues/67).
+
+The canonical tag history available in a clone determines its development
+version. The archive marker works with the private 0.4.0 candidate tag or
+with the canonical tags already shared in Forgejo. The archive checkpoint
+covers the Reference profile. The 0.5.0 release and Conda delivery keep
+their own acceptance records.
 
 ### Development checkpoint tags — review 2026-11-10
 
