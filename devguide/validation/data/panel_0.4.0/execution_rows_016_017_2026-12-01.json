@@ -1,0 +1,779 @@
+{
+  "schema": "bindingmt.dev.panel_0.4.0_execution_batch@1",
+  "date": "2026-12-01",
+  "owner_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/8",
+  "registration": {
+    "sha256": "482487ab7a2bae590e739e202c1fbd62d4ccc40fecb1789407662333b7fb7510",
+    "bytes": 35913
+  },
+  "prior_row_receipt": {
+    "sha256": "2264290d08d57c46dc686a94b993fc332edc6ba5681c10513205cbfbc72dda8a",
+    "bytes": 13521
+  },
+  "runtime": {
+    "bindingmt_registered_runtime_tree": "35b2a507b35ca9b1d8a9c601e93b4834c153d4bc",
+    "bindingmt_frozen_checkout": "b73a8f7b4528fb344a24c2eb16cd728ae1ed6b2e",
+    "molsysmt_commit": "cf88578e1243bef72d46e4ab0e3043994dbd8437",
+    "vina": "1.2.7",
+    "bindingmt_reported_version": "0.1.0+68.gb2bf853c",
+    "molsysmt_reported_version": "0.23.0+1045.gbe9aadc06"
+  },
+  "source_checkout": "383e3e901c27df9079c17f9705a60679c71eeaea",
+  "captured_receptor_sha256": "b1b0ecf9a52ad613690728852ce8ed88aae2277bfa85bbd6ccec32a7a44b775d",
+  "captured_ligand_sha256": "741bc0fc99aeb79e6b171dd2329d1d919a516453a10f3e9c013e10f649ec20eb",
+  "observed_case": {
+    "observed_h5msm_sha256": "751ba1b782a24993c01308c9ecc7eb8f2cfc60fe9ca2032a2c8c1cb3bc23c5fa",
+    "observed_comparison_atoms": 16,
+    "written_to_observed_sha256": "f5d5c44f92e2ea32eef7675e007f6d89fa24b9abec9ae42126c95a240dffe3b3",
+    "box": {
+      "center": [
+        11.4195,
+        2.371,
+        -11.3725
+      ],
+      "size": [
+        22.545,
+        22.004,
+        23.519
+      ]
+    }
+  },
+  "completed_rows": [
+    {
+      "index": 16,
+      "case": "1STP",
+      "arm": "rigid",
+      "seed": 2026,
+      "exhaustiveness": 1,
+      "local_directory": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-016-turn-20261201T183843",
+      "captured_input_audit": "consistent",
+      "native_search_seconds": 0.8492066780017922,
+      "bindingmt_call_seconds": 3.7549297570003546,
+      "row_workflow_seconds": 33.322976439998456,
+      "criterion": {
+        "metric": "positional_rmsd",
+        "unit": "angstrom",
+        "cutoff": 2.0,
+        "comparison": "<=",
+        "alignment": "none",
+        "symmetry_correction": "none",
+        "coordinate_frame": "caller_declared_shared_receptor_frame",
+        "atom_scope": "retained_pose_atoms",
+        "atom_correspondence": "caller_declared_positional",
+        "top_n_basis": "result_order"
+      },
+      "poses": [
+        {
+          "id": "pose_1",
+          "position": 1,
+          "rank": 1,
+          "mapped_atoms": 16,
+          "rmsd_angstrom": 8.394546388132,
+          "vina_kcal_per_mol": -6.893,
+          "recovered": false
+        },
+        {
+          "id": "pose_2",
+          "position": 2,
+          "rank": 2,
+          "mapped_atoms": 16,
+          "rmsd_angstrom": 9.259870892053517,
+          "vina_kcal_per_mol": -6.468,
+          "recovered": false
+        },
+        {
+          "id": "pose_3",
+          "position": 3,
+          "rank": 3,
+          "mapped_atoms": 16,
+          "rmsd_angstrom": 8.792164686526295,
+          "vina_kcal_per_mol": -5.364,
+          "recovered": false
+        },
+        {
+          "id": "pose_4",
+          "position": 4,
+          "rank": 4,
+          "mapped_atoms": 16,
+          "rmsd_angstrom": 10.618705300082492,
+          "vina_kcal_per_mol": -4.775,
+          "recovered": false
+        },
+        {
+          "id": "pose_5",
+          "position": 5,
+          "rank": 5,
+          "mapped_atoms": 16,
+          "rmsd_angstrom": 8.332759863184586,
+          "vina_kcal_per_mol": -4.722,
+          "recovered": false
+        },
+        {
+          "id": "pose_6",
+          "position": 6,
+          "rank": 6,
+          "mapped_atoms": 16,
+          "rmsd_angstrom": 8.749815026616277,
+          "vina_kcal_per_mol": -4.623,
+          "recovered": false
+        },
+        {
+          "id": "pose_7",
+          "position": 7,
+          "rank": 7,
+          "mapped_atoms": 16,
+          "rmsd_angstrom": 9.141295036125898,
+          "vina_kcal_per_mol": -4.582,
+          "recovered": false
+        },
+        {
+          "id": "pose_8",
+          "position": 8,
+          "rank": 8,
+          "mapped_atoms": 16,
+          "rmsd_angstrom": 8.862632975024972,
+          "vina_kcal_per_mol": -4.445,
+          "recovered": false
+        }
+      ],
+      "top_n": [
+        {
+          "requested": 1,
+          "considered": 1,
+          "recovered": false
+        },
+        {
+          "requested": 5,
+          "considered": 5,
+          "recovered": false
+        }
+      ],
+      "merged_carrier_omitted_assignment_reports": [
+        "partial_charge_assignment",
+        "atom_type_assignment"
+      ],
+      "row_admission": {
+        "owner": "BindingMT / Diego Prada Gracia",
+        "repository": "MolI/bindingmt",
+        "start": "2026-12-01T18:38:43-06:00",
+        "stop": "2026-12-01T19:03:43-06:00",
+        "unit": "bindingmt-panel-row016-20261201t183843",
+        "checkout": "383e3e901c27df9079c17f9705a60679c71eeaea",
+        "command": [
+          "/fast_data/home/diego/miniconda3/envs/MolI_dev@3.14/bin/python",
+          "-B",
+          "/fast_data/home/diego/repos@MolI/bindingmt/devguide/validation/data/panel_0.4.0/registered_search.py",
+          "execute",
+          "/fast_data/home/diego/repos@MolI/bindingmt/devguide/validation/data/panel_0.4.0/registration_2026-11-30.json",
+          "16",
+          "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-016-turn-20261201T183843/row"
+        ],
+        "starting_mem_available_kib": 57765764,
+        "scratch_free_bytes": 86174957568,
+        "reserve_kib": 16777216,
+        "row_ceiling_s": 600,
+        "limits": {
+          "cpu.max": "100000 100000",
+          "memory.high": "10737418240",
+          "memory.max": "12884901888",
+          "memory.swap.max": "0",
+          "pids.max": "128"
+        },
+        "cpu": 6,
+        "initial_host_pressure": {
+          "cpu": "some avg10=12.60 avg60=2.88 avg300=1.09 total=611533117\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+          "memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=23100921\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=21379671\n",
+          "io": "some avg10=0.50 avg60=0.21 avg300=0.05 total=71228833\nfull avg10=0.44 avg60=0.19 avg300=0.04 total=69132488\n"
+        }
+      },
+      "execution_resources": {
+        "exit_code": 0,
+        "interruption": null,
+        "completed_at": "2026-12-01T18:40:06.441880-06:00",
+        "seconds": 33.322976439998456,
+        "minimum_mem_available_kib": 56709504,
+        "sampled_peak_unit_memory_bytes": 760766464,
+        "cgroup_peak_memory_bytes": 760766464,
+        "cgroup_memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "final_host_pressure": {
+          "cpu": "some avg10=0.99 avg60=2.42 avg300=1.20 total=612122709\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+          "memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=23100921\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=21379671\n",
+          "io": "some avg10=0.10 avg60=0.17 avg300=0.05 total=71304732\nfull avg10=0.09 avg60=0.15 avg300=0.05 total=69202525\n"
+        },
+        "owned_child_exited": true
+      },
+      "readback_and_archive": {
+        "h5bdm_path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-016-turn-20261201T183843/archive-01/relocated/docking.h5bdm",
+        "h5bdm": {
+          "sha256": "9373c10f0b3d44cb6a665ac21eb5e0c260d94424c846616fe1c154162da971e8",
+          "bytes": 44554649
+        },
+        "result_and_evaluation_byte_identical": true,
+        "verified_pose_bindings": [
+          {
+            "pose_id": "pose_1",
+            "pose_index": 0,
+            "structure_index": 0,
+            "chemical_state_index": 0,
+            "verified_scope": "ligand"
+          },
+          {
+            "pose_id": "pose_2",
+            "pose_index": 1,
+            "structure_index": 1,
+            "chemical_state_index": 0,
+            "verified_scope": "ligand"
+          },
+          {
+            "pose_id": "pose_3",
+            "pose_index": 2,
+            "structure_index": 2,
+            "chemical_state_index": 0,
+            "verified_scope": "ligand"
+          },
+          {
+            "pose_id": "pose_4",
+            "pose_index": 3,
+            "structure_index": 3,
+            "chemical_state_index": 0,
+            "verified_scope": "ligand"
+          },
+          {
+            "pose_id": "pose_5",
+            "pose_index": 4,
+            "structure_index": 4,
+            "chemical_state_index": 0,
+            "verified_scope": "ligand"
+          },
+          {
+            "pose_id": "pose_6",
+            "pose_index": 5,
+            "structure_index": 5,
+            "chemical_state_index": 0,
+            "verified_scope": "ligand"
+          },
+          {
+            "pose_id": "pose_7",
+            "pose_index": 6,
+            "structure_index": 6,
+            "chemical_state_index": 0,
+            "verified_scope": "ligand"
+          },
+          {
+            "pose_id": "pose_8",
+            "pose_index": 7,
+            "structure_index": 7,
+            "chemical_state_index": 0,
+            "verified_scope": "ligand"
+          }
+        ],
+        "packing": {
+          "exit_code": 0,
+          "seconds": 62.819,
+          "minimum_kib": 56262720,
+          "reserve_kib": 13631488,
+          "cpu": 6,
+          "nice": 10,
+          "interruption": null
+        },
+        "readback": {
+          "exit_code": 0,
+          "seconds": 18.274,
+          "minimum_kib": 56920168,
+          "reserve_kib": 13631488,
+          "cpu": 6,
+          "nice": 10,
+          "interruption": null
+        }
+      },
+      "retained_files": {
+        "supervise.py": {
+          "sha256": "ba120897551826258ce08edc7fe3426824b1353cda6bc8147dba8a8744382fc9",
+          "bytes": 4064
+        },
+        "run_cell.py": {
+          "sha256": "13608d4a1476086f91316bdd6d432474f0e6eab547dddffee50666976723b20e",
+          "bytes": 2402
+        },
+        "admission.json": {
+          "sha256": "1fbbf3822d846a59f8eb9e0a808bddb54b0c4e4c7e3fb7b28e4e074676f24b20",
+          "bytes": 1457
+        },
+        "execution.log": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "resources.json": {
+          "sha256": "e35e39e3081808ffe64ce5478a3ea2c74ef19fd9d08928b44bf7975d93311445",
+          "bytes": 800
+        },
+        "row/dispatch.json": {
+          "sha256": "0199e28802e0799cb630c48c40d88be7dc31cb302a8f9c546ada3b1ba366d6cc",
+          "bytes": 604
+        },
+        "row/engine-return.json": {
+          "sha256": "5aec419b367ca39778f762df723ab3da76f7133cde240a9a224f95d189761ae2",
+          "bytes": 123
+        },
+        "row/result.json": {
+          "sha256": "5dfd1704cfa770eeecde63bd7da733100f659254b76e6315de9e948c916ed3ed",
+          "bytes": 18568673
+        },
+        "row/audit.json": {
+          "sha256": "147a41af2e93f60f7908ae433ebbd5c8568f270b44db124cb73a52e33c103219",
+          "bytes": 102333
+        },
+        "row/redocking.json": {
+          "sha256": "c3861959580d376f99a9930026160e98de15fa3e2e4df314d7e7df8a21dd22d9",
+          "bytes": 8876367
+        },
+        "archive-01/receipt.json": {
+          "sha256": "231f1ccaa22d0d50d00bfb854596cee7343ffa0b357ca0a46245ac95905dd257",
+          "bytes": 4576
+        },
+        "archive-01/complex.h5msm": {
+          "sha256": "4513a621f66dc218ae3e571eaa958e897a02ab6ad03cb3456666ad6c510f6641",
+          "bytes": 25975518
+        },
+        "archive-01/docking.h5bdm": {
+          "sha256": "9373c10f0b3d44cb6a665ac21eb5e0c260d94424c846616fe1c154162da971e8",
+          "bytes": 44554649
+        },
+        "archive-01/relocated/docking.h5bdm": {
+          "sha256": "9373c10f0b3d44cb6a665ac21eb5e0c260d94424c846616fe1c154162da971e8",
+          "bytes": 44554649
+        },
+        "pack-01.log": {
+          "sha256": "1169ee084ae29fd1b2af2781918004b36f80811f09b4adb5ff0cab99391b2364",
+          "bytes": 3192
+        },
+        "pack-01-resources.json": {
+          "sha256": "904213185daa3c661bc6ad19fee5b44efe44abf78cf6ff03d87ee8bf7d0c5378",
+          "bytes": 146
+        },
+        "readback-01.log": {
+          "sha256": "de9c28ff5456509158711aa8df81f4ac1e9caa3948195208b8555255459fc63a",
+          "bytes": 1269
+        },
+        "readback-01-resources.json": {
+          "sha256": "d2d445b7d14ab7b9183ffcaff861d65a3390d035b0e26552b12c0e2407dee1ba",
+          "bytes": 146
+        },
+        "replay-01/receipt.json": {
+          "sha256": "5d51af4cde95cad3230ea563abc1eba3221f6fd2599500388a13045632f33150",
+          "bytes": 4889
+        },
+        "replay-01/result.json": {
+          "sha256": "5dfd1704cfa770eeecde63bd7da733100f659254b76e6315de9e948c916ed3ed",
+          "bytes": 18568673
+        },
+        "replay-01/audit.json": {
+          "sha256": "147a41af2e93f60f7908ae433ebbd5c8568f270b44db124cb73a52e33c103219",
+          "bytes": 102333
+        },
+        "replay-01/redocking.json": {
+          "sha256": "c3861959580d376f99a9930026160e98de15fa3e2e4df314d7e7df8a21dd22d9",
+          "bytes": 8876367
+        }
+      }
+    },
+    {
+      "index": 17,
+      "case": "1STP",
+      "arm": "rigid",
+      "seed": 2026,
+      "exhaustiveness": 8,
+      "local_directory": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-017-turn-20261201T183843",
+      "captured_input_audit": "consistent",
+      "native_search_seconds": 6.829424226998526,
+      "bindingmt_call_seconds": 9.943922754999221,
+      "row_workflow_seconds": 40.633469589000015,
+      "criterion": {
+        "metric": "positional_rmsd",
+        "unit": "angstrom",
+        "cutoff": 2.0,
+        "comparison": "<=",
+        "alignment": "none",
+        "symmetry_correction": "none",
+        "coordinate_frame": "caller_declared_shared_receptor_frame",
+        "atom_scope": "retained_pose_atoms",
+        "atom_correspondence": "caller_declared_positional",
+        "top_n_basis": "result_order"
+      },
+      "poses": [
+        {
+          "id": "pose_1",
+          "position": 1,
+          "rank": 1,
+          "mapped_atoms": 16,
+          "rmsd_angstrom": 0.15449635918040291,
+          "vina_kcal_per_mol": -10.189,
+          "recovered": true
+        }
+      ],
+      "top_n": [
+        {
+          "requested": 1,
+          "considered": 1,
+          "recovered": true
+        },
+        {
+          "requested": 5,
+          "considered": 1,
+          "recovered": true
+        }
+      ],
+      "merged_carrier_omitted_assignment_reports": [
+        "partial_charge_assignment",
+        "atom_type_assignment"
+      ],
+      "row_admission": {
+        "owner": "BindingMT / Diego Prada Gracia",
+        "repository": "MolI/bindingmt",
+        "start": "2026-12-01T18:38:43-06:00",
+        "stop": "2026-12-01T19:03:43-06:00",
+        "unit": "bindingmt-panel-row017-20261201t183843",
+        "checkout": "383e3e901c27df9079c17f9705a60679c71eeaea",
+        "command": [
+          "/fast_data/home/diego/miniconda3/envs/MolI_dev@3.14/bin/python",
+          "-B",
+          "/fast_data/home/diego/repos@MolI/bindingmt/devguide/validation/data/panel_0.4.0/registered_search.py",
+          "execute",
+          "/fast_data/home/diego/repos@MolI/bindingmt/devguide/validation/data/panel_0.4.0/registration_2026-11-30.json",
+          "17",
+          "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-017-turn-20261201T183843/row"
+        ],
+        "starting_mem_available_kib": 57371748,
+        "scratch_free_bytes": 85965004800,
+        "reserve_kib": 16777216,
+        "row_ceiling_s": 600,
+        "limits": {
+          "cpu.max": "100000 100000",
+          "memory.high": "10737418240",
+          "memory.max": "12884901888",
+          "memory.swap.max": "0",
+          "pids.max": "128"
+        },
+        "cpu": 6,
+        "initial_host_pressure": {
+          "cpu": "some avg10=0.39 avg60=0.96 avg300=1.03 total=612784358\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+          "memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=23100921\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=21379671\n",
+          "io": "some avg10=0.04 avg60=0.12 avg300=0.06 total=71441639\nfull avg10=0.04 avg60=0.11 avg300=0.05 total=69335626\n"
+        }
+      },
+      "execution_resources": {
+        "exit_code": 0,
+        "interruption": null,
+        "completed_at": "2026-12-01T18:42:08.610943-06:00",
+        "seconds": 40.633469589000015,
+        "minimum_mem_available_kib": 56124184,
+        "sampled_peak_unit_memory_bytes": 760844288,
+        "cgroup_peak_memory_bytes": 760844288,
+        "cgroup_memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "final_host_pressure": {
+          "cpu": "some avg10=2.38 avg60=1.24 avg300=1.08 total=613530246\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+          "memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=23100921\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=21379671\n",
+          "io": "some avg10=0.00 avg60=0.05 avg300=0.05 total=71455144\nfull avg10=0.00 avg60=0.05 avg300=0.04 total=69347180\n"
+        },
+        "owned_child_exited": true
+      },
+      "readback_and_archive": {
+        "h5bdm_path": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/row-017-turn-20261201T183843/archive-01/relocated/docking.h5bdm",
+        "h5bdm": {
+          "sha256": "0ec29243858f972c872abba09e4356bbb28c9d958deed350b2d1fc8ae13282a2",
+          "bytes": 44124121
+        },
+        "result_and_evaluation_byte_identical": true,
+        "verified_pose_bindings": [
+          {
+            "pose_id": "pose_1",
+            "pose_index": 0,
+            "structure_index": 0,
+            "chemical_state_index": 0,
+            "verified_scope": "ligand"
+          }
+        ],
+        "packing": {
+          "exit_code": 0,
+          "seconds": 52.057,
+          "minimum_kib": 56570316,
+          "reserve_kib": 13631488,
+          "cpu": 6,
+          "nice": 10,
+          "interruption": null
+        },
+        "readback": {
+          "exit_code": 0,
+          "seconds": 17.771,
+          "minimum_kib": 57187984,
+          "reserve_kib": 13631488,
+          "cpu": 6,
+          "nice": 10,
+          "interruption": null
+        }
+      },
+      "retained_files": {
+        "supervise.py": {
+          "sha256": "a6abda3d34899b889cba54ba6c864f9045075294dc417166c4e9b9bdaf9e46cc",
+          "bytes": 4064
+        },
+        "run_cell.py": {
+          "sha256": "13608d4a1476086f91316bdd6d432474f0e6eab547dddffee50666976723b20e",
+          "bytes": 2402
+        },
+        "admission.json": {
+          "sha256": "70d07dc717a209ef1c25b5f636966a381e132fd1103fbcc0d0d0bb7de5355e2d",
+          "bytes": 1456
+        },
+        "execution.log": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "resources.json": {
+          "sha256": "dd481ccc3ca6f1e1bc21a799dce7fc6a1e2fecca0bc054e4465439f82891a5cf",
+          "bytes": 800
+        },
+        "row/dispatch.json": {
+          "sha256": "36793bf008c64a751d58aea25a3c48665f2724cab20d89d2dc83641850d70731",
+          "bytes": 604
+        },
+        "row/engine-return.json": {
+          "sha256": "269670fe587512867dffd3c53f3bb17b029a4044857a82435c7f6c3250c2eb21",
+          "bytes": 122
+        },
+        "row/result.json": {
+          "sha256": "b44f1aa4c1846f17844e47888c4f186411680997c2caba2a0a51665306e46dcf",
+          "bytes": 18466832
+        },
+        "row/audit.json": {
+          "sha256": "31b1fccb89f5a0437d45f2ec19314ebe3e2d4c189290a710e263844c8389347c",
+          "bytes": 14154
+        },
+        "row/redocking.json": {
+          "sha256": "a67599b0ebbf1410aecdc26f2eb270db7b2b4479420c60768d882a7e58a059a4",
+          "bytes": 8834135
+        },
+        "archive-01/receipt.json": {
+          "sha256": "2b129ef515fc212b67ee037ed15b3f631d261a13ffbfdd96c25b8c1ac70a6006",
+          "bytes": 1727
+        },
+        "archive-01/complex.h5msm": {
+          "sha256": "fe595eee815c21a88dcff774059ee5c48b898ebb7461ea1be58c0c7fcc60380c",
+          "bytes": 25648336
+        },
+        "archive-01/docking.h5bdm": {
+          "sha256": "0ec29243858f972c872abba09e4356bbb28c9d958deed350b2d1fc8ae13282a2",
+          "bytes": 44124121
+        },
+        "archive-01/relocated/docking.h5bdm": {
+          "sha256": "0ec29243858f972c872abba09e4356bbb28c9d958deed350b2d1fc8ae13282a2",
+          "bytes": 44124121
+        },
+        "pack-01.log": {
+          "sha256": "9043def721e80d628ad3073201f038f11a17e07bff62342e94db5ef49a455b5d",
+          "bytes": 1490
+        },
+        "pack-01-resources.json": {
+          "sha256": "d80ea16d7933328e0b850e1af9cfa107884b3df68655ad45a07d3ebad3bcee19",
+          "bytes": 146
+        },
+        "readback-01.log": {
+          "sha256": "cc34a1043baf10c6fed8cf40fafcdeba835ba0e02594ae2c478806ac57bd5cdd",
+          "bytes": 1269
+        },
+        "readback-01-resources.json": {
+          "sha256": "86768e05733d32b24f2f76978c55ad2c198fa160fef7641eebb2e0404d20b160",
+          "bytes": 146
+        },
+        "replay-01/receipt.json": {
+          "sha256": "6216633d80993a50ff107bc54bead9a9ea39831cafd39f5874d190c64ac728f3",
+          "bytes": 1081
+        },
+        "replay-01/result.json": {
+          "sha256": "b44f1aa4c1846f17844e47888c4f186411680997c2caba2a0a51665306e46dcf",
+          "bytes": 18466832
+        },
+        "replay-01/audit.json": {
+          "sha256": "31b1fccb89f5a0437d45f2ec19314ebe3e2d4c189290a710e263844c8389347c",
+          "bytes": 14154
+        },
+        "replay-01/redocking.json": {
+          "sha256": "a67599b0ebbf1410aecdc26f2eb270db7b2b4479420c60768d882a7e58a059a4",
+          "bytes": 8834135
+        }
+      }
+    }
+  ],
+  "completed_rigid_1STP_arm": {
+    "counted_rows": [
+      {
+        "row_index": 12,
+        "seed": 7,
+        "exhaustiveness": 1,
+        "returned_poses": 1,
+        "first_pose_rmsd_angstrom": 0.14706758650362067,
+        "minimum_rmsd_angstrom": 0.14706758650362067,
+        "rank_one_recovered": true,
+        "top_five_recovered": true,
+        "any_returned_recovered": true
+      },
+      {
+        "row_index": 13,
+        "seed": 7,
+        "exhaustiveness": 8,
+        "returned_poses": 1,
+        "first_pose_rmsd_angstrom": 0.22001306779371071,
+        "minimum_rmsd_angstrom": 0.22001306779371071,
+        "rank_one_recovered": true,
+        "top_five_recovered": true,
+        "any_returned_recovered": true
+      },
+      {
+        "row_index": 14,
+        "seed": 42,
+        "exhaustiveness": 1,
+        "returned_poses": 5,
+        "first_pose_rmsd_angstrom": 8.404488034675284,
+        "minimum_rmsd_angstrom": 8.404488034675284,
+        "rank_one_recovered": false,
+        "top_five_recovered": false,
+        "any_returned_recovered": false
+      },
+      {
+        "row_index": 15,
+        "seed": 42,
+        "exhaustiveness": 8,
+        "returned_poses": 1,
+        "first_pose_rmsd_angstrom": 0.16147852024340573,
+        "minimum_rmsd_angstrom": 0.16147852024340573,
+        "rank_one_recovered": true,
+        "top_five_recovered": true,
+        "any_returned_recovered": true
+      },
+      {
+        "row_index": 16,
+        "seed": 2026,
+        "exhaustiveness": 1,
+        "returned_poses": 8,
+        "first_pose_rmsd_angstrom": 8.394546388132,
+        "minimum_rmsd_angstrom": 8.332759863184586,
+        "rank_one_recovered": false,
+        "top_five_recovered": false,
+        "any_returned_recovered": false
+      },
+      {
+        "row_index": 17,
+        "seed": 2026,
+        "exhaustiveness": 8,
+        "returned_poses": 1,
+        "first_pose_rmsd_angstrom": 0.15449635918040291,
+        "minimum_rmsd_angstrom": 0.15449635918040291,
+        "rank_one_recovered": true,
+        "top_five_recovered": true,
+        "any_returned_recovered": true
+      }
+    ],
+    "recovery_counts": [
+      {
+        "exhaustiveness": 1,
+        "evaluated": 3,
+        "rank_one_recovered": 1,
+        "top_five_recovered": 1,
+        "any_returned_recovered": 1
+      },
+      {
+        "exhaustiveness": 8,
+        "evaluated": 3,
+        "rank_one_recovered": 3,
+        "top_five_recovered": 3,
+        "any_returned_recovered": 3
+      }
+    ],
+    "earlier_receipts": [
+      {
+        "path": "devguide/validation/data/panel_0.4.0/execution_rows_012_013_2026-12-01.json",
+        "sha256": "4def779cc771fa013d132ec50d58d03046ae4d96cbd40582f30026c612020e00",
+        "bytes": 21553
+      },
+      {
+        "path": "devguide/validation/data/panel_0.4.0/execution_row_014_2026-12-01.json",
+        "sha256": "8cd0766c05d74207f1cc9f4c651754c9b9d573aa318d19806a395e5a37af06af",
+        "bytes": 14930
+      },
+      {
+        "path": "devguide/validation/data/panel_0.4.0/execution_row_015_2026-12-01.json",
+        "sha256": "2264290d08d57c46dc686a94b993fc332edc6ba5681c10513205cbfbc72dda8a",
+        "bytes": 13521
+      }
+    ]
+  },
+  "preflight": {
+    "engine_attempts": 0,
+    "verified_prior_artifacts": 48,
+    "verified_identical_inputs_and_maps": 5
+  },
+  "qualification": {
+    "scope": "completed rigid arm of the registered 1STP/BTN case",
+    "molecular_plausibility": "unassessed in this increment",
+    "assignment_reports_retained_on_registered_inputs": true,
+    "durable_archive_custody": "local checkout; shared custody pending panel closeout"
+  },
+  "ledger": {
+    "eligible": 24,
+    "attempted": 18,
+    "completed": 18,
+    "evaluated": 18,
+    "returned_poses": 67,
+    "next_row_index": 18,
+    "next_row": {
+      "case": "1STP",
+      "arm": "cut",
+      "seed": 7,
+      "exhaustiveness": 1,
+      "status": "eligible_unattempted"
+    }
+  },
+  "turn": {
+    "approved_from": "2026-12-01T18:38:43-06:00",
+    "approved_until": "2026-12-01T19:03:43-06:00",
+    "released_at": "2026-12-01T18:43:40-06:00",
+    "coordination_issue": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1",
+    "owned_units_collected": true,
+    "local_directory": "/fast_data/home/diego/repos@MolI/bindingmt/.molsyssuite/bindingmt-panel-040.xVerSV/rows-016-017-turn-20261201T183843",
+    "retained_files": {
+      "execute.sh": {
+        "sha256": "55f5fe6d53256215f5c3e6c60054fb08a4f51cc3cc1f2cef7d9be5f951f29e60",
+        "bytes": 1940
+      },
+      "archive.sh": {
+        "sha256": "932c59147f918c606b5623487349d4181a0e51c20e7a6ecb4d1dee51b5854c8f",
+        "bytes": 987
+      },
+      "turn-announcement.md": {
+        "sha256": "cd6321fbffbc327782a0b8c3ff0347c63863beaf42ce27564d30e8d5f0df806f",
+        "bytes": 711
+      },
+      "turn-release.md": {
+        "sha256": "53a25c3338f40210c639f93e1ea3c757d42b188e51ecd786bd98d86bc8882d5b",
+        "bytes": 811
+      },
+      "turn.log": {
+        "sha256": "e6f14e127efa55d7440c34750c5cbdc11debcb29b7dd3c4be1b46b18f19a3f63",
+        "bytes": 9110
+      },
+      "unit-closeout.txt": {
+        "sha256": "0e1a717ceb7e850d0c5d6f95fd76292a365b9dc42c5da3a0c4cdd18f93be16d5",
+        "bytes": 520
+      },
+      "released-at.txt": {
+        "sha256": "70277873a175ef8bad0a2c7aaf75a826b114d4d533fe90ea79d1b5fbb8957858",
+        "bytes": 26
+      },
+      "prior-artifact-check.txt": {
+        "sha256": "480eb92635da1ee34fd35425189c9165faa3bcafe80950bfe0f116f2472838b1",
+        "bytes": 10547
+      }
+    }
+  },
+  "remote_ci": "skipped_local_increment"
+}

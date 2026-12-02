@@ -557,3 +557,45 @@ then row 17 at exhaustiveness 8 to complete the rigid arm. Ruff lint and
 format, the developer-guide indexes, the two reporting tests and local
 validation of 79 runtime paths and 709 installed-test files passed.
 Remote CI is skipped for this source checkpoint.
+
+## Completed 1STP rigid arm — 2026-12-01
+
+Rows 16 and 17 completed the registered rigid 1STP/BTN arm with seed
+2026. The receptor, ligand, reference, box and 16-heavy-atom map match
+the earlier rigid rows. Both searches used Vina 1.2.7 and the same
+positional RMSD criterion in the original receptor frame.
+[Execution receipt and rigid-arm summary](data/panel_0.4.0/execution_rows_016_017_2026-12-01.json).
+
+| Row | Exhaustiveness | Returned and evaluated | Rank-1 RMSD (Å) | Minimum RMSD (Å) | Recovered at ≤2 Å | Native search (s) |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| 16 | 1 | 8 | 8.394546388132 | 8.332759863184586 | No | 0.85 |
+| 17 | 8 | 1 | 0.15449635918040291 | 0.15449635918040291 | Yes, rank 1 | 6.83 |
+
+The nearest pose in row 16 was in fifth position. In the six rigid
+1STP rows, first-pose recovery was **1 of 3** seeds at exhaustiveness
+1 and **3 of 3** at exhaustiveness 8. Top-five and any-returned counts
+coincide with rank-1 counts. Seed 7 recovered at both efforts. Seeds
+42 and 2026 recovered at exhaustiveness 8.
+
+Both saved-input audits returned `consistent`. Independent reopens
+of the relocated H5BDMs reproduced the result and evaluation bytes
+and verified nine ligand-to-frame bindings. The merged carriers
+omitted the separate partial-charge and atom-type assignment reports.
+The original prepared inputs retain them. All 48 canonical results,
+evaluations and relocated archives from preceding rows matched their
+digests. Shared custody and molecular plausibility remain part of
+panel closeout.
+
+The approved window was 18:38:43–19:03:43 UTC−06:00. The two row
+workflows took 33.32 s and 40.63 s. Archive checks took 81.36 s and
+70.12 s in separate units. All four units used one logical CPU and
+one native worker and had been collected when the turn was released
+at 18:43:40 UTC−06:00.
+
+The ledger has **18 of 24** rows completed and evaluated, with 67
+returned poses. Resume with **row 18, 1STP/BTN with five declared
+torsions, seed 7, exhaustiveness 1**, then row 19 at exhaustiveness 8
+under a confirmed turn. Ruff lint and format, the developer-guide
+indexes, the two reporting tests and local validation of 79 runtime
+paths and 709 installed-test files passed. Remote CI is skipped for
+this source checkpoint.
