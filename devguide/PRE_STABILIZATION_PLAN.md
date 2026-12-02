@@ -31,8 +31,9 @@ has twelve evaluated rows. Both arms recovered in the first pose
 for one of three seeds at exhaustiveness 1 and all three at
 exhaustiveness 8. The [first 1STP rigid pair](validation/scientific_panel_checkpoint_2026-11-30.md#first-1stp-rigid-pair--2026-12-01)
 recovered the reference at both efforts. The [completed 1STP rigid arm](validation/scientific_panel_checkpoint_2026-11-30.md#completed-1stp-rigid-arm--2026-12-01)
-brings the ledger to eighteen of 24 rows. Resume at row 18 with the
-declared torsions, seed 7 and exhaustiveness 1 in the next confirmed
+establishes the rigid baseline. The [first 1STP declared-torsion pair](validation/scientific_panel_checkpoint_2026-11-30.md#first-1stp-declared-torsion-pair--2026-12-01)
+brings the ledger to twenty of 24 rows. Resume at row 20 with the
+declared torsions, seed 42 and exhaustiveness 1 in the next confirmed
 turn. The
 [binding request quickstart receipt](binding_site_owner_receiving.md#public-request-quickstart)
 records the source example under both Pint policies.

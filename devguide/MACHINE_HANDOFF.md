@@ -84,8 +84,9 @@ accounts for six rows. The [completed 1HSG case](validation/scientific_panel_che
 includes all six matched arm pairs and verified archives. The
 [first 1STP rigid pair](validation/scientific_panel_checkpoint_2026-11-30.md#first-1stp-rigid-pair--2026-12-01)
 recovered the reference at both efforts. The [completed 1STP rigid arm](validation/scientific_panel_checkpoint_2026-11-30.md#completed-1stp-rigid-arm--2026-12-01)
-brings the panel to eighteen evaluated rows. Resume at row 18, 1STP/BTN
-with five declared torsions, seed 7, exhaustiveness 1, in a confirmed
+establishes the rigid baseline. The [first 1STP declared-torsion pair](validation/scientific_panel_checkpoint_2026-11-30.md#first-1stp-declared-torsion-pair--2026-12-01)
+brings the panel to twenty evaluated rows. Resume at row 20, 1STP/BTN
+with five declared torsions, seed 42, exhaustiveness 1, in a confirmed
 Ixtlilton turn. The
 [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md)
 fixes the remaining row order. The registered runtime tree is retained at

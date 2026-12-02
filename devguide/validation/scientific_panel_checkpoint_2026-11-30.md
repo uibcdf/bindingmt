@@ -599,3 +599,44 @@ under a confirmed turn. Ruff lint and format, the developer-guide
 indexes, the two reporting tests and local validation of 79 runtime
 paths and 709 installed-test files passed. Remote CI is skipped for
 this source checkpoint.
+
+## First 1STP declared-torsion pair — 2026-12-01
+
+Rows 18 and 19 started the 1STP/BTN arm with five declared ligand
+torsions and seed 7. The dry control reproduced both registered PDBQT
+inputs and verified the 16-heavy-atom correspondence before the two
+Vina 1.2.7 searches. The receptor, reference, box and positional
+RMSD criterion are the same as in the rigid arm.
+[Execution receipt and comparison](data/panel_0.4.0/execution_rows_018_019_2026-12-01.json).
+
+| Row | Exhaustiveness | Returned and evaluated | Rank-1 RMSD (Å) | Recovered at ≤2 Å | Native search (s) |
+| --- | ---: | ---: | ---: | --- | ---: |
+| 18 | 1 | 2 | 1.0191238884453644 | Yes, rank 1 | 2.58 |
+| 19 | 8 | 6 | 1.0450311897259332 | Yes, rank 1 | 21.30 |
+
+The first pose was the only recovery in each row. The corresponding
+rigid first poses were 0.14706758650362067 Å and 0.22001306779371071 Å.
+Both arms recovered at both efforts for seed 7. The remaining seeds
+and molecular plausibility checks are pending.
+
+Independent reopens of the relocated H5BDMs reproduced both results
+and evaluations byte for byte and verified eight ligand-to-frame
+bindings. Both input audits were `consistent`. MolSysMT omitted the
+separate charge and atom-type assignment reports from the combined
+carriers. The original prepared inputs retain them. All 54 canonical
+results, evaluations and relocated archives from the preceding rows
+matched their digests. Shared custody remains part of panel closeout.
+
+The approved Ixtlilton window was 19:38:52–20:03:52 UTC−06:00.
+The search workflows took 34.08 s and 54.87 s, and the archive checks
+took 71.35 s and 86.49 s. The four owned units ran serially on one
+logical CPU and one native worker and had been collected at turn
+release, 19:44:39 UTC−06:00.
+
+The ledger has **20 of 24** rows completed and evaluated, with 75
+returned poses. Resume at **row 20, 1STP/BTN with declared torsions,
+seed 42, exhaustiveness 1**. Row 21 is its matched effort, followed by
+rows 22 and 23 with seed 2026. Ruff lint and format, the developer-guide
+indexes, the two reporting tests and local validation of 79 runtime
+paths and 709 installed-test files passed. Remote CI is skipped for this
+source checkpoint.

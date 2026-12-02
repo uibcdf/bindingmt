@@ -504,9 +504,10 @@ was 1 of 3 at exhaustiveness 1 and 3 of 3 at exhaustiveness 8. The
 [first 1STP rigid pair](validation/scientific_panel_checkpoint_2026-11-30.md#first-1stp-rigid-pair--2026-12-01)
 adds two verified rows with rank-1 recoveries at 0.147 Å and 0.220 Å.
 The [completed 1STP rigid arm](validation/scientific_panel_checkpoint_2026-11-30.md#completed-1stp-rigid-arm--2026-12-01)
-brings the ledger to eighteen rows. First-pose recovery was 1 of 3 at
-exhaustiveness 1 and 3 of 3 at exhaustiveness 8. Resume at row 18, 1STP/BTN
-with declared torsions, seed 7, exhaustiveness 1, under the
+had first-pose recovery of 1 of 3 at exhaustiveness 1 and 3 of 3 at
+exhaustiveness 8. The [first 1STP declared-torsion pair](validation/scientific_panel_checkpoint_2026-11-30.md#first-1stp-declared-torsion-pair--2026-12-01)
+recovered at both efforts and brings the ledger to twenty rows. Resume
+at row 20, 1STP/BTN with declared torsions, seed 42, exhaustiveness 1, under the
 [0.4.0 plan](validation/scientific_panel_plan_0.4.0.md).
 
 The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) gives [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) a four-receptor prepared
