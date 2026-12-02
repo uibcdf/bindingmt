@@ -1,0 +1,54 @@
+{
+  "case": "OpenMMTools T4 lysozyme L99A with p-xylene, one original unminimized bound frame",
+  "source": "https://raw.githubusercontent.com/choderalab/openmmtools/a42cbdc862a0a4fe996a579dd1b04611ce9916a4/openmmtools/data/T4-lysozyme-L99A-implicit/",
+  "files_sha256": {
+    "complex-testenergy.sander.out": "f3f5d06787c06457ecd8e5ed36450a6013c9d00356bd0781d62596bd86d5602f",
+    "complex.crd": "91dc19bad16bc1554436694a91ea5b183ea9a8ae0de012499d64d889a5f49819",
+    "complex.prmtop": "b63a05ad70c60fb94895532f28c7fd9579463230a1af3859b0c65e9e8085e758",
+    "ligand-testenergy.sander.out": "447d59cf42a5dc3379fcf4626f5e673ee7abcaff4f7cbaa1662a4032c7c179a2",
+    "ligand.crd": "d110084d4f3abffd47f62f8e48e2834cb3222f88df2d753ccd54ce1b9467ae82",
+    "ligand.frcmod": "f8968e757c992669c14080d2b99ec1d153ad17d7cb2567fea0dff14e40266f46",
+    "ligand.mol2": "33799593bc072425df2aa4c32fd81796823482a0728a716aa05287198ec512c2",
+    "ligand.pdb": "e714a095fe4ffb7670bf1edf6fe7531eaa8aa0aef751f6f41d2b3ebf0343c3c6",
+    "ligand.prmtop": "a8319e1fb33183b74e217da5e747492fe23d4b2c6e037c78b115d97cb9d43ba0",
+    "receptor-testenergy.sander.out": "dc993d9e8d5029a379cc0bbcbfc5d260fecf99a0d403b3a1cd97649ef1419559",
+    "receptor.crd": "420f6fc765d9db2694d4393c80024dfe23c1befcb3b34e03e172dbd78dc9d5ab",
+    "receptor.pdb": "83824044bbe2aa30684069c8b293f85961dc4bd50d0515b33a735f2f0dce6c5d",
+    "receptor.prmtop": "8d181d32a58a2110e050abd537921e4045f2cde2af3c65bf0c760d7464582581",
+    "setup.leap.in": "b9411c1a5b3774cc558cf0c03911e4a6d14b2d92f686b3ac71cd201da7d0cda4",
+    "setup.leap.out": "381ec1f994a7f2796e1f0bcc97adf45e9405c852f2311401fdb081978daa57e3",
+    "testenergy.sander.in": "72408a14c7acec41ce04c8567b54dc3cd6cd1f12b08009f81bc23529a8300c99"
+  },
+  "coordinates": "complex.crd, receptor.crd and ligand.crd as written by the same LEaP combine. Verify identical mapped positions before evaluating.",
+  "roles_in_complex_order": {
+    "receptor": [
+      0,
+      2603
+    ],
+    "ligand": [
+      2603,
+      2621
+    ]
+  },
+  "interval_convention": "zero-based half-open",
+  "profile": {
+    "prmtop_radii": "mbondi2",
+    "gb": "OBC2",
+    "surface": "ACE",
+    "surface_coefficient_kJ_mol_nm2": 2.25936,
+    "solute_dielectric": 1.0,
+    "solvent_dielectric": 78.5,
+    "salt_molar": 0,
+    "cutoff": "none",
+    "constraints": "none",
+    "periodic": false
+  },
+  "absolute_tolerances_kJ_per_mol": {
+    "openmm_reference_replay_role": 1e-05,
+    "openmm_reference_replay_difference": 1e-05,
+    "cross_pair_sum_delta_mm": 1e-06,
+    "sander_mm_and_polar_each_role": 2.0,
+    "sander_mm_and_polar_each_difference": 0.03
+  },
+  "cross_engine_scope": "Compare unconstrained MM and polar OBC2. Obtain OpenMM polar in a separate ACE=0 calculation. AMBER igb=5, gbsa=0, cut=rgbmax=999 Angstrom. Record ACE from OpenMM only."
+}
