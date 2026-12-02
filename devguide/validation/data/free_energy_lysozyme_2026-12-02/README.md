@@ -19,6 +19,8 @@ AMBER 24 `sander` evaluated the same three coordinate files with `igb=5`, `gbsa=
 
 For a positive control on **this exact complex and frame**, partners that inherit all intrapartner terms must recover the cross-pair ΔMM. The unminimized frame has a large repulsive 12–6 contribution. It is suitable for a numerical check. BindingMT still needs the verified triplet, fixed-state H5MSM and maps from MolSysMT to run the public molecular endpoint. The crystal 187L establishes the same ligand identity. The preparation's assignment to particular 187L coordinates remains unverified. [187L deposition](https://www.rcsb.org/structure/187L).
 
+The subsequent [matched p-xylene control](../free_energy_lysozyme_positive_2026-12-02/README.md) uses this exact frame. It supplies the positive topologies, state and maps, compares the independent pair sum, and reproduces the saved BindingMT result on a second installation. The original negative outcome above is part of the paired test.
+
 ## Affinity series anchored at 181L
 
 The experimental values are standard binding free energies measured at **302 K**. Each row is one ligand measurement. Multiple structures for the same ligand share that observation. MolSysMT read nine deposited mmCIF files, including the trypsin control below. The receipt records the uncompressed file SHA-256, the selected atom names, and a digest over ordered observed protein residue IDs and names, including insertion codes. [Original calorimetry](https://doi.org/10.1021/bi00027a006) · [Published experimental column and temperature, Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC2104542/) · [Assay records and author-curated structure correspondence](assays.json) · [Crystal receipt](crystals.json).

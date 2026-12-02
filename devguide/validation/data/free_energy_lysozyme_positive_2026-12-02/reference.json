@@ -1,0 +1,133 @@
+{
+  "case": "T4 lysozyme and p-xylene, original OpenMMTools bound frame, inherited-partner reference",
+  "structure_index": 0,
+  "unit": "kJ/mol",
+  "topology_sha256": {
+    "complex": "b63a05ad70c60fb94895532f28c7fd9579463230a1af3859b0c65e9e8085e758",
+    "receptor": "b95828c77f59a0f6fdf838dedf1361430a0eb1abda4f2d57c840df4a333123c6",
+    "ligand": "860dda1ca23731263856293521cf848899df6c3ba2f543127551c572ef3273a6"
+  },
+  "coordinates_sha256": {
+    "complex": "91dc19bad16bc1554436694a91ea5b183ea9a8ae0de012499d64d889a5f49819",
+    "receptor": "420f6fc765d9db2694d4393c80024dfe23c1befcb3b34e03e172dbd78dc9d5ab",
+    "ligand": "d110084d4f3abffd47f62f8e48e2834cb3222f88df2d753ccd54ce1b9467ae82"
+  },
+  "openmm": "8.6.1.dev-b399af4",
+  "platform": "Reference",
+  "parmed": "4.3.1",
+  "prescription_sha256": "fda615b7864a00d2fafab71ea75ce6d605c49eae5b1154f933a836c54c4a83b5",
+  "sander_input_sha256": "59fe7a2ecf92a90c8b06722e7d99f96c5b1d517879dcc8537bc5ee77c77f4801",
+  "roles": {
+    "complex": {
+      "mm": -15648.951533062143,
+      "gbsa": -9945.022918040166,
+      "total": -25593.97445110231,
+      "polar_gb": -10216.277517941191,
+      "ace": 271.25459990102536
+    },
+    "receptor": {
+      "mm": -15853.488982849924,
+      "gbsa": -9946.439494783252,
+      "total": -25799.928477633177,
+      "polar_gb": -10220.786448492334,
+      "ace": 274.3469537090823
+    },
+    "ligand": {
+      "mm": 4.459585448407715,
+      "gbsa": 0.3170420978206314,
+      "total": 4.7766275462283465,
+      "polar_gb": -14.027802284051612,
+      "ace": 14.344844381872242
+    }
+  },
+  "forces": {
+    "complex": [
+      "HarmonicBondForce",
+      "HarmonicAngleForce",
+      "PeriodicTorsionForce",
+      "NonbondedForce",
+      "GBSAOBCForce"
+    ],
+    "receptor": [
+      "HarmonicBondForce",
+      "HarmonicAngleForce",
+      "PeriodicTorsionForce",
+      "NonbondedForce",
+      "GBSAOBCForce"
+    ],
+    "ligand": [
+      "HarmonicBondForce",
+      "HarmonicAngleForce",
+      "PeriodicTorsionForce",
+      "CustomNonbondedForce",
+      "NonbondedForce",
+      "GBSAOBCForce"
+    ]
+  },
+  "difference": {
+    "mm": 200.0778643393724,
+    "gbsa": 1.0995346452652663,
+    "total": 201.1773989846395,
+    "polar_gb": 18.53673283519445,
+    "ace": -17.437198189929184
+  },
+  "independent_cross_pairs": {
+    "coulomb": -6.748263812781191,
+    "lennard_jones": 206.82612811110673,
+    "mm": 200.07786429832552
+  },
+  "mm_minus_pair_sum": 4.104688855477434e-08,
+  "sander_printed_kcal_per_mol": {
+    "complex": {
+      "BOND": 503.9962,
+      "ANGLE": 774.3296,
+      "DIHED": 1010.0504,
+      "VDWAALS": -1226.3873,
+      "EEL": -10603.3601,
+      "EGB": -2441.6645,
+      "1-4 VDW": 586.0961,
+      "1-4 EEL": 5215.2722,
+      "RESTRAINT": 0.0
+    },
+    "receptor": {
+      "BOND": 502.4959,
+      "ANGLE": 774.168,
+      "DIHED": 1010.0503,
+      "VDWAALS": -1275.3928,
+      "EEL": -10605.1853,
+      "EGB": -2442.7421,
+      "1-4 VDW": 581.5276,
+      "1-4 EEL": 5223.4476,
+      "RESTRAINT": 0.0
+    },
+    "ligand": {
+      "BOND": 1.5003,
+      "ANGLE": 0.1617,
+      "DIHED": 0.0,
+      "VDWAALS": -0.4271,
+      "EEL": 3.438,
+      "EGB": -3.3526,
+      "1-4 VDW": 4.5686,
+      "1-4 EEL": -8.1755,
+      "RESTRAINT": 0.0
+    }
+  },
+  "sander_kJ_per_mol": {
+    "complex": {
+      "mm": -15648.1721336,
+      "polar_gb": -10215.924268
+    },
+    "receptor": {
+      "mm": -15852.710320799995,
+      "polar_gb": -10220.4329464
+    },
+    "ligand": {
+      "mm": 4.460144000000003,
+      "polar_gb": -14.0272784
+    }
+  },
+  "sander_difference_kJ_per_mol": {
+    "mm": 200.07804319999616,
+    "polar_gb": 18.535956799999553
+  }
+}

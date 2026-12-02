@@ -1,0 +1,247 @@
+{
+  "case": "OpenMMTools T4 lysozyme L99A and p-xylene, original bound coordinates, AMBER partners stripped from the complex",
+  "preregistered_commit": "176de0bc02c191d8ee67eef5cf99d5f74b0a015e",
+  "preregistered_sha256": "fda615b7864a00d2fafab71ea75ce6d605c49eae5b1154f933a836c54c4a83b5",
+  "openmmtools_commit": "a42cbdc862a0a4fe996a579dd1b04611ce9916a4",
+  "platform": "Linux x86_64, Python 3.14.10, OpenMM Reference",
+  "molsysmt_molecular_reader": {
+    "molsysmt_commit": "b8208fe8dafcef58795870b156d80de8072ebd1b",
+    "matching_tracked_python_files": 3140,
+    "distribution_stamp": "0.23.0+1045.gbe9aadc06",
+    "native_module_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4"
+  },
+  "parameterization": {
+    "program": "ante-MMPBSA.py",
+    "ambertools_conda_build": "24.8 cuda_None_nompi_py312hbe1986e_101",
+    "parmed": "4.3.0",
+    "ante_script_sha256": "a46c112df5319ec386bddcdb4c9df50dbbb8d82f1a94627d3f22a940925f0492",
+    "parmed_entrypoint_sha256": "fa464be86188f5c60c0296290e47709cc2785ac2759183c95ac33e815bc09b56",
+    "sander_sha256": "47eb82263e302b84583bdcb3338fb348d5a7b763fe7fe1006c9c0020dab9f6de"
+  },
+  "reference": {
+    "input_sha256": {
+      "carrier": "8d80820a7fa014362d0ba6b4ed759e28f750e004e0450ed854cb80c4463ce207",
+      "complex": "b63a05ad70c60fb94895532f28c7fd9579463230a1af3859b0c65e9e8085e758",
+      "receptor": "b95828c77f59a0f6fdf838dedf1361430a0eb1abda4f2d57c840df4a333123c6",
+      "ligand": "860dda1ca23731263856293521cf848899df6c3ba2f543127551c572ef3273a6"
+    },
+    "coordinates_sha256": {
+      "complex": "91dc19bad16bc1554436694a91ea5b183ea9a8ae0de012499d64d889a5f49819",
+      "receptor": "420f6fc765d9db2694d4393c80024dfe23c1befcb3b34e03e172dbd78dc9d5ab",
+      "ligand": "d110084d4f3abffd47f62f8e48e2834cb3222f88df2d753ccd54ce1b9467ae82"
+    },
+    "role_topology_payload_sha256_after_amber_version_line": {
+      "receptor": "90258d81b918bf4f3f48529166e08df6ea9d4182d3cecf135d4cdec6375e9c4e",
+      "ligand": "d0ba238beb4312181694e856dfbf764a3c87fac5c75cc0dc50f1d03e26b3eec5"
+    },
+    "native_sander_mdout_sha256": {
+      "complex": "ea8ee7a59cba59a3b76b23a9de95cff410d3af1fb4336e322a52a96df0153b4b",
+      "receptor": "bd93ca979384f139ee77a25a199e5f8389b3f98e79db84b0f8cb817433e4e191",
+      "ligand": "e352895075df39e6d7b80dd9c5adb32a974c4f46c43747d3e8140871a33f8c2d"
+    },
+    "energy_JSON_and_independent_replay_sha256": "c19845b9ad2c2c514f3f0a118dd80f98c76a0752bd87f8871b618a1862295938",
+    "ligand_custom_nonbonded_force": {
+      "expression": "(a/r6)^2-b/r6; r6=r^6;a=acoef(type1, type2);b=bcoef(type1, type2);",
+      "parameters": [
+        "type"
+      ],
+      "tabulated_functions": [
+        "acoef",
+        "bcoef"
+      ],
+      "particles": 18,
+      "exclusions": 81
+    }
+  },
+  "bindingmt_producer": {
+    "source_commit": "f0ce7e8a4d7111a37d455f99c29e159f80cc804b",
+    "version": "0.4.0+3.gf0ce7e8a",
+    "wheel": "bindingmt-0.4.0+3.gf0ce7e8a-py3-none-any.whl",
+    "wheel_sha256": "33312b6a47a114f3aa969a1aac94a42680bf4d89e6cdb84886616eebf3b23f67",
+    "origin": "reported_components",
+    "endpoint_record_id": "38aa8dfb-d01f-4c12-983d-f2ed1b0ea03d",
+    "endpoint_file_sha256": "ed47b1107da46415ebf5ef2ead9bea32610f1b94486b72864fe9b798471bd9e5",
+    "embedded_preparation_sha256": "7fd93cb1574a237716fcb0e61f64d1a56f969bf2116dcf1d8358e3472467e80c",
+    "input_preparation_file_sha256": "03bf5aa3b73467c5b8a50078913ebc91cab06e99dd3899364135e0967e1b9adc"
+  },
+  "readback": {
+    "original_record_opened_with_OpenMM_imports_blocked": true,
+    "relocated_inputs_reverified": [
+      "carrier.h5msm",
+      "complex.prmtop",
+      "receptor.prmtop",
+      "ligand.prmtop"
+    ],
+    "mapped_complex_receptor_ligand_atom_counts": [
+      2621,
+      2603,
+      18
+    ],
+    "second_installation": "BindingMT source checkout on the same Linux host",
+    "replayed_record_id": "38355443-bdd3-4461-b607-194d64976b74",
+    "identical_reported_fields": [
+      "frames",
+      "summary",
+      "preparation",
+      "preparation_sha256",
+      "structure_indices",
+      "endpoint",
+      "evaluator",
+      "origin",
+      "population"
+    ]
+  },
+  "offline_archive": {
+    "name": "positive.zip",
+    "bytes": 618828,
+    "members": 27,
+    "sha256": "4eb20c74b158587f86264d52338f933a5b80e9bd320f67abd69c1eb9c21eb462",
+    "forgejo_url": "https://git.uibcdf.org/attachments/82c8a662-8656-4f7e-a910-b27bfd8b5632",
+    "downloaded_sha256": "4eb20c74b158587f86264d52338f933a5b80e9bd320f67abd69c1eb9c21eb462",
+    "provider_handoff": "https://git.uibcdf.org/MolI/molsysmt/issues/711#issuecomment-13110"
+  },
+  "paired_controls": {
+    "original_receptor_alone": "rejected for changed intrapartner torsions",
+    "original_ligand_alone": "rejected for changed intrapartner torsions",
+    "changed_coordinates": "rejected before a BindingMT result was written",
+    "regenerated_partner_parameters": "identical after the AMBER version/date line"
+  },
+  "qualification_cells": {
+    "pxylene-amber-reference-01": {
+      "exit_code": 0,
+      "seconds": 2.005,
+      "minimum_kib": 50258584,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 120932
+    },
+    "pxylene-sander-positive-01": {
+      "exit_code": 0,
+      "seconds": 2.255,
+      "minimum_kib": 49553824,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 25964
+    },
+    "pxylene-obc-positive-02": {
+      "exit_code": 0,
+      "seconds": 8.021,
+      "minimum_kib": 48430516,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 250184
+    },
+    "pxylene-positive-h5msm-02": {
+      "exit_code": 0,
+      "seconds": 3.257,
+      "minimum_kib": 50437532,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 268568
+    },
+    "pxylene-real-endpoint-wheel-02": {
+      "exit_code": 0,
+      "seconds": 2.005,
+      "minimum_kib": 51528396,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 160568
+    },
+    "pxylene-offline-engines-01": {
+      "exit_code": 0,
+      "seconds": 9.266,
+      "minimum_kib": 50180116,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 250176
+    },
+    "pxylene-offline-bindingmt-01": {
+      "exit_code": 0,
+      "seconds": 3.507,
+      "minimum_kib": 51760816,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 161696
+    },
+    "pxylene-regeneration-and-paired-controls-01": {
+      "exit_code": 0,
+      "seconds": 4.008,
+      "minimum_kib": 51552060,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 241540
+    },
+    "pxylene-source-regressions-01": {
+      "exit_code": 0,
+      "seconds": 5.26,
+      "minimum_kib": 50344924,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 250928,
+      "tests": [
+        "tests/test_mm_gbsa.py",
+        "tests/test_reporting_protocol.py"
+      ],
+      "tests_passed": 33
+    },
+    "pxylene-ligand-force-01": {
+      "exit_code": 0,
+      "seconds": 0.505,
+      "minimum_kib": 48421944,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 110612
+    },
+    "pxylene-final-bundle-replay-01": {
+      "exit_code": 0,
+      "seconds": 13.532,
+      "minimum_kib": 48055136,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "maximum_rss_KiB": 250112
+    }
+  },
+  "preliminary_attempts": {
+    "pxylene-obc-positive-01": "The standalone script initially lacked an explicit Pint parser before using the OpenMM quantities. The complete reference ran again in an explicit nm/ps Pint context.",
+    "pxylene-positive-h5msm-01": "The identity selection was a Python list. After normalizing the saved selection to an integer array, a fresh staging directory produced the complete carrier and manifest."
+  },
+  "limits": [
+    "One unminimized bound structure, fixed explicit-hydrogen force-field state",
+    "Independent AMBER coverage of MM and polar GB only",
+    "ACE evaluated by OpenMM",
+    "BindingMT received reported components",
+    "Provider AMBER energy query and parameter certification pending",
+    "No experimental affinity or ensemble uncertainty measured"
+  ],
+  "earlier_provider_attachment": {
+    "sha256": "9a7b6257f97e1f9da449ed2012dbe8ec669264fe64ef9f58c6319504acf42db4",
+    "url": "https://git.uibcdf.org/attachments/e2f79316-7ad7-4c52-b72a-155516a7845d",
+    "differences_in_v1": [
+      "LICENSE-bindingmt.txt added",
+      "README.txt and SHA256SUMS updated"
+    ],
+    "identical_molecular_inputs_recipes_and_results": true
+  }
+}

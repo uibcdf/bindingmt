@@ -496,8 +496,11 @@ MolSysMT supplies the molecular operations.
 The [p-xylene reference and 181L affinity series](validation/data/free_energy_lysozyme_2026-12-02/README.md)
 register the raw AMBER/OpenMM comparison, a real parameter-inheritance
 failure and five sequence-matched ligand structures for later prediction.
-Receive the verified positive model triplet and H5MSM from MolSysMT for
-the first molecular endpoint. [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).
+BindingMT has saved and independently reopened the [matched p-xylene
+endpoint](validation/data/free_energy_lysozyme_positive_2026-12-02/README.md).
+Receive MolSysMT's AMBER import and inheritance check on the two archived
+controls, then reproduce the one-frame endpoint through the live operation.
+[MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).
 
 Panel admission is tracked in [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8).
 The original [receptor and ligand reference receiving](validation/panel_references_editable_2026-11-08.md)

@@ -11,8 +11,10 @@ with its own acceptance evidence.
 The [design study](binding_free_energy_design.md) records the scientific
 distinctions and the executed OpenMM 8.6.1 probes. These measured
 three-system arithmetic on two synthetic particles and loaded a dry
-62-atom AMBER solute. The next milestone is one complete real binding
-calculation. Its output is the single-trajectory endpoint estimate
+62-atom AMBER solute. BindingMT has since received and saved the single-frame
+lysozyme–p-xylene endpoint from independently calculated components. The
+next milestone evaluates this frame through the public MolSysMT AMBER
+operation. Its output is the single-trajectory endpoint estimate
 `ΔE_MM + ΔG_GBSA` for the supplied bound snapshots. Record solute
 entropy and the standard-state correction as omitted in this profile.
 [Probe receipt](validation/data/free_energy_openmm_2026-12-01/receipt.json).
@@ -25,6 +27,10 @@ The [molecular reference](validation/data/free_energy_lysozyme_2026-12-02/README
 now reproduces the three raw p-xylene energies in OpenMM and cross-checks
 MM and polar GB with AMBER. Four reordered improper torsions disqualify
 the published partners from the inherited single-trajectory estimate.
+AmberTools supplied a matched pair from the same complex. BindingMT recorded
+ΔMM +200.077864 and ΔGBSA +1.099535 kJ/mol for structure 0. The
+[matched reference and portable example](validation/data/free_energy_lysozyme_positive_2026-12-02/README.md)
+give MolSysMT positive and negative inputs for its AMBER operation.
 [BindingMT ownership record](https://git.uibcdf.org/MolI/bindingmt/issues/67) ·
 [MolSysMT AMBER proposal](https://git.uibcdf.org/MolI/molsysmt/issues/711).
 
@@ -53,7 +59,7 @@ within 3 × 10⁻⁸ kJ/mol or the same relative tolerance. These thresholds
 check internal arithmetic. The detached reader verifies the original digest
 and preserves the persisted numbers. It allows roundoff of 10⁻¹⁴ kJ/mol
 or 10⁻¹⁵ relative when recomputing differences and statistics. The real-case
-comparison will set its own tolerances against an independent physical reference.
+comparison uses the [preregistered absolute tolerances](validation/data/free_energy_lysozyme_positive_2026-12-02/prescription.json).
 [Example manifest](validation/data/free_energy_reported_2026-12-02/inputs/preparation.json).
 
 ## 1. Register the first molecular example
@@ -85,14 +91,14 @@ the selected frame back to its prepared or docked source.
 [3PTB preparation](validation/installed_3ptb_preparation.md) ·
 [Executed AMBER import probe](validation/data/free_energy_openmm_2026-12-01/README.md#amber-input-check).
 
-The first numerical receiving target is the published OpenMMTools T4 lysozyme
-L99A–p-xylene complex. Its original `mbondi2` triplet provides a negative
-inheritance control. Verify that MolSysMT identifies the altered atom order
-in two receptor and two ligand impropers. For a positive triplet with the
-same complex coordinates and parameters, ΔMM must recover the independent
-cross-partner sum of +200.077864 kJ/mol within the registered tolerance.
-Receive MolSysMT's verified partners, maps and fixed-state H5MSM before
-the BindingMT calculation. 3PTB remains the charged-site alternative.
+The first numerical case uses the published OpenMMTools T4 lysozyme
+L99A–p-xylene complex. Its original `mbondi2` partners have altered atom
+order in two receptor and two ligand impropers. For the matched partners,
+ΔMM recovers the independent cross-partner sum within 4.11 × 10⁻⁸ kJ/mol.
+The ZIP contains both controls, state 0 in H5MSM 1.0, the role maps and
+the saved result. Use it to receive the provider's parameter-inheritance
+report and live AMBER energy query. 3PTB remains the charged-site alternative.
+[Matched one-frame calculation and package](validation/data/free_energy_lysozyme_positive_2026-12-02/README.md) ·
 [Preregistered inputs, six component energies and provider follow-up](validation/data/free_energy_lysozyme_2026-12-02/README.md#p-xylene-tests-parameter-inheritance).
 
 ## 2. Implement the first operation
@@ -224,12 +230,12 @@ and ParmEd use in the independent reference scripts stays in validation.
 
 ## 3. Qualify the first delivery
 
-The BindingMT manifest, role checks, endpoint arithmetic and detached result
-are exercised by the synthetic control, including live MolSysMT energy
-queries. Receive the AMBER operation and a real triplet with independent
-component references. Once the provider reports
-the mapped parameters and actual model settings, run the public function
-on one registered molecular structure and reproduce it on a second installation.
+The synthetic control exercises live MolSysMT energy queries. The real
+p-xylene frame exercises the manifest, role checks, endpoint arithmetic
+and detached result on two installations using reported components. Once
+MolSysMT reports the mapped AMBER parameters and model settings, run
+`estimate_mm_gbsa` on the archived molecular inputs, compare each term
+with the frozen reference and replay the live operation on a second installation.
 
 | Increment | Pass evidence |
 | --- | --- |

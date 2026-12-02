@@ -27,12 +27,15 @@ covers live MolSysMT queries and readback on an independently installed wheel.
 Resume on `dev/mmgbsa-endpoint` with the [archived endpoint](validation/data/free_energy_reported_2026-12-02/endpoint.json).
 The [real molecular reference](validation/data/free_energy_lysozyme_2026-12-02/README.md)
 reproduces OpenMM and AMBER on the original OpenMMTools p-xylene frame.
-Four changed improper torsions make the supplied partners a negative
-control. Receive MolSysMT's positive partners, fixed-state H5MSM and
-atom maps, then compare ΔMM against +200.077864 kJ/mol on this frame.
-The same record identifies five sequence-matched crystals starting at 181L
-for later affinity comparisons. Local raw receipts are in
-`.molsyssuite/bindingmt-release-040.zhFwb4/free-energy-study/lysozyme-reference/`.
+Four changed improper torsions make the original partners a negative
+control. The [matched p-xylene package](validation/data/free_energy_lysozyme_positive_2026-12-02/README.md)
+adds the inherited AMBER partners, fixed-state H5MSM, role maps and the
+wheel-produced result. The source installation reopened the record and
+reproduced ΔMM +200.077864 and ΔGBSA +1.099535 kJ/mol. Receive MolSysMT's
+public AMBER import against the attached positive and negative files, then
+evaluate structure 0 through `estimate_mm_gbsa`. Five crystals starting
+at 181L are registered for the subsequent comparison. Local execution
+receipts are in `.molsyssuite/bindingmt-release-040.zhFwb4/`.
 [AMBER model request](https://git.uibcdf.org/MolI/molsysmt/issues/711) ·
 [Selection defect](https://git.uibcdf.org/MolI/molsysmt/issues/710) ·
 [Provider controls](validation/data/free_energy_openmm_2026-12-01/README.md#molsysmt-provider-operations-on-2026-12-02).

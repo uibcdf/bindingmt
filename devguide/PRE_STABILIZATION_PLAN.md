@@ -14,9 +14,12 @@ exercises the implemented role manifest, arithmetic and detached result
 through the public API. The [molecular receiving record](validation/data/free_energy_lysozyme_2026-12-02/README.md)
 cross-checks p-xylene MM and polar GB in two engines. Four changed
 impropers cause the published partners to fail parameter inheritance.
-Receive the positive fixed-state triplet from MolSysMT and check its
-mechanical difference against the registered cross-pair sum. The record
-also identifies the five-ligand experimental series anchored at 181L.
+The [matched positive control](validation/data/free_energy_lysozyme_positive_2026-12-02/README.md)
+reproduces the cross-pair sum within 4.11 × 10⁻⁸ kJ/mol and supplies
+the first saved molecular endpoint from reported components. Verify
+MolSysMT's public AMBER model import against the two controls and replay
+structure 0 through BindingMT. The five-ligand experimental series
+anchored at 181L follows the live calculation.
 [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).
 
 The [0.2.0 source milestone](releases/0.2.0_candidate.md) marks the agreed
