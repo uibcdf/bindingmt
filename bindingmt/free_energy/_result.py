@@ -1,6 +1,7 @@
 """Single-trajectory MM/GBSA arithmetic on attributed component energies."""
 
 import json
+from collections.abc import Mapping
 from dataclasses import dataclass
 from math import fsum, isclose, isfinite
 from statistics import mean, stdev
@@ -9,6 +10,7 @@ from uuid import uuid4
 
 from argdigest import arg_digest
 
+from bindingmt._private.h5bdm_io import _digest as is_sha256
 from bindingmt._private.interface_records import _digest, _InterfaceRecordIO, _require
 from bindingmt._private.serialization import json_copy
 from bindingmt._private.site_records import keys, text
@@ -20,13 +22,14 @@ from ._preparation import (
     ROLES,
     evidence_reference,
     require_opt_in,
-    role_axes,
+    role_maps,
     structure_axis,
     validate_mm_gbsa_preparation,
 )
 
 _UNIT = 'kJ/mol'
 _TERMS = ('mm', 'gbsa', 'total')
+_REFERENCE_PLATFORM = 'Reference'
 _ENDPOINT = {
     'method': 'single_trajectory_mm_gbsa',
     'difference': 'complex - receptor - ligand',
@@ -43,6 +46,81 @@ _ENDPOINT = {
     'solute_entropy': 'omitted',
     'standard_state_correction': 'omitted',
 }
+
+_AMBER_SETTINGS = {
+    'implicit_solvent': _ENDPOINT['gb_model'],
+    'surface_model': _ENDPOINT['surface_model'],
+    'nonbonded_method': _ENDPOINT['nonbonded_method'],
+    'n_constraints': 0,
+    'rigid_water': _ENDPOINT['rigid_water'],
+    'remove_center_of_mass_motion': _ENDPOINT['remove_center_of_mass_motion'],
+    'solute_dielectric': _ENDPOINT['solute_dielectric'],
+    'solvent_dielectric': _ENDPOINT['solvent_dielectric'],
+    'inverse_screening_length_per_nm': _ENDPOINT['inverse_screening_length']['value'],
+}
+
+
+def check_amber_evidence(evidence, manifest, structures, axes):
+    """Verify the provider reports belong to this admitted result."""
+    field = 'amber_evidence'
+    keys(evidence, {'models', 'parameter_inheritance'}, field)
+    models = evidence['models']
+    inherited = evidence['parameter_inheritance']
+    keys(models, ROLES, field)
+    keys(inherited, {'receptor', 'ligand'}, field)
+    topology_hashes = manifest['input_sha256']
+    state = manifest['chemical_state_index']
+    carrier = None
+    for role, model in models.items():
+        _require(isinstance(model, Mapping), field, 'Supply the MolSysMT model report.')
+        effective = model.get('effective')
+        surface = (
+            effective.get('surface_area_energy_kj_per_mol_nm2')
+            if isinstance(effective, Mapping)
+            else None
+        )
+        _require(
+            model.get('schema') == 'molsysmt.amber_obc2_ace_model@1'
+            and model.get('topology_sha256') == topology_hashes[role]
+            and model.get('structure_indices') == structures
+            and model.get('chemical_state_index') == state
+            and is_sha256(model.get('carrier_sha256'))
+            and is_sha256(model.get('system_sha256'))
+            and is_sha256(model.get('atom_map_sha256'))
+            and isinstance(effective, Mapping)
+            and effective.get('n_particles') == len(axes[role])
+            and all(
+                effective.get(key) == value for key, value in _AMBER_SETTINGS.items()
+            )
+            and type(surface) in (float, int)
+            and isclose(
+                surface, _ENDPOINT['surface_energy']['value'], rel_tol=0, abs_tol=1e-10
+            ),
+            field,
+            f'Keep the effective OBC2/ACE settings and mapped source for {role}.',
+        )
+        if carrier is None:
+            carrier = model['carrier_sha256']
+        _require(
+            model['carrier_sha256'] == carrier,
+            field,
+            'Use one mapped carrier inventory.',
+        )
+    for role, report in inherited.items():
+        _require(
+            isinstance(report, Mapping)
+            and report.get('schema') == 'molsysmt.amber_parameter_inheritance@1'
+            and report.get('inherited') is True
+            and report.get('differences') == []
+            and report.get('reference_topology_sha256') == topology_hashes['complex']
+            and report.get('partner_topology_sha256') == topology_hashes[role]
+            and report.get('carrier_sha256') == carrier
+            and report.get('chemical_state_index') == state
+            and isinstance(report.get('checked'), Mapping)
+            and report['checked'].get('n_particles') == len(axes[role]),
+            field,
+            f'Retain the successful mapped parameter comparison for {role}.',
+        )
 
 
 def _system_terms(block, field):
@@ -148,6 +226,7 @@ def _record(
     *,
     producer_version,
     saved,
+    amber_evidence=None,
 ):
     _require(
         text(record_id) and text(population),
@@ -160,11 +239,15 @@ def _record(
         'Retain the version of BindingMT that combined the energies.',
     )
     manifest = json_copy(preparation, 'preparation')
-    role_axes(manifest)
+    maps = role_maps(manifest)
     structures = structure_axis(structure_indices)
     evaluator = json_copy(evaluator, 'evaluator')
-    keys(evaluator, {'name', 'version', 'platform', 'energy_ref'}, 'evaluator')
-    evidence_reference(evaluator['energy_ref'], 'energy_ref')
+    evaluator_fields = {'name', 'version', 'platform'}
+    if saved or amber_evidence is None:
+        evaluator_fields.add('energy_ref')
+    keys(evaluator, evaluator_fields, 'evaluator')
+    if 'energy_ref' in evaluator:
+        evidence_reference(evaluator['energy_ref'], 'energy_ref')
     _require(
         all(text(evaluator[key]) for key in ('name', 'version', 'platform')),
         'evaluator',
@@ -197,12 +280,43 @@ def _record(
             arg_name='frames', reason='The endpoint must have finite energy statistics.'
         ) from exc
 
+    if amber_evidence is not None:
+        amber_evidence = json_copy(amber_evidence, 'amber_evidence')
+        _require(
+            manifest['model_format'] == 'amber_prmtop'
+            and evaluator['platform'] == _REFERENCE_PLATFORM,
+            'amber_evidence',
+            'The evaluated AMBER profile uses the Reference platform.',
+        )
+        check_amber_evidence(
+            amber_evidence,
+            manifest,
+            structures,
+            {
+                role: report['output_to_source_atom_indices']
+                for role, report in maps.items()
+            },
+        )
+        submitted = [
+            {
+                key: row[key]
+                for key in ('structure_index', 'chemical_state_index', 'systems')
+            }
+            for row in rows
+        ]
+        evaluator['energy_ref'] = {
+            'id': 'embedded_system_energies',
+            'sha256': _digest({'frames': submitted}),
+        }
+
     record = {
         'format': 'bindingmt.mm_gbsa_result',
-        'format_version': '0.1',
+        'format_version': '0.1' if amber_evidence is None else '0.2',
         'experimental': True,
         'record_id': record_id,
-        'origin': 'reported_components',
+        'origin': 'reported_components'
+        if amber_evidence is None
+        else 'evaluated_amber',
         'producer': {'name': 'BindingMT', 'version': producer_version},
         'endpoint': _ENDPOINT,
         'preparation': manifest,
@@ -219,6 +333,8 @@ def _record(
             'uncertainty_of_mean': 'unassessed',
         },
     }
+    if amber_evidence is not None:
+        record['amber_evidence'] = amber_evidence
     record['content_sha256'] = _digest(record)
     return record
 
@@ -233,33 +349,32 @@ class MMGBSAResult(_InterfaceRecordIO):
     def __init__(self, record, *, experimental=False):
         require_opt_in(experimental)
         record = json_copy(record, 'record')
-        keys(
-            record,
-            {
-                'format',
-                'format_version',
-                'experimental',
-                'record_id',
-                'origin',
-                'producer',
-                'endpoint',
-                'preparation',
-                'preparation_sha256',
-                'population',
-                'structure_indices',
-                'evaluator',
-                'frames',
-                'summary',
-                'content_sha256',
-            },
-            'record',
-        )
+        fields = {
+            'format',
+            'format_version',
+            'experimental',
+            'record_id',
+            'origin',
+            'producer',
+            'endpoint',
+            'preparation',
+            'preparation_sha256',
+            'population',
+            'structure_indices',
+            'evaluator',
+            'frames',
+            'summary',
+            'content_sha256',
+        }
+        if record.get('format_version') == '0.2':
+            fields.add('amber_evidence')
+        keys(record, fields, 'record')
         _require(
             record['format'] == 'bindingmt.mm_gbsa_result'
-            and record['format_version'] == '0.1'
+            and record['format_version'] in ('0.1', '0.2')
             and record['content_sha256'] == _digest(record),
             'record',
-            'Supply an intact MM/GBSA result 0.1 with its content digest.',
+            'Supply an intact MM/GBSA result with a supported version and content digest.',
         )
         keys(record['producer'], {'name', 'version'}, 'producer')
         expected = _record(
@@ -271,6 +386,7 @@ class MMGBSAResult(_InterfaceRecordIO):
             record['population'],
             producer_version=record['producer']['version'],
             saved=True,
+            amber_evidence=record.get('amber_evidence'),
         )
         for stored, rebuilt in zip(record['frames'], expected['frames']):
             rebuilt['difference'] = _checked_derived(
@@ -309,6 +425,22 @@ class MMGBSAResult(_InterfaceRecordIO):
         The preparation and evaluator identify who supplied the model and energy data.
         """
         require_opt_in(experimental)
+        return cls._from_frames(
+            preparation, structure_indices, frames, evaluator, population
+        )
+
+    @classmethod
+    def _from_frames(
+        cls,
+        preparation,
+        structure_indices,
+        frames,
+        evaluator,
+        population,
+        *,
+        amber_evidence=None,
+    ):
+        """Build a result through the common arithmetic and record contract."""
         record = _record(
             str(uuid4()),
             preparation,
@@ -318,6 +450,7 @@ class MMGBSAResult(_InterfaceRecordIO):
             population,
             producer_version=__version__,
             saved=False,
+            amber_evidence=amber_evidence,
         )
         result = cls.__new__(cls)
         object.__setattr__(result, '_json', json.dumps(record, allow_nan=False))

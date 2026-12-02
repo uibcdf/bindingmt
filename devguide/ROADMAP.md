@@ -500,8 +500,9 @@ BindingMT has saved and independently reopened the [matched p-xylene
 endpoint](validation/data/free_energy_lysozyme_positive_2026-12-02/README.md).
 The public AMBER importer reproduced the four p-xylene relaxation
 checkpoints and supplied a saved Reference result in the requested order.
-Receive the cross-model parameter-inheritance check on the two archived
-controls, then run the same geometries through `estimate_mm_gbsa`.
+`estimate_mm_gbsa` now checks inheritance through MolSysMT and reproduced
+the same geometries. Its initial profile uses OpenMM Reference. The two
+altered partners fail admission before energy evaluation. [Live endpoint](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#bindingmt-live-endpoint).
 CUDA double, CPU Reference and AMBER have qualified
 the frozen geometries, including the change in sign as the original short
 contacts relax. The [Ixtlilton platform comparison](validation/data/free_energy_lysozyme_cuda_2026-12-02/README.md)

@@ -742,6 +742,7 @@ ARGUMENT_DIGESTERS = {
     'context_policy': _optional_string('context_policy'),
     'extensions': _optional_mapping('extensions'),
     'experimental': _boolean('experimental'),
+    'skip_digestion': _boolean('skip_digestion'),
     'path': _provider_owned,
     'destination': _request_path('destination'),
     'receptor_h5msm': _request_path('receptor_h5msm'),

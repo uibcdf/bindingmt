@@ -13,7 +13,12 @@ import numpy as np
 import pytest
 
 import bindingmt as bmt
-from bindingmt.free_energy import MMGBSAResult, validate_mm_gbsa_preparation
+from bindingmt.exceptions import CapabilityMismatchError
+from bindingmt.free_energy import (
+    MMGBSAResult,
+    estimate_mm_gbsa,
+    validate_mm_gbsa_preparation,
+)
 
 DATA = Path(__file__).resolve().parents[1] / 'devguide/validation/data'
 INPUTS = DATA / 'free_energy_reported_2026-12-02/inputs'
@@ -30,6 +35,30 @@ def rehash(record):
     body = {key: value for key, value in record.items() if key != 'content_sha256'}
     canonical = json.dumps(body, sort_keys=True, separators=(',', ':')).encode()
     record['content_sha256'] = sha256(canonical).hexdigest()
+
+
+def test_estimator_requires_public_inheritance_check(monkeypatch):
+    import molsysmt as msm
+
+    monkeypatch.setattr(
+        msm.molecular_mechanics,
+        'import_amber_model',
+        lambda *_args, **_kwargs: None,
+        raising=False,
+    )
+    monkeypatch.delattr(
+        msm.molecular_mechanics, 'compare_amber_parameter_inheritance', raising=False
+    )
+    preparation = json.loads((INPUTS / 'preparation.json').read_text())
+    preparation['model_format'] = 'amber_prmtop'
+    with pytest.raises(CapabilityMismatchError, match='parameter inheritance'):
+        estimate_mm_gbsa(
+            INPUTS / 'carrier.h5msm',
+            topologies=topology_paths(INPUTS),
+            preparation=preparation,
+            structure_indices=[0],
+            experimental=True,
+        )
 
 
 @pytest.fixture

@@ -17,10 +17,10 @@ impropers cause the published partners to fail parameter inheritance.
 The [matched positive control](validation/data/free_energy_lysozyme_positive_2026-12-02/README.md)
 reproduces the cross-pair sum within 4.11 × 10⁻⁸ kJ/mol and supplies
 the first saved molecular endpoint from reported components. BindingMT
-reproduced the four archived structures through MolSysMT's public AMBER
-importer and saved the result. The public cross-model inheritance check
-is the remaining provider dependency for `estimate_mm_gbsa`. The
-five-ligand experimental series anchored at 181L follows the live calculation.
+reproduced the four archived structures through `estimate_mm_gbsa` using
+MolSysMT `0771b0d7c`. The operation checks parameter inheritance for both
+partners before any energy evaluation. The five-ligand experimental series
+anchored at 181L follows the Reference qualification. [Live endpoint](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#bindingmt-live-endpoint).
 The [CUDA evaluation](validation/data/free_energy_lysozyme_cuda_2026-12-02/README.md)
 qualifies the local GPU route against the AMBER MM and polar-GB checks on
 this frame. For the [four distinct bound geometries](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md),

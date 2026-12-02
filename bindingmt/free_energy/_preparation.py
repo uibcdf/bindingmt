@@ -51,7 +51,7 @@ def evidence_reference(ref, field):
     )
 
 
-def role_axes(preparation):
+def role_maps(preparation):
     """Check the binding partition using MolSysMT's composition of the saved maps."""
     import molsysmt as msm
 
@@ -105,26 +105,28 @@ def role_axes(preparation):
         'atom_maps',
         'Keep the three original JSON MolSysMT atom-map reports.',
     )
-    axes = {}
+    composed_maps = {}
     for role in ROLES:
         chain = (
             [maps['complex']] if role == 'complex' else [maps['complex'], maps[role]]
         )
         composed = msm.element.atom.compose_atom_maps(chain)
-        indices = composed['output_to_source_atom_indices'].tolist()
+        indices = composed['output_to_source_atom_indices']
         _require(
-            bool(indices) and min(indices) >= 0,
+            len(indices) > 0 and min(indices) >= 0,
             'atom_maps',
             f'Every {role} particle needs a corresponding prepared carrier atom.',
         )
-        axes[role] = indices
-    receptor, ligand = set(axes['receptor']), set(axes['ligand'])
+        composed_maps[role] = composed
+    complex_axis, receptor, ligand = (
+        set(composed_maps[role]['output_to_source_atom_indices']) for role in ROLES
+    )
     _require(
-        receptor.isdisjoint(ligand) and receptor | ligand == set(axes['complex']),
+        receptor.isdisjoint(ligand) and receptor | ligand == complex_axis,
         'atom_maps',
         'Receptor and ligand must partition the complete complex.',
     )
-    return axes
+    return composed_maps
 
 
 @signal(tags=['api', 'free_energy', 'preparation'])
@@ -138,11 +140,22 @@ def validate_mm_gbsa_preparation(
     manifest. The returned atom indices refer to the H5MSM axis in each model's
     particle order. Parameter and chemistry reports retain their producer's authority.
     """
-    import molsysmt as msm
-
     require_opt_in(experimental)
     manifest = json_copy(preparation, 'preparation')
-    axes = role_axes(manifest)
+    admission, _, _ = admit_preparation(
+        complex_h5msm, topologies, manifest, structure_indices
+    )
+    return admission
+
+
+def admit_preparation(complex_h5msm, topologies, manifest, structure_indices):
+    import molsysmt as msm
+
+    maps = role_maps(manifest)
+    axes = {
+        role: mapping['output_to_source_atom_indices'].tolist()
+        for role, mapping in maps.items()
+    }
     structures = structure_axis(structure_indices)
     keys(topologies, ROLES, 'topologies')
     paths = {'carrier': complex_h5msm, **topologies}
@@ -199,9 +212,10 @@ def validate_mm_gbsa_preparation(
         'carrier',
         'The carrier changed during validation.',
     )
-    return {
+    admission = {
         'preparation_sha256': _digest(manifest),
         'structure_indices': structures,
         'chemical_state_index': state,
         'carrier_atom_indices': axes,
     }
+    return admission, system, maps

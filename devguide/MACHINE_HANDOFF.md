@@ -33,15 +33,16 @@ adds the inherited AMBER partners, fixed-state H5MSM, role maps and the
 wheel-produced result. The source installation reopened the record and
 reproduced ΔMM +200.077864 and ΔGBSA +1.099535 kJ/mol. The public AMBER
 importer at MolSysMT `ab434ec69` now reproduces all 36 Reference energies.
-Use the replay and its ordered saved result when receiving the provider's
-cross-model inheritance check and wiring `estimate_mm_gbsa`. Five crystals
-starting at 181L are registered for the subsequent comparison. [Importer replay](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#replay-through-the-public-amber-importer).
+The public BindingMT `estimate_mm_gbsa` now combines it with MolSysMT's
+inheritance check at `0771b0d7c`. Both altered partners fail before energy
+evaluation. Resume with Reference release qualification and the common
+preparation for the five crystals starting at 181L. [Live endpoint](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#bindingmt-live-endpoint).
 Local execution receipts are in `.molsyssuite/bindingmt-release-040.zhFwb4/`.
 Ixtlilton's RTX 2080 Ti can run the real OBC2/ACE models with process-local
 NVRTC 13.0.88. The [four-structure receiving record](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md)
 links both downloadable inputs and the commands for replay. GPU 2 reproduced
 GPU 1's frozen energy file exactly. CPU Reference and AMBER covered all
-four geometries. Reuse order `[3, 0, 2, 1]` for the public estimator.
+four geometries. The public estimator reproduced the ordered Reference result.
 The [GPU invocation](validation/data/free_energy_lysozyme_cuda_2026-12-02/README.md)
 records the compiler setup.
 The verified compiler and caches are in

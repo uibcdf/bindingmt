@@ -22,6 +22,8 @@ CATALOG = {
         'ViewerStateError': {'code': 'BMT-E009', 'category': 'visualization'},
         'ViewerCapabilityError': {'code': 'BMT-E010', 'category': 'capability'},
         'ViewerActionError': {'code': 'BMT-E011', 'category': 'validation'},
+        'MMGBSAInheritanceError': {'code': 'BMT-E012', 'category': 'validation'},
+        'MMGBSAEvaluationError': {'code': 'BMT-E013', 'category': 'domain'},
     },
     'warnings': {
         'BackendApproximationWarning': {'code': 'BMT-W001', 'category': 'domain'},
@@ -65,6 +67,14 @@ CODES = {
     },
     'BMT-E011': {
         'user_message': "Unknown {panel} action '{action_id}'.",
+    },
+    'BMT-E012': {
+        'user_message': 'The {role} AMBER model differs from the complex in {difference_count} inherited parameter entries.',
+        'user_hint': 'Inspect the MolSysMT comparison report on the exception.',
+    },
+    'BMT-E013': {
+        'user_message': 'MM/GBSA energy evaluation failed for the {role} at structure {structure_index}.',
+        'user_hint': 'Inspect the provider exception for the failed energy evaluation.',
     },
     'BMT-W001': {
         'user_message': "SearchDomain '{domain_type}' was approximated by a rectangular box for engine '{engine}'.",

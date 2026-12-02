@@ -43,6 +43,28 @@ class CapabilityMismatchError(BindingMTException):
     catalog_key = 'CapabilityMismatchError'
 
 
+class MMGBSAInheritanceError(BindingMTException):
+    """AMBER parameter differences on the original carrier axis."""
+
+    catalog_key = 'MMGBSAInheritanceError'
+
+    def __init__(self, *, role, report):
+        self.role = role
+        self.report = report
+        super().__init__(role=role, difference_count=len(report['differences']))
+
+
+class MMGBSAEvaluationError(BindingMTException):
+    """Failure while evaluating one role at a requested structure."""
+
+    catalog_key = 'MMGBSAEvaluationError'
+
+    def __init__(self, *, role, structure_index):
+        self.role = role
+        self.structure_index = structure_index
+        super().__init__(role=role, structure_index=structure_index)
+
+
 class BindingMTViewerError(BindingMTException):
     """Docking-owned viewer diagnostics; native provider failures stay distinct."""
 
@@ -100,6 +122,8 @@ __all__ = [
     'LibraryNotFoundError',
     'ArgumentError',
     'CapabilityMismatchError',
+    'MMGBSAInheritanceError',
+    'MMGBSAEvaluationError',
     'BindingMTViewerError',
     'ViewerPoseCountError',
     'ViewerStructureCountError',

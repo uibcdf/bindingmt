@@ -62,4 +62,16 @@ With the provider source and BindingMT's `free_energy` API installed, run the re
 python /path/to/replay_imported_amber.py base series imported-result
 ```
 
-The provider's independent control found two reordered improper torsions in each original partner. The matched partners preserved their improper terms. The importer validates individual models. MolSysMT #711 still owns the public comparison of bonded and nonbonded terms between each model and the corresponding atoms of the complex. That comparison is required to accept supplied triplets through BindingMT's planned `estimate_mm_gbsa`. The five-ligand affinity study requires matched preparation and equilibrium sampling at 302 K. [BindingMT work item](https://git.uibcdf.org/MolI/bindingmt/issues/67) · [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711) · [Registered experimental series](../free_energy_lysozyme_2026-12-02/README.md#affinity-series-anchored-at-181l).
+The provider's independent control found two reordered improper torsions in each original partner. The matched partners preserved their improper terms. MolSysMT subsequently delivered the public comparison of bonded and nonbonded terms between each model and the corresponding atoms of the complex. [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).
+
+## BindingMT live endpoint
+
+`estimate_mm_gbsa` uses the public importer and parameter comparator from MolSysMT `0771b0d7c`. On OpenMM Reference it reproduced all 36 archived role energies exactly and saved structure order `[3, 0, 2, 1]`. Each negative was tried separately using a matching file digest in the manifest. The operation raised `MMGBSAInheritanceError` with two ordered improper discrepancies and created zero evaluation Contexts. A 0.2 result retains the effective models, both successful inheritance reports and the per-role energies. Its reader also supports archived 0.1 results.
+
+With the two input archives extracted and the compatible provider installed, run the [qualification script](qualify_endpoint.py) from their common parent. Choose a new output directory.
+
+```bash
+python /path/to/qualify_endpoint.py base series live-endpoint
+```
+
+The live result is qualified against four minimization checkpoints. The five-ligand affinity study requires matched preparation and equilibrium sampling at 302 K. [BindingMT work item](https://git.uibcdf.org/MolI/bindingmt/issues/67) · [Registered experimental series](../free_energy_lysozyme_2026-12-02/README.md#affinity-series-anchored-at-181l).

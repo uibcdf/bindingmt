@@ -22,8 +22,9 @@ entropy and the standard-state correction as omitted in this profile.
 BindingMT chooses the binding states, endpoint model and sampling, combines
 energies and saves the result. MolSysMT manages the molecular inputs,
 maps, parameterized models, coordinates and queries to the OpenMM engine.
-The outstanding provider capability is the inheritance check across the
-three parameterized AMBER inputs.
+The live calculation uses MolSysMT's public import and inheritance check
+for the three supplied AMBER inputs. The source revision used for both
+operations is `0771b0d7c`. [Provider implementation](https://git.uibcdf.org/MolI/molsysmt/commit/0771b0d7c46bdaea7b096d0728f6d2be11c05515).
 The [molecular reference](validation/data/free_energy_lysozyme_2026-12-02/README.md)
 now reproduces the three raw p-xylene energies in OpenMM and cross-checks
 MM and polar GB with AMBER. Four reordered improper torsions disqualify
@@ -46,6 +47,13 @@ run through its reported-component result API. [Live importer replay](validation
 [MolSysMT AMBER proposal](https://git.uibcdf.org/MolI/molsysmt/issues/711).
 
 ## Available on the 0.5.0 development branch
+
+`bindingmt.free_energy.estimate_mm_gbsa` evaluates ordered fixed-state
+H5MSM structures on OpenMM Reference. Before creating a Context, it requires
+successful inheritance reports for both isolated AMBER models. It records
+the three model reports, both inheritance reports and the endpoint energies
+in result format 0.2. The detached reader also accepts format 0.1 results
+from `MMGBSAResult.from_components`. [Live endpoint](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#bindingmt-live-endpoint).
 
 `bindingmt.free_energy.validate_mm_gbsa_preparation` verifies the four
 input digests and the self-contained H5MSM 1.0 carrier. MolSysMT composes
@@ -114,12 +122,10 @@ report and live AMBER energy query. 3PTB remains the charged-site alternative.
 
 ## 2. Implement the first operation
 
-The planned `estimate_mm_gbsa` entry point will evaluate an ordered selection
-of bound structures from the same three supplied AMBER files and return the existing result type.
-Callers will provide the files by role. The public MolSysMT importer and
-energy queries have a replay on the fixed fixture. Admission of a triplet
-through this entry point still requires the provider comparison of
-intrapartner parameters.
+Provide the three files by role and use `population` to describe the bound
+structures. The source profile requires a MolSysMT installation that exposes
+the mapped importer and parameter comparator. MolSysMT owns the OpenMM and
+ParmEd dependencies.
 
 ```python
 import json
@@ -177,7 +183,9 @@ prepared axis must have coordinates in the fixed-state H5MSM.
    profile is `NoCutoff`, OBC2/ACE, dielectric constants 1.0 and 78.5,
    zero ionic screening, unconstrained bonds, `rigid_water=False` and
    `remove_center_of_mass_motion=False`. [Provider import](https://git.uibcdf.org/MolI/molsysmt/commit/ab434ec69df2d9a103ece089abf56dbeb5d9c96d).
-4. Consume MolSysMT's mapped parameter checks for partial and net charges,
+4. Call `msm.molecular_mechanics.compare_amber_parameter_inheritance` on the
+   complex import and each partner import with their original files readable.
+   Require both successful reports before evaluation. The checks cover partial and net charges,
    GB radii and screening, bonds, angles, torsions, ordinary 12–6 pairs,
    exclusions and 1–4 exceptions. Require the resolved ACE coefficient of
    2.25936 kJ mol⁻¹ nm⁻² and matching MM and GBSA charges. Check the
@@ -213,14 +221,15 @@ prepared axis must have coordinates in the fixed-state H5MSM.
    Preserve whether the inputs are trajectory frames, selected poses
    or another documented population.
 3. Return a detached `MMGBSAResult` with `format="bindingmt.mm_gbsa_result"`
-   and `format_version="0.1"`. Use the existing exclusive save, digest
+   and `format_version="0.2"` and `origin="evaluated_amber"`. Use the existing exclusive save, digest
    and strict JSON read conventions. Include the endpoint definition,
    preparation manifest digest, input roles and digests,
    atom maps, chemical-state and frame IDs, preparation, evaluator,
    resolved settings, all three systems' term energies and the
    per-frame differences and summary, with an explicit `kJ/mol` unit on
-   each energy block. Bind a pose ID and its artifact digest when the
-   caller supplies an auditable source pose. Save the result after complete
+   each energy block. The embedded energy reference binds the ordered role
+   energies and state. Reported-component records can also identify source
+   poses. Save the result after complete
    validation and verify its readback in a fresh process. On read, verify
    the content digest, units, finite rows, frame order and summaries against the stored
    components. Reading uses the JSON alone. Replaying verifies the
@@ -244,10 +253,9 @@ and ParmEd use in the independent reference scripts stays in validation.
 The synthetic control exercises live MolSysMT energy queries. The four
 real p-xylene geometries exercise the manifest, role checks, ordered endpoint
 arithmetic and detached result on two installations using reported components.
-The same inputs now pass through the public MolSysMT AMBER importer.
-Once MolSysMT compares the parameters across the three mapped models, run
-`estimate_mm_gbsa` on the archived molecular inputs, compare each term
-with the frozen reference and replay the live operation on a second installation.
+`estimate_mm_gbsa` reproduced the 36 role energies in order `[3, 0, 2, 1]`
+and independently rejected each altered partner before creating a Context.
+Complete the release matrix when selecting the 0.5.0 candidate. [Live molecular qualification](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#bindingmt-live-endpoint).
 
 | Increment | Pass evidence |
 | --- | --- |

@@ -50,6 +50,7 @@ required_paths = [
   "site-packages/bindingmt/engines/vina.py",
   "site-packages/bindingmt/evaluation.py",
   "site-packages/bindingmt/free_energy/__init__.py",
+  "site-packages/bindingmt/free_energy/_estimate.py",
   "site-packages/bindingmt/free_energy/_preparation.py",
   "site-packages/bindingmt/free_energy/_result.py",
   "site-packages/bindingmt/h5bdm.py",
