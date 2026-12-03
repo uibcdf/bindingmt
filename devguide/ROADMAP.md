@@ -482,11 +482,14 @@ The roadmap defines direction and gates, not dates.
 The [0.5.0 work plan](releases/0.5.0_plan.md) follows the private 0.4.0
 source closeout. Its main delivery is a portable comparative docking
 study of the reference 181L receptor and its verified ensemble.
-Recover the saved E4 interaction binding and register its live review under
+The integration branch includes the frozen release, MM/GBSA and HADDOCK3
+receiving history. The first 181L pair admitted the four verified receptors,
+searched two occurrences and reopened their named study. Register the full
+ligand and seed selection before the comparative study. Chromium
+reopened the reordered E4 case and displayed its bound pose and two
+analysis counts. Complete E4 filters, empty states and scene replacement. [181L paired receipt](validation/data/site_ensemble_181l/docking_pair_2026-12-03/README.md) ·
+[E4 browser inputs](validation/data/e4_browser_2026-12-03/README.md) ·
 [BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76).
-While the review host is scheduled, rehearse the 181L input and
-archive round trip by occurrence ID. Register the matched search
-counts and timing before the first timed docking slice.
 
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
 starts with an optional MM/GBSA operation using OpenMM OBC2/ACE.
@@ -507,6 +510,8 @@ CUDA double, CPU Reference and AMBER have qualified
 the frozen geometries, including the change in sign as the original short
 contacts relax. The [Ixtlilton platform comparison](validation/data/free_energy_lysozyme_cuda_2026-12-02/README.md)
 records the cost of reusing the three contexts.
+[MolSysMT #715](https://git.uibcdf.org/MolI/molsysmt/issues/715) owns
+per-Context CUDA precision and device configuration.
 [Importer replay](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#replay-through-the-public-amber-importer) ·
 [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).
 

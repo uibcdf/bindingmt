@@ -1,0 +1,220 @@
+{
+  "cases": {
+    "retained": {
+      "source_result_sha256": "1820ebb9af9fb5222bf1d4c5bcd4bc4058510a581ad18b2c260fc6bfa22ee458",
+      "source_association_sha256": "f7a6d9a12030dc57482040359cf9c35f04cfe9d7409cd6c5d783539ea4ea9089",
+      "source_carrier_sha256": "02f463d0e1f65794250ac39069d219fbeb12de13744e3661251b984fb6c417fe",
+      "h5bdm_sha256": "c4045ce5e9abf51f1dda70307ed76b46efd6b93f62069b3109e7d58bb8d7ac16",
+      "pose_id": "pose_1",
+      "pose_index": 0,
+      "structure_index": 0,
+      "original_pose_count": 5,
+      "coverage": {
+        "hbonds": {
+          "evaluated": true,
+          "occurrences": 3
+        },
+        "hydrophobic": {
+          "evaluated": true,
+          "occurrences": 2
+        }
+      }
+    },
+    "reordered": {
+      "source_result_sha256": "c32b1b80a1c96f681555c97122d43af0298dd30946898bfd64fd744a7bbc84da",
+      "source_association_sha256": "c3d0dea35c8e0cd7d06ee4f6f9f48fe47002ad9963fbed8673121b441b696bd3",
+      "source_carrier_sha256": "02f463d0e1f65794250ac39069d219fbeb12de13744e3661251b984fb6c417fe",
+      "h5bdm_sha256": "586897f24800862e6a6cfc42b8f9713d25b493b13d0b2b937596be0c8eed257c",
+      "pose_id": "pose_1",
+      "pose_index": 3,
+      "structure_index": 0,
+      "original_pose_count": 5,
+      "coverage": {
+        "hbonds": {
+          "evaluated": true,
+          "occurrences": 3
+        },
+        "hydrophobic": {
+          "evaluated": true,
+          "occurrences": 2
+        }
+      }
+    },
+    "coverage_control": {
+      "source_result_sha256": "1ada0543194b593828eb1b576d4a20b71c751ce70e2b40588dcf5533c27c4e4f",
+      "source_association_sha256": "8e055ca5d7f9a232039d23d9436893c879c02e8d7e5b525a28fa04c5a0b0000a",
+      "source_carrier_sha256": "19ab28e3989df4b3538722e5a116e1029979905ee9b66cf44800cc81fffaf5f3",
+      "h5bdm_sha256": null,
+      "pose_id": "control:translated-saved-carrier",
+      "pose_index": 0,
+      "structure_index": 0,
+      "original_pose_count": 1,
+      "coverage": {
+        "hbonds": {
+          "evaluated": false,
+          "occurrences": 0
+        },
+        "hydrophobic": {
+          "evaluated": true,
+          "occurrences": 0
+        }
+      }
+    }
+  },
+  "crossed_carrier_refused": true,
+  "browser_observed": true,
+  "runtime": {
+    "bindingmt_commit": "5bbf219c4b5cb11fd7d942a2c9de2e4147d17916",
+    "bindingmt_version": "0.4.0+20.g5bbf219c",
+    "molsysmt_commit": "b8208fe8dafcef58795870b156d80de8072ebd1b",
+    "molsysviewer_commit": "d9f5c1fece647744bb11d3acc07d6072e11fd82b"
+  },
+  "recipe_sha256": "8bbc1c5211763e9791bd3b694df0bc6be267673b2d3b19a27fa6c688fc2ab631",
+  "owner": "https://git.uibcdf.org/MolI/bindingmt/issues/76",
+  "runs": {
+    "bmt050-e4-browser-inputs-01": {
+      "exit_code": 1,
+      "seconds": 15.276,
+      "minimum_kib": 37871152,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "bmt050-e4-browser-inputs-02": {
+      "exit_code": 0,
+      "seconds": 13.023,
+      "minimum_kib": 37735680,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "bmt050-e4-chromium-01": {
+      "exit_code": 1,
+      "seconds": 35.801,
+      "minimum_kib": 38043032,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "bmt050-e4-chromium-02": {
+      "exit_code": 1,
+      "seconds": 46.572,
+      "minimum_kib": 37682728,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "bmt050-e4-chromium-03": {
+      "exit_code": 0,
+      "seconds": 30.545,
+      "minimum_kib": 37945448,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "bmt050-e4-chromium-04": {
+      "exit_code": 0,
+      "seconds": 39.313,
+      "minimum_kib": 38397348,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    }
+  },
+  "preliminary_attempt": "Retained and reordered cases packed and reopened. The strict H5BDM coordinate check rejected the translated coverage control. It remains available by binding the original result and carrier in Python.",
+  "browser_review": {
+    "scope": "Relocated reordered H5BDM and positive Docking Explorer display",
+    "host": "JupyterLab 4.6.6 on Ixtlilton",
+    "viewport_px": [
+      1450,
+      1350
+    ],
+    "browser": "Chrome/158.0.8127.88",
+    "studio_opened_from_kernel": true,
+    "poses_listed": 5,
+    "active_pose_id": "pose_1",
+    "active_pose_index": 3,
+    "loaded_scene": {
+      "frame": 0,
+      "elements": 3238
+    },
+    "inspection_labels": [
+      "hbonds: evaluated, 3 observations",
+      "hydrophobic: evaluated, 2 observations"
+    ],
+    "saved_geometry_note": "Geometry is loaded for position 4. Other poses remain listed.",
+    "reopened_h5bdm_sha256": "586897f24800862e6a6cfc42b8f9713d25b493b13d0b2b937596be0c8eed257c",
+    "setup_attempts": "The first two notebook runs reopened the saved file. The isolated JupyterLab lacked its base environment widget extensions. The second run recorded zero canvas and widget outputs. The succeeding run added that existing data path and explicitly displayed view.widget.",
+    "pending": [
+      "Source atom and role inspection with filters",
+      "Translated empty-state control in Chromium",
+      "Overlay cleanup upon scene replacement",
+      "Visual verification of the interaction overlays in the canvas"
+    ],
+    "run": "bmt050-e4-chromium-04",
+    "visible_rows": [
+      {
+        "index": 0,
+        "unavailable": true,
+        "cells": [
+          "1",
+          "pose_2",
+          "2"
+        ]
+      },
+      {
+        "index": 1,
+        "unavailable": true,
+        "cells": [
+          "2",
+          "pose_3",
+          "3"
+        ]
+      },
+      {
+        "index": 2,
+        "unavailable": true,
+        "cells": [
+          "3",
+          "pose_4",
+          "4"
+        ]
+      },
+      {
+        "index": 3,
+        "unavailable": false,
+        "cells": [
+          "4",
+          "pose_1",
+          "1"
+        ]
+      },
+      {
+        "index": 4,
+        "unavailable": true,
+        "cells": [
+          "5",
+          "pose_5",
+          "5"
+        ]
+      }
+    ],
+    "click_on_unmapped_row_kept_active_index": 3,
+    "screenshots": [
+      {
+        "path": "3ptb-studio.png",
+        "sha256": "f6b3b2e8eee4e344c5354dafa73dd53c46a98c8b3749a2d434b3edb35d78f415"
+      },
+      {
+        "path": "3ptb-canvas.png",
+        "sha256": "dbfaad54d3144e9334c937a805afb4983db672e1e683d1bdd04da3a6eb34d0c7"
+      }
+    ]
+  }
+}

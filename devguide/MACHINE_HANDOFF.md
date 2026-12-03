@@ -4,19 +4,23 @@
 
 The [0.4.0 source record](releases/0.4.0.md) describes the shared 24-row
 redocking panel, its independent saved-result replays and the bounded
-molecular review. Exact-source admission and the private tag follow the
-Ixtlilton suite on the prepared 0.4.0 candidate under
+molecular review. The private tag resolves to `f27608c1`. The exact
+Ixtlilton Linux source suite passed 4,237 tests with 26 expected skips.
+[Published tag](https://git.uibcdf.org/MolI/bindingmt/src/tag/0.4.0) ·
 [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7).
 
 The [0.5.0 work plan](releases/0.5.0_plan.md) pairs the live 3PTB E4
 review with a comparative docking study on the verified 181L ensemble.
-Recover the original 3PTB binding and coverage controls and register
-the browser walkthrough under
-[BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76).
-For 181L, reopen the verified export, check the common domain on its
-four carriers and rehearse the archive route before the first timed
-docking slice. The 7U2Z control, PeptideMT receiving of HADDOCK3 and the
-multi-mode ranking comparison each have their own acceptance evidence.
+Resume from `dev/0.5.0-integration`, based on the MM/GBSA Reference
+archive tag and the three local HADDOCK3 receiving commits. The
+integration verified byte-identical HADDOCK3 fixtures and passed
+99 focused tests for H5BDM, ensemble intake, MM/GBSA and reporting.
+The relocated 3PTB H5BDM displayed the bound pose and both analysis
+counts in Chromium. Continue with filters, empty states and scene
+replacement. For 181L, the first paired search saved and independently
+reopened both entries. Register the full seed and ligand selection before
+the larger comparison. [E4 browser inputs](validation/data/e4_browser_2026-12-03/README.md) ·
+[181L paired receipt](validation/data/site_ensemble_181l/docking_pair_2026-12-03/README.md).
 
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
 uses the native OpenMM 8.6.1 controls for its first MM/GBSA operation.
@@ -24,7 +28,8 @@ The [runnable endpoint control](../examples/mm_gbsa_components.py) verifies
 the manifest and role maps, computes the three-state differences and
 reopens the saved result. The [receiving record](validation/data/free_energy_reported_2026-12-02/README.md)
 covers live MolSysMT queries and readback on an independently installed wheel.
-Resume on `dev/mmgbsa-endpoint` with the [archived endpoint](validation/data/free_energy_reported_2026-12-02/endpoint.json).
+The [archived endpoint](validation/data/free_energy_reported_2026-12-02/endpoint.json)
+retains the reported-component control.
 The [real molecular reference](validation/data/free_energy_lysozyme_2026-12-02/README.md)
 reproduces OpenMM and AMBER on the original OpenMMTools p-xylene frame.
 Four changed improper torsions make the original partners a negative
@@ -45,7 +50,9 @@ links both downloadable inputs and the commands for replay. GPU 2 reproduced
 GPU 1's frozen energy file exactly. CPU Reference and AMBER covered all
 four geometries. The public estimator reproduced the ordered Reference result.
 The [GPU invocation](validation/data/free_energy_lysozyme_cuda_2026-12-02/README.md)
-records the compiler setup.
+records the compiler setup. Receive the provider's per-Context precision
+and device controls before exposing CUDA in the public estimator.
+[MolSysMT #715](https://git.uibcdf.org/MolI/molsysmt/issues/715).
 The verified compiler and caches are in
 `.molsyssuite/bindingmt-release-040.zhFwb4/free-energy-study/gpu-pxylene-2gbSL2/`.
 [AMBER model request](https://git.uibcdf.org/MolI/molsysmt/issues/711) ·

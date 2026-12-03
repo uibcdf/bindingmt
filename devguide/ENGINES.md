@@ -67,12 +67,13 @@ The optional execution adapter remains a proposal in
 
 ## OpenMM for endpoint energy evaluation
 
-The [binding free-energy study](binding_free_energy_design.md) proposes a
+The [binding free-energy study](binding_free_energy_design.md) defines the
 MolSysMT-backed MM/GBSA endpoint with prepared AMBER inputs. MolSysMT
 owns model preparation, coordinate queries, optional OpenMM activation
 and per-force energy queries. BindingMT requests the physical profile
-and combines the returned terms. Direct OpenMM probes provide independent
-Reference-platform evidence. [AMBER provider request](https://git.uibcdf.org/MolI/molsysmt/issues/711).
+and combines the returned terms. The experimental implementation evaluates
+the verified AMBER inputs on OpenMM Reference. CUDA precision and device
+selection are tracked under [MolSysMT #715](https://git.uibcdf.org/MolI/molsysmt/issues/715).
 
 ## Rust question
 

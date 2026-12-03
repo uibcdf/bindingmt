@@ -1,0 +1,228 @@
+{
+  "owner": "https://git.uibcdf.org/MolI/bindingmt/issues/103",
+  "registration": "2c467679630d229b7392ea7bdbd8a8075c261287",
+  "recipe_sha256": "8a03fef90f60449af16ee89812fb0fd3226c76e534cb7f80f5431719c74225e2",
+  "prescription_sha256": "4805d1f693a6489b945b70aef6ae6415dcb2b13510310cac915bcc467ebdebe4",
+  "input": {
+    "ensemble_archive_sha256": "2456d893ee28d083ecd4f9c8959a23e11db3d113a0e4ab078b0f75cc9679795c",
+    "manifest_sha256": "cc7e82af3bbcb009f3c4ae837e899b5c7f3782e3c7928b19f285430863d8f571",
+    "reopened_occurrences": 4,
+    "sites_of_35_atoms": 4
+  },
+  "bindingmt": {
+    "source_commit": "5bbf219c4b5cb11fd7d942a2c9de2e4147d17916",
+    "distribution": "0.4.0+20.g5bbf219c",
+    "installation": "isolated editable in MolI_dev@3.14"
+  },
+  "provider": {
+    "molsysmt_source_commit": "b8208fe8dafcef58795870b156d80de8072ebd1b",
+    "molsysmt_distribution": "0.23.0+1045.gbe9aadc06",
+    "vina": "1.2.7"
+  },
+  "protocol": {
+    "scoring": "vina",
+    "cpu": 1,
+    "seed": 42,
+    "exhaustiveness": 1,
+    "n_poses": 5,
+    "energy_range": 3.0,
+    "capture_backend_inputs": true,
+    "collect_timings": true
+  },
+  "backend_box": {
+    "center": [
+      26.9075,
+      6.135,
+      4.1855
+    ],
+    "size": [
+      17.859,
+      18.122,
+      18.567
+    ],
+    "unit": "angstrom",
+    "rounding_decimals": 6
+  },
+  "planned_attempted_completed_evaluated_native_calls": {
+    "planned": 2,
+    "attempted": 2,
+    "completed": 2,
+    "evaluated": 2
+  },
+  "arms": {
+    "reference": {
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "returned": 1,
+      "evaluated": 1,
+      "snapshot_sha256": "5cc37dff7f1401e99ba4cdca03396a05dcf34fcaa55b1f06204d676866817f0b",
+      "timings": {
+        "unit": "second",
+        "clock": "perf_counter",
+        "scope": "VinaBackend.dock body; excludes public decorators and export",
+        "phases": {
+          "validation": 0.00014195799303706735,
+          "search_domain_projection": 0.00043517300218809396,
+          "preparation": 0.0001468230038881302,
+          "backend_import": 1.471998984925449e-06,
+          "input_projection": 0.4894386149971979,
+          "engine_setup": 0.03420097999332938,
+          "affinity_maps": 0.6940878680034075,
+          "native_docking": 0.3292083510023076,
+          "result_normalization": 0.13475937199837063,
+          "cleanup": 0.0001463149965275079
+        },
+        "total": 1.6825669269892387
+      },
+      "backend_pdbqt_sha256": {
+        "receptor": "60950cc10ea146ebe4eff7454f2789a206a5b80f531d9c27990d2a101869ce32",
+        "partner": "cd4848eaa41a7e9357ca4e376b140ba053749ff251aefb5cd030f4261b34d20e"
+      },
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "score_kcal_per_mol": -5.482,
+          "positional_rmsd_angstrom": 2.2916067143673087,
+          "recovered": true
+        }
+      ]
+    },
+    "sampled": {
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1",
+      "returned": 2,
+      "evaluated": 2,
+      "snapshot_sha256": "07ca8f639c0eb66cf3dc7ffb26b86c47b53c640acb465cba738719cd74b55bfe",
+      "timings": {
+        "unit": "second",
+        "clock": "perf_counter",
+        "scope": "VinaBackend.dock body; excludes public decorators and export",
+        "phases": {
+          "validation": 9.446700278203934e-05,
+          "search_domain_projection": 0.0004979399964213371,
+          "preparation": 0.0001196509983856231,
+          "backend_import": 1.8450082279741764e-06,
+          "input_projection": 0.47121094400063157,
+          "engine_setup": 0.03158258199982811,
+          "affinity_maps": 0.6894848989904858,
+          "native_docking": 0.35340169300616253,
+          "result_normalization": 0.11837275899597444,
+          "cleanup": 0.0001575110072735697
+        },
+        "total": 1.664924291006173
+      },
+      "backend_pdbqt_sha256": {
+        "receptor": "c643fb319acbe1cf6da587fc09464d19c46b08bb404f8bcfec7b823f99ae6b95",
+        "partner": "cd4848eaa41a7e9357ca4e376b140ba053749ff251aefb5cd030f4261b34d20e"
+      },
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "score_kcal_per_mol": -3.014,
+          "positional_rmsd_angstrom": 12.407368583493707,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_2",
+          "score_kcal_per_mol": -2.739,
+          "positional_rmsd_angstrom": 12.215861649238393,
+          "recovered": false
+        }
+      ]
+    }
+  },
+  "independent_relocation": {
+    "study_h5bdm_sha256": "4f4f4ddceadc506fcc9ce05408c7ccef6af84da71094e26b8fd154c924802eea",
+    "reopened_poses": {
+      "reference": {
+        "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+        "verified_poses": 1
+      },
+      "sampled": {
+        "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1",
+        "verified_poses": 2
+      }
+    }
+  },
+  "archive": {
+    "name": "paired-study.zip",
+    "bytes": 2065318,
+    "sha256": "abcac8844586e3e8861d851876aaf8eb7e1cbff405544d917b7e7dd038354936",
+    "members": 7
+  },
+  "integration_tests": {
+    "passed": 99,
+    "files": [
+      "tests/test_h5bdm.py",
+      "tests/test_site_ensemble.py",
+      "tests/test_mm_gbsa.py",
+      "tests/test_reporting_protocol.py"
+    ]
+  },
+  "runs": {
+    "bmt050-integration-tests-01": {
+      "exit_code": 0,
+      "seconds": 27.543,
+      "minimum_kib": 39674420,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 462040
+    },
+    "181l-050-paired-pilot-01": {
+      "exit_code": 1,
+      "seconds": 1.254,
+      "minimum_kib": 40227884,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 110612
+    },
+    "181l-050-paired-pilot-02": {
+      "exit_code": 0,
+      "seconds": 43.075,
+      "minimum_kib": 38801412,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 783500
+    },
+    "181l-050-paired-pilot-exact-01": {
+      "exit_code": 1,
+      "seconds": 0.753,
+      "minimum_kib": 39249604,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 58108
+    },
+    "181l-050-paired-pilot-exact-02": {
+      "exit_code": 0,
+      "seconds": 42.823,
+      "minimum_kib": 38839520,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 791908
+    },
+    "181l-050-paired-reopen-01": {
+      "exit_code": 0,
+      "seconds": 8.516,
+      "minimum_kib": 38609668,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "peak_rss_kib": 265704
+    }
+  },
+  "preparation_attempts": {
+    "181l-050-paired-pilot-01": "Stopped before docking because the selected environment lacked Vina.",
+    "181l-050-paired-pilot-02": "Two exploratory calls from the integration source with the 0.4.0 metadata inherited from the candidate environment. The exact editable attempt below is the production record.",
+    "181l-050-paired-pilot-exact-01": "Stopped before docking because the isolated invocation could not locate the unshipped source test-support namespace."
+  },
+  "scope": "Two native calls, one paired seed and one development ligand. Each archive must preserve its own occurrence, scores, poses and coverage. Positional RMSD uses the original carbon correspondence in the common receptor frame. Retain each outcome regardless of recovery."
+}

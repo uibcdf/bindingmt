@@ -55,6 +55,11 @@ the three model reports, both inheritance reports and the endpoint energies
 in result format 0.2. The detached reader also accepts format 0.1 results
 from `MMGBSAResult.from_components`. [Live endpoint](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#bindingmt-live-endpoint).
 
+The CUDA double control supplies the Reference comparison and the limits
+for a live CUDA replay. Extend `estimate_mm_gbsa` after MolSysMT exposes
+per-Context properties and the effective device and precision can be
+verified. [MolSysMT #715](https://git.uibcdf.org/MolI/molsysmt/issues/715).
+
 `bindingmt.free_energy.validate_mm_gbsa_preparation` verifies the four
 input digests and the self-contained H5MSM 1.0 carrier. MolSysMT composes
 the saved atom maps and supplies the selected coordinates and states.
