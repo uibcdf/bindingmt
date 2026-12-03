@@ -1,0 +1,305 @@
+{
+  "distinct_completed_jobs": 28,
+  "total_original_poses": 70,
+  "totals": {
+    "benzene": {
+      "ensemble": {
+        "completed": 8,
+        "pose_count": 16,
+        "empty_results": 0,
+        "native_docking_wall_seconds": 2.1702003570244415,
+        "dock_time": {
+          "process_cpu_seconds": 12.039803797,
+          "wall_seconds": 12.046786833
+        },
+        "recovery": {
+          "first": 7,
+          "top_three": 7,
+          "any": 7
+        },
+        "fixed_name_recovery": {
+          "first": 3,
+          "top_three": 6,
+          "any": 6
+        },
+        "planned": 8,
+        "complete": true,
+        "cold_preparation": {
+          "process_cpu_seconds": 21.009677905,
+          "wall_seconds": 21.018695017000002
+        },
+        "cold_cost": {
+          "process_cpu_seconds": 33.049481702,
+          "wall_seconds": 33.065481850000005
+        }
+      },
+      "reference_only": {
+        "completed": 8,
+        "pose_count": 17,
+        "empty_results": 0,
+        "native_docking_wall_seconds": 2.249084645023686,
+        "dock_time": {
+          "process_cpu_seconds": 11.864426031,
+          "wall_seconds": 11.87027741
+        },
+        "recovery": {
+          "first": 8,
+          "top_three": 8,
+          "any": 8
+        },
+        "fixed_name_recovery": {
+          "first": 3,
+          "top_three": 6,
+          "any": 6
+        },
+        "planned": 8,
+        "complete": true,
+        "cold_preparation": {
+          "process_cpu_seconds": 6.302739729,
+          "wall_seconds": 6.305454334
+        },
+        "cold_cost": {
+          "process_cpu_seconds": 18.16716576,
+          "wall_seconds": 18.175731744
+        }
+      }
+    },
+    "p-xylene": {
+      "ensemble": {
+        "completed": 8,
+        "pose_count": 23,
+        "empty_results": 0,
+        "native_docking_wall_seconds": 3.3656812879926292,
+        "dock_time": {
+          "process_cpu_seconds": 12.932288336,
+          "wall_seconds": 12.938937685
+        },
+        "recovery": null,
+        "fixed_name_recovery": null,
+        "planned": 8,
+        "complete": true,
+        "cold_preparation": {
+          "process_cpu_seconds": 20.720571104,
+          "wall_seconds": 20.729490945000002
+        },
+        "cold_cost": {
+          "process_cpu_seconds": 33.65285944,
+          "wall_seconds": 33.66842863
+        }
+      },
+      "reference_only": {
+        "completed": 8,
+        "pose_count": 24,
+        "empty_results": 0,
+        "native_docking_wall_seconds": 3.500262153989752,
+        "dock_time": {
+          "process_cpu_seconds": 13.123641138,
+          "wall_seconds": 13.130504012
+        },
+        "recovery": null,
+        "fixed_name_recovery": null,
+        "planned": 8,
+        "complete": true,
+        "cold_preparation": {
+          "process_cpu_seconds": 6.013632928,
+          "wall_seconds": 6.016250262000001
+        },
+        "cold_cost": {
+          "process_cpu_seconds": 19.137274066,
+          "wall_seconds": 19.146754274
+        }
+      }
+    }
+  },
+  "blocks": {
+    "benzene": {
+      "A": {
+        "arms": {
+          "ensemble": {
+            "completed": 4,
+            "pose_count": 7,
+            "empty_results": 0,
+            "native_docking_wall_seconds": 1.1200675199943362,
+            "dock_time": {
+              "process_cpu_seconds": 5.997548193,
+              "wall_seconds": 6.000912552
+            },
+            "recovery": {
+              "first": 3,
+              "top_three": 3,
+              "any": 3
+            },
+            "fixed_name_recovery": {
+              "first": 1,
+              "top_three": 2,
+              "any": 2
+            },
+            "planned": 4,
+            "complete": true
+          },
+          "reference_only": {
+            "completed": 4,
+            "pose_count": 8,
+            "empty_results": 0,
+            "native_docking_wall_seconds": 1.129683261999162,
+            "dock_time": {
+              "process_cpu_seconds": 5.759217111,
+              "wall_seconds": 5.761698194
+            },
+            "recovery": {
+              "first": 4,
+              "top_three": 4,
+              "any": 4
+            },
+            "fixed_name_recovery": {
+              "first": 2,
+              "top_three": 3,
+              "any": 3
+            },
+            "planned": 4,
+            "complete": true
+          }
+        },
+        "ensemble_to_reference_cpu_ratio": 1.0413825486010577
+      },
+      "B": {
+        "arms": {
+          "ensemble": {
+            "completed": 4,
+            "pose_count": 9,
+            "empty_results": 0,
+            "native_docking_wall_seconds": 1.0501328370301053,
+            "dock_time": {
+              "process_cpu_seconds": 6.042255604,
+              "wall_seconds": 6.045874281
+            },
+            "recovery": {
+              "first": 4,
+              "top_three": 4,
+              "any": 4
+            },
+            "fixed_name_recovery": {
+              "first": 2,
+              "top_three": 4,
+              "any": 4
+            },
+            "planned": 4,
+            "complete": true
+          },
+          "reference_only": {
+            "completed": 4,
+            "pose_count": 9,
+            "empty_results": 0,
+            "native_docking_wall_seconds": 1.119401383024524,
+            "dock_time": {
+              "process_cpu_seconds": 6.10520892,
+              "wall_seconds": 6.108579216
+            },
+            "recovery": {
+              "first": 4,
+              "top_three": 4,
+              "any": 4
+            },
+            "fixed_name_recovery": {
+              "first": 1,
+              "top_three": 3,
+              "any": 3
+            },
+            "planned": 4,
+            "complete": true
+          }
+        },
+        "ensemble_to_reference_cpu_ratio": 0.9896885893955616
+      }
+    },
+    "p-xylene": {
+      "A": {
+        "arms": {
+          "ensemble": {
+            "completed": 4,
+            "pose_count": 11,
+            "empty_results": 0,
+            "native_docking_wall_seconds": 1.6618648389994632,
+            "dock_time": {
+              "process_cpu_seconds": 6.421310476,
+              "wall_seconds": 6.424798409
+            },
+            "recovery": null,
+            "fixed_name_recovery": null,
+            "planned": 4,
+            "complete": true
+          },
+          "reference_only": {
+            "completed": 4,
+            "pose_count": 12,
+            "empty_results": 0,
+            "native_docking_wall_seconds": 1.7630698689899873,
+            "dock_time": {
+              "process_cpu_seconds": 6.414267967,
+              "wall_seconds": 6.41764847
+            },
+            "recovery": null,
+            "fixed_name_recovery": null,
+            "planned": 4,
+            "complete": true
+          }
+        },
+        "ensemble_to_reference_cpu_ratio": 1.0010979443073211
+      },
+      "B": {
+        "arms": {
+          "ensemble": {
+            "completed": 4,
+            "pose_count": 12,
+            "empty_results": 0,
+            "native_docking_wall_seconds": 1.703816448993166,
+            "dock_time": {
+              "process_cpu_seconds": 6.51097786,
+              "wall_seconds": 6.514139276
+            },
+            "recovery": null,
+            "fixed_name_recovery": null,
+            "planned": 4,
+            "complete": true
+          },
+          "reference_only": {
+            "completed": 4,
+            "pose_count": 12,
+            "empty_results": 0,
+            "native_docking_wall_seconds": 1.7371922849997645,
+            "dock_time": {
+              "process_cpu_seconds": 6.709373171,
+              "wall_seconds": 6.712855542
+            },
+            "recovery": null,
+            "fixed_name_recovery": null,
+            "planned": 4,
+            "complete": true
+          }
+        },
+        "ensemble_to_reference_cpu_ratio": 0.9704301272349067
+      }
+    }
+  },
+  "benzene_primary": {
+    "paired_blocks": [
+      {
+        "block": "A",
+        "ensemble_recovered": true,
+        "reference_only_recovered": true,
+        "complete": true
+      },
+      {
+        "block": "B",
+        "ensemble_recovered": true,
+        "reference_only_recovered": true,
+        "complete": true
+      }
+    ],
+    "ensemble_only_blocks": 0,
+    "reference_only_blocks": 0,
+    "cpu_ratio": 1.0147818162919775,
+    "cost_parity": true,
+    "registered_benefit_met": false
+  }
+}

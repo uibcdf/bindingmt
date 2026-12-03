@@ -1,0 +1,59 @@
+{
+  "bindingmt": "0.4.0+13.g446cf241",
+  "study_sha256": "44b295ff8915f9b89f3464017fb16a0decc2917b59be01cdd155db21a3bf50b2",
+  "verified_native_jobs": 28,
+  "verified_original_poses": 70,
+  "verified_named_entries": {
+    "benzene_ensemble": {
+      "job_id": "benzene-r3-s53",
+      "mapped_poses": 1,
+      "original_poses": 3,
+      "analyses": {
+        "hbonds": {
+          "evaluated_frames": [
+            0
+          ],
+          "occurrences": 0
+        },
+        "hydrophobic": {
+          "evaluated_frames": [
+            0
+          ],
+          "occurrences": 15
+        }
+      }
+    },
+    "benzene_reference_only": {
+      "job_id": "benzene-r0-s229",
+      "mapped_poses": 1,
+      "original_poses": 3,
+      "analyses": {
+        "hbonds": {
+          "evaluated_frames": [
+            0
+          ],
+          "occurrences": 0
+        },
+        "hydrophobic": {
+          "evaluated_frames": [
+            0
+          ],
+          "occurrences": 15
+        }
+      }
+    },
+    "p-xylene_ensemble": {
+      "job_id": "p-xylene-r1-s17",
+      "mapped_poses": 4,
+      "original_poses": 4,
+      "analyses": {}
+    },
+    "p-xylene_reference_only": {
+      "job_id": "p-xylene-r0-s197",
+      "mapped_poses": 3,
+      "original_poses": 3,
+      "analyses": {}
+    }
+  },
+  "summary_recomputed": true
+}

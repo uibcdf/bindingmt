@@ -1,0 +1,94 @@
+{
+  "owner_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/103",
+  "prescription_commit": "56e67513e86cf1be590315e0488579587bbad74c",
+  "prescription_sha256": "42c02f4e55ca2b60fc75211c5caf7cd46cba76e25a99219954783e8ca87bab1b",
+  "runtime": {
+    "bindingmt_native_source": "1e299e5548c157dd62427a50f293b959037d6474",
+    "bindingmt_packager_source": "d08feaa177ef2b092978b30c1d4638312aa48364",
+    "bindingmt_editable_metadata": "5bbf219c4b5cb11fd7d942a2c9de2e4147d17916",
+    "molsysmt_source": "b8208fe8dafcef58795870b156d80de8072ebd1b",
+    "vina_version": "1.2.7",
+    "rdkit_version": "2026.9.2",
+    "default_quantity_policy": "Pint nm/ps"
+  },
+  "independent_receiver": {
+    "recipe_source": "1965d7d021522ae996486e711f4c6ea5d172d2bb",
+    "wheel": "bindingmt-0.4.0+13.g446cf241-py3-none-any.whl",
+    "wheel_sha256": "0d82f799b42c124bd65ec0b5e7f7d1fc5654195eff03fe6baa89b0ae082d4257",
+    "isolated_noneditable_install": true,
+    "vina_available": false,
+    "original_study_identity_verified": true
+  },
+  "output": {
+    "zip": "comparison-study.zip",
+    "bytes": 22196681,
+    "sha256": "dca79ba19939147e63fd2bd8f455429d0f1ce1a7bb49a37639e6dec90d16c42b",
+    "members": {
+      "study.h5bdm": "44b295ff8915f9b89f3464017fb16a0decc2917b59be01cdd155db21a3bf50b2",
+      "summary.json": "de166d38bab8cabaf15619501b092aea8ca74ae8ed7f5a14b40863c9d1bcf0f6",
+      "readback.json": "6273aed281520deed241978e59531a3e59a987df54cfd3bd22de3e3bc15086b5",
+      "study_receiving.py": "283ec5fb41ffdb149bcb947ceb958dcf39c35ff3caa4c91bfadbfa185efa5115"
+    },
+    "sha256sums_manifest_sha256": "f30fd8054578d1cfd286e4ad36ba094005920f2186c18cbd0a4a5f7c12289fed"
+  },
+  "resource_policy": {
+    "host": "Ixtlilton",
+    "site_profile_sha256": "45231302dee94e758f4437be91cf1692f9b8b65b8969b846b841f7ca1346cf3d",
+    "member_profile_sha256": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939",
+    "scope": "Serial light scientific cells with one pinned logical CPU, one native worker and a maximum of 120 seconds per cell."
+  },
+  "runs": {
+    "native": {
+      "exit_code": 0,
+      "seconds": 82.362,
+      "minimum_kib": 47773008,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "run": "bmt050-comparison-native-01",
+      "peak_rss_kib": 785332
+    },
+    "pack": {
+      "exit_code": 0,
+      "seconds": 64.86,
+      "minimum_kib": 47369044,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "run": "bmt050-comparison-pack-01",
+      "peak_rss_kib": 891820
+    },
+    "detached": {
+      "exit_code": 0,
+      "seconds": 14.025,
+      "minimum_kib": 47583620,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "run": "bmt050-comparison-detached-01",
+      "peak_rss_kib": 708856
+    },
+    "tests": {
+      "exit_code": 0,
+      "seconds": 26.794,
+      "minimum_kib": 47589432,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null,
+      "run": "bmt050-comparison-result-tests",
+      "peak_rss_kib": 480512
+    }
+  },
+  "local_tests": {
+    "selection": [
+      "tests/test_h5bdm.py",
+      "tests/test_symmetry_evaluation.py"
+    ],
+    "passed": 72
+  },
+  "hosted_ci": "Not run for this incremental checkpoint."
+}

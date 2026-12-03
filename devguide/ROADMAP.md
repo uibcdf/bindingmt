@@ -485,9 +485,9 @@ study of the reference 181L receptor and its verified ensemble.
 The integration branch includes the frozen release, MM/GBSA and HADDOCK3
 receiving history. The first 181L pair admitted the four verified receptors,
 searched two occurrences and reopened their named study. The
-[comparative registration](validation/data/site_ensemble_181l/docking_comparison_2026-12-03/README.md) fixes 28 distinct
-searches for benzene and para-xylene. Next execute and reopen the registered
-study. Chromium
+[completed comparison](validation/data/site_ensemble_181l/docking_comparison_2026-12-03/README.md) preserves 28
+searches and 70 poses for benzene and para-xylene. Both benzene arms recovered
+in both paired blocks and the detached study reopened successfully. Chromium
 reopened the reordered E4 case and displayed its bound pose and two
 analysis counts. Complete E4 filters, empty states and scene replacement. [181L paired receipt](validation/data/site_ensemble_181l/docking_pair_2026-12-03/README.md) ·
 [E4 browser inputs](validation/data/e4_browser_2026-12-03/README.md) ·

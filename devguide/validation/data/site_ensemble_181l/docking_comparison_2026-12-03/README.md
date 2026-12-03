@@ -1,10 +1,12 @@
 # Registered 181L receptor-ensemble comparison
 
-BindingMT will compare four available receptor geometries with repeated
-searches on the archived reference geometry at the same number of Vina
-calls. The [prescription](prescription.json) fixes the inputs, conditions,
-full execution order, recovery rule and CPU criterion before any registered
-search starts. Both ligands are development inputs. The seed-42
+BindingMT compared four receptor geometries with repeated searches on the
+archived 181L reference. All 28 distinct Vina calls finished, returning
+70 original poses. Both arms recovered benzene in both paired blocks.
+The comparison met the docking CPU parity criterion and did not meet the
+registered ensemble-benefit criterion. The
+[prescription](prescription.json) remains the original pre-run record.
+Both ligands are development inputs. The seed-42
 [rehearsal](../docking_pair_2026-12-03/README.md) remains a separate population.
 [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103).
 
@@ -17,7 +19,7 @@ search starts. Both ligands are development inputs. The seed-42
   checks the mapped bond endpoints and combines the deposited topology
   and coordinates with the declared aromatic SMILES state.
   The same fixed-state hydrogen, Gasteiger–Marsili charge and AutoDock4
-  typing procedures apply to both ligands. BindingMT will compare
+  typing procedures apply to both ligands. The comparison measures
   preparation, native completion and pose retention for this control.
   The deposited chemical state remains in its original mmCIF. An assessed
   187L-to-181L atom and frame correspondence would be needed for
@@ -76,7 +78,70 @@ ligands and all four receptors. The successful preparation took 34.06 s
 on one logical CPU. The preflight stopped before docking.
 [Input and resource receipt](preflight-receipt.json).
 
-The next execution step is
-to run the listed jobs in order, preserving each result and audit before
-advancing. Reopen the mapped named study in a separate installation after
-completing both arms.
+## Observed recovery and cost
+
+| Ligand and arm | Completed searches | Returned poses | First / top three / any recovered | Dock CPU (s) | Cold CPU (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Benzene, ensemble | 8 | 16 | 7 / 7 / 7 | 12.040 | 33.049 |
+| Benzene, reference only | 8 | 17 | 8 / 8 / 8 | 11.864 | 18.167 |
+| Para-xylene, ensemble | 8 | 23 | — | 12.932 | 33.653 |
+| Para-xylene, reference only | 8 | 24 | — | 13.124 | 19.137 |
+
+The arm rows count the four shared jobs in both applicable arms. Both
+benzene blocks recovered in both arms. The pooled ensemble/reference
+docking CPU ratio was 1.0148, with ratios of 1.0414 and 0.9897 in blocks A
+and B. The sole symmetry-aware miss was occurrence 2 with seed 17.
+Its closest pose was 9.024 Å from the observed benzene. Fixed-name RMSD
+counted three first-pose and six any-pose successes in each arm. The
+cold cost charges each arm once per required prepared input for each ligand.
+It includes four receptor preparations for the ensemble and one for the
+reference-only arm. [Measured summary](summary.json).
+
+## Saved study and independent receiving
+
+The H5BDM includes the original 28 native records, captured PDBQT bytes,
+per-job measurements and audit, and four named entries. Each entry uses
+the first nonempty job exclusive to its arm, in registered order for that
+ligand. Each benzene entry retains all original result rows and maps the
+first pose to a single carrier frame. MolSysMT evaluated both selected poses
+with the existing E4 methods. Each frame has zero observed hydrogen bonds
+and 15 hydrophobic atom-pair occurrences. The two para-xylene entries retain
+all seven of their mapped poses. Their recovery fields are unassessed.
+The merged carriers drop the original per-role charge and type assignment
+records. Their exact submitted PDBQT and preparation provenance remain in
+the native job archives.
+
+A receiving process opened the relocated H5BDM with an independently
+installed BindingMT wheel and no Vina installation. It verified all 28
+captured input pairs, all 70 original pose records, nine saved geometry
+bindings, the two evaluated interaction inventories and the summary
+recomputed from stored distances and timings.
+[Portable study](comparison-study.zip) · [Receiving receipt](readback.json) ·
+[Execution receipt](execution.json).
+
+## Reproduce
+
+Use the qualified source environment on one pinned CPU for the native
+comparison. The runner accepts the same output directory to verify
+completed records and continue outstanding jobs under the same execution
+profile. The packager requires a new directory and uses the saved timings.
+
+```bash
+recipes=devguide/validation/data/site_ensemble_181l/docking_comparison_2026-12-03
+ensemble=/path/to/bindingmt-181l-site-ensemble-0.1.zip
+crystals=devguide/validation/data/free_energy_lysozyme_2026-12-02/inputs.zip
+
+taskset -c "$CPU" env PYTHONPATH=. python "$recipes/run_comparison.py" \
+    "$ensemble" "$crystals" "$work/native"
+taskset -c "$CPU" env PYTHONPATH=. python "$recipes/pack_comparison.py" \
+    "$ensemble" "$crystals" "$work/native" "$work/packed"
+```
+
+Set `CPU` to the assigned logical CPU and `work` to a writable directory
+in the admitted execution environment. Apply the host's worker and resource
+limits. To receive the published archive without Vina, extract the ZIP, run
+`sha256sum -c SHA256SUMS` and call
+`python study_receiving.py study.h5bdm new-readback.json` from an independent
+BindingMT installation. The saved results support this two-block development
+comparison. The live browser filters and a held-out assessment retain their
+separate acceptance criteria.
