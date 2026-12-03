@@ -2,7 +2,8 @@
 
 import argparse
 import json
-from hashlib import sha256
+from hashlib import file_digest, sha256
+from math import isfinite
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -20,8 +21,6 @@ def read_json(path):
 
 def file_sha(path):
     with path.open('rb') as stream:
-        from hashlib import file_digest
-
         return file_digest(stream, 'sha256').hexdigest()
 
 
@@ -159,6 +158,39 @@ def cpu_ratio(arms):
     return ensemble / reference if reference else None
 
 
+def verify_evaluation(record, declared, criterion):
+    poses = record['result']['poses']
+    assert [(row['pose_id'], row['rank']) for row in poses] == [
+        (row['pose_id'], row['rank']) for row in declared['scores']
+    ]
+    if record['job']['ligand'] != criterion['ligand']:
+        assert declared['recovery'] is declared['fixed_name_recovery'] is None
+        return
+    evaluation = declared['evaluation']
+    cutoff = criterion['cutoff']['value']
+    assert criterion['cutoff']['unit'] == 'angstrom'
+    assert evaluation['criterion']['cutoff'] == cutoff
+    assert evaluation['n_poses'] == len(poses)
+    corrected = evaluation['symmetry_evaluation']['poses'] if poses else []
+    for rows, field in (
+        (evaluation['poses'], 'fixed_name_recovery'),
+        (corrected, 'recovery'),
+    ):
+        assert [(row['pose_id'], row['rank']) for row in rows] == [
+            (row['pose_id'], row['rank']) for row in poses
+        ]
+        assert all(isfinite(row['rmsd']) and row['rmsd'] >= 0 for row in rows)
+        recovered = [row['rmsd'] <= cutoff for row in rows]
+        assert recovered == [row['recovered'] for row in rows]
+        assert declared[field] == dict(
+            zip(
+                SEARCH_LEVELS,
+                (any(recovered[:1]), any(recovered[:3]), any(recovered)),
+                strict=True,
+            )
+        )
+
+
 def verify_study(path, receipt):
     with TemporaryDirectory(prefix='bmt-181l-study-reader-') as directory:
         scratch = Path(directory)
@@ -200,6 +232,11 @@ def verify_study(path, receipt):
                     assert record['result']['provenance']['seed'] == job['seed']
                     bmt.verify_captured_inputs(
                         record['result']['provenance']['backend_artifacts']
+                    )
+                    verify_evaluation(
+                        record,
+                        ledger['evaluations'][job['id']],
+                        specification['recovery'],
                     )
                     records.append(record)
             readbacks = {}
