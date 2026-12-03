@@ -1,0 +1,29 @@
+{
+  "question": "Can the reference and first sampled occurrence of the relocated 181L ensemble use one declared Vina box and preserve all returned poses in an independently reopened H5BDM study?",
+  "ensemble_zip_sha256": "2456d893ee28d083ecd4f9c8959a23e11db3d113a0e4ab078b0f75cc9679795c",
+  "ensemble_manifest_sha256": "cc7e82af3bbcb009f3c4ae837e899b5c7f3782e3c7928b19f285430863d8f571",
+  "jobs": {
+    "reference": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+    "sampled": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1"
+  },
+  "ligand": {
+    "identity": "181L BNZ, benzene in the archived observed six-carbon order",
+    "source_pdb_sha256": "77018feaaa65bb22dea47c784e8c059b0ccc09cd6dc7442b79cce83f3170985f"
+  },
+  "search_box": {
+    "anchor": "Cartesian bounds of the original observed BNZ carbon atoms in the shared 181L axes",
+    "padding": {"value": 8, "unit": "angstrom"}
+  },
+  "protocol": {
+    "scoring": "vina",
+    "cpu": 1,
+    "seed": 42,
+    "exhaustiveness": 1,
+    "n_poses": 5,
+    "energy_range": 3.0,
+    "capture_backend_inputs": true,
+    "collect_timings": true
+  },
+  "rmsd_cutoff": {"value": 2.5, "unit": "angstrom"},
+  "scope": "Two native calls, one paired seed and one development ligand. Each archive must preserve its own occurrence, scores, poses and coverage. Positional RMSD uses the original carbon correspondence in the common receptor frame. Retain each outcome regardless of recovery."
+}
