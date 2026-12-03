@@ -177,8 +177,10 @@ check. Remote CI remains skipped for this increment.
 BindingMT independently reopened the verified four-occurrence ZIP and sent
 one seed-42 benzene search to Vina on each of two receptors. The saved pair
 retains the occurrence identities, common box and every returned pose.
-This rehearsal supplies input and archive evidence for the proposed
-larger docking comparison. [Paired docking receipt](../validation/data/site_ensemble_181l/docking_pair_2026-12-03/README.md).
+This rehearsal supplies input and archive evidence for the larger docking
+comparison. The [registered 28-job comparison](../validation/data/site_ensemble_181l/docking_comparison_2026-12-03/README.md) defines
+both development ligands, the two paired blocks and the cost criterion.
+Next execute its per-job ledger and reopen the named study. [Paired docking receipt](../validation/data/site_ensemble_181l/docking_pair_2026-12-03/README.md).
 
 ## Accessibility qualification
 

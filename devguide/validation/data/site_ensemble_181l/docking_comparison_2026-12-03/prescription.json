@@ -1,0 +1,437 @@
+{
+  "schema_version": "1.0",
+  "owner_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/103",
+  "scope": "Two ligands at the deposited 181L site in a development comparison.",
+  "ensemble": {
+    "zip_sha256": "2456d893ee28d083ecd4f9c8959a23e11db3d113a0e4ab078b0f75cc9679795c",
+    "manifest_sha256": "cc7e82af3bbcb009f3c4ae837e899b5c7f3782e3c7928b19f285430863d8f571",
+    "occurrence_ids": [
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1",
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/2",
+      "cf75aa5a-6038-4e6e-960a-763ffd8a1945/3"
+    ],
+    "reference_occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+    "site_atom_count": 35,
+    "structure_index": 0,
+    "chemical_state_index": 0
+  },
+  "ligands": {
+    "benzene": {
+      "state_id": "181L-BNZ-explicit-benzene",
+      "source": "MolSysMT archived 181L PDB, BNZ, C1 through C6 in file order",
+      "source_sha256": "77018feaaa65bb22dea47c784e8c059b0ccc09cd6dc7442b79cce83f3170985f",
+      "formal_charge_e": 0,
+      "heavy_atom_count": 6,
+      "use": "Observed recovery control, previously used to define the site."
+    },
+    "p-xylene": {
+      "state_id": "187L-PXY-explicit-p-xylene",
+      "source": "Frozen 187L crystal from the archived lysozyme references, PXY, unaligned",
+      "archive_sha256": "e0b23298f100d78efea30fb3736d02dcb0eaeca4948091e51fdb3f8c16ccd4c1",
+      "member": "crystals/187L.cif",
+      "source_sha256": "8db78482b0138092a1c8bb134fb9fc18466a25fb2393d366a645af9d64275bde",
+      "source_atom_names": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C1'",
+        "C4'"
+      ],
+      "template_smiles": "Cc1ccc(C)cc1",
+      "template_indices_in_source_order": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        0,
+        5
+      ],
+      "formal_charge_e": 0,
+      "heavy_atom_count": 8,
+      "use": "Related development cross-docking control for preparation, search completion and pose retention. No adopted 187L-to-181L pose correspondence.",
+      "connectivity_policy": "Check identical mapped unordered edges. Use the declared SMILES aromatic graph for docking and pair it with the original 187L coordinates. Keep the mmCIF chemical state as received."
+    }
+  },
+  "box": {
+    "anchor": "Cartesian bounds of the original observed BNZ carbon atoms in the shared 181L axes",
+    "padding": {
+      "value": 8,
+      "unit": "angstrom"
+    },
+    "effective_center_angstrom": [
+      26.9075,
+      6.135,
+      4.1855
+    ],
+    "effective_lengths_angstrom": [
+      17.859,
+      18.122,
+      18.567
+    ]
+  },
+  "engine": {
+    "name": "AutoDock Vina",
+    "version": "1.2.7",
+    "scoring": "vina",
+    "cpu": 1,
+    "exhaustiveness": 1,
+    "n_poses": 5,
+    "energy_range": 3.0,
+    "capture_backend_inputs": true,
+    "collect_timings": true
+  },
+  "paired_blocks": [
+    {
+      "id": "A",
+      "ensemble_seed": 17,
+      "reference_only_seeds": [
+        17,
+        79,
+        101,
+        137
+      ]
+    },
+    {
+      "id": "B",
+      "ensemble_seed": 53,
+      "reference_only_seeds": [
+        53,
+        163,
+        197,
+        229
+      ]
+    }
+  ],
+  "jobs_in_execution_order": [
+    {
+      "id": "benzene-r0-s229",
+      "block": "B",
+      "ligand": "benzene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "seed": 229,
+      "arms": [
+        "reference_only"
+      ]
+    },
+    {
+      "id": "p-xylene-r1-s17",
+      "block": "A",
+      "ligand": "p-xylene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1",
+      "seed": 17,
+      "arms": [
+        "ensemble"
+      ]
+    },
+    {
+      "id": "p-xylene-r1-s53",
+      "block": "B",
+      "ligand": "p-xylene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1",
+      "seed": 53,
+      "arms": [
+        "ensemble"
+      ]
+    },
+    {
+      "id": "p-xylene-r0-s197",
+      "block": "B",
+      "ligand": "p-xylene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "seed": 197,
+      "arms": [
+        "reference_only"
+      ]
+    },
+    {
+      "id": "p-xylene-r0-s17",
+      "block": "A",
+      "ligand": "p-xylene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "seed": 17,
+      "arms": [
+        "ensemble",
+        "reference_only"
+      ]
+    },
+    {
+      "id": "p-xylene-r0-s229",
+      "block": "B",
+      "ligand": "p-xylene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "seed": 229,
+      "arms": [
+        "reference_only"
+      ]
+    },
+    {
+      "id": "benzene-r0-s79",
+      "block": "A",
+      "ligand": "benzene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "seed": 79,
+      "arms": [
+        "reference_only"
+      ]
+    },
+    {
+      "id": "p-xylene-r0-s163",
+      "block": "B",
+      "ligand": "p-xylene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "seed": 163,
+      "arms": [
+        "reference_only"
+      ]
+    },
+    {
+      "id": "p-xylene-r0-s101",
+      "block": "A",
+      "ligand": "p-xylene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "seed": 101,
+      "arms": [
+        "reference_only"
+      ]
+    },
+    {
+      "id": "benzene-r0-s17",
+      "block": "A",
+      "ligand": "benzene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "seed": 17,
+      "arms": [
+        "ensemble",
+        "reference_only"
+      ]
+    },
+    {
+      "id": "p-xylene-r2-s53",
+      "block": "B",
+      "ligand": "p-xylene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/2",
+      "seed": 53,
+      "arms": [
+        "ensemble"
+      ]
+    },
+    {
+      "id": "benzene-r0-s101",
+      "block": "A",
+      "ligand": "benzene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "seed": 101,
+      "arms": [
+        "reference_only"
+      ]
+    },
+    {
+      "id": "p-xylene-r0-s137",
+      "block": "A",
+      "ligand": "p-xylene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "seed": 137,
+      "arms": [
+        "reference_only"
+      ]
+    },
+    {
+      "id": "benzene-r0-s163",
+      "block": "B",
+      "ligand": "benzene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "seed": 163,
+      "arms": [
+        "reference_only"
+      ]
+    },
+    {
+      "id": "benzene-r0-s137",
+      "block": "A",
+      "ligand": "benzene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "seed": 137,
+      "arms": [
+        "reference_only"
+      ]
+    },
+    {
+      "id": "benzene-r0-s53",
+      "block": "B",
+      "ligand": "benzene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "seed": 53,
+      "arms": [
+        "ensemble",
+        "reference_only"
+      ]
+    },
+    {
+      "id": "p-xylene-r2-s17",
+      "block": "A",
+      "ligand": "p-xylene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/2",
+      "seed": 17,
+      "arms": [
+        "ensemble"
+      ]
+    },
+    {
+      "id": "p-xylene-r0-s53",
+      "block": "B",
+      "ligand": "p-xylene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "seed": 53,
+      "arms": [
+        "ensemble",
+        "reference_only"
+      ]
+    },
+    {
+      "id": "benzene-r3-s53",
+      "block": "B",
+      "ligand": "benzene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/3",
+      "seed": 53,
+      "arms": [
+        "ensemble"
+      ]
+    },
+    {
+      "id": "benzene-r2-s17",
+      "block": "A",
+      "ligand": "benzene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/2",
+      "seed": 17,
+      "arms": [
+        "ensemble"
+      ]
+    },
+    {
+      "id": "p-xylene-r3-s17",
+      "block": "A",
+      "ligand": "p-xylene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/3",
+      "seed": 17,
+      "arms": [
+        "ensemble"
+      ]
+    },
+    {
+      "id": "benzene-r0-s197",
+      "block": "B",
+      "ligand": "benzene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "seed": 197,
+      "arms": [
+        "reference_only"
+      ]
+    },
+    {
+      "id": "benzene-r1-s53",
+      "block": "B",
+      "ligand": "benzene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1",
+      "seed": 53,
+      "arms": [
+        "ensemble"
+      ]
+    },
+    {
+      "id": "p-xylene-r3-s53",
+      "block": "B",
+      "ligand": "p-xylene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/3",
+      "seed": 53,
+      "arms": [
+        "ensemble"
+      ]
+    },
+    {
+      "id": "benzene-r3-s17",
+      "block": "A",
+      "ligand": "benzene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/3",
+      "seed": 17,
+      "arms": [
+        "ensemble"
+      ]
+    },
+    {
+      "id": "p-xylene-r0-s79",
+      "block": "A",
+      "ligand": "p-xylene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "seed": 79,
+      "arms": [
+        "reference_only"
+      ]
+    },
+    {
+      "id": "benzene-r2-s53",
+      "block": "B",
+      "ligand": "benzene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/2",
+      "seed": 53,
+      "arms": [
+        "ensemble"
+      ]
+    },
+    {
+      "id": "benzene-r1-s17",
+      "block": "A",
+      "ligand": "benzene",
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1",
+      "seed": 17,
+      "arms": [
+        "ensemble"
+      ]
+    }
+  ],
+  "recovery": {
+    "ligand": "benzene",
+    "primary_metric": "chemically constrained positional RMSD on the six ordered heavy atoms; use the minimum across MolSysMT-declared chemical correspondences",
+    "frame": "shared 181L receptor axes; no fit or imaging",
+    "cutoff": {
+      "value": 2.5,
+      "unit": "angstrom"
+    },
+    "search_summaries": [
+      "first returned",
+      "first three returned",
+      "any returned"
+    ],
+    "primary_unit": "paired four-search block",
+    "block_success": "At least one returned benzene pose meets the cutoff in any of the four complete searches in that arm and block.",
+    "benefit_rule": "At least one ensemble-only recovered block and zero reference-only recovered blocks, with both blocks complete and the CPU parity gate met.",
+    "evaluated_empty": "Counts as a finished search with no recovery.",
+    "missing_or_failed": "Affected block is incomplete. Retain the affected jobs and report outcomes without the benefit verdict until all benzene jobs are evaluable.",
+    "secondary_metric": "Fixed-name positional RMSD in the same frame for continuity with the seed-42 rehearsal."
+  },
+  "cost": {
+    "primary": "Process CPU seconds around the public dock call with prepared inputs and initialized imports; audit and result export happen outside the timing bracket.",
+    "population": "Benzene only. For each paired block and its pooled total, sum CPU seconds in each arm and charge matching shared calls once to each arm from their single measurement.",
+    "parity_rule": "Both benzene blocks are complete and the pooled ensemble CPU total divided by the pooled reference-only CPU total is within [0.90, 1.10], inclusive.",
+    "report_also": [
+      "per-block CPU ratios",
+      "Vina native wall time",
+      "public dock wall time",
+      "ligand and per-occurrence preparation CPU and wall time",
+      "cold-arm costs with inputs charged once per arm and shared ligand prep included in both",
+      "p-xylene cost in its own population"
+    ],
+    "controls": "Same pinned one-CPU environment, with a registered interleaved execution order and common CPU affinity. Resume under the same execution profile. Report interruptions and out-of-profile measurements; an incomplete comparable cost trace leaves parity unassessed."
+  },
+  "analysis_exclusions": [
+    "The two measured seed-42 rehearsal jobs stay in the rehearsal population.",
+    "Both ligands are development inputs and are excluded from a later held-out assessment.",
+    "P-xylene contributes feasibility and retention data only. Report separate native scores with no affinity interpretation.",
+    "Two paired blocks do not estimate general ensemble benefit or justify a significance claim."
+  ]
+}

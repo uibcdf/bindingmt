@@ -1,0 +1,828 @@
+{
+  "owner_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/103",
+  "prescription_sha256": "42c02f4e55ca2b60fc75211c5caf7cd46cba76e25a99219954783e8ca87bab1b",
+  "software": {
+    "bindingmt": "0.4.0+20.g5bbf219c",
+    "molsysmt": "0.23.0+1045.gbe9aadc06",
+    "rdkit": "2026.9.2",
+    "vina": "1.2.7"
+  },
+  "job_matrix": {
+    "distinct_native_jobs": 28,
+    "ensemble_entries": 16,
+    "reference_only_entries": 16,
+    "shared_entries": 4
+  },
+  "ligands": {
+    "benzene": {
+      "state_id": "181L-BNZ-explicit-benzene",
+      "source_atom_indices": [
+        1299,
+        1300,
+        1301,
+        1302,
+        1303,
+        1304
+      ],
+      "written_atom_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "atoms": 6,
+      "partial_charge_total_e": 0.0,
+      "pdbqt_sha256": "cd4848eaa41a7e9357ca4e376b140ba053749ff251aefb5cd030f4261b34d20e",
+      "vina_parser_admitted": true,
+      "declared_heavy_atom_correspondences": 12
+    },
+    "p-xylene": {
+      "state_id": "187L-PXY-explicit-p-xylene",
+      "source_atom_indices": [
+        1299,
+        1300,
+        1301,
+        1302,
+        1303,
+        1304,
+        1305,
+        1306
+      ],
+      "written_atom_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "atoms": 8,
+      "partial_charge_total_e": 4.163336342344337e-17,
+      "pdbqt_sha256": "3a3da636d89b492181c51473b9c387430d4557a846613409a7c8b7c792213e62",
+      "vina_parser_admitted": true
+    }
+  },
+  "occurrence_admission": {
+    "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1": {
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1",
+      "archive_structure_index": 1,
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "carrier_sha256": "2e8984d24dad35c0538ab2810e943cf489d137eb33d5dac1d84a3e6c3f38d1f0",
+      "site_source_and_written_indices": [
+        [
+          650,
+          650
+        ],
+        [
+          651,
+          651
+        ],
+        [
+          652,
+          652
+        ],
+        [
+          653,
+          653
+        ],
+        [
+          654,
+          654
+        ],
+        [
+          655,
+          655
+        ],
+        [
+          656,
+          656
+        ],
+        [
+          657,
+          657
+        ],
+        [
+          674,
+          674
+        ],
+        [
+          675,
+          675
+        ],
+        [
+          676,
+          676
+        ],
+        [
+          677,
+          677
+        ],
+        [
+          678,
+          678
+        ],
+        [
+          679,
+          679
+        ],
+        [
+          680,
+          680
+        ],
+        [
+          767,
+          767
+        ],
+        [
+          768,
+          768
+        ],
+        [
+          769,
+          769
+        ],
+        [
+          770,
+          770
+        ],
+        [
+          771,
+          771
+        ],
+        [
+          855,
+          855
+        ],
+        [
+          856,
+          856
+        ],
+        [
+          857,
+          857
+        ],
+        [
+          858,
+          858
+        ],
+        [
+          859,
+          859
+        ],
+        [
+          860,
+          860
+        ],
+        [
+          861,
+          861
+        ],
+        [
+          903,
+          903
+        ],
+        [
+          904,
+          904
+        ],
+        [
+          905,
+          905
+        ],
+        [
+          906,
+          906
+        ],
+        [
+          907,
+          907
+        ],
+        [
+          908,
+          908
+        ],
+        [
+          909,
+          909
+        ],
+        [
+          910,
+          910
+        ]
+      ],
+      "prepared_receptor_atoms": 1615,
+      "generated_hydrogen_names_changed_for_pdbqt": 1313,
+      "total_charge_e": 7.999999999999996,
+      "vina_parser_admitted": true,
+      "pdbqt_sha256": "c643fb319acbe1cf6da587fc09464d19c46b08bb404f8bcfec7b823f99ae6b95"
+    },
+    "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0": {
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "archive_structure_index": 0,
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "carrier_sha256": "a1e45f9d0427404207f8415f5763251853296684cbeaf82bebf4ce413070a11b",
+      "site_source_and_written_indices": [
+        [
+          650,
+          650
+        ],
+        [
+          651,
+          651
+        ],
+        [
+          652,
+          652
+        ],
+        [
+          653,
+          653
+        ],
+        [
+          654,
+          654
+        ],
+        [
+          655,
+          655
+        ],
+        [
+          656,
+          656
+        ],
+        [
+          657,
+          657
+        ],
+        [
+          674,
+          674
+        ],
+        [
+          675,
+          675
+        ],
+        [
+          676,
+          676
+        ],
+        [
+          677,
+          677
+        ],
+        [
+          678,
+          678
+        ],
+        [
+          679,
+          679
+        ],
+        [
+          680,
+          680
+        ],
+        [
+          767,
+          767
+        ],
+        [
+          768,
+          768
+        ],
+        [
+          769,
+          769
+        ],
+        [
+          770,
+          770
+        ],
+        [
+          771,
+          771
+        ],
+        [
+          855,
+          855
+        ],
+        [
+          856,
+          856
+        ],
+        [
+          857,
+          857
+        ],
+        [
+          858,
+          858
+        ],
+        [
+          859,
+          859
+        ],
+        [
+          860,
+          860
+        ],
+        [
+          861,
+          861
+        ],
+        [
+          903,
+          903
+        ],
+        [
+          904,
+          904
+        ],
+        [
+          905,
+          905
+        ],
+        [
+          906,
+          906
+        ],
+        [
+          907,
+          907
+        ],
+        [
+          908,
+          908
+        ],
+        [
+          909,
+          909
+        ],
+        [
+          910,
+          910
+        ]
+      ],
+      "prepared_receptor_atoms": 1615,
+      "generated_hydrogen_names_changed_for_pdbqt": 1313,
+      "total_charge_e": 7.999999999999996,
+      "vina_parser_admitted": true,
+      "pdbqt_sha256": "60950cc10ea146ebe4eff7454f2789a206a5b80f531d9c27990d2a101869ce32"
+    },
+    "cf75aa5a-6038-4e6e-960a-763ffd8a1945/2": {
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/2",
+      "archive_structure_index": 2,
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "carrier_sha256": "fc0bfd92e0ab77c50f31add9ff37f8322c03510154e72661655d779377c3bf18",
+      "site_source_and_written_indices": [
+        [
+          650,
+          650
+        ],
+        [
+          651,
+          651
+        ],
+        [
+          652,
+          652
+        ],
+        [
+          653,
+          653
+        ],
+        [
+          654,
+          654
+        ],
+        [
+          655,
+          655
+        ],
+        [
+          656,
+          656
+        ],
+        [
+          657,
+          657
+        ],
+        [
+          674,
+          674
+        ],
+        [
+          675,
+          675
+        ],
+        [
+          676,
+          676
+        ],
+        [
+          677,
+          677
+        ],
+        [
+          678,
+          678
+        ],
+        [
+          679,
+          679
+        ],
+        [
+          680,
+          680
+        ],
+        [
+          767,
+          767
+        ],
+        [
+          768,
+          768
+        ],
+        [
+          769,
+          769
+        ],
+        [
+          770,
+          770
+        ],
+        [
+          771,
+          771
+        ],
+        [
+          855,
+          855
+        ],
+        [
+          856,
+          856
+        ],
+        [
+          857,
+          857
+        ],
+        [
+          858,
+          858
+        ],
+        [
+          859,
+          859
+        ],
+        [
+          860,
+          860
+        ],
+        [
+          861,
+          861
+        ],
+        [
+          903,
+          903
+        ],
+        [
+          904,
+          904
+        ],
+        [
+          905,
+          905
+        ],
+        [
+          906,
+          906
+        ],
+        [
+          907,
+          907
+        ],
+        [
+          908,
+          908
+        ],
+        [
+          909,
+          909
+        ],
+        [
+          910,
+          910
+        ]
+      ],
+      "prepared_receptor_atoms": 1615,
+      "generated_hydrogen_names_changed_for_pdbqt": 1313,
+      "total_charge_e": 7.999999999999996,
+      "vina_parser_admitted": true,
+      "pdbqt_sha256": "c4fd84a5a5ef375b7640207ae029fbc9e58d681a73f8f177c8b3117f8003cbc7"
+    },
+    "cf75aa5a-6038-4e6e-960a-763ffd8a1945/3": {
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/3",
+      "archive_structure_index": 3,
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "carrier_sha256": "780bdedf90f34c3b2ae3a8f6ef5f63457f015678562e177faaa8632992ea8872",
+      "site_source_and_written_indices": [
+        [
+          650,
+          650
+        ],
+        [
+          651,
+          651
+        ],
+        [
+          652,
+          652
+        ],
+        [
+          653,
+          653
+        ],
+        [
+          654,
+          654
+        ],
+        [
+          655,
+          655
+        ],
+        [
+          656,
+          656
+        ],
+        [
+          657,
+          657
+        ],
+        [
+          674,
+          674
+        ],
+        [
+          675,
+          675
+        ],
+        [
+          676,
+          676
+        ],
+        [
+          677,
+          677
+        ],
+        [
+          678,
+          678
+        ],
+        [
+          679,
+          679
+        ],
+        [
+          680,
+          680
+        ],
+        [
+          767,
+          767
+        ],
+        [
+          768,
+          768
+        ],
+        [
+          769,
+          769
+        ],
+        [
+          770,
+          770
+        ],
+        [
+          771,
+          771
+        ],
+        [
+          855,
+          855
+        ],
+        [
+          856,
+          856
+        ],
+        [
+          857,
+          857
+        ],
+        [
+          858,
+          858
+        ],
+        [
+          859,
+          859
+        ],
+        [
+          860,
+          860
+        ],
+        [
+          861,
+          861
+        ],
+        [
+          903,
+          903
+        ],
+        [
+          904,
+          904
+        ],
+        [
+          905,
+          905
+        ],
+        [
+          906,
+          906
+        ],
+        [
+          907,
+          907
+        ],
+        [
+          908,
+          908
+        ],
+        [
+          909,
+          909
+        ],
+        [
+          910,
+          910
+        ]
+      ],
+      "prepared_receptor_atoms": 1615,
+      "generated_hydrogen_names_changed_for_pdbqt": 1313,
+      "total_charge_e": 7.999999999999996,
+      "vina_parser_admitted": true,
+      "pdbqt_sha256": "b2c74879f48325c64422fc681a2c03186a540c78a583f1c942662f7084c88281"
+    }
+  },
+  "common_box": {
+    "schema_version": "1.0",
+    "type": "BoxRegion",
+    "name": null,
+    "center": {
+      "value": [
+        2.6907500000000004,
+        0.6134999999999999,
+        0.41855000000000003
+      ],
+      "unit": "nanometer"
+    },
+    "lengths": {
+      "value": [
+        1.7858999999999998,
+        1.8122000000000003,
+        1.8567
+      ],
+      "unit": "nanometer"
+    }
+  },
+  "native_searches_launched": 0,
+  "producer": {
+    "bindingmt_runtime_source": "b256f468b95d174958ad4c3809183136815765ba",
+    "bindingmt_editable_metadata": "5bbf219c4b5cb11fd7d942a2c9de2e4147d17916",
+    "molsysmt_commit": "b8208fe8dafcef58795870b156d80de8072ebd1b",
+    "preflight_sha256": "d7f5049adac586814a93d1865f1f4b2a679fc7f9f37ca4d6cd442c65be8128bd",
+    "host": "Ixtlilton"
+  },
+  "preflight_attempts": [
+    {
+      "run": "bmt050-comparison-preflight-01",
+      "disposition": "The first template application reversed the documented template/source columns.",
+      "resources": {
+        "exit_code": 1,
+        "seconds": 9.517,
+        "minimum_kib": 38924884,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    },
+    {
+      "run": "bmt050-comparison-preflight-02",
+      "disposition": "Allowing graph completion still refused the reversed map.",
+      "resources": {
+        "exit_code": 1,
+        "seconds": 8.765,
+        "minimum_kib": 39542568,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    },
+    {
+      "run": "bmt050-comparison-preflight-03",
+      "disposition": "The corrected map matched the graph endpoints. Applying an aromatic template directly to the deposited integer bond orders required normalization and was refused.",
+      "resources": {
+        "exit_code": 1,
+        "seconds": 9.266,
+        "minimum_kib": 39860556,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    },
+    {
+      "run": "bmt050-comparison-preflight-04",
+      "disposition": "The first native-domain composition probe used the wrong Structures import path.",
+      "resources": {
+        "exit_code": 1,
+        "seconds": 0.502,
+        "minimum_kib": 39901628,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    },
+    {
+      "run": "bmt050-comparison-preflight-05",
+      "disposition": "The template-plus-coordinates route lacked the deposited group metadata required by the ligand PDBQT writer.",
+      "resources": {
+        "exit_code": 1,
+        "seconds": 9.267,
+        "minimum_kib": 39445656,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    },
+    {
+      "run": "bmt050-comparison-preflight-06",
+      "disposition": "A selection probe retained the canonical source order. A complete permutation is required to reorder a native atom axis.",
+      "resources": {
+        "exit_code": 1,
+        "seconds": 9.517,
+        "minimum_kib": 40649408,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    },
+    {
+      "run": "bmt050-comparison-preflight-07",
+      "disposition": "MolSysMT permuted the aromatic template onto the deposited axis, composed it with the deposited topology and coordinates, and admitted the complete profile.",
+      "resources": {
+        "exit_code": 0,
+        "seconds": 34.056,
+        "minimum_kib": 44527916,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    }
+  ],
+  "geometry_attribute_scope": "Hydrogen preparation uses attribute intersection. The preserved source structures retain their occupancy and B-factor columns. All eight measured p-xylene positions were preserved exactly.",
+  "local_tests": {
+    "selection": [
+      "tests/test_site_ensemble.py",
+      "tests/test_symmetry_evaluation.py",
+      "tests/test_reporting_protocol.py"
+    ],
+    "summary": "PASS exit=0 | 25 passed | 14.42s | 2 warnings",
+    "resources": {
+      "exit_code": 0,
+      "seconds": 16.278,
+      "minimum_kib": 46225020,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    }
+  },
+  "hosted_ci": "Not run for this incremental checkpoint."
+}

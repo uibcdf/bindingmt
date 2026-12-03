@@ -18,8 +18,9 @@ integration verified byte-identical HADDOCK3 fixtures and passed
 The relocated 3PTB H5BDM displayed the bound pose and both analysis
 counts in Chromium. Continue with filters, empty states and scene
 replacement. For 181L, the first paired search saved and independently
-reopened both entries. Register the full seed and ligand selection before
-the larger comparison. [E4 browser inputs](validation/data/e4_browser_2026-12-03/README.md) ·
+reopened both entries. The [registered comparison](validation/data/site_ensemble_181l/docking_comparison_2026-12-03/README.md) fixes
+both ligands, 28 distinct Vina jobs and a CPU parity interval. Run the
+registered jobs from their verified inputs with per-job custody. [E4 browser inputs](validation/data/e4_browser_2026-12-03/README.md) ·
 [181L paired receipt](validation/data/site_ensemble_181l/docking_pair_2026-12-03/README.md).
 
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)

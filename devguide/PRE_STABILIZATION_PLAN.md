@@ -4,7 +4,8 @@ The [0.5.0 work plan](releases/0.5.0_plan.md) sets the evidence and order
 for the complete functional objective and the comparative 181L docking
 study. The integrated source has reopened the first matched 181L
 search pair and recovered the E4 browser inputs. Complete the live
-Chromium review and register the full matched 181L comparison. The
+Chromium review and run the [registered 181L comparison](validation/data/site_ensemble_181l/docking_comparison_2026-12-03/README.md)
+under its fixed seeds, recovery rule and cost criterion. The
 accepted E1, E2, E3 and E5 cases supply the rest of the Extended walkthrough
 and the independent receiving controls. [181L paired study](validation/data/site_ensemble_181l/docking_pair_2026-12-03/README.md) ·
 [E4 inputs](validation/data/e4_browser_2026-12-03/README.md).
