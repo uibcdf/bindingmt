@@ -27,6 +27,9 @@ def example_states():
             'explorer_empty': explorer._last_state,
             'domain_empty': domain._last_state,
         }
+        runtime.result = DockingResult([])
+        explorer._refresh(view=view)
+        states['explorer_no_poses'] = explorer._last_state
         runtime.result = DockingResult(
             [
                 DockingPose(
@@ -82,6 +85,13 @@ def example_states():
         )
         explorer._refresh(view=view)
         states['explorer_interactions'] = explorer._last_state
+        runtime.interaction_binding = None
+        runtime.result = DockingResult(
+            [runtime.result.poses[2]],
+            provenance={'ranking_policy': {'score_name': 'vina', 'ascending': True}},
+        )
+        explorer._refresh(view=view)
+        states['explorer_ranked'] = explorer._last_state
         return states
     finally:
         explorer.close()
@@ -92,10 +102,12 @@ def example_states():
     'name',
     [
         'explorer_empty',
+        'explorer_no_poses',
         'explorer_poses',
         'domain_empty',
         'domain_supplied',
         'explorer_interactions',
+        'explorer_ranked',
     ],
 )
 def test_dom_examples_match_python_panel_states(name):

@@ -16,28 +16,35 @@ integration.
 ## Studio style and usability
 
 The 0.5.0 review compared BindingMT with **OpenCASTp → Cavities**,
-**ElastNetMT → Model**, and Studio's native **Regions** and **Interactions**
-subpanels. It used their current local source and observed the four
-reference panels in one Chromium/JupyterLab host. The reference screenshots
-cover navigation and presentation. The provider workflow documentation
-covers the result actions and scientific scope.
-[Browser evidence](validation/data/studio_addon_review_2026-12-03/README.md).
+**ElastNetMT → Model**, and Studio's native **System**, **Regions** and
+**Interactions**. The reviews used local source and the visible panels
+in Chromium/JupyterLab. The provider workflow documentation covers the
+result actions and scientific scope.
+[Initial browser evidence](validation/data/studio_addon_review_2026-12-03/README.md) ·
+[System follow-up](validation/data/studio_system_review_2026-12-03/README.md).
 
 | Reference | Convention to apply to BindingMT |
 | --- | --- |
 | [MolSysViewer add-on contract](https://git.uibcdf.org/MolI/molsysviewer/src/branch/main/docs/content/developer/addons.md#aesthetics-and-css-guidelines) | Inherit Studio typography, use its dark surface and document-scoped panel styles, and leave navigation and widget lifetime to the host. |
 | [Native Studio interaction contract](https://git.uibcdf.org/MolI/molsysviewer/src/branch/main/devguide/studio_interaction_contract.md) | Keep the main actions reachable in narrow panels, use named controls with visible keyboard focus, and preserve focus and drafts when readback updates the panel. Interactions separates saved analyses, inspection, display filters and creation. |
+| [Native System](https://git.uibcdf.org/MolI/molsysviewer/src/commit/acf2edd211def5e3c9180a6c6849566694f3a894/molsysviewer/js/src/ui/panels/system-panel.ts) | Use a compact identity card and keep read-only inspection separate from selection. Preserve the mounted list while the active selection changes. Give empty panels a distinct message. |
 | [OpenCASTp cavities](https://git.uibcdf.org/MolI/opencastp/src/branch/main/docs/molsysviewer_addon.md) | Bring row selection and action feedback close to the result. Use native buttons, retain the selection across its readback, and put detailed scientific metadata under a disclosure when the panel has an inspector. |
 | [ElastNetMT Studio](https://git.uibcdf.org/MolI/elastnetmt/src/branch/main/devguide/elastnetmt_addon_plan.md) | Use task-oriented panels with a clear primary action, compact fields and progressive disclosure. Keep scientific results and the visual presentation separately inspectable. |
 
-Docking Explorer keeps the original position, pose ID, rank and named scores.
-A native button activates each mapped pose, and the active row and focus
-survive state acknowledgement. The table identifies poses with unavailable
-geometry in text. A labeled position field retains an in-progress edit
-during unrelated state updates and reports invalid submissions. Saved
-coverage appears near pose selection, with zero observations and unevaluated
-analyses shown explicitly. Coverage clears when the next result has only a
-saved geometry map.
+Docking Explorer shows the active position, pose ID, recorded rank and
+saved interaction coverage next to pose navigation. Zero observations and
+unevaluated analyses remain explicit. The table keeps the original order
+and identifies poses with unavailable geometry in text. The score column
+shows the recorded ranking score when present, a sole named score, or the
+number of named scores. Its button opens a full-width inspector for that
+pose, including poses without geometry. Each score exposes its original
+value, unit and declared method, preferred direction and comparison
+context. Inspection leaves the active pose in place. Acknowledgements
+with the same poses preserve the open details, row and focus. A labeled
+position field retains an in-progress edit during unrelated updates and
+reports invalid submissions. A loaded result with no poses has its own
+empty message. Coverage clears when the next result has only a saved
+geometry map.
 
 Search Domain uses the same panel styling and show/hide vocabulary. It
 displays center, size and volume with their recorded units. A box derived

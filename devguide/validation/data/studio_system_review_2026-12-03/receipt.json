@@ -1,0 +1,202 @@
+{
+  "owner": "https://git.uibcdf.org/MolI/bindingmt/issues/76",
+  "bindingmt_base": "1c163dfd656a38da6a451cfc3014557945dcbada",
+  "bindingmt_source_sha256": {
+    "molsysviewer_bindingmt/panels/_base.py": "d9e118ef04589c7662f5b4d6f68f2a8b958fa0f0289b3819d0d7a5560f981b88",
+    "molsysviewer_bindingmt/panels/explorer.py": "1f55876c7fdd6e9dee9d5e3de2d0cdcc721b14bef2af58d522b44eb67b69fbd0",
+    "devtools/frontend/panel_states.json": "59d662d23f2ede2f37dede90cb78dbfc888a6e2889807f19619f98b26c008afe",
+    "devtools/frontend/panels.test.mjs": "316c8377175807db07fc9195535048d3dc051196ab841ce7e414e8750e01fba7",
+    "tests/test_viewer_frontend_contract.py": "a73b373522fc024346087ca5d953848fa051992e44bce7f0ba5ed6333354f9e1"
+  },
+  "host": {
+    "site": "Ixtlilton",
+    "frontend": "JupyterLab 4.6.6",
+    "viewer_checkout_head": "acf2edd211def5e3c9180a6c6849566694f3a894",
+    "viewer_bundle_sha256": "562f95c45e2ed7556bd3b3272a9d3159c8d36b70dd03b6fe0ad1139085b64672",
+    "system_panel_source_sha256": "9bb50c97da4b26c31d4e2d5782a9e4594188f991e6b26f6a94e8f423527a516b",
+    "limit": "Local MolSysViewer development bundle with working changes."
+  },
+  "input_sha256": {
+    "181l-pair.h5bdm": "4f4f4ddceadc506fcc9ce05408c7ccef6af84da71094e26b8fd154c924802eea",
+    "reordered.h5bdm": "586897f24800862e6a6cfc42b8f9713d25b493b13d0b2b937596be0c8eed257c"
+  },
+  "browser": {
+    "181l": {
+      "chrome": "158.0.8127.88",
+      "case": "181l",
+      "viewport": {
+        "width": 880,
+        "height": 1120
+      },
+      "widgetLoaded": true,
+      "system": {
+        "text": [
+          "Context target",
+          "Group: MET 1",
+          "Chain: 0",
+          "Target atoms: 11",
+          "Structure index: 0",
+          "Close inspection"
+        ],
+        "surface": "rgba(0, 0, 0, 0.18)",
+        "width": 363,
+        "selectedGroups": {
+          "before": 0,
+          "after": 0
+        }
+      },
+      "active": "Active pose\nPosition\n1\nPose ID\npose_1\nRank\n1",
+      "inspected": {
+        "summary": "vina = -2.74 (kcal/mol)",
+        "heading": "Scores for pose at position 2",
+        "scores": [
+          "vina = -2.739 (kilocalorie / mole)",
+          "inter = -2.739 (kilocalorie / mole)",
+          "intra = 0 (kilocalorie / mole)",
+          "torsion = 0 (kilocalorie / mole)"
+        ],
+        "definition": "vina = -2.739 (kilocalorie / mole)\nMethod\nAutoDock Vina/vina\nVersion\n1.2.7\nComponent\ntotal docking score\nKind\nempirical\nPreferred direction\nlower\nSchema version\n1.0\nComparison context\n{\"stage\":\"docking\",\"receptor_sha256\":\"c643fb319acbe1cf6da587fc09464d19c46b08bb404f8bcfec7b823f99ae6b95\",\"partner_sha256\":\"cd4848eaa41a7e9357ca4e376b140ba053749ff251aefb5cd030f4261b34d20e\",\"backend_box\":{\"center\":[26.9075,6.135,4.1855],\"size\":[17.859,18.122,18.567],\"unit\":\"angstrom\"},\"weights\":[-0.035579,-0.005156,0.840245,-0.035069,-0.587439,50,0.05846],\"grid_spacing\":{\"value\":0.375,\"unit\":\"angstrom\"},\"preparation_assessment\":{\"receptor\":\"unassessed\",\"partner\":\"unassessed\"}}",
+        "activeAfterInspection": "1",
+        "retainedOnFrameUpdate": true,
+        "closeRestoresFocus": true
+      },
+      "selection": {
+        "focused": true,
+        "ariaCurrent": "true",
+        "outline": "solid"
+      },
+      "remountedPosition": "1",
+      "explorer": {
+        "width": 363,
+        "scrollWidth": 363,
+        "font": "\"IBM Plex Sans\", system-ui, sans-serif",
+        "activeSurface": "rgba(0, 0, 0, 0.18)",
+        "tableFits": true,
+        "activeAboveTable": true,
+        "labels": [
+          {
+            "text": "Position",
+            "lines": 1,
+            "valueBelow": true
+          },
+          {
+            "text": "Pose ID",
+            "lines": 1,
+            "valueBelow": true
+          },
+          {
+            "text": "Rank",
+            "lines": 1,
+            "valueBelow": true
+          }
+        ],
+        "controlsFit": true
+      },
+      "passed": true,
+      "captureError": "Screenshot did not complete",
+      "resources": {
+        "exit_code": 0,
+        "seconds": 59.349,
+        "minimum_kib": 43027684,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    },
+    "3ptb": {
+      "chrome": "158.0.8127.88",
+      "case": "3ptb",
+      "viewport": {
+        "width": 880,
+        "height": 1120
+      },
+      "widgetLoaded": true,
+      "active": "Active pose\nPosition\n4\nPose ID\npose_1\nRank\n1\n\nGeometry is loaded for position 4. Other poses remain listed.\n\nhbonds: evaluated, 3 observations\nhydrophobic: evaluated, 2 observations",
+      "inspected": {
+        "summary": "vina = -6.26 (kcal/mol)",
+        "heading": "Scores for pose at position 1",
+        "scores": [
+          "vina = -6.258 (kilocalorie / mole)",
+          "inter = -6.258 (kilocalorie / mole)",
+          "intra = 0 (kilocalorie / mole)",
+          "torsion = 0 (kilocalorie / mole)"
+        ],
+        "definition": "vina = -6.258 (kilocalorie / mole)\nMethod\nAutoDock Vina/vina\nVersion\n1.2.7\nComponent\ntotal docking score\nKind\nempirical\nPreferred direction\nlower\nSchema version\n1.0\nComparison context\n{\"stage\":\"docking\",\"receptor_sha256\":\"edeff77e6222c5c5ab1aa6be2354efc323c0ffe8a7884366069ee0addbf7b970\",\"partner_sha256\":\"a36bd740cc47045c2f2f6756bd8c11b41cbcc960a76ce42c2f2114b3c4b7be46\",\"backend_box\":{\"center\":[-1.759111,14.461,16.915778],\"size\":[20,20,20],\"unit\":\"angstrom\"},\"weights\":[-0.035579,-0.005156,0.840245,-0.035069,-0.587439,50,0.05846],\"grid_spacing\":{\"value\":0.375,\"unit\":\"angstrom\"},\"preparation_assessment\":{\"receptor\":\"unassessed\",\"partner\":\"unassessed\"}}",
+        "activeAfterInspection": "4"
+      },
+      "coverage": [
+        "hbonds: evaluated, 3 observations",
+        "hydrophobic: evaluated, 2 observations"
+      ],
+      "unmapped": 4,
+      "explorer": {
+        "width": 363,
+        "scrollWidth": 363,
+        "font": "\"IBM Plex Sans\", system-ui, sans-serif",
+        "activeSurface": "rgba(0, 0, 0, 0.18)",
+        "tableFits": true,
+        "activeAboveTable": true,
+        "labels": [
+          {
+            "text": "Position",
+            "lines": 1,
+            "valueBelow": true
+          },
+          {
+            "text": "Pose ID",
+            "lines": 1,
+            "valueBelow": true
+          },
+          {
+            "text": "Rank",
+            "lines": 1,
+            "valueBelow": true
+          }
+        ],
+        "controlsFit": true
+      },
+      "passed": true,
+      "captureError": "Screenshot did not complete",
+      "resources": {
+        "exit_code": 0,
+        "seconds": 37.562,
+        "minimum_kib": 42895048,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    }
+  },
+  "checks": {
+    "dom": {
+      "command": "npm test --prefix devtools/frontend",
+      "node": "26.14.0",
+      "passed": 27,
+      "resources": {
+        "exit_code": 0,
+        "seconds": 3.507,
+        "minimum_kib": 44304752,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    },
+    "python": {
+      "command": "pytest --receptor=llm tests/test_viewer_frontend_contract.py tests/test_viewer_state.py tests/test_viewer_interactions.py tests/test_viewer_addon.py tests/test_viewer_presentation.py",
+      "environment": "Python 3.14 with editable BindingMT in the 181L pilot environment",
+      "passed": 95,
+      "resources": {
+        "exit_code": 0,
+        "seconds": 19.532,
+        "minimum_kib": 43979460,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    }
+  }
+}

@@ -27,7 +27,7 @@ _PANEL_CSS = """
 }
 .bmt-panel :is(p, dl, dd) { margin: 0; }
 .bmt-panel [hidden] { display: none; }
-.bmt-panel .bmt-actions {
+.bmt-panel .bmt-actions:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;

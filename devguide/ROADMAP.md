@@ -494,9 +494,11 @@ analysis counts. Complete E4 filters, empty states and scene replacement. [181L 
 [BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76).
 
 Docking Explorer and Search Domain received a shared style and keyboard
-pass using OpenCASTp, ElastNetMT and native Studio as references. The next
-E4 increment is opening the saved interaction association directly and
-reviewing filters in Studio. [Studio style and usability](MOLSYSVIEWER_INTEGRATION.md#studio-style-and-usability).
+pass using OpenCASTp, ElastNetMT and native Studio as references.
+The System follow-up adds a compact active-pose summary and independent
+score inspection for every scored pose. The next E4 increment is opening
+the saved interaction association directly and reviewing filters in
+Studio. [Studio style and usability](MOLSYSVIEWER_INTEGRATION.md#studio-style-and-usability).
 
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
 starts with an optional MM/GBSA operation using OpenMM OBC2/ACE.

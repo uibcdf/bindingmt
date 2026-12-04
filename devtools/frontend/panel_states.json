@@ -1,5 +1,7 @@
 {
   "explorer_empty": {
+    "result_loaded": false,
+    "ranking_score_name": null,
     "n_poses": 0,
     "active_rank": 1,
     "active_index": null,
@@ -42,7 +44,29 @@
     "reference_reason": "Supply the explicit reference before using this docking control.",
     "error_code": null
   },
+  "explorer_no_poses": {
+    "result_loaded": true,
+    "ranking_score_name": null,
+    "n_poses": 0,
+    "active_rank": 1,
+    "active_index": null,
+    "poses": [],
+    "domain_visible": false,
+    "reference_visible": false,
+    "has_reference": false,
+    "has_domain": false,
+    "comparison_note": "RMSD unavailable: no recorded comparison is bound.",
+    "status": "idle",
+    "error": null,
+    "domain_available": false,
+    "domain_reason": "Supply the search domain before using this docking control.",
+    "reference_available": false,
+    "reference_reason": "Supply the explicit reference before using this docking control.",
+    "error_code": null
+  },
   "explorer_poses": {
+    "result_loaded": true,
+    "ranking_score_name": null,
     "n_poses": 3,
     "active_rank": 1,
     "active_index": 0,
@@ -139,6 +163,8 @@
     "error_code": null
   },
   "explorer_interactions": {
+    "result_loaded": true,
+    "ranking_score_name": null,
     "n_poses": 3,
     "active_rank": 3,
     "active_index": 2,
@@ -213,7 +239,6 @@
     "domain_reason": "Supply the search domain before using this docking control.",
     "reference_available": false,
     "reference_reason": "Supply the explicit reference before using this docking control.",
-    "error_code": null,
     "interaction_geometry_available": true,
     "interaction_geometry_reason": null,
     "interaction_analyses": [
@@ -231,6 +256,59 @@
         "available": true,
         "evaluated": true
       }
-    ]
+    ],
+    "error_code": null
+  },
+  "explorer_ranked": {
+    "result_loaded": true,
+    "ranking_score_name": "vina",
+    "n_poses": 1,
+    "active_rank": 1,
+    "active_index": 0,
+    "poses": [
+      {
+        "index": 0,
+        "position": 1,
+        "pose_id": "first",
+        "rank": 1,
+        "scores": [
+          {
+            "name": "control",
+            "value": -2.0,
+            "unit": "kilojoule / mole",
+            "definition": {
+              "schema_version": "1.0",
+              "method": "explicit-method",
+              "method_version": "1",
+              "component": "reported-score",
+              "kind": "empirical",
+              "unit": "kilojoule / mole",
+              "preferred_direction": "lower",
+              "context": {
+                "input": "declared-state"
+              }
+            }
+          },
+          {
+            "name": "vina",
+            "value": 0.0,
+            "unit": null,
+            "definition": null
+          }
+        ]
+      }
+    ],
+    "domain_visible": false,
+    "reference_visible": false,
+    "has_reference": false,
+    "has_domain": true,
+    "comparison_note": "RMSD unavailable: no recorded comparison is bound.",
+    "status": "idle",
+    "error": null,
+    "domain_available": false,
+    "domain_reason": "Supply the search domain before using this docking control.",
+    "reference_available": false,
+    "reference_reason": "Supply the explicit reference before using this docking control.",
+    "error_code": null
   }
 }

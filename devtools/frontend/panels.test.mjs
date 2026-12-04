@@ -70,10 +70,10 @@ test('interaction view retains the whole table and permits only the bound geomet
   for (const id of ['bmt-prev', 'bmt-next', 'bmt-pose-input']) {
     assert.equal(p.q(`#${id}`).disabled, true, id);
   }
-  assert.equal(rows(p)[0].getAttribute('aria-disabled'), 'true');
-  assert.match(rows(p)[0].title, /no loaded geometry/);
+  assert.equal(rows(p)[0].classList.contains('bmt-row--unavailable'), true);
+  assert.match(rows(p)[0].cells[0].title, /no loaded geometry/);
   assert.match(rows(p)[0].cells[0].textContent, /Geometry unavailable/);
-  assert.equal(rows(p)[0].querySelector('button'), null);
+  assert.equal(rows(p)[0].querySelector('.bmt-pose-action'), null);
   rows(p)[0].click();
   rows(p)[1].click();
   p.q('#bmt-next').click();
@@ -83,6 +83,9 @@ test('interaction view retains the whole table and permits only the bound geomet
   assert.match(p.q('#bmt-interaction-note').textContent, /position 3/);
   assert.match(p.q('#bmt-interaction-analyses').textContent, /hbonds: not evaluated/);
   assert.match(p.q('#bmt-interaction-analyses').textContent, /hydrophobic: evaluated, 0 observations/);
+  assert.equal(p.q('#bmt-active-position').textContent, '3');
+  assert.equal(p.q('#bmt-active-id').textContent, 'first');
+  assert.equal(p.q('#bmt-active-rank').textContent, '1');
 });
 
 test('interaction availability and literal metadata refresh and clear with the scene', async t => {
@@ -119,6 +122,10 @@ test('empty explorer requests context and disables unavailable navigation/visual
   assert.deepEqual(p.model.sent, [{ type: 'query', id: 'viewer.context' }]);
   assert.equal(p.q('#bmt-pose-count').textContent, '0 poses');
   assert.equal(p.q('#bmt-pose-input').value, '');
+  assert.equal(p.q('#bmt-pose-navigation').hidden, true);
+  assert.equal(p.q('#bmt-active-pose').hidden, true);
+  assert.equal(p.q('.bmt-table-container').hidden, true);
+  assert.match(p.q('#bmt-empty').textContent, /No docking result loaded/);
   for (const id of ['bmt-prev', 'bmt-next', 'bmt-pose-input', 'bmt-toggle-ref', 'bmt-toggle-box']) {
     assert.equal(p.q(`#${id}`).disabled, true, id);
   }
@@ -129,22 +136,79 @@ test('empty explorer requests context and disables unavailable navigation/visual
   assert.deepEqual(p.model.sent.at(-1), action('refresh'));
 });
 
+test('a loaded result with zero poses has its own empty state', async t => {
+  const p = await mount(t, 'explorer', examples.explorer_no_poses);
+  assert.equal(p.q('#bmt-empty').textContent, 'This docking result contains no poses.');
+  assert.equal(p.q('#bmt-active-pose').hidden, true);
+  p.model.update('explorer', examples.explorer_poses);
+  assert.equal(p.q('#bmt-empty').hidden, true);
+  assert.equal(p.q('#bmt-active-pose').hidden, false);
+});
+
 test('rows retain position, missing identity/rank, zero and declared score meaning', async t => {
   const p = await mount(t, 'explorer', examples.explorer_poses);
   const table = rows(p).map(row => [...row.cells].map(cell => cell.textContent));
   assert.deepEqual(table.map(row => row.slice(0, 3)), [
     ['1', 'seventh', '7'], ['2', 'Unavailable', 'Unassigned'], ['3', 'first', '1'],
   ]);
-  assert.equal(table[0][3], 'custom=12.00 (unit unknown)');
+  assert.equal(table[0][3], 'custom = 12.00 (unit unknown)');
   assert.equal(table[1][3], 'Unavailable');
-  const scores = [...rows(p)[2].cells[3].children];
-  assert.equal(scores[0].textContent,
-    `control=-2.00 (${examples.explorer_poses.poses[2].scores[0].unit})`);
-  assert.deepEqual(JSON.parse(scores[0].title), examples.explorer_poses.poses[2].scores[0].definition);
-  assert.equal(scores[1].textContent, 'vina=0.00 (unit unknown)');
-  assert.equal(scores[1].title, 'Score meaning undeclared');
+  assert.equal(table[2][3], '2 named scores');
+  rows(p)[2].querySelector('.bmt-score-action').click();
+  const scores = [...p.q('#bmt-score-values').querySelectorAll('details')];
+  const declared = examples.explorer_poses.poses[2].scores[0];
+  assert.equal(scores[0].querySelector('summary').textContent,
+    `control = -2 (${declared.unit})`);
+  const fields = [...scores[0].querySelectorAll('dd')].map(field => field.textContent);
+  assert.deepEqual(fields, [
+    declared.definition.method, declared.definition.method_version, declared.definition.component,
+    declared.definition.kind, declared.definition.preferred_direction,
+    declared.definition.schema_version, JSON.stringify(declared.definition.context),
+  ]);
+  assert.equal(scores[1].querySelector('summary').textContent, 'vina = 0 (unit unknown)');
+  assert.equal(scores[1].querySelector('.bmt-note').textContent, 'Score meaning undeclared.');
   assert.match(p.q('#bmt-comparison-note').textContent, /RMSD unavailable/);
   assert.equal(p.model.sent.length, 1, 'display must not request computations');
+});
+
+test('the declared ranking score leads a multi-score row without changing its scores', async t => {
+  const p = await mount(t, 'explorer', examples.explorer_ranked);
+  assert.equal(rows(p)[0].cells[3].textContent, 'vina = 0.00 (unit unknown)');
+  rows(p)[0].querySelector('.bmt-score-action').click();
+  const names = [...p.q('#bmt-score-values').querySelectorAll('summary')];
+  assert.match(names[0].textContent, /^control =/);
+  assert.match(names[1].textContent, /^vina = 0 /);
+  p.model.update('explorer', { ...examples.explorer_ranked, ranking_score_name: 'control' });
+  assert.equal(rows(p)[0].cells[3].textContent, 'control = -2.00 (kJ/mol)');
+  assert.equal(p.model.sent.length, 1);
+});
+
+test('scores of an unmapped pose remain inspectable across readback without activating it', async t => {
+  const p = await mount(t, 'explorer', examples.explorer_interactions);
+  const action = rows(p)[0].querySelector('.bmt-score-action');
+  action.click();
+  assert.equal(p.q('#bmt-score-inspector').hidden, false);
+  assert.equal(action.getAttribute('aria-expanded'), 'true');
+  assert.equal(p.dom.window.document.activeElement, p.q('#bmt-score-heading'));
+  assert.equal(p.q('#bmt-active-position').textContent, '3');
+  const details = p.q('#bmt-score-values details');
+  details.open = true;
+  const summary = details.querySelector('summary');
+  summary.focus();
+  p.model.update('explorer', { ...examples.explorer_interactions, reference_visible: false });
+  assert.equal(rows(p)[0].querySelector('.bmt-score-action'), action);
+  assert.equal(details.open, true);
+  assert.equal(p.dom.window.document.activeElement, summary);
+  p.q('#bmt-score-close').click();
+  assert.equal(p.q('#bmt-score-inspector').hidden, true);
+  assert.equal(action.getAttribute('aria-expanded'), 'false');
+  assert.equal(p.dom.window.document.activeElement, action);
+  action.click();
+  p.model.update('explorer', examples.explorer_empty);
+  assert.equal(p.q('#bmt-score-inspector').hidden, true);
+  assert.equal(p.q('#bmt-score-values').textContent, '');
+  assert.equal(p.dom.window.document.activeElement, p.q('#bmt-empty'));
+  assert.equal(p.model.sent.length, 1, 'inspection is local to the panel');
 });
 
 test('row clicks send collection indices independently of scientific rank', async t => {
@@ -173,7 +237,7 @@ test('pose refresh retains keyboard focus and the active pose indicator', async 
   assert.equal(p.dom.window.document.activeElement, active);
   assert.equal(position.value, '3');
   p.model.update('explorer', examples.explorer_empty);
-  assert.equal(p.dom.window.document.activeElement, p.q('.bmt-table-container'));
+  assert.equal(p.dom.window.document.activeElement, p.q('#bmt-empty'));
 });
 
 test('navigation and one-based input send only their explicit action', async t => {
@@ -242,7 +306,7 @@ test('backend errors and cleared results replace stale explorer state', async t 
   p.model.update('explorer', examples.explorer_empty);
   assert.equal(p.q('#bmt-status').textContent, '');
   assert.equal(p.q('#bmt-status').classList.contains('bmt-status--error'), false);
-  assert.match(p.q('#bmt-tbody').textContent, /No docking poses/);
+  assert.match(p.q('#bmt-empty').textContent, /No docking result loaded/);
   assert.equal(p.q('#bmt-prev').disabled, true);
 });
 
@@ -250,10 +314,14 @@ test('pose identities and score text remain literal DOM text', async t => {
   const state = stateFor('explorer_poses');
   state.poses[0].pose_id = '<img src=x onerror="throw 1">';
   state.poses[0].scores[0].name = '<script>throw 1</script>';
+  state.poses[2].scores[0].definition.context.input = '<img src=x onerror="throw 1">';
   const p = await mount(t, 'explorer', state);
   assert.equal(rows(p)[0].cells[1].textContent, state.poses[0].pose_id);
   assert.match(rows(p)[0].cells[3].textContent, /<script>/);
   assert.equal(p.q('#bmt-tbody').querySelectorAll('img, script').length, 0);
+  rows(p)[2].querySelector('.bmt-score-action').click();
+  assert.match(p.q('#bmt-score-values').textContent, /<img src=x/);
+  assert.equal(p.q('#bmt-score-values').querySelectorAll('img, script').length, 0);
 });
 
 test('empty domain disables rendering while retaining explicit Refresh', async t => {
