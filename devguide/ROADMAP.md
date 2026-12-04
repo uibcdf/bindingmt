@@ -496,9 +496,12 @@ analysis counts. Complete E4 filters, empty states and scene replacement. [181L 
 Docking Explorer and Search Domain received a shared style and keyboard
 pass using OpenCASTp, ElastNetMT and native Studio as references.
 The System follow-up adds a compact active-pose summary and independent
-score inspection for every scored pose. The next E4 increment is opening
-the saved interaction association directly and reviewing filters in
-Studio. [Studio style and usability](MOLSYSVIEWER_INTEGRATION.md#studio-style-and-usability).
+score inspection for every scored pose. The next increment connects
+standalone and named H5BDM opening to the saved pose-interaction
+association. The candidate review then checks filtering, coverage and
+scene replacement against the original 3PTB and 181L files.
+[0.5.0 completion order](releases/0.5.0_plan.md#order-of-work-and-completion) ·
+[Studio style and usability](MOLSYSVIEWER_INTEGRATION.md#studio-style-and-usability).
 
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
 starts with an optional MM/GBSA operation using OpenMM OBC2/ACE.

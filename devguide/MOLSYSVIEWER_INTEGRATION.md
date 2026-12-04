@@ -52,15 +52,14 @@ from a different domain is labeled as an approximation. Empty, malformed
 and unavailable states expose their relevant action, explanation or
 disabled control. Both panels show provider errors as text.
 
-For E4, receive the saved pose-interaction association through the existing
-H5BDM opening workflow. Keep pose selection in Docking Explorer and use
-Studio's Interactions subpanel for family filters, participant inspection,
-definitions, cutoffs and units. Review reordered 3PTB, the coverage control,
-and both analysed 181L entries in the live host. Check that scene replacement
-retires the previous interaction overlay and that keyboard selection retains
-the mapped pose. Keep the qualified host, viewport, input identity,
-observations and limits with the review.
-[0.5.0 release criteria](releases/0.5.0_plan.md#1-close-the-live-interaction-view-review) ·
+The Chromium/JupyterLab comparison established the 363 px layout and
+keyboard behavior on the development source. The candidate review
+exercises the full saved-result journey, including native Studio
+interaction filters, the contrasting coverage states and retiring the
+previous overlays on scene replacement. Record the desktop review in
+Sabueso Qt against the same short usability route. The release plan
+specifies the fixtures, expected states and evidence by host.
+[Candidate walkthrough](releases/0.5.0_plan.md#run-the-candidate-walkthrough) ·
 [BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76).
 
 ## Core MVP visualization
@@ -120,28 +119,33 @@ cleanup ownership. Missing visuals are prerequisites; provider failures remain
 errors. Clear/disable releases the docking binding and its owned shape outputs,
 leaving molecular scene data with the Viewer.
 
-Python state, DOM controls, kernel execution and actual rendered canvas remain
-distinct evidence. Live controls/comm/pixels and C4/C6 acceptance are still
-pending under #52/#60 and the maintainer's scheduling decision.
+The bounded Core C4/C6 review received the 3PTB box, reference and saved
+navigation in Chromium and on a private wheel. Apply that evidence to its
+declared profile. E4 adds saved interaction association, native filters and
+overlay cleanup to the live candidate workflow. Record corresponding
+Python, host control and rendered scene observations.
+[Core candidate review](CORE_MVP_STATUS.md#candidate-review-for-the-rigid-vina-profile) ·
+[E4 review](releases/0.5.0_plan.md#1-close-the-live-interaction-view-review).
 
 ## Structured interactions — partial receiving
 
 [E4/#80](pending_proposals/receive_docking_interaction_analysis.md) now receives
-one bounded provider-only 3PTB workflow: normal/pm-fs profiles, typed/H5MSM
+one bounded 3PTB workflow with normal/pm-fs profiles, typed/H5MSM
 persistence, filtering, original-pose association and independent saved readers
-pass at producer `5952053`. The [interaction guide](validation/installed_3ptb_interactions.md)
+from producer `5952053`. The [interaction guide](validation/installed_3ptb_interactions.md)
 preserves original files, failed attempts, named definitions and scientific limits.
-This is not whole E4 or visual acceptance.
 
-Admission into the addon remains work. The analysis model includes five H added
-by MolSysMT beyond the original thirteen-atom docking pose. Its atom/structure
-indices must not be treated as the existing scene's indices merely because
-labels or counts appear compatible. Use supported MolSysMT correspondence,
-projection and query operations and MolSysViewer's generic interaction contracts;
-report uncovered reusable needs in those providers. Preserve evaluated-empty
-versus unevaluated data, method/units/producers and the original result. Loading,
-navigation or showing an existing analysis must not silently prepare molecules
-or recalculate interactions.
+The addon receives this bounded carrier through an explicit `PoseInteractions`
+binding. The next step is to verify and open the same association directly
+from a standalone H5BDM or the requested study entry. The analysis carrier
+includes five H added by MolSysMT beyond the original thirteen-atom docking
+pose, so verify its atom and frame indices against the bound carrier. Use
+supported MolSysMT correspondence, projection and query operations and
+MolSysViewer's generic interaction contracts. Report uncovered reusable
+needs in those providers. Preserve evaluated-empty and unevaluated data,
+methods, units, producers and the original result. Loading, navigation
+and display receive existing analyses with zero preparation or detection
+calls.
 
 ## Richer Docking Explorer — DESIGNED FOR
 

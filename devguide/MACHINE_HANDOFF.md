@@ -18,8 +18,11 @@ integration verified byte-identical HADDOCK3 fixtures and passed
 The relocated 3PTB H5BDM displayed the bound pose and both analysis
 counts in Chromium. The [System follow-up](validation/data/studio_system_review_2026-12-03/README.md)
 records the compact active-pose summary and keyboard score inspector.
-Continue with direct H5BDM opening, native interaction filters, contrasting
-coverage states and scene replacement. For 181L, the first paired search saved and independently
+Continue with the saved association on the ordinary H5BDM opening path.
+Reuse the retained and reordered 3PTB files, the original translated
+coverage control, and the named 181L entries in the candidate walkthrough.
+[0.5.0 candidate walkthrough](releases/0.5.0_plan.md#run-the-candidate-walkthrough).
+For 181L, the first paired search saved and independently
 reopened both entries. The [completed 181L comparison](validation/data/site_ensemble_181l/docking_comparison_2026-12-03/README.md)
 retains 28 native results and 70 poses. Both benzene arms recovered in both
 paired blocks at matched docking CPU cost. An independent wheel reopened
