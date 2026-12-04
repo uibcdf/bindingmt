@@ -5,7 +5,8 @@ for the complete functional objective and the comparative 181L docking
 study. The integrated source has reopened the first matched 181L
 search pair and recovered the E4 browser inputs. The [completed 181L study](validation/data/site_ensemble_181l/docking_comparison_2026-12-03/README.md)
 contains 28 verified native searches and four named entries. Both benzene
-arms recovered both paired blocks. Complete the live Chromium review. The
+arms recovered both paired blocks. The [Studio style and usability review](MOLSYSVIEWER_INTEGRATION.md#studio-style-and-usability)
+sets the visual and keyboard criteria for the remaining live E4 work. The
 accepted E1, E2, E3 and E5 cases supply the rest of the Extended walkthrough
 and the independent receiving controls. [181L paired study](validation/data/site_ensemble_181l/docking_pair_2026-12-03/README.md) ·
 [E4 inputs](validation/data/e4_browser_2026-12-03/README.md).

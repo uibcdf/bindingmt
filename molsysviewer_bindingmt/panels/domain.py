@@ -11,11 +11,11 @@ from bindingmt._private.smonitor import ViewerActionError, ViewerStateError
 from .._scene import sync_scene_state
 from ..adapters.shapes import render_search_domain, set_search_domain_visibility
 from ..runtime import ensure_runtime, record_event
-from ._base import _DockingPanel
+from ._base import _PANEL_CSS, _DockingPanel
 
 _ESM = """
 export function render({ model, el }) {
-  let state = {
+  const initialState = {
     has_domain: false,
     center: [0, 0, 0],
     lengths: [0, 0, 0],
@@ -23,60 +23,60 @@ export function render({ model, el }) {
     visible: true,
     status: "idle",
   };
+  let state = initialState;
 
   el.innerHTML = `
-    <div class="bmt-domain-panel">
-      <div class="bmt-header">
-        <span class="bmt-title">Search Domain</span>
-        <span class="bmt-badge" id="bmt-badge">Orthorhombic Box</span>
-      </div>
-
+    <div class="bmt-panel bmt-domain-panel">
       <div class="bmt-props" id="bmt-props">
-        <span class="bmt-empty">No search domain loaded.</span>
+        <p class="bmt-note">No search domain loaded.</p>
       </div>
-
-      <button class="bmt-btn bmt-btn--primary" id="bmt-domain-toggle">Toggle Box</button>
-      <button class="bmt-btn" id="bmt-domain-refresh">Refresh</button>
-      <div class="bmt-status" id="bmt-status"></div>
+      <p class="bmt-note" id="bmt-box-description" hidden>The displayed box is an approximation of the search domain.</p>
+      <div class="bmt-actions">
+        <button type="button" id="bmt-domain-toggle" class="bmt-domain-action">Render Search Domain</button>
+        <button type="button" id="bmt-domain-refresh">Refresh</button>
+      </div>
+      <p class="bmt-status" id="bmt-status" role="status" aria-atomic="true"></p>
     </div>
   `;
 
   const propsEl = el.querySelector("#bmt-props");
+  const description = el.querySelector("#bmt-box-description");
   const toggleBtn = el.querySelector("#bmt-domain-toggle");
   const statusEl = el.querySelector("#bmt-status");
 
   function applyState(s) {
-    state = { ...state, ...s };
-    if (state.has_domain && (state.length_unit !== 'angstrom' || state.volume_unit !== 'angstrom**3')) {
+    state = { ...initialState, ...s };
+    const supported = state.length_unit === 'angstrom' && state.volume_unit === 'angstrom**3';
+    let error = state.error ?? '';
+    toggleBtn.disabled = !state.has_domain || !supported;
+    toggleBtn.textContent = !state.has_domain || !state.domain_available ? "Render Search Domain" :
+      state.visible ? "Hide Search Domain" : "Show Search Domain";
+    description.hidden = toggleBtn.disabled || !state.box_is_approximation;
+    if (state.has_domain && !supported) {
       propsEl.textContent = 'Unsupported search-domain display units.';
-      toggleBtn.disabled = true;
-      statusEl.textContent = 'Expected angstrom and angstrom**3.';
-      return;
-    }
-
-    if (!state.has_domain) {
-      propsEl.innerHTML = '<span class="bmt-empty">No search domain loaded.</span>';
-      toggleBtn.disabled = true;
+      error = 'Expected angstrom and angstrom**3.';
+    } else if (!state.has_domain) {
+      propsEl.innerHTML = '<p class="bmt-note">No search domain loaded.</p>';
     } else {
-      toggleBtn.disabled = false;
-      toggleBtn.textContent = !state.domain_available ? "Render Search Domain" :
-        state.visible ? "Hide Search Domain" : "Show Search Domain";
       propsEl.innerHTML = `
-        <div class="bmt-prop-row">
-          <span class="bmt-label">Center (Å):</span>
-          <span class="bmt-value">(${state.center[0].toFixed(2)}, ${state.center[1].toFixed(2)}, ${state.center[2].toFixed(2)})</span>
-        </div>
-        <div class="bmt-prop-row">
-          <span class="bmt-label">Size (Å):</span>
-          <span class="bmt-value">${state.lengths[0].toFixed(2)} × ${state.lengths[1].toFixed(2)} × ${state.lengths[2].toFixed(2)}</span>
-        </div>
-        <div class="bmt-prop-row">
-          <span class="bmt-label">Volume (Å³):</span>
-          <span class="bmt-value">${state.volume.toFixed(1)}</span>
-        </div>
+        <dl>
+          <div class="bmt-prop-row">
+            <dt>Center (Å)</dt>
+            <dd class="bmt-value">(${state.center[0].toFixed(2)}, ${state.center[1].toFixed(2)}, ${state.center[2].toFixed(2)})</dd>
+          </div>
+          <div class="bmt-prop-row">
+            <dt>Size (Å)</dt>
+            <dd class="bmt-value">${state.lengths[0].toFixed(2)} × ${state.lengths[1].toFixed(2)} × ${state.lengths[2].toFixed(2)}</dd>
+          </div>
+          <div class="bmt-prop-row">
+            <dt>Volume (Å³)</dt>
+            <dd class="bmt-value">${state.volume.toFixed(1)}</dd>
+          </div>
+        </dl>
       `;
     }
-    statusEl.textContent = state.error ?? '';
+    statusEl.textContent = error;
+    statusEl.classList.toggle('bmt-status--error', Boolean(error));
   }
 
   toggleBtn.addEventListener("click", () => {
@@ -103,70 +103,22 @@ export function render({ model, el }) {
 """
 
 _CSS = """
-.bmt-domain-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 8px;
-  font-family: sans-serif;
-  font-size: 13px;
-}
-.bmt-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
-  padding-bottom: 4px;
-}
-.bmt-title {
-  font-weight: 600;
-  font-size: 14px;
-}
-.bmt-badge {
-  font-size: 11px;
-  background: rgba(51, 136, 255, 0.15);
-  color: #1976d2;
-  padding: 2px 6px;
-  border-radius: 4px;
-}
-.bmt-props {
-  display: flex;
-  flex-direction: column;
+.bmt-domain-panel .bmt-prop-row {
+  display: grid;
+  grid-template-columns: minmax(0, 6rem) minmax(0, 1fr);
   gap: 6px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--bmt-border);
+  overflow-wrap: anywhere;
 }
-.bmt-prop-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
+.bmt-domain-panel dt { color: var(--bmt-muted); }
+.bmt-domain-panel .bmt-value { font-variant-numeric: tabular-nums; }
+.bmt-domain-panel .bmt-domain-action:not(:disabled) {
+  border-color: rgba(165, 180, 252, .42);
+  background: rgba(129, 140, 248, .18);
 }
-.bmt-label {
-  color: #666;
-}
-.bmt-value {
-  font-weight: 500;
-  font-family: monospace;
-}
-.bmt-empty {
-  font-size: 12px;
-  color: #888;
-  font-style: italic;
-  padding: 8px 0;
-}
-.bmt-btn--primary {
-  padding: 6px 12px;
-  border: 1px solid rgba(128, 128, 128, 0.3);
-  border-radius: 4px;
-  background: #3388ff;
-  color: white;
-  font-weight: 500;
-  cursor: pointer;
-}
-.bmt-btn--primary:hover:not(:disabled) {
-  background: #2575ea;
-}
-.bmt-btn--primary:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
+.bmt-domain-panel .bmt-domain-action:hover:not(:disabled) {
+  background: rgba(129, 140, 248, .28);
 }
 """
 
@@ -175,7 +127,7 @@ class SearchDomainPanel(_DockingPanel):
     """Panel widget displaying search domain geometry and bounding box controls."""
 
     _esm: str = _ESM
-    _css: str = _CSS
+    _css: str = _PANEL_CSS + _CSS
     _state_key = 'domain'
 
     def _handle_action(
@@ -207,6 +159,7 @@ class SearchDomainPanel(_DockingPanel):
         if domain is None:
             return {
                 'has_domain': False,
+                'box_is_approximation': False,
                 'center': [0.0, 0.0, 0.0],
                 'lengths': [0.0, 0.0, 0.0],
                 'volume': 0.0,
@@ -234,6 +187,7 @@ class SearchDomainPanel(_DockingPanel):
 
         return {
             'has_domain': True,
+            'box_is_approximation': box is not domain,
             'center': c_ang,
             'lengths': l_ang,
             'volume': v_ang,

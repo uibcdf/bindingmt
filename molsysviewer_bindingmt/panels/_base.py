@@ -11,6 +11,71 @@ from bindingmt._private.smonitor import signal
 
 from ..runtime import ensure_runtime
 
+_PANEL_CSS = """
+.bmt-panel {
+  --bmt-border: rgba(255, 255, 255, .10);
+  --bmt-muted: rgba(244, 244, 245, .72);
+  --bmt-accent: #a5b4fc;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  color: #f4f4f5;
+  color-scheme: dark;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.bmt-panel :is(p, dl, dd) { margin: 0; }
+.bmt-panel [hidden] { display: none; }
+.bmt-panel .bmt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.bmt-panel :is(button, input) {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 26px;
+  max-width: 100%;
+  color: inherit;
+  font: inherit;
+  border: 1px solid var(--bmt-border);
+  border-radius: 6px;
+}
+.bmt-panel button {
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, .06);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bmt-panel button:hover:not(:disabled) { background: rgba(255, 255, 255, .12); }
+.bmt-panel button:disabled, .bmt-panel input:disabled { opacity: .5; }
+.bmt-panel button:disabled { cursor: default; }
+.bmt-panel input { background: rgba(0, 0, 0, .28); }
+.bmt-panel :focus-visible {
+  outline: 2px solid var(--bmt-accent);
+  outline-offset: 1px;
+}
+.bmt-panel :is(.bmt-note, .bmt-status) {
+  color: var(--bmt-muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.bmt-panel .bmt-note:empty { display: none; }
+.bmt-panel .bmt-status:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.bmt-panel .bmt-status--error { color: #fca5a5; }
+.bmt-panel input[aria-invalid="true"] { border-color: #fca5a5; }
+"""
+
 
 class _DockingPanel(AddonPanelWidget):
     _state_key: str

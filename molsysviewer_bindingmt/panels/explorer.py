@@ -12,11 +12,11 @@ from .._scene import saved_pose_frames, sync_scene_state
 from ..adapters.complex import set_active_pose, set_reference_visibility
 from ..adapters.shapes import set_search_domain_visibility
 from ..runtime import ensure_runtime, record_event
-from ._base import _DockingPanel
+from ._base import _PANEL_CSS, _DockingPanel
 
 _ESM = """
 export function render({ model, el }) {
-  let state = {
+  const initialState = {
     n_poses: 0,
     active_index: null,
     poses: [],
@@ -28,31 +28,34 @@ export function render({ model, el }) {
     status: "idle",
     error: null,
   };
+  let state = initialState;
 
   el.innerHTML = `
-    <div class="bmt-explorer-panel">
-      <div class="bmt-header">
-        <span class="bmt-title">Docking Poses</span>
+    <div class="bmt-panel bmt-explorer-panel">
+      <div class="bmt-actions">
+        <button type="button" id="bmt-prev" title="Previous pose">Previous</button>
+        <label class="bmt-pose-display">
+          <span>Pose position</span>
+          <input class="bmt-input" type="number" id="bmt-pose-input" min="1" step="1">
+        </label>
+        <button type="button" id="bmt-next" title="Next pose">Next</button>
         <span class="bmt-count" id="bmt-pose-count">0 poses</span>
       </div>
+      <p class="bmt-status bmt-status--error" id="bmt-position-feedback" role="status"></p>
 
-      <div class="bmt-nav-row">
-        <button class="bmt-btn bmt-btn--nav" id="bmt-prev" title="Previous pose">&#8592; Prev</button>
-        <div class="bmt-pose-display">
-          <span class="bmt-label">Position</span>
-          <input class="bmt-input" type="number" id="bmt-pose-input" min="1" step="1" value="1" />
-        </div>
-        <button class="bmt-btn bmt-btn--nav" id="bmt-next" title="Next pose">Next &#8594;</button>
-      </div>
+      <section class="bmt-coverage" aria-label="Saved interaction coverage" hidden>
+        <p class="bmt-note" id="bmt-interaction-note"></p>
+        <ul id="bmt-interaction-analyses"></ul>
+      </section>
 
-      <div class="bmt-table-container">
+      <div class="bmt-table-container" role="region" aria-label="Docking poses" tabindex="0">
         <table class="bmt-table" id="bmt-table">
           <thead>
             <tr>
-              <th>Position</th>
-              <th>Pose ID</th>
-              <th>Rank</th>
-              <th>Named scores</th>
+              <th scope="col">Position</th>
+              <th scope="col">Pose ID</th>
+              <th scope="col">Rank</th>
+              <th scope="col">Named scores</th>
             </tr>
           </thead>
           <tbody id="bmt-tbody">
@@ -61,16 +64,14 @@ export function render({ model, el }) {
         </table>
       </div>
 
-      <div class="bmt-controls">
-        <button class="bmt-btn bmt-btn--toggle" id="bmt-toggle-box">Toggle Search Box</button>
-        <button class="bmt-btn bmt-btn--toggle" id="bmt-toggle-ref">Toggle Reference</button>
-        <button class="bmt-btn" id="bmt-refresh">Refresh</button>
+      <p class="bmt-note" id="bmt-comparison-note"></p>
+      <div class="bmt-actions">
+        <button type="button" id="bmt-toggle-box">Show Search Domain</button>
+        <button type="button" id="bmt-toggle-ref">Show Reference</button>
+        <button type="button" id="bmt-refresh">Refresh</button>
       </div>
-
-      <div id="bmt-comparison-note"></div>
-      <div id="bmt-interaction-note"></div>
-      <div id="bmt-interaction-analyses"></div>
-      <div class="bmt-status" id="bmt-status"></div>
+      <p class="bmt-note" id="bmt-view-availability"></p>
+      <p class="bmt-status" id="bmt-status" role="status" aria-atomic="true"></p>
     </div>
   `;
 
@@ -78,25 +79,40 @@ export function render({ model, el }) {
   const prevBtn = el.querySelector("#bmt-prev");
   const nextBtn = el.querySelector("#bmt-next");
   const poseInput = el.querySelector("#bmt-pose-input");
+  const positionFeedback = el.querySelector("#bmt-position-feedback");
+  const tableRegion = el.querySelector(".bmt-table-container");
   const tbodyEl = el.querySelector("#bmt-tbody");
   const toggleBoxBtn = el.querySelector("#bmt-toggle-box");
   const toggleRefBtn = el.querySelector("#bmt-toggle-ref");
   const statusEl = el.querySelector("#bmt-status");
   const refreshBtn = el.querySelector("#bmt-refresh");
   const comparisonEl = el.querySelector("#bmt-comparison-note");
+  const viewAvailability = el.querySelector("#bmt-view-availability");
+  const interactionCoverage = el.querySelector(".bmt-coverage");
   const interactionNote = el.querySelector("#bmt-interaction-note");
   const interactionAnalyses = el.querySelector("#bmt-interaction-analyses");
 
+  function showPositionFeedback(message) {
+    positionFeedback.textContent = message;
+    if (message) poseInput.setAttribute("aria-invalid", "true");
+    else poseInput.removeAttribute("aria-invalid");
+  }
+
   function applyState(s) {
-    state = { ...state, ...s, saved_geometry_note: s.saved_geometry_note ?? null };
+    const previousIndex = state.active_index;
+    state = { ...initialState, ...s };
 
     countEl.textContent = `${state.n_poses} pose${state.n_poses === 1 ? '' : 's'}`;
-    poseInput.value = state.active_index === null ? '' : state.active_index + 1;
     poseInput.max = state.n_poses || 1;
     const poses = state.poses ?? [];
     const limitedGeometry = poses.some(p => p.geometry_available !== undefined);
     const availablePoses = poses.filter(p => p.geometry_available !== false);
     poseInput.disabled = !state.n_poses || (limitedGeometry && availablePoses.length <= 1);
+    const focused = el.ownerDocument.activeElement;
+    if (focused !== poseInput || poseInput.disabled || previousIndex !== state.active_index || state.status === "error") {
+      poseInput.value = state.active_index === null ? '' : state.active_index + 1;
+      showPositionFeedback("");
+    }
 
     prevBtn.disabled = state.active_index === null || !availablePoses.some(p => p.index < state.active_index);
     nextBtn.disabled = state.active_index === null || !availablePoses.some(p => p.index > state.active_index);
@@ -104,16 +120,21 @@ export function render({ model, el }) {
     toggleRefBtn.title = state.reference_reason ?? '';
     toggleBoxBtn.disabled = !state.domain_available;
     toggleBoxBtn.title = state.domain_reason ?? '';
-    comparisonEl.textContent = state.comparison_note;
+    viewAvailability.textContent = state.n_poses ? [
+      toggleBoxBtn.disabled ? (state.has_domain
+        ? "Use Search Domain to display the saved box." : "No search domain is loaded.") : null,
+      toggleRefBtn.disabled ? "No reference ligand is displayed in this scene." : null,
+    ].filter(Boolean).join(" ") : "";
+    comparisonEl.textContent = state.n_poses ? state.comparison_note : "";
     interactionNote.textContent = state.saved_geometry_note ?? (limitedGeometry
       ? (state.interaction_geometry_available
         ? `Geometry is loaded for position ${state.active_index + 1}. Other poses remain listed.`
-        : state.interaction_geometry_reason)
+        : (state.interaction_geometry_reason ?? ""))
       : '');
     interactionAnalyses.replaceChildren();
     if (limitedGeometry) {
       (state.interaction_analyses ?? []).forEach(analysis => {
-        const line = document.createElement('div');
+        const line = document.createElement('li');
         const coverage = !analysis.available ? 'unavailable'
           : (!analysis.evaluated ? 'not evaluated'
           : `evaluated, ${analysis.n_occurrences} observations`);
@@ -121,30 +142,51 @@ export function render({ model, el }) {
         interactionAnalyses.appendChild(line);
       });
     }
+    interactionCoverage.hidden = !interactionNote.textContent && !interactionAnalyses.childElementCount;
+    interactionAnalyses.hidden = !interactionAnalyses.childElementCount;
 
-    toggleBoxBtn.textContent = state.domain_visible ? "Hide Search Box" : "Show Search Box";
-    toggleRefBtn.textContent = state.reference_visible ? "Hide Reference" : "Show Reference";
+    toggleBoxBtn.textContent = state.domain_available && state.domain_visible ? "Hide Search Domain" : "Show Search Domain";
+    toggleRefBtn.textContent = state.reference_available && state.reference_visible ? "Hide Reference" : "Show Reference";
 
-    if (!state.poses || state.poses.length === 0) {
+    const focusedIndex = tbodyEl.contains(focused) ? focused.closest("tr")?.dataset.index : null;
+    let nextFocus = null;
+    if (poses.length === 0) {
       tbodyEl.innerHTML = '<tr><td colspan="4" class="bmt-empty">No docking poses loaded.</td></tr>';
     } else {
       tbodyEl.replaceChildren();
-      state.poses.forEach(p => {
+      poses.forEach(p => {
         const row = document.createElement('tr');
-        row.className = p.index === state.active_index ? 'bmt-row bmt-row--active' : 'bmt-row';
+        const active = p.index === state.active_index;
+        row.className = active ? 'bmt-row bmt-row--active' : 'bmt-row';
         row.dataset.index = p.index;
         const geometryAvailable = p.geometry_available !== false;
         row.setAttribute('aria-disabled', String(!geometryAvailable));
-        if (!geometryAvailable) {
+        const position = row.insertCell();
+        if (geometryAvailable) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "bmt-pose-action";
+          button.textContent = p.position;
+          button.setAttribute("aria-label", "Show pose at position " + p.position);
+          if (active) button.setAttribute("aria-current", "true");
+          position.appendChild(button);
+          if (row.dataset.index === focusedIndex) nextFocus = button;
+          row.addEventListener('click', () => {
+            model.send({ type: "action", id: "set_pose", payload: { index: p.index } });
+          });
+        } else {
           row.classList.add('bmt-row--unavailable');
           row.title = p.geometry_reason;
+          position.textContent = p.position;
+          const unavailable = document.createElement("small");
+          unavailable.className = "bmt-pose-unavailable";
+          unavailable.textContent = "Geometry unavailable";
+          position.appendChild(unavailable);
         }
-        [p.position, p.pose_id ?? 'Unavailable', p.rank ?? 'Unassigned'].forEach(value => {
-          const cell = document.createElement('td');
-          cell.textContent = String(value);
-          row.appendChild(cell);
+        [p.pose_id ?? 'Unavailable', p.rank ?? 'Unassigned'].forEach(value => {
+          row.insertCell().textContent = String(value);
         });
-        const scores = document.createElement('td');
+        const scores = row.insertCell();
         if (!p.scores.length) scores.textContent = 'Unavailable';
         p.scores.forEach(score => {
           const line = document.createElement('div');
@@ -153,15 +195,10 @@ export function render({ model, el }) {
           line.title = score.definition ? JSON.stringify(score.definition) : 'Score meaning undeclared';
           scores.appendChild(line);
         });
-        row.appendChild(scores);
-        if (geometryAvailable) {
-          row.addEventListener('click', () => {
-            model.send({ type: "action", id: "set_pose", payload: { index: p.index } });
-          });
-        }
         tbodyEl.appendChild(row);
       });
     }
+    if (focusedIndex != null) (nextFocus ?? tableRegion).focus({preventScroll: true});
 
     if (state.status === "error" && state.error) {
       statusEl.textContent = `Error: ${state.error}`;
@@ -182,10 +219,16 @@ export function render({ model, el }) {
 
   poseInput.addEventListener("change", () => {
     const val = Number(poseInput.value);
-    if (Number.isInteger(val) && val >= 1 && val <= state.n_poses) {
-      if (state.poses?.[val - 1]?.geometry_available === false) return;
-      model.send({ type: "action", id: "set_pose", payload: { index: val - 1 } });
+    if (!Number.isInteger(val) || val < 1 || val > state.n_poses) {
+      showPositionFeedback("Enter a pose position from 1 to " + state.n_poses + ".");
+      return;
     }
+    if (state.poses?.[val - 1]?.geometry_available === false) {
+      showPositionFeedback("Pose " + val + " has no saved geometry.");
+      return;
+    }
+    showPositionFeedback("");
+    model.send({ type: "action", id: "set_pose", payload: { index: val - 1 } });
   });
 
   toggleBoxBtn.addEventListener("click", () => {
@@ -216,116 +259,48 @@ export function render({ model, el }) {
 """
 
 _CSS = """
-.bmt-explorer-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 8px;
-  font-family: sans-serif;
-  font-size: 13px;
-}
-.bmt-header {
-  display: flex;
-  justify-content: space-between;
+.bmt-explorer-panel .bmt-count { margin-inline-start: auto; color: var(--bmt-muted); }
+.bmt-explorer-panel .bmt-pose-display {
+  display: inline-flex;
   align-items: center;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
-  padding-bottom: 4px;
+  gap: 6px;
 }
-.bmt-title {
-  font-weight: 600;
-  font-size: 14px;
+.bmt-explorer-panel .bmt-input { width: 4rem; padding: 3px 6px; text-align: center; }
+.bmt-explorer-panel .bmt-coverage {
+  border-inline-start: 2px solid var(--bmt-border);
+  padding-inline-start: 8px;
 }
-.bmt-count {
-  font-size: 11px;
-  opacity: 0.6;
+.bmt-explorer-panel .bmt-coverage ul { margin: 4px 0 0; padding-inline-start: 16px; }
+.bmt-explorer-panel .bmt-table-container {
+  min-width: 0;
+  max-height: 14rem;
+  overflow: auto;
+  border: 1px solid var(--bmt-border);
+  border-radius: 6px;
 }
-.bmt-nav-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-.bmt-pose-display {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.bmt-input {
-  width: 48px;
-  padding: 3px 6px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  text-align: center;
-}
-.bmt-btn {
-  padding: 5px 10px;
-  border: 1px solid rgba(128, 128, 128, 0.3);
-  border-radius: 4px;
-  background: #f5f5f5;
-  cursor: pointer;
-  font-size: 12px;
-}
-.bmt-btn:hover:not(:disabled) {
-  background: #e5e5e5;
-}
-.bmt-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-.bmt-table-container {
-  max-height: 220px;
-  overflow-y: auto;
-  border: 1px solid rgba(128, 128, 128, 0.2);
-  border-radius: 4px;
-}
-.bmt-table {
+.bmt-explorer-panel .bmt-table-container:focus-visible { outline-offset: -2px; }
+.bmt-explorer-panel table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
-}
-.bmt-table th {
-  background: rgba(128, 128, 128, 0.1);
-  padding: 6px;
-  text-align: left;
   font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
-.bmt-table td {
-  padding: 5px 6px;
-  border-top: 1px solid rgba(128, 128, 128, 0.1);
+.bmt-explorer-panel :is(th, td) { padding: 4px 6px; text-align: left; }
+.bmt-explorer-panel th { background: rgba(255, 255, 255, .06); }
+.bmt-explorer-panel td { border-top: 1px solid var(--bmt-border); }
+.bmt-explorer-panel .bmt-row[aria-disabled="false"] { cursor: pointer; }
+.bmt-explorer-panel .bmt-row[aria-disabled="false"]:not(.bmt-row--active):hover {
+  background: rgba(255, 255, 255, .06);
 }
-.bmt-row {
-  cursor: pointer;
+.bmt-explorer-panel .bmt-row--active { background: rgba(165, 180, 252, .10); }
+.bmt-explorer-panel .bmt-row--active > td:first-child {
+  box-shadow: inset 2px 0 var(--bmt-accent);
 }
-.bmt-row--unavailable {
-  opacity: 0.6;
-  cursor: default;
-}
-.bmt-row:hover {
-  background: rgba(51, 136, 255, 0.1);
-}
-.bmt-row--active {
-  background: rgba(51, 136, 255, 0.25) !important;
-}
-.bmt-empty {
-  text-align: center;
-  color: #888;
-  font-style: italic;
-  padding: 12px;
-}
-.bmt-controls {
-  display: flex;
-  gap: 8px;
-}
-.bmt-btn--toggle {
-  flex: 1;
-}
-.bmt-status {
-  font-size: 11px;
-  min-height: 14px;
-}
-.bmt-status--error {
-  color: #f44336;
-}
+.bmt-explorer-panel .bmt-pose-action { min-width: 2rem; }
+.bmt-explorer-panel :is(.bmt-pose-unavailable, .bmt-empty) { color: var(--bmt-muted); }
+.bmt-explorer-panel .bmt-pose-unavailable { display: block; }
+.bmt-explorer-panel .bmt-empty { text-align: center; padding: 8px; }
 """
 
 
@@ -333,7 +308,7 @@ class DockingExplorerPanel(_DockingPanel):
     """Panel widget for browsing candidate poses, scores, and reference comparison."""
 
     _esm: str = _ESM
-    _css: str = _CSS
+    _css: str = _PANEL_CSS + _CSS
     _state_key = 'explorer'
 
     def _handle_action(

@@ -16,8 +16,9 @@ archive tag and the three local HADDOCK3 receiving commits. The
 integration verified byte-identical HADDOCK3 fixtures and passed
 99 focused tests for H5BDM, ensemble intake, MM/GBSA and reporting.
 The relocated 3PTB H5BDM displayed the bound pose and both analysis
-counts in Chromium. Continue with filters, empty states and scene
-replacement. For 181L, the first paired search saved and independently
+counts in Chromium. Use the [Studio style and usability review](MOLSYSVIEWER_INTEGRATION.md#studio-style-and-usability)
+to continue with direct H5BDM opening, native interaction filters, empty
+states and scene replacement. For 181L, the first paired search saved and independently
 reopened both entries. The [completed 181L comparison](validation/data/site_ensemble_181l/docking_comparison_2026-12-03/README.md)
 retains 28 native results and 70 poses. Both benzene arms recovered in both
 paired blocks at matched docking CPU cost. An independent wheel reopened

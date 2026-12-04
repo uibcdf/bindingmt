@@ -1,0 +1,273 @@
+{
+  "owner": "https://git.uibcdf.org/MolI/bindingmt/issues/76",
+  "host": "JupyterLab 4.6.6 with Chromium 158.0.8127.88 on Ixtlilton",
+  "bindingmt_base": "78f92d1bc2458cde068e05f55a53b74d3d49e6ef",
+  "bindingmt_source_sha256": {
+    "molsysviewer_bindingmt/panels/_base.py": "87aacdb45a210d2d2453b1bed6d6e2de6fc088ebd7baee7c8bb711ad334646a9",
+    "molsysviewer_bindingmt/panels/explorer.py": "742e1f6365a36c734a4d104098d7b4097858d253f28f9d4ea2828e91fe226006",
+    "molsysviewer_bindingmt/panels/domain.py": "08cb8efeed9a6c2c3cfd699f1720c4131cf1e8b76dd58199335afef7a8ff5393",
+    "devtools/frontend/panel_states.json": "873bbc8940d706d74fe57283cac7c2ecd70402c6e7f504c4028f516669d9eafa",
+    "devtools/frontend/panels.test.mjs": "22d36141f6337dcfd5b0fde1f7d1facc5b829fe74fafcdab6f6d5b83ead8e1ff"
+  },
+  "reference_sources": {
+    "molsysviewer": {
+      "checkout_head": "acf2edd211def5e3c9180a6c6849566694f3a894",
+      "inspected_file": "molsysviewer/viewer.js",
+      "file_sha256_at_closeout": "562f95c45e2ed7556bd3b3272a9d3159c8d36b70dd03b6fe0ad1139085b64672"
+    },
+    "opencastp": {
+      "checkout_head": "ced98cb0e6fba4835dad626eacc13d8ea3334d77",
+      "inspected_file": "src/molsysviewer_opencastp/_panel.py",
+      "file_sha256_at_closeout": "3e79c54a272ddd4432975f458cd2fa1e57aa1077a3b0ceb3876abf0fc8c6f72c"
+    },
+    "elastnetmt": {
+      "checkout_head": "fe78fcf995776a97b733b0f68d2a8f25cb1f499e",
+      "inspected_file": "molsysviewer_elastnetmt/panels/studio.py",
+      "file_sha256_at_closeout": "a8c0fe3e3849588d59ed18d2dc4b1e06f49f361740ea07cd4a082e83769faedf"
+    }
+  },
+  "source_limit": "Live references used the local development checkouts. MolSysViewer had working changes during the review. The recorded closeout hash identifies the bundle after the visual comparison.",
+  "input_sha256": {
+    "reordered.h5bdm": "586897f24800862e6a6cfc42b8f9713d25b493b13d0b2b937596be0c8eed257c",
+    "181l-pair.h5bdm": "4f4f4ddceadc506fcc9ce05408c7ccef6af84da71094e26b8fd154c924802eea"
+  },
+  "screenshots": {
+    "bindingmt-after.png": "dd8143ec6f3d044e4c3f8fd3a34923a4502fc7c1f938076b74e012371ae5ae0f",
+    "bindingmt-before.png": "6ad6e940f42a9dd204c764dbff804bf8cc8276f32f50fcee6ae5f7e5a54b38c6",
+    "elastnetmt-model.png": "2ffddf7d74ca5119176c01210288cd25a0c88e1f827b2b22dfcf57ac0327bae0",
+    "opencastp-cavities.png": "9d2b8bd80b2b617cd085b370774af69da5643fcbf3e52a56eb54ce00e33018e4",
+    "studio-interactions.png": "3dd40bf0db49456c14c29ad756839f0f559064dc841ab9f1ebc2a1a05ba3e688",
+    "studio-regions.png": "e3fc858f028062a0be6971ebbdeab477f7e5a9916ff11e8d599abc5c354dec7d"
+  },
+  "wide_observations": {
+    "viewport": {
+      "width": 1450,
+      "height": 1130
+    },
+    "coverage": {
+      "text": [
+        "hbonds: evaluated, 3 observations",
+        "hydrophobic: evaluated, 2 observations"
+      ],
+      "visibleAboveRows": true,
+      "unmapped": 4
+    },
+    "keyboard": {
+      "resultPosition": "1",
+      "focusPosition": "1",
+      "current": "true",
+      "outline": "solid",
+      "spaceSelectsFirst": true
+    },
+    "domain_actions": [
+      "Hide Search Domain",
+      "Show Search Domain"
+    ],
+    "domain_visibility_verified_in_kernel": true,
+    "domain_states": {
+      "search-domain-unavailable": {
+        "text": "No search domain loaded.\n\nRender Search Domain\nRefresh",
+        "width": 661,
+        "scrollWidth": 661,
+        "buttonCount": 2,
+        "buttonBackground": "rgba(255, 255, 255, 0.06)",
+        "buttonColor": "rgb(244, 244, 245)",
+        "fontFamily": "\"IBM Plex Sans\", system-ui, sans-serif",
+        "captureError": "Screenshot did not complete"
+      },
+      "search-domain-181l": {
+        "text": "Center (\u00c5)\n(26.91, 6.13, 4.19)\nSize (\u00c5)\n17.86 \u00d7 18.12 \u00d7 18.57\nVolume (\u00c5\u00b3)\n6009.0\nShow Search Domain\nRefresh",
+        "width": 661,
+        "scrollWidth": 661,
+        "buttonCount": 2,
+        "buttonBackground": "rgba(129, 140, 248, 0.28)",
+        "buttonColor": "rgb(244, 244, 245)",
+        "fontFamily": "\"IBM Plex Sans\", system-ui, sans-serif",
+        "captureError": "Screenshot did not complete"
+      }
+    }
+  },
+  "narrow_observations": {
+    "chrome": "158.0.8127.88",
+    "viewport": {
+      "width": 880,
+      "height": 1120
+    },
+    "explorer": {
+      "width": 363,
+      "scrollWidth": 363,
+      "controls": [
+        {
+          "label": "Previous",
+          "within": true
+        },
+        {
+          "label": "Next",
+          "within": true
+        },
+        {
+          "label": "Hide Search Domain",
+          "within": true
+        },
+        {
+          "label": "Show Reference",
+          "within": true
+        },
+        {
+          "label": "Refresh",
+          "within": true
+        }
+      ]
+    },
+    "selection": {
+      "active": "1",
+      "focused": "1",
+      "outline": "solid"
+    },
+    "domain": {
+      "width": 363,
+      "scrollWidth": 363,
+      "units": [
+        "Center (\u00c5)",
+        "Size (\u00c5)",
+        "Volume (\u00c5\u00b3)"
+      ]
+    },
+    "remountedPosition": 2,
+    "passed": true
+  },
+  "test_results": {
+    "node": "26.14.0",
+    "dom_passed": 24,
+    "python": "3.14",
+    "focused_pytest_passed": 65
+  },
+  "runs": {
+    "bmt050-studio-reference-baseline": {
+      "observation": "Mounted BindingMT. Cropped screenshot timed out.",
+      "resources": {
+        "exit_code": 1,
+        "seconds": 46.57,
+        "minimum_kib": 44508200,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    },
+    "bmt050-studio-reference-baseline-02": {
+      "observation": "Captured the four reference panels and original BindingMT. The last requested capture did not finish.",
+      "resources": {
+        "exit_code": 1,
+        "seconds": 90.646,
+        "minimum_kib": 43800316,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    },
+    "bmt050-studio-polished-browser-01": {
+      "observation": "Captured the revised 3PTB layout. A later crop timed out.",
+      "resources": {
+        "exit_code": 1,
+        "seconds": 55.134,
+        "minimum_kib": 40149136,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    },
+    "bmt050-studio-polished-browser-02": {
+      "observation": "Verified coverage, Enter and Space pose actions, visible focus and layer visibility. The capture session timed out after these actions.",
+      "resources": {
+        "exit_code": 1,
+        "seconds": 90.394,
+        "minimum_kib": 40975236,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    },
+    "bmt050-studio-narrow-browser-01": {
+      "observation": "The molecular canvas opened. Studio did not select the requested workspace during notebook startup.",
+      "resources": {
+        "exit_code": 1,
+        "seconds": 55.35,
+        "minimum_kib": 40821684,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    },
+    "bmt050-studio-narrow-browser-02": {
+      "observation": "Opened Studio after canvas startup. Verified narrow layout, keyboard pose and subpanel navigation, and remount.",
+      "resources": {
+        "exit_code": 0,
+        "seconds": 34.306,
+        "minimum_kib": 42800268,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    },
+    "bmt050-studio-dom-01": {
+      "observation": "Node child process EPERM in the sandbox.",
+      "resources": {
+        "exit_code": 1,
+        "seconds": 1.504,
+        "minimum_kib": 44859568,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    },
+    "bmt050-studio-dom-02": {
+      "observation": "Canonical DOM entry before the final partial-result regression.",
+      "resources": {
+        "exit_code": 0,
+        "seconds": 3.006,
+        "minimum_kib": 43259820,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    },
+    "bmt050-studio-dom-03": {
+      "observation": "Canonical DOM entry after all source and test changes.",
+      "resources": {
+        "exit_code": 0,
+        "seconds": 3.006,
+        "minimum_kib": 43010780,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    },
+    "bmt050-studio-python-01": {
+      "observation": "Focused panel, frontend contract, viewer interaction and addon tests.",
+      "resources": {
+        "exit_code": 0,
+        "seconds": 20.036,
+        "minimum_kib": 41530200,
+        "reserve_kib": 13631488,
+        "cpu": 6,
+        "nice": 10,
+        "interruption": null
+      }
+    }
+  },
+  "remaining_e4_scope": [
+    "Direct H5BDM interaction reopening",
+    "Role and atom inspection via native filters",
+    "Evaluated-empty versus unevaluated carrier in the host",
+    "Overlay removal across entries"
+  ]
+}

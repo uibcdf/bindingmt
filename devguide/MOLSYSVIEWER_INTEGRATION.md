@@ -13,6 +13,49 @@ Following the MolSysViewer ownership model, the addon belongs to the BindingMT r
 and package distribution. MolSysViewer provides the host API; BindingMT owns the docking
 integration.
 
+## Studio style and usability
+
+The 0.5.0 review compared BindingMT with **OpenCASTp → Cavities**,
+**ElastNetMT → Model**, and Studio's native **Regions** and **Interactions**
+subpanels. It used their current local source and observed the four
+reference panels in one Chromium/JupyterLab host. The reference screenshots
+cover navigation and presentation. The provider workflow documentation
+covers the result actions and scientific scope.
+[Browser evidence](validation/data/studio_addon_review_2026-12-03/README.md).
+
+| Reference | Convention to apply to BindingMT |
+| --- | --- |
+| [MolSysViewer add-on contract](https://git.uibcdf.org/MolI/molsysviewer/src/branch/main/docs/content/developer/addons.md#aesthetics-and-css-guidelines) | Inherit Studio typography, use its dark surface and document-scoped panel styles, and leave navigation and widget lifetime to the host. |
+| [Native Studio interaction contract](https://git.uibcdf.org/MolI/molsysviewer/src/branch/main/devguide/studio_interaction_contract.md) | Keep the main actions reachable in narrow panels, use named controls with visible keyboard focus, and preserve focus and drafts when readback updates the panel. Interactions separates saved analyses, inspection, display filters and creation. |
+| [OpenCASTp cavities](https://git.uibcdf.org/MolI/opencastp/src/branch/main/docs/molsysviewer_addon.md) | Bring row selection and action feedback close to the result. Use native buttons, retain the selection across its readback, and put detailed scientific metadata under a disclosure when the panel has an inspector. |
+| [ElastNetMT Studio](https://git.uibcdf.org/MolI/elastnetmt/src/branch/main/devguide/elastnetmt_addon_plan.md) | Use task-oriented panels with a clear primary action, compact fields and progressive disclosure. Keep scientific results and the visual presentation separately inspectable. |
+
+Docking Explorer keeps the original position, pose ID, rank and named scores.
+A native button activates each mapped pose, and the active row and focus
+survive state acknowledgement. The table identifies poses with unavailable
+geometry in text. A labeled position field retains an in-progress edit
+during unrelated state updates and reports invalid submissions. Saved
+coverage appears near pose selection, with zero observations and unevaluated
+analyses shown explicitly. Coverage clears when the next result has only a
+saved geometry map.
+
+Search Domain uses the same panel styling and show/hide vocabulary. It
+displays center, size and volume with their recorded units. A box derived
+from a different domain is labeled as an approximation. Empty, malformed
+and unavailable states expose their relevant action, explanation or
+disabled control. Both panels show provider errors as text.
+
+For E4, receive the saved pose-interaction association through the existing
+H5BDM opening workflow. Keep pose selection in Docking Explorer and use
+Studio's Interactions subpanel for family filters, participant inspection,
+definitions, cutoffs and units. Review reordered 3PTB, the coverage control,
+and both analysed 181L entries in the live host. Check that scene replacement
+retires the previous interaction overlay and that keyboard selection retains
+the mapped pose. Keep the qualified host, viewport, input identity,
+observations and limits with the review.
+[0.5.0 release criteria](releases/0.5.0_plan.md#1-close-the-live-interaction-view-review) ·
+[BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76).
+
 ## Core MVP visualization
 
 Display together:
@@ -49,8 +92,9 @@ The existing Explorer and Search Domain panels are the first interface. Pose
 selection uses collection/frame index, displayed separately from optional
 scientific rank and identity. Named scores retain their existing descriptors
 and units; absent meaning is explicit. Mounting and navigation perform no
-implicit RMSD calculation. Live Jupyter control/canvas qualification remains
-pending; successful Python widget tests do not establish visible behavior.
+implicit RMSD calculation. The [3PTB live notebook review](pending_proposals/qualify_saved_result_addon.md#3ptb-notebook-review--2026-11-29)
+and the [0.5.0 Studio review](#studio-style-and-usability) record the
+bounded live and panel behaviour.
 
 Mounted panels refresh after docking adapter/context actions and subscribe to
 public frame callbacks with per-widget teardown. They publish separate state

@@ -19,6 +19,7 @@
   },
   "domain_empty": {
     "has_domain": false,
+    "box_is_approximation": false,
     "center": [
       0.0,
       0.0,
@@ -114,6 +115,7 @@
   },
   "domain_supplied": {
     "has_domain": true,
+    "box_is_approximation": false,
     "center": [
       0.9999999999999999,
       1.9999999999999998,

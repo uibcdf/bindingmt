@@ -72,6 +72,8 @@ test('interaction view retains the whole table and permits only the bound geomet
   }
   assert.equal(rows(p)[0].getAttribute('aria-disabled'), 'true');
   assert.match(rows(p)[0].title, /no loaded geometry/);
+  assert.match(rows(p)[0].cells[0].textContent, /Geometry unavailable/);
+  assert.equal(rows(p)[0].querySelector('button'), null);
   rows(p)[0].click();
   rows(p)[1].click();
   p.q('#bmt-next').click();
@@ -89,6 +91,13 @@ test('interaction availability and literal metadata refresh and clear with the s
   const p = await mount(t, 'explorer', state);
   assert.equal(p.q('#bmt-interaction-analyses').querySelector('img'), null);
   assert.match(p.q('#bmt-interaction-analyses').textContent, /<img src=x/);
+  const partial = stateFor('explorer_poses');
+  partial.poses[0].geometry_available = false;
+  partial.saved_geometry_note = 'Geometry is available for 2 of 3 saved poses.';
+  p.model.update('explorer', partial);
+  assert.equal(p.q('#bmt-interaction-note').textContent, partial.saved_geometry_note);
+  assert.equal(p.q('#bmt-interaction-analyses').textContent, '');
+  assert.equal(p.q('#bmt-interaction-analyses').hidden, true);
   state.interaction_geometry_available = false;
   state.interaction_geometry_reason = 'The loaded system no longer matches this pose interaction view.';
   state.poses.forEach(pose => { pose.geometry_available = false; });
@@ -101,6 +110,7 @@ test('interaction availability and literal metadata refresh and clear with the s
   p.model.update('explorer', examples.explorer_poses);
   assert.equal(p.q('#bmt-interaction-note').textContent, '');
   assert.equal(p.q('#bmt-interaction-analyses').textContent, '');
+  assert.equal(p.q('.bmt-coverage').hidden, true);
   assert.equal(p.q('#bmt-pose-input').disabled, false);
 });
 
@@ -139,10 +149,31 @@ test('rows retain position, missing identity/rank, zero and declared score meani
 
 test('row clicks send collection indices independently of scientific rank', async t => {
   const p = await mount(t, 'explorer', examples.explorer_poses);
-  for (const index of [2, 0, 1]) rows(p)[index].click();
+  const pose = rows(p)[2].querySelector('button');
+  assert.equal(pose.getAttribute('aria-label'), 'Show pose at position 3');
+  pose.click();
+  for (const index of [0, 1]) rows(p)[index].click();
   assert.deepEqual(p.model.sent.slice(1), [
     action('set_pose', { index: 2 }), action('set_pose', { index: 0 }), action('set_pose', { index: 1 }),
   ]);
+});
+
+test('pose refresh retains keyboard focus and the active pose indicator', async t => {
+  const p = await mount(t, 'explorer', examples.explorer_poses);
+  const position = p.q('#bmt-pose-input');
+  assert.equal(position.labels[0].textContent.trim(), 'Pose position');
+  position.focus();
+  position.value = '3';
+  p.model.update('explorer', examples.explorer_poses);
+  assert.equal(position.value, '3', 'a refresh preserves a focused draft');
+  rows(p)[2].querySelector('button').focus();
+  p.model.update('explorer', { ...examples.explorer_poses, active_index: 2 });
+  const active = rows(p)[2].querySelector('button');
+  assert.equal(active.getAttribute('aria-current'), 'true');
+  assert.equal(p.dom.window.document.activeElement, active);
+  assert.equal(position.value, '3');
+  p.model.update('explorer', examples.explorer_empty);
+  assert.equal(p.dom.window.document.activeElement, p.q('.bmt-table-container'));
 });
 
 test('navigation and one-based input send only their explicit action', async t => {
@@ -166,6 +197,8 @@ test('invalid positions never send a selection message', async t => {
     p.q('#bmt-pose-input').dispatchEvent(new p.dom.window.Event('change'));
   }
   assert.equal(p.model.sent.length, 1);
+  assert.equal(p.q('#bmt-pose-input').getAttribute('aria-invalid'), 'true');
+  assert.match(p.q('#bmt-position-feedback').textContent, /1 to 3/);
 });
 
 for (const channel of ['namespace', 'custom']) {
@@ -195,7 +228,7 @@ test('reference/domain toggles use current availability and visibility', async t
     reference_visible: true, domain_visible: false,
   });
   assert.equal(p.q('#bmt-toggle-ref').textContent, 'Hide Reference');
-  assert.equal(p.q('#bmt-toggle-box').textContent, 'Show Search Box');
+  assert.equal(p.q('#bmt-toggle-box').textContent, 'Show Search Domain');
   p.q('#bmt-toggle-ref').click();
   p.q('#bmt-toggle-box').click();
   assert.deepEqual(p.model.sent.slice(1), [action('toggle_reference'), action('toggle_search_domain')]);
@@ -227,6 +260,7 @@ test('empty domain disables rendering while retaining explicit Refresh', async t
   const p = await mount(t, 'domain');
   assert.equal(p.q('#bmt-domain-toggle').disabled, true);
   assert.match(p.q('#bmt-props').textContent, /No search domain/);
+  assert.equal(p.q('#bmt-box-description').hidden, true);
   p.q('#bmt-domain-toggle').click();
   p.q('#bmt-domain-refresh').click();
   assert.deepEqual(p.model.sent, [{ type: 'query', id: 'viewer.context' }, action('refresh')]);
@@ -238,6 +272,9 @@ test('supplied domain displays declared angstrom geometry and requests rendering
     '(1.00, 2.00, 3.00)', '2.00 × 4.00 × 6.00', '48.0',
   ]);
   assert.equal(p.q('#bmt-domain-toggle').textContent, 'Render Search Domain');
+  assert.equal(p.q('#bmt-box-description').hidden, true);
+  p.model.update('domain', { ...examples.domain_supplied, box_is_approximation: true });
+  assert.equal(p.q('#bmt-box-description').hidden, false);
   p.q('#bmt-domain-toggle').click();
   assert.deepEqual(p.model.sent.at(-1), action('render_domain'));
 });
