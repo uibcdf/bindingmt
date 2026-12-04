@@ -18,7 +18,11 @@ from bindingmt._private.smonitor import (
 
 from .._scene import _clear_saved_docking, reference_region, saved_pose_frames
 from ..runtime import ensure_runtime, record_event
-from .interactions import _clear_interaction_layers
+from .interactions import (
+    _attach_interaction_layers,
+    _clear_interaction_layers,
+    _interaction_manager,
+)
 from .shapes import _clear_domain_layers, render_search_domain
 
 
@@ -269,7 +273,9 @@ def render_docking_result(
     return view
 
 
-def render_saved_docking(view, result, carrier, bindings, pose_rank, reference):
+def render_saved_docking(
+    view, result, carrier, bindings, pose_rank, reference, *, interaction_binding=None
+):
     """Display a verified H5BDM carrier on its original frame order."""
     import molsysmt as msm
 
@@ -283,6 +289,12 @@ def render_saved_docking(view, result, carrier, bindings, pose_rank, reference):
         if reference is not None
         else None
     )
+    # Adding a reference changes the carrier atom axis. Keep its geometry workflow.
+    if paired_reference is not None and interaction_binding is not None:
+        carrier.interactions = {}
+        paired_reference.interactions = {}
+        interaction_binding = None
+    manager = _interaction_manager(view) if interaction_binding is not None else None
 
     runtime = ensure_runtime(view)
     _clear_interaction_layers(view)
@@ -300,11 +312,16 @@ def render_saved_docking(view, result, carrier, bindings, pose_rank, reference):
     )
     if domain is not None:
         render_search_domain(view, domain)
+    interaction_carrier = (
+        _attach_interaction_layers(view, manager, interaction_binding)
+        if manager is not None
+        else None
+    )
     player.go_to_structure(frames[pose_rank - 1])
 
     runtime.result = result
-    runtime.interaction_binding = None
-    runtime.interaction_carrier = None
+    runtime.interaction_binding = interaction_binding
+    runtime.interaction_carrier = interaction_carrier
     runtime.saved_carrier = view.molsys
     runtime.saved_pose_frames = frames
     runtime.search_domain = domain

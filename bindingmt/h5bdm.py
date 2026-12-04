@@ -50,7 +50,7 @@ from bindingmt.core import (
     ContactFootprint,
     DockingResult,
 )
-from bindingmt.interactions import PoseInteractions
+from bindingmt.interactions import PoseInteractions, bind_interactions
 
 __all__ = [
     'Asset',
@@ -270,6 +270,55 @@ class Study:
         system = self.read_molecular_system(entry=entry)
         checked = [verify_pose(result, system, json_copy(row, 'pose')) for row in rows]
         return result, system, checked
+
+    def _read_saved_interactions(self, result, system, bindings, *, entry):
+        """Rebuild the selected entry's optional association from verified inputs."""
+        field = 'source_association'
+        if field not in self._snapshot(entry)['assets']:
+            return None
+        role = self._asset_role(field, entry)
+        _require(
+            self._asset(role)['kind'] == 'pose_association' and len(bindings) == 1,
+            field,
+            'A saved interaction association must identify one verified pose binding.',
+        )
+        association = self._record(role)
+        tolerance = association.pop('coordinate_tolerance', None)
+        names = association.pop('analysis_names', None)
+        _require(
+            isinstance(tolerance, dict)
+            and set(tolerance) == {'value', 'unit'}
+            and type(tolerance['value']) in (int, float)
+            and tolerance['unit'] == 'angstrom'
+            and isinstance(names, list)
+            and all(isinstance(name, str) for name in names),
+            field,
+            'Supply the saved coordinate tolerance and named analysis inventory.',
+        )
+
+        import pyunitwizard as puw
+
+        (row,) = bindings
+        binding = bind_interactions(
+            result,
+            system,
+            pose_index=row['pose_index'],
+            pose_atom_indices=row['atom_indices'],
+            partner_state_id=row['partner_state_id'],
+            receptor_state_id=row['receptor_state_id'],
+            assume_aligned=association.get('assume_aligned') is True,
+            coordinate_tolerance=puw.quantity(tolerance['value'], tolerance['unit']),
+        )
+        restored = binding.association
+        del restored['coordinate_tolerance'], restored['analysis_names']
+        _require(
+            json.dumps(association, sort_keys=True)
+            == json.dumps(restored, sort_keys=True)
+            and sorted(names) == sorted(binding.analysis_names),
+            field,
+            'The saved association disagrees with the verified pose binding or analysis coverage.',
+        )
+        return binding
 
     @signal(tags=['api', 'h5bdm', 'site_interface'])
     @arg_digest(config=_CONFIG)

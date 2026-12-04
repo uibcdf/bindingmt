@@ -335,6 +335,90 @@ def test_write_pose_interactions_keeps_result_binding_and_native_analyses(
     assert not list(tmp_path.glob('.bindingmt-h5bdm-*'))
 
 
+def test_view_reopens_saved_interactions_and_clears_owned_overlays(
+    analysed_pose, inputs, tmp_path
+):
+    pytest.importorskip('molsysviewer')
+    import molsysmt as msm
+
+    from molsysviewer_bindingmt import ensure_runtime
+
+    binding = associate(*analysed_pose)
+    archived = bmt.h5bdm.write_pose_interactions(tmp_path / 'bound.h5bdm', binding)
+    ordinary = write_docking(inputs, tmp_path / 'ordinary.h5bdm')
+    study = bmt.h5bdm.write_docking_study(
+        tmp_path / 'study.h5bdm', snapshots={'ordinary': ordinary, 'analysed': archived}
+    )
+    archived.unlink()
+    view = bmt.view(study, entry='analysed')
+    panel = view.addons.resolve_panel_widget('bindingmt', 'explorer')
+    try:
+        panel.on_mount(view)
+        runtime = ensure_runtime(view)
+        layers = tuple(runtime.interaction_layers)
+        assert len(layers) == 2
+        assert runtime.interaction_binding.association == binding.association
+        assert runtime.result.to_dict() == binding.result.to_dict()
+        state = panel.state['explorer']
+        assert view.player.index == 0 and state['active_index'] == 1
+        assert [row['geometry_available'] for row in state['poses']] == [False, True]
+        assert {
+            row['name']: (row['evaluated'], row['n_occurrences'])
+            for row in state['interaction_analyses']
+        } == {'evaluated_empty': (True, 0), 'unevaluated': (False, 0)}
+        assert bmt.view(study, entry='ordinary', view=view) is view
+        assert runtime.interaction_binding is None and not runtime.interaction_layers
+        assert all(view.interactions.get(layer.tag) is None for layer in layers)
+        assert not panel.state['explorer'].get('interaction_analyses')
+        reference = msm.extract(
+            binding.to_molecular_system(),
+            selection=binding.association['pose_atom_indices'],
+        )
+        assert bmt.view(study, entry='analysed', view=view, reference=reference) is view
+        assert runtime.interaction_binding is None
+        assert panel.state['explorer']['reference_available']
+        assert not view.interactions.analyses()
+        assert len(binding.analysis_names) == 2
+    finally:
+        panel.close()
+        view.close()
+
+
+def test_view_refuses_a_saved_association_that_disagrees_with_the_binding(
+    analysed_pose, tmp_path
+):
+    pytest.importorskip('molsysviewer')
+    from molsysviewer_bindingmt import ensure_runtime
+
+    binding = associate(*analysed_pose)
+    original = bmt.h5bdm.write_pose_interactions(tmp_path / 'original.h5bdm', binding)
+    with bmt.h5bdm.read(original) as study:
+        result = study.extract_asset('docking_result', tmp_path / 'result.json')
+        carrier = study.extract_asset('complex', tmp_path / 'complex.h5msm')
+        bindings = study.manifest['bindings']
+    changed = tmp_path / 'association.json'
+    changed.write_text(json.dumps(binding.association | {'pose_index': 0}))
+    invalid = bmt.h5bdm.write_docking(
+        tmp_path / 'invalid.h5bdm',
+        result_json=result,
+        complex_h5msm=carrier,
+        pose_bindings=bindings['poses'],
+        ligand_atom_indices=bindings['ligand_atom_indices'],
+        pose_coverage='partial',
+        assets={'source_association': bmt.h5bdm.Asset(changed, 'pose_association')},
+    )
+    view = bmt.view(original)
+    try:
+        runtime = ensure_runtime(view)
+        system, layers = view.molsys, tuple(runtime.interaction_layers)
+        with pytest.raises(ArgumentError, match='association disagrees'):
+            bmt.view(invalid, view=view)
+        assert view.molsys is system and tuple(runtime.interaction_layers) == layers
+        assert runtime.active_pose_index == 1
+    finally:
+        view.close()
+
+
 def test_write_pose_interactions_keeps_exact_coordinate_admission(
     analysed_pose, tmp_path
 ):

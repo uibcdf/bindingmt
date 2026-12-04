@@ -27,15 +27,7 @@ def _clear_interaction_layers(view: Any) -> None:
         runtime.interaction_layers.remove(layer)
 
 
-@signal(tags=['addon', 'viewer', 'interactions'])
-def _render_pose_interactions(
-    view: Any, binding: Any, *, search_domain: Any = None
-) -> Any:
-    """Load the complete admitted carrier and retain the whole original result.
-
-    Provider calls are not transactional. Native failures propagate, and handles
-    of partially created visuals remain owned for explicit cleanup.
-    """
+def _interaction_manager(view: Any) -> Any:
     manager = getattr(view, 'interactions', None)
     if manager is None or any(
         not callable(getattr(manager, name, None))
@@ -44,17 +36,12 @@ def _render_pose_interactions(
         raise ViewerCapabilityError(
             capability='scientific interactions', operation='view_interactions'
         )
-    player = getattr(view, 'player', None)
-    if not callable(getattr(player, 'go_to_structure', None)):
-        raise ViewerCapabilityError(capability='player', operation='view_interactions')
+    return manager
 
-    result = binding.result
+
+def _attach_interaction_layers(view: Any, manager: Any, binding: Any) -> Any:
+    """Check the loaded provider axes before displaying existing analyses."""
     association = binding.association
-    carrier = binding.to_molecular_system()
-    _clear_interaction_layers(view)
-    _clear_domain_layers(view)
-    _clear_saved_docking(view)
-    view.load(carrier, label='docking_interactions', mode='replace')
     loaded = getattr(view, 'molsys', None)
     if loaded is None:
         raise ViewerCapabilityError(
@@ -76,10 +63,35 @@ def _render_pose_interactions(
             structure_indices=[0],
         )
         runtime.interaction_layers.append(layer)
+    return loaded
+
+
+@signal(tags=['addon', 'viewer', 'interactions'])
+def _render_pose_interactions(
+    view: Any, binding: Any, *, search_domain: Any = None
+) -> Any:
+    """Load the complete admitted carrier and retain the whole original result.
+
+    Provider calls are not transactional. Native failures propagate, and handles
+    of partially created visuals remain owned for explicit cleanup.
+    """
+    manager = _interaction_manager(view)
+    player = getattr(view, 'player', None)
+    if not callable(getattr(player, 'go_to_structure', None)):
+        raise ViewerCapabilityError(capability='player', operation='view_interactions')
+
+    result = binding.result
+    carrier = binding.to_molecular_system()
+    _clear_interaction_layers(view)
+    _clear_domain_layers(view)
+    _clear_saved_docking(view)
+    view.load(carrier, label='docking_interactions', mode='replace')
+    loaded = _attach_interaction_layers(view, manager, binding)
     if search_domain is not None:
         render_search_domain(view, search_domain)
     player.go_to_structure(0)
 
+    runtime = ensure_runtime(view)
     runtime.result = result
     runtime.interaction_binding = binding
     runtime.interaction_carrier = loaded

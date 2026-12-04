@@ -88,6 +88,7 @@ before publishing a new path. Scope checks remain explicit after opening.
 | `study.verify_pose_binding(pose_index, *, entry=None)` and `study.verify_pose_bindings(pose_indices=None, *, entry=None)` | Return checked structure/state positions, the ordered ligand map and the original pose and participant state identities. The bulk call checks all saved bindings by default and keeps explicit selection order and repetitions while reading the carrier once. Select an entry by name for `docking_study`. |
 | `study.read_site_record(role, *, experimental=True)` and `study.verify_site_context(experimental=True)` | Read one historical native record independently or check all five records against their bundled original context. Both operations require explicit opt-in. |
 | `study.extract_asset(role, destination, *, entry=None)` | Verify its digest and publish the original payload bytes to a new user-selected path. With `entry=`, resolve the role within that entry. The default resolves the role from the top-level inventory. |
+| `bindingmt.view(path, *, entry=None, view=None)` | Open a standalone result or named entry in Docking Explorer. When the entry includes `source_association`, verify its declaration against the saved pose and carrier, and display the existing analyses. A geometry-only entry uses its saved mapped poses. |
 
 Teach the first save operation with an existing recorded result and known
 bindings. The example should show how the original pose and molecular

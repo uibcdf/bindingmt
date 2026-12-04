@@ -489,17 +489,18 @@ searched two occurrences and reopened their named study. The
 searches and 70 poses for benzene and para-xylene. Both benzene arms recovered
 in both paired blocks and the detached study reopened successfully. Chromium
 reopened the reordered E4 case and displayed its bound pose and two
-analysis counts. Complete E4 filters, empty states and scene replacement. [181L paired receipt](validation/data/site_ensemble_181l/docking_pair_2026-12-03/README.md) ·
+analysis counts. [181L paired receipt](validation/data/site_ensemble_181l/docking_pair_2026-12-03/README.md) ·
 [E4 browser inputs](validation/data/e4_browser_2026-12-03/README.md) ·
 [BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76).
 
 Docking Explorer and Search Domain received a shared style and keyboard
 pass using OpenCASTp, ElastNetMT and native Studio as references.
 The System follow-up adds a compact active-pose summary and independent
-score inspection for every scored pose. The next increment connects
-standalone and named H5BDM opening to the saved pose-interaction
-association. The candidate review then checks filtering, coverage and
-scene replacement against the original 3PTB and 181L files.
+score inspection for every scored pose. Direct H5BDM opening now restores
+the saved association for standalone files and named entries. Chromium
+verified native inspection, filtering and scene replacement with 3PTB
+and 181L. Carry the receipt into exact-candidate qualification.
+[Direct-opening receipt](validation/data/e4_direct_open_2026-12-03/README.md) ·
 [0.5.0 completion order](releases/0.5.0_plan.md#order-of-work-and-completion) ·
 [Studio style and usability](MOLSYSVIEWER_INTEGRATION.md#studio-style-and-usability).
 

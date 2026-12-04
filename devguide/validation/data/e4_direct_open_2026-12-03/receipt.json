@@ -1,0 +1,2383 @@
+{
+  "owner": "https://git.uibcdf.org/MolI/bindingmt/issues/76",
+  "bindingmt_base": "da46374bd336ff6ab3da090a207d25ef568f7f0c",
+  "bindingmt_source_sha256": {
+    "bindingmt/h5bdm.py": "2a66618c29823a20859d332d5102a55d591f5e83035c5c5a92b0d901f238fc67",
+    "bindingmt/view.py": "d61bf10a764b2209f8b96bba92e918696122dd51ea076ff514c1eb7930431076",
+    "molsysviewer_bindingmt/adapters/complex.py": "afa592cc2b6e4cf9634476cb1592adcdce48ddedd860449aff8649eaeb2bd46a",
+    "molsysviewer_bindingmt/adapters/interactions.py": "8292e0ba7366bc95271e78a5e5ccaeb574dadc7368b5d3cc3f2c7e65533e6e3e",
+    "tests/test_h5bdm.py": "f9133bcbedc24d9ce82e4153f458e743334a43d0fa5505017f0ed8129a93f1f6"
+  },
+  "inputs": {
+    "reordered.h5bdm": "586897f24800862e6a6cfc42b8f9713d25b493b13d0b2b937596be0c8eed257c",
+    "retained.h5bdm": "c4045ce5e9abf51f1dda70307ed76b46efd6b93f62069b3109e7d58bb8d7ac16",
+    "study.h5bdm": "44b295ff8915f9b89f3464017fb16a0decc2917b59be01cdd155db21a3bf50b2",
+    "association.json": "8e055ca5d7f9a232039d23d9436893c879c02e8d7e5b525a28fa04c5a0b0000a",
+    "result.json": "1ada0543194b593828eb1b576d4a20b71c751ce70e2b40588dcf5533c27c4e4f",
+    "bound_carrier.h5msm": "19ab28e3989df4b3538722e5a116e1029979905ee9b66cf44800cc81fffaf5f3"
+  },
+  "host": {
+    "site": "Ixtlilton",
+    "frontend": "JupyterLab 4.6.6",
+    "molsysviewer_checkout_head": "acf2edd211def5e3c9180a6c6849566694f3a894",
+    "molsysviewer_bundle_sha256": "562f95c45e2ed7556bd3b3272a9d3159c8d36b70dd03b6fe0ad1139085b64672",
+    "molsysmt_checkout_head": "0853f211408c12ed1bbd59092fb4cd2f82e853af"
+  },
+  "browser": {
+    "chrome": "158.0.8127.88",
+    "viewport": {
+      "width": 880,
+      "height": 1120
+    },
+    "reordered": {
+      "width": 363,
+      "scrollWidth": 363,
+      "identity": "Active pose\nPosition\n4\nPose ID\npose_1\nRank\n1\n\nGeometry is available for 1 of 5 saved poses.\n\nhbonds: evaluated, 3 observations\nhydrophobic: evaluated, 2 observations",
+      "results": 5
+    },
+    "hbonds": {
+      "observations": [
+        "#0 hbond \u00b7 donor [3227] \u2192 hydrogen [3229] \u2192 acceptor [1252] \u00b7 dha_angle: 2.6149217768260447 radians; donor_acceptor_distance: 0.3033667911950812 nm; donor_hydrogen_distance: 0.10298164885065693 nm; hda_angle: 0.35519822039619564 radians; hydrogen_acceptor_distance: 0.2098916625309352 nm \u00b7 evidence baker_hubbard_hbond_geometry",
+        "#1 hbond \u00b7 donor [3228] \u2192 hydrogen [3231] \u2192 acceptor [1251] \u00b7 dha_angle: 2.7854314536111273 radians; donor_acceptor_distance: 0.3040925188162311 nm; donor_hydrogen_distance: 0.10303557638019979 nm; hda_angle: 0.23774185022511887 radians; hydrogen_acceptor_distance: 0.20539354907104543 nm \u00b7 evidence baker_hubbard_hbond_geometry",
+        "#2 hbond \u00b7 donor [3228] \u2192 hydrogen [3232] \u2192 acceptor [1415] \u00b7 dha_angle: 2.390515380818487 radians; donor_acceptor_distance: 0.28520546979327044 nm; donor_hydrogen_distance: 0.1030466399258123 nm; hda_angle: 0.5019427623909685 radians; hydrogen_acceptor_distance: 0.20107772129204196 nm \u00b7 evidence baker_hubbard_hbond_geometry"
+      ],
+      "summary": [
+        "3 drawn / 3 observations \u00b7 3 segments",
+        "molsysmt.interactions.hbonds.get_hbonds \u00b7 3 observations",
+        "Calculation scope: {\"mode\":\"between\",\"atom_count\":6,\"atom_count_b\":985,\"universe_count\":991}"
+      ]
+    },
+    "hydrophobic": {
+      "observations": [
+        "#0 hydrophobic_contact \u00b7 hydrophobic_1 [1270] \u2192 hydrophobic_2 [3224] \u00b7 distance: 0.42225520719110127 nm \u00b7 evidence smarts_hydrophobic_atom_proximity",
+        "#1 hydrophobic_contact \u00b7 hydrophobic_1 [1421] \u2192 hydrophobic_2 [3225] \u00b7 distance: 0.41324411671553174 nm \u00b7 evidence smarts_hydrophobic_atom_proximity"
+      ],
+      "summary": [
+        "2 drawn / 2 observations \u00b7 2 segments",
+        "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions \u00b7 2 observations",
+        "Calculation scope: {\"mode\":\"between\",\"atom_count\":6,\"atom_count_b\":301,\"universe_count\":307}"
+      ]
+    },
+    "filtered": {
+      "observations": [],
+      "summary": [
+        "Evaluated \u00b7 no matching observations",
+        "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions \u00b7 0 observations",
+        "Calculation scope: {\"mode\":\"between\",\"atom_count\":6,\"atom_count_b\":301,\"universe_count\":307}"
+      ]
+    },
+    "retained": {
+      "width": 363,
+      "scrollWidth": 363,
+      "identity": "Active pose\nPosition\n1\nPose ID\npose_1\nRank\n1\n\nGeometry is available for 1 of 5 saved poses.\n\nhbonds: evaluated, 3 observations\nhydrophobic: evaluated, 2 observations",
+      "results": 5
+    },
+    "benzene_reference_only": {
+      "width": 363,
+      "scrollWidth": 363,
+      "identity": "Active pose\nPosition\n1\nPose ID\npose_1\nRank\n1\n\nGeometry is available for 1 of 3 saved poses.\n\nhbonds: evaluated, 0 observations\nhydrophobic: evaluated, 15 observations",
+      "results": 3
+    },
+    "benzene_ensemble": {
+      "width": 363,
+      "scrollWidth": 363,
+      "identity": "Active pose\nPosition\n1\nPose ID\npose_1\nRank\n1\n\nGeometry is available for 1 of 3 saved poses.\n\nhbonds: evaluated, 0 observations\nhydrophobic: evaluated, 15 observations",
+      "results": 3
+    },
+    "geometryOnly": {
+      "width": 363,
+      "scrollWidth": 363,
+      "identity": "Active pose\nPosition\n1\nPose ID\npose_1\nRank\n1",
+      "results": 4
+    },
+    "coverageControl": {
+      "width": 363,
+      "scrollWidth": 363,
+      "identity": "Active pose\nPosition\n1\nPose ID\ncontrol:translated-saved-carrier\nRank\nUnassigned\n\nGeometry is loaded for position 1. Other poses remain listed.\n\nhbonds: not evaluated\nhydrophobic: evaluated, 0 observations",
+      "results": 1
+    },
+    "wide": {
+      "width": 661,
+      "scrollWidth": 661,
+      "identity": "Active pose\nPosition\n1\nPose ID\ncontrol:translated-saved-carrier\nRank\nUnassigned\n\nGeometry is loaded for position 1. Other poses remain listed.\n\nhbonds: not evaluated\nhydrophobic: evaluated, 0 observations",
+      "results": 1
+    },
+    "passed": true,
+    "screenshot": null
+  },
+  "browser_scope": "The live route used no separate reference. The final reference-only compatibility case was exercised in the Python suite.",
+  "browser_resources": {
+    "exit_code": 0,
+    "seconds": 82.895,
+    "minimum_kib": 42403888,
+    "reserve_kib": 13631488,
+    "cpu": 6,
+    "nice": 10,
+    "interruption": null
+  },
+  "figure_export_attempts": {
+    "first": {
+      "exit_code": 1,
+      "seconds": 46.078,
+      "minimum_kib": 40686044,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "second": {
+      "exit_code": 1,
+      "seconds": 102.918,
+      "minimum_kib": 41164040,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "result": "Separate browser runs did not produce a before-and-after PNG pair."
+  },
+  "kernel_inspections": {
+    "reordered": {
+      "position": 4,
+      "rank": 1,
+      "pose_id": "pose_1",
+      "analysis_details": {
+        "hbonds": {
+          "tag": "bindingmt:interactions:0",
+          "analysis_name": "hbonds",
+          "analysis_revision": "sha256:b96e78cd3c38f40eacdd45b6f3b19e7449f35265615e287b0a77a14832a701d2",
+          "query_revision": "sha256:a03eda6aa86ac5d53670e8370e7f61ec566a439a5c365c2ec607bc4702af00bb",
+          "frame": 0,
+          "status": "evaluated",
+          "method": "molsysmt.interactions.hbonds.get_hbonds",
+          "parameters": {
+            "method": "baker_hubbard",
+            "method_reference": {
+              "software": "MDTraj",
+              "commit": "80f7cf2ddb43dd0d32905e490464f2d8765329df",
+              "pi_pi": "https://github.com/mdtraj/mdtraj/blob/80f7cf2ddb43dd0d32905e490464f2d8765329df/mdtraj/geometry/pi_stacking.py",
+              "hbonds": "https://github.com/mdtraj/mdtraj/blob/80f7cf2ddb43dd0d32905e490464f2d8765329df/mdtraj/geometry/hbond.py",
+              "paper": "https://doi.org/10.1016/j.bpj.2015.08.015",
+              "hydrogen_bond_definitions": {
+                "baker_hubbard": "https://doi.org/10.1016/0079-6107(84)90007-5",
+                "wernet_nilsson": "https://doi.org/10.1126/science.1096205"
+              }
+            },
+            "geometry_rule_version": "baker_hubbard_hbond@1",
+            "site_definition": "elemental_nitrogen_oxygen",
+            "chemistry_evidence": "declared_elements_and_covalent_bonds",
+            "smarts_patterns": null,
+            "max_matches": 100000,
+            "distance_threshold": {
+              "value": 0.25,
+              "unit": "nm"
+            },
+            "angle_threshold": {
+              "value": 2.0943951023931953,
+              "unit": "radians"
+            },
+            "curve_coefficient_nm_per_degree_squared": null,
+            "lower_da_distance_nm": null,
+            "distance_reference": "hydrogen_acceptor",
+            "angle_reference": "donor_hydrogen_acceptor",
+            "comparisons": "strict",
+            "chemical_state_index": 0,
+            "assume_complete_connectivity": false,
+            "recognition_scope": "full_source_chemical_state",
+            "pbc": false,
+            "pbc_policy": "mic_when_box_available",
+            "hydrogen_policy": "indexed_atoms_only",
+            "image_policy": "donor_hydrogen_then_hydrogen_acceptor_mic",
+            "periodic_triangle_policy": "reject_inconsistent_independent_da_image",
+            "water_policy": "included",
+            "occupancy_policy": "individual_frame_observations",
+            "adaptation": "single_source_sparse_scopes_no_residue_solvent_frequency_pruning",
+            "profile": "nitrogen_oxygen",
+            "method_definition": "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1",
+            "attribution": {
+              "schema": "molsysmt.scientific_attribution@1",
+              "target": "molsysmt.interactions.hbonds.get_hbonds",
+              "items": [
+                {
+                  "id": "doi:10.1016/0079-6107(84)90007-5",
+                  "type": "article",
+                  "url": "https://doi.org/10.1016/0079-6107(84)90007-5",
+                  "doi": "10.1016/0079-6107(84)90007-5",
+                  "title": "Hydrogen bonding in globular proteins",
+                  "authors": [
+                    "Baker, E. N.",
+                    "Hubbard, R. E."
+                  ],
+                  "year": 1984,
+                  "journal": "Progress in Biophysics and Molecular Biology",
+                  "volume": "44",
+                  "pages": "97-179",
+                  "roles": [
+                    "scientific_criterion"
+                  ]
+                },
+                {
+                  "id": "doi:10.1016/j.bpj.2015.08.015",
+                  "type": "article",
+                  "url": "https://doi.org/10.1016/j.bpj.2015.08.015",
+                  "doi": "10.1016/j.bpj.2015.08.015",
+                  "title": "MDTraj: A Modern Open Library for the Analysis of Molecular Dynamics Trajectories",
+                  "authors": [
+                    "McGibbon, Robert T.",
+                    "Beauchamp, Kyle A.",
+                    "Harrigan, Matthew P.",
+                    "Klein, Christoph",
+                    "Swails, Jason M.",
+                    "Hern\u00e1ndez, Carlos X.",
+                    "Schwantes, Christian R.",
+                    "Wang, Lee-Ping",
+                    "Lane, Thomas J.",
+                    "Pande, Vijay S."
+                  ],
+                  "year": 2015,
+                  "journal": "Biophysical Journal",
+                  "volume": "109",
+                  "pages": "1528-1532",
+                  "roles": [
+                    "reference_implementation"
+                  ]
+                },
+                {
+                  "id": "software:molsysmt:0.23.0+368.g00abb958f",
+                  "type": "software",
+                  "title": "MolSysMT",
+                  "authors": [
+                    "Prada-Gracia, Diego",
+                    "Moreno-Vargas, Liliana M."
+                  ],
+                  "doi": "10.5281/zenodo.1298752",
+                  "url": "https://github.com/uibcdf/molsysmt",
+                  "version": "0.23.0+368.g00abb958f",
+                  "roles": [
+                    "executed_software"
+                  ]
+                }
+              ]
+            }
+          },
+          "software": {
+            "molsysmt": "0.23.0+368.g00abb958f"
+          },
+          "evaluation_scope": {
+            "mode": "between",
+            "atom_count": 6,
+            "atom_count_b": 985,
+            "universe_count": 991
+          },
+          "measure_units": {
+            "donor_hydrogen_distance": "nm",
+            "donor_acceptor_distance": "nm",
+            "hydrogen_acceptor_distance": "nm",
+            "dha_angle": "radians",
+            "hda_angle": "radians"
+          },
+          "offset": 0,
+          "total": 3,
+          "observations": [
+            {
+              "occurrence_index": 0,
+              "relation_index": 0,
+              "interaction_type": "hbond",
+              "participants": [
+                {
+                  "role": "donor",
+                  "atom_indices": [
+                    3227
+                  ]
+                },
+                {
+                  "role": "hydrogen",
+                  "atom_indices": [
+                    3229
+                  ]
+                },
+                {
+                  "role": "acceptor",
+                  "atom_indices": [
+                    1252
+                  ]
+                }
+              ],
+              "evidence": "baker_hubbard_hbond_geometry",
+              "image_vectors": null,
+              "measurements": {
+                "dha_angle": 2.6149217768260447,
+                "donor_acceptor_distance": 0.3033667911950812,
+                "donor_hydrogen_distance": 0.10298164885065693,
+                "hda_angle": 0.35519822039619564,
+                "hydrogen_acceptor_distance": 0.2098916625309352
+              }
+            }
+          ],
+          "next_offset": null,
+          "limit_reason": null
+        },
+        "hydrophobic": {
+          "tag": "bindingmt:interactions:1",
+          "analysis_name": "hydrophobic",
+          "analysis_revision": "sha256:f7345d7eb8cc5480d9eeca8fcce7525835c3a7ee2b82fbe4aa84f7f7140208e8",
+          "query_revision": "sha256:0b3d76d745b986274439085958e012d6baeffc50e13cca8c10ce6a2bbdf860f2",
+          "frame": 0,
+          "status": "evaluated",
+          "method": "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions",
+          "parameters": {
+            "method": "atom_pair_distance",
+            "method_reference": {
+              "software": "ProLIF",
+              "version": "2.2.2",
+              "commit": "19f1800218387c49536eb9d3e8cd3044fdb337ee",
+              "implementation": "https://github.com/chemosim-lab/ProLIF/blob/19f1800218387c49536eb9d3e8cd3044fdb337ee/prolif/interactions/interactions.py",
+              "geometry": "https://github.com/chemosim-lab/ProLIF/blob/19f1800218387c49536eb9d3e8cd3044fdb337ee/prolif/interactions/base.py",
+              "paper": "https://doi.org/10.1186/s13321-021-00548-6"
+            },
+            "geometry_rule_version": "hydrophobic_atom_pair_distance@1",
+            "site_definition": "smarts_hydrophobic_atoms",
+            "chemistry_evidence": {
+              "kind": "declared_chemical_graph",
+              "connectivity_completeness": "complete",
+              "assume_complete_connectivity": false,
+              "chemical_state_provenance_index": null
+            },
+            "smarts_patterns": [
+              "[c,s,Br,I,S&H0&v2,$([C;X2H0R0,X3H1R0,X4H2R0,X3H0,X4H1,X4H0]);+0;!$([#6]~[#7,#8,#9])]"
+            ],
+            "max_matches": 100000,
+            "distance_threshold": {
+              "value": 0.45,
+              "unit": "nm"
+            },
+            "comparisons": "inclusive_without_tolerance",
+            "chemical_state_index": 0,
+            "assume_complete_connectivity": false,
+            "recognition_scope": "full_source_chemical_state",
+            "pbc": false,
+            "pbc_policy": "mic_when_box_available",
+            "image_policy": "pair_mic_anchored_on_lower_atom_index",
+            "pair_identity": "distinct_unordered_source_atom_indices",
+            "intramolecular": "included",
+            "covalent_exclusion": "none",
+            "occupancy_policy": "individual_frame_observations",
+            "adaptation": "single_source_sparse_scopes_no_residue_pruning_canonical_pair_mic",
+            "profile": "smarts_hydrophobic_atoms",
+            "method_definition": "molsysmt.hydrophobic.atom_pair_distance.smarts_hydrophobic_atoms@1",
+            "attribution": {
+              "schema": "molsysmt.scientific_attribution@1",
+              "target": "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions",
+              "items": [
+                {
+                  "id": "doi:10.1186/s13321-021-00548-6",
+                  "type": "article",
+                  "url": "https://doi.org/10.1186/s13321-021-00548-6",
+                  "doi": "10.1186/s13321-021-00548-6",
+                  "title": "ProLIF: a library to encode molecular interactions as fingerprints",
+                  "authors": [
+                    "Bouysset, C\u00e9dric",
+                    "Fiorucci, S\u00e9bastien"
+                  ],
+                  "year": 2021,
+                  "journal": "Journal of Cheminformatics",
+                  "volume": "13",
+                  "pages": "72",
+                  "roles": [
+                    "reference_implementation"
+                  ]
+                },
+                {
+                  "id": "software:molsysmt:0.23.0+368.g00abb958f",
+                  "type": "software",
+                  "title": "MolSysMT",
+                  "authors": [
+                    "Prada-Gracia, Diego",
+                    "Moreno-Vargas, Liliana M."
+                  ],
+                  "doi": "10.5281/zenodo.1298752",
+                  "url": "https://github.com/uibcdf/molsysmt",
+                  "version": "0.23.0+368.g00abb958f",
+                  "roles": [
+                    "executed_software"
+                  ]
+                },
+                {
+                  "id": "software:rdkit:2026.03.1",
+                  "type": "software",
+                  "title": "RDKit: Open-source cheminformatics",
+                  "url": "https://www.rdkit.org",
+                  "how_to_cite": "https://www.rdkit.org/docs/Overview.html#citing-the-rdkit",
+                  "version": "2026.03.1",
+                  "roles": [
+                    "executed_software"
+                  ]
+                }
+              ]
+            }
+          },
+          "software": {
+            "molsysmt": "0.23.0+368.g00abb958f",
+            "rdkit": "2026.03.1"
+          },
+          "evaluation_scope": {
+            "mode": "between",
+            "atom_count": 6,
+            "atom_count_b": 301,
+            "universe_count": 307
+          },
+          "measure_units": {
+            "distance": "nm"
+          },
+          "offset": 0,
+          "total": 2,
+          "observations": [
+            {
+              "occurrence_index": 0,
+              "relation_index": 0,
+              "interaction_type": "hydrophobic_contact",
+              "participants": [
+                {
+                  "role": "hydrophobic_1",
+                  "atom_indices": [
+                    1270
+                  ]
+                },
+                {
+                  "role": "hydrophobic_2",
+                  "atom_indices": [
+                    3224
+                  ]
+                }
+              ],
+              "evidence": "smarts_hydrophobic_atom_proximity",
+              "image_vectors": null,
+              "measurements": {
+                "distance": 0.42225520719110127
+              }
+            }
+          ],
+          "next_offset": null,
+          "limit_reason": null
+        }
+      },
+      "ligand_map": [
+        3220,
+        3221,
+        3222,
+        3223,
+        3224,
+        3225,
+        3226,
+        3227,
+        3228,
+        3229,
+        3230,
+        3231,
+        3232
+      ]
+    },
+    "retained": {
+      "position": 1,
+      "rank": 1,
+      "pose_id": "pose_1",
+      "analysis_details": {
+        "hbonds": {
+          "tag": "bindingmt:interactions:0",
+          "analysis_name": "hbonds",
+          "analysis_revision": "sha256:b96e78cd3c38f40eacdd45b6f3b19e7449f35265615e287b0a77a14832a701d2",
+          "query_revision": "sha256:a03eda6aa86ac5d53670e8370e7f61ec566a439a5c365c2ec607bc4702af00bb",
+          "frame": 0,
+          "status": "evaluated",
+          "method": "molsysmt.interactions.hbonds.get_hbonds",
+          "parameters": {
+            "method": "baker_hubbard",
+            "method_reference": {
+              "software": "MDTraj",
+              "commit": "80f7cf2ddb43dd0d32905e490464f2d8765329df",
+              "pi_pi": "https://github.com/mdtraj/mdtraj/blob/80f7cf2ddb43dd0d32905e490464f2d8765329df/mdtraj/geometry/pi_stacking.py",
+              "hbonds": "https://github.com/mdtraj/mdtraj/blob/80f7cf2ddb43dd0d32905e490464f2d8765329df/mdtraj/geometry/hbond.py",
+              "paper": "https://doi.org/10.1016/j.bpj.2015.08.015",
+              "hydrogen_bond_definitions": {
+                "baker_hubbard": "https://doi.org/10.1016/0079-6107(84)90007-5",
+                "wernet_nilsson": "https://doi.org/10.1126/science.1096205"
+              }
+            },
+            "geometry_rule_version": "baker_hubbard_hbond@1",
+            "site_definition": "elemental_nitrogen_oxygen",
+            "chemistry_evidence": "declared_elements_and_covalent_bonds",
+            "smarts_patterns": null,
+            "max_matches": 100000,
+            "distance_threshold": {
+              "value": 0.25,
+              "unit": "nm"
+            },
+            "angle_threshold": {
+              "value": 2.0943951023931953,
+              "unit": "radians"
+            },
+            "curve_coefficient_nm_per_degree_squared": null,
+            "lower_da_distance_nm": null,
+            "distance_reference": "hydrogen_acceptor",
+            "angle_reference": "donor_hydrogen_acceptor",
+            "comparisons": "strict",
+            "chemical_state_index": 0,
+            "assume_complete_connectivity": false,
+            "recognition_scope": "full_source_chemical_state",
+            "pbc": false,
+            "pbc_policy": "mic_when_box_available",
+            "hydrogen_policy": "indexed_atoms_only",
+            "image_policy": "donor_hydrogen_then_hydrogen_acceptor_mic",
+            "periodic_triangle_policy": "reject_inconsistent_independent_da_image",
+            "water_policy": "included",
+            "occupancy_policy": "individual_frame_observations",
+            "adaptation": "single_source_sparse_scopes_no_residue_solvent_frequency_pruning",
+            "profile": "nitrogen_oxygen",
+            "method_definition": "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1",
+            "attribution": {
+              "schema": "molsysmt.scientific_attribution@1",
+              "target": "molsysmt.interactions.hbonds.get_hbonds",
+              "items": [
+                {
+                  "id": "doi:10.1016/0079-6107(84)90007-5",
+                  "type": "article",
+                  "url": "https://doi.org/10.1016/0079-6107(84)90007-5",
+                  "doi": "10.1016/0079-6107(84)90007-5",
+                  "title": "Hydrogen bonding in globular proteins",
+                  "authors": [
+                    "Baker, E. N.",
+                    "Hubbard, R. E."
+                  ],
+                  "year": 1984,
+                  "journal": "Progress in Biophysics and Molecular Biology",
+                  "volume": "44",
+                  "pages": "97-179",
+                  "roles": [
+                    "scientific_criterion"
+                  ]
+                },
+                {
+                  "id": "doi:10.1016/j.bpj.2015.08.015",
+                  "type": "article",
+                  "url": "https://doi.org/10.1016/j.bpj.2015.08.015",
+                  "doi": "10.1016/j.bpj.2015.08.015",
+                  "title": "MDTraj: A Modern Open Library for the Analysis of Molecular Dynamics Trajectories",
+                  "authors": [
+                    "McGibbon, Robert T.",
+                    "Beauchamp, Kyle A.",
+                    "Harrigan, Matthew P.",
+                    "Klein, Christoph",
+                    "Swails, Jason M.",
+                    "Hern\u00e1ndez, Carlos X.",
+                    "Schwantes, Christian R.",
+                    "Wang, Lee-Ping",
+                    "Lane, Thomas J.",
+                    "Pande, Vijay S."
+                  ],
+                  "year": 2015,
+                  "journal": "Biophysical Journal",
+                  "volume": "109",
+                  "pages": "1528-1532",
+                  "roles": [
+                    "reference_implementation"
+                  ]
+                },
+                {
+                  "id": "software:molsysmt:0.23.0+368.g00abb958f",
+                  "type": "software",
+                  "title": "MolSysMT",
+                  "authors": [
+                    "Prada-Gracia, Diego",
+                    "Moreno-Vargas, Liliana M."
+                  ],
+                  "doi": "10.5281/zenodo.1298752",
+                  "url": "https://github.com/uibcdf/molsysmt",
+                  "version": "0.23.0+368.g00abb958f",
+                  "roles": [
+                    "executed_software"
+                  ]
+                }
+              ]
+            }
+          },
+          "software": {
+            "molsysmt": "0.23.0+368.g00abb958f"
+          },
+          "evaluation_scope": {
+            "mode": "between",
+            "atom_count": 6,
+            "atom_count_b": 985,
+            "universe_count": 991
+          },
+          "measure_units": {
+            "donor_hydrogen_distance": "nm",
+            "donor_acceptor_distance": "nm",
+            "hydrogen_acceptor_distance": "nm",
+            "dha_angle": "radians",
+            "hda_angle": "radians"
+          },
+          "offset": 0,
+          "total": 3,
+          "observations": [
+            {
+              "occurrence_index": 0,
+              "relation_index": 0,
+              "interaction_type": "hbond",
+              "participants": [
+                {
+                  "role": "donor",
+                  "atom_indices": [
+                    3227
+                  ]
+                },
+                {
+                  "role": "hydrogen",
+                  "atom_indices": [
+                    3229
+                  ]
+                },
+                {
+                  "role": "acceptor",
+                  "atom_indices": [
+                    1252
+                  ]
+                }
+              ],
+              "evidence": "baker_hubbard_hbond_geometry",
+              "image_vectors": null,
+              "measurements": {
+                "dha_angle": 2.6149217768260447,
+                "donor_acceptor_distance": 0.3033667911950812,
+                "donor_hydrogen_distance": 0.10298164885065693,
+                "hda_angle": 0.35519822039619564,
+                "hydrogen_acceptor_distance": 0.2098916625309352
+              }
+            }
+          ],
+          "next_offset": null,
+          "limit_reason": null
+        },
+        "hydrophobic": {
+          "tag": "bindingmt:interactions:1",
+          "analysis_name": "hydrophobic",
+          "analysis_revision": "sha256:f7345d7eb8cc5480d9eeca8fcce7525835c3a7ee2b82fbe4aa84f7f7140208e8",
+          "query_revision": "sha256:0b3d76d745b986274439085958e012d6baeffc50e13cca8c10ce6a2bbdf860f2",
+          "frame": 0,
+          "status": "evaluated",
+          "method": "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions",
+          "parameters": {
+            "method": "atom_pair_distance",
+            "method_reference": {
+              "software": "ProLIF",
+              "version": "2.2.2",
+              "commit": "19f1800218387c49536eb9d3e8cd3044fdb337ee",
+              "implementation": "https://github.com/chemosim-lab/ProLIF/blob/19f1800218387c49536eb9d3e8cd3044fdb337ee/prolif/interactions/interactions.py",
+              "geometry": "https://github.com/chemosim-lab/ProLIF/blob/19f1800218387c49536eb9d3e8cd3044fdb337ee/prolif/interactions/base.py",
+              "paper": "https://doi.org/10.1186/s13321-021-00548-6"
+            },
+            "geometry_rule_version": "hydrophobic_atom_pair_distance@1",
+            "site_definition": "smarts_hydrophobic_atoms",
+            "chemistry_evidence": {
+              "kind": "declared_chemical_graph",
+              "connectivity_completeness": "complete",
+              "assume_complete_connectivity": false,
+              "chemical_state_provenance_index": null
+            },
+            "smarts_patterns": [
+              "[c,s,Br,I,S&H0&v2,$([C;X2H0R0,X3H1R0,X4H2R0,X3H0,X4H1,X4H0]);+0;!$([#6]~[#7,#8,#9])]"
+            ],
+            "max_matches": 100000,
+            "distance_threshold": {
+              "value": 0.45,
+              "unit": "nm"
+            },
+            "comparisons": "inclusive_without_tolerance",
+            "chemical_state_index": 0,
+            "assume_complete_connectivity": false,
+            "recognition_scope": "full_source_chemical_state",
+            "pbc": false,
+            "pbc_policy": "mic_when_box_available",
+            "image_policy": "pair_mic_anchored_on_lower_atom_index",
+            "pair_identity": "distinct_unordered_source_atom_indices",
+            "intramolecular": "included",
+            "covalent_exclusion": "none",
+            "occupancy_policy": "individual_frame_observations",
+            "adaptation": "single_source_sparse_scopes_no_residue_pruning_canonical_pair_mic",
+            "profile": "smarts_hydrophobic_atoms",
+            "method_definition": "molsysmt.hydrophobic.atom_pair_distance.smarts_hydrophobic_atoms@1",
+            "attribution": {
+              "schema": "molsysmt.scientific_attribution@1",
+              "target": "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions",
+              "items": [
+                {
+                  "id": "doi:10.1186/s13321-021-00548-6",
+                  "type": "article",
+                  "url": "https://doi.org/10.1186/s13321-021-00548-6",
+                  "doi": "10.1186/s13321-021-00548-6",
+                  "title": "ProLIF: a library to encode molecular interactions as fingerprints",
+                  "authors": [
+                    "Bouysset, C\u00e9dric",
+                    "Fiorucci, S\u00e9bastien"
+                  ],
+                  "year": 2021,
+                  "journal": "Journal of Cheminformatics",
+                  "volume": "13",
+                  "pages": "72",
+                  "roles": [
+                    "reference_implementation"
+                  ]
+                },
+                {
+                  "id": "software:molsysmt:0.23.0+368.g00abb958f",
+                  "type": "software",
+                  "title": "MolSysMT",
+                  "authors": [
+                    "Prada-Gracia, Diego",
+                    "Moreno-Vargas, Liliana M."
+                  ],
+                  "doi": "10.5281/zenodo.1298752",
+                  "url": "https://github.com/uibcdf/molsysmt",
+                  "version": "0.23.0+368.g00abb958f",
+                  "roles": [
+                    "executed_software"
+                  ]
+                },
+                {
+                  "id": "software:rdkit:2026.03.1",
+                  "type": "software",
+                  "title": "RDKit: Open-source cheminformatics",
+                  "url": "https://www.rdkit.org",
+                  "how_to_cite": "https://www.rdkit.org/docs/Overview.html#citing-the-rdkit",
+                  "version": "2026.03.1",
+                  "roles": [
+                    "executed_software"
+                  ]
+                }
+              ]
+            }
+          },
+          "software": {
+            "molsysmt": "0.23.0+368.g00abb958f",
+            "rdkit": "2026.03.1"
+          },
+          "evaluation_scope": {
+            "mode": "between",
+            "atom_count": 6,
+            "atom_count_b": 301,
+            "universe_count": 307
+          },
+          "measure_units": {
+            "distance": "nm"
+          },
+          "offset": 0,
+          "total": 2,
+          "observations": [
+            {
+              "occurrence_index": 0,
+              "relation_index": 0,
+              "interaction_type": "hydrophobic_contact",
+              "participants": [
+                {
+                  "role": "hydrophobic_1",
+                  "atom_indices": [
+                    1270
+                  ]
+                },
+                {
+                  "role": "hydrophobic_2",
+                  "atom_indices": [
+                    3224
+                  ]
+                }
+              ],
+              "evidence": "smarts_hydrophobic_atom_proximity",
+              "image_vectors": null,
+              "measurements": {
+                "distance": 0.42225520719110127
+              }
+            }
+          ],
+          "next_offset": null,
+          "limit_reason": null
+        }
+      },
+      "ligand_map": [
+        3220,
+        3221,
+        3222,
+        3223,
+        3224,
+        3225,
+        3226,
+        3227,
+        3228,
+        3229,
+        3230,
+        3231,
+        3232
+      ]
+    },
+    "benzene_ensemble": {
+      "position": 1,
+      "rank": 1,
+      "pose_id": "pose_1",
+      "analysis_details": {
+        "hbonds": {
+          "tag": "bindingmt:interactions:0",
+          "analysis_name": "hbonds",
+          "analysis_revision": "sha256:6552f05cb3c2c75734975d4209498ab7cea2b4b9649732d0e5004996ba3eb1db",
+          "query_revision": "sha256:a5266242ba1fbab96c9f8db238db7907037ae4d64a995e2932c522c34fc5e82c",
+          "frame": 0,
+          "status": "evaluated",
+          "method": "molsysmt.interactions.hbonds.get_hbonds",
+          "parameters": {
+            "method": "baker_hubbard",
+            "method_reference": {
+              "software": "MDTraj",
+              "commit": "80f7cf2ddb43dd0d32905e490464f2d8765329df",
+              "pi_pi": "https://github.com/mdtraj/mdtraj/blob/80f7cf2ddb43dd0d32905e490464f2d8765329df/mdtraj/geometry/pi_stacking.py",
+              "hbonds": "https://github.com/mdtraj/mdtraj/blob/80f7cf2ddb43dd0d32905e490464f2d8765329df/mdtraj/geometry/hbond.py",
+              "paper": "https://doi.org/10.1016/j.bpj.2015.08.015",
+              "hydrogen_bond_definitions": {
+                "baker_hubbard": "https://doi.org/10.1016/0079-6107(84)90007-5",
+                "wernet_nilsson": "https://doi.org/10.1126/science.1096205"
+              }
+            },
+            "geometry_rule_version": "baker_hubbard_hbond@1",
+            "site_definition": "elemental_nitrogen_oxygen",
+            "chemistry_evidence": "declared_elements_and_covalent_bonds",
+            "smarts_patterns": null,
+            "max_matches": 100000,
+            "distance_threshold": {
+              "value": 0.25,
+              "unit": "nm"
+            },
+            "angle_threshold": {
+              "value": 2.0943951023931953,
+              "unit": "radians"
+            },
+            "curve_coefficient_nm_per_degree_squared": null,
+            "lower_da_distance_nm": null,
+            "distance_reference": "hydrogen_acceptor",
+            "angle_reference": "donor_hydrogen_acceptor",
+            "comparisons": "strict",
+            "chemical_state_index": 0,
+            "assume_complete_connectivity": false,
+            "recognition_scope": "full_source_chemical_state",
+            "pbc": false,
+            "pbc_policy": "mic_when_box_available",
+            "hydrogen_policy": "indexed_atoms_only",
+            "image_policy": "donor_hydrogen_then_hydrogen_acceptor_mic",
+            "periodic_triangle_policy": "reject_inconsistent_independent_da_image",
+            "water_policy": "included",
+            "occupancy_policy": "individual_frame_observations",
+            "adaptation": "single_source_sparse_scopes_no_residue_solvent_frequency_pruning",
+            "profile": "nitrogen_oxygen",
+            "method_definition": "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1",
+            "attribution": {
+              "schema": "molsysmt.scientific_attribution@1",
+              "target": "molsysmt.interactions.hbonds.get_hbonds",
+              "items": [
+                {
+                  "id": "doi:10.1016/0079-6107(84)90007-5",
+                  "type": "article",
+                  "url": "https://doi.org/10.1016/0079-6107(84)90007-5",
+                  "doi": "10.1016/0079-6107(84)90007-5",
+                  "title": "Hydrogen bonding in globular proteins",
+                  "authors": [
+                    "Baker, E. N.",
+                    "Hubbard, R. E."
+                  ],
+                  "year": 1984,
+                  "journal": "Progress in Biophysics and Molecular Biology",
+                  "volume": "44",
+                  "pages": "97-179",
+                  "roles": [
+                    "scientific_criterion"
+                  ]
+                },
+                {
+                  "id": "doi:10.1016/j.bpj.2015.08.015",
+                  "type": "article",
+                  "url": "https://doi.org/10.1016/j.bpj.2015.08.015",
+                  "doi": "10.1016/j.bpj.2015.08.015",
+                  "title": "MDTraj: A Modern Open Library for the Analysis of Molecular Dynamics Trajectories",
+                  "authors": [
+                    "McGibbon, Robert T.",
+                    "Beauchamp, Kyle A.",
+                    "Harrigan, Matthew P.",
+                    "Klein, Christoph",
+                    "Swails, Jason M.",
+                    "Hern\u00e1ndez, Carlos X.",
+                    "Schwantes, Christian R.",
+                    "Wang, Lee-Ping",
+                    "Lane, Thomas J.",
+                    "Pande, Vijay S."
+                  ],
+                  "year": 2015,
+                  "journal": "Biophysical Journal",
+                  "volume": "109",
+                  "pages": "1528-1532",
+                  "roles": [
+                    "reference_implementation"
+                  ]
+                },
+                {
+                  "id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                  "type": "software",
+                  "title": "MolSysMT",
+                  "authors": [
+                    "Prada-Gracia, Diego",
+                    "Moreno-Vargas, Liliana M."
+                  ],
+                  "doi": "10.5281/zenodo.1298752",
+                  "url": "https://github.com/uibcdf/molsysmt",
+                  "version": "0.23.0+1045.gbe9aadc06",
+                  "roles": [
+                    "executed_software"
+                  ]
+                }
+              ],
+              "portable": {
+                "schema": "ackredit.attribution@1",
+                "name": "molsysmt.interactions.hbonds.get_hbonds",
+                "context": {
+                  "attribution_scope": "result_bibliography",
+                  "software": {
+                    "molsysmt": "0.23.0+1045.gbe9aadc06"
+                  },
+                  "method": "baker_hubbard",
+                  "profile": "nitrogen_oxygen",
+                  "method_definition": "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1"
+                },
+                "items": [
+                  {
+                    "id": "doi:10.1016/0079-6107(84)90007-5",
+                    "type": "article",
+                    "url": "https://doi.org/10.1016/0079-6107(84)90007-5",
+                    "doi": "10.1016/0079-6107(84)90007-5",
+                    "title": "Hydrogen bonding in globular proteins",
+                    "authors": [
+                      "Baker, E. N.",
+                      "Hubbard, R. E."
+                    ],
+                    "year": 1984,
+                    "journal": "Progress in Biophysics and Molecular Biology",
+                    "volume": "44",
+                    "pages": "97-179"
+                  },
+                  {
+                    "id": "doi:10.1016/j.bpj.2015.08.015",
+                    "type": "article",
+                    "url": "https://doi.org/10.1016/j.bpj.2015.08.015",
+                    "doi": "10.1016/j.bpj.2015.08.015",
+                    "title": "MDTraj: A Modern Open Library for the Analysis of Molecular Dynamics Trajectories",
+                    "authors": [
+                      "McGibbon, Robert T.",
+                      "Beauchamp, Kyle A.",
+                      "Harrigan, Matthew P.",
+                      "Klein, Christoph",
+                      "Swails, Jason M.",
+                      "Hern\u00e1ndez, Carlos X.",
+                      "Schwantes, Christian R.",
+                      "Wang, Lee-Ping",
+                      "Lane, Thomas J.",
+                      "Pande, Vijay S."
+                    ],
+                    "year": 2015,
+                    "journal": "Biophysical Journal",
+                    "volume": "109",
+                    "pages": "1528-1532"
+                  },
+                  {
+                    "id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                    "type": "software",
+                    "title": "MolSysMT",
+                    "authors": [
+                      "Prada-Gracia, Diego",
+                      "Moreno-Vargas, Liliana M."
+                    ],
+                    "doi": "10.5281/zenodo.1298752",
+                    "url": "https://github.com/uibcdf/molsysmt",
+                    "version": "0.23.0+1045.gbe9aadc06"
+                  }
+                ],
+                "uses": [
+                  {
+                    "item_id": "doi:10.1016/0079-6107(84)90007-5",
+                    "used_by": "molsysmt.interactions.hbonds.get_hbonds",
+                    "roles": [
+                      "scientific_criterion"
+                    ],
+                    "context": {
+                      "relationship": [
+                        "scientific_criterion"
+                      ],
+                      "version": null,
+                      "attribution_scope": "result_bibliography",
+                      "software": {
+                        "molsysmt": "0.23.0+1045.gbe9aadc06"
+                      },
+                      "method": "baker_hubbard",
+                      "profile": "nitrogen_oxygen",
+                      "method_definition": "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1"
+                    }
+                  },
+                  {
+                    "item_id": "doi:10.1016/j.bpj.2015.08.015",
+                    "used_by": "molsysmt.interactions.hbonds.get_hbonds",
+                    "roles": [
+                      "reference_implementation"
+                    ],
+                    "context": {
+                      "relationship": [
+                        "reference_implementation"
+                      ],
+                      "version": null,
+                      "attribution_scope": "result_bibliography",
+                      "software": {
+                        "molsysmt": "0.23.0+1045.gbe9aadc06"
+                      },
+                      "method": "baker_hubbard",
+                      "profile": "nitrogen_oxygen",
+                      "method_definition": "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1"
+                    }
+                  },
+                  {
+                    "item_id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                    "used_by": "molsysmt.interactions.hbonds.get_hbonds",
+                    "roles": [
+                      "executed_software"
+                    ],
+                    "context": {
+                      "relationship": [
+                        "executed_software"
+                      ],
+                      "version": "0.23.0+1045.gbe9aadc06",
+                      "attribution_scope": "result_bibliography",
+                      "software": {
+                        "molsysmt": "0.23.0+1045.gbe9aadc06"
+                      },
+                      "method": "baker_hubbard",
+                      "profile": "nitrogen_oxygen",
+                      "method_definition": "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1"
+                    }
+                  }
+                ],
+                "usage_tree": {
+                  "molsysmt.interactions.hbonds.get_hbonds": {
+                    "items": [
+                      "doi:10.1016/0079-6107(84)90007-5",
+                      "doi:10.1016/j.bpj.2015.08.015",
+                      "software:molsysmt:0.23.0+1045.gbe9aadc06"
+                    ],
+                    "children": []
+                  }
+                }
+              }
+            }
+          },
+          "software": {
+            "molsysmt": "0.23.0+1045.gbe9aadc06"
+          },
+          "evaluation_scope": {
+            "mode": "between",
+            "atom_count": 799,
+            "atom_count_b": 0,
+            "universe_count": 799
+          },
+          "measure_units": {
+            "donor_hydrogen_distance": "nm",
+            "donor_acceptor_distance": "nm",
+            "hydrogen_acceptor_distance": "nm",
+            "dha_angle": "radians",
+            "hda_angle": "radians"
+          },
+          "offset": 0,
+          "total": 0,
+          "observations": [],
+          "next_offset": null,
+          "limit_reason": null
+        },
+        "hydrophobic": {
+          "tag": "bindingmt:interactions:1",
+          "analysis_name": "hydrophobic",
+          "analysis_revision": "sha256:1c2d5d812ba93d8fd261f47f90bd5f4d952f86618a9e1085a3e77185e9415079",
+          "query_revision": "sha256:0816a09a73e70b81a649a02d9550d2298dfa6757c4cb956ac2d01be02f8a90ac",
+          "frame": 0,
+          "status": "evaluated",
+          "method": "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions",
+          "parameters": {
+            "method": "atom_pair_distance",
+            "method_reference": {
+              "software": "ProLIF",
+              "version": "2.2.2",
+              "commit": "19f1800218387c49536eb9d3e8cd3044fdb337ee",
+              "implementation": "https://github.com/chemosim-lab/ProLIF/blob/19f1800218387c49536eb9d3e8cd3044fdb337ee/prolif/interactions/interactions.py",
+              "geometry": "https://github.com/chemosim-lab/ProLIF/blob/19f1800218387c49536eb9d3e8cd3044fdb337ee/prolif/interactions/base.py",
+              "paper": "https://doi.org/10.1186/s13321-021-00548-6"
+            },
+            "geometry_rule_version": "hydrophobic_atom_pair_distance@1",
+            "site_definition": "smarts_hydrophobic_atoms",
+            "chemistry_evidence": {
+              "kind": "declared_chemical_graph",
+              "connectivity_completeness": "complete",
+              "assume_complete_connectivity": false,
+              "chemical_state_provenance_index": null
+            },
+            "smarts_patterns": [
+              "[c,s,Br,I,S&H0&v2,$([C;X2H0R0,X3H1R0,X4H2R0,X3H0,X4H1,X4H0]);+0;!$([#6]~[#7,#8,#9])]"
+            ],
+            "max_matches": 100000,
+            "distance_threshold": {
+              "value": 0.45,
+              "unit": "nm"
+            },
+            "comparisons": "inclusive_without_tolerance",
+            "chemical_state_index": 0,
+            "assume_complete_connectivity": false,
+            "recognition_scope": "full_source_chemical_state",
+            "pbc": false,
+            "pbc_policy": "mic_when_box_available",
+            "image_policy": "pair_mic_anchored_on_lower_atom_index",
+            "pair_identity": "distinct_unordered_source_atom_indices",
+            "intramolecular": "included",
+            "covalent_exclusion": "none",
+            "occupancy_policy": "individual_frame_observations",
+            "adaptation": "single_source_sparse_scopes_no_residue_pruning_canonical_pair_mic",
+            "profile": "smarts_hydrophobic_atoms",
+            "method_definition": "molsysmt.hydrophobic.atom_pair_distance.smarts_hydrophobic_atoms@1",
+            "attribution": {
+              "schema": "molsysmt.scientific_attribution@1",
+              "target": "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions",
+              "items": [
+                {
+                  "id": "doi:10.1186/s13321-021-00548-6",
+                  "type": "article",
+                  "url": "https://doi.org/10.1186/s13321-021-00548-6",
+                  "doi": "10.1186/s13321-021-00548-6",
+                  "title": "ProLIF: a library to encode molecular interactions as fingerprints",
+                  "authors": [
+                    "Bouysset, C\u00e9dric",
+                    "Fiorucci, S\u00e9bastien"
+                  ],
+                  "year": 2021,
+                  "journal": "Journal of Cheminformatics",
+                  "volume": "13",
+                  "pages": "72",
+                  "roles": [
+                    "reference_implementation"
+                  ]
+                },
+                {
+                  "id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                  "type": "software",
+                  "title": "MolSysMT",
+                  "authors": [
+                    "Prada-Gracia, Diego",
+                    "Moreno-Vargas, Liliana M."
+                  ],
+                  "doi": "10.5281/zenodo.1298752",
+                  "url": "https://github.com/uibcdf/molsysmt",
+                  "version": "0.23.0+1045.gbe9aadc06",
+                  "roles": [
+                    "executed_software"
+                  ]
+                },
+                {
+                  "id": "software:rdkit:2026.09.2",
+                  "type": "software",
+                  "title": "RDKit: Open-source cheminformatics",
+                  "url": "https://www.rdkit.org",
+                  "how_to_cite": "https://www.rdkit.org/docs/Overview.html#citing-the-rdkit",
+                  "version": "2026.09.2",
+                  "roles": [
+                    "executed_software"
+                  ]
+                }
+              ],
+              "portable": {
+                "schema": "ackredit.attribution@1",
+                "name": "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions",
+                "context": {
+                  "attribution_scope": "result_bibliography",
+                  "software": {
+                    "molsysmt": "0.23.0+1045.gbe9aadc06",
+                    "rdkit": "2026.09.2"
+                  },
+                  "method": "atom_pair_distance",
+                  "profile": "smarts_hydrophobic_atoms",
+                  "method_definition": "molsysmt.hydrophobic.atom_pair_distance.smarts_hydrophobic_atoms@1"
+                },
+                "items": [
+                  {
+                    "id": "doi:10.1186/s13321-021-00548-6",
+                    "type": "article",
+                    "url": "https://doi.org/10.1186/s13321-021-00548-6",
+                    "doi": "10.1186/s13321-021-00548-6",
+                    "title": "ProLIF: a library to encode molecular interactions as fingerprints",
+                    "authors": [
+                      "Bouysset, C\u00e9dric",
+                      "Fiorucci, S\u00e9bastien"
+                    ],
+                    "year": 2021,
+                    "journal": "Journal of Cheminformatics",
+                    "volume": "13",
+                    "pages": "72"
+                  },
+                  {
+                    "id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                    "type": "software",
+                    "title": "MolSysMT",
+                    "authors": [
+                      "Prada-Gracia, Diego",
+                      "Moreno-Vargas, Liliana M."
+                    ],
+                    "doi": "10.5281/zenodo.1298752",
+                    "url": "https://github.com/uibcdf/molsysmt",
+                    "version": "0.23.0+1045.gbe9aadc06"
+                  },
+                  {
+                    "id": "software:rdkit:2026.09.2",
+                    "type": "software",
+                    "title": "RDKit: Open-source cheminformatics",
+                    "url": "https://www.rdkit.org",
+                    "how_to_cite": "https://www.rdkit.org/docs/Overview.html#citing-the-rdkit",
+                    "version": "2026.09.2"
+                  }
+                ],
+                "uses": [
+                  {
+                    "item_id": "doi:10.1186/s13321-021-00548-6",
+                    "used_by": "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions",
+                    "roles": [
+                      "reference_implementation"
+                    ],
+                    "context": {
+                      "relationship": [
+                        "reference_implementation"
+                      ],
+                      "version": null,
+                      "attribution_scope": "result_bibliography",
+                      "software": {
+                        "molsysmt": "0.23.0+1045.gbe9aadc06",
+                        "rdkit": "2026.09.2"
+                      },
+                      "method": "atom_pair_distance",
+                      "profile": "smarts_hydrophobic_atoms",
+                      "method_definition": "molsysmt.hydrophobic.atom_pair_distance.smarts_hydrophobic_atoms@1"
+                    }
+                  },
+                  {
+                    "item_id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                    "used_by": "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions",
+                    "roles": [
+                      "executed_software"
+                    ],
+                    "context": {
+                      "relationship": [
+                        "executed_software"
+                      ],
+                      "version": "0.23.0+1045.gbe9aadc06",
+                      "attribution_scope": "result_bibliography",
+                      "software": {
+                        "molsysmt": "0.23.0+1045.gbe9aadc06",
+                        "rdkit": "2026.09.2"
+                      },
+                      "method": "atom_pair_distance",
+                      "profile": "smarts_hydrophobic_atoms",
+                      "method_definition": "molsysmt.hydrophobic.atom_pair_distance.smarts_hydrophobic_atoms@1"
+                    }
+                  },
+                  {
+                    "item_id": "software:rdkit:2026.09.2",
+                    "used_by": "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions",
+                    "roles": [
+                      "executed_software"
+                    ],
+                    "context": {
+                      "relationship": [
+                        "executed_software"
+                      ],
+                      "version": "2026.09.2",
+                      "attribution_scope": "result_bibliography",
+                      "software": {
+                        "molsysmt": "0.23.0+1045.gbe9aadc06",
+                        "rdkit": "2026.09.2"
+                      },
+                      "method": "atom_pair_distance",
+                      "profile": "smarts_hydrophobic_atoms",
+                      "method_definition": "molsysmt.hydrophobic.atom_pair_distance.smarts_hydrophobic_atoms@1"
+                    }
+                  }
+                ],
+                "usage_tree": {
+                  "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions": {
+                    "items": [
+                      "doi:10.1186/s13321-021-00548-6",
+                      "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                      "software:rdkit:2026.09.2"
+                    ],
+                    "children": []
+                  }
+                }
+              }
+            }
+          },
+          "software": {
+            "molsysmt": "0.23.0+1045.gbe9aadc06",
+            "rdkit": "2026.09.2"
+          },
+          "evaluation_scope": {
+            "mode": "between",
+            "atom_count": 277,
+            "atom_count_b": 6,
+            "universe_count": 283
+          },
+          "measure_units": {
+            "distance": "nm"
+          },
+          "offset": 0,
+          "total": 15,
+          "observations": [
+            {
+              "occurrence_index": 0,
+              "relation_index": 0,
+              "interaction_type": "hydrophobic_contact",
+              "participants": [
+                {
+                  "role": "hydrophobic_1",
+                  "atom_indices": [
+                    605
+                  ]
+                },
+                {
+                  "role": "hydrophobic_2",
+                  "atom_indices": [
+                    1616
+                  ]
+                }
+              ],
+              "evidence": "smarts_hydrophobic_atom_proximity",
+              "image_vectors": null,
+              "measurements": {
+                "distance": 0.44182907958823103
+              }
+            }
+          ],
+          "next_offset": null,
+          "limit_reason": null
+        }
+      },
+      "ligand_map": [
+        1615,
+        1616,
+        1617,
+        1618,
+        1619,
+        1620
+      ]
+    },
+    "benzene_reference_only": {
+      "position": 1,
+      "rank": 1,
+      "pose_id": "pose_1",
+      "analysis_details": {
+        "hbonds": {
+          "tag": "bindingmt:interactions:0",
+          "analysis_name": "hbonds",
+          "analysis_revision": "sha256:6552f05cb3c2c75734975d4209498ab7cea2b4b9649732d0e5004996ba3eb1db",
+          "query_revision": "sha256:a5266242ba1fbab96c9f8db238db7907037ae4d64a995e2932c522c34fc5e82c",
+          "frame": 0,
+          "status": "evaluated",
+          "method": "molsysmt.interactions.hbonds.get_hbonds",
+          "parameters": {
+            "method": "baker_hubbard",
+            "method_reference": {
+              "software": "MDTraj",
+              "commit": "80f7cf2ddb43dd0d32905e490464f2d8765329df",
+              "pi_pi": "https://github.com/mdtraj/mdtraj/blob/80f7cf2ddb43dd0d32905e490464f2d8765329df/mdtraj/geometry/pi_stacking.py",
+              "hbonds": "https://github.com/mdtraj/mdtraj/blob/80f7cf2ddb43dd0d32905e490464f2d8765329df/mdtraj/geometry/hbond.py",
+              "paper": "https://doi.org/10.1016/j.bpj.2015.08.015",
+              "hydrogen_bond_definitions": {
+                "baker_hubbard": "https://doi.org/10.1016/0079-6107(84)90007-5",
+                "wernet_nilsson": "https://doi.org/10.1126/science.1096205"
+              }
+            },
+            "geometry_rule_version": "baker_hubbard_hbond@1",
+            "site_definition": "elemental_nitrogen_oxygen",
+            "chemistry_evidence": "declared_elements_and_covalent_bonds",
+            "smarts_patterns": null,
+            "max_matches": 100000,
+            "distance_threshold": {
+              "value": 0.25,
+              "unit": "nm"
+            },
+            "angle_threshold": {
+              "value": 2.0943951023931953,
+              "unit": "radians"
+            },
+            "curve_coefficient_nm_per_degree_squared": null,
+            "lower_da_distance_nm": null,
+            "distance_reference": "hydrogen_acceptor",
+            "angle_reference": "donor_hydrogen_acceptor",
+            "comparisons": "strict",
+            "chemical_state_index": 0,
+            "assume_complete_connectivity": false,
+            "recognition_scope": "full_source_chemical_state",
+            "pbc": false,
+            "pbc_policy": "mic_when_box_available",
+            "hydrogen_policy": "indexed_atoms_only",
+            "image_policy": "donor_hydrogen_then_hydrogen_acceptor_mic",
+            "periodic_triangle_policy": "reject_inconsistent_independent_da_image",
+            "water_policy": "included",
+            "occupancy_policy": "individual_frame_observations",
+            "adaptation": "single_source_sparse_scopes_no_residue_solvent_frequency_pruning",
+            "profile": "nitrogen_oxygen",
+            "method_definition": "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1",
+            "attribution": {
+              "schema": "molsysmt.scientific_attribution@1",
+              "target": "molsysmt.interactions.hbonds.get_hbonds",
+              "items": [
+                {
+                  "id": "doi:10.1016/0079-6107(84)90007-5",
+                  "type": "article",
+                  "url": "https://doi.org/10.1016/0079-6107(84)90007-5",
+                  "doi": "10.1016/0079-6107(84)90007-5",
+                  "title": "Hydrogen bonding in globular proteins",
+                  "authors": [
+                    "Baker, E. N.",
+                    "Hubbard, R. E."
+                  ],
+                  "year": 1984,
+                  "journal": "Progress in Biophysics and Molecular Biology",
+                  "volume": "44",
+                  "pages": "97-179",
+                  "roles": [
+                    "scientific_criterion"
+                  ]
+                },
+                {
+                  "id": "doi:10.1016/j.bpj.2015.08.015",
+                  "type": "article",
+                  "url": "https://doi.org/10.1016/j.bpj.2015.08.015",
+                  "doi": "10.1016/j.bpj.2015.08.015",
+                  "title": "MDTraj: A Modern Open Library for the Analysis of Molecular Dynamics Trajectories",
+                  "authors": [
+                    "McGibbon, Robert T.",
+                    "Beauchamp, Kyle A.",
+                    "Harrigan, Matthew P.",
+                    "Klein, Christoph",
+                    "Swails, Jason M.",
+                    "Hern\u00e1ndez, Carlos X.",
+                    "Schwantes, Christian R.",
+                    "Wang, Lee-Ping",
+                    "Lane, Thomas J.",
+                    "Pande, Vijay S."
+                  ],
+                  "year": 2015,
+                  "journal": "Biophysical Journal",
+                  "volume": "109",
+                  "pages": "1528-1532",
+                  "roles": [
+                    "reference_implementation"
+                  ]
+                },
+                {
+                  "id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                  "type": "software",
+                  "title": "MolSysMT",
+                  "authors": [
+                    "Prada-Gracia, Diego",
+                    "Moreno-Vargas, Liliana M."
+                  ],
+                  "doi": "10.5281/zenodo.1298752",
+                  "url": "https://github.com/uibcdf/molsysmt",
+                  "version": "0.23.0+1045.gbe9aadc06",
+                  "roles": [
+                    "executed_software"
+                  ]
+                }
+              ],
+              "portable": {
+                "schema": "ackredit.attribution@1",
+                "name": "molsysmt.interactions.hbonds.get_hbonds",
+                "context": {
+                  "attribution_scope": "result_bibliography",
+                  "software": {
+                    "molsysmt": "0.23.0+1045.gbe9aadc06"
+                  },
+                  "method": "baker_hubbard",
+                  "profile": "nitrogen_oxygen",
+                  "method_definition": "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1"
+                },
+                "items": [
+                  {
+                    "id": "doi:10.1016/0079-6107(84)90007-5",
+                    "type": "article",
+                    "url": "https://doi.org/10.1016/0079-6107(84)90007-5",
+                    "doi": "10.1016/0079-6107(84)90007-5",
+                    "title": "Hydrogen bonding in globular proteins",
+                    "authors": [
+                      "Baker, E. N.",
+                      "Hubbard, R. E."
+                    ],
+                    "year": 1984,
+                    "journal": "Progress in Biophysics and Molecular Biology",
+                    "volume": "44",
+                    "pages": "97-179"
+                  },
+                  {
+                    "id": "doi:10.1016/j.bpj.2015.08.015",
+                    "type": "article",
+                    "url": "https://doi.org/10.1016/j.bpj.2015.08.015",
+                    "doi": "10.1016/j.bpj.2015.08.015",
+                    "title": "MDTraj: A Modern Open Library for the Analysis of Molecular Dynamics Trajectories",
+                    "authors": [
+                      "McGibbon, Robert T.",
+                      "Beauchamp, Kyle A.",
+                      "Harrigan, Matthew P.",
+                      "Klein, Christoph",
+                      "Swails, Jason M.",
+                      "Hern\u00e1ndez, Carlos X.",
+                      "Schwantes, Christian R.",
+                      "Wang, Lee-Ping",
+                      "Lane, Thomas J.",
+                      "Pande, Vijay S."
+                    ],
+                    "year": 2015,
+                    "journal": "Biophysical Journal",
+                    "volume": "109",
+                    "pages": "1528-1532"
+                  },
+                  {
+                    "id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                    "type": "software",
+                    "title": "MolSysMT",
+                    "authors": [
+                      "Prada-Gracia, Diego",
+                      "Moreno-Vargas, Liliana M."
+                    ],
+                    "doi": "10.5281/zenodo.1298752",
+                    "url": "https://github.com/uibcdf/molsysmt",
+                    "version": "0.23.0+1045.gbe9aadc06"
+                  }
+                ],
+                "uses": [
+                  {
+                    "item_id": "doi:10.1016/0079-6107(84)90007-5",
+                    "used_by": "molsysmt.interactions.hbonds.get_hbonds",
+                    "roles": [
+                      "scientific_criterion"
+                    ],
+                    "context": {
+                      "relationship": [
+                        "scientific_criterion"
+                      ],
+                      "version": null,
+                      "attribution_scope": "result_bibliography",
+                      "software": {
+                        "molsysmt": "0.23.0+1045.gbe9aadc06"
+                      },
+                      "method": "baker_hubbard",
+                      "profile": "nitrogen_oxygen",
+                      "method_definition": "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1"
+                    }
+                  },
+                  {
+                    "item_id": "doi:10.1016/j.bpj.2015.08.015",
+                    "used_by": "molsysmt.interactions.hbonds.get_hbonds",
+                    "roles": [
+                      "reference_implementation"
+                    ],
+                    "context": {
+                      "relationship": [
+                        "reference_implementation"
+                      ],
+                      "version": null,
+                      "attribution_scope": "result_bibliography",
+                      "software": {
+                        "molsysmt": "0.23.0+1045.gbe9aadc06"
+                      },
+                      "method": "baker_hubbard",
+                      "profile": "nitrogen_oxygen",
+                      "method_definition": "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1"
+                    }
+                  },
+                  {
+                    "item_id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                    "used_by": "molsysmt.interactions.hbonds.get_hbonds",
+                    "roles": [
+                      "executed_software"
+                    ],
+                    "context": {
+                      "relationship": [
+                        "executed_software"
+                      ],
+                      "version": "0.23.0+1045.gbe9aadc06",
+                      "attribution_scope": "result_bibliography",
+                      "software": {
+                        "molsysmt": "0.23.0+1045.gbe9aadc06"
+                      },
+                      "method": "baker_hubbard",
+                      "profile": "nitrogen_oxygen",
+                      "method_definition": "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1"
+                    }
+                  }
+                ],
+                "usage_tree": {
+                  "molsysmt.interactions.hbonds.get_hbonds": {
+                    "items": [
+                      "doi:10.1016/0079-6107(84)90007-5",
+                      "doi:10.1016/j.bpj.2015.08.015",
+                      "software:molsysmt:0.23.0+1045.gbe9aadc06"
+                    ],
+                    "children": []
+                  }
+                }
+              }
+            }
+          },
+          "software": {
+            "molsysmt": "0.23.0+1045.gbe9aadc06"
+          },
+          "evaluation_scope": {
+            "mode": "between",
+            "atom_count": 799,
+            "atom_count_b": 0,
+            "universe_count": 799
+          },
+          "measure_units": {
+            "donor_hydrogen_distance": "nm",
+            "donor_acceptor_distance": "nm",
+            "hydrogen_acceptor_distance": "nm",
+            "dha_angle": "radians",
+            "hda_angle": "radians"
+          },
+          "offset": 0,
+          "total": 0,
+          "observations": [],
+          "next_offset": null,
+          "limit_reason": null
+        },
+        "hydrophobic": {
+          "tag": "bindingmt:interactions:1",
+          "analysis_name": "hydrophobic",
+          "analysis_revision": "sha256:e1cee877ad502917641c85c613175a0f556e299e087e897ee4b948239e551b09",
+          "query_revision": "sha256:41bb622242d333f2ee87c3b25a2c8e661b19d33f35ca0e348084548d567433c1",
+          "frame": 0,
+          "status": "evaluated",
+          "method": "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions",
+          "parameters": {
+            "method": "atom_pair_distance",
+            "method_reference": {
+              "software": "ProLIF",
+              "version": "2.2.2",
+              "commit": "19f1800218387c49536eb9d3e8cd3044fdb337ee",
+              "implementation": "https://github.com/chemosim-lab/ProLIF/blob/19f1800218387c49536eb9d3e8cd3044fdb337ee/prolif/interactions/interactions.py",
+              "geometry": "https://github.com/chemosim-lab/ProLIF/blob/19f1800218387c49536eb9d3e8cd3044fdb337ee/prolif/interactions/base.py",
+              "paper": "https://doi.org/10.1186/s13321-021-00548-6"
+            },
+            "geometry_rule_version": "hydrophobic_atom_pair_distance@1",
+            "site_definition": "smarts_hydrophobic_atoms",
+            "chemistry_evidence": {
+              "kind": "declared_chemical_graph",
+              "connectivity_completeness": "complete",
+              "assume_complete_connectivity": false,
+              "chemical_state_provenance_index": null
+            },
+            "smarts_patterns": [
+              "[c,s,Br,I,S&H0&v2,$([C;X2H0R0,X3H1R0,X4H2R0,X3H0,X4H1,X4H0]);+0;!$([#6]~[#7,#8,#9])]"
+            ],
+            "max_matches": 100000,
+            "distance_threshold": {
+              "value": 0.45,
+              "unit": "nm"
+            },
+            "comparisons": "inclusive_without_tolerance",
+            "chemical_state_index": 0,
+            "assume_complete_connectivity": false,
+            "recognition_scope": "full_source_chemical_state",
+            "pbc": false,
+            "pbc_policy": "mic_when_box_available",
+            "image_policy": "pair_mic_anchored_on_lower_atom_index",
+            "pair_identity": "distinct_unordered_source_atom_indices",
+            "intramolecular": "included",
+            "covalent_exclusion": "none",
+            "occupancy_policy": "individual_frame_observations",
+            "adaptation": "single_source_sparse_scopes_no_residue_pruning_canonical_pair_mic",
+            "profile": "smarts_hydrophobic_atoms",
+            "method_definition": "molsysmt.hydrophobic.atom_pair_distance.smarts_hydrophobic_atoms@1",
+            "attribution": {
+              "schema": "molsysmt.scientific_attribution@1",
+              "target": "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions",
+              "items": [
+                {
+                  "id": "doi:10.1186/s13321-021-00548-6",
+                  "type": "article",
+                  "url": "https://doi.org/10.1186/s13321-021-00548-6",
+                  "doi": "10.1186/s13321-021-00548-6",
+                  "title": "ProLIF: a library to encode molecular interactions as fingerprints",
+                  "authors": [
+                    "Bouysset, C\u00e9dric",
+                    "Fiorucci, S\u00e9bastien"
+                  ],
+                  "year": 2021,
+                  "journal": "Journal of Cheminformatics",
+                  "volume": "13",
+                  "pages": "72",
+                  "roles": [
+                    "reference_implementation"
+                  ]
+                },
+                {
+                  "id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                  "type": "software",
+                  "title": "MolSysMT",
+                  "authors": [
+                    "Prada-Gracia, Diego",
+                    "Moreno-Vargas, Liliana M."
+                  ],
+                  "doi": "10.5281/zenodo.1298752",
+                  "url": "https://github.com/uibcdf/molsysmt",
+                  "version": "0.23.0+1045.gbe9aadc06",
+                  "roles": [
+                    "executed_software"
+                  ]
+                },
+                {
+                  "id": "software:rdkit:2026.09.2",
+                  "type": "software",
+                  "title": "RDKit: Open-source cheminformatics",
+                  "url": "https://www.rdkit.org",
+                  "how_to_cite": "https://www.rdkit.org/docs/Overview.html#citing-the-rdkit",
+                  "version": "2026.09.2",
+                  "roles": [
+                    "executed_software"
+                  ]
+                }
+              ],
+              "portable": {
+                "schema": "ackredit.attribution@1",
+                "name": "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions",
+                "context": {
+                  "attribution_scope": "result_bibliography",
+                  "software": {
+                    "molsysmt": "0.23.0+1045.gbe9aadc06",
+                    "rdkit": "2026.09.2"
+                  },
+                  "method": "atom_pair_distance",
+                  "profile": "smarts_hydrophobic_atoms",
+                  "method_definition": "molsysmt.hydrophobic.atom_pair_distance.smarts_hydrophobic_atoms@1"
+                },
+                "items": [
+                  {
+                    "id": "doi:10.1186/s13321-021-00548-6",
+                    "type": "article",
+                    "url": "https://doi.org/10.1186/s13321-021-00548-6",
+                    "doi": "10.1186/s13321-021-00548-6",
+                    "title": "ProLIF: a library to encode molecular interactions as fingerprints",
+                    "authors": [
+                      "Bouysset, C\u00e9dric",
+                      "Fiorucci, S\u00e9bastien"
+                    ],
+                    "year": 2021,
+                    "journal": "Journal of Cheminformatics",
+                    "volume": "13",
+                    "pages": "72"
+                  },
+                  {
+                    "id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                    "type": "software",
+                    "title": "MolSysMT",
+                    "authors": [
+                      "Prada-Gracia, Diego",
+                      "Moreno-Vargas, Liliana M."
+                    ],
+                    "doi": "10.5281/zenodo.1298752",
+                    "url": "https://github.com/uibcdf/molsysmt",
+                    "version": "0.23.0+1045.gbe9aadc06"
+                  },
+                  {
+                    "id": "software:rdkit:2026.09.2",
+                    "type": "software",
+                    "title": "RDKit: Open-source cheminformatics",
+                    "url": "https://www.rdkit.org",
+                    "how_to_cite": "https://www.rdkit.org/docs/Overview.html#citing-the-rdkit",
+                    "version": "2026.09.2"
+                  }
+                ],
+                "uses": [
+                  {
+                    "item_id": "doi:10.1186/s13321-021-00548-6",
+                    "used_by": "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions",
+                    "roles": [
+                      "reference_implementation"
+                    ],
+                    "context": {
+                      "relationship": [
+                        "reference_implementation"
+                      ],
+                      "version": null,
+                      "attribution_scope": "result_bibliography",
+                      "software": {
+                        "molsysmt": "0.23.0+1045.gbe9aadc06",
+                        "rdkit": "2026.09.2"
+                      },
+                      "method": "atom_pair_distance",
+                      "profile": "smarts_hydrophobic_atoms",
+                      "method_definition": "molsysmt.hydrophobic.atom_pair_distance.smarts_hydrophobic_atoms@1"
+                    }
+                  },
+                  {
+                    "item_id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                    "used_by": "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions",
+                    "roles": [
+                      "executed_software"
+                    ],
+                    "context": {
+                      "relationship": [
+                        "executed_software"
+                      ],
+                      "version": "0.23.0+1045.gbe9aadc06",
+                      "attribution_scope": "result_bibliography",
+                      "software": {
+                        "molsysmt": "0.23.0+1045.gbe9aadc06",
+                        "rdkit": "2026.09.2"
+                      },
+                      "method": "atom_pair_distance",
+                      "profile": "smarts_hydrophobic_atoms",
+                      "method_definition": "molsysmt.hydrophobic.atom_pair_distance.smarts_hydrophobic_atoms@1"
+                    }
+                  },
+                  {
+                    "item_id": "software:rdkit:2026.09.2",
+                    "used_by": "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions",
+                    "roles": [
+                      "executed_software"
+                    ],
+                    "context": {
+                      "relationship": [
+                        "executed_software"
+                      ],
+                      "version": "2026.09.2",
+                      "attribution_scope": "result_bibliography",
+                      "software": {
+                        "molsysmt": "0.23.0+1045.gbe9aadc06",
+                        "rdkit": "2026.09.2"
+                      },
+                      "method": "atom_pair_distance",
+                      "profile": "smarts_hydrophobic_atoms",
+                      "method_definition": "molsysmt.hydrophobic.atom_pair_distance.smarts_hydrophobic_atoms@1"
+                    }
+                  }
+                ],
+                "usage_tree": {
+                  "molsysmt.interactions.hydrophobic.get_hydrophobic_interactions": {
+                    "items": [
+                      "doi:10.1186/s13321-021-00548-6",
+                      "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                      "software:rdkit:2026.09.2"
+                    ],
+                    "children": []
+                  }
+                }
+              }
+            }
+          },
+          "software": {
+            "molsysmt": "0.23.0+1045.gbe9aadc06",
+            "rdkit": "2026.09.2"
+          },
+          "evaluation_scope": {
+            "mode": "between",
+            "atom_count": 277,
+            "atom_count_b": 6,
+            "universe_count": 283
+          },
+          "measure_units": {
+            "distance": "nm"
+          },
+          "offset": 0,
+          "total": 15,
+          "observations": [
+            {
+              "occurrence_index": 0,
+              "relation_index": 0,
+              "interaction_type": "hydrophobic_contact",
+              "participants": [
+                {
+                  "role": "hydrophobic_1",
+                  "atom_indices": [
+                    605
+                  ]
+                },
+                {
+                  "role": "hydrophobic_2",
+                  "atom_indices": [
+                    1617
+                  ]
+                }
+              ],
+              "evidence": "smarts_hydrophobic_atom_proximity",
+              "image_vectors": null,
+              "measurements": {
+                "distance": 0.4451364060599852
+              }
+            }
+          ],
+          "next_offset": null,
+          "limit_reason": null
+        }
+      },
+      "ligand_map": [
+        1615,
+        1616,
+        1617,
+        1618,
+        1619,
+        1620
+      ]
+    }
+  },
+  "python_suite": {
+    "passed": 209,
+    "resources": {
+      "exit_code": 0,
+      "seconds": 38.814,
+      "minimum_kib": 40457348,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    }
+  },
+  "archive_readback_without_vina": {
+    "resources": {
+      "exit_code": 0,
+      "seconds": 16.027,
+      "minimum_kib": 40325468,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "result": {
+      "bindingmt": "0.4.0+20.g5bbf219c",
+      "study_sha256": "44b295ff8915f9b89f3464017fb16a0decc2917b59be01cdd155db21a3bf50b2",
+      "verified_native_jobs": 28,
+      "verified_original_poses": 70,
+      "verified_named_entries": {
+        "benzene_ensemble": {
+          "job_id": "benzene-r3-s53",
+          "mapped_poses": 1,
+          "original_poses": 3,
+          "analyses": {
+            "hbonds": {
+              "evaluated_frames": [
+                0
+              ],
+              "occurrences": 0
+            },
+            "hydrophobic": {
+              "evaluated_frames": [
+                0
+              ],
+              "occurrences": 15
+            }
+          }
+        },
+        "benzene_reference_only": {
+          "job_id": "benzene-r0-s229",
+          "mapped_poses": 1,
+          "original_poses": 3,
+          "analyses": {
+            "hbonds": {
+              "evaluated_frames": [
+                0
+              ],
+              "occurrences": 0
+            },
+            "hydrophobic": {
+              "evaluated_frames": [
+                0
+              ],
+              "occurrences": 15
+            }
+          }
+        },
+        "p-xylene_ensemble": {
+          "job_id": "p-xylene-r1-s17",
+          "mapped_poses": 4,
+          "original_poses": 4,
+          "analyses": {}
+        },
+        "p-xylene_reference_only": {
+          "job_id": "p-xylene-r0-s197",
+          "mapped_poses": 3,
+          "original_poses": 3,
+          "analyses": {}
+        }
+      },
+      "summary_recomputed": true
+    }
+  },
+  "mmgbsa_reference": {
+    "resources": {
+      "exit_code": 0,
+      "seconds": 34.058,
+      "minimum_kib": 40365380,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "comparison": {
+      "structure_indices": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "chemical_state_index": 0,
+      "endpoint_record_id": "317ea2eb-2333-4b7f-acd1-b8bf7534a6e7",
+      "endpoint_sha256": "9ec73fd318bce1d4956630e1bb9a76946796c79f8cec348f92cacce9603f2f66",
+      "endpoint_totals_kJ_per_mol": [
+        -81.46399779372484,
+        201.1773989846395,
+        -43.4602825691132,
+        14.9898276308692
+      ],
+      "max_abs_reference_role_error_kJ_per_mol": 0.0,
+      "max_abs_cuda_signed_error_kJ_per_mol": 0.00018073018568998123,
+      "negative_inheritance_reports": {
+        "receptor": {
+          "schema": "molsysmt.amber_parameter_inheritance@1",
+          "inherited": false,
+          "reference_topology_sha256": "b63a05ad70c60fb94895532f28c7fd9579463230a1af3859b0c65e9e8085e758",
+          "partner_topology_sha256": "8d181d32a58a2110e050abd537921e4045f2cde2af3c65bf0c760d7464582581",
+          "carrier_sha256": "48ba0656fa2bce13bf580a096ed214af709005463c6df06a596ef01374337f70",
+          "chemical_state_index": 0,
+          "checked": {
+            "n_particles": 2603,
+            "bonded_terms": {
+              "angle": 4734,
+              "bond": 2623,
+              "improper": 516,
+              "torsion": 7875
+            },
+            "n_exclusions": 14172,
+            "n_scaled_14": 6815,
+            "n_accessible_lj_pairs": 3372331
+          },
+          "particle_parameter_order": [
+            "charge_e",
+            "gb_charge_e",
+            "gb_radius_nm",
+            "gb_screen",
+            "mass_da"
+          ],
+          "exception_parameter_order": [
+            "charge_product_e2",
+            "a_kj_per_mol_nm12",
+            "b_kj_per_mol_nm6"
+          ],
+          "lj_parameter_order": [
+            "a_kj_per_mol_nm12",
+            "b_kj_per_mol_nm6"
+          ],
+          "bonded_parameter_order": {
+            "bond": [
+              "length_angstrom",
+              "k_kcal_per_mol_angstrom2"
+            ],
+            "angle": [
+              "angle_degrees",
+              "k_kcal_per_mol_rad2"
+            ],
+            "torsion": [
+              "k_kcal_per_mol",
+              "periodicity",
+              "phase_degrees"
+            ],
+            "improper": [
+              "k_kcal_per_mol",
+              "periodicity",
+              "phase_degrees"
+            ]
+          },
+          "tolerance": {
+            "lj_rtol": 1e-07,
+            "lj_atol": 1e-13,
+            "absolute": 1e-12,
+            "scaled_14_rtol": 1e-10
+          },
+          "differences": [
+            {
+              "kind": "improper",
+              "carrier_atom_indices": [
+                1990,
+                1993,
+                1994,
+                2007
+              ],
+              "reference": [
+                {
+                  "atom_indices": [
+                    1994,
+                    1993,
+                    1990,
+                    2007
+                  ],
+                  "parameters": [
+                    1.1,
+                    2,
+                    180.00007714362235
+                  ],
+                  "multiplicity": 1
+                }
+              ],
+              "partner": [
+                {
+                  "atom_indices": [
+                    1990,
+                    1993,
+                    2007,
+                    1994
+                  ],
+                  "parameters": [
+                    1.1,
+                    2,
+                    180.00007714362235
+                  ],
+                  "multiplicity": 1
+                }
+              ]
+            },
+            {
+              "kind": "improper",
+              "carrier_atom_indices": [
+                2517,
+                2520,
+                2521,
+                2534
+              ],
+              "reference": [
+                {
+                  "atom_indices": [
+                    2517,
+                    2520,
+                    2534,
+                    2521
+                  ],
+                  "parameters": [
+                    1.1,
+                    2,
+                    180.00007714362235
+                  ],
+                  "multiplicity": 1
+                }
+              ],
+              "partner": [
+                {
+                  "atom_indices": [
+                    2521,
+                    2520,
+                    2517,
+                    2534
+                  ],
+                  "parameters": [
+                    1.1,
+                    2,
+                    180.00007714362235
+                  ],
+                  "multiplicity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "ligand": {
+          "schema": "molsysmt.amber_parameter_inheritance@1",
+          "inherited": false,
+          "reference_topology_sha256": "b63a05ad70c60fb94895532f28c7fd9579463230a1af3859b0c65e9e8085e758",
+          "partner_topology_sha256": "a8319e1fb33183b74e217da5e747492fe23d4b2c6e037c78b115d97cb9d43ba0",
+          "carrier_sha256": "48ba0656fa2bce13bf580a096ed214af709005463c6df06a596ef01374337f70",
+          "chemical_state_index": 0,
+          "checked": {
+            "n_particles": 18,
+            "bonded_terms": {
+              "angle": 30,
+              "bond": 18,
+              "improper": 6,
+              "torsion": 36
+            },
+            "n_exclusions": 81,
+            "n_scaled_14": 33,
+            "n_accessible_lj_pairs": 72
+          },
+          "particle_parameter_order": [
+            "charge_e",
+            "gb_charge_e",
+            "gb_radius_nm",
+            "gb_screen",
+            "mass_da"
+          ],
+          "exception_parameter_order": [
+            "charge_product_e2",
+            "a_kj_per_mol_nm12",
+            "b_kj_per_mol_nm6"
+          ],
+          "lj_parameter_order": [
+            "a_kj_per_mol_nm12",
+            "b_kj_per_mol_nm6"
+          ],
+          "bonded_parameter_order": {
+            "bond": [
+              "length_angstrom",
+              "k_kcal_per_mol_angstrom2"
+            ],
+            "angle": [
+              "angle_degrees",
+              "k_kcal_per_mol_rad2"
+            ],
+            "torsion": [
+              "k_kcal_per_mol",
+              "periodicity",
+              "phase_degrees"
+            ],
+            "improper": [
+              "k_kcal_per_mol",
+              "periodicity",
+              "phase_degrees"
+            ]
+          },
+          "tolerance": {
+            "lj_rtol": 1e-07,
+            "lj_atol": 1e-13,
+            "absolute": 1e-12,
+            "scaled_14_rtol": 1e-10
+          },
+          "differences": [
+            {
+              "kind": "improper",
+              "carrier_atom_indices": [
+                2603,
+                2604,
+                2605,
+                2606
+              ],
+              "reference": [
+                {
+                  "atom_indices": [
+                    2605,
+                    2603,
+                    2604,
+                    2606
+                  ],
+                  "parameters": [
+                    1.1,
+                    2,
+                    180.00007714362235
+                  ],
+                  "multiplicity": 1
+                }
+              ],
+              "partner": [
+                {
+                  "atom_indices": [
+                    2604,
+                    2605,
+                    2603,
+                    2606
+                  ],
+                  "parameters": [
+                    1.1,
+                    2,
+                    180.00007714362235
+                  ],
+                  "multiplicity": 1
+                }
+              ]
+            },
+            {
+              "kind": "improper",
+              "carrier_atom_indices": [
+                2607,
+                2608,
+                2609,
+                2610
+              ],
+              "reference": [
+                {
+                  "atom_indices": [
+                    2607,
+                    2608,
+                    2609,
+                    2610
+                  ],
+                  "parameters": [
+                    1.1,
+                    2,
+                    180.00007714362235
+                  ],
+                  "multiplicity": 1
+                }
+              ],
+              "partner": [
+                {
+                  "atom_indices": [
+                    2608,
+                    2609,
+                    2607,
+                    2610
+                  ],
+                  "parameters": [
+                    1.1,
+                    2,
+                    180.00007714362235
+                  ],
+                  "multiplicity": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "negative_contexts_created": 0,
+      "rehashed_failed_inheritance_rejected": true
+    }
+  },
+  "baseline_replay": {
+    "manifest_sha256": "cf682006e41f620f65c9c85ef645102a74f235fb4ef39b47f758f20b9768a189",
+    "rows": {
+      "0": {
+        "result_sha256": "82a850135476a42519f7adfd2e9ee350415e7a44ee55cf09e92244cfba08be11",
+        "evaluation_sha256": "92f028de3ec454d59cf27da7bd9ee3793c09cccbe5caa52cb5ab440600dbf8b0",
+        "bindings": 1,
+        "original_and_replay_evaluator_versions": [
+          "0.1.0+68.gb2bf853c",
+          "0.4.0+20.g5bbf219c"
+        ]
+      },
+      "12": {
+        "result_sha256": "1494f04c8e2e9f121397c5d1d83e28d13e2b379e9ffb9e0154244eb2410411a5",
+        "evaluation_sha256": "6610a81f685f062d26520b3a561832d62a36b7cb008f07b1efde968352080244",
+        "bindings": 1,
+        "original_and_replay_evaluator_versions": [
+          "0.1.0+68.gb2bf853c",
+          "0.4.0+20.g5bbf219c"
+        ]
+      }
+    },
+    "resources": {
+      "exit_code": 0,
+      "seconds": 23.039,
+      "minimum_kib": 42934496,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    }
+  }
+}

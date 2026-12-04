@@ -98,6 +98,7 @@ def view(
     item : Any, optional
         An H5BDM docking path, DockingResult, PoseInteractions, DockingProblem,
         or SearchDomain. A saved study supplies its own complex and domain.
+        A verified saved interaction association opens on its recorded pose.
         An interaction binding displays its admitted one-frame carrier and all
         original result records. Only its selected pose has loaded geometry;
         no analysis is projected onto other poses. Use the binding's original
@@ -113,6 +114,7 @@ def view(
         Explicit reference ligand with one static structure or one structure
         per loaded frame. For H5BDM, trajectories follow the saved carrier's
         frame order. Static references are repeated without alignment.
+        In an analysed H5BDM, an explicit reference uses the geometry view.
     receptor : Any, optional
         Explicit receptor system if not attached to result or problem.
     partner : Any, optional
@@ -149,6 +151,9 @@ def view(
 
         with h5bdm.read(item) as study:
             result, carrier, bindings = study._read_verified_docking(entry=entry)
+            interaction_binding = study._read_saved_interactions(
+                result, carrier, bindings, entry=entry
+            )
         if pose_rank is None:
             pose_rank = bindings[0]['pose_index'] + 1
         _, _, _, pose_rank = _resolve_view_inputs(None, result, None, None, pose_rank)
@@ -205,7 +210,15 @@ def view(
     if saved:
         from molsysviewer_bindingmt.adapters.complex import render_saved_docking
 
-        render_saved_docking(view, result, carrier, bindings, pose_rank, reference)
+        render_saved_docking(
+            view,
+            result,
+            carrier,
+            bindings,
+            pose_rank,
+            reference,
+            interaction_binding=interaction_binding,
+        )
         view.set_panel_mode('addons')
         view.set_workspace('bindingmt')
         view.set_workspace_panel('explorer', workspace='bindingmt')

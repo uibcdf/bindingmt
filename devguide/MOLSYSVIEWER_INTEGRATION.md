@@ -135,9 +135,12 @@ persistence, filtering, original-pose association and independent saved readers
 from producer `5952053`. The [interaction guide](validation/installed_3ptb_interactions.md)
 preserves original files, failed attempts, named definitions and scientific limits.
 
-The addon receives this bounded carrier through an explicit `PoseInteractions`
-binding. The next step is to verify and open the same association directly
-from a standalone H5BDM or the requested study entry. The analysis carrier
+The addon opens standalone analysed H5BDMs through `bmt.view(path)` and
+analysed study entries through `bmt.view(path, entry=...)`. Readback checks
+the exact saved pose binding, metadata and coverage before replacing the
+scene. An explicit reference ligand uses the geometry view because adding
+it changes the carrier atom axis. The original one-carrier
+`PoseInteractions` route also remains available. The analysis carrier
 includes five H added by MolSysMT beyond the original thirteen-atom docking
 pose, so verify its atom and frame indices against the bound carrier. Use
 supported MolSysMT correspondence, projection and query operations and

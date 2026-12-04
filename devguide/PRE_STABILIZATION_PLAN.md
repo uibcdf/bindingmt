@@ -8,11 +8,13 @@ contains 28 verified native searches and four named entries. Both benzene
 arms recovered both paired blocks. The [Studio style and usability review](MOLSYSVIEWER_INTEGRATION.md#studio-style-and-usability)
 sets the visual and keyboard criteria for the remaining live E4 work.
 Docking Explorer follows System's separation of inspection and selection
-and keeps the active pose and saved coverage above its results list. Open
-the saved interaction association directly, then use the candidate
-walkthrough to receive the visible filter and cleanup behavior. The
+and keeps the active pose and saved coverage above its results list.
+The direct-opening review received saved associations, native filtering
+and overlay cleanup in Chromium. Reuse its inputs and observed states in
+the candidate walkthrough. The
 accepted E1, E2, E3 and E5 cases supply the rest of the Extended walkthrough
 and the independent receiving controls. [Candidate walkthrough](releases/0.5.0_plan.md#run-the-candidate-walkthrough) ·
+[Direct-opening receipt](validation/data/e4_direct_open_2026-12-03/README.md) ·
 [181L paired study](validation/data/site_ensemble_181l/docking_pair_2026-12-03/README.md) ·
 [E4 inputs](validation/data/e4_browser_2026-12-03/README.md).
 
