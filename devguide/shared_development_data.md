@@ -16,6 +16,7 @@ Paths below start at `local_data/`.
 | 0.4.0 redocking panel | `redocking-panel-0.4.0-20261201/manifest.json` |
 | 0.4.0 redocking review | `redocking-panel-0.4.0-20261201-review/` |
 | Retained validation artifacts and migration manifest | `validation-data-2026-12-04/manifest.json` |
+| Frozen 181L four-receptor input ZIP used by the docking recipes | `site-ensemble-181l-0.1/bindingmt-181l-site-ensemble-0.1.zip` |
 | Original reordered 3PTB H5BDM used by Sabueso | `validation-data-2026-12-04/saved-results/3ptb-reordered.h5bdm` |
 | Original retained-order 3PTB H5BDM | `validation-data-2026-12-04/saved-results/3ptb-retained.h5bdm` |
 | Original four-entry 181L comparison H5BDM used by Sabueso | `validation-data-2026-12-04/saved-results/181l-comparison.h5bdm` |
@@ -28,6 +29,14 @@ files, their byte counts and SHA-256 sums, and the checkout-relative legacy
 paths. The path under `local_data/` is the manifest key. The 0.4.0 panel
 has its own manifest and replay instructions in the
 [0.4.0 release record](releases/0.4.0.md).
+
+The 181L ensemble input ZIP has its own `site-ensemble-181l-0.1/manifest.json`.
+Its SHA-256 is
+`2456d893ee28d083ecd4f9c8959a23e11db3d113a0e4ab078b0f75cc9679795c`.
+The [181L preflight and reproduction steps](validation/data/site_ensemble_181l/docking_comparison_2026-12-03/README.md#input-preflight)
+use this ZIP together with the versioned crystal inputs. The retained
+validation manifest lists `native_runs.zip`, which contains the 28 completed
+native job files.
 
 From a fresh checkout, check the manifest and the exact original 3PTB file
 from the account that will reopen it.

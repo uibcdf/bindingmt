@@ -62,11 +62,15 @@ for a later independent assessment.
 
 ## Input preflight
 
-From the BindingMT checkout with the qualified providers and Vina 1.2.7:
+From the BindingMT checkout with the qualified providers and Vina 1.2.7,
+point `ensemble` to the verified input ZIP. The example uses the
+[Ixtlilton shared data location](../../../../shared_development_data.md#data-locations).
 
 ```bash
+shared_inputs=/fast_data_2/MolI/bindingmt/local_data/site-ensemble-181l-0.1
+ensemble="$shared_inputs/bindingmt-181l-site-ensemble-0.1.zip"
 PYTHONPATH=. python devguide/validation/data/site_ensemble_181l/docking_comparison_2026-12-03/preflight.py \
-    /path/to/bindingmt-181l-site-ensemble-0.1.zip \
+    "$ensemble" \
     devguide/validation/data/free_energy_lysozyme_2026-12-02/inputs.zip \
     /path/to/new-preflight-receipt.json
 ```
@@ -128,7 +132,8 @@ profile. The packager requires a new directory and uses the saved timings.
 
 ```bash
 recipes=devguide/validation/data/site_ensemble_181l/docking_comparison_2026-12-03
-ensemble=/path/to/bindingmt-181l-site-ensemble-0.1.zip
+shared_inputs=/fast_data_2/MolI/bindingmt/local_data/site-ensemble-181l-0.1
+ensemble="$shared_inputs/bindingmt-181l-site-ensemble-0.1.zip"
 crystals=devguide/validation/data/free_energy_lysozyme_2026-12-02/inputs.zip
 
 taskset -c "$CPU" env PYTHONPATH=. python "$recipes/run_comparison.py" \
