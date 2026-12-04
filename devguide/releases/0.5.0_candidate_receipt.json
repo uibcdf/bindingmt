@@ -419,7 +419,46 @@
       "molsysviewer_bindingmt/adapters/interactions.py": "8292e0ba7366bc95271e78a5e5ccaeb574dadc7368b5d3cc3f2c7e65533e6e3e",
       "tests/test_h5bdm.py": "f9133bcbedc24d9ce82e4153f458e743334a43d0fa5505017f0ed8129a93f1f6"
     },
-    "focused_source_tests_passed": 209
+    "focused_source_tests_passed": 209,
+    "chromium_png_check": {
+      "browser_version": "158.0.8127.88",
+      "studio_panel_capture": {
+        "before": {
+          "file": "all-families.png",
+          "sha256": "9bd0d7b335badb229111457183190204d09809eae46fb600f8276a1dd9d552e4",
+          "size_px": [
+            448,
+            720
+          ]
+        },
+        "after": {
+          "file": "hydrophobic-filtered.png",
+          "sha256": "cfe522064e2438cdf7eb3258bf4b251584ae604ae62e3d65db61cbef82424e31",
+          "size_px": [
+            448,
+            720
+          ]
+        },
+        "hydrophobic_observations_before": 2,
+        "hydrophobic_observations_after_filter": 0,
+        "saved_hydrophobic_observations": 2,
+        "hydrogen_bond_observations": 3
+      },
+      "unobstructed_canvas_pair_complete": false,
+      "canvas_before": {
+        "file": "all-families.png",
+        "sha256": "d9f1fa07afaa4f4b5c61e6c89e410a5a5d23d1346c37a5ec130a76a811d81ee1",
+        "size_px": [
+          448,
+          720
+        ]
+      },
+      "incomplete_attempts": [
+        "Chromium did not receive an active kernel before the first launch timeout.",
+        "The first unobstructed capture succeeded and the filter-inspector locator timed out after reopening Studio.",
+        "The last unobstructed capture timed out inside Chromium page.screenshot."
+      ]
+    }
   },
   "experimental_mmgbsa": {
     "structure_indices": [
@@ -546,5 +585,33 @@
   "preliminary_harness_refusals": [
     "The initial isolated launcher attempted a nonexistent PyUnitWizard helper; it was corrected before reading inputs.",
     "The first installed pytest call could not load pytest-receptor; the declared local plugin was supplied for the passing run."
-  ]
+  ],
+  "linux_source_collection": {
+    "collected": 4300,
+    "executed": 0,
+    "python": "3.14.10",
+    "editable_version": "0.4.0+30.ga127e0db",
+    "metadata_sha256": "4747635e346a536f84c9b0fb9c37ff8f8c0c7051b7101f55fabbe5afb315f69d",
+    "provider_sources": {
+      "molsysmt": "b8208fe8dafcef58795870b156d80de8072ebd1b",
+      "molsysviewer": "d9f5c1fece647744bb11d3acc07d6072e11fd82b",
+      "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "argdigest": "81f1c55e59a00f5afa3d5469b43cb23fc53833fe",
+      "depdigest": "5ef6b22c8dc1ddec99cf33f030d9ec70d693bc4b",
+      "smonitor": "39b93d4de8c7ba4aa0f64a20c9c87ac973aebbaf",
+      "pharmacophoremt": "8a165bb91b0ce0f298b503e8e278c9ced7caef44"
+    },
+    "verified_provider_files": 6910,
+    "engine": "Vina 1.2.7",
+    "command": "python -m pytest --collect-only --receptor=llm",
+    "resources": {
+      "exit_code": 0,
+      "seconds": 18.029,
+      "minimum_kib": 40671240,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    }
+  }
 }
