@@ -129,20 +129,26 @@ inside the current clone. Do not recreate the old directory or prune that databa
 while its historical borrowers/worktrees remain dependent. Current development
 uses `MolI_dev@3.14`; existing Conda prefixes need no automatic reinstall or removal.
 
-## Shared development data on Ixtlilton
+## Repository files and shared development data
 
-Use `/fast_data_2/MolI/bindingmt/local_data/` for large, reusable untracked
-benchmark inputs, fixtures and retained results. Reuse verified shared copies.
-Publish new data in a named directory with a SHA-256 manifest and check access
-for the intended consumers through `moli-users`. Use checkout-local scratch
-for transient work. Keep the Git and installed-test fixture routes for their
-declared resources. See [the data locations and verification steps](devguide/shared_development_data.md).
+Keep source, documentation, recipes, manifests and declared Git fixtures in
+the checkout as changes intended for `main` or a named working branch in
+private Forgejo.
+
+Use `/fast_data_2/MolI/bindingmt/local_data/` for reusable development
+inputs and results managed outside Git. Reuse verified shared copies.
+Publish new data in a named directory with a SHA-256 manifest and check
+access for the intended consumers through `moli-users`. Keep the
+installed-test fixture route for its declared
+resources. See [the data locations and verification steps](devguide/shared_development_data.md).
 
 ## Task environments and caches
 
 Use `MolI_dev@3.14` for routine source development. When a task needs
 isolation, put its environment, caches and intermediate outputs in
-task-owned scratch. Review them at closeout, including after failure.
+task-owned scratch. Regenerable caches and disposable files can stay in
+checkout-local scratch when sharing them serves no development purpose.
+Review them at closeout, including after failure.
 Remove disposable resources after their last use and record the owner
 and next review for anything retained. Follow the
 [local development resource lifecycle](devguide/local_development_resources.md).

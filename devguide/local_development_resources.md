@@ -6,6 +6,20 @@ needs separate dependencies or has to verify an installed artifact.
 Follow the [MolSysSuite temporary-resource policy](../MOLSYSSUITE_GUIDE.md#temporary-development-resources)
 and the [Ixtlilton working-space profile](https://git.uibcdf.org/MolI/MolI-Infraestructura/src/branch/main/operations/ixtlilton-local-ci.md#interim-manual-work-on-ixtlilton).
 
+## Where files belong
+
+| Files | Location |
+| --- | --- |
+| Source, documentation, test code, recipes and declared Git fixtures | In the checkout for a commit on `main` or a named working branch in private Forgejo. |
+| Reusable inputs and outputs managed outside Git for development, tests or benchmarks | In `/fast_data_2/MolI/bindingmt/local_data/` with a verifiable manifest. [Shared data guide](shared_development_data.md). |
+| Regenerable caches, isolated environments and working copies for a task | In task-owned scratch. Checkout-local scratch is suitable when there is no reason to share the files. |
+
+When a tool mutates a shared input, use a working copy in task scratch.
+For a handoff, record the location and checksum of the retained input or
+artifact. Use the [retired-checkout checkpoint](checkpoints/2026-11-20_retired_checkout.md)
+for the recovered human payload and historical Git database with
+existing local dependencies.
+
 ## During the task
 
 - Give disposable resources a dedicated, named scratch directory. Use

@@ -1,5 +1,8 @@
 # Shared development data on Ixtlilton
 
+Store reusable development artifacts managed outside Git here so another
+authorized checkout can use the same verified files.
+
 Use `/fast_data_2/MolI/bindingmt/local_data/` from any BindingMT checkout
 on Ixtlilton. `/storage/ssd-work/MolI/bindingmt/local_data/` is a second
 mount path to the same data. Access is through `moli-users`. Check that the
