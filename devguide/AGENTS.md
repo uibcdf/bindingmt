@@ -18,6 +18,12 @@ checks and missing remote evidence, unresolved limits, and the next concrete
 action. Retain resource/custody information when needed. A fresh contributor
 must be able to resume from these files without recovering the conversation.
 
+For shared fixtures and retained results, record the path relative to
+`local_data/`, its SHA-256 or pinned manifest, and how to reopen the data.
+Use [the shared development data guide](shared_development_data.md) as the
+entry point for Ixtlilton, and keep original producer paths in historical
+receipts.
+
 For scientific/performance evidence and its presentation, follow
 [BMT-044](DECISIONS.md#bmt-044--publish-evidence-through-a-staged-repository-first-route)
 and [the local evidence publication policy](validation/evidence_publication_policy.md).

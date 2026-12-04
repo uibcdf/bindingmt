@@ -1,5 +1,9 @@
 # New-machine development handoff
 
+Reusable Ixtlilton data are available through the [shared development data guide](shared_development_data.md).
+It gives fresh clones the archive and manifest paths for the 0.4.0 panel,
+3PTB, 181L and other retained validation runs.
+
 ## 0.4.0 closeout and 0.5.0 planning
 
 The [0.4.0 source record](releases/0.4.0.md) describes the shared 24-row

@@ -7,6 +7,9 @@ pose at position 3. Both refer to local structure 0 and preserve all
 five original result rows. MolSysMT still finds three hydrogen-bond
 occurrences and two hydrophobic occurrences in the bound structure.
 [Source hashes, mapped pose indices and readback](receipt.json).
+On Ixtlilton, open the exact `3ptb-retained.h5bdm` and
+`3ptb-reordered.h5bdm` directly from the
+[shared saved results](../../../shared_development_data.md#data-locations).
 
 The translated coverage control retains an unevaluated hydrogen-bond
 analysis and an evaluated-empty hydrophobic analysis. The in-memory

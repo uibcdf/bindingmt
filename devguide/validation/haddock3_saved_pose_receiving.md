@@ -67,8 +67,9 @@ stage index and run log. In a separate BindingMT and MolSysMT process,
 run the recipe with `verify example.h5bdm`. The verification uses the
 saved example alone and imports no HADDOCK3 or CNS code.
 The [local execution receipt](data/haddock3_saved_poses/receiving_2026-12-01.json)
-identifies the archive and measurements. The locally generated H5BDM and
-upstream tutorial archive remain in the task directory.
+identifies the archive and measurements. On Ixtlilton, the
+[shared data manifest](../shared_development_data.md#data-locations) gives
+the paths and checksums for the saved H5BDM and the upstream tutorial ZIP.
 
 ## Rehearsal of the PeptideMT evaluation
 

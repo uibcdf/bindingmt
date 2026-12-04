@@ -1,0 +1,80 @@
+# Shared development data on Ixtlilton
+
+Use `/fast_data_2/MolI/bindingmt/local_data/` from any BindingMT checkout
+on Ixtlilton. `/storage/ssd-work/MolI/bindingmt/local_data/` is a second
+mount path to the same data. Access is through `moli-users`. Check that the
+account and mount used by the consuming process can read the file.
+[Laboratory site profile](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/devguide/entornos/uibcdf/README.md#datos-de-desarrollo-compartidos) ·
+[Mount and permissions](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/2).
+
+## Data locations
+
+Paths below start at `local_data/`.
+
+| Data | Relative path |
+| --- | --- |
+| 0.4.0 redocking panel | `redocking-panel-0.4.0-20261201/manifest.json` |
+| 0.4.0 redocking review | `redocking-panel-0.4.0-20261201-review/` |
+| Retained validation artifacts and migration manifest | `validation-data-2026-12-04/manifest.json` |
+| Original reordered 3PTB H5BDM used by Sabueso | `validation-data-2026-12-04/saved-results/3ptb-reordered.h5bdm` |
+| Original retained-order 3PTB H5BDM | `validation-data-2026-12-04/saved-results/3ptb-retained.h5bdm` |
+| Original four-entry 181L comparison H5BDM used by Sabueso | `validation-data-2026-12-04/saved-results/181l-comparison.h5bdm` |
+| 181L paired H5BDM | `validation-data-2026-12-04/saved-results/181l-paired.h5bdm` |
+| Original HADDOCK3 protein–peptide tutorial ZIP | `validation-data-2026-12-04/haddock3/protein-peptide-tutorial.zip` |
+
+For the saved HADDOCK3 H5BDM, look up `haddock3-protein-peptide.h5bdm`
+in the validation manifest. The manifest also lists the other retained
+files, their byte counts and SHA-256 sums, and the checkout-relative legacy
+paths. The path under `local_data/` is the manifest key. The 0.4.0 panel
+has its own manifest and replay instructions in the
+[0.4.0 release record](releases/0.4.0.md).
+
+From a fresh checkout, check the manifest and the exact original 3PTB file
+from the account that will reopen it.
+
+```bash
+bindingmt_data=/fast_data_2/MolI/bindingmt/local_data
+validation="$bindingmt_data/validation-data-2026-12-04"
+printf '%s  %s\n' \
+  c7b0de5a1d1c3bc808bad75cdc8f2005e3bfe799ac4d9c57789595507117f85e \
+  "$validation/manifest.json" \
+  586897f24800862e6a6cfc42b8f9713d25b493b13d0b2b937596be0c8eed257c \
+  "$validation/saved-results/3ptb-reordered.h5bdm" | sha256sum --check
+```
+
+Pass the verified shared path to the reader or recipe. For example,
+`bindingmt.h5bdm.read(path)` opens an original saved study directly.
+[MolI-git verification from a clone](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md#shared-development-data).
+
+## Add reusable data
+
+Check the existing manifests for a matching SHA-256 before publishing a
+new copy. Use a named directory for a new study or revision, and record
+the producer, relative file paths, sizes and SHA-256 sums. Keep retained
+payloads frozen and give changes their own path. Before replacing a local
+copy, read the shared file back and compare its size and SHA-256. If a
+receipt or local tool still needs the old path, a symlink can preserve
+that path in the originating checkout.
+
+Use setgid directories with mode `2770` and group `moli-users`. Use
+`umask 0007` when staging files so that collaborative data files can
+use mode `0660`. Check permissions on the published paths and verify a
+read from the account or mount that will use the data. Use the existing
+Git fixtures and installed-test resource manifest for their declared
+inputs. Keep temporary outputs, environments and tool caches in their
+working locations.
+
+## Migration on 2026-12-04
+
+BindingMT verified 616 distinct payloads by size and SHA-256. The migration
+reused 237 payloads from the existing 0.4.0 panel and added 379 files
+(1,125,614,855 bytes) to the shared store. It replaced 1,160 regular-file
+paths in the originating checkout with verified symlinks to the shared payloads.
+Those paths represented 4,490,937,704 bytes of local file contents. The
+0.4.0 manifest retains its original producer paths.
+
+The installed BindingMT reader at `a127e0db` reopened reordered 3PTB
+through both the shared location and a legacy link. It verified all four
+named 181L entries from the shared archive. The 0.4.0 panel replay
+matched both saved native results and the evaluation fields for rows
+`000` and `012`, allowing for the recorded evaluator version.

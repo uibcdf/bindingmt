@@ -129,6 +129,15 @@ inside the current clone. Do not recreate the old directory or prune that databa
 while its historical borrowers/worktrees remain dependent. Current development
 uses `MolI_dev@3.14`; existing Conda prefixes need no automatic reinstall or removal.
 
+## Shared development data on Ixtlilton
+
+Use `/fast_data_2/MolI/bindingmt/local_data/` for large, reusable untracked
+benchmark inputs, fixtures and retained results. Reuse verified shared copies.
+Publish new data in a named directory with a SHA-256 manifest and check access
+for the intended consumers through `moli-users`. Use checkout-local scratch
+for transient work. Keep the Git and installed-test fixture routes for their
+declared resources. See [the data locations and verification steps](devguide/shared_development_data.md).
+
 ## Maintainer-directed development checkpoints
 
 The maintainer authorized direct commits and pushes for this development work;

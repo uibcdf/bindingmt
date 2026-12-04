@@ -9,6 +9,9 @@ and the [document map](DOCUMENT_MAP.md#start-and-resume-development) for
 the owning contracts and evidence. Development uses `MolI_dev@3.14`
 and private Forgejo.
 
+Use the [shared data guide](shared_development_data.md) to find and verify
+the retained benchmarks and saved results on Ixtlilton.
+
 ## Source milestone — 2026-11-24
 
 The [0.2.0 milestone record](releases/0.2.0_candidate.md) links the agreed
