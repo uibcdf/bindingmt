@@ -496,7 +496,11 @@ analysis counts. [181L paired receipt](validation/data/site_ensemble_181l/dockin
 Docking Explorer and Search Domain received a shared style and keyboard
 pass using OpenCASTp, ElastNetMT and native Studio as references.
 The System follow-up adds a compact active-pose summary and independent
-score inspection for every scored pose. Direct H5BDM opening now restores
+score inspection for every scored pose. The updated 3PTB and 181L
+notebooks use the public height-only call with MolSysViewer `6f85283a`.
+[Notebook captures](validation/data/studio_notebook_dimensions_2026-12-04/README.md).
+
+Direct H5BDM opening now restores
 the saved association for standalone files and named entries. Chromium
 verified native inspection, filtering and scene replacement with 3PTB
 and 181L. Carry the receipt into exact-candidate qualification.

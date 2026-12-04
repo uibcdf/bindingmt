@@ -23,6 +23,12 @@ result actions and scientific scope.
 [Initial browser evidence](validation/data/studio_addon_review_2026-12-03/README.md) ·
 [System follow-up](validation/data/studio_system_review_2026-12-03/README.md).
 
+The live notebook recipe uses MolSysViewer's height-only
+`view.set_dimensions(height="720px")` starting with the verified
+provider revision `6f85283a`. It preserves width in the 3PTB and 181L
+notebooks.
+[Updated notebooks and browser captures](validation/data/studio_notebook_dimensions_2026-12-04/README.md).
+
 | Reference | Convention to apply to BindingMT |
 | --- | --- |
 | [MolSysViewer add-on contract](https://git.uibcdf.org/MolI/molsysviewer/src/branch/main/docs/content/developer/addons.md#aesthetics-and-css-guidelines) | Inherit Studio typography, use its dark surface and document-scoped panel styles, and leave navigation and widget lifetime to the host. |

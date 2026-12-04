@@ -465,6 +465,25 @@
       "host": "MolSysViewer public PNG exporter, local Qt WebEngine offscreen",
       "images_verified_byte_identical_on_repeat": true,
       "sabueso_owner_issue": "https://git.uibcdf.org/MolI/sabueso/issues/154"
+    },
+    "public_notebook_height_only": {
+      "receipt": "devguide/validation/data/studio_notebook_dimensions_2026-12-04/receipt.json",
+      "receipt_sha256": "0e0120b28a188ea00bd2874f38e0b8af53ecfcf6169a48495d1929ae7706ffc6",
+      "molsysviewer_source": "6f85283a2c8d49edb7f3f594dc7f85366415cd5c",
+      "bindingmt_source": "a127e0dbd6093691d5b00d4b976a26830c53624f",
+      "width_css": "100%",
+      "rendered_before_px": [
+        448,
+        480
+      ],
+      "rendered_after_px": [
+        448,
+        720
+      ],
+      "cases": [
+        "3ptb",
+        "181l"
+      ]
     }
   },
   "experimental_mmgbsa": {

@@ -9,6 +9,10 @@ arms recovered both paired blocks. The [Studio style and usability review](MOLSY
 sets the visual and keyboard criteria for the remaining live E4 work.
 Docking Explorer follows System's separation of inspection and selection
 and keeps the active pose and saved coverage above its results list.
+The capture notebooks use the verified MolSysViewer height-only API with
+provider revision `6f85283a`.
+[Notebook evidence](validation/data/studio_notebook_dimensions_2026-12-04/README.md).
+
 The direct-opening review received saved associations, native filtering
 and overlay cleanup in Chromium. Reuse its inputs and observed states in
 the candidate walkthrough. The

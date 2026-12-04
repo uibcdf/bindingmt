@@ -45,11 +45,13 @@ The final screenshot requests timed out. The receipt contains the
 layout measurements, observed state and keyboard results from both runs.
 [Execution receipt](receipt.json).
 
-For the taller notebook view in this review the notebook set
-`view.widget.layout.height = "720px"`. The documented height-only
-method raises a width argument error in this MolSysViewer checkout.
-The notebook setting can be retired when the provider's height-only
-call works. [MolSysViewer #388](https://git.uibcdf.org/MolI/molsysviewer/issues/388).
+The historical capture used a direct widget height assignment after the
+omitted-width refusal in its original provider checkout. The replacement
+notebooks use `view.set_dimensions(height="720px")` with MolSysViewer
+`6f85283a`. Both preserved the rendered width at 448 px and increased
+the height from 480 px to 720 px.
+[Replacement notebooks and captures](../studio_notebook_dimensions_2026-12-04/README.md) ·
+[MolSysViewer #388](https://git.uibcdf.org/MolI/molsysviewer/issues/388).
 
 The focused Python selection covers panel state, addon lifecycle, saved
 interaction binding and presentation. The production JavaScript guard

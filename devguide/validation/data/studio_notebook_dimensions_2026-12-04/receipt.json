@@ -1,0 +1,245 @@
+{
+  "bindingmt_source": "a127e0dbd6093691d5b00d4b976a26830c53624f",
+  "bindingmt_wheel_sha256": "509b8b854ba4dc076143265888b471e88bd0afbf48dda5a51a89578a15045e49",
+  "molsysviewer_source": "6f85283a2c8d49edb7f3f594dc7f85366415cd5c",
+  "molsysviewer_wheel": "molsysviewer-0.25.0+2.g6f85283-py3-none-any.whl",
+  "molsysviewer_wheel_sha256": "b71b145d7077e6cd1feb8903f83830bd7279bb937886257ccfaf2c32488cd275",
+  "jupyterlab": "4.6.6",
+  "python_control": {
+    "python": "3.14.10",
+    "bindingmt": "0.4.0+30.ga127e0db",
+    "molsysviewer": "0.25.0+2.g6f85283",
+    "installed_file_sha256": {
+      "viewer.js": "c3c4a5f76715530a97dfa85cea282615844c4f8b3420283b7b1b46a4e34de430",
+      "_private/argdigest/argument/width.py": "57acde9549a9b74e17d119f9aaf80ed00a76b87134058decc4ddde9e3ce091ba"
+    },
+    "width_controls": [
+      {
+        "input_width": null,
+        "before": [
+          "100%",
+          "480px"
+        ],
+        "after": [
+          "100%",
+          "720px"
+        ]
+      },
+      {
+        "input_width": "560px",
+        "before": [
+          "560px",
+          "480px"
+        ],
+        "after": [
+          "560px",
+          "720px"
+        ]
+      },
+      {
+        "input_width": "80%",
+        "before": [
+          "80%",
+          "480px"
+        ],
+        "after": [
+          "80%",
+          "720px"
+        ]
+      }
+    ]
+  },
+  "resources": {
+    "environment": {
+      "exit_code": 0,
+      "seconds": 3.757,
+      "minimum_kib": 47999016,
+      "reserve_kib": 13631488,
+      "cpu": 13,
+      "nice": 10,
+      "interruption": null
+    },
+    "python_control": {
+      "exit_code": 0,
+      "seconds": 3.257,
+      "minimum_kib": 48181760,
+      "reserve_kib": 13631488,
+      "cpu": 13,
+      "nice": 10,
+      "interruption": null
+    }
+  },
+  "cases": {
+    "3ptb": {
+      "archive": {
+        "archive_sha256": "586897f24800862e6a6cfc42b8f9713d25b493b13d0b2b937596be0c8eed257c",
+        "archive_bytes": 4402810,
+        "case": "3ptb"
+      },
+      "browser": {
+        "chrome": "158.0.8127.88",
+        "viewport": {
+          "width": 880,
+          "height": 1200
+        },
+        "before": {
+          "widget": {
+            "width": 448,
+            "height": 480
+          },
+          "canvas": {
+            "width": 448,
+            "height": 480
+          },
+          "cssWidth": "100%",
+          "cssHeight": "480px"
+        },
+        "after": {
+          "widget": {
+            "width": 448,
+            "height": 720
+          },
+          "canvas": {
+            "width": 448,
+            "height": 720
+          },
+          "cssWidth": "100%",
+          "cssHeight": "720px"
+        },
+        "activePose": "Active pose\nPosition\n4\nPose ID\npose_1\nRank\n1\n\nGeometry is available for 1 of 5 saved poses.\n\nhbonds: evaluated, 3 observations\nhydrophobic: evaluated, 2 observations",
+        "results": 5,
+        "savedAnalyses": [
+          "hbonds: evaluated, 3 observations",
+          "hydrophobic: evaluated, 2 observations"
+        ],
+        "afterOpeningStudio": {
+          "widget": {
+            "width": 448,
+            "height": 720
+          },
+          "canvas": {
+            "width": 448,
+            "height": 720
+          },
+          "cssWidth": "100%",
+          "cssHeight": "720px"
+        },
+        "screenshot": "notebook.png",
+        "passed": true
+      },
+      "kernel": {
+        "before": [
+          "100%",
+          "480px"
+        ],
+        "after": [
+          "100%",
+          "720px"
+        ],
+        "molsysviewer": "0.25.0+2.g6f85283",
+        "bindingmt": "0.4.0+30.ga127e0db",
+        "active_position": 4
+      },
+      "notebook_sha256": "6adbbe88b2b1094a9368c000245acac7b6b6b028baf1b06a50efb2341e99f988",
+      "screenshot_sha256": "836b4a8045c6d24f04c4780ff102dc84479617410c8e926b897b2f0990e831a3",
+      "resources": {
+        "exit_code": 0,
+        "seconds": 41.567,
+        "minimum_kib": 46798880,
+        "reserve_kib": 13631488,
+        "cpu": 13,
+        "nice": 10,
+        "interruption": null
+      }
+    },
+    "181l": {
+      "archive": {
+        "archive_sha256": "4f4f4ddceadc506fcc9ce05408c7ccef6af84da71094e26b8fd154c924802eea",
+        "archive_bytes": 9163596,
+        "case": "181l"
+      },
+      "browser": {
+        "chrome": "158.0.8127.88",
+        "viewport": {
+          "width": 880,
+          "height": 1200
+        },
+        "before": {
+          "widget": {
+            "width": 448,
+            "height": 480
+          },
+          "canvas": {
+            "width": 448,
+            "height": 480
+          },
+          "cssWidth": "100%",
+          "cssHeight": "480px"
+        },
+        "after": {
+          "widget": {
+            "width": 448,
+            "height": 720
+          },
+          "canvas": {
+            "width": 448,
+            "height": 720
+          },
+          "cssWidth": "100%",
+          "cssHeight": "720px"
+        },
+        "activePose": "Active pose\nPosition\n1\nPose ID\npose_1\nRank\n1",
+        "results": 2,
+        "savedAnalyses": [],
+        "afterOpeningStudio": {
+          "widget": {
+            "width": 448,
+            "height": 720
+          },
+          "canvas": {
+            "width": 448,
+            "height": 720
+          },
+          "cssWidth": "100%",
+          "cssHeight": "720px"
+        },
+        "screenshot": "notebook.png",
+        "passed": true
+      },
+      "kernel": {
+        "before": [
+          "100%",
+          "480px"
+        ],
+        "after": [
+          "100%",
+          "720px"
+        ],
+        "molsysviewer": "0.25.0+2.g6f85283",
+        "bindingmt": "0.4.0+30.ga127e0db",
+        "active_position": 1
+      },
+      "notebook_sha256": "1bdb10ead9a9e3f782a9f60864eb14418a963efc28e1658a92c20cb4bbb71591",
+      "screenshot_sha256": "85ecdf0b02070b77b47eb44035b8b545bf99b8993f122cb747c4f81b827fd0fb",
+      "resources": {
+        "exit_code": 0,
+        "seconds": 39.314,
+        "minimum_kib": 45208380,
+        "reserve_kib": 13631488,
+        "cpu": 13,
+        "nice": 10,
+        "interruption": null
+      }
+    }
+  },
+  "scope": "Height-only adoption in the exact provider wheel, assessed in the two saved notebooks. The pinned release source-suite composition has its own receipt.",
+  "sibling_provider_sources": {
+    "molsysmt": "b8208fe8dafcef58795870b156d80de8072ebd1b",
+    "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "argdigest": "81f1c55e59a00f5afa3d5469b43cb23fc53833fe",
+    "depdigest": "5ef6b22c8dc1ddec99cf33f030d9ec70d693bc4b",
+    "smonitor": "39b93d4de8c7ba4aa0f64a20c9c87ac973aebbaf",
+    "pharmacophoremt": "8a165bb91b0ce0f298b503e8e278c9ced7caef44"
+  },
+  "sibling_provider_manifest_sha256": "45a4d23fbbb1d72c90453a8ee2def81fa204a673ae2737edccc7835d7dcb0757"
+}

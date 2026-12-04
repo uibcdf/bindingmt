@@ -18,6 +18,10 @@ integration verified byte-identical HADDOCK3 fixtures and passed
 The relocated 3PTB H5BDM displayed the bound pose and both analysis
 counts in Chromium. The [System follow-up](validation/data/studio_system_review_2026-12-03/README.md)
 records the compact active-pose summary and keyboard score inspector.
+The follow-up with MolSysViewer `6f85283a` verified the height-only
+public API and archived updated 3PTB and 181L notebooks.
+[Notebook captures](validation/data/studio_notebook_dimensions_2026-12-04/README.md).
+
 The ordinary H5BDM route now reopens the saved association. Chromium
 received both 3PTB cases, the translated coverage control and the named
 181L entries in the same view. Sabueso's current molecular preview
