@@ -33,6 +33,12 @@ the named H5BDM and recomputed the comparison. Use it for the next live
 inspection and keep the held-out assessment separate. [E4 browser inputs](validation/data/e4_browser_2026-12-03/README.md) ·
 [181L paired receipt](validation/data/site_ensemble_181l/docking_pair_2026-12-03/README.md).
 
+Resume candidate qualification from the [0.5.0 candidate record](releases/0.5.0_candidate.md).
+The isolated wheel at `a127e0db` has installed Extended and 181L
+evidence, 12 H5BDM failure controls and the MM/GBSA Reference and detached
+reader receipts. The next gate is the complete Linux Python 3.14 source
+suite at that exact revision in an admitted Ixtlilton turn.
+
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
 uses the native OpenMM 8.6.1 controls for its first MM/GBSA operation.
 The [runnable endpoint control](../examples/mm_gbsa_components.py) verifies

@@ -504,6 +504,12 @@ and 181L. Carry the receipt into exact-candidate qualification.
 [0.5.0 completion order](releases/0.5.0_plan.md#order-of-work-and-completion) ·
 [Studio style and usability](MOLSYSVIEWER_INTEGRATION.md#studio-style-and-usability).
 
+The [0.5.0 candidate record](releases/0.5.0_candidate.md) consolidates Core
+and Extended evidence and records the checks in the separate installation of
+`a127e0db`. The complete Linux source suite is the next admission step.
+The record preserves the original scope of the 1IEP replay and the
+remaining Chromium PNG and Sabueso desktop evidence.
+
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
 starts with an optional MM/GBSA operation using OpenMM OBC2/ACE.
 The binding manifest, arithmetic and detached result now reproduce the

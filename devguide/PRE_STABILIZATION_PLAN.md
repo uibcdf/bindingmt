@@ -18,6 +18,11 @@ and the independent receiving controls. [Candidate walkthrough](releases/0.5.0_p
 [181L paired study](validation/data/site_ensemble_181l/docking_pair_2026-12-03/README.md) ·
 [E4 inputs](validation/data/e4_browser_2026-12-03/README.md).
 
+The [candidate qualification](releases/0.5.0_candidate.md) records the
+installed readback of 181L, 1IEP, E1 through E3 and the Reference MM/GBSA
+control alongside all 35 Core criteria. Resume with the Linux suite on
+the identified source when Ixtlilton admits the turn.
+
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
 defines an experimental 0.5.0 extension with its own evidence. Its first
 milestone is a received OpenMM MM/GBSA operation and a reproducible

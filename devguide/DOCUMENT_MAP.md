@@ -130,6 +130,7 @@ making a bounded contribution.
 | [releases/0.2.0_candidate.md](releases/0.2.0_candidate.md) | What must close in both plans before selecting the `0.2.0` candidate, and which native baseline passed? |
 | [releases/0.4.0.md](releases/0.4.0.md) | What does the private 0.4.0 source milestone cover, and where are the shared panel and exact-source evidence? |
 | [releases/0.5.0_plan.md](releases/0.5.0_plan.md) | How do we deliver a portable comparative receptor-ensemble docking study and qualify the complete Core-plus-Extended workflows? |
+| [releases/0.5.0_candidate.md](releases/0.5.0_candidate.md) | What passed on the exact 0.5.0 candidate and which evidence is still needed for admission? |
 | [releases/0.1.0.md](releases/0.1.0.md) | What is the fixed private source candidate, its received evidence and its still-unpublished disposition? |
 | [archive/qualify_same_state_rescoring.md](archive/qualify_same_state_rescoring.md) | Which bounded E1/#78 profile is accepted, with which original evidence, failures and remaining broader limits? |
 | [archive/qualify_small_ligand_collection.md](archive/qualify_small_ligand_collection.md) | Which bounded E2/#81 collection, adverse control and empirical study order are accepted, and which broader scientific/public/full-plan gates remain? |

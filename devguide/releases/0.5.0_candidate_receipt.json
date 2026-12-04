@@ -1,0 +1,550 @@
+{
+  "schema": "bindingmt.050_candidate_review@1",
+  "source_commit": "a127e0dbd6093691d5b00d4b976a26830c53624f",
+  "runtime_tree": "82689dc28197edd7d95594b4f2c672ae91103920",
+  "addon_tree": "b6f6460fe638be47ddae9b8bf15ad0dd185e3495",
+  "platform": "Linux x86_64",
+  "routine_quantity_policy": "Pint nm/ps",
+  "wheel": {
+    "imports": {
+      "argdigest": {
+        "sha256": "07518ec0f8d53c99d67f40aa76dc1a9f021ab659fc97ee4eb24a2e325e4feaee",
+        "version": "0.17.1+10.g39e10ff"
+      },
+      "depdigest": {
+        "sha256": "401e1f2b69d68053bdf91b524eb9d876fa2839908ca2dc5df17e77d3a389b6b1",
+        "version": "0.15.2+7.g60179c1"
+      },
+      "h5py": {
+        "sha256": "21f855ed8c945f3264e1375f0146c8095b703c6334a5fdda4af908f63c175a13",
+        "version": "3.16.0"
+      },
+      "molsysmt": {
+        "sha256": "4a74eead2bf62b0b39c7cc10e736cfa67cf85272126e5e7418f6421862d00b9c",
+        "version": "0.23.0+1045.gbe9aadc06"
+      },
+      "molsysviewer": {
+        "sha256": "b11245c82af6877269457098a3c62d1f882ad9ee939c62293c7cb06cf71d82f4",
+        "version": "0.24.0+567.gacf2edd2.dirty"
+      },
+      "molsysviewer_bindingmt": {
+        "sha256": "fa986d0ec4b6c75693d9d4cfadae16c923d6ae77c8ffd53f115ee25d9fd82eef",
+        "version": null
+      },
+      "openmm": {
+        "sha256": "c513bcdf3407fb0efdffc8f2f4e61d4de40b0a6612c3017af948e0245bf319ab",
+        "version": "8.6.1"
+      },
+      "parmed": {
+        "sha256": "1088e7d24a12c0076138d06ede6b0622798b0bd711490f2bb74791f0d8f68ec5",
+        "version": "4.3.1"
+      },
+      "pyunitwizard": {
+        "sha256": "0626585fc22e349385955b0abd97b08e4d6e5f8f809d5e5be86ff7f27883973f",
+        "version": "0.29.5+5.g4b68ca4"
+      },
+      "rdkit": {
+        "sha256": "2016bed97c1f271a44e69205e991fcd62bcda82e4dac0aae93cc3727fc6e0a56",
+        "version": "2026.09.2"
+      },
+      "smonitor": {
+        "sha256": "70c4f2fe6991bdb52774220bbdba19afc981941884f8330520f28d802a739beb",
+        "version": "0.23.0+7.g0319f65"
+      }
+    },
+    "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+    "runtime_files": 103,
+    "sha256": "509b8b854ba4dc076143265888b471e88bd0afbf48dda5a51a89578a15045e49",
+    "size": 306455,
+    "version": "0.4.0+30.ga127e0db",
+    "wheel": "bindingmt-0.4.0+30.ga127e0db-py3-none-any.whl"
+  },
+  "provider_checkouts": {
+    "argdigest": {
+      "checkout": "81f1c55e59a00f5afa3d5469b43cb23fc53833fe",
+      "working_tree_changes": 0,
+      "module_path": "argdigest/__init__.py",
+      "module_sha256": "07518ec0f8d53c99d67f40aa76dc1a9f021ab659fc97ee4eb24a2e325e4feaee"
+    },
+    "depdigest": {
+      "checkout": "5ef6b22c8dc1ddec99cf33f030d9ec70d693bc4b",
+      "working_tree_changes": 0,
+      "module_path": "depdigest/__init__.py",
+      "module_sha256": "401e1f2b69d68053bdf91b524eb9d876fa2839908ca2dc5df17e77d3a389b6b1"
+    },
+    "molsysmt": {
+      "checkout": "0853f211408c12ed1bbd59092fb4cd2f82e853af",
+      "working_tree_changes": 1,
+      "module_path": "molsysmt/__init__.py",
+      "module_sha256": "4a74eead2bf62b0b39c7cc10e736cfa67cf85272126e5e7418f6421862d00b9c",
+      "native_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4"
+    },
+    "molsysviewer": {
+      "checkout": "acf2edd211def5e3c9180a6c6849566694f3a894",
+      "working_tree_changes": 163,
+      "module_path": "molsysviewer/__init__.py",
+      "module_sha256": "b11245c82af6877269457098a3c62d1f882ad9ee939c62293c7cb06cf71d82f4"
+    },
+    "pyunitwizard": {
+      "checkout": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "working_tree_changes": 0,
+      "module_path": "pyunitwizard/__init__.py",
+      "module_sha256": "0626585fc22e349385955b0abd97b08e4d6e5f8f809d5e5be86ff7f27883973f"
+    },
+    "smonitor": {
+      "checkout": "a6cc25329377e010f1f6cf31986322e1ea11691e",
+      "working_tree_changes": 23,
+      "module_path": "smonitor/__init__.py",
+      "module_sha256": "70c4f2fe6991bdb52774220bbdba19afc981941884f8330520f28d802a739beb"
+    },
+    "pytest-receptor": {
+      "checkout": "894c3b65df7f4c9afcc1c720994c5e848da01c3c",
+      "working_tree_changes": 0,
+      "module_path": "pytest_receptor/__init__.py",
+      "module_sha256": "e470b0c9942b9fb52555b86e69a0ff5c5db91b7787bc226e10272fbaed189e6b"
+    }
+  },
+  "installed_181l": {
+    "bindingmt": "0.4.0+30.ga127e0db",
+    "study_sha256": "44b295ff8915f9b89f3464017fb16a0decc2917b59be01cdd155db21a3bf50b2",
+    "verified_native_jobs": 28,
+    "verified_original_poses": 70,
+    "verified_named_entries": {
+      "benzene_ensemble": {
+        "job_id": "benzene-r3-s53",
+        "mapped_poses": 1,
+        "original_poses": 3,
+        "analyses": {
+          "hbonds": {
+            "evaluated_frames": [
+              0
+            ],
+            "occurrences": 0
+          },
+          "hydrophobic": {
+            "evaluated_frames": [
+              0
+            ],
+            "occurrences": 15
+          }
+        }
+      },
+      "benzene_reference_only": {
+        "job_id": "benzene-r0-s229",
+        "mapped_poses": 1,
+        "original_poses": 3,
+        "analyses": {
+          "hbonds": {
+            "evaluated_frames": [
+              0
+            ],
+            "occurrences": 0
+          },
+          "hydrophobic": {
+            "evaluated_frames": [
+              0
+            ],
+            "occurrences": 15
+          }
+        }
+      },
+      "p-xylene_ensemble": {
+        "job_id": "p-xylene-r1-s17",
+        "mapped_poses": 4,
+        "original_poses": 4,
+        "analyses": {}
+      },
+      "p-xylene_reference_only": {
+        "job_id": "p-xylene-r0-s197",
+        "mapped_poses": 3,
+        "original_poses": 3,
+        "analyses": {}
+      }
+    },
+    "summary_recomputed": true
+  },
+  "181l_archive_bytes": 99807929,
+  "installed_1iep": {
+    "candidate_revision": {
+      "code_scope": "imported_bindingmt_core_redocking_and_1iep_helpers",
+      "code_sha256": "76028a572c0bded3498e8559414608add6b0a6bcf076e052d1cbbb2b5dc9b2ad",
+      "git_head": null,
+      "shared_checkout": false,
+      "worktree_dirty": null
+    },
+    "comparisons": {
+      "control": {
+        "backend_box_match": true,
+        "backend_inputs_match": true,
+        "has_poses": true,
+        "identity_match": true,
+        "max_pose_coordinate_rmsd_angstrom": 0.0,
+        "max_reference_rmsd_delta_angstrom": 0.0,
+        "max_score_delta_kcal_per_mol": 0.0,
+        "pose_count_match": true,
+        "problem_match": true,
+        "protocol_match": true,
+        "recorded_poses": [
+          {
+            "heavy_atom_positional_rmsd_angstrom": 25.363930792964055,
+            "rank": 1,
+            "vina_score_kcal_per_mol": -4.106
+          },
+          {
+            "heavy_atom_positional_rmsd_angstrom": 22.8936228486261,
+            "rank": 2,
+            "vina_score_kcal_per_mol": -4.074
+          },
+          {
+            "heavy_atom_positional_rmsd_angstrom": 22.483398492749792,
+            "rank": 3,
+            "vina_score_kcal_per_mol": -4.064
+          }
+        ],
+        "replayed_poses": [
+          {
+            "heavy_atom_positional_rmsd_angstrom": 25.363930792964055,
+            "rank": 1,
+            "vina_score_kcal_per_mol": -4.106
+          },
+          {
+            "heavy_atom_positional_rmsd_angstrom": 22.8936228486261,
+            "rank": 2,
+            "vina_score_kcal_per_mol": -4.074
+          },
+          {
+            "heavy_atom_positional_rmsd_angstrom": 22.483398492749792,
+            "rank": 3,
+            "vina_score_kcal_per_mol": -4.064
+          }
+        ],
+        "rmsd_tolerance_angstrom": 0.25,
+        "score_tolerance_kcal_per_mol": 0.05,
+        "versions_match": true,
+        "within_tolerance": true
+      },
+      "reference": {
+        "backend_box_match": true,
+        "backend_inputs_match": true,
+        "has_poses": true,
+        "identity_match": true,
+        "max_pose_coordinate_rmsd_angstrom": 0.0,
+        "max_reference_rmsd_delta_angstrom": 0.0,
+        "max_score_delta_kcal_per_mol": 0.0,
+        "pose_count_match": true,
+        "problem_match": true,
+        "protocol_match": true,
+        "recorded_poses": [
+          {
+            "heavy_atom_positional_rmsd_angstrom": 0.8968616151652145,
+            "rank": 1,
+            "vina_score_kcal_per_mol": -13.286
+          }
+        ],
+        "replayed_poses": [
+          {
+            "heavy_atom_positional_rmsd_angstrom": 0.8968616151652145,
+            "rank": 1,
+            "vina_score_kcal_per_mol": -13.286
+          }
+        ],
+        "rmsd_tolerance_angstrom": 0.25,
+        "score_tolerance_kcal_per_mol": 0.05,
+        "versions_match": true,
+        "within_tolerance": true
+      }
+    },
+    "historical_consumer": "2ef82d25e34266d1b504464dc238e8863a9dade0",
+    "historical_producer": "08324fe2f72ee8afb5be3874700fc789c374aee8",
+    "new_searches": 0,
+    "refusal": "The recorded and replayed source revisions differ.",
+    "staged_files": 716
+  },
+  "installed_e1_e3": {
+    "E1": {
+      "vina_fixed": {
+        "ordered_ids": [
+          "pose_1",
+          "pose_2"
+        ],
+        "score": "vina_fixed.lig_inter",
+        "units": "kilocalorie / mole",
+        "values": [
+          -6.427,
+          -5.334
+        ]
+      },
+      "vinardo_fixed": {
+        "ordered_ids": [
+          "pose_1",
+          "pose_2"
+        ],
+        "score": "vinardo_fixed.lig_inter",
+        "units": "kilocalorie / mole",
+        "values": [
+          -5.94,
+          -4.62
+        ]
+      }
+    },
+    "E2": {
+      "entries": {
+        "p59-main": {
+          "original_rank": 1,
+          "poses": 3,
+          "representative_id": "pose_1",
+          "state": "e2-5x72-p59"
+        },
+        "p69-main": {
+          "original_rank": 1,
+          "poses": 2,
+          "representative_id": "pose_1",
+          "state": "e2-5x72-p69"
+        }
+      },
+      "outcomes": [
+        {
+          "run_id": "p59-main",
+          "api_status": "success",
+          "declared_state_id": "e2-5x72-p59",
+          "selected_original_rank": 1
+        },
+        {
+          "run_id": "p59-unsupported-intent-control",
+          "api_status": "failure",
+          "declared_state_id": "e2-5x72-p59",
+          "selected_original_rank": null
+        },
+        {
+          "run_id": "p69-main",
+          "api_status": "success",
+          "declared_state_id": "e2-5x72-p69",
+          "selected_original_rank": 1
+        }
+      ],
+      "sha256": "6485f9e45beb107edecaa342603f22ca9aa3b5aa9cd4ad4c05c7d15eeaecdc4e"
+    },
+    "E3": {
+      "clusters": {
+        "complete_linkage": {
+          "medoid_indices": [
+            0,
+            1,
+            2
+          ],
+          "member_indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        "single_linkage": {
+          "medoid_indices": [
+            0,
+            1,
+            2
+          ],
+          "member_indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "member_keys": [
+        "e2-5x72-rigid-20261107/p59-main/0/pose_1",
+        "e2-5x72-rigid-20261107/p59-main/1/pose_2",
+        "e2-5x72-rigid-20261107/p59-main/2/pose_3"
+      ],
+      "positional_matrix_nm": [
+        [
+          0.0,
+          0.8694075116135125,
+          0.5707820085198902
+        ],
+        [
+          0.8694075116135125,
+          0.0,
+          0.7697553431664722
+        ],
+        [
+          0.5707820085198902,
+          0.7697553431664722,
+          0.0
+        ]
+      ],
+      "positional_max_error_nm": 0.0
+    },
+    "unsupported_version": "Invalid argument 'path': Unsupported H5BDM version '9.0'. Supported versions: 0.1."
+  },
+  "installed_h5bdm_tests": {
+    "exit_code": 0,
+    "selectors": [
+      "test_view_refuses_a_saved_association_that_disagrees_with_the_binding",
+      "test_study_writer_refuses_incorrect_source_associations",
+      "test_docking_refuses_wrong_bindings_without_publishing"
+    ],
+    "passed": 12,
+    "warnings": "2 assertion-rewrite warnings because SMonitor was already imported"
+  },
+  "baseline_saved_replays": {
+    "manifest_sha256": "cf682006e41f620f65c9c85ef645102a74f235fb4ef39b47f758f20b9768a189",
+    "rows": {
+      "0": {
+        "result_sha256": "82a850135476a42519f7adfd2e9ee350415e7a44ee55cf09e92244cfba08be11",
+        "evaluation_sha256": "1d7811d8d873a677cbc8ecf102bccb984808782238151e162bc4ba135c75c1ba",
+        "bindings": 1,
+        "original_and_replay_evaluator_versions": [
+          "0.1.0+68.gb2bf853c",
+          "0.4.0+30.ga127e0db"
+        ]
+      },
+      "12": {
+        "result_sha256": "1494f04c8e2e9f121397c5d1d83e28d13e2b379e9ffb9e0154244eb2410411a5",
+        "evaluation_sha256": "2ffae058da1517dca70ad86df4238e177640f2c4245223d3cac40cd0806bcb6a",
+        "bindings": 1,
+        "original_and_replay_evaluator_versions": [
+          "0.1.0+68.gb2bf853c",
+          "0.4.0+30.ga127e0db"
+        ]
+      }
+    }
+  },
+  "e4_source_evidence": {
+    "receipt_sha256": "e5186e9427d781258cffb573222a377559895d5c8a271a6048b74b95ec1a5966",
+    "verified_source_and_test_digests": {
+      "bindingmt/h5bdm.py": "2a66618c29823a20859d332d5102a55d591f5e83035c5c5a92b0d901f238fc67",
+      "bindingmt/view.py": "d61bf10a764b2209f8b96bba92e918696122dd51ea076ff514c1eb7930431076",
+      "molsysviewer_bindingmt/adapters/complex.py": "afa592cc2b6e4cf9634476cb1592adcdce48ddedd860449aff8649eaeb2bd46a",
+      "molsysviewer_bindingmt/adapters/interactions.py": "8292e0ba7366bc95271e78a5e5ccaeb574dadc7368b5d3cc3f2c7e65533e6e3e",
+      "tests/test_h5bdm.py": "f9133bcbedc24d9ce82e4153f458e743334a43d0fa5505017f0ed8129a93f1f6"
+    },
+    "focused_source_tests_passed": 209
+  },
+  "experimental_mmgbsa": {
+    "structure_indices": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "chemical_state_index": 0,
+    "endpoint_record_id": "a8fb8226-44ad-4f00-83e1-31acf93b1235",
+    "endpoint_sha256": "0903648c6a8e4921f3d808ef75adaa12c8d5d31a0e7ec5caaed3bc8a31a5aa84",
+    "endpoint_totals_kJ_per_mol": [
+      -81.46399779372484,
+      201.1773989846395,
+      -43.4602825691132,
+      14.9898276308692
+    ],
+    "max_abs_reference_role_error_kJ_per_mol": 0.0,
+    "max_abs_cuda_signed_error_kJ_per_mol": 0.00018073018568998123,
+    "negative_contexts_created": 0,
+    "rehashed_failed_inheritance_rejected": true,
+    "reference_role_terms_checked": 36,
+    "reference_role_tolerance_kJ_per_mol": 1e-06,
+    "cuda_signed_tolerance_kJ_per_mol": 0.01,
+    "detached_read": {
+      "content_sha256": "dfae7a48322d4285e1ee3fe1ab105c9a6e989eed67c478c3c59a15e4313bc07d",
+      "origin": "evaluated_amber",
+      "structure_indices": [
+        3,
+        0,
+        2,
+        1
+      ]
+    },
+    "detached_reader_blocked_imports": [
+      "openmm",
+      "parmed",
+      "vina"
+    ]
+  },
+  "resources": {
+    "wheel_build": {
+      "exit_code": 0,
+      "seconds": 4.259,
+      "minimum_kib": 40426472,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "installed_identity": {
+      "exit_code": 0,
+      "seconds": 3.507,
+      "minimum_kib": 40295784,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "181l": {
+      "exit_code": 0,
+      "seconds": 33.05,
+      "minimum_kib": 38262080,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "1iep": {
+      "exit_code": 0,
+      "seconds": 4.759,
+      "minimum_kib": 39545696,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "extended_e1_e3": {
+      "exit_code": 0,
+      "seconds": 2.755,
+      "minimum_kib": 40593236,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "mappings": {
+      "exit_code": 0,
+      "seconds": 8.766,
+      "minimum_kib": 39631856,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "baseline": {
+      "exit_code": 0,
+      "seconds": 24.54,
+      "minimum_kib": 38939220,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "mmgbsa": {
+      "exit_code": 0,
+      "seconds": 40.819,
+      "minimum_kib": 38574076,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    },
+    "mmgbsa_detached_reader": {
+      "exit_code": 0,
+      "seconds": 1.253,
+      "minimum_kib": 39338016,
+      "reserve_kib": 13631488,
+      "cpu": 6,
+      "nice": 10,
+      "interruption": null
+    }
+  },
+  "preliminary_harness_refusals": [
+    "The initial isolated launcher attempted a nonexistent PyUnitWizard helper; it was corrected before reading inputs.",
+    "The first installed pytest call could not load pytest-receptor; the declared local plugin was supplied for the passing run."
+  ]
+}
