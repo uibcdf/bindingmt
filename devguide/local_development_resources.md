@@ -17,8 +17,8 @@ and the [Ixtlilton working-space profile](https://git.uibcdf.org/MolI/MolI-Infra
 When a tool mutates a shared input, use a working copy in task scratch.
 For a handoff, record the location and checksum of the retained input or
 artifact. Use the [retired-checkout checkpoint](checkpoints/2026-11-20_retired_checkout.md)
-for the recovered human payload and historical Git database with
-existing local dependencies.
+for the recovered human payload and the historical Git clients in Liliana's
+recovery checkout. The recorded Git commits can be recovered from Forgejo.
 
 ## During the task
 

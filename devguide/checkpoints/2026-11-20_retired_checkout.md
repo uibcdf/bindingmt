@@ -85,3 +85,26 @@ containing commit. Exact export/publication receipts remain in this task and the
 Forgejo follow-up. All versioned work is published only to private Forgejo;
 raw development/history material remains local and ignored. The current clone
 is left clean, with no owned scientific execution running.
+
+## Custody scope review — 2026-12-04
+
+The retirement ledger identifies Liliana's recovery checkout as the owner
+of the legacy Git database and the five historical clients. A read-only
+inspection of Diego's BindingMT checkout and its nested Git metadata found
+zero references to that database. Liliana's home directory is owner-only,
+so this review used the ledger for the private checkout's state.
+
+Forgejo's published `main` contains the five recorded client commits and
+the commits named by all six retained references. Forgejo also preserves
+the original object ID of the `0.1.0` tag. A fresh Forgejo clone can
+therefore recover the recorded source states independently of the legacy
+database.
+
+Complete retirement from Liliana's session. Inspect the current status
+of all five clients and preserve any required local changes, untracked
+evidence and administrative metadata under the existing custody rules.
+Retire the clients with completed purposes or migrate the ones still in
+use to Git storage independent of the old database. Verify their expected
+commits, worktree state and Git connectivity with the legacy object
+directory out of use. Review final removal of the old database once the
+five dependency checks pass and the local payload has a verified home.

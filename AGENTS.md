@@ -123,11 +123,12 @@ use complete Forgejo URLs. The continuity checkpoint at
 `devguide/checkpoints/2026-11-19_forgejo_continuity.md` supersedes the old
 all-origin pause for internal work. The maintainer subsequently authorized
 retirement of the old checkout and accepted its legacy editable installation
-becoming unusable. Follow `devguide/checkpoints/2026-11-20_retired_checkout.md`:
-preserve the recovered data, human payload and referenced historical Git database
-inside the current clone. Do not recreate the old directory or prune that database
-while its historical borrowers/worktrees remain dependent. Current development
-uses `MolI_dev@3.14`; existing Conda prefixes need no automatic reinstall or removal.
+becoming unusable. For the historical data and Git database in Liliana's
+recovery checkout, follow the
+[retirement checkpoint](devguide/checkpoints/2026-11-20_retired_checkout.md#custody-scope-review-2026-12-04).
+Keep that custody in place until the recorded borrowers and local evidence
+have been independently preserved or retired. Current development uses
+`MolI_dev@3.14`; existing Conda prefixes need no automatic reinstall or removal.
 
 ## Repository files and shared development data
 
