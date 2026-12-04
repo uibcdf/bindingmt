@@ -80,3 +80,8 @@ The corresponding H5BDM desktop review remains pending a supported Sabueso
 route. The selected Linux source tests and the development browser receipt
 cover their recorded compositions. Full candidate qualification and
 hosted CI retain their release gates.
+
+The subsequent MolSysViewer export produced the two fixed-camera PNGs in
+Qt WebEngine and verified the typed Sabueso input refusal.
+[Fixed-camera PNGs](../e4_fixed_camera_2026-12-04/README.md) ·
+[Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154).

@@ -507,9 +507,10 @@ and 181L. Carry the receipt into exact-candidate qualification.
 The [0.5.0 candidate record](releases/0.5.0_candidate.md) consolidates Core
 and Extended evidence and records the checks in the separate installation of
 `a127e0db`. The complete Linux Python 3.14 source suite passed on that
-revision with 4,274 passes and 26 expected skips. The record preserves the
-original scope of the 1IEP replay and the remaining Chromium PNG and
-Sabueso desktop evidence.
+revision with 4,274 passes and 26 expected skips. The exact-candidate 1IEP
+replay has zero drift, and the fixed-camera PNG pair confirms filtered
+interaction visibility. The Sabueso desktop route for the same archive
+remains a provider task. [Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154).
 
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
 starts with an optional MM/GBSA operation using OpenMM OBC2/ACE.

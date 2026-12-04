@@ -458,6 +458,13 @@
         "The first unobstructed capture succeeded and the filter-inspector locator timed out after reopening Studio.",
         "The last unobstructed capture timed out inside Chromium page.screenshot."
       ]
+    },
+    "fixed_camera_canvas_pair": {
+      "receipt": "devguide/validation/data/e4_fixed_camera_2026-12-04/receipt.json",
+      "receipt_sha256": "00f9a5da8f8b7091259bdb5516b5c4e417f222f1e9b343f6e550b8ebccee6f2e",
+      "host": "MolSysViewer public PNG exporter, local Qt WebEngine offscreen",
+      "images_verified_byte_identical_on_repeat": true,
+      "sabueso_owner_issue": "https://git.uibcdf.org/MolI/sabueso/issues/154"
     }
   },
   "experimental_mmgbsa": {
@@ -688,5 +695,15 @@
       "receipt.json": "e7b260f620ee5829c4faa419332e30ed027f37fdbfe043f4d52a35f3674acc9b",
       "postflight.json": "9f675f00227b3b301cab19d3f7d04a82936d849b130ac521a6407c2f687a57f7"
     }
+  },
+  "installed_1iep_native_replay": {
+    "registration": "devguide/validation/data/e5_candidate_replay_2026-12-04/registration.json",
+    "registration_commit": "260681b59d3cb53bc1e8a4b0a8f0611260773202",
+    "receipt_sha256": "b863d9e19519ebb290391196510a28e3873e76fd8fb7925e654fe937eff0288d",
+    "receipt": "devguide/validation/data/e5_candidate_replay_2026-12-04/receipt.json",
+    "producer_native_searches": 2,
+    "receiver_native_searches": 2,
+    "negative_native_searches": 0,
+    "within_tolerance": true
   }
 }

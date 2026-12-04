@@ -1,0 +1,269 @@
+{
+  "source_commit": "a127e0dbd6093691d5b00d4b976a26830c53624f",
+  "registration_commit": "260681b59d3cb53bc1e8a4b0a8f0611260773202",
+  "registration_sha256": "40cde0f70f5f12e10155d2c7119fff2607c6a379cec8abdb7be1332aea48b579",
+  "wheel_sha256": "509b8b854ba4dc076143265888b471e88bd0afbf48dda5a51a89578a15045e49",
+  "fingerprint": {
+    "git_head": null,
+    "worktree_dirty": null,
+    "code_sha256": "76028a572c0bded3498e8559414608add6b0a6bcf076e052d1cbbb2b5dc9b2ad",
+    "code_scope": "imported_bindingmt_core_redocking_and_1iep_helpers",
+    "shared_checkout": false
+  },
+  "environment": {
+    "python": "3.14.10",
+    "molsysmt": "0.23.0+1045.gbe9aadc06",
+    "rdkit": "2026.09.2",
+    "vina": "1.2.7",
+    "vina_extension_sha256": "d911feae47031bb4ea148ea6bdc74f24117449af25db49f4c8768e7b79673143",
+    "staged_resources": 716
+  },
+  "quantity_policy": "Pint nm/ps",
+  "provider_manifest_sha256": "45a4d23fbbb1d72c90453a8ee2def81fa204a673ae2737edccc7835d7dcb0757",
+  "separate_installations": true,
+  "producer_inputs_retired_before_receiving": true,
+  "input_sha256": {
+    "receptor": "f13cf3b36f61d87c3b58983e0b8ecf1c3456a685eb86dfe9ccfb139c7bdc2586",
+    "partner": "15fb35648d8c18c70317842f3a0631b73a19429c710a037ab07310084d579bb8",
+    "source_ligand": "051b8742c32adc05c07fb486a4e7c9327f84e131cee33ac4e6a568d07553eb38"
+  },
+  "original_ordered_source_map": [
+    19,
+    20,
+    35,
+    47,
+    17,
+    13,
+    14,
+    18,
+    15,
+    16,
+    36,
+    12,
+    43,
+    10,
+    6,
+    7,
+    11,
+    8,
+    9,
+    2,
+    0,
+    1,
+    5,
+    4,
+    3,
+    21,
+    22,
+    26,
+    23,
+    25,
+    24,
+    27,
+    28,
+    29,
+    34,
+    30,
+    33,
+    31,
+    32,
+    58
+  ],
+  "original_receptor_and_ligand_boxes": {
+    "reference": {
+      "center": [
+        15.19,
+        53.903,
+        16.917
+      ],
+      "rounding_decimals": 6,
+      "size": [
+        20.0,
+        20.0,
+        20.0
+      ],
+      "unit": "angstrom"
+    },
+    "displaced_box_control": {
+      "center": [
+        45.19,
+        53.903,
+        16.917
+      ],
+      "rounding_decimals": 6,
+      "size": [
+        20.0,
+        20.0,
+        20.0
+      ],
+      "unit": "angstrom"
+    }
+  },
+  "producer_searches": 2,
+  "receiver_searches": 2,
+  "adverse_searches": 0,
+  "adverse_controls": [
+    {
+      "defect": "changed source-code SHA-256",
+      "error_type": "ValueError",
+      "reason": "The recorded and replayed source revisions differ."
+    },
+    {
+      "defect": "permuted source atom map",
+      "error_type": "ValueError",
+      "reason": "The recorded source-to-PDBQT atom map differs from the source."
+    }
+  ],
+  "standalone_receiving_report": {
+    "assessment": "external_preparation_unassessed",
+    "case": "Official AutoDock Vina 1IEP reference and displaced-box control",
+    "manifest_sha256": {
+      "displaced_box_control": "d7598c722c57d807e89bbfad553bcff066918ac861c7339c074545d278e41c0a",
+      "reference": "93713dab8cf5b83c3bbbbc0ca7dcda33bcb379ad5a05a5b9cbef7f4c544dd50e"
+    },
+    "near_native_cutoff_angstrom": 2.5,
+    "python_version": "3.14.10",
+    "runs": {
+      "displaced_box_control": {
+        "backend_box_match": true,
+        "backend_inputs_match": true,
+        "has_poses": true,
+        "identity_match": true,
+        "max_pose_coordinate_rmsd_angstrom": 0.0,
+        "max_reference_rmsd_delta_angstrom": 0.0,
+        "max_score_delta_kcal_per_mol": 0.0,
+        "near_native_count_match": true,
+        "pose_count_match": true,
+        "problem_match": true,
+        "protocol_match": true,
+        "recorded_near_native_count": 0,
+        "recorded_poses": [
+          {
+            "heavy_atom_positional_rmsd_angstrom": 25.36393079296406,
+            "rank": 1,
+            "vina_score_kcal_per_mol": -4.106
+          },
+          {
+            "heavy_atom_positional_rmsd_angstrom": 22.8936228486261,
+            "rank": 2,
+            "vina_score_kcal_per_mol": -4.074
+          },
+          {
+            "heavy_atom_positional_rmsd_angstrom": 22.483398492749792,
+            "rank": 3,
+            "vina_score_kcal_per_mol": -4.064
+          }
+        ],
+        "replayed_near_native_count": 0,
+        "replayed_poses": [
+          {
+            "heavy_atom_positional_rmsd_angstrom": 25.36393079296406,
+            "rank": 1,
+            "vina_score_kcal_per_mol": -4.106
+          },
+          {
+            "heavy_atom_positional_rmsd_angstrom": 22.8936228486261,
+            "rank": 2,
+            "vina_score_kcal_per_mol": -4.074
+          },
+          {
+            "heavy_atom_positional_rmsd_angstrom": 22.483398492749792,
+            "rank": 3,
+            "vina_score_kcal_per_mol": -4.064
+          }
+        ],
+        "rmsd_tolerance_angstrom": 0.25,
+        "score_tolerance_kcal_per_mol": 0.05,
+        "versions_match": true,
+        "within_tolerance": true
+      },
+      "reference": {
+        "backend_box_match": true,
+        "backend_inputs_match": true,
+        "has_poses": true,
+        "identity_match": true,
+        "max_pose_coordinate_rmsd_angstrom": 0.0,
+        "max_reference_rmsd_delta_angstrom": 0.0,
+        "max_score_delta_kcal_per_mol": 0.0,
+        "near_native_count_match": true,
+        "pose_count_match": true,
+        "problem_match": true,
+        "protocol_match": true,
+        "recorded_near_native_count": 1,
+        "recorded_poses": [
+          {
+            "heavy_atom_positional_rmsd_angstrom": 0.8968616151652147,
+            "rank": 1,
+            "vina_score_kcal_per_mol": -13.286
+          }
+        ],
+        "replayed_near_native_count": 1,
+        "replayed_poses": [
+          {
+            "heavy_atom_positional_rmsd_angstrom": 0.8968616151652147,
+            "rank": 1,
+            "vina_score_kcal_per_mol": -13.286
+          }
+        ],
+        "rmsd_tolerance_angstrom": 0.25,
+        "score_tolerance_kcal_per_mol": 0.05,
+        "versions_match": true,
+        "within_tolerance": true
+      }
+    },
+    "schema_version": "1.0",
+    "source_ligand_sha256": "051b8742c32adc05c07fb486a4e7c9327f84e131cee33ac4e6a568d07553eb38",
+    "source_revision": {
+      "code_scope": "imported_bindingmt_core_redocking_and_1iep_helpers",
+      "code_sha256": "76028a572c0bded3498e8559414608add6b0a6bcf076e052d1cbbb2b5dc9b2ad",
+      "git_head": null,
+      "shared_checkout": false,
+      "worktree_dirty": null
+    },
+    "within_tolerance": true
+  },
+  "resources": {
+    "producer": {
+      "exit_code": 0,
+      "seconds": 42.319,
+      "minimum_kib": 47223892,
+      "reserve_kib": 13631488,
+      "cpu": 13,
+      "nice": 10,
+      "interruption": null
+    },
+    "receiver": {
+      "exit_code": 0,
+      "seconds": 42.821,
+      "minimum_kib": 47351612,
+      "reserve_kib": 13631488,
+      "cpu": 13,
+      "nice": 10,
+      "interruption": null
+    },
+    "first_launcher_setup": {
+      "exit_code": 1,
+      "seconds": 0.752,
+      "minimum_kib": 48400432,
+      "reserve_kib": 13631488,
+      "cpu": 13,
+      "nice": 10,
+      "interruption": null
+    }
+  },
+  "first_launcher_setup_outcome": "The initial harness assumed that nm and ps were the first items in the unit inventory. It stopped before the native search. The passing harness checks the active physical units and format.",
+  "original_output_files": {
+    "reference.json.gz": {
+      "bytes": 73114,
+      "sha256": "300024209f106b82bf42df4eaa18902e7ae273dd96ce3f7068921e45e8c0a51f",
+      "decoded_sha256": "93713dab8cf5b83c3bbbbc0ca7dcda33bcb379ad5a05a5b9cbef7f4c544dd50e",
+      "decoded_bytes": 321763
+    },
+    "control.json.gz": {
+      "bytes": 74695,
+      "sha256": "914ab9a9cf002d11c93c8848be8c7b6c58d1a322e2e9ba88c764eb2102b31a30",
+      "decoded_sha256": "d7598c722c57d807e89bbfad553bcff066918ac861c7339c074545d278e41c0a",
+      "decoded_bytes": 342097
+    }
+  }
+}

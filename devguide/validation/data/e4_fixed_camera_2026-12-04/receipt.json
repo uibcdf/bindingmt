@@ -1,0 +1,124 @@
+{
+  "input_sha256": "586897f24800862e6a6cfc42b8f9713d25b493b13d0b2b937596be0c8eed257c",
+  "bindingmt_version": "0.4.0+30.ga127e0db",
+  "qt_version": "6.11.2",
+  "renderer_sha256": "562f95c45e2ed7556bd3b3272a9d3159c8d36b70dd03b6fe0ad1139085b64672",
+  "camera": {
+    "mode": "orthographic",
+    "target": [
+      -1.9156923076923071,
+      14.133076923076922,
+      16.40930769230769
+    ],
+    "position": [
+      -1.9156923076923071,
+      14.133076923076922,
+      70.40930769230769
+    ],
+    "up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "radius": 14.0,
+    "radiusMax": 80.0,
+    "fog": 65.0,
+    "clipFar": true,
+    "minNear": 0.1,
+    "minFar": 0.0
+  },
+  "frame": 0,
+  "original_pose_position": 4,
+  "before": {
+    "hbonds": 3,
+    "hydrophobic": 2
+  },
+  "after": {
+    "hbonds": 3,
+    "hydrophobic": 0
+  },
+  "saved_hydrophobic_observations": 2,
+  "images": {
+    "all-families.png": {
+      "size_px": [
+        720,
+        620
+      ],
+      "sha256": "29757fb00691298616c29e726369cd336b9628d08725a79a45b129087ab02894"
+    },
+    "hydrophobic-filtered.png": {
+      "size_px": [
+        720,
+        620
+      ],
+      "sha256": "37817c9c500e9acb220cf0b4baa9d561e16166709a361863174326630b402484"
+    }
+  },
+  "changed_pixels": 2027,
+  "difference_bounds_px": [
+    184,
+    167,
+    627,
+    546
+  ],
+  "pixels_with_channel_delta_at_least_10": 422,
+  "channel_delta_at_least_10_bounds_px": [
+    304,
+    252,
+    363,
+    292
+  ],
+  "render_host": "MolSysViewer public PNG exporter, local Qt WebEngine offscreen",
+  "bindingmt_source": "a127e0dbd6093691d5b00d4b976a26830c53624f",
+  "molsysviewer_source_checkout": "acf2edd211def5e3c9180a6c6849566694f3a894",
+  "resources": {
+    "exit_code": 0,
+    "seconds": 22.538,
+    "minimum_kib": 47402516,
+    "reserve_kib": 13631488,
+    "cpu": 13,
+    "nice": 10,
+    "interruption": null
+  },
+  "sabueso_refusal": {
+    "sabueso_source": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "loader_path": "sabueso/explorer/_molecular.py",
+    "loader_sha256": "a9ded2e47fad16cc83af3f5f78e5463334357e84f82d4c4da0dc24692f607c72",
+    "tested_boundary": "Sabueso Explorer molecular input capture before startup of its Qt-embedded MolSysViewer",
+    "refusal_type": "ArgumentError",
+    "diagnostic": "The experimental model accepts PDB, mmCIF or BinaryCIF, optionally gzip-compressed. Check the documented values of this argument.",
+    "input_bytes": 4402810,
+    "input_sha256": "586897f24800862e6a6cfc42b8f9713d25b493b13d0b2b937596be0c8eed257c",
+    "viewer_created": false
+  },
+  "sabueso_owner_issue": "https://git.uibcdf.org/MolI/sabueso/issues/154",
+  "pose_id": "pose_1",
+  "ordered_ligand_atom_indices": [
+    3220,
+    3221,
+    3222,
+    3223,
+    3224,
+    3225,
+    3226,
+    3227,
+    3228,
+    3229,
+    3230,
+    3231,
+    3232
+  ],
+  "repeated_recipe": {
+    "script_sha256": "55007192eac98f68b4ae0e9bc577d79160068a000f67aeea6516234aa8120f33",
+    "images_byte_identical": true,
+    "resources": {
+      "exit_code": 0,
+      "seconds": 14.775,
+      "minimum_kib": 47181276,
+      "reserve_kib": 13631488,
+      "cpu": 13,
+      "nice": 10,
+      "interruption": null
+    }
+  }
+}

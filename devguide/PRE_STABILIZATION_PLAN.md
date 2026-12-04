@@ -22,7 +22,9 @@ The [candidate qualification](releases/0.5.0_candidate.md) records the
 installed readback of 181L, 1IEP, E1 through E3 and the Reference MM/GBSA
 control alongside all 35 Core criteria. The identified source passed the
 complete Linux Python 3.14 suite with 4,274 passes and 26 expected skips.
-The record identifies the outstanding candidate-specific receiving evidence.
+The candidate-specific 1IEP replay and the fixed-camera 3PTB PNG pair
+passed. The Sabueso desktop opening needs its H5BDM input route.
+[Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154).
 
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
 defines an experimental 0.5.0 extension with its own evidence. Its first

@@ -38,8 +38,13 @@ The isolated wheel at `a127e0db` has installed Extended and 181L
 evidence, 12 H5BDM failure controls and the MM/GBSA Reference and detached
 reader receipts. The exact Linux Python 3.14 source suite passed with
 4,274 passes and 26 expected skips. The Ixtlilton turn is released and
-the private manifest is verified. Resume with the candidate-specific E5
-native replay and the remaining E4 PNG and Sabueso receiving.
+the private manifest is verified. The separate candidate installs have
+replayed the 1IEP pair with zero drift, and the archived 3PTB capture recipe
+reproduces both fixed-camera PNGs byte for byte. Resume the desktop
+opening review when Sabueso admits H5BDM.
+[1IEP replay](validation/data/e5_candidate_replay_2026-12-04/README.md) ·
+[Fixed-camera PNGs](validation/data/e4_fixed_camera_2026-12-04/README.md) ·
+[Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154).
 
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
 uses the native OpenMM 8.6.1 controls for its first MM/GBSA operation.
