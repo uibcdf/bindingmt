@@ -36,8 +36,10 @@ inspection and keep the held-out assessment separate. [E4 browser inputs](valida
 Resume candidate qualification from the [0.5.0 candidate record](releases/0.5.0_candidate.md).
 The isolated wheel at `a127e0db` has installed Extended and 181L
 evidence, 12 H5BDM failure controls and the MM/GBSA Reference and detached
-reader receipts. The next gate is the complete Linux Python 3.14 source
-suite at that exact revision in an admitted Ixtlilton turn.
+reader receipts. The exact Linux Python 3.14 source suite passed with
+4,274 passes and 26 expected skips. The Ixtlilton turn is released and
+the private manifest is verified. Resume with the candidate-specific E5
+native replay and the remaining E4 PNG and Sabueso receiving.
 
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
 uses the native OpenMM 8.6.1 controls for its first MM/GBSA operation.

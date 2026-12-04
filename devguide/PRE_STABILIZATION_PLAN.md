@@ -20,8 +20,9 @@ and the independent receiving controls. [Candidate walkthrough](releases/0.5.0_p
 
 The [candidate qualification](releases/0.5.0_candidate.md) records the
 installed readback of 181L, 1IEP, E1 through E3 and the Reference MM/GBSA
-control alongside all 35 Core criteria. Resume with the Linux suite on
-the identified source when Ixtlilton admits the turn.
+control alongside all 35 Core criteria. The identified source passed the
+complete Linux Python 3.14 suite with 4,274 passes and 26 expected skips.
+The record identifies the outstanding candidate-specific receiving evidence.
 
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
 defines an experimental 0.5.0 extension with its own evidence. Its first

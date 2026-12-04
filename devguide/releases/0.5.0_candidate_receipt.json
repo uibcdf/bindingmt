@@ -613,5 +613,80 @@
       "nice": 10,
       "interruption": null
     }
+  },
+  "linux_source_qualification": {
+    "candidate": "a127e0dbd6093691d5b00d4b976a26830c53624f",
+    "git_tree": "af7bd68c4423ed6ac2aa38cdc834e78a33bdd189",
+    "scope": "Linux x86_64 source suite from an offline editable candidate",
+    "installation": {
+      "python": "3.14.10",
+      "version": "0.4.0+30.ga127e0db",
+      "provider_sources": {
+        "molsysmt": "b8208fe8dafcef58795870b156d80de8072ebd1b",
+        "molsysviewer": "d9f5c1fece647744bb11d3acc07d6072e11fd82b",
+        "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+        "argdigest": "81f1c55e59a00f5afa3d5469b43cb23fc53833fe",
+        "depdigest": "5ef6b22c8dc1ddec99cf33f030d9ec70d693bc4b",
+        "smonitor": "39b93d4de8c7ba4aa0f64a20c9c87ac973aebbaf",
+        "pharmacophoremt": "8a165bb91b0ce0f298b503e8e278c9ced7caef44"
+      },
+      "verified_provider_files": 6910,
+      "metadata_sha256": "4747635e346a536f84c9b0fb9c37ff8f8c0c7051b7101f55fabbe5afb315f69d"
+    },
+    "result": "PASS",
+    "exit_code": 0,
+    "qualification_passed": true,
+    "scope_completed": true,
+    "counts": {
+      "collected": 4300,
+      "deselected": 0,
+      "errors": 0,
+      "executed": 4300,
+      "failed": 0,
+      "not_executed": 0,
+      "passed": 4274,
+      "reruns": 0,
+      "skipped": 26,
+      "subtests": {},
+      "warnings": 37,
+      "xfailed": 0,
+      "xpassed": 0
+    },
+    "skips": {
+      "The exact PharmacophoreMT #86 packet was not provided.": 11,
+      "The exact TopoMT #73 owner archive is not available.": 15
+    },
+    "skips_not_observed_in_0.4.0": {},
+    "h5bdm": {
+      "passed": 59
+    },
+    "elapsed_seconds": 1195.595889,
+    "minimum_available_kib": 37411684,
+    "resources": {
+      "memory.peak": "1363181568",
+      "memory.swap.peak": "0",
+      "pids.peak": "63",
+      "cpu.stat": "usage_usec 1191617658\nuser_usec 1149719034\nsystem_usec 41898624\nnice_usec 1150577000\ncore_sched.force_idle_usec 0\nnr_periods 11957\nnr_throttled 68\nthrottled_usec 117500\nnr_bursts 0\nburst_usec 0"
+    },
+    "interruption": null,
+    "custody": {
+      "path": "/fast_data_2/MolI/bindingmt/local_data/source-candidate-0.5.0-a127e0db-20261203T234528",
+      "manifest_sha256": "5d63567377f10a3357d92280745c8cbe73d9e021ed89b06043fd4d262637b054",
+      "sha256sums_sha256": "b593aba2fa6e6b3e8082b3a7c92751b69b2aac14d68d5263de426561fb0c82f4"
+    },
+    "operator_window": {
+      "start": "2026-12-03T23:45:28-06:00",
+      "stop": "2026-12-04T00:35:28-06:00",
+      "unit": "bindingmt-050-a127e0db-20261203t234528",
+      "cpu": 13,
+      "operator_window_seconds": 3000
+    },
+    "verified_terminal_digests": {
+      "pytest-events.jsonl": "a68684a1db4c5fb8eb0f0990bd01106008f74d33e92a10308ab34fcbc6393ada",
+      "junit.xml": "419510d86a260cbe95d2fe1340346e33e4985d6caee160f9ce00c2cd75a8e4ea",
+      "selection.json": "6d8d64239f77daa0362a2f61e48cddb83271a8a635e4e4d4b26e945ed991187b",
+      "receipt.json": "e7b260f620ee5829c4faa419332e30ed027f37fdbfe043f4d52a35f3674acc9b",
+      "postflight.json": "9f675f00227b3b301cab19d3f7d04a82936d849b130ac521a6407c2f687a57f7"
+    }
   }
 }
