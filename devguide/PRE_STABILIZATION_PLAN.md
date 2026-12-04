@@ -27,8 +27,10 @@ installed readback of 181L, 1IEP, E1 through E3 and the Reference MM/GBSA
 control alongside all 35 Core criteria. The identified source passed the
 complete Linux Python 3.14 suite with 4,274 passes and 26 expected skips.
 The candidate-specific 1IEP replay and the fixed-camera 3PTB PNG pair
-passed. The Sabueso desktop opening needs its H5BDM input route.
-[Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154).
+passed. Sabueso Qt received opening, reopening and native filtering for
+the original 3PTB archive. The embedded pose table awaits MolSysViewer.
+[Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154) ·
+[MolSysViewer #390](https://git.uibcdf.org/MolI/molsysviewer/issues/390).
 
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
 defines an experimental 0.5.0 extension with its own evidence. Its first

@@ -28,8 +28,10 @@ python devguide/validation/data/e4_fixed_camera_2026-12-04/capture.py \
 
 [Fixture recipe and digests](../e4_browser_2026-12-03/README.md).
 
-Sabueso's Explorer input capture refuses the same archive with a typed
-format diagnostic before it creates the embedded viewer. The desktop
-opening and reopening review is pending its H5BDM input route.
+The earlier Sabueso input capture refused the archive with a typed
+format diagnostic. On `448a43c7`, Sabueso opened and reopened the original
+archive and verified the same filter in its embedded viewer. The embedded
+pose table remains pending.
 [Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154) ·
+[MolSysViewer #390](https://git.uibcdf.org/MolI/molsysviewer/issues/390) ·
 [BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76).

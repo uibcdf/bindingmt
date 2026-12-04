@@ -75,13 +75,15 @@ The 0.4.0 baseline replays for rows 0 and 12 recovered the original result
 bytes and the same evaluation fields. The evaluator's BindingMT version
 stamp records the separate development run.
 
-Sabueso's current molecular preview admits PDB, mmCIF and BinaryCIF inputs.
-The corresponding H5BDM desktop review remains pending a supported Sabueso
-route. The selected Linux source tests and the development browser receipt
-cover their recorded compositions. Full candidate qualification and
-hosted CI retain their release gates.
+The Sabueso preview in this run admitted PDB, mmCIF and BinaryCIF.
+The selected Linux source tests and the development browser receipt
+cover their recorded compositions.
 
 The subsequent MolSysViewer export produced the two fixed-camera PNGs in
-Qt WebEngine and verified the typed Sabueso input refusal.
+Qt WebEngine and verified the typed input refusal in that Sabueso revision.
+Sabueso `448a43c7` later opened and reopened the exact original 3PTB
+archive and verified native filtering. The embedded pose table awaits
+the MolSysViewer correction.
 [Fixed-camera PNGs](../e4_fixed_camera_2026-12-04/README.md) ·
-[Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154).
+[Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154) ·
+[MolSysViewer #390](https://git.uibcdf.org/MolI/molsysviewer/issues/390).

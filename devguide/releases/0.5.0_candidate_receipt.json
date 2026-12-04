@@ -484,6 +484,45 @@
         "3ptb",
         "181l"
       ]
+    },
+    "sabueso_original_3ptb": {
+      "owner_receipt": "https://git.uibcdf.org/MolI/sabueso/issues/154",
+      "owner_receipt_marker": "sabueso-154-h5bdm-exact-original-repeat",
+      "sabueso_source": "448a43c7a73eed7661fe73930e43b92f7d90fa89",
+      "sabueso_branch": "work/bindingmt-h5bdm-154",
+      "platform": "Linux",
+      "qt_webengine": "6.11.2",
+      "input_file": "reordered.h5bdm",
+      "input_bytes": 4402810,
+      "input_sha256": "586897f24800862e6a6cfc42b8f9713d25b493b13d0b2b937596be0c8eed257c",
+      "provider_saved_scene_receipt_sha256": "be248e0082688619802bc7b89a3459e20d0f613e871b38c458056ec7fa8f179b",
+      "opened": true,
+      "reopened": true,
+      "pose_id": "pose_1",
+      "pose_position": 4,
+      "carrier_frame_index": 0,
+      "ordered_ligand_atom_indices": [
+        3220,
+        3221,
+        3222,
+        3223,
+        3224,
+        3225,
+        3226,
+        3227,
+        3228,
+        3229,
+        3230,
+        3231,
+        3232
+      ],
+      "native_filter": {
+        "displayed_hydrophobic_segments_before": 2,
+        "displayed_hydrophobic_segments_after": 0,
+        "displayed_hydrogen_bonds_after": 3,
+        "saved_hydrophobic_observations_after": 2
+      },
+      "remaining_embedded_pose_table": "https://git.uibcdf.org/MolI/molsysviewer/issues/390"
     }
   },
   "experimental_mmgbsa": {

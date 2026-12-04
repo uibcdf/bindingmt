@@ -513,8 +513,10 @@ and Extended evidence and records the checks in the separate installation of
 `a127e0db`. The complete Linux Python 3.14 source suite passed on that
 revision with 4,274 passes and 26 expected skips. The exact-candidate 1IEP
 replay has zero drift, and the fixed-camera PNG pair confirms filtered
-interaction visibility. The Sabueso desktop route for the same archive
-remains a provider task. [Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154).
+interaction visibility. Sabueso Qt confirmed opening, reopening and
+native filtering with the exact original 3PTB archive. The embedded pose
+table remains a MolSysViewer task. [Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154) ·
+[MolSysViewer #390](https://git.uibcdf.org/MolI/molsysviewer/issues/390).
 
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
 starts with an optional MM/GBSA operation using OpenMM OBC2/ACE.

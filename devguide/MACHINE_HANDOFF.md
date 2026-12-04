@@ -24,10 +24,10 @@ public API and archived updated 3PTB and 181L notebooks.
 
 The ordinary H5BDM route now reopens the saved association. Chromium
 received both 3PTB cases, the translated coverage control and the named
-181L entries in the same view. Sabueso's current molecular preview
-admits coordinate files and awaits a supported H5BDM route. Use the
-browser and source receipts in exact-candidate qualification.
+181L entries in the same view. Sabueso `448a43c7` reopened the original
+standalone 3PTB archive and verified the pose, atom map and native filter.
 [Direct-opening receipt](validation/data/e4_direct_open_2026-12-03/README.md) ·
+[Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154) ·
 [0.5.0 candidate walkthrough](releases/0.5.0_plan.md#run-the-candidate-walkthrough).
 For 181L, the first paired search saved and independently
 reopened both entries. The [completed 181L comparison](validation/data/site_ensemble_181l/docking_comparison_2026-12-03/README.md)
@@ -45,10 +45,10 @@ reader receipts. The exact Linux Python 3.14 source suite passed with
 the private manifest is verified. The separate candidate installs have
 replayed the 1IEP pair with zero drift, and the archived 3PTB capture recipe
 reproduces both fixed-camera PNGs byte for byte. Resume the desktop
-opening review when Sabueso admits H5BDM.
+walkthrough at the pose table after the MolSysViewer correction.
 [1IEP replay](validation/data/e5_candidate_replay_2026-12-04/README.md) ·
 [Fixed-camera PNGs](validation/data/e4_fixed_camera_2026-12-04/README.md) ·
-[Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154).
+[MolSysViewer #390](https://git.uibcdf.org/MolI/molsysviewer/issues/390).
 
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
 uses the native OpenMM 8.6.1 controls for its first MM/GBSA operation.
