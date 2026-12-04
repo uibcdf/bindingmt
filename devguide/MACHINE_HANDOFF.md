@@ -3,6 +3,8 @@
 Reusable Ixtlilton data are available through the [shared development data guide](shared_development_data.md).
 It gives fresh clones the archive and manifest paths for the 0.4.0 panel,
 3PTB, the 181L ensemble input and the saved validation runs.
+See the [local resource lifecycle](local_development_resources.md) for
+isolated environments, cleanup and the resources kept for the 0.5.0 candidate.
 
 ## 0.4.0 closeout and 0.5.0 planning
 

@@ -4,6 +4,8 @@ Begin with the [current handoff](MACHINE_HANDOFF.md#040-closeout-and-050-plannin
 for delivered work, local evidence and the next workflow to qualify.
 Find reusable benchmarks, original saved results and checksum instructions
 in [Shared development data on Ixtlilton](shared_development_data.md).
+Use the [local resource lifecycle](local_development_resources.md) for
+task environments, caches and closeout.
 
 The [GitHub recovery continuations](checkpoints/2026-11-23_github_recovery_followups.md)
 link the extended private archive and current owner issues. The

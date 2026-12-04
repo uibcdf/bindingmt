@@ -138,6 +138,15 @@ for the intended consumers through `moli-users`. Use checkout-local scratch
 for transient work. Keep the Git and installed-test fixture routes for their
 declared resources. See [the data locations and verification steps](devguide/shared_development_data.md).
 
+## Task environments and caches
+
+Use `MolI_dev@3.14` for routine source development. When a task needs
+isolation, put its environment, caches and intermediate outputs in
+task-owned scratch. Review them at closeout, including after failure.
+Remove disposable resources after their last use and record the owner
+and next review for anything retained. Follow the
+[local development resource lifecycle](devguide/local_development_resources.md).
+
 ## Maintainer-directed development checkpoints
 
 The maintainer authorized direct commits and pushes for this development work;

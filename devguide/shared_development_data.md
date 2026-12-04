@@ -70,8 +70,8 @@ Use setgid directories with mode `2770` and group `moli-users`. Use
 use mode `0660`. Check permissions on the published paths and verify a
 read from the account or mount that will use the data. Use the existing
 Git fixtures and installed-test resource manifest for their declared
-inputs. Keep temporary outputs, environments and tool caches in their
-working locations.
+inputs. Use the [local resource lifecycle](local_development_resources.md)
+for task environments, caches and disposable outputs.
 
 ## Migration on 2026-12-04
 

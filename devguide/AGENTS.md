@@ -18,6 +18,10 @@ checks and missing remote evidence, unresolved limits, and the next concrete
 action. Retain resource/custody information when needed. A fresh contributor
 must be able to resume from these files without recovering the conversation.
 
+For documentation builds and qualification examples, apply the
+[local development resource lifecycle](local_development_resources.md).
+Record retained packages and evidence in the owning checkpoint.
+
 For shared fixtures and retained results, record the path relative to
 `local_data/`, its SHA-256 or pinned manifest, and how to reopen the data.
 Use [the shared development data guide](shared_development_data.md) as the
