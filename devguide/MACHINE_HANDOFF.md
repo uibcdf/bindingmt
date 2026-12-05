@@ -56,7 +56,8 @@ reproduces both fixed-camera PNGs byte for byte. The
 [final desktop walkthrough](validation/e4_qt_final_walkthrough.md#received-in-qt-on-2026-12-05)
 passed with Viewer `843b802f` in Sabueso Qt. The two 3PTB files and all
 four named 181L entries restored their original tables and active pose.
-The recorded Rank and pose-ID wrapping is a layout follow-up.
+The [narrow table follow-up](validation/e4_qt_final_walkthrough.md#narrow-table-follow-up)
+keeps Rank and pose IDs on one line in the same 3PTB Qt window.
 [1IEP replay](validation/data/e5_candidate_replay_2026-12-04/README.md) ·
 [Fixed-camera PNGs](validation/data/e4_fixed_camera_2026-12-04/README.md) ·
 [MolSysViewer #390](https://git.uibcdf.org/MolI/molsysviewer/issues/390).

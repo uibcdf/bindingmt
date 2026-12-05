@@ -124,6 +124,27 @@ run `sha256sum --check SHA256SUMS`. The SHA-256 of `SHA256SUMS` is
 [Closed Viewer issue](https://git.uibcdf.org/MolI/molsysviewer/issues/390).
 
 At 1280 × 900, `3ptb-reordered/reopen.png` shows `Rank` and some pose
-IDs breaking across lines. Keep this as a Docking Explorer layout
-follow-up alongside the completed functional desktop pass.
+IDs breaking across lines.
 [Saved-result explorer review](https://git.uibcdf.org/MolI/bindingmt/issues/70).
+
+## Narrow table follow-up
+
+Docking Explorer keeps column headings and pose IDs on one line.
+Score summaries can still wrap within their cells, and the table
+region remains scrollable.
+
+On Ixtlilton, the reordered 3PTB archive was opened and reopened in
+offscreen Sabueso Qt at the same 1280 × 900 window size with the
+revisions above. At a panel width of 337 px and table width of 325 px,
+the baseline split `Rank` and all five IDs over two lines. The corrected
+layout showed them on one line within the same table width. Pressing
+Enter on the first unmapped pose opened its score, while `pose_1`
+remained active at position 4. All 27 frontend DOM tests and 65 focused
+Python tests passed.
+
+The screenshots, per-cell measurements and pinned profile are in
+`/fast_data_2/MolI/bindingmt/local_data/e4-table-layout-2026-12-05/`.
+Verify `SHA256SUMS` with SHA-256
+`030bc142157cd603fabf09386403d85a1e3ad047701da4ed7b93109c72a3aced`.
+The profile pins the corrected panel source by SHA-256. The original
+six-case Qt receipt above remains bound to `a127e0db`.

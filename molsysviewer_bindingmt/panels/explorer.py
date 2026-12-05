@@ -212,7 +212,9 @@ export function render({ model, el }) {
       unavailable.textContent = "Geometry unavailable";
       position.appendChild(unavailable);
     }
-    row.insertCell().textContent = pose.pose_id ?? "Unavailable";
+    const poseId = row.insertCell();
+    poseId.className = "bmt-pose-id";
+    poseId.textContent = pose.pose_id ?? "Unavailable";
     row.insertCell().textContent = pose.rank ?? "Unassigned";
 
     const scores = row.insertCell();
@@ -473,6 +475,7 @@ _CSS = """
   overflow-wrap: anywhere;
 }
 .bmt-explorer-panel :is(th, td) { padding: 4px 6px; text-align: left; vertical-align: top; }
+.bmt-explorer-panel :is(th, .bmt-pose-id) { white-space: nowrap; }
 .bmt-explorer-panel th { background: rgba(255, 255, 255, .06); }
 .bmt-explorer-panel td { border-top: 1px solid var(--bmt-border); }
 .bmt-explorer-panel .bmt-row:not(.bmt-row--unavailable) { cursor: pointer; }

@@ -31,6 +31,8 @@ passed. The [final desktop walkthrough](validation/e4_qt_final_walkthrough.md#re
 also passed with Viewer `843b802f` in offscreen Sabueso Qt. Both original
 3PTB files and all four named 181L entries restored their tables. Score
 inspection and native filtering passed on 3PTB.
+The [narrow table follow-up](validation/e4_qt_final_walkthrough.md#narrow-table-follow-up)
+reopened 3PTB with single-line table headings and IDs at 337 px.
 [Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154) ·
 [MolSysViewer #390](https://git.uibcdf.org/MolI/molsysviewer/issues/390).
 

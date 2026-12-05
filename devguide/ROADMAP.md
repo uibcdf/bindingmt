@@ -517,7 +517,9 @@ interaction visibility. The
 [final desktop walkthrough](validation/e4_qt_final_walkthrough.md#received-in-qt-on-2026-12-05)
 passed on offscreen Sabueso Qt with Viewer `843b802f`. Both original
 3PTB files and the four original 181L entries reopen with their saved
-tables and active poses. [Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154) ·
+tables and active poses. The [narrow table follow-up](validation/e4_qt_final_walkthrough.md#narrow-table-follow-up)
+shows the corrected one-line headings and pose IDs on 3PTB.
+[Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154) ·
 [MolSysViewer #390](https://git.uibcdf.org/MolI/molsysviewer/issues/390).
 
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)
