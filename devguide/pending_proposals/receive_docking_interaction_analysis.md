@@ -24,6 +24,20 @@ The receipt records a narrow table layout follow-up.
 [Qt evidence](../validation/e4_qt_final_walkthrough.md#received-in-qt-on-2026-12-05) ·
 [BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76).
 
+### Current evidence for the five acceptance criteria
+
+| Criterion | Received evidence for the bounded workflow |
+| --- | --- |
+| Provider-owned molecular context | The same-carrier native receipt binds the selection, state, hydrogen inventory, maps and frame. The 3PTB and 181L readbacks verify the original pose-to-frame association and ordered ligand map. [Native receiving](../validation/e4_saved_carrier_receiving_2026-11-07.md) · [Original fixtures](../validation/e4_qt_final_walkthrough.md#verify-and-open-the-original-files) |
+| Typed interaction analysis and coverage | The saved readbacks preserve method, unit, cutoff, source roles and producer. The 3PTB translated control and 181L entries distinguish evaluated-empty, evaluated-positive and unavailable coverage. [Chromium receiving](../validation/data/e4_direct_open_2026-12-03/README.md) · [Native coverage control](../validation/e4_native_unevaluated_2026-11-07.md) |
+| Original result association and persistence | The public H5BDM route reopens retained and reordered full result tables. The verified wheel refuses contradictory associations. The named study reader validates the four 181L entries independently. [Candidate evidence](../releases/0.5.0_candidate.md#extended-and-comparative-workflows) |
+| Representative controls, filtering and nonmutation | The original native/default and pm/fs controls retain their source evidence. Fixed-camera capture verifies filter visibility for 3PTB alongside the unchanged saved observation counts. [Native controls](../validation/e4_view_editable_2026-11-08.md#executed-complete-matrix) · [Canvas evidence](../validation/data/e4_fixed_camera_2026-12-04/README.md) |
+| Usable viewer through supported interfaces | Chromium and offscreen Sabueso Qt passed the recorded review of pose table, score inspection and filtering. The one-line table fix was verified in the same narrow 3PTB Qt window. [Qt receipt](../validation/e4_qt_final_walkthrough.md#received-in-qt-on-2026-12-05) · [Narrow table](../validation/e4_qt_final_walkthrough.md#narrow-table-follow-up) |
+
+This records the development acceptance of the exercised composition. The
+release record tracks installation and platform coverage.
+[Candidate qualification](../releases/0.5.0_candidate.md).
+
 ## Current resumption route — 2026-11-08
 
 [Complete current editable View receiving](../validation/e4_view_editable_2026-11-08.md)

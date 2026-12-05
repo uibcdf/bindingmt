@@ -100,6 +100,13 @@ covalent chemistry, metal/water handling and production-scale screening need
 independently admitted profiles. Code, metadata or a concept in this guide does
 not establish scientific support.
 
+The received experimental MM/GBSA profile evaluates matched AMBER complex,
+receptor and ligand models using OpenMM OBC2/ACE. The p-xylene controls verify
+parameter inheritance and role differences on specified frames. Each result
+records frame weights, omitted thermodynamic terms and uncertainty status.
+[Worked cases](../examples/README.md#samples-benchmarks-and-interoperability-checks) ·
+[Method and receiving plan](binding_free_energy_implementation_plan.md).
+
 ## Architectural directions and boundaries
 
 Design for fragments, macrocycles, peptides and multiple partners; receptor

@@ -5,13 +5,13 @@ with the maintainer. The [worked cases](../../examples/README.md) show which
 workflows can already run and where to find reusable inputs, outputs and
 scientific limits.
 
-## Work to close for the handoff
+## Completed handoff work
 
 | Work | Evidence and closeout |
 | --- | --- |
 | Consumer receipt for OpenPLBind v2 | Complete for the three selected entries. BindingMT verified exact structural addresses, source assertions and four refusal cases with the pinned Sabueso reader. [Offline replay](../pending_proposals/qualify_openplbind_references.md#bindingmt-offline-receiving) · [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100) |
-| Docking Explorer and E4 desktop receiving | Both 3PTB files and all four named 181L entries have a prior Qt receipt. Sabueso integrated its receiver and repeated five cases. BindingMT verified the narrow-table fix on 3PTB. Carry these receipts forward and rerun the saved-result route from the exact handoff wheel. [Qt walkthrough](../validation/e4_qt_final_walkthrough.md) · [BindingMT #70](https://git.uibcdf.org/MolI/bindingmt/issues/70) · [BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76) |
-| Integrated source qualification | Verify the selected commit with the Linux source suite, the installed wheel and the documented provider composition. The previously qualified commit was `a127e0db`. Record exact hashes, results and skips before publishing the handoff to Forgejo `main`. [Candidate record](../releases/0.5.0_candidate.md) · [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7) |
+| Docking Explorer and E4 desktop receiving | The handoff wheel opened and reopened both original 3PTB inputs and all four named 181L entries. The 3PTB keyboard inspector and filter passed, and four negative controls produced their expected refusal. [Qt walkthrough](../validation/e4_qt_final_walkthrough.md#handoff-wheel-replay) · [BindingMT #70](https://git.uibcdf.org/MolI/bindingmt/issues/70) · [BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76) |
+| Integrated source qualification | Source `800f4d21517d0e9ed87e4681c665f50ea308adc9` passed 4,274 tests, with 26 expected skips and zero failures, on Linux x86_64 and Python 3.14.10. All 59 H5BDM tests passed. The local wheel's 103 runtime paths were verified against the installation and source. [Candidate record](../releases/0.5.0_candidate.md) · [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7) |
 | Reader-facing documentation and data | [Worked cases](../../examples/README.md) distinguish runnable recipes, native benchmarks and software controls. [Shared data](../shared_development_data.md) gives paths and manifests for retained artifacts. |
 
 The 181L ensemble and accessibility handoffs, 1IEP native replay, historical
@@ -21,6 +21,34 @@ extensions to MM/GBSA, additional provider workflows, and public delivery
 have independent work records. Review those against the pilot's question
 before scheduling them. [0.5.0 plan](../releases/0.5.0_plan.md) ·
 [Public delivery](https://git.uibcdf.org/MolI/bindingmt/issues/66).
+
+## Exact evidence
+
+The pause uses Forgejo `main`. The closeout documentation follows the
+qualified source revision with the same runtime code, tests and package
+configuration. The qualification receipts identify the composition for
+each test. The 26 suite skips reflect the 11 PharmacophoreMT #86 owner
+fixtures and 15 TopoMT #73 owner fixtures.
+
+The wheel is `bindingmt-0.4.0+49.g800f4d21-py3-none-any.whl` with SHA-256
+`d970d9aa0c05e17dacc1e5fbb0649d74d64654c293b29cce9ad22d6b7b61597f`.
+The installed reader verified all 28 native runs, 70 original poses and
+four named entries of the 181L study, then recomputed its comparison.
+The source suite used the previously frozen provider profile. The Qt
+run used Sabueso `19d9ce72`, Viewer `843b802f` and MolSysMT `0853f211`
+with its native extension verified. The first Qt controller reached 128
+tasks while keeping three windows alive. A continuation closed each
+negative-control window before starting the next. It passed in 2 min 46 s,
+with 83 peak tasks and zero swap. Both units exited and their cgroups
+were removed.
+
+The archive is `pilot-handoff-800f4d21-20261205T152020/` under BindingMT's
+shared `local_data/`. Run `sha256sum --check SHA256SUMS` there. The
+`SHA256SUMS` digest is
+`422a03c27fb27da1592c4a22a550458ff47ef96f68ad722ab43448407587977f`.
+The manifest connects the source, wheel, JUnit/Receptor data, per-case
+receipts, captures and initial resource stop. [Shared data guide](../shared_development_data.md#data-locations) ·
+[Ixtlilton turn and continuation](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1).
 
 ## Resume from a real case
 

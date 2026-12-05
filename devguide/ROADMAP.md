@@ -1,5 +1,9 @@
 # Roadmap
 
+The [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md) records the
+verified development baseline. Work resumes from a real case and a
+question agreed with the maintainer.
+
 The [0.2.0 source milestone](releases/0.2.0_candidate.md) freezes the agreed
 BindingSite and BindingInterface closeout at `7f870bf` as a lightweight
 private Forgejo tag. The [installed successor check](releases/0.2.0_candidate.md#installed-site-and-interface-check-on-the-successor-wheel)

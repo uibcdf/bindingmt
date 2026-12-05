@@ -19,6 +19,7 @@ Paths below start at `local_data/`.
 | 0.4.0 redocking panel | `redocking-panel-0.4.0-20261201/manifest.json` |
 | 0.4.0 redocking review | `redocking-panel-0.4.0-20261201-review/` |
 | Retained validation artifacts and migration manifest | `validation-data-2026-12-04/manifest.json` |
+| Development handoff suite, wheel, Qt receipts and captures | `pilot-handoff-800f4d21-20261205T152020/SHA256SUMS` |
 | Docking Explorer narrow-table comparison in Sabueso Qt | `e4-table-layout-2026-12-05/SHA256SUMS` |
 | Frozen 181L four-receptor input ZIP used by the docking recipes | `site-ensemble-181l-0.1/bindingmt-181l-site-ensemble-0.1.zip` |
 | Original reordered 3PTB H5BDM used by Sabueso | `validation-data-2026-12-04/saved-results/3ptb-reordered.h5bdm` |

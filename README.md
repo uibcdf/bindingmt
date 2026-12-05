@@ -25,19 +25,14 @@ Use `import bindingmt as bmt`. The distribution, viewer addon and development
 interfaces use the same component identity. See the
 [identity/scope decision](devguide/archive/rename_bindingmt.md).
 
-Development uses the editable source checkout. A future public BindingMT package
-uses the `uibcdf` Conda route after its own qualification/publication; this rename
-publishes no package or release. Historical BindingMT 0.1.0 artifacts, guides and
-scientific producers retain their names, bytes and original evidence scope.
+Development uses the editable source checkout. Current examples use qualified
+development dependencies. Public delivery through `uibcdf` Conda has its
+[own qualification and publication record](https://git.uibcdf.org/MolI/bindingmt/issues/66).
 
 ## Start here
 
 Use the [worked cases](examples/README.md) to choose a runnable example,
 replay a benchmark or locate the tests for a supported workflow.
-
-Development resumed in `MolI_dev@3.14`. The experimental footprint-to-Site
-workflow has completed its local validation.
-[23 November checkpoint](devguide/checkpoints/2026-11-23_footprint_site.md)
 
 Internal development now uses [private Forgejo](https://git.uibcdf.org/MolI/bindingmt)
 and the maintainer-selected `MolI_dev@3.14` workspace. The

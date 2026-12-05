@@ -14,6 +14,9 @@ the received desktop run. The verified `viewer.js` SHA-256 is
 [Sabueso receiving](https://git.uibcdf.org/MolI/sabueso/issues/154) ·
 [MolSysViewer pose table](https://git.uibcdf.org/MolI/molsysviewer/issues/390).
 
+The [handoff wheel replay](#handoff-wheel-replay) verifies the later
+BindingMT `800f4d21` with the same integrated Sabueso host pin.
+
 ## Verify and open the original files
 
 Use the verified shared artifacts from any authorized checkout on
@@ -136,6 +139,22 @@ all four original 181L entries in Qt WebEngine 6.11.2 with BindingMT
 `a127e0db` and MolSysViewer `843b802f`. Sabueso #154 is closed.
 [Integrated Sabueso checkpoint](https://git.uibcdf.org/MolI/sabueso/src/commit/19d9ce72295af09ea3708015efdb88f83c485d51/devguide/CHECKPOINT.md) ·
 [Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154).
+
+## Handoff wheel replay
+
+BindingMT `800f4d21` opened and reopened both original 3PTB files and all
+four named 181L entries from the isolated wheel in the pinned Sabueso
+Qt WebEngine 6.11.2 host. The installed Python preflight independently
+verified each ordered map, table size and analysis coverage. Qt verified
+pose position and readback for all six cases, plus the keyboard score
+inspector, native filter and retained observation counts on 3PTB.
+Wrong versions, contradictory associations, a named file above the
+standalone limit and unknown entry names gave the expected refusals.
+
+The first controller reached the task limit on its third simultaneous Qt
+window. The retry used the same wheel, saved inputs and resource limits,
+with each negative-control window closed before the next opened.
+[Archived replay and resource record](../checkpoints/2026-12-05_pilot_handoff.md#exact-evidence).
 
 ## Narrow table follow-up
 
