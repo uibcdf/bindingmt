@@ -31,6 +31,9 @@ passed. The [final desktop walkthrough](validation/e4_qt_final_walkthrough.md#re
 also passed with Viewer `843b802f` in offscreen Sabueso Qt. Both original
 3PTB files and all four named 181L entries restored their tables. Score
 inspection and native filtering passed on 3PTB.
+The [integrated Sabueso revision](validation/e4_qt_final_walkthrough.md#integrated-sabueso-replay)
+`19d9ce72` is the current H5BDM pin after repeating reordered 3PTB and all
+four 181L entries.
 The [narrow table follow-up](validation/e4_qt_final_walkthrough.md#narrow-table-follow-up)
 reopened 3PTB with single-line table headings and IDs at 337 px.
 [Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154) ·

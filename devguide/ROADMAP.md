@@ -517,7 +517,9 @@ interaction visibility. The
 [final desktop walkthrough](validation/e4_qt_final_walkthrough.md#received-in-qt-on-2026-12-05)
 passed on offscreen Sabueso Qt with Viewer `843b802f`. Both original
 3PTB files and the four original 181L entries reopen with their saved
-tables and active poses. The [narrow table follow-up](validation/e4_qt_final_walkthrough.md#narrow-table-follow-up)
+tables and active poses. The [integrated Sabueso revision](validation/e4_qt_final_walkthrough.md#integrated-sabueso-replay)
+`19d9ce72` is the new H5BDM pin after the repeat on reordered 3PTB and
+all four 181L entries. The [narrow table follow-up](validation/e4_qt_final_walkthrough.md#narrow-table-follow-up)
 shows the corrected one-line headings and pose IDs on 3PTB.
 [Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154) ·
 [MolSysViewer #390](https://git.uibcdf.org/MolI/molsysviewer/issues/390).

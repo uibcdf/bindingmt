@@ -1,16 +1,16 @@
 # Final E4 walkthrough in Sabueso Qt
 
-Pin BindingMT candidate `a127e0dbd6093691d5b00d4b976a26830c53624f` and
-Sabueso `2bb4bcb5124b333b2c83db92a1d766192441832b` for the #390
-walkthrough. Sabueso verified the maps when opening and reopening the
-original 3PTB result and all four 181L entries on Linux Qt WebEngine
-6.11.2. Its focused admission and lifecycle selection passed 22 checks.
+Use Sabueso main `19d9ce72295af09ea3708015efdb88f83c485d51` for
+future H5BDM walkthroughs. The integrated commit includes the receiver
+from `2bb4bcb5124b333b2c83db92a1d766192441832b`. Use BindingMT
+candidate `a127e0dbd6093691d5b00d4b976a26830c53624f` to reproduce
+the [integrated Sabueso replay](#integrated-sabueso-replay).
 Use MolSysViewer `843b802f6523fd9422c1b83ac85888b2b0fc181b` and
 MolSysMT `0853f211408c12ed1bbd59092fb4cd2f82e853af` to reproduce
 the received desktop run. The verified `viewer.js` SHA-256 is
 `61f681469f95eb51d5ad00ec47b51984a6b0ff00664f61a3fd4dec02e386aa2d`.
 [Candidate qualification](../releases/0.5.0_candidate.md) ·
-[Pinned Sabueso source](https://git.uibcdf.org/MolI/sabueso/src/commit/2bb4bcb5124b333b2c83db92a1d766192441832b) ·
+[Pinned Sabueso source](https://git.uibcdf.org/MolI/sabueso/src/commit/19d9ce72295af09ea3708015efdb88f83c485d51) ·
 [Sabueso receiving](https://git.uibcdf.org/MolI/sabueso/issues/154) ·
 [MolSysViewer pose table](https://git.uibcdf.org/MolI/molsysviewer/issues/390).
 
@@ -106,8 +106,9 @@ archive digests, reopened both 3PTB files and checked all four 181L
 entries through the public H5BDM reader. The ordered maps, frame
 positions and saved analysis counts matched the table above.
 
-Sabueso's software-rendered, offscreen Linux run with Python 3.14.10
-and Qt WebEngine 6.11.2 then passed all six opening and reopening cases.
+Sabueso's software-rendered, offscreen Linux run at `2bb4bcb5` with Python
+3.14.10 and Qt WebEngine 6.11.2 passed all six opening and reopening cases.
+Its focused admission and lifecycle selection passed 22 checks.
 Both 3PTB tables restored their five rows, the saved `pose_1` and frame 0.
 Enter opened the score of an unmapped pose with visible focus and kept
 the active pose selected. The filter hid two hydrophobic segments,
@@ -127,6 +128,15 @@ At 1280 × 900, `3ptb-reordered/reopen.png` shows `Rank` and some pose
 IDs breaking across lines.
 [Saved-result explorer review](https://git.uibcdf.org/MolI/bindingmt/issues/70).
 
+## Integrated Sabueso replay
+
+Sabueso reported 36 passing offline checks on the integrated revision and
+repeated opening and reopening the original reordered 3PTB archive and
+all four original 181L entries in Qt WebEngine 6.11.2 with BindingMT
+`a127e0db` and MolSysViewer `843b802f`. Sabueso #154 is closed.
+[Integrated Sabueso checkpoint](https://git.uibcdf.org/MolI/sabueso/src/commit/19d9ce72295af09ea3708015efdb88f83c485d51/devguide/CHECKPOINT.md) ·
+[Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154).
+
 ## Narrow table follow-up
 
 Docking Explorer keeps column headings and pose IDs on one line.
@@ -134,8 +144,9 @@ Score summaries can still wrap within their cells, and the table
 region remains scrollable.
 
 On Ixtlilton, the reordered 3PTB archive was opened and reopened in
-offscreen Sabueso Qt at the same 1280 × 900 window size with the
-revisions above. At a panel width of 337 px and table width of 325 px,
+offscreen Sabueso Qt at the same 1280 × 900 window size with Sabueso
+`2bb4bcb5` and the MolSysViewer and MolSysMT revisions above.
+At a panel width of 337 px and table width of 325 px,
 the baseline split `Rank` and all five IDs over two lines. The corrected
 layout showed them on one line within the same table width. Pressing
 Enter on the first unmapped pose opened its score, while `pose_1`
