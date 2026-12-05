@@ -27,10 +27,10 @@ installed readback of 181L, 1IEP, E1 through E3 and the Reference MM/GBSA
 control alongside all 35 Core criteria. The identified source passed the
 complete Linux Python 3.14 suite with 4,274 passes and 26 expected skips.
 The candidate-specific 1IEP replay and the fixed-camera 3PTB PNG pair
-passed. Sabueso Qt received opening and reopening for the original 3PTB
-and the four named 181L entries. The
-[final desktop walkthrough](validation/e4_qt_final_walkthrough.md)
-awaits MolSysViewer's embedded pose-table correction.
+passed. The [final desktop walkthrough](validation/e4_qt_final_walkthrough.md#received-in-qt-on-2026-12-05)
+also passed with Viewer `843b802f` in offscreen Sabueso Qt. Both original
+3PTB files and all four named 181L entries restored their tables. Score
+inspection and native filtering passed on 3PTB.
 [Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154) ·
 [MolSysViewer #390](https://git.uibcdf.org/MolI/molsysviewer/issues/390).
 

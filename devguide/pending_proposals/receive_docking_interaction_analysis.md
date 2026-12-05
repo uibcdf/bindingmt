@@ -14,6 +14,16 @@ supersedes: []
 
 # Structured interaction analysis for docking poses
 
+## Candidate desktop receiving — 2026-12-05
+
+The pinned 0.5.0 candidate passed the Sabueso Qt walkthrough on both
+original 3PTB files and all four 181L entries with MolSysViewer
+`843b802f`. The pass covers the restored pose tables, keyboard score
+inspection and native filter in the recorded offscreen Linux Qt profile.
+The receipt records a narrow table layout follow-up.
+[Qt evidence](../validation/e4_qt_final_walkthrough.md#received-in-qt-on-2026-12-05) ·
+[BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76).
+
 ## Current resumption route — 2026-11-08
 
 [Complete current editable View receiving](../validation/e4_view_editable_2026-11-08.md)

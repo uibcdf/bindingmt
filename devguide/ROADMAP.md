@@ -513,11 +513,11 @@ and Extended evidence and records the checks in the separate installation of
 `a127e0db`. The complete Linux Python 3.14 source suite passed on that
 revision with 4,274 passes and 26 expected skips. The exact-candidate 1IEP
 replay has zero drift, and the fixed-camera PNG pair confirms filtered
-interaction visibility. Sabueso Qt confirmed opening, reopening and
-native filtering with the exact original 3PTB archive, and reopened all
-four entries in the original 181L study. The
-[final desktop walkthrough](validation/e4_qt_final_walkthrough.md)
-awaits the embedded pose-table correction. [Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154) ·
+interaction visibility. The
+[final desktop walkthrough](validation/e4_qt_final_walkthrough.md#received-in-qt-on-2026-12-05)
+passed on offscreen Sabueso Qt with Viewer `843b802f`. Both original
+3PTB files and the four original 181L entries reopen with their saved
+tables and active poses. [Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154) ·
 [MolSysViewer #390](https://git.uibcdf.org/MolI/molsysviewer/issues/390).
 
 The [Binding Free Energies plan](binding_free_energy_implementation_plan.md)

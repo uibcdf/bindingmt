@@ -53,9 +53,10 @@ reader receipts. The exact Linux Python 3.14 source suite passed with
 the private manifest is verified. The separate candidate installs have
 replayed the 1IEP pair with zero drift, and the archived 3PTB capture recipe
 reproduces both fixed-camera PNGs byte for byte. The
-[final desktop walkthrough](validation/e4_qt_final_walkthrough.md)
-has verified inputs and resumes at the pose table after the
-MolSysViewer correction.
+[final desktop walkthrough](validation/e4_qt_final_walkthrough.md#received-in-qt-on-2026-12-05)
+passed with Viewer `843b802f` in Sabueso Qt. The two 3PTB files and all
+four named 181L entries restored their original tables and active pose.
+The recorded Rank and pose-ID wrapping is a layout follow-up.
 [1IEP replay](validation/data/e5_candidate_replay_2026-12-04/README.md) ·
 [Fixed-camera PNGs](validation/data/e4_fixed_camera_2026-12-04/README.md) ·
 [MolSysViewer #390](https://git.uibcdf.org/MolI/molsysviewer/issues/390).

@@ -5,8 +5,10 @@ Sabueso `2bb4bcb5124b333b2c83db92a1d766192441832b` for the #390
 walkthrough. Sabueso verified the maps when opening and reopening the
 original 3PTB result and all four 181L entries on Linux Qt WebEngine
 6.11.2. Its focused admission and lifecycle selection passed 22 checks.
-Record the MolSysViewer source revision and `viewer.js` SHA-256 for the
-embedded pose-table correction.
+Use MolSysViewer `843b802f6523fd9422c1b83ac85888b2b0fc181b` and
+MolSysMT `0853f211408c12ed1bbd59092fb4cd2f82e853af` to reproduce
+the received desktop run. The verified `viewer.js` SHA-256 is
+`61f681469f95eb51d5ad00ec47b51984a6b0ff00664f61a3fd4dec02e386aa2d`.
 [Candidate qualification](../releases/0.5.0_candidate.md) ·
 [Pinned Sabueso source](https://git.uibcdf.org/MolI/sabueso/src/commit/2bb4bcb5124b333b2c83db92a1d766192441832b) ·
 [Sabueso receiving](https://git.uibcdf.org/MolI/sabueso/issues/154) ·
@@ -97,9 +99,31 @@ E4 and the provider's embedding check.
 [BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76) ·
 [MolSysViewer #390](https://git.uibcdf.org/MolI/molsysviewer/issues/390).
 
-On 2026-12-05 the installed BindingMT candidate verified all three
+## Received in Qt on 2026-12-05
+
+The installed BindingMT candidate verified all three
 archive digests, reopened both 3PTB files and checked all four 181L
 entries through the public H5BDM reader. The ordered maps, frame
-positions and saved analysis counts matched the table above. This is
-the input preflight. The desktop table and keyboard checks await
-the corrected MolSysViewer build.
+positions and saved analysis counts matched the table above.
+
+Sabueso's software-rendered, offscreen Linux run with Python 3.14.10
+and Qt WebEngine 6.11.2 then passed all six opening and reopening cases.
+Both 3PTB tables restored their five rows, the saved `pose_1` and frame 0.
+Enter opened the score of an unmapped pose with visible focus and kept
+the active pose selected. The filter hid two hydrophobic segments,
+kept three hydrogen bonds visible and retained both hydrophobic
+observations in the inventory. The four 181L captures restored
+their named result, rows, mapped pose and saved coverage.
+
+BindingMT verified the receipt bundle's 17 members, the three original
+archive digests and the recorded states. From
+`/fast_data_2/MolI/sabueso/local_data/bindingmt/h5bdm-viewer-390-2026-12-05/`,
+run `sha256sum --check SHA256SUMS`. The SHA-256 of `SHA256SUMS` is
+`98f086e4b3729f18196f20e7fda9e37fdb2ddda2d72182929d6e3af2791a39e2`.
+[Sabueso checkpoint](https://git.uibcdf.org/MolI/sabueso/src/commit/fc4a18bb7d6c3ab720fd619a7e95085362d1bf4d/devguide/CHECKPOINT.md) ·
+[Closed Viewer issue](https://git.uibcdf.org/MolI/molsysviewer/issues/390).
+
+At 1280 × 900, `3ptb-reordered/reopen.png` shows `Rank` and some pose
+IDs breaking across lines. Keep this as a Docking Explorer layout
+follow-up alongside the completed functional desktop pass.
+[Saved-result explorer review](https://git.uibcdf.org/MolI/bindingmt/issues/70).
