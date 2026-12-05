@@ -32,6 +32,8 @@ The ordinary H5BDM route now reopens the saved association. Chromium
 received both 3PTB cases, the translated coverage control and the named
 181L entries in the same view. Sabueso `448a43c7` reopened the original
 standalone 3PTB archive and verified the pose, atom map and native filter.
+Sabueso `2bb4bcb5` reopened all four named entries in the exact original
+181L study on Qt 6.11.2.
 [Direct-opening receipt](validation/data/e4_direct_open_2026-12-03/README.md) ·
 [Sabueso #154](https://git.uibcdf.org/MolI/sabueso/issues/154) ·
 [0.5.0 candidate walkthrough](releases/0.5.0_plan.md#run-the-candidate-walkthrough).
@@ -50,8 +52,10 @@ reader receipts. The exact Linux Python 3.14 source suite passed with
 4,274 passes and 26 expected skips. The Ixtlilton turn is released and
 the private manifest is verified. The separate candidate installs have
 replayed the 1IEP pair with zero drift, and the archived 3PTB capture recipe
-reproduces both fixed-camera PNGs byte for byte. Resume the desktop
-walkthrough at the pose table after the MolSysViewer correction.
+reproduces both fixed-camera PNGs byte for byte. The
+[final desktop walkthrough](validation/e4_qt_final_walkthrough.md)
+has verified inputs and resumes at the pose table after the
+MolSysViewer correction.
 [1IEP replay](validation/data/e5_candidate_replay_2026-12-04/README.md) ·
 [Fixed-camera PNGs](validation/data/e4_fixed_camera_2026-12-04/README.md) ·
 [MolSysViewer #390](https://git.uibcdf.org/MolI/molsysviewer/issues/390).
@@ -234,6 +238,10 @@ records the provider transition for site projection, interface context and
 map-aware export under [BindingMT #41](https://git.uibcdf.org/MolI/bindingmt/issues/41).
 The [installed development wheel](checkpoints/2026-11-25_molsysmt_atom_map_api.md#installed-development-wheel)
 passed the focused selection through both provider entries.
+Forgejo [PR #98](https://git.uibcdf.org/MolI/bindingmt/pulls/98) and
+[PR #99](https://git.uibcdf.org/MolI/bindingmt/pulls/99) closed after
+reconciling their already integrated changes on `main`. Seven focused
+structure and atom-map cases passed on the integration branch.
 
 The [current owner and consumer dispositions](checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
 are the starting point for the next case. They record the historical central

@@ -87,6 +87,18 @@ and structured test output are in
 BindingMT published the integration and K/N scope update for MolSysMT in
 [BindingMT #41](https://git.uibcdf.org/MolI/bindingmt/issues/41#issuecomment-11651).
 
+On 2026-12-05, verified both reviewed patches against the direct
+integrations on Forgejo `main`. PR #98's three code and fixture files
+match `9442a721`, and `main` still passes `in_place=True` at all three
+call sites. PR #99's runtime, helper, test and resource files match
+`d333e97f`, with one Ruff-formatted test retaining the same Python AST.
+Seven focused structure and atom-map cases passed on the integration
+branch using the existing Vina 1.2.7 overlay for test collection. Both
+PRs closed as superseded by direct integration. BindingMT #41 retains
+the provider-floor follow-up.
+[PR #98](https://git.uibcdf.org/MolI/bindingmt/pulls/98) ·
+[PR #99](https://git.uibcdf.org/MolI/bindingmt/pulls/99).
+
 ## Installed development wheel
 
 The private development wheel
