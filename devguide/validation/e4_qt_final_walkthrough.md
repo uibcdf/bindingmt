@@ -1,12 +1,14 @@
 # Final E4 walkthrough in Sabueso Qt
 
-Use BindingMT candidate `a127e0dbd6093691d5b00d4b976a26830c53624f`.
-Sabueso `2bb4bcb5` is the verified Linux Qt WebEngine 6.11.2 baseline for
-opening and reopening the original 3PTB result and all four entries of
-181L. Use that revision or its verified integration successor for the
-final walkthrough. Record the MolSysViewer source revision and
-`viewer.js` SHA-256 for the embedded pose-table correction.
+Pin BindingMT candidate `a127e0dbd6093691d5b00d4b976a26830c53624f` and
+Sabueso `2bb4bcb5124b333b2c83db92a1d766192441832b` for the #390
+walkthrough. Sabueso verified the maps when opening and reopening the
+original 3PTB result and all four 181L entries on Linux Qt WebEngine
+6.11.2. Its focused admission and lifecycle selection passed 22 checks.
+Record the MolSysViewer source revision and `viewer.js` SHA-256 for the
+embedded pose-table correction.
 [Candidate qualification](../releases/0.5.0_candidate.md) ·
+[Pinned Sabueso source](https://git.uibcdf.org/MolI/sabueso/src/commit/2bb4bcb5124b333b2c83db92a1d766192441832b) ·
 [Sabueso receiving](https://git.uibcdf.org/MolI/sabueso/issues/154) ·
 [MolSysViewer pose table](https://git.uibcdf.org/MolI/molsysviewer/issues/390).
 
@@ -62,9 +64,10 @@ done
    Capture a fixed-camera before/after pair. Both hydrophobic segments
    disappear, three hydrogen bonds stay visible, and the archive retains
    both hydrophobic observations.
-4. Use **Close model** and **Reopen initial model**. Check the table,
+4. Use **Close model** and **Reopen initial model**. Reopen keeps the
+   captured file and the entry supplied at startup. Check the table,
    restored initial pose, frame, ordered atom map and original coverage.
-   Repeat the table and reopen checks for the named 181L entries.
+   Repeat the table and reopen checks for each named 181L entry.
 
 | 181L entry | Original native job | Table rows and mapped poses | Saved analyses |
 | --- | --- | --- | --- |
@@ -76,9 +79,10 @@ done
 The first mapped frame is 0 in each case. The ordered map is 1615 through
 1620 for benzene and 1615 through 1622 for para-xylene. The two benzene
 entries have the same numeric map and coverage. Verify their requested
-entry names and their distinct native jobs. The CLI starts a separate
-Explorer session for each entry. Same-view replacement and clearing
-previous analysis overlays have their own recorded Chromium control.
+entry names and their distinct native jobs. Start a separate Explorer
+session with `--experimental-model-entry` for each entry. Same-view
+replacement and clearing previous analysis overlays have their own
+recorded Chromium control.
 [Named archive readback](data/site_ensemble_181l/docking_comparison_2026-12-03/readback.json) ·
 [Same-view control](data/e4_direct_open_2026-12-03/README.md).
 
