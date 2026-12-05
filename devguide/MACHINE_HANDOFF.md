@@ -236,6 +236,9 @@ assembly 2 H5MSM views. Both mapped dry PDBQT inputs and the Vina 1.2.7
 overlay are retained. Resume from the frozen redocking plan after reviewing
 the recorded RSS interruption and available execution resources. Keep the
 recorded proximal waters with the observed reference.
+The [Sabueso assay receipt](pending_proposals/qualify_openplbind_references.md#assay-provenance-receipt)
+adds DOI and assay provenance and agrees with all three structural
+instance keys. Use it as the expected result for the proposed offline reader.
 The independent original panel has its own resumption checkpoint.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)

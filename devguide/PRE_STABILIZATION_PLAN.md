@@ -163,8 +163,10 @@ The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,
 and its full assembly, protein and water-shell projections. Verified dry
 PDBQT exports and the frozen Vina plan await a suitable resource envelope
-after the recorded task RSS interruption. Revisit API scope
-after exercising the remaining provenance and preparation inputs.
+after the recorded task RSS interruption. The
+[assay receipt](pending_proposals/qualify_openplbind_references.md#assay-provenance-receipt)
+links the three original assays with their structural instances. Verify the
+proposed Sabueso reader against those records before reviewing BindingMT API scope.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and

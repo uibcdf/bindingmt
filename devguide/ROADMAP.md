@@ -610,6 +610,9 @@ aromatic normalization and explicit arginine correspondence. The first
 Vina request with the qualified binary was interrupted at the task RSS cap.
 Resume the frozen local search when its resource envelope is available.
 Keep the 7QC5 partial occupancy and 7LA9 bivalent dimer contexts in the ledger.
+The [Sabueso source assessment](pending_proposals/qualify_openplbind_references.md#assay-provenance-receipt)
+verifies the three DOI and instance matches. The next metadata check is
+offline lookup of the three cases through the proposed Sabueso reader.
 
 [Multiple-mode ligand ranking](pending_proposals/evaluate_multiple_docking_modes.md)
 is a research proposal against best-pose ranking. Adoption depends on a

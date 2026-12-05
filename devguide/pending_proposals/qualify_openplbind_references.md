@@ -302,8 +302,9 @@ hydrated preparation and any affinity claim retain independent evidence.
 ## Access options and limits
 
 The three small TSVs were independently downloadable. Assay fields and
-evidence locators are present in the manifest, with no standalone DOI
-column. Exact publication and assay identity require a separate audit.
+evidence locators are present in the manifest. The
+[assay provenance receipt](#assay-provenance-receipt) adds the versioned
+catalogue and verifies the publication DOI for the three selected rows.
 Coordinate fields are paths within the published ZIP. A one-byte range
 request on 2026-11-26 returned HTTP 200 and `Content-Length: 2040543514`.
 The 1 KiB client limit stopped the transfer. This observation establishes
@@ -323,6 +324,38 @@ assesses the Extended peptide candidates. BindingMT owns reference selection,
 pose and interface validation, and any workflow entry point built on those
 provider operations.
 
+## Assay provenance receipt
+
+On 2026-12-05, Sabueso joined all 4,039 PDB IDs across the `2021+ v2`
+training manifest, structure index and `catalog.json`. The captured
+catalogue was 1,524,399 bytes with SHA-256
+`0d7c13535cb4eed049c3f7a49c70755f772b74476a3c0b7afbbff4bf8292e11c`.
+All three selected DOIs agree with the RCSB primary citations. BindingMT
+compared the four-field instance keys and the structure-index digest in
+the Sabueso and BindingMT receipts and confirmed exact agreement.
+[Sabueso source assessment](https://git.uibcdf.org/MolI/sabueso/src/commit/d7fde6c9e30e53a5d0f7372b7e66cf5fb60eb68a/devguide/pending_proposals/openplbind_source_assessment.md) ·
+[BindingMT structural receipt](../validation/data/openplbind_case_receiving_2026-11-26.json).
+
+| PDB | Component / author chain / label asym ID / author residue | Evidence for the selected measurement |
+| --- | --- | --- |
+| 7U2Z | `L7C / B / E / 401` | G12 MST `Kd` in Figure 4. Exact ChEMBL queries returned no G12 match, and both BindingDB PDB hits concerned `CL`. The article's G12 `IC50` in Figure 5b is a separate endpoint. [Primary paper](https://doi.org/10.3390/ijms23073856) |
+| 7QC5 | `AQI / A / C / 201` | M-23 ITC `Kd` for wild-type transthyretin, with the assay model in Figure 5A. OpenPLBind, ChEMBL and the BindingDB derivative point to the same measurement. [Primary paper](https://doi.org/10.1021/acs.jmedchem.2c01195) · [ChEMBL 24670679](https://www.ebi.ac.uk/chembl/api/data/activity/24670679.json) |
+| 7LA9 | `XR7 / C / R / 201` | NC-III-49-1 BromoScan `Kd` for the first BRD4 bromodomain. Match this measurement once across sources and keep the other bromodomain constructs attached to their own rows. [Primary paper](https://doi.org/10.1021/acs.jmedchem.2c00453) · [ChEMBL 24769776](https://www.ebi.ac.uk/chembl/api/data/activity/24769776.json) |
+
+The receipt is under Sabueso's shared `local_data/` at
+`sources/openplbind-v2-assessment-2026-12-05/`. Run
+`sha256sum --check SHA256SUMS` there. BindingMT verified both listed
+members. The manifest digest is
+`fe81f8d4de1c67e0ef6ae8e56fefdee06134defa425aac5c0f5abc242fff575a`.
+
+Sabueso owns the proposed offline reader for the three pinned metadata
+files. The receipt supplies expected output for the BindingMT pilot. The
+reader should preserve the selected annotation index, evidence location,
+construct, assay, literal value, units, qualifier and reported uncertainty,
+and the selected structural instance. Retain the distinct source records
+linked to one reported measurement when assay identity agrees.
+[Sabueso #151](https://git.uibcdf.org/MolI/sabueso/issues/151).
+
 ## Acceptance and next action
 
 - For 7U2Z, preserve the prepared inputs and observed contact Site and
@@ -336,9 +369,10 @@ provider operations.
   [MolSysMT #667](https://git.uibcdf.org/MolI/molsysmt/issues/667), so the
   original observation retains its independent source. All three cases await
   preparation and search admission.
-- Use the saved catalog first. If the pilot needs a reusable API, start with
-  explicit versioned metadata acquisition, offline entry lookup by PDB ID and
-  selected original structures through MolSysMT. Return source identities,
-  selection provenance and hashes. Qualify a separate route for derived files
-  when required and ask the caller explicitly before a full archive download.
+- When the Sabueso reader is available, exercise offline lookup of these
+  three entries and compare its provenance with the receipt. Check its
+  handling of missing rows, ambiguous instance keys and changed metadata.
+  Keep original structures on the MolSysMT route. Review the need for a
+  BindingMT entry point after the offline pilot. Selective acquisition of
+  derived coordinates and redistribution terms remain open.
 - Keep this proposal independent of the paused original [BindingMT #8 panel](https://git.uibcdf.org/MolI/bindingmt/issues/8).
