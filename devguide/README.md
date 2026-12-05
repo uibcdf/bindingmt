@@ -2,8 +2,10 @@
 
 ## Start here
 
-The [current handoff](MACHINE_HANDOFF.md#040-closeout-and-050-planning)
-records the 0.4.0 closeout and the next interaction-view workflow to qualify.
+The [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md) records the
+current closeout and the move to working from a real case.
+The [machine handoff](MACHINE_HANDOFF.md) records the earlier evidence and
+the shared development environment.
 Use the [0.5.0 plan](releases/0.5.0_plan.md) for the functional milestones
 and the [document map](DOCUMENT_MAP.md#start-and-resume-development) for
 the owning contracts and evidence. Development uses `MolI_dev@3.14`
@@ -11,6 +13,8 @@ and private Forgejo.
 
 Use the [shared data guide](shared_development_data.md) to find and verify
 the retained benchmarks and saved results on Ixtlilton.
+The [worked cases](../examples/README.md) index the runnable routes, measured
+samples and benchmarks and their automated checks.
 
 ## Source milestone — 2026-11-24
 

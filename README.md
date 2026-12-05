@@ -15,10 +15,11 @@ refinement, binding free-energy calculation and prediction, and interface studie
 [Vision](devguide/VISION.md) and [scientific scope](devguide/SCIENTIFIC_SCOPE.md)
 define these operations, ownership boundaries and implementation states.
 
-The received starting profile remains rigid-protein/small-molecule docking with
-Vina. Complex prediction, general refinement, free-energy methods and broader
-interface characterization are future capabilities; renaming does not qualify
-providers or turn scores/confidence into binding free energies.
+The received docking profile is rigid-protein/small-molecule docking with
+Vina. BindingMT also has mapped BindingSite and BindingInterface workflows,
+portable H5BDM studies, Docking Explorer and an experimental OpenMM MM/GBSA
+endpoint. Complex prediction, general refinement and broader scientific
+profiles remain in the [scope plan](devguide/SCIENTIFIC_SCOPE.md).
 
 Use `import bindingmt as bmt`. The distribution, viewer addon and development
 interfaces use the same component identity. See the
@@ -30,6 +31,9 @@ publishes no package or release. Historical BindingMT 0.1.0 artifacts, guides an
 scientific producers retain their names, bytes and original evidence scope.
 
 ## Start here
+
+Use the [worked cases](examples/README.md) to choose a runnable example,
+replay a benchmark or locate the tests for a supported workflow.
 
 Development resumed in `MolI_dev@3.14`. The experimental footprint-to-Site
 workflow has completed its local validation.

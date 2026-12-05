@@ -348,13 +348,40 @@ The receipt is under Sabueso's shared `local_data/` at
 members. The manifest digest is
 `fe81f8d4de1c67e0ef6ae8e56fefdee06134defa425aac5c0f5abc242fff575a`.
 
-Sabueso owns the proposed offline reader for the three pinned metadata
-files. The receipt supplies expected output for the BindingMT pilot. The
-reader should preserve the selected annotation index, evidence location,
-construct, assay, literal value, units, qualifier and reported uncertainty,
-and the selected structural instance. Retain the distinct source records
-linked to one reported measurement when assay identity agrees.
-[Sabueso #151](https://git.uibcdf.org/MolI/sabueso/issues/151).
+### BindingMT offline receiving
+
+The [BindingMT replay](../validation/data/openplbind_offline_2026-12-05/replay.py)
+uses Sabueso's public snapshot reader and mapper from an isolated wheel
+built at `a6b7b626904de56aba257af24b29414d2b259d16`. BindingMT fetched
+the three original metadata files from the publisher and verified the
+documented SHA-256 before reading. The Python 3.14.10 replay blocked
+socket access and observed zero network attempts. All three four-field
+addresses and selection statuses matched the original BindingMT structural
+receipt. MolSysMT `0853f211` independently found both candidate instances
+in the original 7U2Z mmCIF and confirmed `L7C / B / E / 401` at group 695.
+
+OpenPLBind remains the source of the assertion. The assertion IDs and
+native-row fingerprints agree with Sabueso's qualification. The metadata
+retains the three asset digests, each DOI, evidence locator, selected
+annotation, literal value and units, assay context, and both reported
+uncertainties. The manifest uses `Na` in the construct field for all three
+cases. The mapper retains that field and its literal value. Literature
+context for the assay constructs remains in the source assessment.
+The four refusal checks covered an absent PDB ID, an unsupported polymer
+address, a same-size catalogue alteration and a missing catalogue.
+[BindingMT receipt](../validation/data/openplbind_offline_2026-12-05/receipt.json) ·
+[Sabueso reader recipe and original SHA-256](https://git.uibcdf.org/MolI/sabueso/src/commit/a6b7b626904de56aba257af24b29414d2b259d16/devguide/pending_proposals/openplbind_source_assessment.md#offline-lookup) ·
+[Sabueso qualification receipt](https://git.uibcdf.org/MolI/sabueso/src/commit/a6b7b626904de56aba257af24b29414d2b259d16/devguide/evidence/openplbind_v2_snapshot_20261205.json).
+
+From the BindingMT checkout in the qualified environment, pass the
+directory holding the three original metadata files, the pinned Sabueso
+qualification JSON and the retained original 7U2Z mmCIF. The replay prints
+the receipt on standard output.
+
+```bash
+python -B devguide/validation/data/openplbind_offline_2026-12-05/replay.py \
+  "$snapshot_dir" "$sabueso_receipt" "$original_7u2z_mmcif"
+```
 
 ## Acceptance and next action
 
@@ -369,10 +396,9 @@ linked to one reported measurement when assay identity agrees.
   [MolSysMT #667](https://git.uibcdf.org/MolI/molsysmt/issues/667), so the
   original observation retains its independent source. All three cases await
   preparation and search admission.
-- When the Sabueso reader is available, exercise offline lookup of these
-  three entries and compare its provenance with the receipt. Check its
-  handling of missing rows, ambiguous instance keys and changed metadata.
+- Offline metadata receiving is complete for the three references. Use the
+  recorded assay and instance context in a chosen BindingMT pilot.
   Keep original structures on the MolSysMT route. Review the need for a
-  BindingMT entry point after the offline pilot. Selective acquisition of
+  runtime entry point when a case requires it. Selective acquisition of
   derived coordinates and redistribution terms remain open.
 - Keep this proposal independent of the paused original [BindingMT #8 panel](https://git.uibcdf.org/MolI/bindingmt/issues/8).

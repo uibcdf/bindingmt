@@ -1,5 +1,9 @@
 # New-machine development handoff
 
+For the transition to case-led work, start with the
+[pilot handoff](checkpoints/2026-12-05_pilot_handoff.md) and the
+[worked cases](../examples/README.md).
+
 Reusable Ixtlilton data are available through the [shared development data guide](shared_development_data.md).
 It gives fresh clones the archive and manifest paths for the 0.4.0 panel,
 3PTB, the 181L ensemble input and the saved validation runs.
@@ -236,9 +240,9 @@ assembly 2 H5MSM views. Both mapped dry PDBQT inputs and the Vina 1.2.7
 overlay are retained. Resume from the frozen redocking plan after reviewing
 the recorded RSS interruption and available execution resources. Keep the
 recorded proximal waters with the observed reference.
-The [Sabueso assay receipt](pending_proposals/qualify_openplbind_references.md#assay-provenance-receipt)
-adds DOI and assay provenance and agrees with all three structural
-instance keys. Use it as the expected result for the proposed offline reader.
+The [BindingMT offline replay](pending_proposals/qualify_openplbind_references.md#bindingmt-offline-receiving)
+verified all three assay assertions and structural instance keys using the
+pinned Sabueso reader. Reuse its receipt when admitting a pilot case.
 The independent original panel has its own resumption checkpoint.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)

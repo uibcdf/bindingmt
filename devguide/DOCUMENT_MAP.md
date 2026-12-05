@@ -1,11 +1,14 @@
 # Document Map
 
-Begin with the [current handoff](MACHINE_HANDOFF.md#040-closeout-and-050-planning)
-for delivered work, local evidence and the next workflow to qualify.
+Begin with the [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md)
+for the current closeout and the next phase. The
+[machine handoff](MACHINE_HANDOFF.md) links the earlier technical evidence.
 Find reusable benchmarks, original saved results and checksum instructions
 in [Shared development data on Ixtlilton](shared_development_data.md).
 Use the [local resource lifecycle](local_development_resources.md) for
 task environments, caches and closeout.
+The [worked cases](../examples/README.md) map capabilities to verified
+molecular systems, reports and runnable examples.
 
 The [GitHub recovery continuations](checkpoints/2026-11-23_github_recovery_followups.md)
 link the extended private archive and current owner issues. The

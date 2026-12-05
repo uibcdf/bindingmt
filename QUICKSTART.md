@@ -1,5 +1,8 @@
 # BindingMT quickstart
 
+The [worked cases](examples/README.md) index the molecular systems, inputs
+and measured outcomes used to qualify the routes below.
+
 For native site and interface characterization, start with the separate
 [BindingSite-to-BindingInterface walkthrough](examples/site_interface/README.md).
 It needs no prepared docking inputs or docking engine and demonstrates the

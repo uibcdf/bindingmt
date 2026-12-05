@@ -60,6 +60,7 @@ See the [validation checkpoint](checkpoints/2026-11-23_footprint_site.md) for th
 | Combine compatible evaluation reports | `summarize_redocking` | Offline cohort/denominator checks; incompatible populations are refused. |
 | Associate saved interaction analysis | `bind_interactions` → `PoseInteractions` | Validate an existing analysed carrier against one selected pose. Does not run a detector or infer atom matching. |
 | Explore interactively | `view` (`show` is the same function) | Construct/use MolSysViewer and its BindingMT addon; rendering/communication has separate live acceptance. |
+| Estimate an experimental MM/GBSA endpoint | `bindingmt.free_energy.estimate_mm_gbsa`, `validate_mm_gbsa_preparation`, `MMGBSAResult` | Combine declared role terms or evaluate the received matched AMBER models through MolSysMT and OpenMM OBC2/ACE. Preserve the role terms, frame selection, weights, preparation checks and omitted corrections. [Worked controls](../examples/README.md#samples-benchmarks-and-interoperability-checks) |
 | Implement an extension | `SearchDomain`, `DockingProtocol`, `DockingBackend` | Existing abstract contracts. Only add a concrete implementation for an accepted workflow. |
 | Inspect version or units | `__version__`, `__print_version__`, `pyunitwizard` | Version value/printing and the provider module. PyUnitWizard retains ownership of its API. |
 | Handle a diagnosed local failure | `exceptions` | Public aliases to the existing BindingMT catalog classes; see below. |

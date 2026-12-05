@@ -1,5 +1,8 @@
 # Core and Extended delivery before stabilization
 
+The [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md) records the
+scope for closing the current development phase and resuming with a real case.
+
 The [0.5.0 work plan](releases/0.5.0_plan.md) sets the evidence and order
 for the complete functional objective and the comparative 181L docking
 study. The integrated source has reopened the first matched 181L
@@ -164,9 +167,9 @@ records three original structures, the 7U2Z observed Site and Interface,
 and its full assembly, protein and water-shell projections. Verified dry
 PDBQT exports and the frozen Vina plan await a suitable resource envelope
 after the recorded task RSS interruption. The
-[assay receipt](pending_proposals/qualify_openplbind_references.md#assay-provenance-receipt)
-links the three original assays with their structural instances. Verify the
-proposed Sabueso reader against those records before reviewing BindingMT API scope.
+[offline replay](pending_proposals/qualify_openplbind_references.md#bindingmt-offline-receiving)
+verified the three original assays and their structural instances with the
+pinned Sabueso reader. Review BindingMT API scope when a pilot needs it.
 
 The [MolSysMT atom-map API receiving checkpoint](checkpoints/2026-11-25_molsysmt_atom_map_api.md)
 records the provider transition for site projection, interface context and
