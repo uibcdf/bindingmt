@@ -5,6 +5,18 @@ with the maintainer. The [worked cases](../../examples/README.md) show which
 workflows can already run and where to find reusable inputs, outputs and
 scientific limits.
 
+## Checkout and original producer commits
+
+Resume from Forgejo `main` in `MolI_dev@3.14`. On 2026-12-10, Diego's
+Ixtlilton checkout was aligned to the published closeout at `bde2939e`.
+The editable installation was refreshed from that checkout. BindingMT and
+the viewer add-on imported from it, and `pip check` passed.
+
+The same clone retains the earlier local history in
+`archive/local-main-20261210` at `be8858c6`. This local reference keeps the
+exact producer commits cited by 11 records in the 0.4.0 panel accessible.
+[Example producer receipt](../validation/data/panel_0.4.0/execution_rows_020_023_2026-12-01.json).
+
 ## Completed handoff work
 
 | Work | Evidence and closeout |

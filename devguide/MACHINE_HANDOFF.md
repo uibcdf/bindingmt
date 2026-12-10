@@ -1,6 +1,6 @@
 # New-machine development handoff
 
-For the transition to case-led work, start with the
+For the transition to case-led work, start from Forgejo `main` with the
 [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md) and the
 [worked cases](../examples/README.md).
 
@@ -21,9 +21,9 @@ Ixtlilton Linux source suite passed 4,237 tests with 26 expected skips.
 
 The [0.5.0 work plan](releases/0.5.0_plan.md) pairs the live 3PTB E4
 review with a comparative docking study on the verified 181L ensemble.
-Resume from `dev/0.5.0-integration`, based on the MM/GBSA Reference
-archive tag and the three local HADDOCK3 receiving commits. The
-integration verified byte-identical HADDOCK3 fixtures and passed
+The integration branch `dev/0.5.0-integration` combined the MM/GBSA Reference
+archive tag with the three HADDOCK3 receiving commits. The integration
+verified byte-identical HADDOCK3 fixtures and passed
 99 focused tests for H5BDM, ensemble intake, MM/GBSA and reporting.
 The relocated 3PTB H5BDM displayed the bound pose and both analysis
 counts in Chromium. The [System follow-up](validation/data/studio_system_review_2026-12-03/README.md)
@@ -45,12 +45,13 @@ For 181L, the first paired search saved and independently
 reopened both entries. The [completed 181L comparison](validation/data/site_ensemble_181l/docking_comparison_2026-12-03/README.md)
 retains 28 native results and 70 poses. Both benzene arms recovered in both
 paired blocks at matched docking CPU cost. An independent wheel reopened
-the named H5BDM and recomputed the comparison. Use it for the next live
-inspection and keep the held-out assessment separate. [E4 browser inputs](validation/data/e4_browser_2026-12-03/README.md) ·
+the named H5BDM and recomputed the comparison. The same archive supplies
+the later desktop replay. The held-out assessment remains a separate step.
+[E4 browser inputs](validation/data/e4_browser_2026-12-03/README.md) ·
 [181L paired receipt](validation/data/site_ensemble_181l/docking_pair_2026-12-03/README.md).
 
-Resume candidate qualification from the [0.5.0 candidate record](releases/0.5.0_candidate.md).
-The isolated wheel at `a127e0db` has installed Extended and 181L
+The [0.5.0 candidate record](releases/0.5.0_candidate.md) preserves the earlier
+qualification. The isolated wheel at `a127e0db` has installed Extended and 181L
 evidence, 12 H5BDM failure controls and the MM/GBSA Reference and detached
 reader receipts. The exact Linux Python 3.14 source suite passed with
 4,274 passes and 26 expected skips. The Ixtlilton turn is released and
