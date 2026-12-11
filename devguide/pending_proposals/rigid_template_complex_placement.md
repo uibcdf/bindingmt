@@ -146,5 +146,78 @@ python -B devguide/validation/data/template_complex_tims_2026-12-11/replay.py \
   /path/to/AF-P52270-F1-model_v6.cif /path/to/modelos_TIMs_2026-12-11.tar.gz
 ```
 
-The next step is receipt through the Praxis entry point. Praxis owns the
-review of any new hypothesis built with justified anchor restrictions.
+[Praxis #18](https://git.uibcdf.org/MolI/praxis/issues/18) received the strict
+profile at BindingMT `eb60e8d3` and MolSysMT `9d46c8cfe`. Its independent
+two-copy T4 lysozyme control checked the native candidate, both copy maps and
+the review under a non-default unit policy. Its subsequent AF-P52270-F1 v6
+control on 1TCD reported two 251-residue copies, 119 residue contact pairs at
+0.5 nm and zero interchain heavy-atom pairs at or below 0.18 nm. Its H5MSM
+round trip preserved the 3,850-atom hypothesis. These are consumer-reported
+controls of the strict profile. [BindingMT #106 receiving record](https://git.uibcdf.org/MolI/bindingmt/issues/106).
+
+## Proposed invariant-anchor profile
+
+The optional profile awaits the public revision of
+`msm.topology.get_invariant_sequence_pairs` from
+[MolSysMT #736](https://git.uibcdf.org/MolI/molsysmt/issues/736). The ordinary
+call uses the strict 0.1 report and yields `indeterminate` when optimal
+alignments disagree. Callers can request the new profile explicitly without
+supplying anchor selections.
+
+```python
+candidate, report = bmt.model_complex_from_template(
+    partners=[monomer, monomer],
+    template=biological_assembly,
+    template_chain_ids=["A", "B"],
+    anchor_policy="invariant",
+    hypothesis_id="chosen-template-invariant",
+    return_report=True,
+)
+```
+
+The proposed `anchor_policy` values are `"strict"` (the default) and
+`"invariant"`. An explicit `anchor_selections` argument other than `None`
+requires `"strict"`. The opt-in report uses `schema_version="0.2"` and
+`method["anchor_policy"]="invariant"`. It preserves the hypothesis ID, ordered
+occurrence rows, original chain assignments, candidate chain IDs and native
+copy maps as in 0.1. Each row adds `anchor_evidence`, with `null` before that
+occurrence reaches the proof stage.
+
+| `anchor_evidence` field | Proposed content |
+| --- | --- |
+| `proof` | MolSysMT's detached full-axis report. It records both original group axes in `query_indices` and `selected_reference_indices`, proof status and effective limits, position classifications including ambiguity, and `identical_group_pairs` common to every optimal alignment. |
+| `used_group_pairs` | Ordered `[partner_group_index, template_group_index]` pairs projected onto complete backbone anchors. |
+| `excluded_group_pairs` | Certified pairs excluded during projection, with the missing or non-unique atom names by side. |
+| `requested_atom_pairs` | Ordered `[partner_atom_index, template_atom_index]` pairs supplied to the explicit fit. |
+| `coverage` | `partner_groups` and `template_groups` are the sizes of the two full protein group axes. `certified_identical_pairs`, `used_group_pairs` and `fitted_atom_pairs` are counts. A count is `null` when its stage yields no evaluated value. |
+
+For each occurrence, obtain the proof over the full protein sequence of the
+partner and its assigned template chain. MolSysMT confirmed `identical_group_pairs`
+in query order, with both indices on the original group axes. Consume pairs
+only when the proof is `evaluated`, which also certifies an empty list. Each
+retained pair contributes exactly one N, CA, C and O atom on each side, in that
+name order. A missing or non-unique name excludes the entire pair. BindingMT
+uses MolSysMT queries for the projection and keeps the original group and atom
+axes.
+
+Pass those ordered atom pairs to `msm.structure.least_rmsd_fit` with
+`selection="all"` and `return_report=True`. Require exact ordered equality
+between `anchor_evidence["requested_atom_pairs"]` and
+`fit["atom_correspondence"]` before merging. The fit uses the certified subset,
+with any remaining sequence ambiguity visible in `proof`. Placement requires a
+unique rigid transform for each partner. Praxis decides whether the measured
+coverage and resulting candidate support the hypothesis.
+
+Unavailable, unsupported or inconclusive proof and insufficient or degenerate
+usable geometry return `indeterminate` with the evidence available at that
+stage. A reported fit with different pairs returns `failed` and
+`reason.code="fitted_anchor_mismatch"`, retaining both pair lists for review.
+In either case the candidate and the output maps are `None`.
+
+The next step is to pin and verify the published MolSysMT revision.
+Qualification will replay the independent positive and the strict
+1TPD/2JK2 conflict controls, then exercise a tied alignment with some stable
+pairs, terminal gaps and nonmonotonic atom indices. It will also test an
+inconclusive proof, zero eligible anchors, and a deliberately altered fit
+pair list. Report the two real-template outcomes from the invariant profile
+after measuring them. Praxis owns receipt and scientific admission.
