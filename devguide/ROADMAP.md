@@ -1,6 +1,9 @@
 # Roadmap
 
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
+The [same-axis comparison](pending_proposals/mapped_interface_models.md#supplied-copies-with-unchanged-axes)
+measures contact retention and orientation for supplied coordinate-only
+copies. TIMs can receive this profile independently for Praxis #20.
 The [bounded rigid sampler](pending_proposals/rigid_body_sampling.md) now
 offers local proposals for already placed protein pairs. The
 [replay at edd72a7c](checkpoints/2026-12-11_rigid_body.md) preserved all

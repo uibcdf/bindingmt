@@ -19,7 +19,63 @@ models generated from the same two query partners. [BindingMT #101](https://git.
 also covers later ensemble work. This first increment compares individual
 Cartesian models. Praxis retains the decision and the membership of each subset.
 
-## Receiving contract
+## Supplied copies with unchanged axes
+
+Use the 0.2 profile for [Praxis #20](https://git.uibcdf.org/MolI/praxis/issues/20)
+when only coordinates change. It accepts native two-chain protein poses
+independently of how the original or the proposals were obtained.
+
+```python
+import bindingmt as bmt
+
+r = bmt.compare_interface_models(
+    {"start": {"molecular_system": original}, "trial": {"molecular_system": copy}},
+    reference_id="start", same_axis_chain_ids=("A", "B"),
+    cutoff="5 angstrom", max_dense_pairs=5_000_000,
+)
+trial = r["models"]["trial"]
+if trial["status"] == "evaluated":
+    delta = trial["vs_reference"]
+    print(delta["retention"], delta["gained"], delta["lost"])
+    print(trial["orientation"]["B_after_fit_A"]["rmsd_nm"])
+    print(trial["orientation"]["A_after_fit_B"]["rmsd_nm"])
+else:
+    print(trial["reason"])
+```
+
+The two distinct IDs must match chain indices 0 and 1 respectively on
+every input. They define roles A and B even when the actual IDs differ
+from those letters. Supply only `molecular_system` per entry and leave
+`swap_ids` empty. Use one structure in a common Cartesian image with
+one associated chemical state and no interpartner covalent bonds.
+Each role records `chain_id`, `chain_index` and identity maps in
+`maps.atom` and `maps.group`. Pairs use original **complex-wide**
+indices, including the original offset of chain 1.
+
+The comparison checks ordered MolSysMT atom and group indices, IDs, names,
+types and membership, including hydrogens. IDs must be present and atom
+names unique within each group. It compares molecule assignments and
+formal charges as supplied, and uses `msm.compare` for bonded pairs, types
+and orders. Two absent charge annotations do not establish protonation.
+The caller owns copy provenance. Relabelling a permutation to impersonate
+the original cannot be detected from coordinates alone.
+
+An invalid baseline raises an argument error. A missing or mismatched
+proposal is `unavailable` with `reason.code`, for example
+`chain_order_mismatch`, `axis_mismatch`, `missing_identity` or
+`missing_geometry`. Its contacts, differences and orientation are null.
+Check `all_models.unavailable_ids` before interpreting an intersection.
+The per-pair denominators, subsets and bidirectional backbone fits follow
+the rules below. A defined contact comparison can have an undefined fit.
+
+For evaluated copies, `vs_reference.shared` is the pairwise intersection.
+`retention` gives its size as `numerator`, the original contact count as
+`denominator` and the ratio as `value`. Zero shared pairs out of four gives
+0.0. An empty baseline gives a null ratio. `all_models.intersection` and
+`union` operate across the evaluated series. This profile supplies no
+template evidence. [Controls and replay](../checkpoints/2026-12-11_same_axis.md).
+
+## Placement receiving contract
 
 ```python
 series = {

@@ -1,6 +1,9 @@
 # New-machine development handoff
 
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
+For supplied dimers use the [coordinate-only replay](checkpoints/2026-12-11_same_axis.md)
+with MolSysMT `db49e9a3e`. Check both backbone fits and the lost and
+gained pairs. The original placement replay still exercises profile 0.1.
 Run the [rigid-body replay](pending_proposals/rigid_body_sampling.md#local-checks-and-receipt)
 one input at a time with MolSysMT `1d22aff13`. Compare the original and each
 copy against the [shared receipt](checkpoints/2026-12-11_rigid_body.md#retained-files).

@@ -746,6 +746,7 @@ ARGUMENT_DIGESTERS = {
     'reference_id': _optional_string('reference_id'),
     'subset_ids': _declaration_value,
     'swap_ids': _declaration_value,
+    'same_axis_chain_ids': _declaration_value,
     'cutoff': _provider_owned,
     'source_id': _optional_string('source_id'),
     'source_structure_index': _integer(

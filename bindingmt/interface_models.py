@@ -11,9 +11,23 @@ from bindingmt._private.interface_records import _digest, _require
 from bindingmt._private.serialization import json_copy
 from bindingmt._private.smonitor import signal
 from bindingmt.contacts import calculate_interface_contacts
-from bindingmt.template_complex import _BACKBONE_NAMES
+from bindingmt.template_complex import _BACKBONE_NAMES, _finite_positions
 
 _ROLES = ('A', 'B')
+_IDENTITY_FIELDS = (
+    'atom_index',
+    'atom_id',
+    'atom_name',
+    'atom_type',
+    'group_index',
+    'group_id',
+    'group_name',
+    'group_type',
+    'chain_index',
+    'molecule_index',
+    'formal_charge',
+)
+_BOND_FIELDS = ('bonded_atom_pairs', 'bond_type', 'bond_order')
 
 
 def _rows(pairs):
@@ -100,6 +114,10 @@ def _axes(msm, system, row, template):
         _check(
             len(atoms) == len(data['atom_index']), 'Map every atom of the output chain.'
         )
+    return _indexed_axis(data, heavy, groups, atoms)
+
+
+def _indexed_axis(data, heavy, groups, atoms):
     backbone = {}
     labels = {}
     heavy_set = set(heavy)
@@ -136,6 +154,11 @@ def _contacts(msm, system, rows, source_id, cutoff, budget, *, template=False):
         'Supply one native structure per model and template.',
     )
     axes = [_axes(msm, system, row, template) for row in rows]
+    basis = 'fitted_groups' if template else 'copy_maps'
+    return _contact_record(system, axes, source_id, cutoff, budget, basis), axes
+
+
+def _contact_record(system, axes, source_id, cutoff, budget, basis):
     interface = calculate_interface_contacts(
         system,
         participants={name: axis['heavy'] for name, axis in zip(_ROLES, axes)},
@@ -153,7 +176,7 @@ def _contacts(msm, system, rows, source_id, cutoff, budget, *, template=False):
         mapped_groups=[sorted(s) for s in coverage],
         unmapped_groups=[axis['unmapped'] for axis in axes],
         coverage='partial' if any(axis['unmapped'] for axis in axes) else 'complete',
-        mapping_basis='fitted_groups' if template else 'copy_maps',
+        mapping_basis=basis,
         unmapped_contact_pairs=[
             p for p in calc['group_pairs'] if p[0] not in a or p[1] not in b
         ],
@@ -164,7 +187,136 @@ def _contacts(msm, system, rows, source_id, cutoff, budget, *, template=False):
         original_group_pairs=calc['group_pairs'],
         heavy_atom_indices=[axis['heavy'] for axis in axes],
     )
-    return record, axes
+    return record
+
+
+def _identity(msm, system, chain_ids):
+    """Read the complete original atom axis, including atoms outside the score."""
+    if system is None:
+        return None, 'missing_geometry'
+    _check(msm.get_form(system) == 'molsysmt.MolSys', 'Supply native MolSys copies.')
+    if system.topology is None:
+        return None, 'missing_identity'
+    if system.structures is None or system.structures.coordinates is None:
+        return None, 'missing_geometry'
+    if msm.get(system, n_structures=True) != 1:
+        return None, 'requires_single_structure'
+    if system.chemical_states is None or msm.get(system, n_chemical_states=True) != 1:
+        return None, 'requires_single_state'
+    state = msm.get(system, structure_indices=[0], structure_chemical_state_index=True)
+    if state is None or list(state) != [0]:
+        return None, 'missing_chemical_state'
+    labels = msm.get(system, element='chain', chain_id=True)
+    if labels is None or list(labels) != chain_ids:
+        return None, 'chain_order_mismatch'
+    if not _finite_positions(msm, system):
+        return None, 'missing_geometry'
+    data = msm.get(
+        system,
+        element='atom',
+        structure_indices=[0],
+        chemical_state='structure',
+        output_type='dictionary',
+        **dict.fromkeys(_IDENTITY_FIELDS, True),
+    )
+    if any(
+        data[k] is None or any(v is None or not str(v).strip() for v in data[k])
+        for k in _IDENTITY_FIELDS
+        if k not in ('formal_charge', 'molecule_index')
+    ):
+        return None, 'missing_identity'
+    if set(data['group_type']) != {'amino acid'}:
+        return None, 'requires_protein_chains'
+    if set(data['chain_index']) != {0, 1}:
+        return None, 'missing_partner'
+    names = set(zip(data['group_index'], data['atom_name'], strict=True))
+    if len(names) != len(data['atom_index']):
+        return None, 'ambiguous_atom_names'
+    return data, None
+
+
+def _same_axis_records(msm, models, reference_id, chain_ids, cutoff, budget):
+    """Only coordinates can change. Never infer a placement or a chain exchange."""
+    _require(
+        isinstance(chain_ids, (list, tuple))
+        and len(chain_ids) == 2
+        and all(isinstance(label, str) and label.strip() for label in chain_ids)
+        and chain_ids[0] != chain_ids[1],
+        'same_axis_chain_ids',
+        'Name two distinct chain IDs in original index order.',
+    )
+    labels = list(chain_ids)
+    _check(
+        all(
+            isinstance(entry, Mapping) and set(entry) == {'molecular_system'}
+            for entry in models.values()
+        ),
+        'Same-axis entries must contain only molecular_system.',
+    )
+    reference = models[reference_id]['molecular_system']
+    original, reason = _identity(msm, reference, labels)
+    _require(reason is None, 'reference_id', f'Invalid same-axis baseline: {reason}.')
+    axes, records = {}, {}
+    for key, entry in models.items():
+        system = entry['molecular_system']
+        record = records[key] = dict(
+            status='unavailable',
+            reason=None,
+            template=None,
+            swapped=False,
+            contacts=None,
+            orientation=None,
+            vs_reference=None,
+        )
+        data, reason = (
+            (original, None) if key == reference_id else _identity(msm, system, labels)
+        )
+        if reason:
+            record['reason'] = dict(code=reason)
+            continue
+        changed = [
+            field for field in _IDENTITY_FIELDS if data[field] != original[field]
+        ]
+        if not changed and key != reference_id:
+            bonds = msm.compare(
+                system,
+                reference,
+                output_type='dictionary',
+                include_none=True,
+                **dict.fromkeys(_BOND_FIELDS, True),
+            )
+            changed = [field for field in _BOND_FIELDS if not bonds[field]]
+        if changed:
+            record['reason'] = dict(code='axis_mismatch', fields=changed)
+            continue
+        current, roles = [], {}
+        for index, role in enumerate(_ROLES):
+            selector = f'chain_index == {index}'
+            heavy = list(
+                map(
+                    int,
+                    msm.select(
+                        system,
+                        selection=selector + ' and not atom_type in ["H","D","T"]',
+                    ),
+                )
+            )
+            _check(heavy, 'Each protein chain needs heavy atoms.')
+            atoms = {int(i): int(i) for i in msm.select(system, selection=selector)}
+            groups = {
+                int(i): int(i)
+                for i in msm.select(system, element='group', selection=selector)
+            }
+            current.append(_indexed_axis(data, heavy, groups, atoms))
+            roles[role] = dict(
+                chain_index=index,
+                chain_id=labels[index],
+                maps=dict(atom=_rows(atoms.items()), group=_rows(groups.items())),
+            )
+        contacts = _contact_record(system, current, key, cutoff, budget, 'same_axis')
+        axes[key] = current
+        record.update(status='evaluated', roles=roles, contacts=contacts)
+    return records, axes
 
 
 def _seen(record, pair):
@@ -325,39 +477,7 @@ def _models(ids, models, field):
     return list(ids)
 
 
-@signal(tags=['api', 'interface', 'comparison'])
-@arg_digest(config='bindingmt._argdigest')
-def compare_interface_models(
-    models, *, reference_id, cutoff, subset_ids=None, swap_ids=(), max_dense_pairs=65536
-):
-    """Compare mapped heavy-atom contacts and relative orientation on two query axes.
-
-    Supply a mapping of model IDs to molecular_system and placement (a report
-    from model_complex_from_template), optionally with its template. Each
-    partner must refer to the same original group and atom indices throughout
-    the series. Chain assignment follows placement order unless explicitly
-    reversed for a model in swap_ids. The caller certifies equivalence.
-    A rejected placement has no molecular system and stays outside coverage.
-
-    reference_id names the internal baseline. Contact pairs are original
-    zero-based group indices in A,B order. The two RMSDs in nm use common
-    N/CA/C/O atoms after moving both partners with the opposite partner's fit.
-    subset_ids requests a separate summary without altering the baseline.
-    Return detached JSON. No model is admitted or statistically weighted here.
-    """
-    import molsysmt as msm
-
-    from bindingmt import __version__
-
-    _check(
-        all(isinstance(k, str) and k.strip() for k in models),
-        'Use nonempty string model IDs.',
-    )
-    _require(
-        reference_id in models, 'reference_id', 'Name a placed model in this series.'
-    )
-    swaps = _models(swap_ids, models, 'swap_ids')
-    subset = None if subset_ids is None else _models(subset_ids, models, 'subset_ids')
+def _placed_records(msm, models, swaps, cutoff, max_dense_pairs):
     records = {}
     axes = {}
     for key, entry in models.items():
@@ -456,6 +576,61 @@ def compare_interface_models(
             ]
             projected['model_vs_template'] = _difference(projected, contacts)
             record['template'] = projected
+    return records, axes
+
+
+@signal(tags=['api', 'interface', 'comparison'])
+@arg_digest(config='bindingmt._argdigest')
+def compare_interface_models(
+    models,
+    *,
+    reference_id,
+    cutoff,
+    subset_ids=None,
+    swap_ids=(),
+    max_dense_pairs=65536,
+    same_axis_chain_ids=None,
+):
+    """Compare mapped heavy-atom contacts and relative orientation on two query axes.
+
+    Supply a mapping of model IDs to molecular_system and placement (a report
+    from model_complex_from_template), optionally with its template. Each
+    partner must refer to the same original group and atom indices throughout
+    the series. Chain assignment follows placement order unless explicitly
+    reversed for a model in swap_ids. The caller certifies equivalence.
+    A rejected placement has no molecular system and stays outside coverage.
+
+    For coordinate-only copies of a supplied two-chain protein complex, set
+    same_axis_chain_ids to the distinct chain IDs in index order and include
+    only molecular_system per entry. This mode checks the full original atom
+    and group identities and stored connectivity. A mismatch makes a proposal
+    unavailable. The baseline must be valid. No swaps are permitted.
+
+    reference_id names the internal baseline. Contact pairs are original
+    zero-based group indices in A,B order. The two RMSDs in nm use common
+    N/CA/C/O atoms after moving both partners with the opposite partner's fit.
+    subset_ids requests a separate summary without altering the baseline.
+    Return detached JSON. No model is admitted or statistically weighted here.
+    """
+    import molsysmt as msm
+
+    from bindingmt import __version__
+
+    _check(
+        all(isinstance(k, str) and k.strip() for k in models),
+        'Use nonempty string model IDs.',
+    )
+    _require(reference_id in models, 'reference_id', 'Name a model in this series.')
+    swaps = _models(swap_ids, models, 'swap_ids')
+    subset = None if subset_ids is None else _models(subset_ids, models, 'subset_ids')
+    same_axis = same_axis_chain_ids is not None
+    if same_axis:
+        _require(not swaps, 'swap_ids', 'Same-axis copies cannot exchange partners.')
+        records, axes = _same_axis_records(
+            msm, models, reference_id, same_axis_chain_ids, cutoff, max_dense_pairs
+        )
+    else:
+        records, axes = _placed_records(msm, models, swaps, cutoff, max_dense_pairs)
     _require(
         reference_id in axes, 'reference_id', 'A comparison needs a placed baseline.'
     )
@@ -463,6 +638,12 @@ def compare_interface_models(
     for key, current in axes.items():
         record = records[key]
         record['vs_reference'] = _difference(base, record['contacts'])
+        if same_axis:
+            n = len(record['vs_reference']['shared'])
+            total = len(base['pairs'])
+            record['vs_reference']['retention'] = dict(
+                numerator=n, denominator=total, value=n / total if total else None
+            )
         pairs = _paired_axes(current, axes[reference_id])
         record['orientation'] = {
             f'{role}_after_fit_{_ROLES[1 - i]}': _orientation(
@@ -475,7 +656,7 @@ def compare_interface_models(
             for i, role in enumerate(_ROLES)
         }
     report = dict(
-        schema_version='0.1',
+        schema_version='0.2' if same_axis else '0.1',
         method=dict(
             name='mapped_interface_concordance',
             bindingmt_version=__version__,
@@ -495,4 +676,11 @@ def compare_interface_models(
         all_models=_summary(records, list(models)),
         subset=None if subset is None else _summary(records, subset),
     )
+    if same_axis:
+        report['method'].update(
+            mapping_basis='same_axis',
+            same_axis_chain_ids=list(same_axis_chain_ids),
+            identity_fields=list(_IDENTITY_FIELDS),
+            bond_fields=list(_BOND_FIELDS),
+        )
     return json_copy(report, 'report')
