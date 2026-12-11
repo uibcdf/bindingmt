@@ -731,6 +731,8 @@ ARGUMENT_DIGESTERS = {
     'use_cell_list': _boolean('use_cell_list'),
     'max_grid_cells': _integer('max_grid_cells', minimum=1),
     'models': _mapping('models'),
+    'reference_participants': _mapping('reference_participants'),
+    'assignments': _mapping('assignments'),
     'reference_id': _optional_string('reference_id'),
     'subset_ids': _declaration_value,
     'swap_ids': _declaration_value,

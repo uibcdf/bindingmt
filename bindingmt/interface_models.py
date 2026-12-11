@@ -248,10 +248,23 @@ def _paired_axes(axes, reference_axes):
 
 
 def _orientation(msm, system, reference, pairs, side):
-    anchors, measured = pairs[side], pairs[1 - side]
+    return _fit_and_measure(
+        msm,
+        system,
+        reference,
+        pairs[side],
+        pairs[1 - side],
+        _ROLES[side],
+        _ROLES[1 - side],
+    )
+
+
+def _fit_and_measure(
+    msm, system, reference, anchors, measured, fitted_role, measured_role
+):
     result = dict(
-        fitted_role=_ROLES[side],
-        measured_role=_ROLES[1 - side],
+        fitted_role=fitted_role,
+        measured_role=measured_role,
         fit_atom_pairs=anchors,
         measured_atom_pairs=measured,
         status='undefined',

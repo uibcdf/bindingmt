@@ -46,6 +46,7 @@ from .chemical_interfaces import (
 )
 from .contacts import calculate_interface_contacts
 from .interface_models import compare_interface_models
+from .interface_reference import assess_interface_against_reference
 from .template_complex import model_complex_from_template
 from .burial import calculate_interface_burial
 from .batch import dock_many
@@ -76,6 +77,7 @@ __all__ = [
     'ContactFootprint',
     'calculate_interface_contacts',
     'compare_interface_models',
+    'assess_interface_against_reference',
     'model_complex_from_template',
     'calculate_interface_burial',
     'BindingInterface',

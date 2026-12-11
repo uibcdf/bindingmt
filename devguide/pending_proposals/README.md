@@ -9,7 +9,7 @@ Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 - [`binding_interface_public_contract.md`](binding_interface_public_contract.md) — [#112](https://github.com/uibcdf/bindingmt/issues/112) — Local footprint-to-Site 0.5 qualification complete in the Forgejo workspace; independent owner and consumer receiving pending. *(active, reproduced)*
 - [`binding_site_public_contract.md`](binding_site_public_contract.md) — [#111](https://github.com/uibcdf/bindingmt/issues/111) — Local footprint-to-Site 0.5 qualification complete in the Forgejo workspace; independent owner and consumer receiving pending. *(active, reproduced)*
 
-### Partial (18)
+### Partial (19)
 
 - [`adopt_python_distribution_controls.md`](adopt_python_distribution_controls.md) — [#47](https://github.com/uibcdf/bindingmt/issues/47) — Adopt distribution controls and the agreed first noarch Conda route. *(partial, measured)*
 - [`adopt_required_python_314.md`](adopt_required_python_314.md) — [#30](https://github.com/uibcdf/bindingmt/issues/30) — Adopt the mandatory four-minor contract and qualify normal installed delivery *(partial, inspected)*
@@ -22,6 +22,7 @@ Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 - [`qualify_saved_result_addon.md`](qualify_saved_result_addon.md) — [#60](https://github.com/uibcdf/bindingmt/issues/60) — Complete and qualify the existing MolSysViewer saved-result explorer. *(partial, measured)*
 - [`receive_chemical_domain_separation.md`](receive_chemical_domain_separation.md) — [#56](https://github.com/uibcdf/bindingmt/issues/56) — Receive independent ChemicalStates storage and graph tools from MolSysMT. *(partial, measured)*
 - [`receive_docking_interaction_analysis.md`](receive_docking_interaction_analysis.md) — [#80](https://github.com/uibcdf/bindingmt/issues/80) — Receive MolSysMT structured interactions and associate them with existing docking poses for E4. *(partial, measured)*
+- [`reference_interface.md`](reference_interface.md) — [#109](https://git.uibcdf.org/MolI/bindingmt/issues/109) — Assess one mapped protein interface against a withheld two-chain reference. *(partial, measured)*
 - [`retire_general_molecular_operations.md`](retire_general_molecular_operations.md) — [#49](https://github.com/uibcdf/bindingmt/issues/49) — Retire remaining consumer implementations of general molecular operations *(partial, measured)*
 - [`review_extensibility_and_performance.md`](review_extensibility_and_performance.md) — [#28](https://github.com/uibcdf/bindingmt/issues/28) — Review extension boundaries and establish an architecture performance baseline *(partial, measured)*
 - [`review_python_ecosystem_policy_adoption.md`](review_python_ecosystem_policy_adoption.md) — [#19](https://github.com/uibcdf/bindingmt/issues/19) — Review Python support-library and developer-tool adoption *(partial, measured)*

@@ -4,6 +4,8 @@ Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
 TIMs reproduced the [two public interface routes](checkpoints/2026-12-11_praxis_interfaces.md).
 Keep the three-model diagnostics separate from the single retained model
 for each sequence. Praxis owns admission.
+The [reference controls](checkpoints/2026-12-11_reference_interface.md)
+check both copy assignments for TcTIM and a displaced non-TIM complex.
 The corrected source passed 369 focused tests. Exact 0.5.0 qualification is next.
 
 The [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md) records the

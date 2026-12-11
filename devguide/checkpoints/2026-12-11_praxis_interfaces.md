@@ -5,8 +5,9 @@ and the [burial profile](../binding_interface_burial.md). BindingMT owns the
 interface evidence. MolSysMT owns molecular operations. [Praxis #19](https://git.uibcdf.org/MolI/praxis/issues/19)
 sets the scientific policy and reviews each hypothesis. TIMs independently reproduced both public routes at BindingMT
 29d07625 and MolSysMT cafa97c5b. See [#101](https://git.uibcdf.org/MolI/bindingmt/issues/101)
-and [#108](https://git.uibcdf.org/MolI/bindingmt/issues/108). Keep [#109](https://git.uibcdf.org/MolI/bindingmt/issues/109) and
-[#110](https://git.uibcdf.org/MolI/bindingmt/issues/110) as separate next studies.
+and [#108](https://git.uibcdf.org/MolI/bindingmt/issues/108). The
+[reference assessment](2026-12-11_reference_interface.md) and
+[shape complementarity](https://git.uibcdf.org/MolI/bindingmt/issues/110) are separate studies.
 
 ## Offline replay
 
@@ -97,3 +98,10 @@ A separate MolSysMT #737 check on the original models, with a diagnostic
 28 atom overlaps in 8 group pairs for A0A1I7VC25 and 33 in 16 for E0SA87.
 Limits of 0 and 10 witnesses preserved the full counts. This independent
 observation leaves the original distance screen and coordinates unchanged.
+
+With MolSysMT `3b7b8bcdf` and BindingMT `5f4a357a`, the full group axes
+matched the sorted unique group indices of all witnesses on each side.
+Limits 0, 1 and 10 preserved the axes obtained with an untruncated limit of
+100. Reversing the selections exchanged the lists. There were six groups
+per side for A0A1I7VC25 and eleven for E0SA87. Receipt in
+[MolSysMT #737](https://git.uibcdf.org/MolI/molsysmt/issues/737).
