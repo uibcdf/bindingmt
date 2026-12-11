@@ -1,5 +1,9 @@
 # Binding free energies and the first OpenMM profile
 
+The experimental OBC2/ACE estimator is implemented. See [input verification
+for evaluated AMBER results](archive/amber_evidence_integrity.md) and the
+[Reference receipt](releases/0.5.0_candidate.md).
+
 ## Recommendation
 
 Open a BindingMT section for binding free-energy calculation and inference.
@@ -81,7 +85,7 @@ the 1 M standard state.
    [OpenMM implicit solvent](https://docs.openmm.org/latest/userguide/application/02_running_sims.html#implicit-solvent) ·
    [AMBER input API](https://docs.openmm.org/latest/api-python/generated/openmm.app.amberprmtopfile.AmberPrmtopFile.html) ·
    [GBSAOBCForce API](https://docs.openmm.org/latest/api-python/generated/openmm.openmm.GBSAOBCForce.html).
-4. **Return an auditable endpoint result.** The proposed entry point is
+4. **Return an auditable endpoint result.** The entry point is
    `bindingmt.free_energy.estimate_mm_gbsa`. Its record identifies the
    endpoint, all three prepared populations, preserved mapping, frame
    selection, evaluator version and platform, effective model settings,

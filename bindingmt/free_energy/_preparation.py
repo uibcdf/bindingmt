@@ -12,9 +12,14 @@ from bindingmt._private.interface_records import _digest, _require
 from bindingmt._private.serialization import json_copy
 from bindingmt._private.site_carrier import file_sha256
 from bindingmt._private.site_records import keys, text
-from bindingmt._private.smonitor import signal
+from bindingmt._private.smonitor import (
+    CapabilityMismatchError,
+    MMGBSAInheritanceError,
+    signal,
+)
 from bindingmt._pyunitwizard import pyunitwizard as puw
 
+_MAP_DIRECTIONS = ('source_to_output_atom_indices', 'output_to_source_atom_indices')
 ROLES = ('complex', 'receptor', 'ligand')
 
 
@@ -219,3 +224,44 @@ def admit_preparation(complex_h5msm, topologies, manifest, structure_indices):
         'carrier_atom_indices': axes,
     }
     return admission, system, maps
+
+
+def admit_amber_models(complex_h5msm, topologies, manifest, structure_indices):
+    """Bind the original three mapped AMBER models before evaluation or verification."""
+    import molsysmt as msm
+
+    mechanics = msm.molecular_mechanics
+    importer = getattr(mechanics, 'import_amber_model', None)
+    compare = getattr(mechanics, 'compare_amber_parameter_inheritance', None)
+    if not callable(importer) or not callable(compare):
+        raise CapabilityMismatchError(
+            engine='MolSysMT',
+            capability='mapped AMBER import and parameter inheritance',
+        )
+    admission, carrier, maps = admit_preparation(
+        complex_h5msm, topologies, manifest, structure_indices
+    )
+    order = admission['structure_indices']
+    models = {
+        role: importer(carrier, topologies[role], maps[role], structure_indices=order)
+        for role in ROLES
+    }
+    for role, imported in models.items():
+        _require(
+            all(
+                np.array_equal(imported['atom_map'][key], maps[role][key])
+                for key in _MAP_DIRECTIONS
+            ),
+            role,
+            'MolSysMT must return the requested carrier-to-model map.',
+        )
+    reports = {}
+    for role in ('receptor', 'ligand'):
+        reports[role] = compare(models['complex'], models[role])
+        if reports[role]['inherited'] is not True:
+            raise MMGBSAInheritanceError(role=role, report=reports[role])
+    amber_evidence = {
+        'models': {role: imported['report'] for role, imported in models.items()},
+        'parameter_inheritance': reports,
+    }
+    return admission, carrier, models, amber_evidence

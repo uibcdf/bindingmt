@@ -59,3 +59,13 @@ shared metadata, verifier code or configuration is rewritten to fabricate a pass
 Keep this issue partial until its applicable source-context/hosted evidence is
 actually supplied. Independent private consumer-wheel receiving remains its own
 profile and does not clear this restriction. Broader #21/#28/#30/#47 stay open.
+
+## Internal pilot preflight on 2026-12-11
+
+[Forgejo #45](https://git.uibcdf.org/MolI/bindingmt/issues/45) tracks this
+composition. The [pilot preflight](../checkpoints/2026-12-11_audit.md)
+detects stale versions, absent dependencies and missing method capabilities
+before manual qualification. The actual editable environment failed as
+expected. Fifteen preflight and historical source-declaration tests passed.
+The frozen CI composition predates these APIs on the
+GitHub route. Private Linux evidence and hosted validation remain separate.

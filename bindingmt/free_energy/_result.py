@@ -3,6 +3,7 @@
 import json
 from collections.abc import Mapping
 from dataclasses import dataclass
+from hashlib import sha256
 from math import fsum, isclose, isfinite
 from statistics import mean, stdev
 from sys import float_info
@@ -20,6 +21,7 @@ from bindingmt._version import __version__
 
 from ._preparation import (
     ROLES,
+    admit_amber_models,
     evidence_reference,
     require_opt_in,
     role_maps,
@@ -73,6 +75,18 @@ def check_amber_evidence(evidence, manifest, structures, axes):
     carrier = None
     for role, model in models.items():
         _require(isinstance(model, Mapping), field, 'Supply the MolSysMT model report.')
+        # The provider's amber_obc2_ace_model@1 wire digest uses default
+        # JSON separators and the composed carrier axis in particle order.
+        payload = [
+            manifest['atom_maps']['complex']['n_source_atoms'],
+            [int(i) for i in axes[role]],
+        ]
+        expected_map = sha256(json.dumps(payload).encode('utf-8')).hexdigest()
+        _require(
+            model.get('atom_map_sha256') == expected_map,
+            field,
+            f'The ordered {role} map must match the imported AMBER report.',
+        )
         effective = model.get('effective')
         surface = (
             effective.get('surface_area_energy_kj_per_mol_nm2')
@@ -86,7 +100,6 @@ def check_amber_evidence(evidence, manifest, structures, axes):
             and model.get('chemical_state_index') == state
             and is_sha256(model.get('carrier_sha256'))
             and is_sha256(model.get('system_sha256'))
-            and is_sha256(model.get('atom_map_sha256'))
             and isinstance(effective, Mapping)
             and effective.get('n_particles') == len(axes[role])
             and all(
@@ -458,8 +471,43 @@ class MMGBSAResult(_InterfaceRecordIO):
 
     @arg_digest(config='bindingmt._argdigest')
     def verify_inputs(self, complex_h5msm, *, topologies):
-        """Verify the four relocated inputs and selected carrier frames against this record."""
+        """Verify relocated inputs, reimporting evaluated AMBER models without scoring.
+
+        A 0.2 result requires the MolSysMT AMBER importer and its OpenMM
+        dependencies for this check. Detached reading remains independent
+        of the engine. Reported components retain their 0.1 input checks.
+        """
         record = self.to_dict()
+        if record['format_version'] == '0.2':
+            admission, _, _, observed = admit_amber_models(
+                complex_h5msm,
+                topologies,
+                record['preparation'],
+                record['structure_indices'],
+            )
+            check_amber_evidence(
+                observed,
+                record['preparation'],
+                record['structure_indices'],
+                admission['carrier_atom_indices'],
+            )
+            for role in ROLES:
+                stored = record['amber_evidence']['models'][role]
+                actual = observed['models'][role]
+                _require(
+                    all(
+                        stored[k] == actual[k]
+                        for k in (
+                            'atom_map_sha256',
+                            'carrier_sha256',
+                            'system_sha256',
+                            'topology_sha256',
+                        )
+                    ),
+                    'amber_evidence',
+                    f'The reimported {role} model differs from the saved evidence.',
+                )
+            return admission
         return validate_mm_gbsa_preparation(
             complex_h5msm,
             topologies=topologies,

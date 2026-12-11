@@ -4,7 +4,7 @@
 
 [![MolSysSuite: Scientific Component](https://img.shields.io/badge/MolSysSuite-scientific%20component-0b7285?labelColor=24292f)](https://github.com/uibcdf/molsyssuite/blob/main/devguide/repository_badges.md#scientific-component)
 [![MolSysSuite policy](https://github.com/uibcdf/bindingmt/actions/workflows/molsyssuite-policy.yml/badge.svg?branch=main)](https://github.com/uibcdf/bindingmt/actions/workflows/molsyssuite-policy.yml)
-[![Python 3.11 | 3.12 | 3.13](https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13-3776AB?logo=python&logoColor=white)](https://github.com/uibcdf/molsyssuite/blob/main/devguide/python_policy.md)
+[![Python 3.11 | 3.12 | 3.13 | 3.14](https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-3776AB?logo=python&logoColor=white)](https://github.com/uibcdf/molsyssuite/blob/main/devguide/python_policy.md)
 [![License](https://img.shields.io/github/license/uibcdf/bindingmt)](https://github.com/uibcdf/bindingmt/blob/main/LICENSE)
 [![Codecov](https://codecov.io/gh/uibcdf/bindingmt/branch/main/graph/badge.svg)](https://app.codecov.io/gh/uibcdf/bindingmt)
 
@@ -18,7 +18,9 @@ define these operations, ownership boundaries and implementation states.
 The received docking profile is rigid-protein/small-molecule docking with
 Vina. BindingMT also has mapped BindingSite and BindingInterface workflows,
 portable H5BDM studies, Docking Explorer and an experimental OpenMM MM/GBSA
-endpoint. Complex prediction, general refinement and broader scientific
+endpoint. [Rigid template placement, mapped comparison and interface
+burial](devguide/checkpoints/2026-12-11_praxis_interfaces.md) are available
+for explicit two-partner studies. General prediction, refinement and broader scientific
 profiles remain in the [scope plan](devguide/SCIENTIFIC_SCOPE.md).
 
 Use `import bindingmt as bmt`. The distribution, viewer addon and development

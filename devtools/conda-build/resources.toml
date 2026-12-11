@@ -483,6 +483,21 @@ target = "devguide/validation/core_mvp_audit_2026-10-28.md"
 sha256 = "355e2caa3af7e4ad00ca4c5a18397a861b2e09f0bcc9241998a3e1b98404e197"
 
 [[installed_tests.support.files]]
+source = "devguide/validation/data/free_energy_lysozyme_positive_2026-12-02/positive.zip"
+target = "devguide/validation/data/free_energy_lysozyme_positive_2026-12-02/positive.zip"
+sha256 = "4eb20c74b158587f86264d52338f933a5b80e9bd320f67abd69c1eb9c21eb462"
+
+[[installed_tests.support.files]]
+source = "devguide/validation/data/free_energy_lysozyme_relaxation_2026-12-02/live-endpoint.zip"
+target = "devguide/validation/data/free_energy_lysozyme_relaxation_2026-12-02/live-endpoint.zip"
+sha256 = "24fdea413b9a5e4f3f41e1eec2e876e5b8aa1486c7fb29f8cb7d3761c9944e94"
+
+[[installed_tests.support.files]]
+source = "devguide/validation/data/free_energy_lysozyme_relaxation_2026-12-02/relaxation.zip"
+target = "devguide/validation/data/free_energy_lysozyme_relaxation_2026-12-02/relaxation.zip"
+sha256 = "13e6694a0e5a73ad086b7744608d850ea42775f5486db7a38416efc404784725"
+
+[[installed_tests.support.files]]
 source = "devguide/validation/data/free_energy_openmm_2026-12-01/receipt.json"
 target = "devguide/validation/data/free_energy_openmm_2026-12-01/receipt.json"
 sha256 = "1233e7f5078439f5b75f9f156caf0ed8ebe7176d7b5327a00745da284eadf84f"

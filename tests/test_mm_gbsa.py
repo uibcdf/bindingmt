@@ -428,3 +428,83 @@ assert 'openmm' not in sys.modules
     path.write_text('{"format": 1, "format": 2}')
     with pytest.raises(bmt.exceptions.ArgumentError, match='Duplicate'):
         MMGBSAResult.read(path, experimental=True)
+
+
+@pytest.fixture
+def evaluated_amber(tmp_path):
+    from zipfile import ZipFile
+
+    control = DATA / 'free_energy_lysozyme_relaxation_2026-12-02'
+    with ZipFile(control / 'live-endpoint.zip') as archive:
+        result = json.loads(archive.read('source/endpoint.json'))
+    with ZipFile(control / 'relaxation.zip') as archive:
+        carrier = tmp_path / 'series.h5msm'
+        carrier.write_bytes(archive.read(carrier.name))
+    paths = {role: tmp_path / f'{role}.prmtop' for role in ROLES}
+    with ZipFile(
+        DATA / 'free_energy_lysozyme_positive_2026-12-02/positive.zip'
+    ) as archive:
+        for path in paths.values():
+            path.write_bytes(archive.read(path.name))
+    return result, carrier, paths
+
+
+@pytest.mark.parametrize('changed', ['map', 'digest'])
+def test_evaluated_amber_rejects_rehashed_map_conflict(evaluated_amber, changed):
+    record, _, _ = evaluated_amber
+    MMGBSAResult(record, experimental=True)
+    if changed == 'map':
+        mapping = record['preparation']['atom_maps']['ligand']
+        output = mapping['output_to_source_atom_indices']
+        reverse = mapping['source_to_output_atom_indices']
+        i, j = output[:2]
+        output[:2] = [j, i]
+        reverse[i], reverse[j] = 1, 0
+        record['preparation_sha256'] = sha256(
+            json.dumps(
+                record['preparation'], sort_keys=True, separators=(',', ':')
+            ).encode()
+        ).hexdigest()
+    else:
+        record['amber_evidence']['models']['ligand']['atom_map_sha256'] = '3' * 64
+    rehash(record)
+    with pytest.raises(bmt.exceptions.ArgumentError, match='ordered ligand map'):
+        MMGBSAResult(record, experimental=True)
+
+
+def test_evaluated_amber_reimports_three_models_without_scoring(
+    evaluated_amber, monkeypatch
+):
+    import molsysmt as msm
+
+    record, carrier, paths = evaluated_amber
+
+    def no_scoring(*args, **kwargs):
+        pytest.fail('Verifying evidence must not evaluate energies')
+
+    monkeypatch.setattr(msm.molecular_mechanics, 'get_potential_energy', no_scoring)
+    obj = MMGBSAResult(record, experimental=True)
+    admission = obj.verify_inputs(carrier, topologies=paths)
+    assert admission['structure_indices'] == record['structure_indices']
+    record['amber_evidence']['models']['ligand']['system_sha256'] = '3' * 64
+    rehash(record)
+    altered = MMGBSAResult(record, experimental=True)
+    with pytest.raises(bmt.exceptions.ArgumentError, match='reimported ligand'):
+        altered.verify_inputs(carrier, topologies=paths)
+
+
+def test_evaluated_amber_reference_frame(evaluated_amber):
+    record, carrier, paths = evaluated_amber
+    result = estimate_mm_gbsa(
+        carrier,
+        topologies=paths,
+        preparation=record['preparation'],
+        structure_indices=record['structure_indices'][:1],
+        experimental=True,
+    )
+    actual = result.to_dict()['frames'][0]
+    for role in ROLES:
+        for term in TERMS:
+            assert actual['systems'][role][term] == pytest.approx(
+                record['frames'][0]['systems'][role][term], rel=0, abs=1e-6
+            )

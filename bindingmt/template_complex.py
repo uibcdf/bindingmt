@@ -4,6 +4,8 @@ import json
 from collections import defaultdict
 from inspect import signature
 
+import numpy as np
+import pyunitwizard as puw
 from argdigest import arg_digest
 
 from bindingmt._private.interface_records import _require
@@ -35,6 +37,23 @@ def _reject(report, code, stage, return_report, partner_index=None):
     raise TemplatePlacementError(report)
 
 
+def _finite_positions(msm, system, selection='all'):
+    coords = msm.get(
+        system,
+        element='atom',
+        selection=selection,
+        structure_indices=[0],
+        coordinates=True,
+    )
+    if coords is None:
+        return False
+    values = np.asarray(puw.get_value(coords, to_unit='nm'))
+    size = (
+        msm.get(system, n_atoms=True) if isinstance(selection, str) else len(selection)
+    )
+    return values.shape == (1, size, 3) and np.isfinite(values).all()
+
+
 def _anchor_indices(msm, partner, template, chain_index, selections):
     source_selection, template_selection = selections
     source = msm.select(partner, selection=source_selection, mask=_BACKBONE)
@@ -55,6 +74,8 @@ def _strict_fit(msm, partner, template, chain_index, restrictions, row):
     )
     if min(len(source), len(target)) < 3:
         return None, 'insufficient_anchors'
+    if not _finite_positions(msm, template, target):
+        return None, 'invalid_template_coordinates'
     fitted = msm.structure.least_rmsd_align(
         partner,
         selection=source,
@@ -164,6 +185,8 @@ def _invariant_fit(msm, partner, template, chain_index, row):
     if not requested:
         return None, 'insufficient_invariant_anchors'
     source, target = zip(*requested, strict=True)
+    if not _finite_positions(msm, template, list(target)):
+        return None, 'invalid_template_coordinates'
     fitted = msm.structure.least_rmsd_fit(
         partner,
         selection='all',
@@ -184,7 +207,10 @@ def _invariant_fit(msm, partner, template, chain_index, row):
             'anchor_mismatch': 'fitted_anchor_mismatch',
         }[fit['reason']]
     coverage['fitted_atom_pairs'] = len(fit['atom_correspondence'])
-    if fit['atom_correspondence'] != requested:
+    if (
+        fit['atom_correspondence'] != requested
+        or fit['group_correspondence'] != evidence['used_group_pairs']
+    ):
         return None, 'fitted_anchor_mismatch'
     return fitted['molecular_system'], None
 
@@ -340,6 +366,10 @@ def model_complex_from_template(
             return _reject(
                 report, 'unsupported_partner_scope', 'input', return_report, index
             )
+        if not _finite_positions(msm, partner):
+            return _reject(
+                report, 'invalid_partner_coordinates', 'input', return_report, index
+            )
         if invariant:
             fitted, reason = _invariant_fit(msm, partner, template, chain_index, row)
         else:
@@ -348,10 +378,16 @@ def model_complex_from_template(
             )
         if reason is not None:
             return _reject(report, reason, 'alignment', return_report, index)
+        if not _finite_positions(msm, fitted):
+            return _reject(
+                report, 'invalid_fitted_coordinates', 'alignment', return_report, index
+            )
         placed.append(fitted)
 
     merged = msm.merge(placed, keep_ids=True, return_report=True)
     candidate = merged['molecular_system']
+    if not _finite_positions(msm, candidate):
+        return _reject(report, 'invalid_merged_coordinates', 'assembly', return_report)
     for row, occurrence in zip(
         report['placements'], merged['report']['occurrences'], strict=True
     ):

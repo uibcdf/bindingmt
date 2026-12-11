@@ -2,24 +2,19 @@
 
 from math import fsum, isclose, isfinite
 
-import numpy as np
 from argdigest import arg_digest
 
 from bindingmt._private.interface_records import _require
 from bindingmt._private.serialization import json_copy
 from bindingmt._private.site_records import text
 from bindingmt._private.smonitor import (
-    CapabilityMismatchError,
     MMGBSAEvaluationError,
-    MMGBSAInheritanceError,
     signal,
 )
 from bindingmt._pyunitwizard import pyunitwizard as puw
 
-from ._preparation import ROLES, admit_preparation, require_opt_in
+from ._preparation import ROLES, admit_amber_models, require_opt_in
 from ._result import _REFERENCE_PLATFORM, _UNIT, MMGBSAResult, check_amber_evidence
-
-_MAP_DIRECTIONS = ('source_to_output_atom_indices', 'output_to_source_atom_indices')
 
 
 def _role_energies(msm, carrier, imported, order, role):
@@ -107,41 +102,11 @@ def estimate_mm_gbsa(
         'preparation',
         'This operation requires three prepared AMBER .prmtop files.',
     )
-    mechanics = msm.molecular_mechanics
-    importer = getattr(mechanics, 'import_amber_model', None)
-    compare = getattr(mechanics, 'compare_amber_parameter_inheritance', None)
-    if not callable(importer) or not callable(compare):
-        raise CapabilityMismatchError(
-            engine='MolSysMT',
-            capability='mapped AMBER import and parameter inheritance',
-        )
-    admission, carrier, maps = admit_preparation(
+    admission, carrier, models, amber_evidence = admit_amber_models(
         complex_h5msm, topologies, manifest, structure_indices
     )
     order = admission['structure_indices']
     state = admission['chemical_state_index']
-    models = {
-        role: importer(carrier, topologies[role], maps[role], structure_indices=order)
-        for role in ROLES
-    }
-    for role, imported in models.items():
-        _require(
-            all(
-                np.array_equal(imported['atom_map'][key], maps[role][key])
-                for key in _MAP_DIRECTIONS
-            ),
-            role,
-            'MolSysMT must return the requested carrier-to-model map.',
-        )
-    reports = {}
-    for role in ('receptor', 'ligand'):
-        reports[role] = compare(models['complex'], models[role])
-        if reports[role]['inherited'] is False:
-            raise MMGBSAInheritanceError(role=role, report=reports[role])
-    amber_evidence = {
-        'models': {role: imported['report'] for role, imported in models.items()},
-        'parameter_inheritance': reports,
-    }
     check_amber_evidence(
         amber_evidence, manifest, order, admission['carrier_atom_indices']
     )

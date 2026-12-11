@@ -373,6 +373,7 @@ def test_invariant_pairs_keep_full_axes_and_exact_atom_order(tmp_path, invariant
         ('zero', 'indeterminate', 'insufficient_invariant_anchors'),
         ('degenerate', 'indeterminate', 'degenerate_invariant_anchors'),
         ('reordered', 'failed', 'fitted_anchor_mismatch'),
+        ('groups', 'failed', 'fitted_anchor_mismatch'),
     ],
 )
 def test_invariant_rejections_preserve_evidence(
@@ -395,13 +396,18 @@ def test_invariant_rejections_preserve_evidence(
             return proof(*args, **kwargs, max_alignment_cells=1)
 
         monkeypatch.setattr(msm.topology, 'get_invariant_sequence_pairs', limited_proof)
-    if scenario == 'reordered':
+    if scenario in ('groups', 'reordered'):
         fit = msm.structure.least_rmsd_fit
 
         @wraps(fit)
         def reordered_fit(*args, **kwargs):
             fitted = fit(*args, **kwargs)
-            fitted['report']['atom_correspondence'].reverse()
+            field = (
+                'group_correspondence'
+                if scenario == 'groups'
+                else 'atom_correspondence'
+            )
+            fitted['report'][field].reverse()
             return fitted
 
         monkeypatch.setattr(msm.structure, 'least_rmsd_fit', reordered_fit)
@@ -602,3 +608,38 @@ def test_interface_comparison_reports_missing_geometry_and_template_coverage(
         bmt.compare_interface_models(
             dict(bad=bad), reference_id='bad', cutoff='4 angstrom'
         )
+
+
+@pytest.mark.parametrize('policy', ['strict', 'invariant'])
+@pytest.mark.parametrize(
+    ('side', 'atom'), [('partner', 0), ('partner', 4), ('template', 0), ('template', 4)]
+)
+def test_nonfinite_placement_coordinates(tmp_path, owners, policy, side, atom):
+    atoms = _peptide(['ALA', 'GLY', 'VAL'])
+    partner = _pdb(tmp_path, 'source', [('X', atoms)])
+    template = _pdb(
+        tmp_path, 'two', [('A', _in_template(atoms, 0)), ('B', _in_template(atoms, 1))]
+    )
+    target = partner if side == 'partner' else template
+    coords = _coordinates(target).copy()
+    coords[atom, 0] = np.nan
+    msm.set(
+        target,
+        element='atom',
+        coordinates=bmt.pyunitwizard.quantity(coords[None, ...], 'nm'),
+    )
+    args = ([partner, partner], template, ['A', 'B'])
+    result, report = bmt.model_complex_from_template(
+        *args, anchor_policy=policy, return_report=True
+    )
+    np.testing.assert_array_equal(_coordinates(target), coords)
+    if side == 'template' and atom == 4:
+        assert report['status'] == 'placed' and np.isfinite(_coordinates(result)).all()
+        return
+    assert result is None and report['status'] == 'failed'
+    assert report['reason']['partner_index'] == 0
+    assert report['reason']['code'] == f'invalid_{side}_coordinates'
+    assert all(p['maps'] is None for p in report['placements'])
+    with pytest.raises(bmt.exceptions.TemplatePlacementError) as error:
+        bmt.model_complex_from_template(*args, anchor_policy=policy)
+    assert error.value.report['reason'] == report['reason']

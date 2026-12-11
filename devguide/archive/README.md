@@ -4,9 +4,10 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (95)
+### Resolved (97)
 
 - [`add_displaced_search_domain_control_to_1iep_validation.md`](add_displaced_search_domain_control_to_1iep_validation.md) — [#15](https://github.com/uibcdf/bindingmt/issues/15) — Add displaced-search-domain control to 1IEP validation *(resolved, measured)*
+- [`amber_evidence_integrity.md`](amber_evidence_integrity.md) — [#112](https://git.uibcdf.org/MolI/bindingmt/issues/112) — Verify evaluated AMBER result maps offline and reimport original models on explicit input verification. *(resolved, measured)*
 - [`audit_coordinate_record_admission.md`](audit_coordinate_record_admission.md) — [#90](https://github.com/uibcdf/bindingmt/issues/90) — Offline coordinate audits disagree with the existing pose-record admission. *(resolved, reproduced)*
 - [`audit_pose_identity_admission.md`](audit_pose_identity_admission.md) — [#91](https://github.com/uibcdf/bindingmt/issues/91) — Offline audits accept malformed pose identities/ranks or leak array comparison errors. *(resolved, reproduced)*
 - [`audit_result_scoring_stages.md`](audit_result_scoring_stages.md) — [#76](https://github.com/uibcdf/bindingmt/issues/76) — Attribute per-pose scoring histories correctly inside saved result audits. *(resolved, measured)*
@@ -56,6 +57,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`molecular_input_os_resource_error.md`](molecular_input_os_resource_error.md) — [#116](https://github.com/uibcdf/bindingmt/issues/116) — Molecular input normalization wraps an original OS ENOMEM failure as invalid input. *(resolved, reproduced)*
 - [`normalize_vina_box_numbers_after_unit_conversion.md`](normalize_vina_box_numbers_after_unit_conversion.md) — [#13](https://github.com/uibcdf/bindingmt/issues/13) — Normalize Vina box numbers after unit conversion *(resolved, measured)*
 - [`offline_audits_mask_memory_failures.md`](offline_audits_mask_memory_failures.md) — [#95](https://github.com/uibcdf/bindingmt/issues/95) — Offline record audits translate native memory failures into inconsistent data. *(resolved, reproduced)*
+- [`placement_geometry_integrity.md`](placement_geometry_integrity.md) — [#111](https://git.uibcdf.org/MolI/bindingmt/issues/111) — Reject nonfinite placement coordinates and inconsistent invariant group order. *(resolved, measured)*
 - [`portable_fixed_pose_scoring_notebook.md`](portable_fixed_pose_scoring_notebook.md) — [#105](https://github.com/uibcdf/bindingmt/issues/105) — Run the fixed-pose scoring example from ordinary installed environments. *(resolved, measured)*
 - [`pose_coordinate_record_admission.md`](pose_coordinate_record_admission.md) — [#86](https://github.com/uibcdf/bindingmt/issues/86) — Pose records reject their empty output and leak coordinate field/unit errors. *(resolved, measured)*
 - [`pose_reference_loading.md`](pose_reference_loading.md) — [#37](https://github.com/uibcdf/bindingmt/issues/37) — Pair docking reference frames explicitly and expose viewer failures. *(resolved, measured)*

@@ -1,10 +1,8 @@
 # New-machine development handoff
 
-The [TIMs interface checkpoint](checkpoints/2026-12-11_praxis_interfaces.md)
-covers mapped contact and orientation comparison and accelerated burial.
-Praxis owns independent receiving and review. The next BindingMT work
-addresses [placement integrity](https://git.uibcdf.org/MolI/bindingmt/issues/111)
-and [AMBER map integrity](https://git.uibcdf.org/MolI/bindingmt/issues/112).
+Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
+The [TIMs interface pilot](checkpoints/2026-12-11_praxis_interfaces.md)
+and audit corrections have focused evidence. Exact 0.5.0 qualification is next.
 
 For the transition to case-led work, start from Forgejo `main` with the
 [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md) and the
