@@ -460,3 +460,65 @@ def test_injected_negative_child_observation_is_preserved_with_its_status(
         tmp_path / 'injected-software-only.json', experimental=True
     )
     assert restored.to_dict() == result.to_dict()
+
+
+@pytest.mark.parametrize('distance', [0.31, 2.5])
+def test_cell_list_matches_all_three_contexts_and_reopens(tmp_path, distance):
+    system = spheres(distance=distance)
+    baseline = sides(calculate(system))
+    with puw.context(default_form='pint', standard_units=['pm', 'fs']):
+        reference = calculate(system, probe_radius='140 pm')
+        result = calculate(system, use_cell_list=True, probe_radius='140 pm')
+        np.testing.assert_allclose(sides(result), baseline, rtol=2e-14, atol=0)
+        calc = result.surface_calculation
+        assert all(c['options']['use_cell_list'] is True for c in calc['calls'])
+        assert calc['resources']['route'] == 'explicit_cell_list_cartesian_cpu_one'
+        assert (
+            0
+            < calc['resources']['grid_cells_bound']
+            <= calc['resources']['max_grid_cells']
+        )
+        for key in ('participants', 'totals', 'numerical'):
+            assert calc[key] == reference.surface_calculation[key]
+        result.save(tmp_path / 'cell.json')
+    saved = bmt.BindingInterface.read(tmp_path / 'cell.json', experimental=True)
+    assert saved.to_dict() == result.to_dict()
+    saved.check_burial_context(system, source_id='authored-spheres')
+    with pytest.raises(bmt.exceptions.ArgumentError):
+        saved.check_burial_context(spheres(distance=0.6), source_id='authored-spheres')
+    for change in ('route', 'flag', 'bound'):
+        record = saved.to_dict()
+        c = record['analyses']['surface']['calculation']
+        if change == 'flag':
+            c['calls'][2]['options']['use_cell_list'] = False
+        elif change == 'bound':
+            c['resources']['max_grid_cells'] = 1
+        else:
+            c['resources']['route'] = 'explicit_bruteforce_cartesian_cpu_one'
+        record['content_sha256'] = _digest(record)
+        with pytest.raises(bmt.exceptions.ArgumentError):
+            bmt.BindingInterface.from_dict(record, experimental=True)
+
+
+def test_cell_list_explicit_limits_no_silent_fallback(monkeypatch):
+    source = spheres()
+
+    def forbidden(*args, **kwargs):
+        pytest.fail('Budget refusal must precede all SASA calls')
+
+    monkeypatch.setattr(msm.physchem, 'get_sasa', forbidden)
+    for options in (dict(max_grid_cells=1), dict(max_surface_evaluations=1)):
+        with pytest.raises(bmt.exceptions.ArgumentError):
+            calculate(source, use_cell_list=True, **options)
+    with pytest.raises(bmt.exceptions.ArgumentError):
+        calculate(source, use_cell_list='auto')
+    calls = []
+
+    def failure(*args, **kwargs):
+        calls.append(kwargs['use_cell_list'])
+        raise NotImplementedError
+
+    monkeypatch.setattr(msm.physchem, 'get_sasa', failure)
+    with pytest.raises(NotImplementedError):
+        calculate(source, use_cell_list=True)
+    assert calls == [True]

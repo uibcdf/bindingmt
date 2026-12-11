@@ -7,7 +7,8 @@ Recorded 2026-11-12 before implementation. Status: **bounded N2 source profile i
 
 `calculate_interface_burial(molecular_system, *, participants, structure_index,
 source_id, probe_radius, n_sphere_points, hydrogen_policy, atom_map=None,
-source_structure_index=None, max_surface_evaluations=20000000)` returns immutable
+source_structure_index=None, max_surface_evaluations=20000000,
+use_cell_list=False, max_grid_cells=8000000)` returns immutable
 `BindingInterface`. Two nonempty unique disjoint selections name participants.
 The input is a native MolSys with one explicitly chosen whole Cartesian structure,
 chemistry/state/H representation admitted by the caller and stable for the call.
@@ -24,7 +25,7 @@ the selected A union B; reporting selection never silently removes occluders.
 For identical supplied coordinates, element/radius/H model and sample directions,
 calculate three independent owner-extracted contexts: A, B and A union B. Invoke
 `msm.physchem.get_sasa` on each, engine MolSysMT, all atoms, local structure 0,
-pbc=False, use_gpu=False, use_cell_list=False, parallel=False, num_threads=1.
+pbc=False, use_gpu=False, the declared use_cell_list boolean, parallel=False, num_threads=1.
 BindingMT composes both atomic losses, side sums, total and explicit mean-side area:
 
 ```text
@@ -38,6 +39,19 @@ Never double one side or substitute MolSysMT's tabulated residue descriptors.
 No surface, neighbor or sampling kernel/radius table is implemented locally.
 Atom-to-group contributions use actual owner group correspondence and retain
 atomic witnesses; missing group identities preserve partial coverage, not zero.
+
+## Opt-in CPU cell lists
+
+[BindingMT #108](https://git.uibcdf.org/MolI/bindingmt/issues/108) adds
+`use_cell_list=True` on all three calls. The reader checks the route
+`explicit_cell_list_cartesian_cpu_one`, the three actual flags, and
+`grid_cells_bound <= max_grid_cells`. The default remains brute force.
+Both paths use the same conservative all-pairs bound below. On the accelerated
+path the product of (ceil(union span / minimum radius) + 2) over the three
+dimensions additionally limits the grid of each extraction. This bounds
+the provider's head entries for the qualified nonperiodic CPU route.
+It is a resource admission estimate. There is no silent fallback.
+[Whole-dimer replay](checkpoints/2026-12-11_praxis_interfaces.md).
 
 ## Context and quantity proof
 

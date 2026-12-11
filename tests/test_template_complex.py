@@ -451,3 +451,154 @@ def test_invariant_requires_provider_and_owns_anchor_selection(monkeypatch):
     assert candidate is None
     assert report['status'] == 'indeterminate'
     assert report['reason']['code'] == 'invariant_proof_unavailable'
+
+
+@pytest.fixture
+def comparison_inputs(tmp_path, owners):
+    peptide = _peptide(['ALA', 'GLY', 'VAL'])
+    second = [(*a[:3], a[3] + np.array([4.0, 3.0, 0.0])) for a in peptide]
+    monomer = _pdb(tmp_path, 'query', [('X', peptide)])
+    template = _pdb(tmp_path, 'dimer', [('A', peptide), ('B', second)])
+
+    def make(order='AB', motion=None, restrict=False):
+        model, r = bmt.model_complex_from_template(
+            [monomer, monomer],
+            template,
+            list(order),
+            hypothesis_id='test-' + order,
+            anchor_selections=[('group_name=="ALA"', 'group_name=="ALA"')] * 2
+            if restrict
+            else None,
+            return_report=True,
+        )
+        assert r['status'] == 'placed'
+        if motion:
+            xyz = _coordinates(model).copy()
+            if motion == 'joint':
+                xyz = xyz @ _ROTATIONS[1] + _SHIFTS[1]
+            else:
+                xyz[len(peptide) :, 2] += 2.0
+            msm.set(
+                model,
+                element='atom',
+                coordinates=bmt.pyunitwizard.quantity(xyz[None, ...], 'nm'),
+            )
+        return dict(molecular_system=model, placement=r)
+
+    base = make()
+    base['template'] = template
+    return base, make
+
+
+def test_compare_models_fixed_swapped_subset_and_joint_motion(comparison_inputs):
+    base, make = comparison_inputs
+    entries = dict(
+        base=base,
+        reverse=make('BA'),
+        joint=make(motion='joint'),
+        other=make(motion='apart'),
+    )
+    before = [
+        _coordinates(item['molecular_system']).copy() for item in entries.values()
+    ]
+    result = bmt.compare_interface_models(
+        entries,
+        reference_id='base',
+        cutoff='0.4 nm',
+        subset_ids=['base', 'reverse', 'joint'],
+        swap_ids=['reverse'],
+    )
+    assert json.loads(json.dumps(result, allow_nan=False)) == result
+    models = result['models']
+    pairs = models['base']['contacts']['pairs']
+    assert pairs and any([j, i] not in pairs for i, j in pairs)
+    assert result['subset']['intersection'] == result['subset']['union'] == pairs
+    assert result['all_models']['intersection'] == []
+    assert models['base']['template']['model_vs_template']['shared'] == pairs
+    assert models['reverse']['roles']['A']['copy_id'] == 'copy-1'
+    assert models['other']['vs_reference']['lost'] == pairs
+    for name, row in models.items():
+        for direction in ('B_after_fit_A', 'A_after_fit_B'):
+            assert row['orientation'][direction]['rmsd_nm'] == pytest.approx(
+                2.0 if name == 'other' else 0.0, abs=1e-10
+            )
+    for original, item in zip(before, entries.values()):
+        np.testing.assert_array_equal(original, _coordinates(item['molecular_system']))
+    with bmt.pyunitwizard.context(default_form='pint', standard_units=['pm', 'fs']):
+        fixed = bmt.compare_interface_models(
+            {'base': base, 'reverse': entries['reverse']},
+            reference_id='base',
+            cutoff='400 pm',
+        )
+    assert fixed['models']['reverse']['contacts']['pairs'] == sorted(
+        [[j, i] for i, j in pairs]
+    )
+    assert fixed['method']['cutoff_nm'] == pytest.approx(0.4)
+
+
+def test_compare_models_missing_maps_rejection_and_limits(comparison_inputs):
+    base, make = comparison_inputs
+    sparse = make()
+    sparse['placement']['placements'][0]['maps']['group'] = []
+    failed = dict(
+        placement=dict(
+            schema_version='0.1',
+            status='indeterminate',
+            reason={'code': 'alignment_conflicting'},
+        )
+    )
+    cases = dict(base=base, partial=sparse, rejected=failed)
+    result = bmt.compare_interface_models(
+        cases, reference_id='base', cutoff='0.4 nm', subset_ids=['rejected']
+    )
+    assert result['subset']['intersection'] is None
+    assert result['all_models']['unavailable_ids'] == ['rejected']
+    assert result['all_models']['support'][0]['n_assessable'] == 1
+    record = result['models']['partial']
+    assert record['vs_reference']['lost'] == []
+    assert (
+        record['vs_reference']['unassessable']
+        == result['models']['base']['contacts']['pairs']
+    )
+    assert record['orientation']['B_after_fit_A']['status'] == 'undefined'
+    for options in (
+        {'subset_ids': ['missing']},
+        {'swap_ids': ['base', 'base']},
+        {'max_dense_pairs': 1},
+    ):
+        with pytest.raises(bmt.exceptions.ArgumentError):
+            bmt.compare_interface_models(
+                cases, reference_id='base', cutoff='4 angstrom', **options
+            )
+    sparse['placement']['placements'][0]['maps']['atom'].append([1, 1])
+    with pytest.raises(bmt.exceptions.ArgumentError):
+        bmt.compare_interface_models(cases, reference_id='base', cutoff='4 angstrom')
+
+
+def test_interface_comparison_reports_missing_geometry_and_template_coverage(
+    comparison_inputs,
+):
+    base, make = comparison_inputs
+    sparse = make(restrict=True)
+    sparse['template'] = base['template']
+    inputs = dict(base=base, missing={'placement': base['placement']}, sparse=sparse)
+    result = bmt.compare_interface_models(
+        inputs, reference_id='base', cutoff='4 angstrom'
+    )
+    assert result['models']['missing']['reason']['code'] == 'missing_geometry'
+    assert result['all_models']['unavailable_ids'] == ['missing']
+    c = result['models']['sparse']['template']
+    assert c['coverage'] == 'partial' and c['unmapped_contact_pairs']
+    assert c['model_vs_template']['gained'] == []
+    assert c['model_vs_template']['unassessable'] == [
+        pair for pair in result['models']['base']['contacts']['pairs'] if pair != [0, 0]
+    ]
+    for row in result['all_models']['support']:
+        expected = ['base', 'sparse'] if row['pair'] == [0, 0] else ['base']
+        assert row['template_present_ids'] == row['template_assessable_ids'] == expected
+    bad = make()
+    bad['placement']['placements'][0]['output_chain_id'] = 'wrong'
+    with pytest.raises(bmt.exceptions.ArgumentError):
+        bmt.compare_interface_models(
+            dict(bad=bad), reference_id='bad', cutoff='4 angstrom'
+        )

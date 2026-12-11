@@ -1,0 +1,78 @@
+# TIMs interface review on 2026-12-11
+
+Start from the [comparison contract](../pending_proposals/mapped_interface_models.md)
+and the [burial profile](../binding_interface_burial.md). BindingMT owns the
+interface evidence. MolSysMT owns molecular operations. [Praxis #19](https://git.uibcdf.org/MolI/praxis/issues/19)
+sets the scientific policy and reviews each hypothesis. Await its independent
+replay. Keep [#109](https://git.uibcdf.org/MolI/bindingmt/issues/109) and
+[#110](https://git.uibcdf.org/MolI/bindingmt/issues/110) as separate next studies.
+
+## Offline replay
+
+Use the [five shared originals](../shared_development_data.md) from #107.
+TIMs owns the revision archive, SHA-256
+`4a10cc1a945da759aa70ea1028b59d0c33c8cc2cc750b6c46847f8bd9e268845`.
+The script reads two H5MSM members and the archived reviews directly. It
+executes only tracked BindingMT code and the installed providers.
+
+```bash
+script=devguide/validation/data/template_complex_tims_2026-12-11/review_interfaces.py
+archive="$HOME/repos@Projects/TIMs/devguide/evidence/revision_homodimeros_2026-12-11.tar.gz"
+shared=/fast_data_2/MolI/bindingmt/local_data/tims-invariant-anchors-2026-12-11
+python -B "$script" "$archive" --compare "$shared"
+python -B "$script" "$archive"
+python -B "$script" "$archive" --brute A0A1I7VC25
+```
+
+The six reconstructions verify the original maps and fitted pairs. The
+retained coordinates agree with H5MSM to 1e-12 nm. Rows below use fixed A,B
+roles and heavy atoms within 0.5 nm. RMSD is for B after fitting A using
+common N/CA/C/O atoms. The retained proposal for each sequence is the
+internal baseline. Four excluded models are diagnostic only.
+
+| Query | Template | Group pairs | B RMSD (nm) | Shared with projected template |
+| --- | --- | ---: | ---: | ---: |
+| A0A1I7VC25 | 1TPD | 86 | 0 | 26 |
+| A0A1I7VC25 | 1TCD | 98 | 0.19679005 | 27 |
+| A0A1I7VC25 | 2JK2 | 122 | 0.19814841 | 78 |
+| E0SA87 | 1TPD | 124 | 0.50256850 | 10 |
+| E0SA87 | 1TCD | 89 | 0.24762214 | 13 |
+| E0SA87 | 2JK2 | 103 | 0 | 44 |
+
+A0A1I7VC25 has 77 common and 130 distinct pairs, E0SA87 has 70 and 147.
+The single retained subsets have 86 and 103 respectively. Projection uses
+only mapped template groups. Coverage differs among templates. Neither
+frequency nor template agreement estimates a binding probability.
+
+## Surface evidence
+
+On Ixtlilton, 240 sampling points, 0.14 nm probe, supplied heavy atoms,
+6,400,000,000 worst-case evaluations and the default grid limit gave
+13.06758654 nm² for A0A1I7VC25 and 14.75206951 nm² for E0SA87 (mean side).
+Both accelerated records reopened and passed context verification. The
+paired A0A1I7VC25 run with MolSysMT 5e7703e57 measured 75.89 s brute force
+and 2.13 s cell list for the public calculation, excluding save and read.
+The serialized participants including per-atom areas and group contributions,
+totals, numerical flags, context and probe were equal. A single warm process
+on one host establishes a case measurement only.
+
+## Execution and limits
+
+Linux Python 3.14.10, one CPU, nice 10, 13 GiB available reserve, one native
+worker. After an interrupted import during an edit of MolSysMT's build
+namespace, validation used a clean source export of
+`fd8c83ba518eac09d4817339909177f58705ba03` and native extension SHA-256
+`0a0d24ae5f1c15c47eae91b22a089ff2f2f5f25a66762825437786f6e3e4a78a`
+from the #107 profile. The replay passed on that composition. The 279
+focused tests passed including template placement, comparison, contact,
+burial, interface, JSON order, selection, argument, exception and reporting
+contracts. The temporary dependency overlay supplied unyt and Vina.
+Build versions in editable installs can lag the Python sources. Source
+identities above take precedence for this receipt. No remote CI, full-suite
+or release qualification is claimed.
+
+A separate MolSysMT #737 check on the original models, with a diagnostic
+0.04 nm vdW threshold, heavy atoms and exclusion through three bonds, found
+28 atom overlaps in 8 group pairs for A0A1I7VC25 and 33 in 16 for E0SA87.
+Limits of 0 and 10 witnesses preserved the full counts. This independent
+observation leaves the original distance screen and coordinates unchanged.

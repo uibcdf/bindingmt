@@ -1,0 +1,485 @@
+"""Reference-free concordance on explicit query axes of two assigned partners."""
+
+from collections.abc import Mapping
+from math import isfinite
+
+import pyunitwizard as puw
+from argdigest import arg_digest
+
+from bindingmt._private.interface_contacts import CUTOFF_FIELD, length_values
+from bindingmt._private.interface_records import _digest, _require
+from bindingmt._private.serialization import json_copy
+from bindingmt._private.smonitor import signal
+from bindingmt.contacts import calculate_interface_contacts
+from bindingmt.template_complex import _BACKBONE_NAMES
+
+_ROLES = ('A', 'B')
+
+
+def _rows(pairs):
+    return [list(pair) for pair in sorted(pairs)]
+
+
+def _check(condition, reason):
+    _require(condition, 'models', reason)
+
+
+def _mapping(rows):
+    _check(
+        isinstance(rows, list)
+        and all(
+            isinstance(row, list)
+            and len(row) == 2
+            and all(type(i) is int and i >= 0 for i in row)
+            for row in rows
+        ),
+        'Supply pairs of nonnegative original and output indices.',
+    )
+    by_output = {dst: src for src, dst in rows}
+    _check(
+        len(by_output) == len(rows) == len(set(by_output.values())),
+        'Each copy map must be one-to-one.',
+    )
+    return by_output
+
+
+def _chain(msm, system, row, template=False):
+    prefix = 'template' if template else 'output'
+    idx = row.get(prefix + '_chain_index')
+    labels = msm.get(system, element='chain', chain_id=True)
+    _check(
+        type(idx) is int
+        and 0 <= idx < len(labels)
+        and labels[idx] == row.get(prefix + '_chain_id'),
+        'Chain assignment differs from the supplied molecular system.',
+    )
+    return f'chain_index == {idx}'
+
+
+def _axes(msm, system, row, template):
+    selector = _chain(msm, system, row, template)
+    data = msm.get(
+        system,
+        element='atom',
+        selection=selector,
+        atom_index=True,
+        atom_name=True,
+        group_index=True,
+        group_name=True,
+        output_type='dictionary',
+    )
+    heavy = list(
+        map(int, msm.select(system, selection=selector + ' and atom_type != "H"'))
+    )
+    fit = row.get('fit')
+    _check(
+        isinstance(fit, dict) and fit.get('status') == 'ok',
+        'Require a successful fit per placed copy.',
+    )
+    if row.get('anchor_evidence') is not None:
+        evidence = row['anchor_evidence']
+        _check(
+            isinstance(evidence, dict)
+            and isinstance(evidence.get('proof'), dict)
+            and evidence['proof'].get('status') == 'evaluated'
+            and isinstance(evidence.get('used_group_pairs'), list)
+            and evidence['used_group_pairs'] == fit.get('group_correspondence')
+            and isinstance(evidence.get('requested_atom_pairs'), list)
+            and evidence['requested_atom_pairs'] == fit.get('atom_correspondence'),
+            'The fitted anchors disagree with placement evidence.',
+        )
+    maps = fit if template else row['maps']
+    groups = _mapping(maps.get('group_correspondence' if template else 'group'))
+    atoms = _mapping(maps.get('atom_correspondence' if template else 'atom'))
+    _check(
+        groups.keys() <= set(data['group_index'])
+        and atoms.keys() <= set(data['atom_index']),
+        'Mapped atoms and groups must belong to the assigned chain.',
+    )
+    if not template:
+        _check(
+            len(atoms) == len(data['atom_index']), 'Map every atom of the output chain.'
+        )
+    backbone = {}
+    labels = {}
+    heavy_set = set(heavy)
+    for atom, g, name, res in zip(
+        data['atom_index'],
+        data['group_index'],
+        data['atom_name'],
+        data['group_name'],
+        strict=True,
+    ):
+        if atom not in heavy_set or g not in groups:
+            continue
+        group = groups[g]
+        labels[group] = str(res)
+        if name in _BACKBONE_NAMES and atom in atoms:
+            key = atoms[atom]
+            backbone[key] = (int(atom), group, str(name))
+    unmapped = sorted(
+        {
+            int(g)
+            for atom, g in zip(data['atom_index'], data['group_index'], strict=True)
+            if atom in heavy_set and g not in groups
+        }
+    )
+    return dict(
+        heavy=heavy, groups=groups, labels=labels, backbone=backbone, unmapped=unmapped
+    )
+
+
+def _contacts(msm, system, rows, source_id, cutoff, budget, *, template=False):
+    _check(
+        msm.get_form(system) == 'molsysmt.MolSys'
+        and msm.get(system, n_structures=True) == 1,
+        'Supply one native structure per model and template.',
+    )
+    axes = [_axes(msm, system, row, template) for row in rows]
+    interface = calculate_interface_contacts(
+        system,
+        participants={name: axis['heavy'] for name, axis in zip(_ROLES, axes)},
+        structure_index=0,
+        source_id=source_id,
+        cutoff=cutoff,
+        max_dense_pairs=budget,
+    )
+    calc = interface.contact_calculation
+    a, b = [axis['groups'] for axis in axes]
+    mapped = {(a[i], b[j]) for i, j in calc['group_pairs'] if i in a and j in b}
+    coverage = [set(axis['labels']) for axis in axes]
+    record = dict(
+        pairs=_rows(mapped),
+        mapped_groups=[sorted(s) for s in coverage],
+        unmapped_groups=[axis['unmapped'] for axis in axes],
+        coverage='partial' if any(axis['unmapped'] for axis in axes) else 'complete',
+        mapping_basis='fitted_groups' if template else 'copy_maps',
+        unmapped_contact_pairs=[
+            p for p in calc['group_pairs'] if p[0] not in a or p[1] not in b
+        ],
+        source_id=source_id,
+        context=calc['context'],
+        cutoff=calc['cutoff'],
+        resources=calc['resources'],
+        original_group_pairs=calc['group_pairs'],
+        heavy_atom_indices=[axis['heavy'] for axis in axes],
+    )
+    return record, axes
+
+
+def _seen(record, pair):
+    return all(i in index for i, index in zip(pair, record['mapped_groups']))
+
+
+def _difference(base, other):
+    left, right = ({tuple(p) for p in c['pairs']} for c in (base, other))
+    missing = {
+        pair for pair in left | right if not (_seen(base, pair) and _seen(other, pair))
+    }
+    return dict(
+        shared=_rows(left & right),
+        gained=_rows(right - left - missing),
+        lost=_rows(left - right - missing),
+        unassessable=_rows(missing),
+    )
+
+
+def _summary(records, ids):
+    evaluated = [k for k in ids if records[k]['status'] == 'evaluated']
+    skipped = [k for k in ids if k not in evaluated]
+    templates = {
+        k: records[k]['template']
+        for k in evaluated
+        if records[k]['template'] is not None
+    }
+    projected = {k: {tuple(p) for p in c['pairs']} for k, c in templates.items()}
+    pairs = {k: {tuple(p) for p in records[k]['contacts']['pairs']} for k in evaluated}
+    union = set().union(*pairs.values())
+    common = set.intersection(*pairs.values()) if pairs else None
+    support = []
+    for pair in sorted(union):
+        observed = [k for k in evaluated if pair in pairs[k]]
+        unknown = [k for k in evaluated if not _seen(records[k]['contacts'], pair)]
+        sources = [k for k, c in templates.items() if _seen(c, pair)]
+        support.append(
+            dict(
+                pair=list(pair),
+                present_ids=observed,
+                unassessable_ids=unknown,
+                template_present_ids=[k for k in sources if pair in projected[k]],
+                template_assessable_ids=sources,
+                n_present=len(observed),
+                n_assessable=len(evaluated) - len(unknown),
+            )
+        )
+    return dict(
+        model_ids=list(ids),
+        evaluated_ids=evaluated,
+        unavailable_ids=skipped,
+        template_ids=list(templates),
+        partial_map_ids=[
+            k for k in evaluated if records[k]['contacts']['coverage'] == 'partial'
+        ],
+        intersection=None if common is None else _rows(common),
+        union=_rows(union) if pairs else None,
+        support=support,
+    )
+
+
+def _paired_axes(axes, reference_axes):
+    paired = []
+    for side, ref in zip(axes, reference_axes):
+        labels = side['labels']
+        _check(
+            all(
+                labels[i] == ref['labels'][i]
+                for i in labels.keys() & ref['labels'].keys()
+            ),
+            'Mapped query residues must retain their identity.',
+        )
+        a, b = side['backbone'], ref['backbone']
+        keys = sorted(a.keys() & b.keys())
+        _check(
+            all(a[k][1:] == b[k][1:] for k in keys),
+            'Mapped backbone atoms must retain group and name.',
+        )
+        paired.append([[a[k][0], b[k][0]] for k in keys])
+    return paired
+
+
+def _orientation(msm, system, reference, pairs, side):
+    anchors, measured = pairs[side], pairs[1 - side]
+    result = dict(
+        fitted_role=_ROLES[side],
+        measured_role=_ROLES[1 - side],
+        fit_atom_pairs=anchors,
+        measured_atom_pairs=measured,
+        status='undefined',
+        reason=None,
+        rmsd_nm=None,
+    )
+    if len(anchors) < 3 or not measured:
+        result['reason'] = 'insufficient_mapped_backbone'
+        return result
+    fit = msm.structure.least_rmsd_fit(
+        system,
+        selection='all',
+        selection_fit=[i for i, j in anchors],
+        structure_indices=[0],
+        reference_molecular_system=reference,
+        reference_selection_fit=[j for i, j in anchors],
+        reference_structure_index=0,
+        return_report=True,
+        use_gpu=False,
+        precision='double',
+    )
+    report = fit['report']
+    if report['status'] == 'rejected':
+        result['reason'] = report['reason']
+        return result
+    _check(
+        report['status'] == 'ok'
+        and report['atom_correspondence'] == anchors
+        and set(report['moving_atom_indices'])
+        == set(range(msm.get(system, n_atoms=True))),
+        'Require the exact mapped fit and joint motion of both copies.',
+    )
+    rmsd = msm.structure.get_rmsd(
+        fit['molecular_system'],
+        selection=[i for i, j in measured],
+        structure_indices=[0],
+        reference_molecular_system=reference,
+        reference_selection=[j for i, j in measured],
+        reference_structure_index=0,
+        use_gpu=False,
+        parallel=False,
+        num_threads=1,
+    )
+    value = float(puw.get_value(rmsd, to_unit='nm')[0])
+    _check(isfinite(value) and value >= 0, 'Require a finite partner RMSD.')
+    result.update(status='evaluated', rmsd_nm=value, transform=report['transforms'][0])
+    return result
+
+
+def _models(ids, models, field):
+    _require(
+        isinstance(ids, (tuple, list))
+        and all(isinstance(k, str) and k in models for k in ids)
+        and len(ids) == len(set(ids)),
+        field,
+        'Supply distinct known model IDs.',
+    )
+    return list(ids)
+
+
+@signal(tags=['api', 'interface', 'comparison'])
+@arg_digest(config='bindingmt._argdigest')
+def compare_interface_models(
+    models, *, reference_id, cutoff, subset_ids=None, swap_ids=(), max_dense_pairs=65536
+):
+    """Compare mapped heavy-atom contacts and relative orientation on two query axes.
+
+    Supply a mapping of model IDs to molecular_system and placement (a report
+    from model_complex_from_template), optionally with its template. Each
+    partner must refer to the same original group and atom indices throughout
+    the series. Chain assignment follows placement order unless explicitly
+    reversed for a model in swap_ids. The caller certifies equivalence.
+    A rejected placement has no molecular system and stays outside coverage.
+
+    reference_id names the internal baseline. Contact pairs are original
+    zero-based group indices in A,B order. The two RMSDs in nm use common
+    N/CA/C/O atoms after moving both partners with the opposite partner's fit.
+    subset_ids requests a separate summary without altering the baseline.
+    Return detached JSON. No model is admitted or statistically weighted here.
+    """
+    import molsysmt as msm
+
+    from bindingmt import __version__
+
+    _check(
+        all(isinstance(k, str) and k.strip() for k in models),
+        'Use nonempty string model IDs.',
+    )
+    _require(
+        reference_id in models, 'reference_id', 'Name a placed model in this series.'
+    )
+    swaps = _models(swap_ids, models, 'swap_ids')
+    subset = None if subset_ids is None else _models(subset_ids, models, 'subset_ids')
+    records = {}
+    axes = {}
+    for key, entry in models.items():
+        _check(
+            isinstance(entry, Mapping)
+            and 'placement' in entry
+            and set(entry) <= {'placement', 'molecular_system', 'template'},
+            'Supply model geometry and placement.',
+        )
+        placement = json_copy(entry['placement'], 'placement')
+        _check(
+            isinstance(placement, dict)
+            and placement.get('schema_version') in ('0.1', '0.2')
+            and placement.get('status') in ('placed', 'failed', 'indeterminate'),
+            'Supply a supported placement report.',
+        )
+        system = entry.get('molecular_system')
+        record = records[key] = dict(
+            hypothesis_id=placement.get('hypothesis_id'),
+            placement_sha256=_digest(placement),
+            status=placement['status'],
+            reason=placement.get('reason'),
+            swapped=key in swaps,
+        )
+        if placement['status'] != 'placed':
+            _check(
+                system is None and record['reason'] is not None,
+                'A rejected placement must have a reason and no geometry.',
+            )
+            continue
+        if system is None:
+            record.update(status='unavailable', reason={'code': 'missing_geometry'})
+            continue
+        rows = placement.get('placements')
+        _check(
+            isinstance(rows, list)
+            and len(rows) == 2
+            and all(
+                isinstance(r, dict)
+                and r.get('partner_index') == i
+                and r.get('copy_id') == f'copy-{i}'
+                and all(
+                    field in r
+                    for field in (
+                        'template_chain_id',
+                        'template_chain_index',
+                        'output_chain_id',
+                        'output_chain_index',
+                    )
+                )
+                and isinstance(r.get('maps'), dict)
+                for i, r in enumerate(rows)
+            ),
+            'Supply two distinct ordered placement occurrences.',
+        )
+        _check(
+            msm.get_form(system) == 'molsysmt.MolSys'
+            and msm.get(system, n_chains=True) == 2
+            and rows[0]['output_chain_index'] != rows[1]['output_chain_index']
+            and rows[0]['template_chain_index'] != rows[1]['template_chain_index'],
+            'Require the two mapped chains of one placed complex.',
+        )
+        if key in swaps:
+            rows = rows[::-1]
+        record['roles'] = {
+            role: {
+                k: row[k]
+                for k in (
+                    'copy_id',
+                    'partner_index',
+                    'template_chain_index',
+                    'template_chain_id',
+                    'output_chain_index',
+                    'output_chain_id',
+                    'maps',
+                )
+            }
+            for role, row in zip(_ROLES, rows)
+        }
+        contacts, axes[key] = _contacts(msm, system, rows, key, cutoff, max_dense_pairs)
+        record.update(status='evaluated', contacts=contacts, template=None)
+        if entry.get('template') is not None:
+            projected, template_axes = _contacts(
+                msm,
+                entry['template'],
+                rows,
+                key + '/template',
+                cutoff,
+                max_dense_pairs,
+                template=True,
+            )
+            _paired_axes(template_axes, axes[key])
+            projected['atom_maps'] = [row['fit']['atom_correspondence'] for row in rows]
+            projected['group_maps'] = [
+                row['fit']['group_correspondence'] for row in rows
+            ]
+            projected['model_vs_template'] = _difference(projected, contacts)
+            record['template'] = projected
+    _require(
+        reference_id in axes, 'reference_id', 'A comparison needs a placed baseline.'
+    )
+    base = records[reference_id]['contacts']
+    for key, current in axes.items():
+        record = records[key]
+        record['vs_reference'] = _difference(base, record['contacts'])
+        pairs = _paired_axes(current, axes[reference_id])
+        record['orientation'] = {
+            f'{role}_after_fit_{_ROLES[1 - i]}': _orientation(
+                msm,
+                models[key]['molecular_system'],
+                models[reference_id]['molecular_system'],
+                pairs,
+                1 - i,
+            )
+            for i, role in enumerate(_ROLES)
+        }
+    report = dict(
+        schema_version='0.1',
+        method=dict(
+            name='mapped_interface_concordance',
+            bindingmt_version=__version__,
+            molsysmt_version=msm.__version__,
+            distance_unit='nm',
+            cutoff_nm=float(length_values(base['cutoff'], CUTOFF_FIELD)),
+            hydrogens='excluded',
+            orientation_atom_names=list(_BACKBONE_NAMES),
+            pbc=False,
+            fit='molsysmt.structure.least_rmsd_fit',
+            rmsd='molsysmt.structure.get_rmsd',
+            contacts='bindingmt.calculate_interface_contacts',
+            max_dense_pairs=max_dense_pairs,
+        ),
+        reference_id=reference_id,
+        models=records,
+        all_models=_summary(records, list(models)),
+        subset=None if subset is None else _summary(records, subset),
+    )
+    return json_copy(report, 'report')

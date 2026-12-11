@@ -2,6 +2,7 @@
 
 import hashlib
 from importlib.resources import files
+from math import ceil, prod
 from numbers import Integral
 from uuid import uuid4
 
@@ -10,6 +11,8 @@ import pyunitwizard as puw
 from argdigest import arg_digest
 
 from bindingmt._private.interface_burial import (
+    BRUTE_ROUTE,
+    CELL_ROUTE,
     DEFINITION,
     PROBE_FIELD,
     RADII_FIELD,
@@ -69,6 +72,8 @@ def calculate_interface_burial(
     atom_map=None,
     source_structure_index=None,
     max_surface_evaluations=20000000,
+    use_cell_list=False,
+    max_grid_cells=8_000_000,
 ):
     """Compose fixed-geometry, supplied-H, element-vdW SASA losses on two sides.
 
@@ -78,6 +83,9 @@ def calculate_interface_burial(
     define this model; it predicts neither affinity nor chemical correctness.
     Participant selections use the chosen structure and its resolvable associated
     chemical state, independently of the source reference-state choice.
+    Set use_cell_list=True to request MolSysMT's vacuum cell list in all
+    three calls. Both routes use the conservative all-pairs work limit.
+    max_grid_cells additionally bounds each spatial grid before allocation.
     Required MolSysMT child failures propagate without publishing a partial zero.
     """
     import molsysmt as msm
@@ -127,6 +135,30 @@ def calculate_interface_burial(
     types = list(
         msm.get(molecular_system, element='atom', selection=union, atom_type=True)
     )
+    grid = {}
+    if use_cell_list:
+        # Each subset spans at most the union. A global minimum positive
+        # radius is below the provider's cell width (twice the largest
+        # expanded radius). Allow two cells for padding and rounding.
+        xyz = msm.get(
+            molecular_system,
+            element='atom',
+            selection=union,
+            structure_indices=[frame],
+            coordinates=True,
+        )
+        with np.errstate(over='ignore'):
+            spans = np.ptp(puw.get_value(xyz, to_unit='nm')[0], axis=0) / radii.min()
+        _require(
+            np.isfinite(spans).all(), 'max_grid_cells', 'Supply a finite grid extent.'
+        )
+        bound = prod(ceil(float(x)) + 2 for x in spans)
+        _require(
+            bound <= max_grid_cells,
+            'max_grid_cells',
+            'Cell grid exceeds the admitted limit.',
+        )
+        grid = {'grid_cells_bound': bound, 'max_grid_cells': max_grid_cells}
     options = dict(
         element='atom',
         selection='all',
@@ -134,7 +166,7 @@ def calculate_interface_burial(
         engine='MolSysMT',
         pbc=False,
         use_gpu=False,
-        use_cell_list=False,
+        use_cell_list=use_cell_list,
         parallel=False,
         num_threads=1,
         n_sphere_points=n_sphere_points,
@@ -304,7 +336,8 @@ def calculate_interface_burial(
             'max_surface_evaluations': max_surface_evaluations,
             'estimated_sphere_buffer_bytes': n_sphere_points * 3 * 8,
             'estimated_composition_bytes': len(union) * 4096,
-            'route': 'explicit_bruteforce_cartesian_cpu_one',
+            'route': CELL_ROUTE if use_cell_list else BRUTE_ROUTE,
+            **grid,
             'is_ram_reservation': False,
         },
         'model_resources': {

@@ -11,6 +11,8 @@ from bindingmt._private.interface_context import uses_legacy_geometry
 from bindingmt._private.interface_records import _names_on_axes, _require
 
 DEFINITION = 'bindingmt.cartesian_sasa_burial@1'
+BRUTE_ROUTE = 'explicit_bruteforce_cartesian_cpu_one'
+CELL_ROUTE = 'explicit_cell_list_cartesian_cpu_one'
 PROBE_FIELD = 'bindingmt.burial.probe_radius'
 RADII_FIELD = 'bindingmt.burial.atomic_radii'
 AREA_FIELD = 'bindingmt.burial.area'
@@ -265,6 +267,28 @@ def validate_calculation(value):
     union = sorted(axes[0] + axes[1])
     projections = context.get('projections')
     calls = value['calls']
+    resources = value['resources']
+    _require(
+        isinstance(resources, Mapping)
+        and resources.get('route') in (BRUTE_ROUTE, CELL_ROUTE),
+        'resources',
+        'Identify the executed surface route.',
+    )
+    cells = resources['route'] == CELL_ROUTE
+    if cells:
+        _require(
+            type(resources.get('grid_cells_bound')) is int
+            and type(resources.get('max_grid_cells')) is int
+            and 0 < resources['grid_cells_bound'] <= resources['max_grid_cells'],
+            'resources',
+            'Preserve the admitted grid bound and limit.',
+        )
+    else:
+        _require(
+            'grid_cells_bound' not in resources and 'max_grid_cells' not in resources,
+            'resources',
+            'Grid bounds belong to the cell-list route.',
+        )
     _require(
         isinstance(projections, list)
         and isinstance(calls, list)
@@ -290,6 +314,8 @@ def validate_calculation(value):
             isinstance(call, Mapping)
             and call.get('operation') == 'molsysmt.physchem.get_sasa'
             and call.get('input_atom_indices') == axis
+            and isinstance(call.get('options'), Mapping)
+            and call['options'].get('use_cell_list') is cells
             and call.get('options')
             == {
                 'element': 'atom',
@@ -298,7 +324,7 @@ def validate_calculation(value):
                 'engine': 'MolSysMT',
                 'pbc': False,
                 'use_gpu': False,
-                'use_cell_list': False,
+                'use_cell_list': cells,
                 'parallel': False,
                 'num_threads': 1,
                 'n_sphere_points': n,
@@ -308,13 +334,10 @@ def validate_calculation(value):
             'Preserve the exact public surface route/options.',
         )
     work = sum(len(a) ** 2 for a in [*axes, union]) * n
-    resources = value['resources']
     _require(
-        isinstance(resources, Mapping)
-        and resources.get('surface_evaluations_bound') == work
+        resources.get('surface_evaluations_bound') == work
         and type(resources.get('max_surface_evaluations')) is int
         and work <= resources['max_surface_evaluations']
-        and resources.get('route') == 'explicit_bruteforce_cartesian_cpu_one'
         and resources.get('is_ram_reservation') is False,
         'resources',
         'Preserve the admitted work budget and route.',

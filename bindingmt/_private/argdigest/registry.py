@@ -728,6 +728,12 @@ ARGUMENT_DIGESTERS = {
     'n_sphere_points': _integer('n_sphere_points', minimum=1),
     'hydrogen_policy': _optional_string('hydrogen_policy'),
     'max_surface_evaluations': _integer('max_surface_evaluations', minimum=1),
+    'use_cell_list': _boolean('use_cell_list'),
+    'max_grid_cells': _integer('max_grid_cells', minimum=1),
+    'models': _mapping('models'),
+    'reference_id': _optional_string('reference_id'),
+    'subset_ids': _declaration_value,
+    'swap_ids': _declaration_value,
     'cutoff': _provider_owned,
     'source_id': _optional_string('source_id'),
     'source_structure_index': _integer(
