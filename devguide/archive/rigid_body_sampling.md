@@ -1,9 +1,9 @@
 ---
 summary: Sample bounded rigid poses while retaining the original protein interface.
 issue: https://git.uibcdf.org/MolI/bindingmt/issues/113
-status: partial
+status: resolved
 opened: 2026-12-11
-closed:
+closed: 2026-12-11
 verification: measured
 area: [interoperability, scientific-validation, public-api]
 guard: tests/test_rigid_body.py::test_rigid_replay_recovery_maps_and_independent_copies
@@ -130,4 +130,5 @@ chain exchange, explicit units, hydrogen movement, actual pair distances,
 partial sterics, caps and independent copies. Full suite, remote CI and
 release qualification remain separate. The [committed-source replay](../checkpoints/2026-12-11_rigid_body.md)
 at `edd72a7c` reproduced these figures, including all seven H5MSM copies.
-TIMs owns the independent Praxis receipt on #113.
+TIMs confirmed the [12- and 24-attempt runs through Praxis](../checkpoints/2026-12-11_rigid_body.md#praxis-receipt).
+The sampling handoff is complete. Scientific review remains with Praxis.

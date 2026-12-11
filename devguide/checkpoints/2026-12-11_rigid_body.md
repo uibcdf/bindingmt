@@ -1,6 +1,6 @@
 # Reopening local rigid proposals on 2026-12-11
 
-[Contract and commands](../pending_proposals/rigid_body_sampling.md) ·
+[Contract and commands](../archive/rigid_body_sampling.md) ·
 [BindingMT #113](https://git.uibcdf.org/MolI/bindingmt/issues/113) ·
 [Praxis #20](https://git.uibcdf.org/MolI/praxis/issues/20) ·
 [Praxis #19](https://git.uibcdf.org/MolI/praxis/issues/19)
@@ -73,3 +73,33 @@ report indexes and resource validation covered this increment. The
 resource inventory matched 87 runtime paths and 719 installed-test
 support files in the checkout and a fresh Git export. Full-suite, CI,
 binary distribution and release checks remain outside this receipt.
+
+## Praxis receipt
+
+TIMs confirmed both budgets through `prx.refine_homodimer` on
+[BindingMT #113](https://git.uibcdf.org/MolI/bindingmt/issues/113).
+The consumer reported 170 passing Praxis tests and identified BindingMT
+`edd72a7c`, MolSysMT `db49e9a3e` and a Praxis working tree based on
+`34f6c23`. The archived software strings `0.4.0+50.gbde2939e` and
+`0+unknown` alone cannot identify these revisions.
+
+TIMs retained `devguide/evidence/reorientacion_2026-12-11.tar.gz` at
+SHA-256 `06440c297e781c9864b48d3ed4783abfa3917a42d152721569189316db28dbca`.
+BindingMT verified all 123 archive manifest entries and 74 runtime entries
+under manifest `816484da6c35e4fda65f14d3a5fead6d2edb0cb1fc28203b3dc75873719edd8e`,
+the provider digests and the Recorda summaries. Both archived 12-attempt
+reports matched the original BindingMT reports apart from `source_id` and
+`software`. The first 12 trials of each 24-attempt run were identical to
+the short run. The long runs exhausted the finite grid.
+
+| Input | Ranked attempts after 12 trials | Ranked attempts after 24 trials |
+| --- | --- | --- |
+| A0A1I7VC25 | 2, 9 | 2, 20, 14 |
+| E0SA87 | 8, 1 | 8, 20, 16 |
+
+For A0A1I7VC25 attempts 2 and 20 both yielded 22 overlaps. Attempt 20
+kept 86/86 contacts but ranked second because its maximum overlap was
+0.122073 nm versus 0.107725 nm for attempt 2. Fixed conflicts remain.
+No proposed pose was admitted. For the consumer replay use TIMs
+`verificar_reorientacion_2026_12_11.py OUTPUT ACCESSION ATTEMPTS` with
+either accession above and 12 or 24 attempts.

@@ -1,13 +1,12 @@
 # Core and Extended delivery before stabilization
 
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
-Receive the [same-axis profile](checkpoints/2026-12-11_same_axis.md)
-with Praxis #20 on the three rotamer alternatives. Check the two RMSDs,
-pair sets and denominators independently of the generating method.
-The [rigid-body controls](pending_proposals/rigid_body_sampling.md) passed locally.
-TIMs separately confirmed both original rigid controls in
-[BindingMT #113](https://git.uibcdf.org/MolI/bindingmt/issues/113).
-Scientific review remains in Praxis.
+TIMs received the [same-axis profile](checkpoints/2026-12-11_same_axis.md#praxis-receipt)
+for rotamers, rigid motion and dry minimization. The separate
+[rigid-body controls](checkpoints/2026-12-11_rigid_body.md#praxis-receipt)
+covered 12 and 24 attempts. Scientific review remains in Praxis.
+For the remaining [ensemble scope](https://git.uibcdf.org/MolI/bindingmt/issues/101),
+check mapped burial and distance changes on a known relative motion.
 TIMs reproduced the [two public interface routes](checkpoints/2026-12-11_praxis_interfaces.md).
 Keep the three-model diagnostics separate from the single retained model
 for each sequence. Praxis owns admission.

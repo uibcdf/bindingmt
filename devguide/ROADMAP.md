@@ -3,11 +3,11 @@
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
 The [same-axis comparison](pending_proposals/mapped_interface_models.md#supplied-copies-with-unchanged-axes)
 measures contact retention and orientation for supplied coordinate-only
-copies. TIMs can receive this profile independently for Praxis #20.
-The [bounded rigid sampler](pending_proposals/rigid_body_sampling.md) now
-offers local proposals for already placed protein pairs. The
-[replay at edd72a7c](checkpoints/2026-12-11_rigid_body.md) preserved all
-seven proposals for independent review. Praxis decides admission.
+copies. TIMs [confirmed this profile](checkpoints/2026-12-11_same_axis.md#praxis-receipt)
+for Praxis #20. Broader ensemble measurements remain open in #101.
+The [bounded rigid sampler](archive/rigid_body_sampling.md) passed the
+[12- and 24-attempt controls](checkpoints/2026-12-11_rigid_body.md#praxis-receipt).
+Praxis decides admission.
 TIMs reproduced the [two public interface routes](checkpoints/2026-12-11_praxis_interfaces.md).
 TIMs received the [reference assessment](archive/reference_interface.md)
 at `2fd2a2eb`. The [Praxis replay](checkpoints/2026-12-11_reference_interface.md#praxis-receipt)

@@ -24,6 +24,10 @@ Cartesian models. Praxis retains the decision and the membership of each subset.
 Use the 0.2 profile for [Praxis #20](https://git.uibcdf.org/MolI/praxis/issues/20)
 when only coordinates change. It accepts native two-chain protein poses
 independently of how the original or the proposals were obtained.
+TIMs confirmed this mode for rotamers, rigid proposals and dry minimization
+in [the Praxis receipt](../checkpoints/2026-12-11_same_axis.md#praxis-receipt).
+Compare a minimized copy with its input in the same prepared state. If
+protonation added atoms, the earlier heavy-only pose has a different axis.
 
 ```python
 import bindingmt as bmt
