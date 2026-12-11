@@ -24,6 +24,7 @@ CATALOG = {
         'ViewerActionError': {'code': 'BMT-E011', 'category': 'validation'},
         'MMGBSAInheritanceError': {'code': 'BMT-E012', 'category': 'validation'},
         'MMGBSAEvaluationError': {'code': 'BMT-E013', 'category': 'domain'},
+        'TemplatePlacementError': {'code': 'BMT-E014', 'category': 'domain'},
     },
     'warnings': {
         'BackendApproximationWarning': {'code': 'BMT-W001', 'category': 'domain'},
@@ -75,6 +76,10 @@ CODES = {
     'BMT-E013': {
         'user_message': 'MM/GBSA energy evaluation failed for the {role} at structure {structure_index}.',
         'user_hint': 'Inspect the provider exception for the failed energy evaluation.',
+    },
+    'BMT-E014': {
+        'user_message': 'Template complex placement failed: {reason}.',
+        'user_hint': 'Inspect the placement report on the exception.',
     },
     'BMT-W001': {
         'user_message': "SearchDomain '{domain_type}' was approximated by a rectangular box for engine '{engine}'.",

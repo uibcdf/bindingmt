@@ -1,0 +1,120 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-12-11",
+  "platform": "Linux",
+  "python": "3.14.10",
+  "biopython": "1.88",
+  "molsysmt_commit": "9d46c8cfe1ed125405d5dbcb3d848399cac98823",
+  "molsysmt_native_build_source": "50406ff99",
+  "molsysmt_native_sha256": "0a0d24ae5f1c15c47eae91b22a089ff2f2f5f25a66762825437786f6e3e4a78a",
+  "bindingmt_implementation_sha256": "c9543b2e5ac41428cdc34cd89bf676c696604d068e03d0013ddc74176c7c69f8",
+  "replay_script_sha256": "1d686fd7df658b217e38a6e065f0dd7474daad0855541d88d4392e725432f973",
+  "pytest": {
+    "files": [
+      "tests/test_template_complex.py",
+      "tests/test_public_exceptions.py",
+      "tests/test_reporting_protocol.py",
+      "tests/test_governance_baseline.py"
+    ],
+    "passed": 31,
+    "skipped": 0
+  },
+  "replay": {
+    "monomer_sha256": "5f33a9bc769eed6f07d4e775431d714137fbc7f5a0d1bfcf1609c79683d66c41",
+    "archive_sha256": "b7ef8f33bc3a5c20d3fba4188c06c4cfad5f066bdc6cf88386fe019ea696b0d4",
+    "molsysmt_version": "0.24.0+84.g9d46c8cfe",
+    "cases": [
+      {
+        "template": "1TPD",
+        "historical_contact_pairs_at_0.5_nm": 116,
+        "assignments": [
+          {
+            "template_chain_ids": [
+              "A",
+              "B"
+            ],
+            "status": "indeterminate",
+            "reason": {
+              "code": "alignment_conflicting",
+              "stage": "alignment",
+              "partner_index": 0
+            },
+            "stop_reason": "distinct_region_maps",
+            "optimal_alignment_count": 729,
+            "examined_alignments": 2
+          },
+          {
+            "template_chain_ids": [
+              "B",
+              "A"
+            ],
+            "status": "indeterminate",
+            "reason": {
+              "code": "alignment_conflicting",
+              "stage": "alignment",
+              "partner_index": 0
+            },
+            "stop_reason": "distinct_region_maps",
+            "optimal_alignment_count": 729,
+            "examined_alignments": 2
+          }
+        ]
+      },
+      {
+        "template": "2JK2",
+        "historical_contact_pairs_at_0.5_nm": 141,
+        "assignments": [
+          {
+            "template_chain_ids": [
+              "A",
+              "B"
+            ],
+            "status": "indeterminate",
+            "reason": {
+              "code": "alignment_conflicting",
+              "stage": "alignment",
+              "partner_index": 0
+            },
+            "stop_reason": "distinct_region_maps",
+            "optimal_alignment_count": 21415919616,
+            "examined_alignments": 2
+          },
+          {
+            "template_chain_ids": [
+              "B",
+              "A"
+            ],
+            "status": "indeterminate",
+            "reason": {
+              "code": "alignment_conflicting",
+              "stage": "alignment",
+              "partner_index": 0
+            },
+            "stop_reason": "distinct_region_maps",
+            "optimal_alignment_count": 21415919616,
+            "examined_alignments": 2
+          }
+        ]
+      }
+    ],
+    "geometry_control": {
+      "template": "2JK2",
+      "hypothesis_id": "2JK2-translated-chain-recovery",
+      "status": "placed",
+      "template_chain_ids": [
+        "A",
+        "B"
+      ],
+      "input_shift_nm": [
+        1.0,
+        -0.5,
+        0.25
+      ],
+      "mapped_atoms_by_chain": [
+        1876,
+        1876
+      ],
+      "max_coordinate_component_error_nm": 1.3877787807814457e-15
+    }
+  }
+}

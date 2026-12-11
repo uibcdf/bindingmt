@@ -43,6 +43,16 @@ class CapabilityMismatchError(BindingMTException):
     catalog_key = 'CapabilityMismatchError'
 
 
+class TemplatePlacementError(BindingMTException):
+    """The placement report identifies why the candidate is unavailable."""
+
+    catalog_key = 'TemplatePlacementError'
+
+    def __init__(self, report):
+        self.report = report
+        super().__init__(reason=report['reason']['code'])
+
+
 class MMGBSAInheritanceError(BindingMTException):
     """AMBER parameter differences on the original carrier axis."""
 

@@ -1,0 +1,272 @@
+"""Exercise rigid template placement against independent coordinates and axes."""
+
+import json
+from inspect import signature
+
+import molsysmt as msm
+import numpy as np
+import pytest
+
+import bindingmt as bmt
+
+_ROTATIONS = (np.eye(3), np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]]))
+_SHIFTS = (np.array([2.0, -1.0, 2.0]), np.array([15.0, 5.0, -3.0]))
+_ATOMS = {
+    'N': (0.0, 0.0, 0.0),
+    'CA': (1.4, 0.2, 0.0),
+    'C': (2.7, 0.7, 0.15),
+    'O': (3.4, 0.2, 0.75),
+    'CB': (1.6, -0.9, 0.95),
+}
+
+
+def _peptide(sequence, missing=None, linear=False):
+    records = []
+    for residue, group in enumerate(sequence, start=1):
+        origin = np.array([3.8 * residue, 0.45 * (residue == 2), 0.38 * residue**2])
+        for name, shift in _ATOMS.items():
+            if (residue, name) == missing or (name == 'CB' and group == 'GLY'):
+                continue
+            coords = origin + shift
+            if linear:
+                coords = np.array([len(records), 0.0, 0.0])
+            records.append((residue, group, name, coords))
+    return records
+
+
+def _pdb(tmp_path, name, chains):
+    lines = []
+    serial = 0
+    for chain_id, records in chains:
+        for residue, group, atom, (x, y, z) in records:
+            serial += 1
+            lines.append(
+                f'ATOM  {serial:5d} {atom:^4} {group:3} {chain_id}{residue:4d}    '
+                f'{x:8.3f}{y:8.3f}{z:8.3f}{1.0:6.2f}{10.0:6.2f}          {atom[0]:>2}'
+            )
+        lines.append('TER')
+    path = tmp_path / f'{name}.pdb'
+    path.write_text('\n'.join([*lines, 'END', '']))
+    return msm.convert(str(path), to_form='molsysmt.MolSys')
+
+
+def _in_template(records, index):
+    rotation, shift = _ROTATIONS[index], _SHIFTS[index]
+    return [
+        (residue, group, atom, rotation @ coords + shift)
+        for residue, group, atom, coords in records
+    ]
+
+
+def _template_with_extra_atom(records, index):
+    moved = _in_template(records, index)
+    residue, group, _, coords = moved[-1]
+    return [*moved, (residue, group, 'OXT', coords + [0.0, 0.0, 1.2])]
+
+
+def _coordinates(system):
+    return np.asarray(
+        bmt.pyunitwizard.get_value(msm.get(system, coordinates=True), to_unit='nm')
+    )[0]
+
+
+@pytest.fixture
+def owners():
+    if (
+        'selection_move' not in signature(msm.structure.least_rmsd_align).parameters
+        or 'return_report' not in signature(msm.merge).parameters
+    ):
+        pytest.skip('MolSysMT #733 and #734 reporting capabilities are required.')
+
+
+@pytest.mark.parametrize(
+    'distinct,chain_ids',
+    [(False, ['A', 'B']), (False, ['B', 'A']), (True, ['A', 'B'])],
+)
+def test_places_each_occurrence_with_original_axes(
+    tmp_path, owners, distinct, chain_ids
+):
+    first = _peptide(['ALA', 'GLY', 'VAL'])
+    second = _peptide(['SER', 'ASN', 'GLY']) if distinct else first
+    monomer = _pdb(tmp_path, 'first', [('X', first)])
+    other = _pdb(tmp_path, 'second', [('X', second)]) if distinct else monomer
+    template = _pdb(
+        tmp_path,
+        'template',
+        [
+            ('A', _template_with_extra_atom(first, 0)),
+            ('B', _template_with_extra_atom(second, 1)),
+        ],
+    )
+    before = [_coordinates(item).copy() for item in (monomer, other, template)]
+
+    candidate, report = bmt.model_complex_from_template(
+        [monomer, other],
+        template,
+        chain_ids,
+        hypothesis_id='independent-placement',
+        return_report=True,
+    )
+
+    assert report['status'] == 'placed'
+    assert report['reason'] is None
+    assert report['hypothesis_id'] == 'independent-placement'
+    assert json.loads(json.dumps(report, allow_nan=False)) == report
+    assert list(msm.get(candidate, element='chain', chain_id=True)) == chain_ids
+    assert len(_coordinates(candidate)) == len(before[0]) + len(before[1])
+    assert [row['copy_id'] for row in report['placements']] == ['copy-0', 'copy-1']
+    for index, row in enumerate(report['placements']):
+        assert row['partner_index'] == index
+        assert row['output_chain_index'] == index
+        assert row['output_chain_id'] == chain_ids[index]
+        assert row['maps']['group'] == [[i, i + index * 3] for i in range(3)]
+        assert row['maps']['chain'] == [[0, index]]
+        assert row['maps']['structure'] == [[0, 0]]
+        source, output = np.asarray(row['maps']['atom']).T
+        assert np.array_equal(source, np.arange(len(before[index])))
+        assert len(set(output)) == len(source)
+        assert row['fit']['moving_atom_indices'] == source.tolist()
+        (transform,) = row['fit']['transforms']
+        rotation = np.asarray(transform['rotation'])
+        center = np.asarray(transform['rotation_center'])
+        assert transform['length_unit'] == 'nm'
+        assert np.linalg.det(rotation) == pytest.approx(1.0)
+        predicted = (
+            (before[index][source] - center) @ rotation.T
+            + center
+            + transform['translation']
+        )
+        np.testing.assert_allclose(
+            _coordinates(candidate)[output], predicted, atol=1e-7
+        )
+        expected_index = ['A', 'B'].index(chain_ids[index])
+        expected = (
+            before[index] @ _ROTATIONS[expected_index].T + _SHIFTS[expected_index] / 10
+        )
+        np.testing.assert_allclose(predicted, expected, atol=1e-7)
+        aligned_source, aligned_target = np.asarray(row['fit']['atom_correspondence']).T
+        assert len(aligned_source) == 12
+        np.testing.assert_allclose(
+            predicted[aligned_source], before[2][aligned_target], atol=1e-7
+        )
+    for original, coordinates in zip((monomer, other, template), before, strict=True):
+        np.testing.assert_array_equal(_coordinates(original), coordinates)
+    assert list(msm.get(monomer, element='chain', chain_id=True)) == ['X']
+
+
+def test_explicit_anchor_axes_and_canonical_report_units(tmp_path, owners):
+    atoms = _peptide(['ALA', 'GLY', 'VAL'])
+    monomer = _pdb(tmp_path, 'partner', [('X', atoms)])
+    template = _pdb(
+        tmp_path,
+        'reference',
+        [('A', _in_template(atoms, 0)), ('B', _in_template(atoms, 1))],
+    )
+    with bmt.pyunitwizard.context(standard_units=['pm', 'fs']):
+        candidate, report = bmt.model_complex_from_template(
+            [monomer, monomer],
+            template,
+            ['A', 'B'],
+            anchor_selections=[('atom_name == "CA"', 'atom_name == "CA"'), None],
+            return_report=True,
+        )
+        assert msm.get(candidate, n_structures=True) == 1
+    first, second = report['placements']
+    assert len(first['fit']['atom_correspondence']) == 3
+    assert len(second['fit']['atom_correspondence']) == 12
+    assert first['fit']['transforms'][0]['length_unit'] == 'nm'
+    interface = bmt.calculate_interface_contacts(
+        candidate,
+        participants={
+            row['copy_id']: [output for _, output in row['maps']['atom']]
+            for row in report['placements']
+        },
+        cutoff='0.5 nm',
+        structure_index=0,
+        source_id='sample-template',
+    )
+    assert isinstance(
+        interface.project_footprint(participant='copy-0'), bmt.ContactFootprint
+    )
+
+
+@pytest.mark.parametrize(
+    'scenario,code,status',
+    [
+        ('ambiguous', 'alignment_conflicting', 'indeterminate'),
+        ('duplicate_label', 'ambiguous_template_chain', 'indeterminate'),
+        ('absent', 'unresolved_template_chain', 'failed'),
+        ('insufficient', 'insufficient_anchors', 'failed'),
+        ('missing', 'anchor_mismatch', 'failed'),
+        ('both_missing', 'incomplete_backbone', 'failed'),
+        ('linear', 'degenerate_anchors', 'failed'),
+    ],
+)
+def test_reports_rejected_hypotheses(tmp_path, owners, scenario, code, status):
+    sequence = ['ALA'] * 3 if scenario == 'ambiguous' else ['ALA', 'GLY', 'VAL']
+    source = _peptide(
+        sequence,
+        missing=(2, 'O') if scenario in ('missing', 'both_missing') else None,
+        linear=scenario == 'linear',
+    )
+    target = _peptide(
+        sequence + ['ALA'] if scenario == 'ambiguous' else sequence,
+        missing=(2, 'O') if scenario == 'both_missing' else None,
+        linear=scenario == 'linear',
+    )
+    monomer = _pdb(tmp_path, 'partner', [('X', source)])
+    template = _pdb(
+        tmp_path,
+        'reference',
+        [('A', _in_template(target, 0)), ('B', _in_template(target, 1))],
+    )
+    if scenario == 'duplicate_label':
+        msm.set(template, element='chain', selection=[1], chain_id=['A'])
+    parameters = {
+        'partners': [monomer, monomer],
+        'template': template,
+        'template_chain_ids': ['Z', 'B'] if scenario == 'absent' else ['A', 'B'],
+        'hypothesis_id': scenario,
+        'anchor_selections': [([0], [0]), None] if scenario == 'insufficient' else None,
+    }
+    before = _coordinates(monomer).copy()
+    candidate, report = bmt.model_complex_from_template(
+        **parameters, return_report=True
+    )
+    assert candidate is None
+    assert report['status'] == status
+    assert report['reason']['code'] == code
+    assert report['reason']['partner_index'] == 0
+    assert report['hypothesis_id'] == scenario
+    assert all(row['maps'] is None for row in report['placements'])
+    np.testing.assert_array_equal(_coordinates(monomer), before)
+    if scenario == 'insufficient':
+        with pytest.raises(bmt.exceptions.TemplatePlacementError) as failed:
+            bmt.model_complex_from_template(**parameters)
+        assert failed.value.report == report
+
+
+def test_validates_declarations_and_refuses_an_older_provider(monkeypatch):
+    def old_merge(molecular_systems):
+        raise AssertionError('The old provider must be refused before assembly.')
+
+    monkeypatch.setattr(msm, 'merge', old_merge)
+    with pytest.raises(bmt.exceptions.ArgumentError):
+        bmt.model_complex_from_template([object(), object()], object(), ['A', 'A'])
+    with pytest.raises(bmt.exceptions.ArgumentError):
+        bmt.model_complex_from_template(
+            [object(), object()],
+            object(),
+            ['A', 'B'],
+            anchor_selections=5,
+        )
+    candidate, report = bmt.model_complex_from_template(
+        [object(), object()],
+        object(),
+        ['A', 'B'],
+        hypothesis_id='old',
+        return_report=True,
+    )
+    assert candidate is None
+    assert report['hypothesis_id'] == 'old'
+    assert report['reason']['code'] == 'provider_capability_unavailable'

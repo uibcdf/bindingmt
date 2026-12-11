@@ -4,6 +4,9 @@ For the transition to case-led work, start from Forgejo `main` with the
 [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md) and the
 [worked cases](../examples/README.md).
 
+The [template complex placement handoff](pending_proposals/rigid_template_complex_placement.md)
+records the BindingMT call and the Praxis receiving example.
+
 Reusable Ixtlilton data are available through the [shared development data guide](shared_development_data.md).
 It gives fresh clones the archive and manifest paths for the 0.4.0 panel,
 3PTB, the 181L ensemble input and the saved validation runs.

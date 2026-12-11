@@ -668,6 +668,12 @@ def digest_coordinate_tolerance(coordinate_tolerance, caller=None):
 
 
 ARGUMENT_DIGESTERS = {
+    'partners': _prepared_sequence('partners'),
+    'template': _required_provider_input('template'),
+    'template_chain_ids': _prepared_sequence('template_chain_ids'),
+    'anchor_selections': _provider_owned,
+    'hypothesis_id': _optional_string('hypothesis_id'),
+    'return_report': _boolean('return_report'),
     'frame': _mapping('frame'),
     'axes': _declaration_value,
     'atom_indices': _declaration_value,

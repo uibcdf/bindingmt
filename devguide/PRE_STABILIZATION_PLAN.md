@@ -3,6 +3,10 @@
 The [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md) records the
 scope for closing the current development phase and resuming with a real case.
 
+The [Praxis template placement case](pending_proposals/rigid_template_complex_placement.md)
+exercises rigid placement from explicit partners and known template chains,
+with per-occurrence maps and provider fit diagnostics.
+
 The [0.5.0 work plan](releases/0.5.0_plan.md) sets the evidence and order
 for the complete functional objective and the comparative 181L docking
 study. The integrated source has reopened the first matched 181L
