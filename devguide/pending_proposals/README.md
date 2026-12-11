@@ -4,12 +4,10 @@ Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Active (4)
+### Active (2)
 
 - [`binding_interface_public_contract.md`](binding_interface_public_contract.md) — [#112](https://github.com/uibcdf/bindingmt/issues/112) — Local footprint-to-Site 0.5 qualification complete in the Forgejo workspace; independent owner and consumer receiving pending. *(active, reproduced)*
 - [`binding_site_public_contract.md`](binding_site_public_contract.md) — [#111](https://github.com/uibcdf/bindingmt/issues/111) — Local footprint-to-Site 0.5 qualification complete in the Forgejo workspace; independent owner and consumer receiving pending. *(active, reproduced)*
-- [`invariant_template_complex_placement.md`](invariant_template_complex_placement.md) — [#107](https://git.uibcdf.org/MolI/bindingmt/issues/107) — Place explicitly assigned partners using backbone anchors certified across all optimal full-sequence alignments. *(active, measured)*
-- [`rigid_template_complex_placement.md`](rigid_template_complex_placement.md) — [#106](https://git.uibcdf.org/MolI/bindingmt/issues/106) — Place explicitly supplied molecular partners on assigned template chains for Praxis. *(active, measured)*
 
 ### Partial (17)
 

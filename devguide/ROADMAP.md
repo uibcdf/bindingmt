@@ -4,11 +4,11 @@ The [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md) records the
 verified development baseline. Work resumes from a real case and a
 question agreed with the maintainer.
 
-The [Praxis template placement pilot](pending_proposals/rigid_template_complex_placement.md)
+The [Praxis template placement pilot](archive/rigid_template_complex_placement.md)
 uses explicit partners and template chains. BindingMT composes candidate
 generation and maps, MolSysMT owns the molecular steps, and Praxis owns
 scientific review. Praxis received strict placement 0.1. The optional
-[invariant-anchor profile](pending_proposals/invariant_template_complex_placement.md)
+[invariant-anchor profile](archive/invariant_template_complex_placement.md)
 has its own technical receipt over six assigned template cases.
 
 The [0.2.0 source milestone](releases/0.2.0_candidate.md) freezes the agreed

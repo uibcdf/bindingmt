@@ -3,10 +3,10 @@
 The [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md) records the
 scope for closing the current development phase and resuming with a real case.
 
-The [Praxis template placement case](pending_proposals/rigid_template_complex_placement.md)
+The [Praxis template placement case](archive/rigid_template_complex_placement.md)
 exercises rigid placement from explicit partners and known template chains,
 with per-occurrence maps and provider fit diagnostics. Its strict route was
-received in Praxis. The [opt-in invariant profile](pending_proposals/invariant_template_complex_placement.md)
+received in Praxis. The [opt-in invariant profile](archive/invariant_template_complex_placement.md)
 records full-axis sequence evidence, fitted pairs and coverage. Praxis
 confirmed technical receipt and owns scientific review.
 

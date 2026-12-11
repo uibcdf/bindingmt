@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (93)
+### Resolved (95)
 
 - [`add_displaced_search_domain_control_to_1iep_validation.md`](add_displaced_search_domain_control_to_1iep_validation.md) — [#15](https://github.com/uibcdf/bindingmt/issues/15) — Add displaced-search-domain control to 1IEP validation *(resolved, measured)*
 - [`audit_coordinate_record_admission.md`](audit_coordinate_record_admission.md) — [#90](https://github.com/uibcdf/bindingmt/issues/90) — Offline coordinate audits disagree with the existing pose-record admission. *(resolved, reproduced)*
@@ -45,6 +45,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`interface_json_object_order.md`](interface_json_object_order.md) — [#114](https://github.com/uibcdf/bindingmt/issues/114) — Native contact records can fail reading after JSON object-key sorting without any content-digest change. *(resolved, reproduced)*
 - [`interface_participant_selection_scope.md`](interface_participant_selection_scope.md) — [#117](https://github.com/uibcdf/bindingmt/issues/117) — Resolve native interface participants on the chosen structure and its associated chemical state. *(resolved, reproduced)*
 - [`invalid_scores_can_corrupt_pose_ranking.md`](invalid_scores_can_corrupt_pose_ranking.md) — [#24](https://github.com/uibcdf/bindingmt/issues/24) — Reject invalid named scores before ranking docking poses *(resolved, measured)*
+- [`invariant_template_complex_placement.md`](invariant_template_complex_placement.md) — [#107](https://git.uibcdf.org/MolI/bindingmt/issues/107) — Place explicitly assigned partners using backbone anchors certified across all optimal full-sequence alignments. *(resolved, measured)*
 - [`latest_policy_1_6_0.md`](latest_policy_1_6_0.md) — [#121](https://github.com/uibcdf/bindingmt/issues/121) — Receive policy 1.6.0 in both actual callers with current guide and bounded resource review. *(resolved, measured)*
 - [`latest_policy_adoption.md`](latest_policy_adoption.md) — [#119](https://github.com/uibcdf/bindingmt/issues/119) — Receive the latest-policy rule, update the remaining policy caller and synchronize the common guide through its owner tool. *(resolved, inspected)*
 - [`length_quantity_oserror.md`](length_quantity_oserror.md) — [#115](https://github.com/uibcdf/bindingmt/issues/115) — Shared length admission masks an original OS/resource error as invalid input. *(resolved, reproduced)*
@@ -86,6 +87,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`result_records_share_live_metadata.md`](result_records_share_live_metadata.md) — [#25](https://github.com/uibcdf/bindingmt/issues/25) — Isolate serialized docking results from live metadata and provenance *(resolved, measured)*
 - [`retain_selection_domain_provenance.md`](retain_selection_domain_provenance.md) — [#55](https://github.com/uibcdf/bindingmt/issues/55) — Retain derivation provenance for selection-based search domains *(resolved, measured)*
 - [`returned_vina_poses_lack_a_verified_map_to_source_ligand_atoms.md`](returned_vina_poses_lack_a_verified_map_to_source_ligand_atoms.md) — [#8](https://github.com/uibcdf/bindingmt/issues/8) — Returned Vina poses lack a verified map to source ligand atoms *(resolved, asserted)*
+- [`rigid_template_complex_placement.md`](rigid_template_complex_placement.md) — [#106](https://git.uibcdf.org/MolI/bindingmt/issues/106) — Place explicitly supplied molecular partners on assigned template chains for Praxis. *(resolved, measured)*
 - [`scientific_record_readers_ignore_schema_versions.md`](scientific_record_readers_ignore_schema_versions.md) — [#27](https://github.com/uibcdf/bindingmt/issues/27) — Validate scientific record schema versions before reconstruction *(resolved, measured)*
 - [`scoring_geometry_masks_resource_errors.md`](scoring_geometry_masks_resource_errors.md) — [#107](https://github.com/uibcdf/bindingmt/issues/107) — Preserve allocation exceptions while projecting prepared scoring geometry. *(resolved, measured)*
 - [`site_interface_walkthrough.md`](site_interface_walkthrough.md) — [#118](https://github.com/uibcdf/bindingmt/issues/118) — Connect the existing Site, resolved region, native interface observations and historical readers in a copyable source example. *(resolved, reproduced)*

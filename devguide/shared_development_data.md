@@ -48,7 +48,7 @@ The TIMs manifest SHA-256 is
 `19427d7457845f50885fb2e4e379d6d933e869b7d3830b025330e355f69f4ce5`.
 It covers the two original ModelCIF inputs received from Praxis and the
 three H5MSM members from the TIMs template archive. The
-[placement replay](pending_proposals/invariant_template_complex_placement.md#invariant-anchor-replay)
+[placement replay](archive/invariant_template_complex_placement.md#invariant-anchor-replay)
 uses these five exact files.
 
 From a fresh checkout, check the manifest and the exact original 3PTB file

@@ -1,12 +1,12 @@
 ---
 summary: Place explicitly supplied molecular partners on assigned template chains for Praxis.
 issue: https://git.uibcdf.org/MolI/bindingmt/issues/106
-status: active
+status: resolved
 opened: 2026-12-11
-closed:
+closed: 2026-12-11
 verification: measured
 area: [complex-prediction, interoperability, scientific-validation]
-guard:
+guard: tests/test_template_complex.py::test_places_each_occurrence_with_original_axes
 normative:
 blocked_by: []
 supersedes: []
@@ -156,6 +156,16 @@ control on 1TCD reported two 251-residue copies, 119 residue contact pairs at
 round trip preserved the two-chain, 3,850-atom hypothesis and reopened its
 complete report. These are consumer-reported
 controls of the strict profile. [BindingMT #106 receiving record](https://git.uibcdf.org/MolI/bindingmt/issues/106).
+
+### Technical closeout
+
+During the final offline replay from the extracted Praxis package, Praxis
+confirmed all six original strict reports with BindingMT `66f95a7b` and
+MolSysMT `5e7703e57`. The strict placement test guards the occurrence maps,
+output chain identities and replay of the transforms against original
+coordinates for repeated and distinct partners. The [0.2 receiving record](invariant_template_complex_placement.md#technical-closeout)
+captures the separate invariant-anchor results. Scientific admission remains
+with [Praxis #18](https://git.uibcdf.org/MolI/praxis/issues/18).
 
 ## Invariant-anchor profile
 

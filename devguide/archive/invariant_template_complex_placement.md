@@ -1,9 +1,9 @@
 ---
 summary: Place explicitly assigned partners using backbone anchors certified across all optimal full-sequence alignments.
 issue: https://git.uibcdf.org/MolI/bindingmt/issues/107
-status: active
+status: resolved
 opened: 2026-12-11
-closed:
+closed: 2026-12-11
 verification: measured
 area: [complex-prediction, interoperability, scientific-validation]
 guard: tests/test_template_complex.py::test_invariant_pairs_keep_full_axes_and_exact_atom_order
@@ -134,3 +134,14 @@ reopening. The six mixed outcomes and three controls are recorded under
 the consumer's nine-case result SHA-256
 `3b4c3704a2b9b9a0a2b13dbe2fbf28750dc89568aec8977f0f1164f59c7a3fd3`.
 Praxis owns the independent scientific review of its two retained hypotheses.
+
+### Technical closeout
+
+Praxis repeated the six invariant placements and three controls from the
+extracted local package with BindingMT `66f95a7b` and MolSysMT `5e7703e57`.
+It reported exact agreement for both selection JSONs, the three reviews and
+all nine measurements. The [strict profile receipt](rigid_template_complex_placement.md#technical-closeout)
+covers the six original strict reports. The invariant-anchor regression
+guards equality between requested and fitted pairs on the original axes,
+including reversed chain assignment and nonmonotonic atom indices. The
+consumer receipt closes technical delivery in [BindingMT #107](https://git.uibcdf.org/MolI/bindingmt/issues/107).
