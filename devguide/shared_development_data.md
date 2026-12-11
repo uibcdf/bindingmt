@@ -29,6 +29,12 @@ Paths below start at `local_data/`.
 | Original HADDOCK3 protein–peptide tutorial ZIP | `validation-data-2026-12-04/haddock3/protein-peptide-tutorial.zip` |
 | TIMs monomers and prepared dimers for the invariant-anchor replay | `tims-invariant-anchors-2026-12-11/SHA256SUMS` |
 | [TcTIM and 1YCR reference assessment](checkpoints/2026-12-11_reference_interface.md#retained-comparison) with candidate H5MSM, maps and exact DockQ inputs | `reference-interface-2026-12-11/SHA256SUMS` |
+| [Rigid proposals for E0SA87, A0A1I7VC25 and 1YCR](checkpoints/2026-12-11_rigid_body.md#retained-files) with JSON reports and seven H5MSM copies | `rigid-body-poses-2026-12-11/SHA256SUMS` |
+
+For the rigid proposals generated at `edd72a7c`, verify `SHA256SUMS` against
+`a886d9692bea6c38b2e39504bebf296144cf6a96a745691ca88fbea9c8c104dc`
+and run `sha256sum -c SHA256SUMS` inside that directory. The ordered
+candidate paths for each report are in `manifest.json`.
 
 For the saved HADDOCK3 H5BDM, look up `haddock3-protein-peptide.h5bdm`
 in the validation manifest. The manifest also lists the other retained

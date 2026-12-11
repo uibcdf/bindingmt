@@ -128,5 +128,6 @@ template placement, argument contracts, public exceptions and reporting.
 They include a compatible input, known recovery, locked center, separation,
 chain exchange, explicit units, hydrogen movement, actual pair distances,
 partial sterics, caps and independent copies. Full suite, remote CI and
-release qualification remain separate. Complete the committed-source replay
-and request an independent consumer receipt on #113.
+release qualification remain separate. The [committed-source replay](../checkpoints/2026-12-11_rigid_body.md)
+at `edd72a7c` reproduced these figures, including all seven H5MSM copies.
+TIMs owns the independent Praxis receipt on #113.

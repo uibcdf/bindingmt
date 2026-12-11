@@ -2,7 +2,9 @@
 
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
 The [rigid-body controls](pending_proposals/rigid_body_sampling.md) passed locally.
-Obtain the Praxis receipt for both TIMs inputs with the original contact denominators.
+Use the [seven reopened copies](checkpoints/2026-12-11_rigid_body.md) for
+independent review. Obtain the Praxis receipt for both TIMs inputs with
+the original contact denominators.
 TIMs reproduced the [two public interface routes](checkpoints/2026-12-11_praxis_interfaces.md).
 Keep the three-model diagnostics separate from the single retained model
 for each sequence. Praxis owns admission.
