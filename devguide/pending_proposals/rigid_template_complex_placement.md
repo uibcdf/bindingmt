@@ -159,99 +159,10 @@ controls of the strict profile. [BindingMT #106 receiving record](https://git.ui
 
 ## Invariant-anchor profile
 
-The optional profile uses the full-axis proof in
-`msm.topology.get_invariant_sequence_pairs` from
-[MolSysMT #736](https://git.uibcdf.org/MolI/molsysmt/issues/736), verified at
-[MolSysMT `5e7703e57`](https://git.uibcdf.org/MolI/molsysmt/commit/5e7703e572c99b505df6f93b5541b5df61090da2).
-The ordinary
-call uses the strict 0.1 report and yields `indeterminate` when optimal
-alignments disagree. Callers can request the new profile explicitly without
-supplying anchor selections.
-
-```python
-candidate, report = bmt.model_complex_from_template(
-    partners=[monomer, monomer],
-    template=biological_assembly,
-    template_chain_ids=["A", "B"],
-    anchor_policy="invariant",
-    hypothesis_id="chosen-template-invariant",
-    return_report=True,
-)
-```
-
-The `anchor_policy` values are `"strict"` (the default) and
-`"invariant"`. An explicit `anchor_selections` argument other than `None`
-requires `"strict"`. The opt-in report uses `schema_version="0.2"` and
-`method["anchor_policy"]="invariant"`. It preserves the hypothesis ID, ordered
-occurrence rows, original chain assignments, candidate chain IDs and native
-copy maps as in 0.1. Each row adds `anchor_evidence`, with `null` before that
-occurrence reaches the proof stage.
-
-| `anchor_evidence` field | Content |
-| --- | --- |
-| `proof` | MolSysMT's detached full-axis report. It records both original group axes in `query_indices` and `selected_reference_indices`, proof status and effective limits, position classifications including ambiguity, and `identical_group_pairs` common to every optimal alignment. |
-| `used_group_pairs` | Ordered `[partner_group_index, template_group_index]` pairs projected onto complete backbone anchors. |
-| `excluded_group_pairs` | Certified pairs excluded during projection. Each entry gives the `group_pair` and `atom_name_counts` by side (`partner`, `template`) for names with zero or multiple matches. |
-| `requested_atom_pairs` | Ordered `[partner_atom_index, template_atom_index]` pairs supplied to the explicit fit. |
-| `coverage` | `partner_groups` and `template_groups` are the sizes of the two full protein group axes. `certified_identical_pairs`, `used_group_pairs` and `fitted_atom_pairs` are counts. A count is `null` when its stage yields no evaluated value. |
-
-For each occurrence, obtain the proof over the full protein sequence of the
-partner and its assigned template chain. MolSysMT confirmed `identical_group_pairs`
-in query order, with both indices on the original group axes. Consume pairs
-only when the proof is `evaluated`, which also certifies an empty list. Each
-retained pair contributes exactly one N, CA, C and O atom on each side, in that
-name order. A missing or non-unique name excludes the entire pair. BindingMT
-uses MolSysMT queries for the projection and keeps the original group and atom
-axes.
-
-Pass those ordered atom pairs to `msm.structure.least_rmsd_fit` with
-`selection="all"` and `return_report=True`. Require exact ordered equality
-between `anchor_evidence["requested_atom_pairs"]` and
-`fit["atom_correspondence"]` before merging. The fit uses the certified subset,
-with any remaining sequence ambiguity visible in `proof`. Placement requires a
-unique rigid transform for each partner. Praxis decides whether the measured
-coverage and resulting candidate support the hypothesis.
-
-Unavailable, unsupported or inconclusive proof and insufficient or degenerate
-usable geometry return `indeterminate` with the evidence available at that
-stage. A reported fit with different pairs returns `failed` and
-`reason.code="fitted_anchor_mismatch"`, retaining both pair lists for review.
-In either case the candidate and the output maps are `None`.
+[BindingMT #107](https://git.uibcdf.org/MolI/bindingmt/issues/107) owns the
+[opt-in profile and its 0.2 report](invariant_template_complex_placement.md#invariant-anchor-profile).
 
 ### Invariant-anchor replay
 
-The [replay](../validation/data/template_complex_tims_2026-12-11/replay_invariant.py)
-reads the two exact monomers supplied by TIMs and the three prepared biological
-assemblies. The axes follow the TIMs non-hydrogen extraction and assignment A,
-B for every template. The [shared input directory](../shared_development_data.md#data-locations)
-retains the five SHA-256-verified originals. The three templates are exact
-members of `modelos_TIMs_2026-12-11.tar.gz`; the archived selection and review
-records are in `modelado_homodimeros_2026-12-11.tar.gz` in TIMs' evidence store.
-
-```bash
-python -B devguide/validation/data/template_complex_tims_2026-12-11/replay_invariant.py \
-  /fast_data_2/MolI/bindingmt/local_data/tims-invariant-anchors-2026-12-11
-```
-
-On Linux with Python 3.14, 37 local tests passed against the exact MolSysMT
-revision. The six complete strict reports matched the BindingMT `eb60e8d3`
-implementation run against the same provider. Each gave `indeterminate`.
-The invariant policy returned a rigid geometry in every case. The replay
-checked exact ordered pair equality and independently reapplied each rigid
-transform through the output atom map. Both copies in each case used the
-same number of certified residues. RMSD measures the explicitly fitted atom
-pairs. The [receipt](../validation/data/template_complex_tims_2026-12-11/invariant_receipt.json)
-records proof classifications, per-copy coverage, source hashes and test
-scope. The staged Python source reused the installed MolSysMT extension with
-matching Rust and Cargo sources.
-
-| Monomer | Template | Used invariant residues per copy | Fit RMSD A / B (nm) |
-| --- | --- | ---: | ---: |
-| E0SA87 | 1TPD | 97 | 0.3974 / 0.3974 |
-| E0SA87 | 1TCD | 93 | 0.3028 / 0.3000 |
-| E0SA87 | 2JK2 | 109 | 0.3419 / 0.3395 |
-| A0A1I7VC25 | 1TPD | 130 | 0.2418 / 0.2417 |
-| A0A1I7VC25 | 1TCD | 124 | 0.2001 / 0.2233 |
-| A0A1I7VC25 | 2JK2 | 155 | 0.1593 / 0.1554 |
-
-Praxis owns receipt and scientific admission of the six candidates.
+See the [replay and measured outcomes](invariant_template_complex_placement.md#invariant-anchor-replay)
+for the optional profile and its Praxis receiving record.

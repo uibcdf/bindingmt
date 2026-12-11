@@ -5,8 +5,8 @@ For the transition to case-led work, start from Forgejo `main` with the
 [worked cases](../examples/README.md).
 
 The [template complex placement handoff](pending_proposals/rigid_template_complex_placement.md)
-records the strict Praxis receipt and the invariant-anchor replay. Its five
-originals are in the shared `tims-invariant-anchors-2026-12-11` directory.
+records the strict Praxis receipt. The [invariant-anchor replay](pending_proposals/invariant_template_complex_placement.md#invariant-anchor-replay)
+uses five originals in the shared `tims-invariant-anchors-2026-12-11` directory.
 
 Reusable Ixtlilton data are available through the [shared development data guide](shared_development_data.md).
 It gives fresh clones the archive and manifest paths for the 0.4.0 panel,

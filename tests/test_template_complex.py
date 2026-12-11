@@ -345,6 +345,9 @@ def test_invariant_pairs_keep_full_axes_and_exact_atom_order(tmp_path, invariant
         }
         requested = evidence['requested_atom_pairs']
         assert requested == row['fit']['atom_correspondence']
+        assert evidence['used_group_pairs'] == row['fit']['group_correspondence']
+        assert row['fit']['basis'] == 'explicit'
+        assert row['fit']['alignment'] is None
         requested_source, requested_target = np.asarray(requested).T
         assert np.any(np.diff(requested_source) < 0)
         assert row['fit']['moving_atom_indices'] == list(range(len(before[0])))
