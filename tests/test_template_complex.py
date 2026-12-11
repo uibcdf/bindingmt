@@ -558,8 +558,14 @@ def test_compare_models_missing_maps_rejection_and_limits(comparison_inputs):
         cases, reference_id='base', cutoff='0.4 nm', subset_ids=['rejected']
     )
     assert result['subset']['intersection'] is None
-    assert result['all_models']['unavailable_ids'] == ['rejected']
-    assert result['all_models']['support'][0]['n_assessable'] == 1
+    summary = result['all_models']
+    assert summary['unavailable_ids'] == ['rejected']
+    assert summary['partial_map_ids'] == ['partial']
+    assert summary['support']
+    for item in summary['support']:
+        assert item['n_present'] == item['n_assessable'] == 1
+        assert item['present_ids'] == ['base']
+        assert item['unassessable_ids'] == ['partial']
     record = result['models']['partial']
     assert record['vs_reference']['lost'] == []
     assert (

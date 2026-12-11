@@ -2,6 +2,8 @@
 
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
 TIMs reproduced the [two public interface routes](checkpoints/2026-12-11_praxis_interfaces.md).
+Run the replay with `--compare` to check copy maps and both RMSD directions.
+Omit it to measure the original H5MSM poses directly in nm² and Å².
 The corrected source passed 369 focused tests. Exact 0.5.0 qualification is next.
 
 For the transition to case-led work, start from Forgejo `main` with the

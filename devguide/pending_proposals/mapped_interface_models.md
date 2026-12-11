@@ -55,10 +55,17 @@ The original query labels may coincide across the two sides.
 - `vs_reference` gives shared, gained, lost and unassessable observed pairs.
   A missing group map makes its pairs unassessable. The complete and partial
   coverage axes and unmapped contacts stay available on each contact record.
+  For each comparison the assessable baseline count is
+  `len(shared) + len(lost)`. The assessable model count is
+  `len(shared) + len(gained)`. Leave fractions undefined for zero denominators.
+  Resolve each side's copy assignment through `roles` on the model and on
+  `models[reference_id]`, including any explicit `swapped` assignment.
 - `orientation` gives B after fitting A and A after fitting B. MolSysMT fits
   common original N/CA/C/O atom pairs, moves the complete complex once per
   direction and measures the other side without refitting. Each result gives
-  the actual ordered pairs, transform and RMSD in nm, or an undefined reason.
+  the actual `fit_atom_pairs` and `measured_atom_pairs` as ordered
+  `[model atom, baseline atom]` rows, the transform and RMSD in nm, or an
+  undefined reason.
 - `template` projects contacts using only the fitted group correspondence.
   Unmapped template contacts remain explicit. `model_vs_template` is oriented
   from projected template to model. An absent template contributes no support.
@@ -69,6 +76,9 @@ The original query labels may coincide across the two sides.
   could assess the pair and that observed it. Rejected placements retain
   their reason. Missing geometry is unavailable. No evaluated model yields
   null sets. A completed empty measurement yields empty sets.
+  Use `support[].n_present` and `support[].n_assessable` for the per-pair
+  counts. `unassessable_ids` identifies incomplete maps for this pair.
+  `unavailable_ids` identifies models without an evaluation.
 
 These are dependent geometric proposals. The baseline is a declared member.
 [A held-out reference](https://git.uibcdf.org/MolI/bindingmt/issues/109) and

@@ -45,11 +45,25 @@ The single retained subsets have 86 and 103 respectively. Projection uses
 only mapped template groups. Coverage differs among templates. Neither
 frequency nor template agreement estimates a binding probability.
 
+In the six-model replay with BindingMT source `e8a86405` and MolSysMT
+`cafa97c5b319cbda4aaf33fd2d2559ddaf01bf09`, every pair in each query's
+union was assessable in all three models. The script checks the lists of
+observing models, the denominators on both sides of each baseline comparison
+and each role against its archived copy. It independently selects N/CA/C/O
+on the monomer and projects the ordered atoms through both original maps to
+check the fit and measurement in both directions. Each retained subset
+reports 1/1 per observed pair. This provides no independent corroboration.
+
 ## Surface evidence
 
 On Ixtlilton, 240 sampling points, 0.14 nm probe, supplied heavy atoms,
 6,400,000,000 worst-case evaluations and the default grid limit gave
 13.06758654 nm² for A0A1I7VC25 and 14.75206951 nm² for E0SA87 (mean side).
+The direct replay on the same `cafa97c5b` profile confirms the absence of H
+before calculation. On reopening the results it checks mean side in Å²
+against 1306.75865 for A0A1I7VC25–1TPD and 1475.20695 for E0SA87–2JK2
+within 0.000005 Å². It requires only the molecular systems and explicit
+participants, independently of how the poses were generated.
 Both accelerated records reopened and passed context verification. The
 paired A0A1I7VC25 run with MolSysMT 5e7703e57 measured 75.89 s brute force
 and 2.13 s cell list for the public calculation, excluding save and read.
@@ -71,6 +85,12 @@ contracts. The temporary dependency overlay supplied unyt and Vina.
 Build versions in editable installs can lag the Python sources. Source
 identities above take precedence for this receipt. No remote CI, full-suite
 or release qualification is claimed.
+
+The follow-up with `cafa97c5b` used the same native extension and limits.
+Both offline routes passed, along with 32 tests in `test_template_complex.py`
+and `test_reporting_protocol.py`. The partial-map control checks every
+support row. A missing map excludes the affected model from the pair's
+denominator and leaves the pair unassessable in that comparison.
 
 A separate MolSysMT #737 check on the original models, with a diagnostic
 0.04 nm vdW threshold, heavy atoms and exclusion through three bonds, found

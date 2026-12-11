@@ -30,6 +30,7 @@ def read_models(path):
 
 
 def burial(model, candidate, compare):
+    assert len(msm.select(candidate, selection='atom_type == "H"')) == 0
     baseline = None
     for cells in [False, True] if compare else [True]:
         start = perf_counter()
@@ -68,6 +69,17 @@ def burial(model, candidate, compare):
             )
         )
         np.testing.assert_allclose(mean_side, expected, rtol=0, atol=5e-9)
+        mean_angstrom2 = float(
+            bmt.pyunitwizard.get_value(
+                restored.burial_areas['mean_side'], to_unit='angstrom**2'
+            )
+        )
+        np.testing.assert_allclose(
+            mean_angstrom2,
+            {'A0A1I7VC25': 1306.75865, 'E0SA87': 1475.20695}[model],
+            rtol=0,
+            atol=5e-6,
+        )
         baseline = c
         print(
             json.dumps(
@@ -76,11 +88,60 @@ def burial(model, candidate, compare):
                     cells=cells,
                     seconds=seconds,
                     mean_side_nm2=mean_side,
+                    mean_side_angstrom2=mean_angstrom2,
                     resources=c['resources'],
                 )
             ),
             flush=True,
         )
+
+
+def check_comparisons(result, inputs, retained, mono):
+    method = result['method']
+    assert method['distance_unit'] == 'nm' and method['hydrogens'] == 'excluded'
+    np.testing.assert_allclose(method['cutoff_nm'], 0.5, rtol=0, atol=1e-12)
+    assert method['orientation_atom_names'] == ['N', 'CA', 'C', 'O']
+    backbone = msm.select(mono, selection='atom_name in ["N","CA","C","O"]')
+    models = result['models']
+    assert result['reference_id'] == retained
+    baseline = models[retained]['contacts']['pairs']
+    for key, ids in [('all_models', list(inputs)), ('subset', [retained])]:
+        summary = result[key]
+        assert summary['model_ids'] == summary['evaluated_ids'] == ids
+        assert [s['pair'] for s in summary['support']] == summary['union']
+        for s in summary['support']:
+            present = [k for k in ids if s['pair'] in models[k]['contacts']['pairs']]
+            assert s['present_ids'] == present and s['n_present'] == len(present)
+            assert s['n_assessable'] == len(ids) and not s['unassessable_ids']
+    assert result['subset']['intersection'] == result['subset']['union'] == baseline
+    reference = inputs[retained]['placement']['placements']
+    for tag, row in models.items():
+        diff = row['vs_reference']
+        assert row['contacts']['coverage'] == 'complete' and not diff['unassessable']
+        assert len(diff['shared']) + len(diff['lost']) == len(baseline)
+        assert len(diff['shared']) + len(diff['gained']) == len(
+            row['contacts']['pairs']
+        )
+        assert not row['swapped']
+        placements = inputs[tag]['placement']['placements']
+        expected = {}
+        for i, role in enumerate(('A', 'B')):
+            assigned = row['roles'][role]
+            assert assigned['copy_id'] == f'copy-{i}'
+            assert all(placements[i][k] == v for k, v in assigned.items())
+            source = dict(placements[i]['maps']['atom'])
+            target = dict(reference[i]['maps']['atom'])
+            expected[role] = [[source[a], target[a]] for a in backbone]
+        for fit, measure in [('A', 'B'), ('B', 'A')]:
+            direction = row['orientation'][f'{measure}_after_fit_{fit}']
+            assert direction['status'] == 'evaluated'
+            assert direction['transform']['length_unit'] == 'nm'
+            assert (
+                direction['fitted_role'] == fit
+                and direction['measured_role'] == measure
+            )
+            assert direction['fit_atom_pairs'] == expected[fit]
+            assert direction['measured_atom_pairs'] == expected[measure]
 
 
 def concordance(path, shared, models):
@@ -139,15 +200,12 @@ def concordance(path, shared, models):
             max_dense_pairs=4_400_000,
         )
         assert json.loads(json.dumps(result, allow_nan=False)) == result
+        check_comparisons(result, inputs, retained, mono)
         all_rows = result['all_models']
         observed = [len(row['contacts']['pairs']) for row in result['models'].values()]
         assert observed == [r['interface_residue_pairs'] for r in review['hypotheses']]
         counts = (len(all_rows['intersection']), len(all_rows['union']))
         assert counts == {'E0SA87': (70, 147), 'A0A1I7VC25': (77, 130)}[name]
-        assert (
-            result['subset']['intersection']
-            == result['models'][retained]['contacts']['pairs']
-        )
         expected = {
             'A0A1I7VC25': ([0.0, 0.19679005, 0.19814841], [26, 27, 78]),
             'E0SA87': ([0.50256850, 0.24762214, 0.0], [10, 13, 44]),
