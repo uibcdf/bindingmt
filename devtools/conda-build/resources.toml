@@ -35,6 +35,7 @@ required_paths = [
   "site-packages/bindingmt/template_complex.py",
   "site-packages/bindingmt/interface_models.py",
   "site-packages/bindingmt/interface_reference.py",
+  "site-packages/bindingmt/rigid_body.py",
   "site-packages/bindingmt/site_ensemble.py",
   "site-packages/bindingmt/comparison.py",
   "site-packages/bindingmt/core/__init__.py",

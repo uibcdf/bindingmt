@@ -9,7 +9,7 @@ Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 - [`binding_interface_public_contract.md`](binding_interface_public_contract.md) — [#112](https://github.com/uibcdf/bindingmt/issues/112) — Local footprint-to-Site 0.5 qualification complete in the Forgejo workspace; independent owner and consumer receiving pending. *(active, reproduced)*
 - [`binding_site_public_contract.md`](binding_site_public_contract.md) — [#111](https://github.com/uibcdf/bindingmt/issues/111) — Local footprint-to-Site 0.5 qualification complete in the Forgejo workspace; independent owner and consumer receiving pending. *(active, reproduced)*
 
-### Partial (20)
+### Partial (21)
 
 - [`adopt_python_distribution_controls.md`](adopt_python_distribution_controls.md) — [#47](https://github.com/uibcdf/bindingmt/issues/47) — Adopt distribution controls and the agreed first noarch Conda route. *(partial, measured)*
 - [`adopt_required_python_314.md`](adopt_required_python_314.md) — [#30](https://github.com/uibcdf/bindingmt/issues/30) — Adopt the mandatory four-minor contract and qualify normal installed delivery *(partial, inspected)*
@@ -28,6 +28,7 @@ Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 - [`review_extensibility_and_performance.md`](review_extensibility_and_performance.md) — [#28](https://github.com/uibcdf/bindingmt/issues/28) — Review extension boundaries and establish an architecture performance baseline *(partial, measured)*
 - [`review_python_ecosystem_policy_adoption.md`](review_python_ecosystem_policy_adoption.md) — [#19](https://github.com/uibcdf/bindingmt/issues/19) — Review Python support-library and developer-tool adoption *(partial, measured)*
 - [`review_temporary_resources.md`](review_temporary_resources.md) — [#50](https://github.com/uibcdf/bindingmt/issues/50) — Complete the local resource disposition and retain the deferred central handoff. *(partial, inspected)*
+- [`rigid_body_sampling.md`](rigid_body_sampling.md) — [#113](https://git.uibcdf.org/MolI/bindingmt/issues/113) — Sample bounded rigid poses while retaining the original protein interface. *(partial, measured)*
 - [`select_active_ligand_torsions_for_vina_preparation.md`](select_active_ligand_torsions_for_vina_preparation.md) — [#6](https://github.com/uibcdf/bindingmt/issues/6) — Select active ligand torsions for Vina preparation *(partial, measured)*
 - [`select_molecular_states_and_record_preparation_decisions_for_docking.md`](select_molecular_states_and_record_preparation_decisions_for_docking.md) — [#4](https://github.com/uibcdf/bindingmt/issues/4) — Select molecular states and record preparation decisions for docking *(partial, measured)*
 - [`validate_native_molsysmt_formats.md`](validate_native_molsysmt_formats.md) — [#33](https://github.com/uibcdf/bindingmt/issues/33) — Validate native MolSysMT SDF/PDBQT inputs and define the supported preparation profile *(partial, measured)*

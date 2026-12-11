@@ -1,6 +1,8 @@
 # New-machine development handoff
 
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
+Run the [rigid-body replay](pending_proposals/rigid_body_sampling.md#local-checks-and-receipt)
+one input at a time with MolSysMT `1d22aff13`. Compare the original and each copy.
 TIMs reproduced the [two public interface routes](checkpoints/2026-12-11_praxis_interfaces.md).
 Run the replay with `--compare` to check copy maps and both RMSD directions.
 Omit it to measure the original H5MSM poses directly in nm² and Å².

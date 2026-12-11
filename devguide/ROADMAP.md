@@ -1,6 +1,8 @@
 # Roadmap
 
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
+The [bounded rigid sampler](pending_proposals/rigid_body_sampling.md) now
+offers local proposals for already placed protein pairs. Praxis decides admission.
 TIMs reproduced the [two public interface routes](checkpoints/2026-12-11_praxis_interfaces.md).
 The [reference assessment](pending_proposals/reference_interface.md) now
 has [replayable TcTIM and 1YCR controls](checkpoints/2026-12-11_reference_interface.md#retained-comparison)
