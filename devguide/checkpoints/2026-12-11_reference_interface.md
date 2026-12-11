@@ -62,6 +62,30 @@ DockQ's strict cutoffs differ from MolSysMT's inclusive boundaries. This
 agreement applies to the three measured comparisons. It does not establish
 equivalence at a threshold, on missing residues, or under automatic mapping.
 
+## Retained comparison
+
+The [implementation](https://git.uibcdf.org/MolI/bindingmt/commit/2fd2a2eb2dce44a6c80ed79977058812581fff8c)
+and MolSysMT `3b7b8bcdf` were replayed from clean local Git checkouts
+with versioningit stamps `0.4.0+61.g2fd2a2eb` and `0.24.0+89.g3b7b8bcdf`.
+The focused 94 tests passed again in 22.43 s. The exact upstream input
+bytes, models, maps, placement and outputs are in the shared
+`reference-interface-2026-12-11/` directory under BindingMT `local_data/`.
+The manifest records source hashes and file sizes. All 12 listed files
+passed SHA-256 checks. The directories use mode 2770 and files 0660 with
+group `moli-users`. Reopening both shared `model.h5msm` files and reusing
+only the saved group maps and provenance against the original references
+reproduced both complete `result.json` objects exactly.
+
+```bash
+output=/fast_data_2/MolI/bindingmt/local_data/reference-interface-2026-12-11
+(
+    cd "$output" || exit 1
+    echo '3be1368a929c0475a833b7c502c502e3f511604ea26331b18f1ef19e633a01ca  SHA256SUMS' | sha256sum -c - &&
+    sha256sum -c SHA256SUMS
+)
+python -B devguide/validation/data/template_complex_tims_2026-12-11/review_reference.py "$output"
+```
+
 ## Reproduce
 
 Use an empty task directory and the two environments above. The last
@@ -69,6 +93,7 @@ command also verifies an existing result directory offline.
 
 ```bash
 scripts=devguide/validation/data/template_complex_tims_2026-12-11
+output=$(mktemp -d)
 root=/fast_data_2/MolI
 af="$root/sabueso/local_data/validation/prediction-confidence-164-20261211/AF-P52270-F1-model_v6.cif"
 shared="$root/bindingmt/local_data/tims-invariant-anchors-2026-12-11"

@@ -28,6 +28,7 @@ Paths below start at `local_data/`.
 | 181L paired H5BDM | `validation-data-2026-12-04/saved-results/181l-paired.h5bdm` |
 | Original HADDOCK3 protein–peptide tutorial ZIP | `validation-data-2026-12-04/haddock3/protein-peptide-tutorial.zip` |
 | TIMs monomers and prepared dimers for the invariant-anchor replay | `tims-invariant-anchors-2026-12-11/SHA256SUMS` |
+| [TcTIM and 1YCR reference assessment](checkpoints/2026-12-11_reference_interface.md#retained-comparison) with candidate H5MSM, maps and exact DockQ inputs | `reference-interface-2026-12-11/SHA256SUMS` |
 
 For the saved HADDOCK3 H5BDM, look up `haddock3-protein-peptide.h5bdm`
 in the validation manifest. The manifest also lists the other retained

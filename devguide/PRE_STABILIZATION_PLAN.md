@@ -6,6 +6,7 @@ Keep the three-model diagnostics separate from the single retained model
 for each sequence. Praxis owns admission.
 The [reference controls](checkpoints/2026-12-11_reference_interface.md)
 check both copy assignments for TcTIM and a displaced non-TIM complex.
+Both complete JSON reports reproduced from the retained H5MSM candidates.
 The corrected source passed 369 focused tests. Exact 0.5.0 qualification is next.
 
 The [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md) records the
