@@ -29,7 +29,14 @@ Paths below start at `local_data/`.
 | Original HADDOCK3 protein–peptide tutorial ZIP | `validation-data-2026-12-04/haddock3/protein-peptide-tutorial.zip` |
 | TIMs monomers and prepared dimers for the invariant-anchor replay | `tims-invariant-anchors-2026-12-11/SHA256SUMS` |
 | [TcTIM and 1YCR reference assessment](checkpoints/2026-12-11_reference_interface.md#retained-comparison) with candidate H5MSM, maps and exact DockQ inputs | `reference-interface-2026-12-11/SHA256SUMS` |
+| [P52270 through Praxis and Recorda](checkpoints/2026-12-11_reference_interface.md#praxis-receipt) with pinned BindingMT and MolSysMT source versions | `reference-praxis-2026-12-11/SHA256SUMS` |
 | [Rigid proposals for E0SA87, A0A1I7VC25 and 1YCR](checkpoints/2026-12-11_rigid_body.md#retained-files) with JSON reports and seven H5MSM copies | `rigid-body-poses-2026-12-11/SHA256SUMS` |
+
+For the P52270 Praxis receipt, verify `SHA256SUMS` against
+`3600f450d35c68e64c7175a1ac3d50885ec96b3af65e5b178d68fe5ff3d756f2`.
+Run `sha256sum -c SHA256SUMS` in that directory. The full BindingMT report
+is `P52270-reference.reference.json`. The sibling `P52270-reference.json`
+is the Praxis summary with the digest of that report.
 
 For the rigid proposals generated at `edd72a7c`, verify `SHA256SUMS` against
 `a886d9692bea6c38b2e39504bebf296144cf6a96a745691ca88fbea9c8c104dc`

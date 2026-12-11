@@ -14,6 +14,9 @@ for each sequence. Praxis owns admission.
 The [reference controls](checkpoints/2026-12-11_reference_interface.md)
 check both copy assignments for TcTIM and a displaced non-TIM complex.
 Both complete JSON reports reproduced from the retained H5MSM candidates.
+TIMs received both assignments in [Praxis](checkpoints/2026-12-11_reference_interface.md#praxis-receipt).
+Use 1TPD to assess agreement with placement and 1TCD to assess same-target
+recovery. Prospective validation remains open in Praxis.
 For [shape complementarity](pending_proposals/interface_shape.md), obtain
 independent mapped controls and review sampling sensitivity with TopoMT
 before selecting a provider.

@@ -9,9 +9,9 @@ offers local proposals for already placed protein pairs. The
 [replay at edd72a7c](checkpoints/2026-12-11_rigid_body.md) preserved all
 seven proposals for independent review. Praxis decides admission.
 TIMs reproduced the [two public interface routes](checkpoints/2026-12-11_praxis_interfaces.md).
-The [reference assessment](pending_proposals/reference_interface.md) now
-has [replayable TcTIM and 1YCR controls](checkpoints/2026-12-11_reference_interface.md#retained-comparison)
-against DockQ 2.1.3 at `2fd2a2eb`. Await TIMs receiving.
+TIMs received the [reference assessment](archive/reference_interface.md)
+at `2fd2a2eb`. The [Praxis replay](checkpoints/2026-12-11_reference_interface.md#praxis-receipt)
+preserves both chain orders. Broader scientific controls remain in Praxis.
 The [shape study](pending_proposals/interface_shape.md) found a ranking
 reversal under joint rotation. Keep Sc experimental pending calibration.
 The corrected source passed 369 focused tests. Exact 0.5.0 qualification is next.

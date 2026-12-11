@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (98)
+### Resolved (99)
 
 - [`add_displaced_search_domain_control_to_1iep_validation.md`](add_displaced_search_domain_control_to_1iep_validation.md) — [#15](https://github.com/uibcdf/bindingmt/issues/15) — Add displaced-search-domain control to 1IEP validation *(resolved, measured)*
 - [`amber_evidence_integrity.md`](amber_evidence_integrity.md) — [#112](https://git.uibcdf.org/MolI/bindingmt/issues/112) — Verify evaluated AMBER result maps offline and reimport original models on explicit input verification. *(resolved, measured)*
@@ -77,6 +77,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`receptor_pdbqt_atom_name_overflow.md`](receptor_pdbqt_atom_name_overflow.md) — [#44](https://github.com/uibcdf/bindingmt/issues/44) — Reject receptor atom names that overflow fixed PDBQT columns *(resolved, measured)*
 - [`recover_saved_human_case.md`](recover_saved_human_case.md) — [#58](https://github.com/uibcdf/bindingmt/issues/58) — Recover the saved 3PTB human result from verified linked evidence *(resolved, measured)*
 - [`redocking_summary_receiving_controls.md`](redocking_summary_receiving_controls.md) — [#113](https://github.com/uibcdf/bindingmt/issues/113) — Existing summary controls fail on frozen producer fields and pm/fs floating equality. *(resolved, measured)*
+- [`reference_interface.md`](reference_interface.md) — [#109](https://git.uibcdf.org/MolI/bindingmt/issues/109) — Assess one mapped protein interface against a withheld two-chain reference. *(resolved, measured)*
 - [`reject_changed_prepared_recovery.md`](reject_changed_prepared_recovery.md) — [#57](https://github.com/uibcdf/bindingmt/issues/57) — Reject changed prepared inputs during saved-result recovery *(resolved, measured)*
 - [`reject_invalid_pose_coordinate_values.md`](reject_invalid_pose_coordinate_values.md) — [#63](https://github.com/uibcdf/bindingmt/issues/63) — Reject invalid pose-coordinate values before coercion and export. *(resolved, measured)*
 - [`rename_bindingmt.md`](rename_bindingmt.md) — [#108](https://github.com/uibcdf/bindingmt/issues/108) — Adopt BindingMT as the canonical component identity and expand its molecular binding domain. *(resolved, measured)*

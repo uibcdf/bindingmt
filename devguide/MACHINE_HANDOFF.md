@@ -13,6 +13,9 @@ Omit it to measure the original H5MSM poses directly in nm² and Å².
 For [reference-based assessment](checkpoints/2026-12-11_reference_interface.md),
 verify the shared `reference-interface-2026-12-11` receipt or use the Python
 3.14 generator and an isolated Python 3.12 DockQ control.
+For the [Praxis receipt](checkpoints/2026-12-11_reference_interface.md#praxis-receipt)
+use `reference-praxis-2026-12-11` and source stamps on fresh checkouts.
+BindingMT `5f4a357a` predates the reference function.
 The [shape probe](pending_proposals/interface_shape.md#execution-record)
 uses the 1YCR source with a separate temporary wheel. No backend is enabled.
 The corrected source passed 369 focused tests. Exact 0.5.0 qualification is next.

@@ -1,9 +1,9 @@
 ---
 summary: Assess one mapped protein interface against a withheld two-chain reference.
 issue: https://git.uibcdf.org/MolI/bindingmt/issues/109
-status: partial
+status: resolved
 opened: 2026-12-11
-closed:
+closed: 2026-12-11
 verification: measured
 area: [interoperability, scientific-validation, public-api]
 guard: tests/test_interface_reference.py::test_reference_exchanged_chains_keep_alternatives
@@ -16,10 +16,18 @@ supersedes: []
 
 [BindingMT #109](https://git.uibcdf.org/MolI/bindingmt/issues/109) supports
 [Praxis #19](https://git.uibcdf.org/MolI/praxis/issues/19). Use this operation
-when a native reference is available. Use [mapped model comparison](mapped_interface_models.md)
+when a native reference is available. Use [mapped model comparison](../pending_proposals/mapped_interface_models.md)
 for a series without one. The caller establishes independence, equivalent
 copies, chemical comparability and the suitability of the reference.
 Praxis retains sampling and admission decisions.
+
+For a withheld-target control, freeze the model and the choice of assignment
+policy before scoring. In the TcTIM replay the only placement template was
+1TPD. The same-target 1TCD was opened after placement to measure recovery.
+Comparing the model with 1TPD instead would measure agreement with the
+generating homologue. Use the template projection in
+[the placement profile](../pending_proposals/mapped_interface_models.md#placement-receiving-contract)
+for that diagnostic. Keep it outside the withheld-target results.
 
 ## Public contract
 
@@ -35,28 +43,35 @@ import bindingmt as bmt
 import molsysmt as msm
 
 roles = {"A": "chain_index == 0", "B": "chain_index == 1"}
-pairs = []
-for role in ("A", "B"):
-    proof = msm.topology.get_invariant_sequence_pairs(
-        candidate, native, selection=roles[role], reference_selection=roles[role]
-    )
-    assert proof["status"] == "evaluated"
-    assert set(proof["pair_status"]) == {"identical"}
-    assert len(proof["identical_group_pairs"]) == len(proof["selected_reference_indices"])
-    pairs.extend(proof["identical_group_pairs"])
+assignments = {}
+for name, order in (("fixed", "AB"), ("swapped", "BA")):
+    pairs = []
+    for source, target in zip("AB", order, strict=True):
+        proof = msm.topology.get_invariant_sequence_pairs(
+            candidate, native, selection=roles[source], reference_selection=roles[target]
+        )
+        assert proof["status"] == "evaluated"
+        assert set(proof["pair_status"]) == {"identical"}
+        matched = proof["identical_group_pairs"]
+        assert len(proof["query_indices"]) == len(matched) == len(proof["selected_reference_indices"])
+        pairs.extend(matched)
+    assignments[name] = {
+        "group_pairs": pairs,
+        "provenance": "MolSysMT invariant identical pairs on complete chains",
+    }
 result = bmt.assess_interface_against_reference(
     candidate, native, participants=roles, reference_participants=roles,
     source_id="AF-P52270-F1-v6-on-1TPD", reference_id="1TCD",
-    assignments={"fixed": {
-        "group_pairs": pairs,
-        "provenance": "MolSysMT invariant identical pairs on complete chains",
-    }},
+    assignments=assignments,
     max_dense_pairs=4_400_000,
 )
 if result["status"] != "unevaluated":
-    row = result["assignments"]["fixed"]
-    print(row["fnat"], row["interface_rmsd"]["rmsd_nm"])
-    print(row["partner_rmsd"]["B_after_fit_A"]["rmsd_nm"])
+    for name, row in result["assignments"].items():
+        f = row["fnat"]
+        print(name, row["coverage"], f["numerator"], f["denominator"], f["n_assessable"])
+        print("interface", row["interface_rmsd"]["rmsd_nm"], result["method"]["distance_unit"])
+        for direction, fit in row["partner_rmsd"].items():
+            print(direction, fit["rmsd_nm"], result["method"]["distance_unit"])
 ```
 
 Supply `fixed`, `swapped`, or both. Each has its own original zero-based
@@ -101,5 +116,9 @@ template enters this function.
 
 See [inputs, verification and limits](../checkpoints/2026-12-11_reference_interface.md).
 The runtime produces generic metrics. Only the separate upstream control
-provides a DockQ score. Await a downstream receipt from TIMs before closing
-the handoff.
+provides a DockQ score. TIMs confirmed both orders through
+`prx.assess_homodimer` and Recorda on [#109](https://git.uibcdf.org/MolI/bindingmt/issues/109).
+The [independent replay](../checkpoints/2026-12-11_reference_interface.md#praxis-receipt)
+verified the full assignments against the archived consumer results.
+This closes the BindingMT measurement request. Prospective validation
+and admission policy remain in Praxis.

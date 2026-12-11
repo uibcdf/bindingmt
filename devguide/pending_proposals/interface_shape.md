@@ -45,7 +45,7 @@ threshold. The values below describe the candidate backend only.
 | One contact forced to 0.01 nm | 0.199639 | 683.58 | 148 |
 | B separated by 12 nm along x | exception | unavailable | 0 |
 
-For the combined rigid motion the [reference operation](reference_interface.md)
+For the combined rigid motion the [reference operation](../archive/reference_interface.md)
 confirmed Fnat 1 and interface RMSD below 1e−10 nm. The provider's
 unperturbed score changed by +0.004230 with rotation. The effect of the
 small B displacement was +0.000697 in the original frame and −0.002365
