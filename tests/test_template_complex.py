@@ -1,6 +1,7 @@
 """Exercise rigid template placement against independent coordinates and axes."""
 
 import json
+from functools import wraps
 from inspect import signature
 
 import molsysmt as msm
@@ -270,3 +271,180 @@ def test_validates_declarations_and_refuses_an_older_provider(monkeypatch):
     assert candidate is None
     assert report['hypothesis_id'] == 'old'
     assert report['reason']['code'] == 'provider_capability_unavailable'
+
+
+@pytest.fixture
+def invariant_owner(owners):
+    if not hasattr(msm.topology, 'get_invariant_sequence_pairs'):
+        pytest.skip('MolSysMT #736 full-axis proof is required.')
+
+
+def test_invariant_pairs_keep_full_axes_and_exact_atom_order(tmp_path, invariant_owner):
+    atoms = _peptide(['ALA', 'CYS', 'ASP', 'GLU', 'ALA', 'ALA', 'LYS'])
+    order = ['CB', 'C', 'N', 'O', 'CA']
+    partner_atoms = sorted(atoms, key=lambda item: (item[0], order.index(item[2])))
+    partner_atoms = [item for item in partner_atoms if item[:3] != (2, 'CYS', 'O')]
+    repeated = [item for item in atoms if item[0] < 7]
+    repeated.extend(
+        (7, group, name, xyz + 1) for res, group, name, xyz in atoms if res == 6
+    )
+    repeated.extend(
+        (8, group, name, xyz) for res, group, name, xyz in atoms if res == 7
+    )
+    partner = _pdb(tmp_path, 'invariant-partner', [('X', partner_atoms)])
+    template = _pdb(
+        tmp_path,
+        'invariant-template',
+        [('A', _in_template(repeated, 0)), ('B', _in_template(repeated, 1))],
+    )
+    before = [_coordinates(system).copy() for system in (partner, template)]
+    args = ([partner, partner], template, ['B', 'A'])
+    strict, strict_report = bmt.model_complex_from_template(*args, return_report=True)
+    assert strict is None
+    assert strict_report['schema_version'] == '0.1'
+    assert strict_report['reason']['code'] == 'alignment_conflicting'
+
+    candidate, report = bmt.model_complex_from_template(
+        *args,
+        anchor_policy='invariant',
+        hypothesis_id='h-invariant',
+        return_report=True,
+    )
+    assert report['status'] == 'placed'
+    assert report['schema_version'] == '0.2'
+    assert report['hypothesis_id'] == 'h-invariant'
+    assert report['method']['anchor_policy'] == 'invariant'
+    assert json.loads(json.dumps(report, allow_nan=False)) == report
+    assert list(msm.get(candidate, element='chain', chain_id=True)) == ['B', 'A']
+    for index, row in enumerate(report['placements']):
+        offset = 8 * (1 - index)
+        evidence = row['anchor_evidence']
+        assert evidence['proof']['query_indices'] == list(range(7))
+        assert evidence['proof']['selected_reference_indices'] == list(
+            range(offset, offset + 8)
+        )
+        assert evidence['proof']['pair_status'][4:6] == ['ambiguous', 'ambiguous']
+        assert evidence['used_group_pairs'] == [
+            [0, offset],
+            [2, offset + 2],
+            [3, offset + 3],
+            [6, offset + 7],
+        ]
+        assert evidence['excluded_group_pairs'] == [
+            {
+                'group_pair': [1, offset + 1],
+                'atom_name_counts': {'partner': {'O': 0}, 'template': {}},
+            }
+        ]
+        assert evidence['coverage'] == {
+            'partner_groups': 7,
+            'template_groups': 8,
+            'certified_identical_pairs': 5,
+            'used_group_pairs': 4,
+            'fitted_atom_pairs': 16,
+        }
+        requested = evidence['requested_atom_pairs']
+        assert requested == row['fit']['atom_correspondence']
+        requested_source, requested_target = np.asarray(requested).T
+        assert np.any(np.diff(requested_source) < 0)
+        assert row['fit']['moving_atom_indices'] == list(range(len(before[0])))
+        source, output = np.asarray(row['maps']['atom']).T
+        (transform,) = row['fit']['transforms']
+        matrix = np.asarray(transform['rotation'])
+        center = np.asarray(transform['rotation_center'])
+        moved = (before[0] - center) @ matrix.T + center + transform['translation']
+        np.testing.assert_allclose(
+            moved[requested_source], before[1][requested_target], atol=1e-7
+        )
+        np.testing.assert_allclose(
+            _coordinates(candidate)[output], moved[source], atol=1e-7
+        )
+    for original, coords in zip((partner, template), before, strict=True):
+        np.testing.assert_array_equal(_coordinates(original), coords)
+
+
+@pytest.mark.parametrize(
+    ('scenario', 'expected_status', 'reason'),
+    [
+        ('inconclusive', 'indeterminate', 'invariant_proof_unevaluated'),
+        ('zero', 'indeterminate', 'insufficient_invariant_anchors'),
+        ('degenerate', 'indeterminate', 'degenerate_invariant_anchors'),
+        ('reordered', 'failed', 'fitted_anchor_mismatch'),
+    ],
+)
+def test_invariant_rejections_preserve_evidence(
+    tmp_path, monkeypatch, invariant_owner, scenario, expected_status, reason
+):
+    sequence = ['ALA'] * 3 if scenario == 'zero' else ['ALA', 'GLY', 'VAL']
+    atoms = _peptide(sequence, linear=scenario == 'degenerate')
+    target = _peptide(sequence + ['ALA']) if scenario == 'zero' else atoms
+    partner = _pdb(tmp_path, 'partner', [('X', atoms)])
+    template = _pdb(
+        tmp_path,
+        'template',
+        [('A', _in_template(target, 0)), ('B', _in_template(target, 1))],
+    )
+    if scenario == 'inconclusive':
+        proof = msm.topology.get_invariant_sequence_pairs
+
+        @wraps(proof)
+        def limited_proof(*args, **kwargs):
+            return proof(*args, **kwargs, max_alignment_cells=1)
+
+        monkeypatch.setattr(msm.topology, 'get_invariant_sequence_pairs', limited_proof)
+    if scenario == 'reordered':
+        fit = msm.structure.least_rmsd_fit
+
+        @wraps(fit)
+        def reordered_fit(*args, **kwargs):
+            fitted = fit(*args, **kwargs)
+            fitted['report']['atom_correspondence'].reverse()
+            return fitted
+
+        monkeypatch.setattr(msm.structure, 'least_rmsd_fit', reordered_fit)
+    candidate, report = bmt.model_complex_from_template(
+        [partner, partner],
+        template,
+        ['A', 'B'],
+        anchor_policy='invariant',
+        return_report=True,
+    )
+    assert candidate is None
+    assert report['status'] == expected_status
+    assert report['reason'] == {
+        'code': reason,
+        'stage': 'alignment',
+        'partner_index': 0,
+    }
+    first, second = report['placements']
+    assert second['anchor_evidence'] is None
+    assert first['maps'] is second['maps'] is None
+    evidence = first['anchor_evidence']
+    if scenario in ('inconclusive', 'zero'):
+        assert first['fit'] is None
+        assert evidence['coverage']['fitted_atom_pairs'] is None
+        assert evidence['coverage']['certified_identical_pairs'] == (
+            0 if scenario == 'zero' else None
+        )
+    if scenario == 'reordered':
+        assert (
+            first['fit']['atom_correspondence']
+            == evidence['requested_atom_pairs'][::-1]
+        )
+
+
+def test_invariant_requires_provider_and_owns_anchor_selection(monkeypatch):
+    monkeypatch.delattr(msm.topology, 'get_invariant_sequence_pairs', raising=False)
+    inputs = ([object(), object()], object(), ['A', 'B'])
+    with pytest.raises(bmt.exceptions.ArgumentError):
+        bmt.model_complex_from_template(
+            *inputs, anchor_policy='invariant', anchor_selections=[None, None]
+        )
+    with pytest.raises(bmt.exceptions.ArgumentError):
+        bmt.model_complex_from_template(*inputs, anchor_policy='first_optimal')
+    candidate, report = bmt.model_complex_from_template(
+        *inputs, anchor_policy='invariant', return_report=True
+    )
+    assert candidate is None
+    assert report['status'] == 'indeterminate'
+    assert report['reason']['code'] == 'invariant_proof_unavailable'

@@ -27,6 +27,7 @@ Paths below start at `local_data/`.
 | Original four-entry 181L comparison H5BDM used by Sabueso | `validation-data-2026-12-04/saved-results/181l-comparison.h5bdm` |
 | 181L paired H5BDM | `validation-data-2026-12-04/saved-results/181l-paired.h5bdm` |
 | Original HADDOCK3 protein–peptide tutorial ZIP | `validation-data-2026-12-04/haddock3/protein-peptide-tutorial.zip` |
+| TIMs monomers and prepared dimers for the invariant-anchor replay | `tims-invariant-anchors-2026-12-11/SHA256SUMS` |
 
 For the saved HADDOCK3 H5BDM, look up `haddock3-protein-peptide.h5bdm`
 in the validation manifest. The manifest also lists the other retained
@@ -42,6 +43,13 @@ The [181L preflight and reproduction steps](validation/data/site_ensemble_181l/d
 use this ZIP together with the versioned crystal inputs. The retained
 validation manifest lists `native_runs.zip`, which contains the 28 completed
 native job files.
+
+The TIMs manifest SHA-256 is
+`19427d7457845f50885fb2e4e379d6d933e869b7d3830b025330e355f69f4ce5`.
+It covers the two original ModelCIF inputs received from Praxis and the
+three H5MSM members from the TIMs template archive. The
+[placement replay](pending_proposals/rigid_template_complex_placement.md#invariant-anchor-replay)
+uses these five exact files.
 
 From a fresh checkout, check the manifest and the exact original 3PTB file
 from the account that will reopen it.

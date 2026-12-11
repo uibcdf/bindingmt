@@ -7,7 +7,8 @@ question agreed with the maintainer.
 The [Praxis template placement pilot](pending_proposals/rigid_template_complex_placement.md)
 uses explicit partners and template chains. BindingMT composes candidate
 generation and maps, MolSysMT owns the molecular steps, and Praxis owns
-scientific review.
+scientific review. Praxis received strict placement 0.1. The optional
+invariant-anchor replay exercises report 0.2 over six assigned template cases.
 
 The [0.2.0 source milestone](releases/0.2.0_candidate.md) freezes the agreed
 BindingSite and BindingInterface closeout at `7f870bf` as a lightweight

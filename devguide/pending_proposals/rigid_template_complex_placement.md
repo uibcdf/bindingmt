@@ -149,17 +149,21 @@ python -B devguide/validation/data/template_complex_tims_2026-12-11/replay.py \
 [Praxis #18](https://git.uibcdf.org/MolI/praxis/issues/18) received the strict
 profile at BindingMT `eb60e8d3` and MolSysMT `9d46c8cfe`. Its independent
 two-copy T4 lysozyme control checked the native candidate, both copy maps and
-the review under a non-default unit policy. Its subsequent AF-P52270-F1 v6
+the review under a non-default unit policy. Praxis reproduced all six archived
+selections and full reviews. Its subsequent AF-P52270-F1 v6
 control on 1TCD reported two 251-residue copies, 119 residue contact pairs at
 0.5 nm and zero interchain heavy-atom pairs at or below 0.18 nm. Its H5MSM
-round trip preserved the 3,850-atom hypothesis. These are consumer-reported
+round trip preserved the two-chain, 3,850-atom hypothesis and reopened its
+complete report. These are consumer-reported
 controls of the strict profile. [BindingMT #106 receiving record](https://git.uibcdf.org/MolI/bindingmt/issues/106).
 
-## Proposed invariant-anchor profile
+## Invariant-anchor profile
 
-The optional profile awaits the public revision of
+The optional profile uses the full-axis proof in
 `msm.topology.get_invariant_sequence_pairs` from
-[MolSysMT #736](https://git.uibcdf.org/MolI/molsysmt/issues/736). The ordinary
+[MolSysMT #736](https://git.uibcdf.org/MolI/molsysmt/issues/736), verified at
+[MolSysMT `5e7703e57`](https://git.uibcdf.org/MolI/molsysmt/commit/5e7703e572c99b505df6f93b5541b5df61090da2).
+The ordinary
 call uses the strict 0.1 report and yields `indeterminate` when optimal
 alignments disagree. Callers can request the new profile explicitly without
 supplying anchor selections.
@@ -175,7 +179,7 @@ candidate, report = bmt.model_complex_from_template(
 )
 ```
 
-The proposed `anchor_policy` values are `"strict"` (the default) and
+The `anchor_policy` values are `"strict"` (the default) and
 `"invariant"`. An explicit `anchor_selections` argument other than `None`
 requires `"strict"`. The opt-in report uses `schema_version="0.2"` and
 `method["anchor_policy"]="invariant"`. It preserves the hypothesis ID, ordered
@@ -183,11 +187,11 @@ occurrence rows, original chain assignments, candidate chain IDs and native
 copy maps as in 0.1. Each row adds `anchor_evidence`, with `null` before that
 occurrence reaches the proof stage.
 
-| `anchor_evidence` field | Proposed content |
+| `anchor_evidence` field | Content |
 | --- | --- |
 | `proof` | MolSysMT's detached full-axis report. It records both original group axes in `query_indices` and `selected_reference_indices`, proof status and effective limits, position classifications including ambiguity, and `identical_group_pairs` common to every optimal alignment. |
 | `used_group_pairs` | Ordered `[partner_group_index, template_group_index]` pairs projected onto complete backbone anchors. |
-| `excluded_group_pairs` | Certified pairs excluded during projection, with the missing or non-unique atom names by side. |
+| `excluded_group_pairs` | Certified pairs excluded during projection. Each entry gives the `group_pair` and `atom_name_counts` by side (`partner`, `template`) for names with zero or multiple matches. |
 | `requested_atom_pairs` | Ordered `[partner_atom_index, template_atom_index]` pairs supplied to the explicit fit. |
 | `coverage` | `partner_groups` and `template_groups` are the sizes of the two full protein group axes. `certified_identical_pairs`, `used_group_pairs` and `fitted_atom_pairs` are counts. A count is `null` when its stage yields no evaluated value. |
 
@@ -214,10 +218,40 @@ stage. A reported fit with different pairs returns `failed` and
 `reason.code="fitted_anchor_mismatch"`, retaining both pair lists for review.
 In either case the candidate and the output maps are `None`.
 
-The next step is to pin and verify the published MolSysMT revision.
-Qualification will replay the independent positive and the strict
-1TPD/2JK2 conflict controls, then exercise a tied alignment with some stable
-pairs, terminal gaps and nonmonotonic atom indices. It will also test an
-inconclusive proof, zero eligible anchors, and a deliberately altered fit
-pair list. Report the two real-template outcomes from the invariant profile
-after measuring them. Praxis owns receipt and scientific admission.
+### Invariant-anchor replay
+
+The [replay](../validation/data/template_complex_tims_2026-12-11/replay_invariant.py)
+reads the two exact monomers supplied by TIMs and the three prepared biological
+assemblies. The axes follow the TIMs non-hydrogen extraction and assignment A,
+B for every template. The [shared input directory](../shared_development_data.md#data-locations)
+retains the five SHA-256-verified originals. The three templates are exact
+members of `modelos_TIMs_2026-12-11.tar.gz`; the archived selection and review
+records are in `modelado_homodimeros_2026-12-11.tar.gz` in TIMs' evidence store.
+
+```bash
+python -B devguide/validation/data/template_complex_tims_2026-12-11/replay_invariant.py \
+  /fast_data_2/MolI/bindingmt/local_data/tims-invariant-anchors-2026-12-11
+```
+
+On Linux with Python 3.14, 37 local tests passed against the exact MolSysMT
+revision. The six complete strict reports matched the BindingMT `eb60e8d3`
+implementation run against the same provider. Each gave `indeterminate`.
+The invariant policy returned a rigid geometry in every case. The replay
+checked exact ordered pair equality and independently reapplied each rigid
+transform through the output atom map. Both copies in each case used the
+same number of certified residues. RMSD measures the explicitly fitted atom
+pairs. The [receipt](../validation/data/template_complex_tims_2026-12-11/invariant_receipt.json)
+records proof classifications, per-copy coverage, source hashes and test
+scope. The staged Python source reused the installed MolSysMT extension with
+matching Rust and Cargo sources.
+
+| Monomer | Template | Used invariant residues per copy | Fit RMSD A / B (nm) |
+| --- | --- | ---: | ---: |
+| E0SA87 | 1TPD | 97 | 0.3974 / 0.3974 |
+| E0SA87 | 1TCD | 93 | 0.3028 / 0.3000 |
+| E0SA87 | 2JK2 | 109 | 0.3419 / 0.3395 |
+| A0A1I7VC25 | 1TPD | 130 | 0.2418 / 0.2417 |
+| A0A1I7VC25 | 1TCD | 124 | 0.2001 / 0.2233 |
+| A0A1I7VC25 | 2JK2 | 155 | 0.1593 / 0.1554 |
+
+Praxis owns receipt and scientific admission of the six candidates.

@@ -5,7 +5,9 @@ scope for closing the current development phase and resuming with a real case.
 
 The [Praxis template placement case](pending_proposals/rigid_template_complex_placement.md)
 exercises rigid placement from explicit partners and known template chains,
-with per-occurrence maps and provider fit diagnostics.
+with per-occurrence maps and provider fit diagnostics. Its strict route was
+received in Praxis. The opt-in invariant trial records full-axis sequence
+evidence, fitted atom pairs and coverage for the scientific review in Praxis.
 
 The [0.5.0 work plan](releases/0.5.0_plan.md) sets the evidence and order
 for the complete functional objective and the comparative 181L docking

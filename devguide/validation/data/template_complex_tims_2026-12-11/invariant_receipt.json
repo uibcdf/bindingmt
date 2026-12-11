@@ -1,0 +1,445 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-12-11",
+  "platform": "Linux",
+  "python": "3.14.10",
+  "biopython": "1.88",
+  "molsysmt_commit": "5e7703e572c99b505df6f93b5541b5df61090da2",
+  "molsysmt_native_build_source": "50406ff99",
+  "molsysmt_native_sha256": "0a0d24ae5f1c15c47eae91b22a089ff2f2f5f25a66762825437786f6e3e4a78a",
+  "bindingmt_implementation_sha256": "59d30d3f700404bcc2c93f494f16123d97b1a95ac072b10cc9712e5faf6b2575",
+  "replay_script_sha256": "e6beba763ff12cc1272020545dbbfd7e1282340a9802a073c7d4a684c27ec244",
+  "shared_input_manifest_sha256": "19427d7457845f50885fb2e4e379d6d933e869b7d3830b025330e355f69f4ce5",
+  "pytest": {
+    "files": [
+      "tests/test_template_complex.py",
+      "tests/test_public_exceptions.py",
+      "tests/test_reporting_protocol.py",
+      "tests/test_governance_baseline.py"
+    ],
+    "passed": 37,
+    "skipped": 0
+  },
+  "strict_complete_reports": {
+    "bindingmt_baseline": "eb60e8d3356049ae765a0419159541ddba322735",
+    "comparisons": 6,
+    "identical": 6
+  },
+  "replay": {
+    "molsysmt_version": "0.24.0+85.g5e7703e57",
+    "monomer_sha256": {
+      "E0SA87": "0d50717983c0d99f7e9e38b8823547301b4c3cdb84e1e680f98c925470021ac6",
+      "A0A1I7VC25": "9107913673c964e5ee447394d9aeac35110dfd807eb8a11b6bded6b066423997"
+    },
+    "source_template_archive_sha256": "b7ef8f33bc3a5c20d3fba4188c06c4cfad5f066bdc6cf88386fe019ea696b0d4",
+    "template_sha256": {
+      "1TPD": "1840874b24c1c5d7c43f374b35a3a3e50d1b551e3e88a6dedddf1bdf1b1cd8a8",
+      "1TCD": "40af13f83cd32034e99d52219513ae8def863a03fc7e82621c3d9edba79be9dd",
+      "2JK2": "8ebf59b81abbe82c93f88d52401a5ce0edd8729de679ae238a1ef4fd1fa66d6e"
+    },
+    "cases": [
+      {
+        "monomer": "E0SA87",
+        "template": "1TPD",
+        "strict": {
+          "status": "indeterminate",
+          "reason": {
+            "code": "alignment_conflicting",
+            "stage": "alignment",
+            "partner_index": 0
+          },
+          "optimal_alignment_count": 7219445760
+        },
+        "invariant": {
+          "status": "placed",
+          "reason": null,
+          "copies": [
+            {
+              "copy_id": "copy-0",
+              "template_chain_id": "A",
+              "template_chain_index": 0,
+              "output_chain_id": "A",
+              "output_chain_index": 0,
+              "mapped_atoms": 1896,
+              "coverage": {
+                "partner_groups": 242,
+                "template_groups": 250,
+                "certified_identical_pairs": 97,
+                "used_group_pairs": 97,
+                "fitted_atom_pairs": 388
+              },
+              "proof_counts": {
+                "identical": 97,
+                "substitution": 69,
+                "gap": 11,
+                "ambiguous": 65,
+                "unresolved": 0
+              },
+              "fit_rmsd_nm": 0.39741737635071134,
+              "max_replay_component_error_nm": 0.0
+            },
+            {
+              "copy_id": "copy-1",
+              "template_chain_id": "B",
+              "template_chain_index": 1,
+              "output_chain_id": "B",
+              "output_chain_index": 1,
+              "mapped_atoms": 1896,
+              "coverage": {
+                "partner_groups": 242,
+                "template_groups": 250,
+                "certified_identical_pairs": 97,
+                "used_group_pairs": 97,
+                "fitted_atom_pairs": 388
+              },
+              "proof_counts": {
+                "identical": 97,
+                "substitution": 69,
+                "gap": 11,
+                "ambiguous": 65,
+                "unresolved": 0
+              },
+              "fit_rmsd_nm": 0.397382975693739,
+              "max_replay_component_error_nm": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "monomer": "A0A1I7VC25",
+        "template": "1TPD",
+        "strict": {
+          "status": "indeterminate",
+          "reason": {
+            "code": "alignment_conflicting",
+            "stage": "alignment",
+            "partner_index": 0
+          },
+          "optimal_alignment_count": 233280
+        },
+        "invariant": {
+          "status": "placed",
+          "reason": null,
+          "copies": [
+            {
+              "copy_id": "copy-0",
+              "template_chain_id": "A",
+              "template_chain_index": 0,
+              "output_chain_id": "A",
+              "output_chain_index": 0,
+              "mapped_atoms": 2094,
+              "coverage": {
+                "partner_groups": 271,
+                "template_groups": 250,
+                "certified_identical_pairs": 130,
+                "used_group_pairs": 130,
+                "fitted_atom_pairs": 520
+              },
+              "proof_counts": {
+                "identical": 130,
+                "substitution": 76,
+                "gap": 29,
+                "ambiguous": 36,
+                "unresolved": 0
+              },
+              "fit_rmsd_nm": 0.24176832164260392,
+              "max_replay_component_error_nm": 0.0
+            },
+            {
+              "copy_id": "copy-1",
+              "template_chain_id": "B",
+              "template_chain_index": 1,
+              "output_chain_id": "B",
+              "output_chain_index": 1,
+              "mapped_atoms": 2094,
+              "coverage": {
+                "partner_groups": 271,
+                "template_groups": 250,
+                "certified_identical_pairs": 130,
+                "used_group_pairs": 130,
+                "fitted_atom_pairs": 520
+              },
+              "proof_counts": {
+                "identical": 130,
+                "substitution": 76,
+                "gap": 29,
+                "ambiguous": 36,
+                "unresolved": 0
+              },
+              "fit_rmsd_nm": 0.24173614297145554,
+              "max_replay_component_error_nm": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "monomer": "E0SA87",
+        "template": "1TCD",
+        "strict": {
+          "status": "indeterminate",
+          "reason": {
+            "code": "alignment_conflicting",
+            "stage": "alignment",
+            "partner_index": 0
+          },
+          "optimal_alignment_count": 82915522560
+        },
+        "invariant": {
+          "status": "placed",
+          "reason": null,
+          "copies": [
+            {
+              "copy_id": "copy-0",
+              "template_chain_id": "A",
+              "template_chain_index": 0,
+              "output_chain_id": "A",
+              "output_chain_index": 0,
+              "mapped_atoms": 1896,
+              "coverage": {
+                "partner_groups": 242,
+                "template_groups": 251,
+                "certified_identical_pairs": 93,
+                "used_group_pairs": 93,
+                "fitted_atom_pairs": 372
+              },
+              "proof_counts": {
+                "identical": 93,
+                "substitution": 62,
+                "gap": 4,
+                "ambiguous": 83,
+                "unresolved": 0
+              },
+              "fit_rmsd_nm": 0.30280066129059036,
+              "max_replay_component_error_nm": 0.0
+            },
+            {
+              "copy_id": "copy-1",
+              "template_chain_id": "B",
+              "template_chain_index": 1,
+              "output_chain_id": "B",
+              "output_chain_index": 1,
+              "mapped_atoms": 1896,
+              "coverage": {
+                "partner_groups": 242,
+                "template_groups": 251,
+                "certified_identical_pairs": 93,
+                "used_group_pairs": 93,
+                "fitted_atom_pairs": 372
+              },
+              "proof_counts": {
+                "identical": 93,
+                "substitution": 62,
+                "gap": 4,
+                "ambiguous": 83,
+                "unresolved": 0
+              },
+              "fit_rmsd_nm": 0.30002141134013527,
+              "max_replay_component_error_nm": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "monomer": "A0A1I7VC25",
+        "template": "1TCD",
+        "strict": {
+          "status": "indeterminate",
+          "reason": {
+            "code": "alignment_conflicting",
+            "stage": "alignment",
+            "partner_index": 0
+          },
+          "optimal_alignment_count": 1714176
+        },
+        "invariant": {
+          "status": "placed",
+          "reason": null,
+          "copies": [
+            {
+              "copy_id": "copy-0",
+              "template_chain_id": "A",
+              "template_chain_index": 0,
+              "output_chain_id": "A",
+              "output_chain_index": 0,
+              "mapped_atoms": 2094,
+              "coverage": {
+                "partner_groups": 271,
+                "template_groups": 251,
+                "certified_identical_pairs": 124,
+                "used_group_pairs": 124,
+                "fitted_atom_pairs": 496
+              },
+              "proof_counts": {
+                "identical": 124,
+                "substitution": 68,
+                "gap": 27,
+                "ambiguous": 52,
+                "unresolved": 0
+              },
+              "fit_rmsd_nm": 0.20007767907180182,
+              "max_replay_component_error_nm": 0.0
+            },
+            {
+              "copy_id": "copy-1",
+              "template_chain_id": "B",
+              "template_chain_index": 1,
+              "output_chain_id": "B",
+              "output_chain_index": 1,
+              "mapped_atoms": 2094,
+              "coverage": {
+                "partner_groups": 271,
+                "template_groups": 251,
+                "certified_identical_pairs": 124,
+                "used_group_pairs": 124,
+                "fitted_atom_pairs": 496
+              },
+              "proof_counts": {
+                "identical": 124,
+                "substitution": 68,
+                "gap": 27,
+                "ambiguous": 52,
+                "unresolved": 0
+              },
+              "fit_rmsd_nm": 0.22327056012499713,
+              "max_replay_component_error_nm": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "monomer": "E0SA87",
+        "template": "2JK2",
+        "strict": {
+          "status": "indeterminate",
+          "reason": {
+            "code": "alignment_conflicting",
+            "stage": "alignment",
+            "partner_index": 0
+          },
+          "optimal_alignment_count": 16957440
+        },
+        "invariant": {
+          "status": "placed",
+          "reason": null,
+          "copies": [
+            {
+              "copy_id": "copy-0",
+              "template_chain_id": "A",
+              "template_chain_index": 0,
+              "output_chain_id": "A",
+              "output_chain_index": 0,
+              "mapped_atoms": 1896,
+              "coverage": {
+                "partner_groups": 242,
+                "template_groups": 249,
+                "certified_identical_pairs": 109,
+                "used_group_pairs": 109,
+                "fitted_atom_pairs": 436
+              },
+              "proof_counts": {
+                "identical": 109,
+                "substitution": 63,
+                "gap": 12,
+                "ambiguous": 58,
+                "unresolved": 0
+              },
+              "fit_rmsd_nm": 0.3419339250752986,
+              "max_replay_component_error_nm": 0.0
+            },
+            {
+              "copy_id": "copy-1",
+              "template_chain_id": "B",
+              "template_chain_index": 1,
+              "output_chain_id": "B",
+              "output_chain_index": 1,
+              "mapped_atoms": 1896,
+              "coverage": {
+                "partner_groups": 242,
+                "template_groups": 249,
+                "certified_identical_pairs": 109,
+                "used_group_pairs": 109,
+                "fitted_atom_pairs": 436
+              },
+              "proof_counts": {
+                "identical": 109,
+                "substitution": 63,
+                "gap": 12,
+                "ambiguous": 58,
+                "unresolved": 0
+              },
+              "fit_rmsd_nm": 0.3395267932727765,
+              "max_replay_component_error_nm": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "monomer": "A0A1I7VC25",
+        "template": "2JK2",
+        "strict": {
+          "status": "indeterminate",
+          "reason": {
+            "code": "alignment_conflicting",
+            "stage": "alignment",
+            "partner_index": 0
+          },
+          "optimal_alignment_count": 13608
+        },
+        "invariant": {
+          "status": "placed",
+          "reason": null,
+          "copies": [
+            {
+              "copy_id": "copy-0",
+              "template_chain_id": "A",
+              "template_chain_index": 0,
+              "output_chain_id": "A",
+              "output_chain_index": 0,
+              "mapped_atoms": 2094,
+              "coverage": {
+                "partner_groups": 271,
+                "template_groups": 249,
+                "certified_identical_pairs": 155,
+                "used_group_pairs": 155,
+                "fitted_atom_pairs": 620
+              },
+              "proof_counts": {
+                "identical": 155,
+                "substitution": 65,
+                "gap": 24,
+                "ambiguous": 27,
+                "unresolved": 0
+              },
+              "fit_rmsd_nm": 0.15925781712470247,
+              "max_replay_component_error_nm": 0.0
+            },
+            {
+              "copy_id": "copy-1",
+              "template_chain_id": "B",
+              "template_chain_index": 1,
+              "output_chain_id": "B",
+              "output_chain_index": 1,
+              "mapped_atoms": 2094,
+              "coverage": {
+                "partner_groups": 271,
+                "template_groups": 249,
+                "certified_identical_pairs": 155,
+                "used_group_pairs": 155,
+                "fitted_atom_pairs": 620
+              },
+              "proof_counts": {
+                "identical": 155,
+                "substitution": 65,
+                "gap": 24,
+                "ambiguous": 27,
+                "unresolved": 0
+              },
+              "fit_rmsd_nm": 0.15540794078349976,
+              "max_replay_component_error_nm": 0.0
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
