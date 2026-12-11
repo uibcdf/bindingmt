@@ -3,8 +3,9 @@
 Start from the [comparison contract](../pending_proposals/mapped_interface_models.md)
 and the [burial profile](../binding_interface_burial.md). BindingMT owns the
 interface evidence. MolSysMT owns molecular operations. [Praxis #19](https://git.uibcdf.org/MolI/praxis/issues/19)
-sets the scientific policy and reviews each hypothesis. Await its independent
-replay. Keep [#109](https://git.uibcdf.org/MolI/bindingmt/issues/109) and
+sets the scientific policy and reviews each hypothesis. TIMs independently reproduced both public routes at BindingMT
+29d07625 and MolSysMT cafa97c5b. See [#101](https://git.uibcdf.org/MolI/bindingmt/issues/101)
+and [#108](https://git.uibcdf.org/MolI/bindingmt/issues/108). Keep [#109](https://git.uibcdf.org/MolI/bindingmt/issues/109) and
 [#110](https://git.uibcdf.org/MolI/bindingmt/issues/110) as separate next studies.
 
 ## Offline replay

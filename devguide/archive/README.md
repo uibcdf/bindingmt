@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (97)
+### Resolved (98)
 
 - [`add_displaced_search_domain_control_to_1iep_validation.md`](add_displaced_search_domain_control_to_1iep_validation.md) — [#15](https://github.com/uibcdf/bindingmt/issues/15) — Add displaced-search-domain control to 1IEP validation *(resolved, measured)*
 - [`amber_evidence_integrity.md`](amber_evidence_integrity.md) — [#112](https://git.uibcdf.org/MolI/bindingmt/issues/112) — Verify evaluated AMBER result maps offline and reimport original models on explicit input verification. *(resolved, measured)*
@@ -17,6 +17,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`batch_collection_imports_optional_engine.md`](batch_collection_imports_optional_engine.md) — [#99](https://github.com/uibcdf/bindingmt/issues/99) — Offline batch-test collection imports an optional native engine through a fixture helper. *(resolved, reproduced)*
 - [`batch_os_allocation_failure.md`](batch_os_allocation_failure.md) — [#106](https://github.com/uibcdf/bindingmt/issues/106) — Stop recorded batch execution on OS-level memory allocation failure. *(resolved, measured)*
 - [`box_record_coerces_invalid_vectors.md`](box_record_coerces_invalid_vectors.md) — [#85](https://github.com/uibcdf/bindingmt/issues/85) — Saved box vectors bypass scalar admission through float coercion. *(resolved, measured)*
+- [`cell_list_burial.md`](cell_list_burial.md) — [#108](https://git.uibcdf.org/MolI/bindingmt/issues/108) — Receive CPU cell-list SASA for the isolated partners and their union with explicit work and grid limits. *(resolved, measured)*
 - [`complete_molsyssuite_governance_baseline.md`](complete_molsyssuite_governance_baseline.md) — [#1](https://github.com/uibcdf/bindingmt/issues/1) — Complete the MolSysSuite governance baseline omitted from the initial seed. *(resolved, measured)*
 - [`consume_fixed_state_hydrogens.md`](consume_fixed_state_hydrogens.md) — [#41](https://github.com/uibcdf/bindingmt/issues/41) — Consume explicit fixed-state ligand hydrogen and charge stages with provenance. *(resolved, measured)*
 - [`consume_named_autodock_types.md`](consume_named_autodock_types.md) — [#43](https://github.com/uibcdf/bindingmt/issues/43) — Consume named MolSysMT AutoDock types with explicit stages and parent-label projection. *(resolved, measured)*

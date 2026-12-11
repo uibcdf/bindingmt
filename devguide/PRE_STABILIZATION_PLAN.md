@@ -1,8 +1,8 @@
 # Core and Extended delivery before stabilization
 
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
-The [TIMs interface pilot](checkpoints/2026-12-11_praxis_interfaces.md)
-and audit corrections have focused evidence. Exact 0.5.0 qualification is next.
+TIMs reproduced the [two public interface routes](checkpoints/2026-12-11_praxis_interfaces.md).
+The corrected source passed 369 focused tests. Exact 0.5.0 qualification is next.
 
 The [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md) records the
 scope for closing the current development phase and resuming with a real case.

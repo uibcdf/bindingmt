@@ -78,3 +78,13 @@ distance changes, provenance of samples and optional attribution. Fit pairs
 alone cannot establish scientific admission or populations.
 
 [Offline evidence and commands](../checkpoints/2026-12-11_praxis_interfaces.md).
+
+## Independent receiving
+
+TIMs confirmed the first comparison stage in
+[BindingMT #101](https://git.uibcdf.org/MolI/bindingmt/issues/101) using
+BindingMT 29d07625 and MolSysMT cafa97c5b. Six restored contact counts, both
+intersections and unions, retained subsets, maps, fit pairs and diagnostic
+partner RMSDs agreed. A one-member subset supplies no independent
+corroboration. Protocol integration belongs to Praxis #19. The broader
+ensemble work remains open.
