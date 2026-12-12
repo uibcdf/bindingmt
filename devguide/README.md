@@ -5,7 +5,8 @@ TIMs reproduced the [two public interface routes](checkpoints/2026-12-11_praxis_
 For changes on the original contacting residues, use the
 [1TCD comparison and saved report](checkpoints/2026-12-11_interface_changes.md#retained-report).
 The [1TCD series notebook](../examples/1tcd_interface_ensemble.ipynb)
-uses an archived proposal set. [Evidence and checksums](checkpoints/2026-12-11_interface_ensemble.md#retained-evidence).
+uses an archived proposal set. See the [original reports](checkpoints/2026-12-11_interface_ensemble.md#retained-evidence)
+and the [sampling controls at 0ce915fd](checkpoints/2026-12-11_burial_sampling.md#retained-evidence).
 Exact 0.5.0 qualification remains open.
 
 ## Start here

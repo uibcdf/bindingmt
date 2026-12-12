@@ -21,7 +21,8 @@ preserves both chain orders. Broader scientific controls remain in Praxis.
 The [shape study](pending_proposals/interface_shape.md) found a ranking
 reversal under joint rotation. Keep Sc experimental pending calibration.
 The [1TCD series notebook](../examples/1tcd_interface_ensemble.ipynb)
-uses an archived proposal set. [Evidence and checksums](checkpoints/2026-12-11_interface_ensemble.md#retained-evidence).
+uses an archived proposal set. See the [original reports](checkpoints/2026-12-11_interface_ensemble.md#retained-evidence)
+and the [sampling controls at 0ce915fd](checkpoints/2026-12-11_burial_sampling.md#retained-evidence).
 Exact 0.5.0 qualification remains open.
 
 The [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md) records the

@@ -108,3 +108,44 @@ TIMs independently reproduced the two original reports at `bf4c04a9`.
 protocol, selection and interpretation. Next, verify that its receiving
 path preserves occurrence links, the proposal-only denominator, unresolved
 area changes and the independent controls. BindingMT supplies measurements.
+
+## Retained evidence
+
+Use the [clean comparison producer](https://git.uibcdf.org/MolI/bindingmt/commit/0ce915fd8aad61c746e70814262938233ac3255b)
+with its source and distribution version `0.4.0+73.g0ce915fd` and the
+three sibling revisions and native hashes in the original series'
+`sources.json`. This revision passed 203 tests in 50.14 s with zero skips and
+ran all six code cells in validated notebook order in IPython in 43.83 s.
+At each of the two densities both mean changes and all 71 group changes
+for each proposal matched the original numbers exactly. A second process
+repeated all six cells and matched the entire shared `sensitivity.json`
+object, including the two analysis digests, in 41.82 s. Ruff and the
+resource checks passed, including a fresh export with 91 runtime paths
+and 719 installed-test files.
+
+The [shared data](../shared_development_data.md) contain four orientation
+files, `summary.json` with the independent two-sphere control,
+`sensitivity.json` from the notebook and `sources.json` with execution
+details. The four orientation files use the original runtime and the
+scripts from the comparison producer. Elapsed times are observations
+on this workstation. All seven files and the manifest were verified
+under the shared `moli-users` group.
+
+```bash
+study=/fast_data_2/MolI/bindingmt/local_data/1tcd-burial-sensitivity-2026-12-11
+printf '%s  %s\n' ad8c16977183df4892880a49b02589bf985a010390f0a3aaff08bd5e6ac5e89b \
+    "$study/SHA256SUMS" | sha256sum --check
+(cd "$study" && sha256sum --check SHA256SUMS)
+```
+
+After running the notebook at the comparison revision, inspect the
+independent rotation summary and check the full paired report.
+
+```python
+import json
+
+study = folder.parent / "1tcd-burial-sensitivity-2026-12-11"
+assert sensitivity == json.loads((study / "sensitivity.json").read_text())
+for entry in json.loads((study / "summary.json").read_text())["summary"]:
+    print(entry["n_sphere_points"], [p["mean_side"] for p in entry["proposals"]])
+```

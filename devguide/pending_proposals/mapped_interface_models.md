@@ -207,7 +207,8 @@ the sampling sensitivity and the protocol boundary.
 ## Comparing burial across sampling densities
 
 Use two or more live results from the same series. The [1TCD study](../checkpoints/2026-12-11_burial_sampling.md)
-compares measurements made at 240 and 960 points per sphere.
+compares measurements made at 240 and 960 points per sphere. Use
+`0ce915fd` for the [retained comparison](../checkpoints/2026-12-11_burial_sampling.md#retained-evidence).
 
 ```python
 sensitivity = bmt.compare_burial_sampling({"initial": analysis, "denser": fine})
