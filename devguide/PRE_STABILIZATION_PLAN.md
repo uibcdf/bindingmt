@@ -1,6 +1,11 @@
 # Core and Extended delivery before stabilization
 
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
+The [first mechanical control](checkpoints/2026-12-12_interface_mechanics.md)
+passed reciprocity and finite spring checks. Before extending the API,
+test a second dimer with an independently measured displacement. Keep
+the weak and contradictory experimental rank results visible.
+
 TIMs received the [same-axis profile](checkpoints/2026-12-11_same_axis.md#praxis-receipt)
 for rotamers, rigid motion and dry minimization. The separate
 [rigid-body controls](checkpoints/2026-12-11_rigid_body.md#praxis-receipt)

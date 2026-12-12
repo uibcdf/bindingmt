@@ -1,6 +1,11 @@
 # Roadmap
 
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
+The [mechanical response pilot](checkpoints/2026-12-12_interface_mechanics.md)
+tests a signed distance on 1TCD. On two additional complexes contact count
+ranked the measured affinity changes better than the mechanical score.
+Keep the score experimental pending an independent motion control.
+
 The [same-axis comparison](pending_proposals/mapped_interface_models.md#supplied-copies-with-unchanged-axes)
 measures contact retention and orientation for supplied coordinate-only
 copies. TIMs [confirmed this profile](checkpoints/2026-12-11_same_axis.md#praxis-receipt)

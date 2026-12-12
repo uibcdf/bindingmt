@@ -1,6 +1,11 @@
 # New-machine development handoff
 
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
+For [mechanical response](checkpoints/2026-12-12_interface_mechanics.md#offline-replay),
+start with the archived JSON and the shared SKEMPI snapshot. Replay the
+ranks and rejection checks before any new network solves. Use the five
+pinned source revisions to reproduce the measurements.
+
 For supplied dimers use the [coordinate-only replay](checkpoints/2026-12-11_same_axis.md)
 with MolSysMT `db49e9a3e`. Check both backbone fits and the lost and
 gained pairs. The original placement replay still exercises profile 0.1.
