@@ -23,9 +23,10 @@ Both complete JSON reports reproduced from the retained H5MSM candidates.
 TIMs received both assignments in [Praxis](checkpoints/2026-12-11_reference_interface.md#praxis-receipt).
 Use 1TPD to assess agreement with placement and 1TCD to assess same-target
 recovery. Prospective validation remains open in Praxis.
-For [shape complementarity](pending_proposals/interface_shape.md), obtain
-independent mapped controls and review sampling sensitivity with TopoMT
-before selecting a provider.
+For [shape complementarity](pending_proposals/interface_shape.md), the
+[matched controls](checkpoints/2026-12-12_shape_controls.md) show sensitivity
+to orientation and density. Review surface maps with TopoMT and resolve
+provider provenance before considering adoption.
 The [1TCD series notebook](../examples/1tcd_interface_ensemble.ipynb)
 uses an archived proposal set. See the [original reports](checkpoints/2026-12-11_interface_ensemble.md#retained-evidence)
 and the [sampling controls at 0ce915fd](checkpoints/2026-12-11_burial_sampling.md#retained-evidence).

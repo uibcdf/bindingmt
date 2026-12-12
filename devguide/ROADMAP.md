@@ -19,8 +19,9 @@ TIMs reproduced the [two public interface routes](checkpoints/2026-12-11_praxis_
 TIMs received the [reference assessment](archive/reference_interface.md)
 at `2fd2a2eb`. The [Praxis replay](checkpoints/2026-12-11_reference_interface.md#praxis-receipt)
 preserves both chain orders. Broader scientific controls remain in Praxis.
-The [shape study](pending_proposals/interface_shape.md) found a ranking
-reversal under joint rotation. Keep Sc experimental pending calibration.
+The [matched shape controls](checkpoints/2026-12-12_shape_controls.md)
+show a 1YCR ranking reversal under rotation in two calculators.
+Keep Sc experimental pending surface provenance and calibration.
 The [1TCD series notebook](../examples/1tcd_interface_ensemble.ipynb)
 uses an archived proposal set. See the [original reports](checkpoints/2026-12-11_interface_ensemble.md#retained-evidence)
 and the [sampling controls at 0ce915fd](checkpoints/2026-12-11_burial_sampling.md#retained-evidence).

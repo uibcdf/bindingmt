@@ -32,8 +32,9 @@ verify the shared `reference-interface-2026-12-11` receipt or use the Python
 For the [Praxis receipt](checkpoints/2026-12-11_reference_interface.md#praxis-receipt)
 use `reference-praxis-2026-12-11` and source stamps on fresh checkouts.
 BindingMT `5f4a357a` predates the reference function.
-The [shape probe](pending_proposals/interface_shape.md#execution-record)
-uses the 1YCR source with a separate temporary wheel. No backend is enabled.
+For [shape controls](checkpoints/2026-12-12_shape_controls.md), start
+with the saved reports and offline summary. Recalculation requires the
+pinned wheel and an authorized local Rosetta tree. No backend is enabled.
 The corrected source passed 369 focused tests. Exact 0.5.0 qualification is next.
 
 For the transition to case-led work, start from Forgejo `main` with the

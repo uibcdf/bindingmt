@@ -21,6 +21,31 @@ both partners reverses the order of a close comparison in the first
 provider trial. The binding question stays in BindingMT and admission in
 [Praxis #19](https://git.uibcdf.org/MolI/praxis/issues/19).
 
+## Matched numerical control on 2026-12-12
+
+The [two-calculator study](../checkpoints/2026-12-12_shape_controls.md)
+sent identical ordered heavy atoms to the existing Python candidate and
+an isolated atom-only driver using Rosetta's C++ calculators. This adds
+a numerical cross-check and three C++ sampling densities. The original
+Rust route still hides effective radii, density and trimming. The C++
+driver is a development control with a separately supplied source tree.
+Neither route is an adopted engine.
+
+On 1YCR the small relative displacement can reverse sign across five
+orientations even at 30 dots/Å². Agreement on the original score therefore
+cannot justify a close ranking. Keep the steric observations separate.
+For the distant pair the C++ control reports zero dots after all radii
+were assigned. The Python candidate still raises a provider error.
+The [control record](../checkpoints/2026-12-12_shape_controls.md)
+includes the 1TCD signed mode. The two endpoints exchange rank after a
+common quarter turn in all four profiles. No result supplies a universal
+tolerance.
+
+The next decision depends on a surface provider that exposes its settings
+and original maps, the response in
+[TopoMT #150](https://git.uibcdf.org/MolI/topomt/issues/150) and a
+separate provenance and distribution review. Keep this proposal open.
+
 ## The 1YCR control
 
 Run the [developer probe](../validation/data/template_complex_tims_2026-12-11/probe_shape.py)
@@ -66,10 +91,9 @@ reports 0.76 for the natural ligand. The original pose agrees at the
 published two decimals. This is a coarse literature check. The paper does
 not establish that our atom inventory, radii and sampling settings match.
 Comparing the Python wrapper to its own Rust kernel cannot supply an
-independent implementation. Obtain the output and settings of a separate,
-appropriately licensed implementation such as [CCP4 SC](https://www.ccp4.ac.uk/html/sc.html)
-on the same mapped inputs. Neither a CCP4 SC executable nor PyRosetta was
-available in the test environment.
+independent implementation. Neither a [CCP4 SC](https://www.ccp4.ac.uk/html/sc.html)
+executable nor PyRosetta was available in the first test environment.
+The later comparison above used a separate C++ atom input path.
 
 The [PyPI release](https://pypi.org/project/shape-complementarity/0.2.0/)
 declares MIT for the wrapper. The inspected source locks sc-rs tag v1.0.0
@@ -131,5 +155,5 @@ python -B devguide/validation/data/template_complex_tims_2026-12-11/probe_shape.
 
 The ten cases ran serially with one logical CPU, nice 10, one native
 worker, a monitored 13 GiB available reserve and peak RSS 384552 KiB.
-No remote run, independent same-input calibration or release qualification
-has been performed for this provider.
+This first run lacked a same-input comparison. No remote run or release
+qualification has been performed for this provider.
