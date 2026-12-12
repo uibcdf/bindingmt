@@ -4,8 +4,9 @@ Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
 TIMs reproduced the [two public interface routes](checkpoints/2026-12-11_praxis_interfaces.md).
 For changes on the original contacting residues, use the
 [1TCD comparison and saved report](checkpoints/2026-12-11_interface_changes.md#retained-report).
-The earlier audit covered 369 tests. The 1TCD changes passed a separate
-187-test selection. Exact 0.5.0 qualification remains open.
+The [1TCD series notebook](../examples/1tcd_interface_ensemble.ipynb)
+uses an archived proposal set. [Evidence and checksums](checkpoints/2026-12-11_interface_ensemble.md#retained-evidence).
+Exact 0.5.0 qualification remains open.
 
 ## Start here
 

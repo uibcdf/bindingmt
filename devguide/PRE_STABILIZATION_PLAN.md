@@ -23,8 +23,9 @@ recovery. Prospective validation remains open in Praxis.
 For [shape complementarity](pending_proposals/interface_shape.md), obtain
 independent mapped controls and review sampling sensitivity with TopoMT
 before selecting a provider.
-The earlier audit covered 369 tests. The 1TCD changes passed a separate
-187-test selection. Exact 0.5.0 qualification remains open.
+The [1TCD series notebook](../examples/1tcd_interface_ensemble.ipynb)
+uses an archived proposal set. [Evidence and checksums](checkpoints/2026-12-11_interface_ensemble.md#retained-evidence).
+Exact 0.5.0 qualification remains open.
 
 The [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md) records the
 scope for closing the current development phase and resuming with a real case.

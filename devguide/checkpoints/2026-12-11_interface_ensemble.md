@@ -107,3 +107,41 @@ verify both contact denominators, group indices and the sampling sensitivity.
 Record the source archive, mappings, settings, decisions and failed proposals
 in the protocol. The choice of further modes or grids belongs there.
 BindingMT remains responsible for the observable definitions and coverage.
+
+## Retained evidence
+
+The [clean producer](https://git.uibcdf.org/MolI/bindingmt/commit/bf4c04a922643ecb3f21b059f89e3eadfc277a07)
+executed the five code cells of the validated notebook in order in
+IPython. Use the four pinned checkouts from `sources.json` for an exact
+replay. Their source, build and distribution versions matched. The
+ElastNetMT archive owns the coordinates and signed basis. Both JSON
+reports refer to it by SHA-256 and carry the same occurrence links,
+chemical state, contact records, input geometry digests and orientation
+measurements. The two Ackredit measurement digests matched the respective
+inner scientific reports. The new directory was checked for group access
+through `moli-users`.
+
+```bash
+series=/fast_data_2/MolI/bindingmt/local_data/1tcd-interface-series-2026-12-11
+printf '%s  %s\n' 5a5242496a16eb8a4ef33d7aa5531c3b1fb5400fd113747acfabbe97268502c1 \
+    "$series/SHA256SUMS" | sha256sum --check
+(cd "$series" && sha256sum --check SHA256SUMS)
+```
+
+Compare the complete objects after running the notebook at the pinned
+revisions with Ackredit available.
+
+```python
+import json
+
+for points, result in [(240, analysis), (960, fine)]:
+    with (folder / f"1tcd-{points}.json").open() as stream:
+        assert json.load(stream) == result.to_dict()
+```
+
+A second clean process loaded the shared NPZ and reproduced both
+complete JSON objects, including the method captures. The two notebook
+runs took 45.6 and 47.3 seconds. The clean producer passed 199 focused
+tests in 46.13 seconds with zero skips. Ruff checks and formatting passed.
+The local resource inventory covered 90 runtime paths and 719 installed
+test resources. Independent protocol receiving remains open.
