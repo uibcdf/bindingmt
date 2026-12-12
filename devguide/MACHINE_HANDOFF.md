@@ -13,8 +13,10 @@ from the source being tested when comparing complete reports. Check out
 For the [series replay](checkpoints/2026-12-11_interface_ensemble.md),
 use the saved signed basis, central frame 1 and the two endpoints.
 Pin `bf4c04a9` for the [two saved area reports](checkpoints/2026-12-11_interface_ensemble.md#retained-evidence).
-TIMs reproduced both. Pin `0ce915fd` for the [new comparison](checkpoints/2026-12-11_burial_sampling.md#retained-evidence)
-and its independent rotation scripts. Keep interpretation
+Pin `0ce915fd` for the [new comparison](checkpoints/2026-12-11_burial_sampling.md#retained-evidence)
+and its independent rotation scripts. TIMs reproduced both area reports
+and the [full comparison](checkpoints/2026-12-11_burial_sampling.md#independent-comparison-receipt).
+They reviewed the saved rotation summary. Keep interpretation
 and further proposal selection in [Praxis #21](https://git.uibcdf.org/MolI/praxis/issues/21).
 Run the [rigid-body replay](archive/rigid_body_sampling.md#local-checks-and-receipt)
 one input at a time with MolSysMT `1d22aff13`. Compare the original and each

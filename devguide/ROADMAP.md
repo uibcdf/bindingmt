@@ -7,7 +7,8 @@ copies. TIMs [confirmed this profile](checkpoints/2026-12-11_same_axis.md#praxis
 for Praxis #20. The [1TCD control](checkpoints/2026-12-11_interface_changes.md)
 also follows distances, burial and solvent exposure of a fixed contact
 region. A [three-frame series](checkpoints/2026-12-11_interface_ensemble.md)
-now tests a signed mode. TIMs reproduced both initial measurements.
+now tests a signed mode. TIMs reproduced both initial measurements
+and the [full density comparison](checkpoints/2026-12-11_burial_sampling.md#independent-comparison-receipt).
 Use [paired area ranges](checkpoints/2026-12-11_burial_sampling.md)
 to check sampling sensitivity. [Praxis #21](https://git.uibcdf.org/MolI/praxis/issues/21)
 owns the proposed protocol and its controls.

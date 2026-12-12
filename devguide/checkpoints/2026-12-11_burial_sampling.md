@@ -103,7 +103,8 @@ roundoff, an empty region, partial results and mismatched inputs. Every
 scientific cell used one logical CPU, nice 10, a single native thread
 and a monitored 13 GiB reserve. Full qualification and remote CI remain open.
 
-TIMs independently reproduced the two original reports at `bf4c04a9`.
+TIMs independently reproduced the two original reports at `bf4c04a9`
+and [the full comparison at `0ce915fd`](#independent-comparison-receipt).
 [Praxis #21](https://git.uibcdf.org/MolI/praxis/issues/21) owns the proposed
 protocol, selection and interpretation. Next, verify that its receiving
 path preserves occurrence links, the proposal-only denominator, unresolved
@@ -149,3 +150,19 @@ assert sensitivity == json.loads((study / "sensitivity.json").read_text())
 for entry in json.loads((study / "summary.json").read_text())["summary"]:
     print(entry["n_sphere_points"], [p["mean_side"] for p in entry["proposals"]])
 ```
+
+## Independent comparison receipt
+
+TIMs [confirmed in BindingMT #101](https://git.uibcdf.org/MolI/bindingmt/issues/101)
+that all six notebook cells ran from the pinned NPZ at `0ce915fd`, with
+MolSysMT `db49e9a3e`, ElastNetMT `fe78fcf` and Ackredit `7b4814d`.
+Comparing the live 240- and 960-point analyses reproduced the entire
+`sensitivity.json` object. The shared file has SHA-256
+`d84434009eb7ce8411983027d2a27f6b9f3f47ef5f5e942981255ddef8793e7f`.
+
+Both proposals retained 116 contacts. TIMs confirmed 14/71 and 15/71
+group reversals and the reversal of mean change for structure 2.
+They read the rotation summary without repeating those calculations.
+Opening versus closing remains unresolved. TIMs found the current
+measurement API sufficient for this check. The Praxis protocol still
+requires its own implementation and tests.
