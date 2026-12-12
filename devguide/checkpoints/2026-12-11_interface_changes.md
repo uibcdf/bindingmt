@@ -91,3 +91,47 @@ and sampling evidence from
 Keep each measurement associated with its generator record before adding
 any cross-proposal statistic. Pocket geometry belongs to
 [TopoMT #154](https://git.uibcdf.org/MolI/topomt/issues/154).
+
+## Retained report
+
+At [BindingMT 26841b73](https://git.uibcdf.org/MolI/bindingmt/commit/26841b73a7aa3189ed200835e63dfef22c225dd2),
+the clean source replay produced `1tcd.json` and a second process matched
+the entire JSON object, including the Ackredit capture. In the shared
+`local_data/interface-changes-1tcd-2026-12-11/` directory,
+`sources.json` records matching Git, distribution and build versions for
+BindingMT, MolSysMT and Ackredit. The directory and both files were
+verified for group access through `moli-users`.
+
+```bash
+receipt=/fast_data_2/MolI/bindingmt/local_data/interface-changes-1tcd-2026-12-11
+printf '%s  %s\n' 7053581a54e0b66c24eb7d78152c6a1039bc25195bc2cf2453edb73556c9b865 \
+    "$receipt/SHA256SUMS" | sha256sum --check
+(cd "$receipt" && sha256sum --check SHA256SUMS)
+python -B "$script" "$input" --track-attribution --check "$receipt/1tcd.json"
+```
+
+The report's SHA-256 is
+`9c8daf7593bd58b550dff1a067d728220b61750418816d574860963cee948289`.
+The capture records
+`0709526128bd69ea858d97f6bf1f526fcd8358243d8ba2234e66065512409027`
+for the compact scientific JSON before attribution. The two replays
+took about 22 seconds each on one CPU. Loading the saved file with
+`json.load` requires no provider and creates no new credit.
+
+The clean implementation revision passed 187 tests in 43.35 s, zero
+skips. Ruff checks and formatting passed. The current and exported
+inventories matched 89 runtime paths and 719 installed-test resources.
+For the same focused selection use the environment above and run
+
+```bash
+python -B -m pytest --receptor=llm -p no:cacheprovider \
+    tests/test_interface_changes.py tests/test_interface_same_axis.py \
+    tests/test_interface_reference.py tests/test_template_complex.py \
+    tests/test_rigid_body.py tests/test_argument_contracts.py \
+    tests/test_public_exceptions.py tests/test_reporting_protocol.py \
+    tests/test_support_contracts.py tests/test_bootstrap.py \
+    tests/test_interface_contacts.py::test_exact_contacts_distances_groups_and_actual_owner_calls \
+    tests/test_interface_contacts.py::test_completed_zero_and_independent_empty_footprint \
+    tests/test_interface_burial.py::test_cell_list_matches_all_three_contexts_and_reopens \
+    tests/test_interface_burial.py::test_cell_list_explicit_limits_no_silent_fallback
+```

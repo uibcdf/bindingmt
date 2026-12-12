@@ -8,7 +8,8 @@ The [Praxis comparison receipt](checkpoints/2026-12-11_same_axis.md#praxis-recei
 includes the dry minimization and two-Met37 controls.
 Use the [1TCD replay](checkpoints/2026-12-11_interface_changes.md) to
 check distances and areas on the original heavy-atom axes. Record versions
-from the source being tested when comparing complete reports.
+from the source being tested when comparing complete reports. Check out
+`26841b73` for the [retained JSON](checkpoints/2026-12-11_interface_changes.md#retained-report).
 Run the [rigid-body replay](archive/rigid_body_sampling.md#local-checks-and-receipt)
 one input at a time with MolSysMT `1d22aff13`. Compare the original and each
 copy against the [shared receipt](checkpoints/2026-12-11_rigid_body.md#retained-files).

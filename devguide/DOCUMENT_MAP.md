@@ -2,7 +2,10 @@
 
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
 TIMs reproduced the [two public interface routes](checkpoints/2026-12-11_praxis_interfaces.md).
-The corrected source passed 369 focused tests. Exact 0.5.0 qualification is next.
+For changes on the original contacting residues, use the
+[1TCD comparison and saved report](checkpoints/2026-12-11_interface_changes.md#retained-report).
+The earlier audit covered 369 tests. The 1TCD changes passed a separate
+187-test selection. Exact 0.5.0 qualification remains open.
 
 See the earlier [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md)
 for the December 5 closeout. The

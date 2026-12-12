@@ -17,7 +17,8 @@ at `2fd2a2eb`. The [Praxis replay](checkpoints/2026-12-11_reference_interface.md
 preserves both chain orders. Broader scientific controls remain in Praxis.
 The [shape study](pending_proposals/interface_shape.md) found a ranking
 reversal under joint rotation. Keep Sc experimental pending calibration.
-The corrected source passed 369 focused tests. Exact 0.5.0 qualification is next.
+The earlier audit covered 369 tests. The 1TCD changes passed a separate
+187-test selection. Exact 0.5.0 qualification remains open.
 
 The [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md) records the
 verified development baseline. Work resumes from a real case and a

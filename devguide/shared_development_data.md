@@ -28,6 +28,7 @@ Paths below start at `local_data/`.
 | 181L paired H5BDM | `validation-data-2026-12-04/saved-results/181l-paired.h5bdm` |
 | Original HADDOCK3 protein–peptide tutorial ZIP | `validation-data-2026-12-04/haddock3/protein-peptide-tutorial.zip` |
 | TIMs monomers and prepared dimers for the invariant-anchor replay | `tims-invariant-anchors-2026-12-11/SHA256SUMS` |
+| [Original 1TCD, joint motion and displaced partner](checkpoints/2026-12-11_interface_changes.md#retained-report) with full JSON and producer versions | `interface-changes-1tcd-2026-12-11/SHA256SUMS` |
 | [TcTIM and 1YCR reference assessment](checkpoints/2026-12-11_reference_interface.md#retained-comparison) with candidate H5MSM, maps and exact DockQ inputs | `reference-interface-2026-12-11/SHA256SUMS` |
 | [P52270 through Praxis and Recorda](checkpoints/2026-12-11_reference_interface.md#praxis-receipt) with pinned BindingMT and MolSysMT source versions | `reference-praxis-2026-12-11/SHA256SUMS` |
 | [Rigid proposals for E0SA87, A0A1I7VC25 and 1YCR](checkpoints/2026-12-11_rigid_body.md#retained-files) with JSON reports and seven H5MSM copies | `rigid-body-poses-2026-12-11/SHA256SUMS` |
