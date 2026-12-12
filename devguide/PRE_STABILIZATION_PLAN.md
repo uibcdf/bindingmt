@@ -8,8 +8,10 @@ covered 12 and 24 attempts. Scientific review remains in Praxis.
 The [1TCD replay](checkpoints/2026-12-11_interface_changes.md) now checks
 mapped distances, buried area and exposure under known relative motion.
 The [mapped 1TCD series](checkpoints/2026-12-11_interface_ensemble.md)
-received the ElastNetMT archive. Ask Praxis to verify the proposal-only
-denominators and sampling sensitivity before interpreting changes.
+received the ElastNetMT archive. TIMs reproduced both original reports.
+The [sampling controls](checkpoints/2026-12-11_burial_sampling.md)
+leave the direction of the positive endpoint unresolved even at 3,840 points.
+Check that the Praxis protocol preserves this limit in its own replay.
 Selection, further mode grids and scientific admission belong to Praxis.
 TIMs reproduced the [two public interface routes](checkpoints/2026-12-11_praxis_interfaces.md).
 Keep the three-model diagnostics separate from the single retained model

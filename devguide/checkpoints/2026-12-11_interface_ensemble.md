@@ -10,7 +10,9 @@ Praxis owns a future end-to-end protocol. It would choose the chemical
 preparation, model, modes, amplitude, sampling design and controls. It
 would also decide whether proposals are admissible and whether an observed
 difference warrants interpretation. The following exercise is a local
-BindingMT receiving check. Praxis has yet to receive it.
+BindingMT receiving check. TIMs reproduced the original two reports.
+The [density and rotation follow-up](2026-12-11_burial_sampling.md)
+uses the same input archive.
 
 [ElastNetMT #12](https://git.uibcdf.org/MolI/elastnetmt/issues/12) supplies
 the signed basis, reconstruction, mapped structures and provenance.
@@ -100,10 +102,14 @@ coverage, a single reference and invalid input budgets and memberships.
 Run cells serially on one logical CPU, nice 10, one native thread and a
 monitored 13 GiB reserve. Remote CI and the full suite remain separate.
 
-## Next receiving step
+## Independent receiving
 
-Praxis can replay the archived structures with its own occurrence IDs and
-verify both contact denominators, group indices and the sampling sensitivity.
+TIMs reported byte-for-byte agreement on both original reports in
+[Praxis #21](https://git.uibcdf.org/MolI/praxis/issues/21) and
+[BindingMT #101](https://git.uibcdf.org/MolI/bindingmt/issues/101).
+It verified 116 retained pairs and support 1/2 for [19, 336].
+The burial interpretation remains inconclusive. Praxis still owns
+implementation and controls for its proposed protocol.
 Record the source archive, mappings, settings, decisions and failed proposals
 in the protocol. The choice of further modes or grids belongs there.
 BindingMT remains responsible for the observable definitions and coverage.
@@ -144,4 +150,5 @@ complete JSON objects, including the method captures. The two notebook
 runs took 45.6 and 47.3 seconds. The clean producer passed 199 focused
 tests in 46.13 seconds with zero skips. Ruff checks and formatting passed.
 The local resource inventory covered 90 runtime paths and 719 installed
-test resources. Independent protocol receiving remains open.
+test resources. Use the notebook at that revision for the five-cell run.
+The current notebook includes a sixth cell for the new comparison.

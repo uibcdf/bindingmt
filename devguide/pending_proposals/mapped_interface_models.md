@@ -204,6 +204,39 @@ the full provenance handoff, including requested and measured coefficients.
 See the [1TCD result](../checkpoints/2026-12-11_interface_ensemble.md) for
 the sampling sensitivity and the protocol boundary.
 
+## Comparing burial across sampling densities
+
+Use two or more live results from the same series. The [1TCD study](../checkpoints/2026-12-11_burial_sampling.md)
+compares measurements made at 240 and 960 points per sphere.
+
+```python
+sensitivity = bmt.compare_burial_sampling({"initial": analysis, "denser": fine})
+for occurrence_id, row in sensitivity["observations"].items():
+    if row["status"] == "evaluated":
+        print(occurrence_id, row["mean_side"]["sign_reversal"])
+    else:
+        print(occurrence_id, row["missing"])
+```
+
+The detached JSON report uses schema 0.1. Each `sampling` entry records
+the label, distinct point count and SHA-256 of the complete analysis
+dictionary serialized as compact sorted JSON. Compare only matching
+sources, occurrence axes, provenance, reference, contacts, fitted
+geometries, surface producer and method. Only the point count and two
+surface work ceilings may change. A common rotation is a separate control.
+
+- Each proposal uses its own reference subtraction at each density.
+  The `mean_side` area records contain `deltas` in increasing density order,
+  `minimum`, `maximum` and `span`. Each role under `region_loss` has the
+  same fields with columns on the original `group_indices`. An empty
+  reference region gives null regional data.
+- `sign_reversal` requires samples on both sides of the recorded roundoff
+  guard, ±10⁻¹² nm². It leaves every numerical value intact. These
+  observed ranges carry no uncertainty guarantee or convergence verdict.
+- If any paired measurement is missing, the proposal is `unavailable`.
+  Inspect its missing densities and reasons. Both area summaries are null.
+  The comparison uses stored measurements and never reruns SASA.
+
 ## Placement receiving contract
 
 ```python

@@ -13,6 +13,9 @@ from the source being tested when comparing complete reports. Check out
 For the [series replay](checkpoints/2026-12-11_interface_ensemble.md),
 use the saved signed basis, central frame 1 and the two endpoints.
 Pin `bf4c04a9` for the [two saved area reports](checkpoints/2026-12-11_interface_ensemble.md#retained-evidence).
+TIMs reproduced both. Use the [sampling replay](checkpoints/2026-12-11_burial_sampling.md)
+for the new comparison and independent common rotations. Keep interpretation
+and further proposal selection in [Praxis #21](https://git.uibcdf.org/MolI/praxis/issues/21).
 Run the [rigid-body replay](archive/rigid_body_sampling.md#local-checks-and-receipt)
 one input at a time with MolSysMT `1d22aff13`. Compare the original and each
 copy against the [shared receipt](checkpoints/2026-12-11_rigid_body.md#retained-files).

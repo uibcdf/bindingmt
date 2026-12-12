@@ -35,8 +35,8 @@ def _analyze(system, **kwargs):
         reference_structure_index=kwargs.pop('reference_structure_index', 0),
         same_axis_chain_ids=('A', 'B'),
         cutoff=kwargs.pop('cutoff', '4 angstrom'),
-        probe_radius='1.4 angstrom',
-        n_sphere_points=120,
+        probe_radius=kwargs.pop('probe_radius', '1.4 angstrom'),
+        n_sphere_points=kwargs.pop('n_sphere_points', 120),
         **kwargs,
     )
 
@@ -182,3 +182,104 @@ def test_invalid_membership_is_refused_before_extraction(source, options, monkey
     monkeypatch.setattr(msm, 'extract', forbidden)
     with pytest.raises(bmt.exceptions.ArgumentError):
         _analyze(joined, **options)
+
+
+def test_sampling_pairs_by_occurrence_and_preserves_original_axes(source, monkeypatch):
+    system = msm.append_structures(_far(source), source)
+    msm.append_structures(system, source, in_place=True)
+    coarse = _analyze(system, reference_structure_index=1)
+    fine = _analyze(
+        system,
+        reference_structure_index=1,
+        n_sphere_points=240,
+        max_surface_evaluations=40_000_000,
+    )
+    saved = [r.to_dict() for r in (coarse, fine)]
+    monkeypatch.setattr(msm.physchem, 'get_sasa', lambda *args, **kwargs: pytest.fail())
+    result = bmt.compare_burial_sampling({'dense': fine, 'initial': coarse})
+    assert result == json.loads(json.dumps(result, allow_nan=False))
+    assert result['reference_id'] == 'series/1'
+    assert [x['label'] for x in result['sampling']] == ['initial', 'dense']
+    assert [x['n_sphere_points'] for x in result['sampling']] == [120, 240]
+    assert len({x['analysis_sha256'] for x in result['sampling']}) == 2
+    assert list(result['observations']) == ['series/0', 'series/2']
+    far = result['observations']['series/0']
+    assert far['status'] == 'evaluated' and far['missing'] == []
+    assert far['mean_side']['sign_reversal'] is False
+    assert far['mean_side']['maximum']['values'] < 0
+    assert result['observations']['series/2']['mean_side']['sign_reversal'] is False
+    expected = [
+        r['changes']['measurements']['series/0']['surface']['delta'] for r in saved
+    ]
+    for role, area in far['region_loss'].items():
+        assert (
+            area['group_indices']
+            == saved[0]['changes']['region'][role]['group_indices']
+        )
+        values = np.array([r[f'region_loss_{role}']['values'] for r in expected])
+        np.testing.assert_allclose(area['deltas']['values'], values)
+        np.testing.assert_allclose(area['span']['values'], np.ptp(values, axis=0))
+        assert area['deltas']['manifest']['si']['exponents'] == {'m': 2}
+        area['group_indices'].clear()
+    assert [r.to_dict() for r in (coarse, fine)] == saved
+
+
+def test_sampling_sign_roundoff_guard_retains_unrounded_areas():
+    from bindingmt.burial_sampling import _range
+
+    values = np.array([[-0.12, -1e-15, -0.1, 0], [0.2, 0.2, -0.2, -0.01]])
+    record = _range(values)
+    assert record['sign_reversal'] == [True, False, False, False]
+    assert record['minimum']['values'][1] == -1e-15
+
+
+def test_sampling_missing_surface_and_empty_region(source):
+    sparse = msm.extract(source, selection=[1, 21])
+    for system, status in [
+        (msm.append_structures(sparse, sparse), 'unavailable'),
+        (msm.append_structures(_far(source), source), 'evaluated'),
+    ]:
+        result = bmt.compare_burial_sampling(
+            {
+                str(n): _analyze(system, n_sphere_points=n, cutoff='6 angstrom')
+                for n in (120, 240)
+            }
+        )
+        row = result['observations']['series/1']
+        assert row['status'] == status
+        assert row['region_loss'] is None
+        if status == 'unavailable':
+            assert row['mean_side'] is None
+            assert [x['n_sphere_points'] for x in row['missing']] == [120, 240]
+            assert all(x['reason'] for x in row['missing'])
+        else:
+            assert row['mean_side']['minimum']['values'] > 0
+
+
+def test_sampling_rejects_unpaired_inputs(source):
+    system = msm.append_structures(source, _far(source))
+    base = _analyze(system)
+    for invalid in (
+        None,
+        [],
+        {},
+        {'a': base},
+        {'a': base, 'b': base},
+        {'a': base, 'b': base.to_dict()},
+    ):
+        with pytest.raises(bmt.exceptions.ArgumentError):
+            bmt.compare_burial_sampling(invalid)
+    for options in (
+        dict(probe_radius='1.5 angstrom'),
+        dict(reference_structure_index=1),
+        dict(provenance={'basis': 'other'}),
+        dict(cutoff='5 angstrom'),
+    ):
+        other = _analyze(system, n_sphere_points=240, **options)
+        with pytest.raises(bmt.exceptions.ArgumentError):
+            bmt.compare_burial_sampling({'a': base, 'b': other})
+    shifted = _analyze(
+        msm.append_structures(source, _far(_far(source))), n_sphere_points=240
+    )
+    with pytest.raises(bmt.exceptions.ArgumentError):
+        bmt.compare_burial_sampling({'a': base, 'b': shifted})
