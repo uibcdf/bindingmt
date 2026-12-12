@@ -151,6 +151,59 @@ See the [joint-motion and separation replay](../checkpoints/2026-12-11_interface
 This profile covers fixed identity and ordered chains. It measures
 solvent exposure. Pocket or channel access requires separate geometry.
 
+## Supplied structure series
+
+Use `analyze_interface_ensemble` on a single native MolSys with two ordered
+protein chains, one shared chemical state and an explicit reference frame.
+The method measures a series already supplied by a caller. Praxis owns
+the end-to-end workflow and decisions. Any producer can provide the native
+system. For ElastNetMT, pass `samples.molecular_system` after verifying
+the stored map. There is no sampling dependency in BindingMT.
+
+```python
+analysis = bmt.analyze_interface_ensemble(
+    samples.molecular_system,
+    source_id="1TCD-ANM-0", reference_structure_index=1,
+    same_axis_chain_ids=("A", "B"),
+    cutoff="5 angstrom", probe_radius="1.4 angstrom", n_sphere_points=240,
+    max_dense_pairs=5_000_000, max_surface_evaluations=6_400_000_000,
+)
+print(analysis.summary())
+print(analysis.rows)
+proposal = analysis.get_observation("1TCD-ANM-0/0")
+support = analysis.get_contact_persistence()
+```
+
+- The input structure axis defines row order. Optional `occurrences` bind
+  distinct `occurrence_id` values to all original `structure_index` values
+  with optional JSON `metadata` per frame. Omission generates IDs from
+  `source_id/index`. Use explicit IDs across source reorderings. Keep
+  caller-supplied series settings and immutable artifact identifiers in
+  `provenance`. BindingMT preserves that JSON without certifying its origin.
+- Each result is an `InterfaceEnsembleAnalysis`. The `rows` and optional
+  pandas `to_dataframe()` views include the reference, both RMSD directions,
+  contact retention and signed burial changes. Units are in the column
+  names. `get_observation(id)` retrieves the maps, source links, contact
+  changes and typed distance and surface measurements for that occurrence.
+  Use `to_dict()` to retain the complete child report under `changes`,
+  including optional Ackredit attribution if requested.
+- `get_contact_persistence()` counts each evaluated proposal once and
+  excludes the reference from every numerator and denominator. It includes
+  pairs lost by every proposal. A missing measurement is unavailable.
+  An evaluated empty footprint counts. A partial surface can still have
+  evaluated contacts. With zero assessed proposals the fraction is null.
+  The child comparison's `all_models` support still includes the reference.
+  These are descriptive counts over supplied geometries.
+- The default `max_structures=32` bounds materialization, including the
+  reference. Other work limits are per frame. Use separate series for
+  different preparations. Arbitrary atom reordering and changing topology
+  remain outside this profile.
+
+The [notebook](../../examples/1tcd_interface_ensemble.ipynb) demonstrates
+the full provenance handoff, including requested and measured coefficients.
+See the [1TCD result](../checkpoints/2026-12-11_interface_ensemble.md) for
+the sampling sensitivity and the protocol boundary.
+
 ## Placement receiving contract
 
 ```python
@@ -216,7 +269,7 @@ These are dependent geometric proposals. The baseline is a declared member.
 [A held-out reference](https://git.uibcdf.org/MolI/bindingmt/issues/109) and
 [shape complementarity](https://git.uibcdf.org/MolI/bindingmt/issues/110) have
 independent acceptance criteria. Further work on [#101](https://git.uibcdf.org/MolI/bindingmt/issues/101)
-includes sampling provenance and independent ensemble receiving. Fit pairs
+includes independent protocol receiving and any future weighted observations. Fit pairs
 alone cannot establish scientific admission or populations.
 
 [Offline evidence and commands](../checkpoints/2026-12-11_praxis_interfaces.md).

@@ -47,6 +47,7 @@ from .chemical_interfaces import (
 from .contacts import calculate_interface_contacts
 from .interface_models import compare_interface_models
 from .interface_changes import measure_interface_changes
+from .interface_ensemble import InterfaceEnsembleAnalysis, analyze_interface_ensemble
 from .interface_reference import assess_interface_against_reference
 from .rigid_body import sample_rigid_body_poses
 from .template_complex import model_complex_from_template
@@ -80,6 +81,8 @@ __all__ = [
     'calculate_interface_contacts',
     'compare_interface_models',
     'measure_interface_changes',
+    'InterfaceEnsembleAnalysis',
+    'analyze_interface_ensemble',
     'assess_interface_against_reference',
     'sample_rigid_body_poses',
     'model_complex_from_template',

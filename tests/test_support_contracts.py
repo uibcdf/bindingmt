@@ -163,9 +163,9 @@ def test_optional_dependency_inventory_is_complete():
     } == hard
     assert {
         name for name, entry in dependencies.items() if entry['type'] == 'soft'
-    } == optional | {'pharmacophoremt', 'topomt', 'ackredit'}
+    } == optional | {'pharmacophoremt', 'topomt', 'ackredit', 'pandas'}
     # Explicit development-source receiving routes have no published extra/floor.
-    assert not hard & {'pharmacophoremt', 'topomt', 'ackredit'}
+    assert not hard & {'pharmacophoremt', 'topomt', 'ackredit', 'pandas'}
 
 
 @pytest.mark.parametrize(
