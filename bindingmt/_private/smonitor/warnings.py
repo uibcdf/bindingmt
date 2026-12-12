@@ -16,6 +16,10 @@ class UserBindingMTWarning(BindingMTCatalogWarning):
     pass
 
 
+class AttributionWarning(UserBindingMTWarning):
+    catalog_key = 'AttributionWarning'
+
+
 class NotDigestedArgumentWarning(BindingMTCatalogWarning):
     catalog_key = 'NotDigestedArgumentWarning'
 
@@ -46,6 +50,7 @@ class TemporaryFileCleanupWarning(UserBindingMTWarning):
 
 
 __all__ = [
+    'AttributionWarning',
     'UserBindingMTWarning',
     'NotDigestedArgumentWarning',
     'BackendApproximationWarning',

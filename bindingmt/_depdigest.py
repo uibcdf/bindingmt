@@ -34,6 +34,12 @@ LIBRARIES = {
         'conda': 'smonitor',
         'channel': 'uibcdf',
     },
+    'ackredit': {
+        'type': 'soft',
+        'pypi': None,
+        'conda': 'ackredit',
+        'channel': 'uibcdf',
+    },
     'pharmacophoremt': {
         'type': 'soft',
         'pypi': None,

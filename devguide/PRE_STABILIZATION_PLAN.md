@@ -5,8 +5,12 @@ TIMs received the [same-axis profile](checkpoints/2026-12-11_same_axis.md#praxis
 for rotamers, rigid motion and dry minimization. The separate
 [rigid-body controls](checkpoints/2026-12-11_rigid_body.md#praxis-receipt)
 covered 12 and 24 attempts. Scientific review remains in Praxis.
-For the remaining [ensemble scope](https://git.uibcdf.org/MolI/bindingmt/issues/101),
-check mapped burial and distance changes on a known relative motion.
+The [1TCD replay](checkpoints/2026-12-11_interface_changes.md) now checks
+mapped distances, buried area and exposure under known relative motion.
+For [the remaining ensemble work](https://git.uibcdf.org/MolI/bindingmt/issues/101),
+receive an independently generated mapped series and its sampling provenance
+from [ElastNetMT](https://git.uibcdf.org/MolI/elastnetmt/issues/12) before
+interpreting statistics across proposals.
 TIMs reproduced the [two public interface routes](checkpoints/2026-12-11_praxis_interfaces.md).
 Keep the three-model diagnostics separate from the single retained model
 for each sequence. Praxis owns admission.

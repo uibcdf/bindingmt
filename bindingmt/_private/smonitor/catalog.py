@@ -30,6 +30,7 @@ CATALOG = {
         'BackendApproximationWarning': {'code': 'BMT-W001', 'category': 'domain'},
         'NotDigestedArgumentWarning': {'code': 'BMT-W002', 'category': 'validation'},
         'TemporaryFileCleanupWarning': {'code': 'BMT-W003', 'category': 'resource'},
+        'AttributionWarning': {'code': 'BMT-W004', 'category': 'resource'},
     },
 }
 
@@ -89,5 +90,9 @@ CODES = {
     },
     'BMT-W003': {
         'user_message': 'Vina could not remove {failure_count} staged temporary file(s). Inspect these owned paths before retrying disposal: {paths}.',
+    },
+    'BMT-W004': {
+        'user_message': 'Ackredit tracking failed with {error_type}. The interface measurements remain available.',
+        'user_hint': 'Check the optional Ackredit installation and session before requesting attribution again.',
     },
 }

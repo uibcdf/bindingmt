@@ -54,7 +54,7 @@ def test_no_leaky_optional_imports():
     script = """
 import importlib.abc
 import sys
-blocked = {'vina', 'meeko', 'pdbfixer', 'molsysviewer', 'rdkit', 'openmm'}
+blocked = {'vina', 'meeko', 'pdbfixer', 'molsysviewer', 'rdkit', 'openmm', 'ackredit'}
 class BlockOptional(importlib.abc.MetaPathFinder):
     def find_spec(self, fullname, path=None, target=None):
         if fullname.split('.')[0] in blocked:

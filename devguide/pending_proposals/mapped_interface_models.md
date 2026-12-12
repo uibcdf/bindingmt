@@ -1,5 +1,5 @@
 ---
-summary: Compare heavy-atom contact sets and partner orientations on the original two query axes.
+summary: Compare mapped contacts and orientation, then follow reference distances, burial and exposure on coordinate-only copies.
 issue: https://git.uibcdf.org/MolI/bindingmt/issues/101
 status: partial
 opened: 2026-12-11
@@ -79,6 +79,78 @@ For evaluated copies, `vs_reference.shared` is the pairwise intersection.
 `union` operate across the evaluated series. This profile supplies no
 template evidence. [Controls and replay](../checkpoints/2026-12-11_same_axis.md).
 
+## Fixed reference region
+
+Use `measure_interface_changes` for the same supplied copies. It returns a
+detached JSON 0.1 report. The `comparison` field holds the complete 0.2
+comparison, including chain assignments, geometry and state, per-pair
+denominators, contact changes and both backbone fits.
+
+```python
+import bindingmt as bmt
+
+report = bmt.measure_interface_changes(
+    {"start": {"molecular_system": original}, "trial": {"molecular_system": copy}},
+    reference_id="start", same_axis_chain_ids=("A", "B"),
+    cutoff="5 angstrom", probe_radius="1.4 angstrom", n_sphere_points=240,
+    max_dense_pairs=5_000_000, max_surface_evaluations=6_400_000_000,
+    track_attribution=True,
+)
+row = report["measurements"]["trial"]
+print(row["status"], row["reason"])
+if row["distances"] is not None:
+    for pair, change in zip(report["reference_group_pairs"], row["distances"]["delta"]["values"]):
+        print(pair, change, "nm")
+if "trial" in report["coverage"]["surface_delta_ids"]:
+    print(row["surface"]["delta"]["mean_side"]["values"], "nm² per side")
+```
+
+The example admits work up to the 1TCD pilot size. The three work limits
+apply per model. The vacuum cell list also has a default limit of 8 million
+grid cells. A required provider failure or an exceeded budget aborts the
+call. The scientific report makes no automatic selection among alternatives.
+
+- `reference_group_pairs` fixes the distance axis to the original contacts.
+  Each row retains the nearest heavy-atom pair and distance, even after
+  loss. Ties use the first pair in original atom order. New contacts are in
+  `comparison.models[model_id].vs_reference.gained`. They cannot redefine
+  the region during a comparison.
+- `region.A` and `region.B` hold ordered `group_indices` and the heavy
+  `atom_indices_by_group`. Each surface vector uses that side's group order.
+  Every atom of a contacting group contributes, with H, D and T excluded.
+  MolSysMT samples the entire isolated partner and the entire complex.
+  `region_combined_area_A` measures exposure in the complex,
+  `region_isolated_area_A` exposure on the isolated partner and
+  `region_loss_A` their isolated-minus-combined difference. B follows
+  the same rule. Whole-interface `side_loss_A`, `side_loss_B`, `total` and
+  `mean_side` include residues outside the contact region.
+- `surface.values` and `surface.delta` hold signed area records in nm².
+  All deltas are model minus reference. Distances use nm. The reference
+  stays in its input frame. The other systems move as a unit using the
+  recorded `B_after_fit_A` transform before sphere sampling. The two
+  partners always retain their relative pose. The surface digest identifies
+  the heavy union in this frame. Contact distances use the input frame.
+- `coverage` lists all model IDs and the IDs with measured distances and
+  defined surface differences, including the internal baseline when defined.
+  `unavailable` keeps its mapping or geometry reason. `partial` retains
+  observed distances if the backbone fit is undefined or an inconsistent
+  negative loss prevents a surface comparison. An unusable baseline surface
+  prevents every area delta. An empty reference contact set has
+  `region_status="empty"`, null distances and no regional area vectors.
+  Whole-partner areas can still be evaluated.
+- Optional `track_attribution=True` requests an Ackredit capture in the
+  caller's session after measurement. Inspect `ackredit.status` for
+  `tracked`, `unavailable` or `failed`. A tracked result carries
+  `ackredit.attribution` in the portable `ackredit.attribution@1` format.
+  Its context contains settings, original versions and the SHA-256 of the
+  scientific report before adding `ackredit` (sorted compact JSON).
+  Failure emits `BMT-W004` and retains the measurements. Host method and
+  producer records remain present with tracking disabled or unavailable.
+
+See the [joint-motion and separation replay](../checkpoints/2026-12-11_interface_changes.md).
+This profile covers fixed identity and ordered chains. It measures
+solvent exposure. Pocket or channel access requires separate geometry.
+
 ## Placement receiving contract
 
 ```python
@@ -143,8 +215,8 @@ The original query labels may coincide across the two sides.
 These are dependent geometric proposals. The baseline is a declared member.
 [A held-out reference](https://git.uibcdf.org/MolI/bindingmt/issues/109) and
 [shape complementarity](https://git.uibcdf.org/MolI/bindingmt/issues/110) have
-independent acceptance criteria. Future #101 work includes mapped burial and
-distance changes, provenance of samples and optional attribution. Fit pairs
+independent acceptance criteria. Further work on [#101](https://git.uibcdf.org/MolI/bindingmt/issues/101)
+includes sampling provenance and independent ensemble receiving. Fit pairs
 alone cannot establish scientific admission or populations.
 
 [Offline evidence and commands](../checkpoints/2026-12-11_praxis_interfaces.md).

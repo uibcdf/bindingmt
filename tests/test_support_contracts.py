@@ -163,14 +163,22 @@ def test_optional_dependency_inventory_is_complete():
     } == hard
     assert {
         name for name, entry in dependencies.items() if entry['type'] == 'soft'
-    } == optional | {'pharmacophoremt', 'topomt'}
+    } == optional | {'pharmacophoremt', 'topomt', 'ackredit'}
     # Explicit development-source receiving routes have no published extra/floor.
-    assert not hard & {'pharmacophoremt', 'topomt'}
+    assert not hard & {'pharmacophoremt', 'topomt', 'ackredit'}
 
 
 @pytest.mark.parametrize(
     'library',
-    ['molsysmt', 'molsysviewer', 'argdigest', 'depdigest', 'smonitor', 'pyunitwizard'],
+    [
+        'molsysmt',
+        'molsysviewer',
+        'ackredit',
+        'argdigest',
+        'depdigest',
+        'smonitor',
+        'pyunitwizard',
+    ],
 )
 def test_suite_dependency_installation_routes_match_actual_distribution(library):
     info = depdigest.get_info('bindingmt', format='dict')
