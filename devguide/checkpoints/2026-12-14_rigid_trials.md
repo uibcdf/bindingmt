@@ -66,6 +66,43 @@ mixed batches, the unit change and altered replay records.
 python -m pytest --receptor=llm -p no:cacheprovider tests/test_rigid_body.py tests/test_template_complex.py tests/test_interface_same_axis.py tests/test_interface_reference.py tests/test_argument_contracts.py tests/test_public_exceptions.py tests/test_reporting_protocol.py
 ```
 
-Repeat on clean stamped sources and request TIMs verification of the
-published contract. The full TIMs grid, ranking and independent review
-belong to Praxis. No complete suite, remote CI or release gate ran.
+## Committed source verification
+
+The replay and 144 tests passed on clean checkouts of
+[BindingMT 833d7e80](https://git.uibcdf.org/MolI/bindingmt/commit/833d7e8020cdabe716010c063ad8c7bc1113debd)
+and [MolSysMT c4c0c08b9](https://git.uibcdf.org/MolI/molsysmt/commit/c4c0c08b927ba7a3b25afa3a0cf6781e3cb47a05).
+The local Python 3.14.10 interpreter in `MolI_dev@3.14` on Ixtlilton
+used temporary versioningit stamps and setuptools editable metadata
+`0.4.0+83.g833d7e80` and `0.24.0+131.gc4c0c08b9`. Source and module
+versions agreed. The reused MolSysMT native binary had SHA-256
+`0a0d24ae5f1c15c47eae91b22a089ff2f2f5f25a66762825437786f6e3e4a78a`.
+That checksum identifies the file, without attesting its build origin.
+Runs used one logical CPU at nice 10 with one worker per native library,
+a monitored 13 GiB reserve and the default nm and ps policy except
+for focused unit tests. The ordinary editable environment was left
+unchanged.
+
+The 84 trial records matched the preliminary run. The report checksums
+below are the `content_sha256` fields on the clean stack and depend on
+software versions. The replay regenerates the reports in scratch.
+
+| Accession | Original H5MSM SHA-256 | Report content SHA-256 |
+| --- | --- | --- |
+| P04789 | `f2cbeb8f62f5d6e8162af6c2ef1c2452d8f2a3dc4e101d5bbef2071d7ce92677` | `c9e82fa792f604998b7468ccf3e021602cdd1e995ca1cf5c454d3709b0dae14c` |
+| P52270 | `dba3454ac91f3ee2a73c73599979331028bfd55eded45abdaa58d2314a23a4ae` | `6f9e8bc64a1a7b6cb6e6a1b4e0828025ee8f2638a7f652a0bf6e8bfd969f6747` |
+| P60174 | `c44137a33058db0c39d6e02bf14143a0413313130e5d21116b785a60db61a75e` | `b86e184b63b3d08fe9e142fdb94303c7379ca914ae852f167f6981d464056a93` |
+
+## TIMs reception
+
+TIMs confirmed a separate local check with the same BindingMT revision
+and [MolSysMT d3d93e8b7](https://git.uibcdf.org/MolI/molsysmt/commit/d3d93e8b7997248185f028e7ff62a4a43a06e073).
+They saved and reopened three reports. Both counts matched in all 24
+trials across identity, separation, collision and five orientations per
+protein. The 15 orientation pair lists agreed, and replay recovered
+the exact coordinates for all 15 orientations and the three identities.
+
+Await the checksummed TIMs receipt in
+[#115](https://git.uibcdf.org/MolI/bindingmt/issues/115) after their
+relaxation audit. The input was local to TIMs at verification. The full
+2,100-trial grid per protein, ranking and independent review stay with
+Praxis. No complete suite, remote CI or release gate ran.

@@ -1,7 +1,8 @@
 # Core and Extended delivery before stabilization
 
 The [rigid trial contract](pending_proposals/rigid_body_trials.md)
-matched 84 individual MolSysMT readings. Obtain TIMs reception in
+matched 84 individual MolSysMT readings. TIMs verified 24 additional
+trials locally. Record the pending checksummed receipt in
 [#115](https://git.uibcdf.org/MolI/bindingmt/issues/115). Keep the local
 refinement policy in [#113](https://git.uibcdf.org/MolI/bindingmt/issues/113)
 separate from screening.

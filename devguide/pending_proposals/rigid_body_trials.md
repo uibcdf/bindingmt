@@ -111,5 +111,6 @@ The [offline 1MO0 control](../checkpoints/2026-12-14_rigid_trials.md)
 compares individual MolSysMT calls with mixed batches on three proteins.
 Tests include known rotation and translation, identity, exact cutoff,
 separation, contact recovery, both roles, limited memory and replay.
-Await TIMs verification of the published revision in
+TIMs [confirmed their local replay](../checkpoints/2026-12-14_rigid_trials.md#tims-reception).
+Await the checksummed receipt in
 [#115](https://git.uibcdf.org/MolI/bindingmt/issues/115).
