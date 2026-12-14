@@ -79,4 +79,16 @@ to match, but each prepared chain has 251 groups. The study keeps the
 surface rows separate and infers no residue equivalence or numerical
 reference from the matching counts.
 
+## Reproduction
+
+The [study revision](https://git.uibcdf.org/MolI/bindingmt/commit/6c6365ece86ca69517d5910cf985b8ae265d6481)
+and a clean rerun of the unchanged scripts on the
+[pinned comparison stack](2026-12-14_terminal_caps.md#local-qualification)
+gave identical JSON with the optional surface file. The saved JSON SHA-256
+is `f16915de6c2c5d24e2470bff2029e7250995b8c7e91d89fed64ee94dd5926b39`.
+The executable SHA-256 is
+`4a10cc0e18497f9a53ddc2230a75f3d8c826eceb6624dc3e510a36af1b07976b`.
+Recreate these disposable files from the pinned inputs. Sabueso received
+the observation and TopoMT has the control in
+[#195](https://git.uibcdf.org/MolI/topomt/issues/195).
 No complete suite, remote CI or release gate ran for this study.

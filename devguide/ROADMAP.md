@@ -2,7 +2,8 @@
 
 [Terminal groups in coordinate-only copies](checkpoints/2026-12-14_terminal_caps.md)
 retain measured contacts and original indices. MolSysMT supplies peptide
-end recognition. Keep these groups outside orientation fits and RMSDs.
+end recognition. [Praxis received the same-axis extension](checkpoints/2026-12-14_terminal_caps.md#praxis-receipt).
+Keep these groups outside orientation fits and RMSDs.
 
 The [1TCD area comparison](checkpoints/2026-12-14_interface_contact_areas.md)
 detected redistribution while both definitions of pair membership stayed

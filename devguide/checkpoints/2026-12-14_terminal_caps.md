@@ -78,11 +78,43 @@ The four new controls passed. The first wider run passed 285 checks
 and failed during setup of the existing burial round-trip test because
 `unyt` was missing from `MolI_dev@3.14`. The individual test passed with
 unyt 3.1.0, SymPy 1.14.0 and mpmath 1.3.0 in a temporary Python path.
-Keep the shared prefix unchanged. Repeat the selection on clean sources
-before requesting the published TIMs receipt.
+The shared prefix stayed unchanged.
 
 ```bash
 python -m pytest --receptor=llm -p no:cacheprovider tests/test_rigid_body.py tests/test_template_complex.py tests/test_interface_same_axis.py tests/test_interface_reference.py tests/test_argument_contracts.py tests/test_public_exceptions.py tests/test_reporting_protocol.py tests/test_interface_json_object_order.py tests/test_interface_energies.py tests/test_interface_changes.py tests/test_interface_ensemble.py tests/test_interface_burial.py
 ```
 
+This selection passed all 286 tests without skips on clean
+[BindingMT 0bbc78db](https://git.uibcdf.org/MolI/bindingmt/commit/0bbc78dbf5adddb14deaaef99796beaedd5a246d)
+and [MolSysMT 2611a71c6](https://git.uibcdf.org/MolI/molsysmt/commit/2611a71c68424a6326d7b58f444412ec600627d3)
+sources. Temporary editable metadata, imported versions and versioningit
+agreed on `0.4.0+89.g0bbc78db` and `0.24.0+136.g2611a71c6`.
+The reused MolSysMT binary had SHA-256
+`0a0d24ae5f1c15c47eae91b22a089ff2f2f5f25a66762825437786f6e3e4a78a`.
+This identifies the file without certifying its build origin. The run
+used Python 3.14.10 on Ixtlilton, one logical CPU at nice 10, one worker
+per native library and a monitored 13 GiB memory reserve. Resource and
+index checks passed on the checkout and a fresh Git export.
 No complete suite, remote CI or release gate ran.
+
+## Praxis receipt
+
+TIMs [confirmed the same-axis extension](https://git.uibcdf.org/MolI/bindingmt/issues/101)
+at the two revisions above. The experimental Praxis entry
+`prx.review_homodimer_interfaces` retained both caps and all 164 groups
+per chain on its synthetic L99A copies, used 648 fit atoms per chain and
+matched its single-pose contacts. TIMs reported 30 passing targeted tests,
+the same eight rows for the prior TcTIM seed 732 panel and 28 evaluated
+comparisons. Praxis did not repeat the multi-frame test. That evidence
+comes from the separate BindingMT regression above.
+
+TIMs retains `revision_interfaces_extremos_2026-12-14.tar.gz` under
+`$HOME/repos@Projects/TIMs/devguide/evidence/`, SHA-256
+`63f12ad3e758743ad4955681290ce6088264a800aa2b3ad82997259bfc48e621`.
+Its `LEEME.md` identifies the original snapshot and reproduction steps.
+BindingMT verified all 29 manifest entries and both hashes in
+`bindingmt.sha256`. Independently taking intersections and directional
+differences from the eight contact lists in `P52270/732/comparison.json`
+reproduced the shared, lost and gained lists for every comparison.
+This addresses the capped-chain request. The wider proposal stays open
+for the series and sampling work.

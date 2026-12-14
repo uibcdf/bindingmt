@@ -1,8 +1,9 @@
 # Core and Extended delivery before stabilization
 
 The [capped-chain control](checkpoints/2026-12-14_terminal_caps.md)
-covers single comparisons, ordered pairs and series. Check the TIMs
-receipt for the supplied lysozyme before extending any other profile.
+covers single comparisons, ordered pairs and series. TIMs reproduced
+the lysozyme comparison in Praxis. Multi-frame support has BindingMT
+coverage pending independent Praxis series reception.
 
 The [pair-area study](pending_proposals/interface_contact_areas.md)
 uses the classic Voronota executable only in validation. Replay
