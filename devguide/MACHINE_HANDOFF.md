@@ -1,5 +1,9 @@
 # New-machine development handoff
 
+Use the [1TCD contact-area study](checkpoints/2026-12-14_interface_contact_areas.md)
+for the temporary Voronota binary digest check, verified TIMs input and
+separate Sabueso surface record. No system installation is needed.
+
 For [P52270 energy attribution](checkpoints/2026-12-14_interface_energies.md#offline-replay)
 use BindingMT `88f0e090`, MolSysMT `2611a71c6` and the TIMs alternatives
 archive. Rebuild each model to obtain its construction identity.

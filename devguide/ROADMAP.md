@@ -1,5 +1,9 @@
 # Roadmap
 
+The [1TCD area comparison](checkpoints/2026-12-14_interface_contact_areas.md)
+detected redistribution while both definitions of pair membership stayed
+fixed. Keep the receiver experimental pending TopoMT's geometry contract.
+
 [Fixed-geometry interaction energies](checkpoints/2026-12-14_interface_energies.md)
 link each signed contribution to a prepared model and a mapped group pair.
 Use the two P52270 parent geometries to check the distinction between

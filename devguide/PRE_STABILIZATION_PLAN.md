@@ -1,5 +1,9 @@
 # Core and Extended delivery before stabilization
 
+The [pair-area study](pending_proposals/interface_contact_areas.md)
+uses the classic Voronota executable only in validation. Replay
+the complete and partial controls with TopoMT before API adoption.
+
 The [interface energy contract](archive/interface_energies.md)
 covers one geometry and comparison across explicitly mapped runs.
 TIMs confirmed the 54 reports, four comparisons and negative identity
