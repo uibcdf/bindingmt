@@ -1,7 +1,7 @@
 # Supplied 1MO0 trials for TIMs
 
 [BindingMT #115](https://git.uibcdf.org/MolI/bindingmt/issues/115)
-provides [screening and replay](../pending_proposals/rigid_body_trials.md)
+provides [screening and replay](../archive/rigid_body_trials.md)
 for [Praxis #20](https://git.uibcdf.org/MolI/praxis/issues/20).
 The [local refinement checks](2026-12-11_rigid_body.md) and their contact
 retention requirement remain separate.
@@ -101,8 +101,36 @@ trials across identity, separation, collision and five orientations per
 protein. The 15 orientation pair lists agreed, and replay recovered
 the exact coordinates for all 15 orientations and the three identities.
 
-Await the checksummed TIMs receipt in
-[#115](https://git.uibcdf.org/MolI/bindingmt/issues/115) after their
-relaxation audit. The input was local to TIMs at verification. The full
-2,100-trial grid per protein, ranking and independent review stay with
-Praxis. No complete suite, remote CI or release gate ran.
+TIMs published the [receipt for #115](https://git.uibcdf.org/MolI/bindingmt/issues/115)
+on 2026-12-14. The local TIMs archive on Ixtlilton is
+`$HOME/repos@Projects/TIMs/devguide/evidence/alternativas_controles_2026-12-14.tar.gz`,
+SHA-256 `c0d9cf1a16cd9542ee6269fd48ade1e432bda47c3073648a3eb512ffdc645801`.
+BindingMT verified that digest and all 927 member checksums in
+`SHA256SUMS`. The archive includes `LEEME.md`, `fuentes.sha256`,
+`scripts/recibir_barrido_2026_12_14.py`, `recepcion.txt` and three
+`bindingmt/<accession>.json` reports. Use the original 1MO0 H5MSM
+files from the first archive above. Match their SHA-256 to each report's
+`source_id` before replaying the eight trial IDs in order.
+
+On Linux with Python 3.14.10, BindingMT `26f7809a` (same runtime as
+`833d7e80`) and [MolSysMT fb7d472e2](https://git.uibcdf.org/MolI/molsysmt/commit/fb7d472e212fb25b6509a9177b400d9035b0aebe),
+BindingMT independently replayed the 24 archived IDs. All output geometry
+digests passed. Direct MolSysMT contact queries on the reconstructed
+systems reproduced every ordered residue pair list, residue count and
+short heavy atom count. The deliberately clashing rows retained 1,622,
+1,743 and 1,583 short pairs in accession order. Each separated row
+retained zero contacts. The JSON software strings still reflect the
+[stale editable stamps](2026-12-11_audit.md#check-the-actual-sources).
+Use the producer revisions recorded in the issue and the source digests
+above to identify this evidence.
+
+The [Praxis #20 orientation study](https://git.uibcdf.org/MolI/praxis/issues/20)
+used public MolSysMT operations for its full experimental sweeps before
+this API was available. Its 30 minimized replicas form a separate study.
+Of the 24 replicas discordant with the reference in both assignments,
+18 had zero interchain heavy atom overlaps at 0.04 nm. Praxis retained
+`needs_review`. Keep contact identities and orientation alongside the
+counts. This result sets no universal admission threshold.
+
+The BindingMT request is resolved. TIMs retains the archives and Praxis
+owns scientific review. No complete suite, remote CI or release gate ran.

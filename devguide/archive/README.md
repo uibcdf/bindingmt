@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (101)
+### Resolved (102)
 
 - [`add_displaced_search_domain_control_to_1iep_validation.md`](add_displaced_search_domain_control_to_1iep_validation.md) — [#15](https://github.com/uibcdf/bindingmt/issues/15) — Add displaced-search-domain control to 1IEP validation *(resolved, measured)*
 - [`amber_evidence_integrity.md`](amber_evidence_integrity.md) — [#112](https://git.uibcdf.org/MolI/bindingmt/issues/112) — Verify evaluated AMBER result maps offline and reimport original models on explicit input verification. *(resolved, measured)*
@@ -93,6 +93,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`retain_selection_domain_provenance.md`](retain_selection_domain_provenance.md) — [#55](https://github.com/uibcdf/bindingmt/issues/55) — Retain derivation provenance for selection-based search domains *(resolved, measured)*
 - [`returned_vina_poses_lack_a_verified_map_to_source_ligand_atoms.md`](returned_vina_poses_lack_a_verified_map_to_source_ligand_atoms.md) — [#8](https://github.com/uibcdf/bindingmt/issues/8) — Returned Vina poses lack a verified map to source ligand atoms *(resolved, asserted)*
 - [`rigid_body_sampling.md`](rigid_body_sampling.md) — [#113](https://git.uibcdf.org/MolI/bindingmt/issues/113) — Sample bounded rigid poses while retaining the original protein interface. *(resolved, measured)*
+- [`rigid_body_trials.md`](rigid_body_trials.md) — [#115](https://git.uibcdf.org/MolI/bindingmt/issues/115) — Measure a bounded caller-supplied series of rigid protein poses and replay individual trials by ID. *(resolved, measured)*
 - [`rigid_template_complex_placement.md`](rigid_template_complex_placement.md) — [#106](https://git.uibcdf.org/MolI/bindingmt/issues/106) — Place explicitly supplied molecular partners on assigned template chains for Praxis. *(resolved, measured)*
 - [`scientific_record_readers_ignore_schema_versions.md`](scientific_record_readers_ignore_schema_versions.md) — [#27](https://github.com/uibcdf/bindingmt/issues/27) — Validate scientific record schema versions before reconstruction *(resolved, measured)*
 - [`scoring_geometry_masks_resource_errors.md`](scoring_geometry_masks_resource_errors.md) — [#107](https://github.com/uibcdf/bindingmt/issues/107) — Preserve allocation exceptions while projecting prepared scoring geometry. *(resolved, measured)*

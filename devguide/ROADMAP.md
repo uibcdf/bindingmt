@@ -3,7 +3,8 @@
 [Explicit rigid trials](checkpoints/2026-12-14_rigid_trials.md) now
 preserve all supplied orientations and offsets. Praxis can review short
 distances alongside contact counts, including complete separation.
-TIMs [verified a second selection](checkpoints/2026-12-14_rigid_trials.md#tims-reception).
+BindingMT [replayed the 24 TIMs controls](checkpoints/2026-12-14_rigid_trials.md#tims-reception).
+Praxis retains scientific review of the separate orientation study.
 
 [OvTIM pairwise comparisons](checkpoints/2026-12-14_ovtim_pairs.md)
 matched the four individual baseline runs for all ten assigned pairs.

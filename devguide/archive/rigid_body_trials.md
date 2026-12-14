@@ -1,9 +1,9 @@
 ---
 summary: Measure a bounded caller-supplied series of rigid protein poses and replay individual trials by ID.
 issue: https://git.uibcdf.org/MolI/bindingmt/issues/115
-status: partial
+status: resolved
 opened: 2026-12-14
-closed:
+closed: 2026-12-14
 verification: measured
 area: [interoperability, scientific-validation, public-api]
 guard: tests/test_rigid_body.py::test_rigid_trials_preserve_each_motion_and_replay_by_id
@@ -17,7 +17,7 @@ supersedes: []
 [Praxis #20](https://git.uibcdf.org/MolI/praxis/issues/20) tests whether
 substantial contact counts and few short distances can occur at a different
 relative orientation. The retention and improvement filters in the
-[local sampler](../archive/rigid_body_sampling.md) would bias this test.
+[local sampler](rigid_body_sampling.md) would bias this test.
 BindingMT now measures every supplied trial independently. The caller owns
 the grid, interpretation, ranking and any held-out reference.
 
@@ -111,6 +111,7 @@ The [offline 1MO0 control](../checkpoints/2026-12-14_rigid_trials.md)
 compares individual MolSysMT calls with mixed batches on three proteins.
 Tests include known rotation and translation, identity, exact cutoff,
 separation, contact recovery, both roles, limited memory and replay.
-TIMs [confirmed their local replay](../checkpoints/2026-12-14_rigid_trials.md#tims-reception).
-Await the checksummed receipt in
+TIMs [published the receipt](../checkpoints/2026-12-14_rigid_trials.md#tims-reception)
+for all 24 controls. BindingMT verified the archive, reconstructed all
+24 IDs and reproduced every group list and both counts. This completes
 [#115](https://git.uibcdf.org/MolI/bindingmt/issues/115).

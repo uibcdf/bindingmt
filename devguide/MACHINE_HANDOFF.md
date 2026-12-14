@@ -4,6 +4,8 @@ For [rigid screening](checkpoints/2026-12-14_rigid_trials.md#offline-replay)
 use BindingMT `833d7e80`, MolSysMT `c4c0c08b9` and the pinned TIMs
 homodimer archive. Read 1MO0 for each accession.
 The example keeps the whole radial sweep and replays three IDs per source.
+Use the [second archive](checkpoints/2026-12-14_rigid_trials.md#tims-reception)
+for the 24 received controls, with the original 1MO0 inputs.
 
 For [OvTIM](checkpoints/2026-12-14_ovtim_pairs.md#offline-replay),
 use BindingMT `5e6c15da`, MolSysMT `bfa604e1c` and the pinned TIMs
