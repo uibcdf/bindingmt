@@ -1,5 +1,11 @@
 # Core and Extended delivery before stabilization
 
+The [rigid trial contract](pending_proposals/rigid_body_trials.md)
+matched 84 individual MolSysMT readings. Obtain TIMs reception in
+[#115](https://git.uibcdf.org/MolI/bindingmt/issues/115). Keep the local
+refinement policy in [#113](https://git.uibcdf.org/MolI/bindingmt/issues/113)
+separate from screening.
+
 The [bounded pairwise API](archive/pairwise_interface_models.md)
 passed 134 focused checks. TIMs confirmed 30 OvTIM comparisons in [#114](https://git.uibcdf.org/MolI/bindingmt/issues/114).
 Praxis owns the review of relaxed preparations and admission.

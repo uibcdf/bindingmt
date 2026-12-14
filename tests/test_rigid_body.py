@@ -177,6 +177,13 @@ def test_hydrogen_moves_with_mobile_chain_but_does_not_score(native, tmp_path):
         )
     )
     model = _shift(msm.convert(str(path), to_form='molsysmt.MolSys'), -0.1)
+    screen = _screen(model, [_trial('translate', (0, 0.1, 0))])
+    assert screen['dense_pairs'] == 400
+    assert screen['trials'][0]['n_short_atom_pairs'] == 0
+    pose = bmt.replay_rigid_body_trial(model, report=screen, trial_id='translate')
+    np.testing.assert_allclose(
+        _xyz(pose)[40], _xyz(model)[40] + [0, 0.1, 0], atol=1e-12
+    )
     output = _sample(model, max_attempts=5)
     r = output['report']
     mobile = r['occurrences'][1]
@@ -326,3 +333,253 @@ def test_list_only_and_zero_bounds(native):
 def test_requires_explicit_valid_bounds(native, key, value):
     with pytest.raises(bmt.exceptions.ArgumentError):
         _sample(native, **{key: value})
+
+
+def _trial(key, shift=(0, 0, 0), rotation=None):
+    return dict(
+        trial_id=key,
+        rotation=np.eye(3) if rotation is None else rotation,
+        rotation_center='mobile_heavy_centroid',
+        translation=puw.quantity(np.asarray(shift, dtype=float), 'nm'),
+    )
+
+
+def _screen(system, trials, **kwargs):
+    options = dict(
+        source_id='dimer',
+        fixed_chain_index=0,
+        mobile_chain_index=1,
+        trials=trials,
+        cutoff='4 angstrom',
+        short_cutoff='1.8 angstrom',
+        max_trials=len(trials),
+    )
+    return bmt.screen_rigid_body_trials(system, **(options | kwargs))
+
+
+def test_rigid_trials_preserve_each_motion_and_replay_by_id(native):
+    before = _xyz(native)
+    matrix = np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]])
+    combined = _trial('combined', (0.1, -0.25, 0.3), matrix)
+    center = np.array([0.5, 0.1, 0.2])
+    combined['rotation_center'] = puw.quantity(center * 10, 'angstrom')
+    trials = [
+        _trial('original'),
+        _trial('empty', (0, 3, 0)),
+        combined,
+        _trial('collision', (0, -0.5, 0)),
+        _trial('again'),
+    ]
+    result = _screen(native, trials, batch_size=5, max_dense_pairs=1200)
+    report = json.loads(json.dumps(result, sort_keys=True, allow_nan=False))
+    assert report == result and report['status'] == 'evaluated'
+    assert report['effective_batch_size'] == 3 and report['n_evaluated'] == 5
+    assert report['atom_map'] == list(range(40)) and report['group_map'] == list(
+        range(8)
+    )
+    assert [r['trial_id'] for r in report['trials']] == [t['trial_id'] for t in trials]
+    initial, empty, turned, collision, again = report['trials']
+    assert initial['n_group_pairs'] == again['n_group_pairs'] == 4
+    assert initial['geometry_sha256_nm_float64'] == report['geometry_sha256_nm_float64']
+    assert empty['status'] == 'evaluated' and empty['group_pairs'] == []
+    assert empty['n_group_pairs'] == empty['n_short_atom_pairs'] == 0
+    assert collision['n_short_atom_pairs'] > initial['n_short_atom_pairs']
+    assert turned['transform']['length_unit'] == 'nm'
+    assert turned['transform']['rotation_center'] == pytest.approx(center)
+    assert _screen(native, trials)['trials'] == report['trials']
+    for trial, row in zip(trials, report['trials'], strict=True):
+        pose = bmt.replay_rigid_body_trial(
+            native, report=report, trial_id=row['trial_id']
+        )
+        assert pose is not native
+        xyz = _xyz(pose)
+        np.testing.assert_array_equal(xyz[:20], before[:20])
+        expected = before[20:]
+        if trial is combined:
+            expected = (expected - center) @ matrix.T + center
+        np.testing.assert_allclose(
+            xyz[20:],
+            expected + puw.get_value(trial['translation'], to_unit='nm'),
+            atol=1e-12,
+            rtol=0,
+        )
+        np.testing.assert_allclose(
+            _internal(xyz[20:]), _internal(before[20:]), atol=1e-12, rtol=0
+        )
+        for axis, threshold in [('atom', '1.8 angstrom'), ('group', '4 angstrom')]:
+            (pairs,) = msm.structure.get_contacts(
+                pose,
+                selection='chain_index==0',
+                selection_2='chain_index==1',
+                threshold=threshold,
+                pbc=False,
+                cell_list=False,
+                use_gpu=False,
+                output_type='sorted pairs',
+                output_indices=axis,
+                parallel=False,
+                num_threads=1,
+            )
+            if axis == 'atom':
+                assert len(pairs) == row['n_short_atom_pairs']
+            else:
+                assert [list(map(int, p)) for p in pairs] == row['group_pairs']
+                assert len(pairs) == row['n_group_pairs']
+    np.testing.assert_array_equal(_xyz(native), before)
+
+
+def test_trial_declared_roles_and_length_units(native):
+    trial = _trial('reverse')
+    trial['translation'] = puw.quantity(np.array([0, 50, 0]), 'pm')
+    with puw.context(default_form='pint', standard_units=['pm', 'fs']):
+        r = _screen(
+            native,
+            [trial],
+            fixed_chain_index=1,
+            mobile_chain_index=0,
+            short_cutoff='180 pm',
+        )
+        pose = bmt.replay_rigid_body_trial(native, report=r, trial_id='reverse')
+    assert r['short_cutoff_nm'] == pytest.approx(0.18)
+    assert r['trials'][0]['transform']['translation'] == pytest.approx([0, 0.05, 0])
+    assert r['trials'][0]['group_pairs']
+    assert all(i >= 4 and j < 4 for i, j in r['trials'][0]['group_pairs'])
+    np.testing.assert_array_equal(_xyz(pose)[20:], _xyz(native)[20:])
+    np.testing.assert_allclose(
+        _xyz(pose)[:20], _xyz(native)[:20] + [0, 0.05, 0], atol=1e-12
+    )
+
+
+def test_trial_budget_and_invalid_inputs_precede_measurements(native, monkeypatch):
+    def unexpected(*args, **kwargs):
+        pytest.fail('Invalid trial input reached pose evaluation.')
+
+    monkeypatch.setattr(msm.structure, 'get_contacts', unexpected)
+    t = _trial('first')
+    for trials, options in (
+        ([], dict(max_trials=2)),
+        ([t, t], {}),
+        ([t, _trial('last')], dict(max_trials=1)),
+        ([t], dict(batch_size=True)),
+        ([t], dict(max_trials=0)),
+        ([t], dict(max_trials=True)),
+        ([t], dict(short_cutoff=-1)),
+        ([t], dict(short_cutoff='-1 nm')),
+        ([t], dict(mobile_chain_index=0)),
+        ([t], dict(source_id='')),
+        ([t | dict(rotation=np.diag([1, 1, -1]))], {}),
+        ([t | dict(rotation=2 * np.eye(3))], {}),
+        ([t | dict(rotation=np.full((3, 3), np.nan))], {}),
+        ([t | dict(rotation=[[1]])], {}),
+        ([t | dict(translation=[0, 0, 0])], {}),
+        ([t | dict(rotation_center='invalid')], {}),
+        ([t | dict(trial_id='')], {}),
+        ([t | dict(trial_id='two', translation_nm=[0, 0, 0])], {}),
+    ):
+        with pytest.raises(bmt.exceptions.ArgumentError):
+            _screen(native, trials, **options)
+    for system, reason in [
+        (native, 'max_dense_pairs_exceeded'),
+        (msm.extract(native, selection='chain_index==1'), 'requires_two_chains'),
+    ]:
+        result = _screen(system, [t, _trial('last')], max_dense_pairs=399)
+        assert result['reason'] == reason and result['n_evaluated'] == 0
+        assert len(result['trials']) == 2
+        for row in result['trials']:
+            assert row['reason'] == reason
+            assert (
+                row['group_pairs']
+                is row['n_group_pairs']
+                is row['n_short_atom_pairs']
+                is None
+            )
+        with pytest.raises(bmt.exceptions.ArgumentError):
+            bmt.replay_rigid_body_trial(system, report=result, trial_id='first')
+
+
+def test_trial_replay_rejects_different_axes_geometry_or_report(native):
+    report = _screen(native, [_trial('only')])
+    with pytest.raises(bmt.exceptions.ArgumentError):
+        bmt.replay_rigid_body_trial(native, report=report, trial_id='other')
+    changed = msm.copy(native)
+    msm.set(changed, element='atom', selection=[1], atom_name=['CX'])
+    for source in [changed, _shift(native, 0.001)]:
+        with pytest.raises(bmt.exceptions.ArgumentError):
+            bmt.replay_rigid_body_trial(source, report=report, trial_id='only')
+    report['trials'][0]['transform']['translation'][0] = 2.0
+    with pytest.raises(bmt.exceptions.ArgumentError):
+        bmt.replay_rigid_body_trial(native, report=report, trial_id='only')
+
+
+def test_trial_provider_limit_preserves_other_rows(native, monkeypatch):
+    contacts = msm.structure.get_contacts
+    n = 0
+
+    def limited(*args, **kwargs):
+        nonlocal n
+        n += 1
+        if n == 4:
+            raise msm.MemoryBudgetExceededError(reason='bounded test')
+        return contacts(*args, **kwargs)
+
+    monkeypatch.setattr(msm.structure, 'get_contacts', limited)
+    report = _screen(native, [_trial(x) for x in 'abc'])
+    assert report['status'] == 'partial' and report['n_evaluated'] == 2
+    a, b, c = report['trials']
+    assert a['status'] == c['status'] == 'evaluated'
+    assert (
+        b['status'] == 'unevaluated'
+        and b['reason'] == 'provider_memory_budget_exceeded'
+    )
+    assert b['n_group_pairs'] is b['n_short_atom_pairs'] is None
+
+
+def test_trial_includes_pairs_at_the_cutoff_and_can_restore_contact(native):
+    pair = msm.extract(native, selection=[1, 21])
+    coordinates = np.array([[[0.0, 0.0, 0.0], [0.0, 1.0, 0.0]]])
+    msm.set(pair, element='atom', coordinates=puw.quantity(coordinates, 'nm'))
+    report = _screen(
+        pair,
+        [_trial('far'), _trial('edge', (0, -0.5, 0)), _trial('same', (0, -1, 0))],
+        cutoff='0.5 nm',
+        short_cutoff='0.5 nm',
+        batch_size=2,
+    )
+    far, edge, same = report['trials']
+    assert far['group_pairs'] == []
+    assert edge['group_pairs'] == same['group_pairs'] == [[0, 1]]
+    assert edge['n_short_atom_pairs'] == same['n_short_atom_pairs'] == 1
+
+
+def test_trial_rotation_reopens_after_changing_session_units(native):
+    trial = _trial(
+        'turn',
+        (0.02, 0.03, -0.04),
+        msm.structure.get_rotation_matrix_from_axis_angle(
+            np.array([0.0, 1.0, 0.0]), '10 degrees'
+        ),
+    )
+    expected = _screen(native, [trial])
+    with puw.context(default_form='pint', standard_units=['pm', 'fs']):
+        policy = puw.configure.report()['standard_units']
+        saved = _screen(native, [trial])
+        assert policy == puw.configure.report()['standard_units']
+        assert (
+            saved['trials'][0]['geometry_sha256_nm_float64']
+            == expected['trials'][0]['geometry_sha256_nm_float64']
+        )
+    actual = bmt.replay_rigid_body_trial(native, report=saved, trial_id='turn')
+    np.testing.assert_array_equal(
+        _xyz(actual),
+        _xyz(bmt.replay_rigid_body_trial(native, report=expected, trial_id='turn')),
+    )
+
+
+def test_trial_replay_checks_units_even_when_resealed(native):
+    from bindingmt._private.interface_records import _digest
+
+    report = _screen(native, [_trial('move', (0, 0.01, 0))])
+    report['trials'][0]['transform']['length_unit'] = 'pm'
+    report['content_sha256'] = _digest(report)
+    with pytest.raises(bmt.exceptions.ArgumentError):
+        bmt.replay_rigid_body_trial(native, report=report, trial_id='move')

@@ -278,11 +278,15 @@ def _pose(msm, source, report, step):
 
 def _check_motion(msm, source, pose, occurrences, transform):
     """Check the provider's result on original indices before using a score."""
-    fixed, mobile = (row['atom_indices'] for row in occurrences)
     before, after = (
         puw.get_value(msm.get(system, coordinates=True), to_unit='nm')[0]
         for system in (source, pose)
     )
+    _check_coordinates(before, after, occurrences, transform)
+
+
+def _check_coordinates(before, after, occurrences, transform):
+    fixed, mobile = (row['atom_indices'] for row in occurrences)
     center = transform['rotation_center']
     rotation = np.asarray(transform['rotation'])
     expected = (

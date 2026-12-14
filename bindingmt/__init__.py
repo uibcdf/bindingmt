@@ -52,6 +52,7 @@ from .interface_ensemble import InterfaceEnsembleAnalysis, analyze_interface_ens
 from .burial_sampling import compare_burial_sampling
 from .interface_reference import assess_interface_against_reference
 from .rigid_body import sample_rigid_body_poses
+from .rigid_trials import replay_rigid_body_trial, screen_rigid_body_trials
 from .template_complex import model_complex_from_template
 from .burial import calculate_interface_burial
 from .batch import dock_many
@@ -89,6 +90,8 @@ __all__ = [
     'compare_burial_sampling',
     'assess_interface_against_reference',
     'sample_rigid_body_poses',
+    'screen_rigid_body_trials',
+    'replay_rigid_body_trial',
     'model_complex_from_template',
     'calculate_interface_burial',
     'BindingInterface',

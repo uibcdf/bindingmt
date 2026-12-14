@@ -1,5 +1,9 @@
 # New-machine development handoff
 
+For [rigid screening](checkpoints/2026-12-14_rigid_trials.md#offline-replay)
+use the pinned TIMs homodimer archive and read 1MO0 for each accession.
+The example keeps the whole radial sweep and replays three IDs per source.
+
 For [OvTIM](checkpoints/2026-12-14_ovtim_pairs.md#offline-replay),
 use BindingMT `5e6c15da`, MolSysMT `bfa604e1c` and the pinned TIMs
 consensus archive. Compare placements 3 through 7 in that order and

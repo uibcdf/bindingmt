@@ -1,5 +1,9 @@
 # Roadmap
 
+[Explicit rigid trials](checkpoints/2026-12-14_rigid_trials.md) now
+preserve all supplied orientations and offsets. Praxis can review short
+distances alongside contact counts, including complete separation.
+
 [OvTIM pairwise comparisons](checkpoints/2026-12-14_ovtim_pairs.md)
 matched the four individual baseline runs for all ten assigned pairs.
 TIMs [confirmed all three series](checkpoints/2026-12-14_ovtim_pairs.md#tims-receipt).
