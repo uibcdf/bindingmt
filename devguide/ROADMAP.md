@@ -6,7 +6,10 @@ tests a signed distance on 1TCD. On two additional complexes contact count
 ranked the measured affinity changes better than the mechanical score.
 The [S100A6 control](checkpoints/2026-12-14_s100a6_motion.md) shows
 consistent opening in two observations. A single outward load poorly
-reproduced either displacement. Keep the response score experimental.
+reproduced either displacement. The [MalK contraction](checkpoints/2026-12-14_malk_motion.md)
+exposes opposite changes in the domain separation and the distances of
+the original contacts. Identify the coordinate in any motion claim and
+keep the response score experimental.
 
 The [same-axis comparison](pending_proposals/mapped_interface_models.md#supplied-copies-with-unchanged-axes)
 measures contact retention and orientation for supplied coordinate-only

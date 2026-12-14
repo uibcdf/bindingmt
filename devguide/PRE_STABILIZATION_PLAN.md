@@ -4,9 +4,10 @@ Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
 The [first mechanical control](checkpoints/2026-12-12_interface_mechanics.md)
 passed reciprocity and finite spring checks. The [S100A6 observations](checkpoints/2026-12-14_s100a6_motion.md)
 agree on the opening sign but the tangent underestimates its magnitude.
-Keep the current control and test an independently documented contraction
-before revisiting generalization. No public prediction route is planned
-from these results.
+The [MalK contraction control](checkpoints/2026-12-14_malk_motion.md)
+gave higher directional agreement for the predeclared domain load in all
+48 settings. Retain the disagreement with the original contact distances
+in the Praxis review. No public prediction route follows from this case.
 
 TIMs received the [same-axis profile](checkpoints/2026-12-11_same_axis.md#praxis-receipt)
 for rotamers, rigid motion and dry minimization. The separate

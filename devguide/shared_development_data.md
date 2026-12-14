@@ -28,6 +28,7 @@ Paths below start at `local_data/`.
 | 181L paired H5BDM | `validation-data-2026-12-04/saved-results/181l-paired.h5bdm` |
 | Original HADDOCK3 protein–peptide tutorial ZIP | `validation-data-2026-12-04/haddock3/protein-peptide-tutorial.zip` |
 | TIMs monomers and prepared dimers for the invariant-anchor replay | `tims-invariant-anchors-2026-12-11/SHA256SUMS` |
+| [MalK contraction control](checkpoints/2026-12-14_malk_motion.md#evidence-and-offline-replay) with open, semi-open and closed assemblies, two loads and both copy assignments | `malk-interface-motion-2026-12-14/SHA256SUMS` |
 | [S100A6 experimental motion](checkpoints/2026-12-14_s100a6_motion.md#offline-replay) with three original assemblies, maps, modes and signed measurements | `s100a6-interface-motion-2026-12-14/SHA256SUMS` |
 | [1TCD mechanical response, 1A4Y and 1A22](checkpoints/2026-12-12_interface_mechanics.md#offline-replay) with original PDB files, ranked observations, exclusions and producer versions | `1tcd-mechanical-response-2026-12-12/SHA256SUMS` |
 | [1YCR and 1TCD paired shape controls](checkpoints/2026-12-12_shape_controls.md#retained-evidence-and-offline-checks) with offline comparison and source identities | `shape-controls-2026-12-12/SHA256SUMS` |

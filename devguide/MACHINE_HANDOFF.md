@@ -9,6 +9,9 @@ For the [second dimer](checkpoints/2026-12-14_s100a6_motion.md#offline-replay),
 start with the NumPy reader and shared S100A6 data. The full replay uses
 four pinned libraries. Compare both chain orders and preserve the 99
 original pair identities.
+The [MalK replay](checkpoints/2026-12-14_malk_motion.md#evidence-and-offline-replay)
+prints both domain and contact changes from the archived data. Use the
+open state as the reference and preserve both chain assignments.
 
 For supplied dimers use the [coordinate-only replay](checkpoints/2026-12-11_same_axis.md)
 with MolSysMT `db49e9a3e`. Check both backbone fits and the lost and

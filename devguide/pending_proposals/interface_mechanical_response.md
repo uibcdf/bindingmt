@@ -1,5 +1,5 @@
 ---
-summary: Test signed mechanical response of the mapped 1TCD interface under local network perturbations.
+summary: Test interface motion and mechanical response on 1TCD, S100A6 and MalK with explicit signed coordinates.
 issue: https://git.uibcdf.org/MolI/bindingmt/issues/102
 status: partial
 opened: 2026-12-12
@@ -150,3 +150,54 @@ The largest cosine for the single outward network response was 0.359.
 Retain the coordinate, contact identities and sensitivity controls.
 A contracting experimental example is the next challenge. BindingMT
 keeps this profile experimental and Praxis retains interpretation.
+
+## MalK contraction control, design fixed on December 14
+
+Use the isolated MalK dimers of [Chen et al.](https://doi.org/10.1016/j.molcel.2003.08.004).
+Freeze [1Q1E](https://www.rcsb.org/structure/1Q1E) assembly 1 as open input,
+[1Q12](https://www.rcsb.org/structure/1Q12) assembly 1 as the primary closed
+comparison and [1Q1B](https://www.rcsb.org/structure/1Q1B) assembly 1 as
+the semi-open comparison. Include assembly 2 for each comparison as a
+within-entry control. The structures establish state labels independently
+of our measurements. They do not form a measured time series.
+
+- Source availability and identities were checked before measuring.
+  Require identical author positions 4–370 and heavy atom names per
+  copy. Use protein only, preserving both chain assignments. Fit all
+  734 Cα atoms jointly to the open input and keep the two partner fits.
+- Keep the S100A6 definition of Q over the original heavy-atom contacts
+  within 5 Å. Include 4.5 and 5.5 Å sensitivity sets. Decrease means
+  contraction. Record the exact change, its tangent along the fitted
+  displacement, retained, lost and new contacts, and how many reference
+  pairs connect the nucleotide-binding domains.
+- A contact already present in an open dimer need not span the closing
+  region. Independently measure D between the two unweighted Cα centroids
+  of the nucleotide-binding domains. Use the observed portion of
+  [positions 1–235](https://pmc.ncbi.nlm.nih.gov/articles/PMC1312379/).
+  Expect D to decrease from open to semi-open to closed. Test whether Q
+  has that same order. Preserve a disagreement even if D contracts.
+- Solve the open dimer alone with 12 and 15 Å unit-spring networks and
+  the first 20, first 50 and all positive modes. Retain the outward
+  contact response as in S100A6. For the known closure direction compare
+  two **inward** loads, the negative gradients of Q and D. Compare each
+  normalized direction to the observed displacement by signed cosine,
+  including each raw load as a baseline and the full subspace projection
+  as an upper bound. The gradients use only the open input. Test whether
+  the domain load improves on the contact load in every matched cell.
+  No choice by observed score, fitted forces, mutation or energy claim.
+  Treat 10⁻¹² as numerical zero.
+
+## MalK outcome and scope
+
+The [complete paired test](../checkpoints/2026-12-14_malk_motion.md) found
+the predeclared contraction of the domains. In every comparison the mean
+distance over the original contacts increased. The domain load had higher
+directional agreement in all 48 matched settings, including both copy
+assignments. The score relies on prior knowledge of the moving domains.
+
+Keep Q as a measurement of the pairs it actually covers. An opening or
+closing claim must identify the coordinate and its reference population.
+BindingMT leaves the mechanical score experimental. Before any public
+extension, the next consumer task is to review the MalK result alongside
+the S100A6 and 1TCD records in Praxis and decide which measured fields are
+needed. No transition or affinity predictor is qualified.
