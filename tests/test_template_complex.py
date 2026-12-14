@@ -466,10 +466,10 @@ def comparison_inputs(tmp_path, owners):
     monomer = _pdb(tmp_path, 'query', [('X', peptide)])
     template = _pdb(tmp_path, 'dimer', [('A', peptide), ('B', second)])
 
-    def make(order='AB', motion=None, restrict=False):
+    def make(order='AB', motion=None, restrict=False, target=template):
         model, r = bmt.model_complex_from_template(
             [monomer, monomer],
-            template,
+            target,
             list(order),
             hypothesis_id='test-' + order,
             anchor_selections=[('group_name=="ALA"', 'group_name=="ALA"')] * 2
@@ -649,3 +649,163 @@ def test_nonfinite_placement_coordinates(tmp_path, owners, policy, side, atom):
     with pytest.raises(bmt.exceptions.TemplatePlacementError) as error:
         bmt.model_complex_from_template(*args, anchor_policy=policy)
     assert error.value.report['reason'] == report['reason']
+
+
+def test_interface_model_pairs_reuse_and_match_each_baseline(
+    comparison_inputs, monkeypatch
+):
+    from itertools import combinations
+
+    from bindingmt import interface_models
+
+    base, make = comparison_inputs
+    alternate = msm.copy(base.pop('template'))
+    msm.set(alternate, element='chain', chain_id=['C', 'D'])
+    models = dict(
+        reverse=make('BA'), base=base, far=make('CD', motion='apart', target=alternate)
+    )
+    options = dict(
+        swap_ids=['reverse'], cutoff='4 angstrom', subset_ids=['base', 'reverse']
+    )
+    sources = dict(base='entry1', reverse='entry1', far='entry2')
+    calls = []
+    calculate = interface_models.calculate_interface_contacts
+
+    @wraps(calculate)
+    def count(*args, **kwargs):
+        calls.append(kwargs['source_id'])
+        return calculate(*args, **kwargs)
+
+    monkeypatch.setattr(interface_models, 'calculate_interface_contacts', count)
+    report = bmt.compare_interface_model_pairs(
+        models, reference_id='base', max_comparisons=3, source_ids=sources, **options
+    )
+    assert calls == list(models)
+    assert json.loads(json.dumps(report, allow_nan=False)) == report
+    assert report['schema_version'] == '0.1'
+    assert report['method']['distance_unit'] == 'nm'
+    assert report['method']['comparison_mode'] == 'all'
+    assert report['source_ids'] == sources
+    assert report['models']['reverse']['roles']['A']['copy_id'] == 'copy-1'
+    assert report['models']['base']['roles']['A']['copy_id'] == 'copy-0'
+    assert report['models']['far']['roles']['A']['output_chain_id'] == 'C'
+    assert report['all_models']['intersection'] == []
+    assert report['subset']['intersection'] == report['all_models']['union']
+    assert report['all_models']['support']
+    for pair in report['all_models']['support']:
+        assert pair['present_ids'] == ['reverse', 'base']
+        assert pair['present_source_ids'] == ['entry1']
+        assert pair['assessable_source_ids'] == ['entry1', 'entry2']
+        assert pair['n_assessable'] == 3
+    assert all(
+        pair['assessable_source_ids'] == ['entry1']
+        for pair in report['subset']['support']
+    )
+    assert [(r['base_id'], r['candidate_id']) for r in report['comparisons']] == list(
+        combinations(models, 2)
+    )
+    for key in ('reverse', 'base'):
+        old = bmt.compare_interface_models(models, reference_id=key, **options)
+        assert 'comparisons' not in old
+        assert 'present_source_ids' not in old['all_models']['support'][0]
+        for row in report['comparisons']:
+            if row['base_id'] != key:
+                continue
+            original = old['models'][row['candidate_id']]
+            assert row['status'] == 'evaluated' and row['reason'] is None
+            assert row['contacts'] == original['vs_reference']
+            assert row['orientation'] == original['orientation']
+            for coverage in row['coverage'].values():
+                assert coverage == dict(
+                    base_groups=3,
+                    candidate_groups=3,
+                    paired_groups=3,
+                    base_backbone_atoms=12,
+                    candidate_backbone_atoms=12,
+                    paired_backbone_atoms=12,
+                )
+
+
+def test_interface_model_pairs_partial_and_unavailable(comparison_inputs):
+    base, make = comparison_inputs
+    partial = make()
+    partial['placement']['placements'][0]['maps']['group'] = []
+    models = dict(base=base, partial=partial, missing=dict(placement=base['placement']))
+    result = bmt.compare_interface_model_pairs(
+        models,
+        reference_id='base',
+        cutoff='0.4 nm',
+        max_comparisons=3,
+        source_ids=dict(base='one', partial='two', missing='three'),
+    )
+    row, missing, both = result['comparisons']
+    assert row['status'] == 'partial'
+    assert 'incomplete_groups_A' in row['reason']['causes']
+    assert row['coverage']['A']['paired_groups'] == 0
+    assert row['coverage']['A']['candidate_backbone_atoms'] == 12
+    assert row['coverage']['A']['paired_backbone_atoms'] == 0
+    assert row['contacts']['lost'] == []
+    assert (
+        row['contacts']['unassessable'] == result['models']['base']['contacts']['pairs']
+    )
+    assert row['orientation']['B_after_fit_A']['rmsd_nm'] is None
+    for item in result['all_models']['support']:
+        assert item['assessable_source_ids'] == ['one']
+        assert item['unassessable_ids'] == ['partial']
+    for current in (missing, both):
+        assert current['status'] == 'unavailable'
+        assert (
+            current['reason']['models']['missing']['reason']['code']
+            == 'missing_geometry'
+        )
+        assert (
+            current['contacts'] is current['orientation'] is current['coverage'] is None
+        )
+
+
+def test_interface_model_pairs_validate_before_measuring(monkeypatch):
+    from bindingmt import interface_models
+
+    def unexpected(*args, **kwargs):
+        pytest.fail('Invalid plan reached series preparation.')
+
+    monkeypatch.setattr(interface_models, '_placed_records', unexpected)
+    models = dict(a={}, b={}, c={})
+    for options in (
+        dict(max_comparisons=2),
+        dict(max_comparisons=True),
+        dict(max_comparisons=0),
+        dict(comparisons=[('a', 'b'), ('b', 'a')], max_comparisons=1),
+        dict(comparisons=[]),
+        dict(comparisons='ab'),
+        dict(comparisons=['ab']),
+        dict(comparisons=[('a', 'a')]),
+        dict(comparisons=[('a', 'z')]),
+        dict(comparisons=[('a', 'b'), ('a', 'b')]),
+        dict(source_ids={'a': 'only'}),
+        dict(source_ids=dict(a='x', b=' ', c='y')),
+    ):
+        with pytest.raises(bmt.exceptions.ArgumentError):
+            bmt.compare_interface_model_pairs(
+                models,
+                reference_id='a',
+                cutoff='4 angstrom',
+                **(dict(max_comparisons=3) | options),
+            )
+
+
+def test_explicit_pairs_validate_unrequested_models_on_sparse_axes(comparison_inputs):
+    base, make = comparison_inputs
+    sparse, other = make(), make()
+    sparse['placement']['placements'][0]['maps']['group'] = []
+    # A conflict beyond the chosen reference and pair would corrupt all_models.
+    groups = other['placement']['placements'][0]['maps']['group']
+    groups[0][0], groups[1][0] = groups[1][0], groups[0][0]
+    with pytest.raises(bmt.exceptions.ArgumentError):
+        bmt.compare_interface_model_pairs(
+            dict(sparse=sparse, base=base, other=other),
+            reference_id='sparse',
+            cutoff='4 angstrom',
+            max_comparisons=1,
+            comparisons=[('sparse', 'base')],
+        )

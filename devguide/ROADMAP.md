@@ -1,5 +1,9 @@
 # Roadmap
 
+[OvTIM pairwise comparisons](checkpoints/2026-12-14_ovtim_pairs.md)
+now cover all ten assigned pairs from five original placements.
+Preserve both assemblies of 5ZFX when reviewing deposit support with Praxis.
+
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
 The [mechanical response pilot](checkpoints/2026-12-12_interface_mechanics.md)
 tests a signed distance on 1TCD. On two additional complexes contact count

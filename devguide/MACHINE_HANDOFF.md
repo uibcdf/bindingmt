@@ -1,5 +1,9 @@
 # New-machine development handoff
 
+For [OvTIM](checkpoints/2026-12-14_ovtim_pairs.md#offline-replay),
+use the pinned TIMs consensus archive. Compare placements 3 through 7
+in that order and keep the first three as a separate subset.
+
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
 For [mechanical response](checkpoints/2026-12-12_interface_mechanics.md#offline-replay),
 start with the archived JSON and the shared SKEMPI snapshot. Replay the

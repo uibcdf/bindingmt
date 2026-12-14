@@ -119,6 +119,7 @@ def _axes(msm, system, row, template):
 
 def _indexed_axis(data, heavy, groups, atoms):
     backbone = {}
+    backbone_count = 0
     labels = {}
     heavy_set = set(heavy)
     for atom, g, name, res in zip(
@@ -128,6 +129,8 @@ def _indexed_axis(data, heavy, groups, atoms):
         data['group_name'],
         strict=True,
     ):
+        if atom in heavy_set and name in _BACKBONE_NAMES:
+            backbone_count += 1
         if atom not in heavy_set or g not in groups:
             continue
         group = groups[g]
@@ -143,7 +146,12 @@ def _indexed_axis(data, heavy, groups, atoms):
         }
     )
     return dict(
-        heavy=heavy, groups=groups, labels=labels, backbone=backbone, unmapped=unmapped
+        heavy=heavy,
+        groups=groups,
+        labels=labels,
+        backbone=backbone,
+        backbone_count=backbone_count,
+        unmapped=unmapped,
     )
 
 
@@ -336,7 +344,7 @@ def _difference(base, other):
     )
 
 
-def _summary(records, ids):
+def _summary(records, ids, source_ids=None):
     evaluated = [k for k in ids if records[k]['status'] == 'evaluated']
     skipped = [k for k in ids if k not in evaluated]
     templates = {
@@ -364,6 +372,13 @@ def _summary(records, ids):
                 n_assessable=len(evaluated) - len(unknown),
             )
         )
+        if source_ids is not None:
+            support[-1].update(
+                present_source_ids=list(dict.fromkeys(source_ids[k] for k in observed)),
+                assessable_source_ids=list(
+                    dict.fromkeys(source_ids[k] for k in evaluated if k not in unknown)
+                ),
+            )
     return dict(
         model_ids=list(ids),
         evaluated_ids=evaluated,
@@ -378,8 +393,7 @@ def _summary(records, ids):
     )
 
 
-def _paired_axes(axes, reference_axes):
-    paired = []
+def _validate_axes(axes, reference_axes):
     for side, ref in zip(axes, reference_axes):
         labels = side['labels']
         _check(
@@ -390,12 +404,18 @@ def _paired_axes(axes, reference_axes):
             'Mapped query residues must retain their identity.',
         )
         a, b = side['backbone'], ref['backbone']
-        keys = sorted(a.keys() & b.keys())
         _check(
-            all(a[k][1:] == b[k][1:] for k in keys),
+            all(a[k][1:] == b[k][1:] for k in a.keys() & b.keys()),
             'Mapped backbone atoms must retain group and name.',
         )
-        paired.append([[a[k][0], b[k][0]] for k in keys])
+
+
+def _paired_axes(axes, reference_axes):
+    """Join already checked backbone identities in original query order."""
+    paired = []
+    for side, ref in zip(axes, reference_axes, strict=True):
+        a, b = side['backbone'], ref['backbone']
+        paired.append([[a[k][0], b[k][0]] for k in sorted(a.keys() & b.keys())])
     return paired
 
 
@@ -569,7 +589,7 @@ def _placed_records(msm, models, swaps, cutoff, max_dense_pairs):
                 max_dense_pairs,
                 template=True,
             )
-            _paired_axes(template_axes, axes[key])
+            _validate_axes(template_axes, axes[key])
             projected['atom_maps'] = [row['fit']['atom_correspondence'] for row in rows]
             projected['group_maps'] = [
                 row['fit']['group_correspondence'] for row in rows
@@ -577,6 +597,93 @@ def _placed_records(msm, models, swaps, cutoff, max_dense_pairs):
             projected['model_vs_template'] = _difference(projected, contacts)
             record['template'] = projected
     return records, axes
+
+
+def _series(
+    msm,
+    models,
+    reference_id,
+    cutoff,
+    subset_ids,
+    swap_ids,
+    max_dense_pairs,
+    same_axis_chain_ids,
+    source_ids=None,
+):
+    """Prepare each model and optional template once for either comparison layout."""
+    from bindingmt import __version__
+
+    _check(
+        all(isinstance(k, str) and k.strip() for k in models),
+        'Use nonempty string model IDs.',
+    )
+    _require(reference_id in models, 'reference_id', 'Name a model in this series.')
+    swaps = _models(swap_ids, models, 'swap_ids')
+    subset = None if subset_ids is None else _models(subset_ids, models, 'subset_ids')
+    same_axis = same_axis_chain_ids is not None
+    if same_axis:
+        _require(not swaps, 'swap_ids', 'Same-axis copies cannot exchange partners.')
+        records, axes = _same_axis_records(
+            msm, models, reference_id, same_axis_chain_ids, cutoff, max_dense_pairs
+        )
+    else:
+        records, axes = _placed_records(msm, models, swaps, cutoff, max_dense_pairs)
+    _require(
+        reference_id in axes, 'reference_id', 'A comparison needs a placed baseline.'
+    )
+    base = records[reference_id]['contacts']
+    report = dict(
+        schema_version='0.2' if same_axis else '0.1',
+        method=dict(
+            name='mapped_interface_concordance',
+            bindingmt_version=__version__,
+            molsysmt_version=msm.__version__,
+            distance_unit='nm',
+            cutoff_nm=float(length_values(base['cutoff'], CUTOFF_FIELD)),
+            hydrogens='excluded',
+            orientation_atom_names=list(_BACKBONE_NAMES),
+            pbc=False,
+            fit='molsysmt.structure.least_rmsd_fit',
+            rmsd='molsysmt.structure.get_rmsd',
+            contacts='bindingmt.calculate_interface_contacts',
+            max_dense_pairs=max_dense_pairs,
+        ),
+        reference_id=reference_id,
+        models=records,
+        all_models=_summary(records, list(models), source_ids),
+        subset=None if subset is None else _summary(records, subset, source_ids),
+    )
+    if same_axis:
+        report['method'].update(
+            mapping_basis='same_axis',
+            same_axis_chain_ids=list(same_axis_chain_ids),
+            identity_fields=list(_IDENTITY_FIELDS),
+            bond_fields=list(_BOND_FIELDS),
+        )
+    return report, axes
+
+
+def _compare_pair(msm, models, records, axes, base_id, candidate_id, same_axis):
+    base = records[base_id]['contacts']
+    difference = _difference(base, records[candidate_id]['contacts'])
+    if same_axis:
+        n = len(difference['shared'])
+        total = len(base['pairs'])
+        difference['retention'] = dict(
+            numerator=n, denominator=total, value=n / total if total else None
+        )
+    pairs = _paired_axes(axes[candidate_id], axes[base_id])
+    orientation = {
+        f'{role}_after_fit_{_ROLES[1 - i]}': _orientation(
+            msm,
+            models[candidate_id]['molecular_system'],
+            models[base_id]['molecular_system'],
+            pairs,
+            1 - i,
+        )
+        for i, role in enumerate(_ROLES)
+    }
+    return difference, orientation
 
 
 @signal(tags=['api', 'interface', 'comparison'])
@@ -614,73 +721,27 @@ def compare_interface_models(
     """
     import molsysmt as msm
 
-    from bindingmt import __version__
-
-    _check(
-        all(isinstance(k, str) and k.strip() for k in models),
-        'Use nonempty string model IDs.',
+    report, axes = _series(
+        msm,
+        models,
+        reference_id,
+        cutoff,
+        subset_ids,
+        swap_ids,
+        max_dense_pairs,
+        same_axis_chain_ids,
     )
-    _require(reference_id in models, 'reference_id', 'Name a model in this series.')
-    swaps = _models(swap_ids, models, 'swap_ids')
-    subset = None if subset_ids is None else _models(subset_ids, models, 'subset_ids')
-    same_axis = same_axis_chain_ids is not None
-    if same_axis:
-        _require(not swaps, 'swap_ids', 'Same-axis copies cannot exchange partners.')
-        records, axes = _same_axis_records(
-            msm, models, reference_id, same_axis_chain_ids, cutoff, max_dense_pairs
-        )
-    else:
-        records, axes = _placed_records(msm, models, swaps, cutoff, max_dense_pairs)
-    _require(
-        reference_id in axes, 'reference_id', 'A comparison needs a placed baseline.'
-    )
-    base = records[reference_id]['contacts']
-    for key, current in axes.items():
+    records = report['models']
+    for key in axes:
+        _validate_axes(axes[key], axes[reference_id])
         record = records[key]
-        record['vs_reference'] = _difference(base, record['contacts'])
-        if same_axis:
-            n = len(record['vs_reference']['shared'])
-            total = len(base['pairs'])
-            record['vs_reference']['retention'] = dict(
-                numerator=n, denominator=total, value=n / total if total else None
-            )
-        pairs = _paired_axes(current, axes[reference_id])
-        record['orientation'] = {
-            f'{role}_after_fit_{_ROLES[1 - i]}': _orientation(
-                msm,
-                models[key]['molecular_system'],
-                models[reference_id]['molecular_system'],
-                pairs,
-                1 - i,
-            )
-            for i, role in enumerate(_ROLES)
-        }
-    report = dict(
-        schema_version='0.2' if same_axis else '0.1',
-        method=dict(
-            name='mapped_interface_concordance',
-            bindingmt_version=__version__,
-            molsysmt_version=msm.__version__,
-            distance_unit='nm',
-            cutoff_nm=float(length_values(base['cutoff'], CUTOFF_FIELD)),
-            hydrogens='excluded',
-            orientation_atom_names=list(_BACKBONE_NAMES),
-            pbc=False,
-            fit='molsysmt.structure.least_rmsd_fit',
-            rmsd='molsysmt.structure.get_rmsd',
-            contacts='bindingmt.calculate_interface_contacts',
-            max_dense_pairs=max_dense_pairs,
-        ),
-        reference_id=reference_id,
-        models=records,
-        all_models=_summary(records, list(models)),
-        subset=None if subset is None else _summary(records, subset),
-    )
-    if same_axis:
-        report['method'].update(
-            mapping_basis='same_axis',
-            same_axis_chain_ids=list(same_axis_chain_ids),
-            identity_fields=list(_IDENTITY_FIELDS),
-            bond_fields=list(_BOND_FIELDS),
+        record['vs_reference'], record['orientation'] = _compare_pair(
+            msm,
+            models,
+            records,
+            axes,
+            reference_id,
+            key,
+            same_axis_chain_ids is not None,
         )
     return json_copy(report, 'report')

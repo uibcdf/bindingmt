@@ -35,6 +35,7 @@ required_paths = [
   "site-packages/bindingmt/binding_request.py",
   "site-packages/bindingmt/template_complex.py",
   "site-packages/bindingmt/interface_models.py",
+  "site-packages/bindingmt/interface_model_pairs.py",
   "site-packages/bindingmt/interface_changes.py",
   "site-packages/bindingmt/interface_ensemble.py",
   "site-packages/bindingmt/burial_sampling.py",

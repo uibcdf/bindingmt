@@ -1,5 +1,10 @@
 # Core and Extended delivery before stabilization
 
+The [bounded pairwise API](pending_proposals/pairwise_interface_models.md)
+covers placed models and same-axis copies. Check the ten OvTIM rows with
+TIMs before closing [#114](https://git.uibcdf.org/MolI/bindingmt/issues/114).
+Praxis retains admission and the review of relaxed preparations.
+
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
 The [first mechanical control](checkpoints/2026-12-12_interface_mechanics.md)
 passed reciprocity and finite spring checks. The [S100A6 observations](checkpoints/2026-12-14_s100a6_motion.md)

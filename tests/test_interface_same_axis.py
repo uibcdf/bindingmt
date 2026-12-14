@@ -188,3 +188,43 @@ def test_direct_contract_excludes_templates_swaps_and_implicit_mapping(source):
         )
     with pytest.raises(bmt.exceptions.ArgumentError):
         _compare(dict(base=source), max_dense_pairs=399)
+
+
+def test_ordered_model_pairs_on_supplied_axes(source):
+    far = msm.structure.translate(
+        source,
+        selection='chain_index==1',
+        translation=bmt.pyunitwizard.quantity(np.array([[[0.0, 2.0, 0.0]]]), 'nm'),
+    )
+    systems = dict(
+        base=source, turn=_turn(source, 'chain_index == 1'), far=far, missing=None
+    )
+    order = [('far', 'turn'), ('turn', 'far'), ('missing', 'turn')]
+    report = bmt.compare_interface_model_pairs(
+        {key: dict(molecular_system=system) for key, system in systems.items()},
+        reference_id='base',
+        cutoff='4 angstrom',
+        same_axis_chain_ids=['A', 'B'],
+        max_comparisons=3,
+        comparisons=order,
+    )
+    assert report['method']['comparison_mode'] == 'explicit'
+    assert report['method']['mapping_basis'] == 'same_axis'
+    assert report['all_models']['model_ids'] == list(systems)
+    assert [(r['base_id'], r['candidate_id']) for r in report['comparisons']] == order
+    forward, reverse, unavailable = report['comparisons']
+    assert forward['status'] == reverse['status'] == 'evaluated'
+    assert forward['contacts']['retention'] == dict(
+        numerator=0, denominator=0, value=None
+    )
+    assert reverse['contacts']['retention'] == dict(
+        numerator=0, denominator=4, value=0.0
+    )
+    assert forward['contacts']['gained'] == reverse['contacts']['lost']
+    assert unavailable['status'] == 'unavailable'
+    for row in (forward, reverse):
+        expected = _compare(
+            dict(base=systems[row['base_id']], other=systems[row['candidate_id']])
+        )['models']['other']
+        assert row['contacts'] == expected['vs_reference']
+        assert row['orientation'] == expected['orientation']
