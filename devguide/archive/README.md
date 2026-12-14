@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (102)
+### Resolved (103)
 
 - [`add_displaced_search_domain_control_to_1iep_validation.md`](add_displaced_search_domain_control_to_1iep_validation.md) — [#15](https://github.com/uibcdf/bindingmt/issues/15) — Add displaced-search-domain control to 1IEP validation *(resolved, measured)*
 - [`amber_evidence_integrity.md`](amber_evidence_integrity.md) — [#112](https://git.uibcdf.org/MolI/bindingmt/issues/112) — Verify evaluated AMBER result maps offline and reimport original models on explicit input verification. *(resolved, measured)*
@@ -44,6 +44,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`installed_pdbqt_fixture_imports.md`](installed_pdbqt_fixture_imports.md) — [#101](https://github.com/uibcdf/bindingmt/issues/101) — Isolated installed tests import shared PDBQT fixtures from a sibling test module. *(resolved, reproduced)*
 - [`interaction_binding_partial_carrier_diagnostic.md`](interaction_binding_partial_carrier_diagnostic.md) — [#89](https://github.com/uibcdf/bindingmt/issues/89) — Interaction binding leaks scalar/form errors for absent carrier domains. *(resolved, reproduced)*
 - [`interaction_module_missing_from_resource_inventory.md`](interaction_module_missing_from_resource_inventory.md) — [#93](https://github.com/uibcdf/bindingmt/issues/93) — The installed resource inventory omits the already-shipped interaction module. *(resolved, measured)*
+- [`interface_energies.md`](interface_energies.md) — [#116](https://git.uibcdf.org/MolI/bindingmt/issues/116) — Measure fixed-coordinate nonbonded interaction contributions and compare mapped residue pairs across runs. *(resolved, measured)*
 - [`interface_json_object_order.md`](interface_json_object_order.md) — [#114](https://github.com/uibcdf/bindingmt/issues/114) — Native contact records can fail reading after JSON object-key sorting without any content-digest change. *(resolved, reproduced)*
 - [`interface_participant_selection_scope.md`](interface_participant_selection_scope.md) — [#117](https://github.com/uibcdf/bindingmt/issues/117) — Resolve native interface participants on the chosen structure and its associated chemical state. *(resolved, reproduced)*
 - [`invalid_scores_can_corrupt_pose_ranking.md`](invalid_scores_can_corrupt_pose_ranking.md) — [#24](https://github.com/uibcdf/bindingmt/issues/24) — Reject invalid named scores before ranking docking poses *(resolved, measured)*

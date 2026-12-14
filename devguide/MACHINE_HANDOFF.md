@@ -1,10 +1,12 @@
 # New-machine development handoff
 
 For [P52270 energy attribution](checkpoints/2026-12-14_interface_energies.md#offline-replay)
-use the TIMs alternatives archive and rebuild the models with a MolSysMT
-revision providing both partition energies and construction verification.
+use BindingMT `88f0e090`, MolSysMT `2611a71c6` and the TIMs alternatives
+archive. Rebuild each model to obtain its construction identity.
 Each run needs all prepared atoms, including hydrogens. Use the original
-heavy contacts only to select the reported pairs.
+heavy contacts only to select the reported pairs. The
+[TIMs receipt](checkpoints/2026-12-14_interface_energies.md#tims-reception)
+links the wider panel to those revisions.
 
 For [rigid screening](checkpoints/2026-12-14_rigid_trials.md#offline-replay)
 use BindingMT `833d7e80`, MolSysMT `c4c0c08b9` and the pinned TIMs

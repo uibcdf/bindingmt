@@ -9,14 +9,13 @@ Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 - [`binding_interface_public_contract.md`](binding_interface_public_contract.md) — [#112](https://github.com/uibcdf/bindingmt/issues/112) — Local footprint-to-Site 0.5 qualification complete in the Forgejo workspace; independent owner and consumer receiving pending. *(active, reproduced)*
 - [`binding_site_public_contract.md`](binding_site_public_contract.md) — [#111](https://github.com/uibcdf/bindingmt/issues/111) — Local footprint-to-Site 0.5 qualification complete in the Forgejo workspace; independent owner and consumer receiving pending. *(active, reproduced)*
 
-### Partial (21)
+### Partial (20)
 
 - [`adopt_python_distribution_controls.md`](adopt_python_distribution_controls.md) — [#47](https://github.com/uibcdf/bindingmt/issues/47) — Adopt distribution controls and the agreed first noarch Conda route. *(partial, measured)*
 - [`adopt_required_python_314.md`](adopt_required_python_314.md) — [#30](https://github.com/uibcdf/bindingmt/issues/30) — Adopt the mandatory four-minor contract and qualify normal installed delivery *(partial, inspected)*
 - [`consolidate_versioned_milestones.md`](consolidate_versioned_milestones.md) — [#73](https://github.com/uibcdf/bindingmt/issues/73) — Consolidate meaningful intermediate source and package releases toward 1.0.0. *(partial, inspected)*
 - [`define_ligand_torsion_policy_across_rdkit_and_vina_references.md`](define_ligand_torsion_policy_across_rdkit_and_vina_references.md) — [#17](https://github.com/uibcdf/bindingmt/issues/17) — Define ligand torsion policy across RDKit and Vina reference differences *(partial, measured)*
 - [`export_binding_site_ensembles.md`](export_binding_site_ensembles.md) — [#103](https://git.uibcdf.org/MolI/bindingmt/issues/103) — Export prepared and mapped occurrences of one binding site for receptor pharmacophore screening. *(partial, measured)*
-- [`interface_energies.md`](interface_energies.md) — [#116](https://git.uibcdf.org/MolI/bindingmt/issues/116) — Measure fixed-coordinate nonbonded interaction contributions and compare mapped residue pairs across runs. *(partial, measured)*
 - [`interface_mechanical_response.md`](interface_mechanical_response.md) — [#102](https://git.uibcdf.org/MolI/bindingmt/issues/102) — Test interface motion and mechanical response on 1TCD, S100A6 and MalK with explicit signed coordinates. *(partial, measured)*
 - [`interface_shape.md`](interface_shape.md) — [#110](https://git.uibcdf.org/MolI/bindingmt/issues/110) — Scope a traceable shape complementarity measurement and test rigid-motion sensitivity. *(partial, measured)*
 - [`mapped_interface_models.md`](mapped_interface_models.md) — [#101](https://git.uibcdf.org/MolI/bindingmt/issues/101) — Compare mapped contacts and orientation, then follow reference distances, burial and exposure on coordinate-only copies. *(partial, measured)*

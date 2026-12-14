@@ -1,7 +1,7 @@
 # P52270 interaction energy evidence
 
 [BindingMT #116](https://git.uibcdf.org/MolI/bindingmt/issues/116)
-uses [two public operations](../pending_proposals/interface_energies.md)
+uses [two public operations](../archive/interface_energies.md)
 to assign signed contributions and compare corresponding groups.
 [Praxis #20](https://git.uibcdf.org/MolI/praxis/issues/20) retains interpretation.
 
@@ -82,11 +82,82 @@ new reports matched the preliminary values of `sides`, `group_pairs`,
 `particle_to_atom_indices`, `coverage` and `provider` exactly. The old
 reports lack identity evidence and cannot be used for new comparisons.
 
-Repeat on the committed provider and consumer before TIMs regenerates
-the 50 measurements. The source selection is
+The focused source selection can be repeated with the following command.
 
 ```bash
 python -m pytest --receptor=llm -p no:cacheprovider tests/test_rigid_body.py tests/test_template_complex.py tests/test_interface_same_axis.py tests/test_interface_reference.py tests/test_argument_contracts.py tests/test_public_exceptions.py tests/test_reporting_protocol.py tests/test_interface_json_object_order.py tests/test_interface_energies.py
 ```
 
 No complete suite, remote CI or release gate ran for this increment.
+
+## Committed source verification
+
+The four geometries and all 197 selected tests passed without skips with
+[BindingMT 88f0e090](https://git.uibcdf.org/MolI/bindingmt/commit/88f0e0903daa4c27fcb9a22dcd205f59dc04edfd)
+and [MolSysMT 2611a71c6](https://git.uibcdf.org/MolI/molsysmt/commit/2611a71c68424a6326d7b58f444412ec600627d3).
+Both clean checkouts used temporary versioningit stamps and matching
+editable metadata, `0.4.0+86.g88f0e090` and `0.24.0+136.g2611a71c6`.
+The environment was Python 3.14.10 in `MolI_dev@3.14` on Ixtlilton
+with OpenMM 8.6.1. The reused MolSysMT binary had SHA-256
+`0a0d24ae5f1c15c47eae91b22a089ff2f2f5f25a66762825437786f6e3e4a78a`.
+That digest identifies the file without certifying its build origin.
+Each run used one logical CPU at nice 10, one worker per native library
+and a monitored 13 GiB memory reserve. The default Pint nm/ps policy
+applied outside focused unit regressions.
+
+The new provider verified each construction, and each partition call
+agreed with the verified System, coordinate and immediate map identities.
+The four reports retained the exact numerical results, coverage and axes
+from the preliminary archive. The report hashes below include software
+versions. Recreate them with the pins above. Later documentation commits
+change the development version.
+
+| Run | Original H5MSM SHA-256 | Report content SHA-256 |
+| --- | --- | --- |
+| fine-1732 | `e4cf988b5790c875fe9adfda286ca6d9f4b2f6327f49198ab25feca45456f6ea` | `7c6fbd8cecabd0783a33aed5d7680a5ddce0de7085b720d739f123b0562cb08a` |
+| fine-732 | `85318b830308fa7654131dd254ef183f22d9dfe380fbb7f774504bebda3d5ac5` | `0e6845dfe8b14296cdde6f42226cba62d4a831a559abc694cbd2746b59de44c5` |
+| small-1732 | `8c62469971ed6ce7d23ecd5453e7fdf7ba8b0ce533a09cabf199861d35f5cf87` | `a4dd2ac99f74ea2834440eda01e3b9a05313846aaa8f47778a52edfb2ef53235` |
+| small-732 | `3b8e775aa075d518fe2aad56cc6588664dc06bbafda5f398a97dc1ee46c93cfe` | `5491c78d7367cc20bb1aa4ec0331569ff64583d43a17c1c859ac71f703d20913` |
+
+The comparison content SHA-256 was `539708f738b8f0d5e8749290132c09ab4836b65310bba0f5dea0d8cfadd5e4cb`.
+
+The run denominators were 1, 2, 3 and 4 for 12, 130, 7 and 15 pairs,
+respectively. Just 23 pairs had observations from both parent labels.
+Of the five pairs with opposite signs across runs, one had observations
+from a single parent only. For the 12 singly measured pairs the sign
+comparison was null. These distinctions matter when interpreting changes
+between seeds.
+
+## TIMs reception
+
+TIMs [confirmed the published revisions](https://git.uibcdf.org/MolI/bindingmt/issues/116).
+Under `$HOME/repos@Projects/TIMs/devguide/evidence/` on Ixtlilton, use
+`identidad_energia_2026-12-14.tar.gz` with SHA-256
+`caf8a35faed961f7b6d49196f573bf01d0fedc94dcf0a1416283657dde30a66f`
+alongside the preliminary archive above. Its `LEEME.md` describes how
+to replay in separate scratch directories with both source revisions.
+The final `recibo_identidad_2026-12-14.json` has SHA-256
+`8e26bb6d4021447c5769135f51d07c7961627dc8ebe017e9667bbd9ac2bc01c0`.
+TIMs reproduced the supplement byte for byte, including the rejection of
+both P52270 fine geometries paired with the other seed's model.
+
+BindingMT verified the 84 member digests and matched both commit IDs,
+all 54 report file digests, totals, System and chemistry digests and four
+comparison file digests against the final receipt. On the clean sources
+above, reading the supplement's reports by sorted filename and applying
+explicit identity maps to each side reproduced the four saved comparison
+objects exactly. The TIMs files retain the producer's version strings.
+Use the receipt for the execution revisions and the earlier table for
+BindingMT's separately stamped measurements.
+
+| Input reports | Runs per stratum | Parent labels per stratum | Distinct pairs per stratum |
+| --- | ---: | ---: | ---: |
+| P04789 contacts | 14, 2 | 7, 1 | 192, 35 |
+| P52270 contacts | 14, 2 | 7, 1 | 187, 35 |
+| P60174 contacts | 18 | 9 | 229 |
+| P52270 complete | 4 | 2 | 63,001 |
+
+The full matrices repeat four of the 50 geometries. The first three rows
+cover five chemistry strata. Both teams also reproduced the four-run
+projection above. The BindingMT request is resolved. TIMs retains the
+archives and Praxis reviews the scientific evidence.

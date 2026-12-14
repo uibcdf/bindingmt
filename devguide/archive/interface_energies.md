@@ -1,9 +1,9 @@
 ---
 summary: Measure fixed-coordinate nonbonded interaction contributions and compare mapped residue pairs across runs.
 issue: https://git.uibcdf.org/MolI/bindingmt/issues/116
-status: partial
+status: resolved
 opened: 2026-12-14
-closed:
+closed: 2026-12-14
 verification: measured
 area: [interoperability, scientific-validation, public-api]
 guard: tests/test_interface_energies.py::test_measured_partitions_close_and_match_reference
@@ -109,3 +109,12 @@ Fewer than two measurements give null. The same columns on
 The [P52270 replay and handoff](../checkpoints/2026-12-14_interface_energies.md)
 separate selected heavy contacts from the model cutoff and compare against
 OpenMM Reference.
+
+## Resolution
+
+TIMs [confirmed reception](https://git.uibcdf.org/MolI/bindingmt/issues/116)
+on the published revisions. BindingMT matched all 54 report hashes and
+reproduced all four comparisons from the
+[TIMs supplement](../checkpoints/2026-12-14_interface_energies.md#tims-reception).
+The two deliberately crossed models failed verification. Praxis owns
+interpretation of the wider study.
