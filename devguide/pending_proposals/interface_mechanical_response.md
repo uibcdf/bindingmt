@@ -104,3 +104,49 @@ ranking experimental. BindingMT owns the next control on a different
 dimer with an independently observed motion. A larger panel matched to
 the assay construct would be needed to revisit the energetic question.
 This study supplies no public predictor, sequence selection or Praxis rule.
+
+## Second dimer, design fixed on December 14 before measuring motion
+
+Use biological assembly 1 of human S100A6 in [1K9P](https://www.rcsb.org/structure/1K9P)
+as the calcium-free reference. Compare with [1K96](https://www.rcsb.org/structure/1K96)
+as the primary calcium-bound observation and [1K9K](https://www.rcsb.org/structure/1K9K)
+as a second calcium-bound observation. All three are from
+[Otterbein et al.](https://doi.org/10.1016/S0969-2126(02)00740-2).
+Entry choice and axis feasibility were checked before measuring any
+motion. These are independent of the elastic model but share a study.
+
+- Preserve source chains A and A-2 for 1K9P and 1K96, A and B for 1K9K.
+  Require matching amino acids and unique heavy atom names at author
+  positions 2 through 90 per copy. Use MolSysMT's default conformers.
+  Keep both fixed and exchanged copy assignments. Fit all 178 Cα atoms
+  jointly to 1K9P. Retain both partner RMSDs after single-partner fits.
+- Define Q as in 1TCD over the fixed 1K9P contact set at 5 Å without
+  hydrogen, ions or water. Increasing Q means opening. Recompute Q
+  on sets from 4.5 and 5.5 Å as sensitivity controls. Compare exact
+  changes with the tangent along the fitted displacement. Keep losses
+  and gains separately. Compare the spread between the two bound
+  structures on that same reference axis.
+- Before scoring either endpoint, solve the 1K9P Cα network with the
+  1TCD loads, cutoffs and mode windows. Measure signed cosine between
+  observed displacement and response to the outward gradient. Include
+  the gradient itself as a baseline. Also compare the pair responses
+  with observed distance changes and report the fraction of squared
+  displacement spanned by the same modes. Keep all six settings.
+- Report whether the tangent recovers the sign of each endpoint,
+  whether both observations agree across cutoffs and mappings, and
+  whether a single outward load describes the motion. Keep numerical
+  zeros within 10⁻¹² distinct from experimental uncertainty. The
+  network has no model of calcium forces. A change in Q cannot alone
+  establish the direction of a calcium-driven transition.
+
+## Second dimer outcome
+
+The [S100A6 replay](../checkpoints/2026-12-14_s100a6_motion.md) preserves
+two experimental observations and both copy assignments. ΔQ increased
+in both structures across the three contact definitions. The tangent
+along the observed displacement recovered the sign and underestimated
+the change. Both bound displacements had cosine 0.967 with one another.
+The largest cosine for the single outward network response was 0.359.
+Retain the coordinate, contact identities and sensitivity controls.
+A contracting experimental example is the next challenge. BindingMT
+keeps this profile experimental and Praxis retains interpretation.

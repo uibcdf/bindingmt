@@ -2,9 +2,11 @@
 
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
 The [first mechanical control](checkpoints/2026-12-12_interface_mechanics.md)
-passed reciprocity and finite spring checks. Before extending the API,
-test a second dimer with an independently measured displacement. Keep
-the weak and contradictory experimental rank results visible.
+passed reciprocity and finite spring checks. The [S100A6 observations](checkpoints/2026-12-14_s100a6_motion.md)
+agree on the opening sign but the tangent underestimates its magnitude.
+Keep the current control and test an independently documented contraction
+before revisiting generalization. No public prediction route is planned
+from these results.
 
 TIMs received the [same-axis profile](checkpoints/2026-12-11_same_axis.md#praxis-receipt)
 for rotamers, rigid motion and dry minimization. The separate
