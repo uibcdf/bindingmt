@@ -45,6 +45,8 @@ from .chemical_interfaces import (
     build_interface_pharmacophore,
 )
 from .contacts import calculate_interface_contacts
+from .interface_energies import measure_interface_energies
+from .interface_energy_comparison import compare_interface_energies
 from .interface_model_pairs import compare_interface_model_pairs
 from .interface_models import compare_interface_models
 from .interface_changes import measure_interface_changes
@@ -82,6 +84,8 @@ __all__ = [
     'build_interface_pharmacophore',
     'ContactFootprint',
     'calculate_interface_contacts',
+    'measure_interface_energies',
+    'compare_interface_energies',
     'compare_interface_models',
     'compare_interface_model_pairs',
     'measure_interface_changes',

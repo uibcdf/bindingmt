@@ -1,5 +1,12 @@
 # Core and Extended delivery before stabilization
 
+The [interface energy contract](pending_proposals/interface_energies.md)
+covers one geometry and comparison across explicitly mapped runs.
+Keep [#116](https://git.uibcdf.org/MolI/bindingmt/issues/116) open
+until TIMs repeats the measurements on the published revisions and
+checks the assessed denominators. Continue to treat these terms
+separately from binding free energy.
+
 The [rigid trial contract](archive/rigid_body_trials.md)
 matched 84 individual MolSysMT readings. TIMs verified 24 additional
 trials. BindingMT replayed the published reports and resolved

@@ -1,5 +1,11 @@
 # Roadmap
 
+[Fixed-geometry interaction energies](checkpoints/2026-12-14_interface_energies.md)
+link each signed contribution to a prepared model and a mapped group pair.
+Use the two P52270 parent geometries to check the distinction between
+whole-chain sums and the subset reported at 5 Å. TIMs owns the wider
+reception and Praxis retains scientific interpretation.
+
 [Explicit rigid trials](checkpoints/2026-12-14_rigid_trials.md) now
 preserve all supplied orientations and offsets. Praxis can review short
 distances alongside contact counts, including complete separation.
