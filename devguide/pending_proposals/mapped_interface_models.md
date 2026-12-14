@@ -20,7 +20,7 @@ also covers later ensemble work. This first increment compares individual
 Cartesian models. Praxis retains the decision and the membership of each subset.
 
 For all unordered pairs or specific directions, use the
-[bounded companion](pairwise_interface_models.md) with the same assigned
+[bounded companion](../archive/pairwise_interface_models.md) with the same assigned
 models. The original reference-based reports remain available.
 
 ## Supplied copies with unchanged axes

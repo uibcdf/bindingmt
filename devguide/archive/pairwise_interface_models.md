@@ -1,9 +1,9 @@
 ---
 summary: Compare bounded pairs of assigned models using one contact measurement per observation and optional source labels.
 issue: https://git.uibcdf.org/MolI/bindingmt/issues/114
-status: partial
+status: resolved
 opened: 2026-12-14
-closed:
+closed: 2026-12-14
 verification: measured
 area: [interoperability, scientific-validation, public-api]
 guard: tests/test_template_complex.py::test_interface_model_pairs_reuse_and_match_each_baseline
@@ -16,7 +16,7 @@ supersedes: []
 
 [Praxis #20](https://git.uibcdf.org/MolI/praxis/issues/20) needs all ten
 comparisons of five OvTIM placements. A single baseline covers four of
-them. Repeating the [single-reference calculation](mapped_interface_models.md)
+them. Repeating the [single-reference calculation](../pending_proposals/mapped_interface_models.md)
 would measure the same contacts repeatedly. The companion below accepts the
 same inputs and leaves both existing report profiles unchanged.
 
@@ -90,6 +90,6 @@ placements, both orientations and observation versus deposit support.
 All ten rows matched four single-reference runs on BindingMT `5e6c15da`.
 The guards also exercise label changes, explicit role reversal, sparse
 maps, missing geometry, directed comparisons and preflight limits.
-BindingMT supplies measurements. TIMs should confirm the reception in
+TIMs [confirmed all 30 comparisons](../checkpoints/2026-12-14_ovtim_pairs.md#tims-receipt) in
 [#114](https://git.uibcdf.org/MolI/bindingmt/issues/114). Praxis owns
 grouping choices, interpretation of preparations, thresholds and admission.

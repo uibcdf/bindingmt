@@ -1,9 +1,8 @@
 # Core and Extended delivery before stabilization
 
-The [bounded pairwise API](pending_proposals/pairwise_interface_models.md)
-passed 134 focused checks and the ten OvTIM rows. Await the TIMs
-receipt before closing [#114](https://git.uibcdf.org/MolI/bindingmt/issues/114).
-Praxis retains admission and the review of relaxed preparations.
+The [bounded pairwise API](archive/pairwise_interface_models.md)
+passed 134 focused checks. TIMs confirmed 30 OvTIM comparisons in [#114](https://git.uibcdf.org/MolI/bindingmt/issues/114).
+Praxis owns the review of relaxed preparations and admission.
 
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
 The [first mechanical control](checkpoints/2026-12-12_interface_mechanics.md)

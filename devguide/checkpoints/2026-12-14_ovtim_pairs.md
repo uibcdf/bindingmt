@@ -1,9 +1,10 @@
 # OvTIM pairwise comparison on the original placements
 
-Use the [pairwise contract](../pending_proposals/pairwise_interface_models.md)
+Use the [pairwise contract](../archive/pairwise_interface_models.md)
 for [BindingMT #114](https://git.uibcdf.org/MolI/bindingmt/issues/114) and
-[Praxis #20](https://git.uibcdf.org/MolI/praxis/issues/20). The current
-population comprises the original five placements before relaxation.
+[Praxis #20](https://git.uibcdf.org/MolI/praxis/issues/20). The initial replay
+covers five placements before relaxation. The [TIMs receipt](#tims-receipt)
+adds two relaxed preparations.
 
 ## Offline replay
 
@@ -89,7 +90,49 @@ No full suite, remote CI or release qualification was run.
 python -m pytest --receptor=llm -p no:cacheprovider tests/test_template_complex.py tests/test_interface_same_axis.py tests/test_argument_contracts.py tests/test_public_exceptions.py tests/test_interface_changes.py tests/test_interface_ensemble.py tests/test_interface_reference.py tests/test_reporting_protocol.py
 ```
 
-The revision and replay were sent directly to TIMs. Await their receipt
-in [#114](https://git.uibcdf.org/MolI/bindingmt/issues/114) and a durable
-TIMs location for the input checksum. The archive was present in the
-producer checkout without a tracked revision at the time of this run.
+## TIMs receipt
+
+On 2026-12-14, TIMs confirmed [#114](https://git.uibcdf.org/MolI/bindingmt/issues/114)
+with the two source revisions above. All ten pairs in each state were
+evaluable. The original and relaxed
+series matched their archived contact and orientation records including
+all 60 partner RMSDs. Each role retained 252 groups and 1,008 backbone
+atoms. Both support lists matched the distinct contributing deposits.
+
+| State | Common / union, five observations | Common / union, first three | Present in at least two deposits, full series |
+| --- | --- | --- | --- |
+| Original | 103 / 150 | 111 / 141 | 136 |
+| Seed 732 | 119 / 144 | 131 / 134 | 134 |
+| Seed 1732 | 123 / 146 | 129 / 136 | 134 |
+
+TIMs owns these additional files under `devguide/evidence/` in its checkout.
+
+| File | SHA-256 |
+| --- | --- |
+| `relajacion_ovtim_2026-12-14.tar.gz` | `af17810f91863c364d830cb440bf1843263d9694902803bb0d0db7cb67cda028` |
+| `recibir_pares_ovtim_2026_12_14.py` | `ca012919a5ea768cd4e84b2c302b9eb19d78270ae6734e1e0617248f733077c6` |
+| `recepcion_ovtim_2026-12-14.json` | `e195a6707bdd7beee7545749bcf0b01232d8529e805320a15c6c26bba64035b9` |
+
+After verifying both archives, unpack them into separate task directories
+`initial` and `relaxed`. Run the consumer once per state from the TIMs
+checkout. It verifies the relaxed model hashes and uses MolSysMT to
+extract the heavy atoms before measurement.
+
+```bash
+for state in initial 732 1732
+do
+    python devguide/evidence/recibir_pares_ovtim_2026_12_14.py "$initial/run/ov" "$relaxed" "$state"
+done
+```
+
+BindingMT repeated the TIMs consumer on all three states with the clean
+checkouts above. The 30 complete contact and orientation comparisons
+passed against the audit files in the relaxation archive. The consumer
+summaries matched every field in `BindingMT_114.series` except the two
+package version strings. The original receipt records the correct source
+revisions separately from stale editable stamps `0.4.0+50.gbde2939e`
+and `0.24.0+8.g50406ff99`. The repeat used the matching clean stamps.
+
+TIMs retained both archives locally pending versioning at receipt.
+Praxis owns the next scientific decision under
+[Praxis #20](https://git.uibcdf.org/MolI/praxis/issues/20).

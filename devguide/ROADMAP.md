@@ -2,7 +2,8 @@
 
 [OvTIM pairwise comparisons](checkpoints/2026-12-14_ovtim_pairs.md)
 matched the four individual baseline runs for all ten assigned pairs.
-Preserve both assemblies of 5ZFX when reviewing deposit support with Praxis.
+TIMs [confirmed all three series](checkpoints/2026-12-14_ovtim_pairs.md#tims-receipt).
+Praxis reviews both 5ZFX assemblies and the two relaxation seeds.
 
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
 The [mechanical response pilot](checkpoints/2026-12-12_interface_mechanics.md)

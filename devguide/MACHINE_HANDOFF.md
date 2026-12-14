@@ -2,8 +2,9 @@
 
 For [OvTIM](checkpoints/2026-12-14_ovtim_pairs.md#offline-replay),
 use BindingMT `5e6c15da`, MolSysMT `bfa604e1c` and the pinned TIMs
-consensus archive. Compare placements 3 through 7
-in that order and keep the first three as a separate subset.
+consensus archive. Compare placements 3 through 7 in that order and
+keep the first three as a separate subset. The [TIMs receipt](checkpoints/2026-12-14_ovtim_pairs.md#tims-receipt)
+identifies the second archive and the consumer for both relaxation seeds.
 
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
 For [mechanical response](checkpoints/2026-12-12_interface_mechanics.md#offline-replay),
