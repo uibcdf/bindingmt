@@ -117,7 +117,7 @@ def _axes(msm, system, row, template):
     return _indexed_axis(data, heavy, groups, atoms)
 
 
-def _indexed_axis(data, heavy, groups, atoms):
+def _indexed_axis(data, heavy, groups, atoms, *, excluded_groups=()):
     backbone = {}
     backbone_count = 0
     labels = {}
@@ -129,13 +129,14 @@ def _indexed_axis(data, heavy, groups, atoms):
         data['group_name'],
         strict=True,
     ):
-        if atom in heavy_set and name in _BACKBONE_NAMES:
+        anchor = g not in excluded_groups and name in _BACKBONE_NAMES
+        if atom in heavy_set and anchor:
             backbone_count += 1
         if atom not in heavy_set or g not in groups:
             continue
         group = groups[g]
         labels[group] = str(res)
-        if name in _BACKBONE_NAMES and atom in atoms:
+        if anchor and atom in atoms:
             key = atoms[atom]
             backbone[key] = (int(atom), group, str(name))
     unmapped = sorted(
@@ -198,6 +199,55 @@ def _contact_record(system, axes, source_id, cutoff, budget, basis):
     return record
 
 
+def _terminal_caps(msm, system, data):
+    """Link each original cap group to exactly one MolSysMT-assessed endpoint."""
+    ends = msm.chemical_states.get_peptide_termini(
+        system, chemical_state='structure', structure_indices=[0], on_ambiguous='report'
+    )
+    if len(ends['chains']) != 2 or any(
+        row['status'] != 'assessed' for row in ends['chains']
+    ):
+        return None
+    # The two endpoint sets may share a group in a capped single-residue chain.
+    pending = {
+        (int(g), end.upper())
+        for end in ('n', 'c')
+        for g in ends[f'{end}_capped_group_indices']
+    }
+    caps = {
+        g
+        for g, kind in zip(data['group_index'], data['group_type'], strict=True)
+        if kind == 'terminal capping'
+    }
+    if len(caps) != len(pending):
+        return None
+    groups = dict(zip(data['atom_index'], data['group_index'], strict=True))
+    names = dict(zip(data['atom_index'], data['atom_name'], strict=True))
+    labels = dict(zip(data['group_index'], data['group_name'], strict=True))
+    bonds = msm.get(system, element='bond', bonded_atom_pairs=True, chemical_state=0)
+    if bonds is None:
+        return None
+    attached = {}
+    for i, j in bonds:
+        if groups[i] == groups[j] or (groups[i] not in caps and groups[j] not in caps):
+            continue
+        if groups[j] in caps:
+            i, j = j, i
+        cap, target = groups[i], groups[j]
+        endpoint = (target, names[j])
+        if cap in attached or endpoint not in pending:
+            return None
+        pending.remove(endpoint)
+        attached[cap] = dict(
+            group_index=cap,
+            group_name=labels[cap],
+            attached_group_index=target,
+            end=names[j],
+            atom_pair=[int(i), int(j)],
+        )
+    return None if pending else attached
+
+
 def _identity(msm, system, chain_ids):
     """Read the complete original atom axis, including atoms outside the score."""
     if system is None:
@@ -233,13 +283,20 @@ def _identity(msm, system, chain_ids):
         if k not in ('formal_charge', 'molecule_index')
     ):
         return None, 'missing_identity'
-    if set(data['group_type']) != {'amino acid'}:
+    if not set(data['group_type']) <= {'amino acid', 'terminal capping'}:
         return None, 'requires_protein_chains'
     if set(data['chain_index']) != {0, 1}:
         return None, 'missing_partner'
     names = set(zip(data['group_index'], data['atom_name'], strict=True))
     if len(names) != len(data['atom_index']):
         return None, 'ambiguous_atom_names'
+    if 'terminal capping' in data['group_type']:
+        if not hasattr(msm.chemical_states, 'get_peptide_termini'):
+            return None, 'terminal_recognition_unavailable'
+        caps = _terminal_caps(msm, system, data)
+        if caps is None:
+            return None, 'invalid_terminal_attachment'
+        data['caps'] = caps
     return data, None
 
 
@@ -315,12 +372,17 @@ def _same_axis_records(msm, models, reference_id, chain_ids, cutoff, budget):
                 int(i): int(i)
                 for i in msm.select(system, element='group', selection=selector)
             }
-            current.append(_indexed_axis(data, heavy, groups, atoms))
+            caps = data.get('caps', {})
+            current.append(
+                _indexed_axis(data, heavy, groups, atoms, excluded_groups=caps)
+            )
             roles[role] = dict(
                 chain_index=index,
                 chain_id=labels[index],
                 maps=dict(atom=_rows(atoms.items()), group=_rows(groups.items())),
             )
+            if caps:
+                roles[role]['terminal_caps'] = [caps[g] for g in groups if g in caps]
         contacts = _contact_record(system, current, key, cutoff, budget, 'same_axis')
         axes[key] = current
         record.update(status='evaluated', roles=roles, contacts=contacts)
@@ -712,6 +774,8 @@ def compare_interface_models(
     only molecular_system per entry. This mode checks the full original atom
     and group identities and stored connectivity. A mismatch makes a proposal
     unavailable. The baseline must be valid. No swaps are permitted.
+    Terminal caps recognized by MolSysMT retain their heavy contacts and
+    original maps. Only amino acids contribute to backbone fits and RMSDs.
 
     reference_id names the internal baseline. Contact pairs are original
     zero-based group indices in A,B order. The two RMSDs in nm use common

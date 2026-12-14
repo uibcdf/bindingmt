@@ -60,6 +60,23 @@ Each role records `chain_id`, `chain_index` and identity maps in
 `maps.atom` and `maps.group`. Pairs use original **complex-wide**
 indices, including the original offset of chain 1.
 
+Terminal caps participate in heavy contacts, residue coverage, distances
+and burial. The N/CA/C/O fit and RMSD axes contain only amino-acid groups.
+When the input contains terminal caps, each evaluated role includes
+`terminal_caps` with `group_index`, `group_name`, `attached_group_index`,
+`end` (N or C) and `atom_pair` in cap-to-amino-acid order. An uncapped role
+in such a system has an empty list. Uncapped systems retain their original
+report layout.
+
+MolSysMT `chemical_states.get_peptide_termini` must assess both chains
+in the associated state. Each cap must have exactly one stored intergroup
+bond to one recognized endpoint. Attachment and chain identity come from
+the provider, independent of residue numbering. A missing recognizer yields
+`terminal_recognition_unavailable`. Unaccounted caps, extra connections or
+ambiguous termini yield `invalid_terminal_attachment`. Other partner
+types remain outside this profile. The [lysozyme and series controls](../checkpoints/2026-12-14_terminal_caps.md)
+exercise ACE and NME. They do not certify valence or chemical preparation.
+
 The comparison checks ordered MolSysMT atom and group indices, IDs, names,
 types and membership, including hydrogens. IDs must be present and atom
 names unique within each group. It compares molecule assignments and

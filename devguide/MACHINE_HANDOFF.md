@@ -1,5 +1,9 @@
 # New-machine development handoff
 
+Reopen the [capped-chain control](checkpoints/2026-12-14_terminal_caps.md)
+with the bundled L99A H5MSM and MolSysMT `2611a71c6`. Preserve cap
+indices during contact comparisons and use only amino-acid anchors.
+
 Use the [1TCD contact-area study](checkpoints/2026-12-14_interface_contact_areas.md)
 for the temporary Voronota binary digest check, verified TIMs input and
 separate Sabueso surface record. No system installation is needed.

@@ -1,5 +1,9 @@
 # Core and Extended delivery before stabilization
 
+The [capped-chain control](checkpoints/2026-12-14_terminal_caps.md)
+covers single comparisons, ordered pairs and series. Check the TIMs
+receipt for the supplied lysozyme before extending any other profile.
+
 The [pair-area study](pending_proposals/interface_contact_areas.md)
 uses the classic Voronota executable only in validation. Replay
 the complete and partial controls with TopoMT before API adoption.

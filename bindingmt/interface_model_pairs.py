@@ -139,6 +139,9 @@ def compare_interface_model_pairs(
     pairs. Partial rows retain available measurements. Unavailable rows carry
     reasons and null measurements. Optional source_ids maps every model ID to
     a string label for distinct present and assessable sources per contact.
+    Same-axis ACE and NME caps with verified terminal attachments count as
+    groups for coverage and contacts. Their atoms never enter the backbone
+    fit or RMSD. The corresponding roles record the terminal bonds.
     Return detached JSON without choosing an assignment or admitting a pose.
     """
     import molsysmt as msm
