@@ -1,7 +1,8 @@
 # New-machine development handoff
 
 For [OvTIM](checkpoints/2026-12-14_ovtim_pairs.md#offline-replay),
-use the pinned TIMs consensus archive. Compare placements 3 through 7
+use BindingMT `5e6c15da`, MolSysMT `bfa604e1c` and the pinned TIMs
+consensus archive. Compare placements 3 through 7
 in that order and keep the first three as a separate subset.
 
 Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).

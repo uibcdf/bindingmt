@@ -87,6 +87,7 @@ observations. The labels imply no statistical independence.
 
 The [OvTIM replay](../checkpoints/2026-12-14_ovtim_pairs.md) checks original
 placements, both orientations and observation versus deposit support.
+All ten rows matched four single-reference runs on BindingMT `5e6c15da`.
 The guards also exercise label changes, explicit role reversal, sparse
 maps, missing geometry, directed comparisons and preflight limits.
 BindingMT supplies measurements. TIMs should confirm the reception in

@@ -49,17 +49,47 @@ alone supplies the 5ZFX observations for [75, 102], [85, 19] and
 group indices on the assigned A and B axes.
 The two relaxation seeds and the admission decision remain with Praxis.
 
+## What the extra comparisons show
+
+Placements 3 and 7 shared 114 contacts, gained 13 and lost 13 moving
+from 3 to 7. The partner RMSDs were 0.30350 nm for A after fitting B
+and 0.31390 nm for B after fitting A. Placement 5 against 7 is absent
+from the archived baseline. From 5 to 7 the two models shared 109 contacts,
+gained 18 and lost 14. Their corresponding RMSDs were 0.36394 and
+0.36693 nm. Both values exceeded those in every comparison against 3.
+Placement 7 uses chains C and D. The other four use A and B.
+Role assignment followed the recorded order throughout.
+
 ## Checks and handoff
 
-The preliminary run used the local editable packages with the
-[known stale version stamps](2026-12-11_audit.md#check-the-actual-sources).
-The focused selection passed 86 tests and 46 related interface tests.
+The clean offline replay used [BindingMT 5e6c15da](https://git.uibcdf.org/MolI/bindingmt/commit/5e6c15daf28da56fb129ed879de143f8614c7c7e)
+and [MolSysMT bfa604e1c](https://git.uibcdf.org/MolI/molsysmt/commit/bfa604e1cf0c18d9ecd22497b6d44da7a2d1b6a6).
+Task-local checkouts, versioningit and setuptools editable metadata gave
+matching source, module and distribution versions `0.4.0+80.g5e6c15da`
+and `0.24.0+128.gbfa604e1c`. The reused MolSysMT native extension had
+SHA-256 `0a0d24ae5f1c15c47eae91b22a089ff2f2f5f25a66762825437786f6e3e4a78a`.
+This identifies the binary without establishing its build origin.
+The [ordinary editable stamps](2026-12-11_audit.md#check-the-actual-sources)
+remain stale. The temporary checkouts did not change that environment.
+
+All ten contact differences and all twenty orientation records matched
+the four single-reference runs exactly with `--check-bases`. The complete
+`--output` JSON had SHA-256
+`ffe9e85040df228fe0c98c26534e78130a7d7bc8b6e34135d8cd40ae8b545dec`.
+The digest is specific to these stamps, JSON ordering and numerical stack.
+Use the scientific checks above for other environments.
+
+On Ixtlilton, Linux and Python 3.14.10 in `MolI_dev@3.14`, 134 tests
+passed on the same clean source. Serial execution used one logical CPU
+at nice 10, one native worker and a monitored 13 GiB memory reserve.
+The complete replay took 61.66 seconds including the four cross-checks.
 No full suite, remote CI or release qualification was run.
 
 ```bash
-python -m pytest --receptor=llm -p no:cacheprovider tests/test_template_complex.py tests/test_interface_same_axis.py tests/test_argument_contracts.py tests/test_public_exceptions.py
-python -m pytest --receptor=llm -p no:cacheprovider tests/test_interface_changes.py tests/test_interface_ensemble.py tests/test_interface_reference.py
+python -m pytest --receptor=llm -p no:cacheprovider tests/test_template_complex.py tests/test_interface_same_axis.py tests/test_argument_contracts.py tests/test_public_exceptions.py tests/test_interface_changes.py tests/test_interface_ensemble.py tests/test_interface_reference.py tests/test_reporting_protocol.py
 ```
 
-Next, verify a clean stamped source replay and request TIMs reception of
-the published revision in [#114](https://git.uibcdf.org/MolI/bindingmt/issues/114).
+The revision and replay were sent directly to TIMs. Await their receipt
+in [#114](https://git.uibcdf.org/MolI/bindingmt/issues/114) and a durable
+TIMs location for the input checksum. The archive was present in the
+producer checkout without a tracked revision at the time of this run.
