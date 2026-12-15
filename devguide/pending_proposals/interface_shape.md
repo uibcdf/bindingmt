@@ -23,6 +23,9 @@ provider trial. The binding question stays in BindingMT and admission in
 
 ## Comparable area on 2026-12-14
 
+The [TIMs review](../checkpoints/2026-12-14_candidate_review.md#tims-review)
+puts further Sc development on hold. Retain the measurements for diagnostics.
+
 The [area matching study](../checkpoints/2026-12-14_tims_area_matching.md)
 tested the archive before measuring new shape values. Interface size
 already distinguishes the near and discordant groups there. Keep the

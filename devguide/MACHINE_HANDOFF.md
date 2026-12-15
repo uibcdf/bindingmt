@@ -1,7 +1,11 @@
 # New-machine development handoff
 
-Start the [updated source qualification](checkpoints/2026-12-14_candidate_review.md#source-preflight)
-in isolated clean checkouts with the full interface capabilities.
+Start with the [December 14 review](checkpoints/2026-12-14_candidate_review.md)
+for the candidate pins, receipt and the remaining release boundaries.
+For the [residue-pair walkthrough](../examples/interface_energy_contributions.md)
+reuse the P52270 ZIP in [shared storage](shared_development_data.md).
+Retain the prepared indices when calling the MolSysMT partition API.
+For the independent OpenMM Context check use mapped particle indices.
 
 Reproduce the [TIMs area comparison](checkpoints/2026-12-14_tims_area_matching.md#offline-replay)
 with the shared input ZIP and the earlier TcTIM records. Python alone

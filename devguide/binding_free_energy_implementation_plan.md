@@ -255,6 +255,10 @@ and ParmEd use in the independent reference scripts stays in validation.
 
 ## 3. Qualify the first delivery
 
+The [next experimental question](checkpoints/2026-12-14_candidate_review.md#next-experimental-question)
+separates the proposed five-ligand assay comparison from numerical checks
+on the existing minimization frames.
+
 The synthetic control exercises live MolSysMT energy queries. The four
 real p-xylene geometries exercise the manifest, role checks, ordered endpoint
 arithmetic and detached result on two installations using reported components.

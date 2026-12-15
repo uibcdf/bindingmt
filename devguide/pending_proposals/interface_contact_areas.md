@@ -23,6 +23,10 @@ reusable geometry and coverage contract.
 
 ## Receiver
 
+The [December 14 review](../checkpoints/2026-12-14_candidate_review.md#tims-review)
+retains this receiver for descriptive work while the provider contract is
+open. The current TIMs panel cannot isolate discrimination at matched area.
+
 The [development receiver](../validation/data/template_complex_tims_2026-12-11/contact_areas.py)
 accepts a pinned, complete, nonperiodic calculation for one frame and state.
 `bindingmt.study.contact_areas@1` retains the full occluding atom axis,

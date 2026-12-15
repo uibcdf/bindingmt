@@ -1,7 +1,10 @@
 # Roadmap
 
-Prioritize [source qualification after the interface pilot](checkpoints/2026-12-14_candidate_review.md)
-and the interpretation of existing measurements. Defer further Sc work.
+Review the [December 14 candidate](checkpoints/2026-12-14_candidate_review.md)
+before any tag decision. Keep Sc work on hold. Praxis owns the
+[1TCD protocol](checkpoints/2026-12-14_candidate_review.md#series-handoff).
+The next BindingMT study needs a registered preparation and sampling
+plan for the [five-ligand L99A question](checkpoints/2026-12-14_candidate_review.md#next-experimental-question).
 
 The [three TIMs comparisons](checkpoints/2026-12-14_tims_area_matching.md)
 show that area alone separates the near and discordant classes in the
@@ -24,6 +27,8 @@ fixed. Keep the receiver experimental pending TopoMT's geometry contract.
 
 [Fixed-geometry interaction energies](checkpoints/2026-12-14_interface_energies.md)
 link each signed contribution to a prepared model and a mapped group pair.
+The [walkthrough](../examples/interface_energy_contributions.md) reads both
+signs and distinguishes a single pair from a whole-residue sum.
 Use the two P52270 parent geometries to check the distinction between
 whole-chain sums and the subset reported at 5 Å. TIMs
 [confirmed the wider replay](checkpoints/2026-12-14_interface_energies.md#tims-reception).

@@ -1,12 +1,15 @@
 # Core and Extended delivery before stabilization
 
-Follow the [December 14 sequence](checkpoints/2026-12-14_candidate_review.md)
-for candidate checks, the TIMs review, series receiving and free energies.
+Review [the local candidate evidence](checkpoints/2026-12-14_candidate_review.md)
+separately from exact-tag, hosted and platform qualification. Keep the
+[TIMs diagnostics](checkpoints/2026-12-14_candidate_review.md#tims-review)
+and the [signed pair example](../examples/interface_energy_contributions.md)
+available for interpretation. Praxis owns the next series integration.
 
 The [area comparison](checkpoints/2026-12-14_tims_area_matching.md)
 found no near and discordant pair within 5% among 88 relaxed and 248
-distinct grid comparisons. Seek an independent archive with full-sized
-interfaces before testing discrimination at comparable area.
+distinct grid comparisons. Defer further Sc work. A future test of
+discrimination at comparable area would need an independent archive.
 
 In the [TcTIM panel](checkpoints/2026-12-14_tctim_orientations.md),
 two within-seed Sc comparisons reversed after a common rotation.

@@ -174,6 +174,10 @@ solvent exposure. Pocket or channel access requires separate geometry.
 
 ## Supplied structure series
 
+The [December 14 handoff](../checkpoints/2026-12-14_candidate_review.md#series-handoff)
+keeps the 1TCD contact and numerical sensitivity controls together.
+Praxis owns the remaining protocol integration.
+
 Use `analyze_interface_ensemble` on a single native MolSys with two ordered
 protein chains, one shared chemical state and an explicit reference frame.
 The method measures a series already supplied by a caller. Praxis owns

@@ -1,6 +1,10 @@
 # BindingMT Development Guide
 
-Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
+Start with the [December 14 candidate review](checkpoints/2026-12-14_candidate_review.md)
+for the integrated source, the TIMs findings and the proposed L99A study.
+The [TcTIM walkthrough](../examples/interface_energy_contributions.md)
+shows how to inspect signed residue-pair contributions.
+See the [December 11 audit](checkpoints/2026-12-11_audit.md) for earlier priorities.
 TIMs reproduced the [two public interface routes](checkpoints/2026-12-11_praxis_interfaces.md).
 For changes on the original contacting residues, use the
 [1TCD comparison and saved report](checkpoints/2026-12-11_interface_changes.md#retained-report).

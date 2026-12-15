@@ -161,3 +161,12 @@ The full matrices repeat four of the 50 geometries. The first three rows
 cover five chemistry strata. Both teams also reproduced the four-run
 projection above. The BindingMT request is resolved. TIMs retains the
 archives and Praxis reviews the scientific evidence.
+
+## Installed example follow-up
+
+The [TcTIM worked case](../../examples/interface_energy_contributions.md)
+uses the complete matrix, both signs and the corresponding residue totals.
+The [candidate receipt](2026-12-14_candidate_review.md#signed-residue-contributions)
+records the direct partition comparison, independent OpenMM Reference
+cells and [MolSysMT #750](https://git.uibcdf.org/MolI/molsysmt/issues/750)
+for interpreting zero cells. The original measurements above remain pinned.
