@@ -319,9 +319,13 @@ uncertainties and 302 K assay temperature are archived per ligand.
 First review the 181L and 187L preparations together. Register the common
 sampling protocol and independent replicate identities before extending
 to all five. The [five verified crystal inputs](validation/data/free_energy_execution_2026-12-14/README.md#pilot-inputs-before-preparation)
-share an unobserved C-terminal pair. Resolve the construct and
-[mapped parameterization](https://git.uibcdf.org/MolI/molsysmt/issues/752)
-before scoring. Use the [pilot controls and contrast rules](mm_gbsa_openmm_study.md#the-first-ligand-comparison)
+share an unobserved C-terminal pair. The [observed-chain preparation](validation/data/free_energy_parents_2026-12-14/README.md)
+exercises [mapped parameterization](https://git.uibcdf.org/MolI/molsysmt/issues/752)
+on 181L and 187L. The original structures, ff14SB/GAFF2 inputs,
+AM1-BCC charges, standalone exports, joint exports, carrier readback
+and partner inheritance have been checked. Resolve the construct and
+protonation assumptions and freeze the comparison before scoring.
+Use the [pilot controls and contrast rules](mm_gbsa_openmm_study.md#the-first-ligand-comparison)
 to distinguish starting-state sensitivity from a change of solvent model.
 The 4W52–4W54 deposits introduce a second construct and are tracked separately.
 [Registered affinity series and 3PTB assay](validation/data/free_energy_lysozyme_2026-12-02/README.md#affinity-series-anchored-at-181l) ·

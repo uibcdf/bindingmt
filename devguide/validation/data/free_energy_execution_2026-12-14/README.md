@@ -270,8 +270,10 @@ python devguide/validation/data/free_energy_execution_2026-12-14/receive_amber.p
 The [mapped parent recipe](https://git.uibcdf.org/MolI/molsysmt/src/commit/f4aec301e15503da122b6077b148b4c5e8602df5/devguide/development_plan_0_24_0.md#preparing-a-mapped-parent)
 still requires a declared construct and ligand chemistry, validated
 templates, AMBER parameter files and a verified map after export.
-No parent was generated from 181L or 187L. In particular the
-`TLeap.save_unit` output alone does not certify particle correspondence.
+This four-frame replay used a supplied parent. In the subsequent
+[181L and 187L controls](../free_energy_parents_2026-12-14/README.md),
+the separate exports and original mmCIFs check the joint particle axis.
+`TLeap.save_unit` alone does not certify particle correspondence.
 
 BindingMT `56e6fa3be826f47b653815d47a48d58a78c55143` and MolSysMT
 `f4aec301e15503da122b6077b148b4c5e8602df5` ran from clean checkouts

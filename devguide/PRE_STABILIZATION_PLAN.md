@@ -12,7 +12,11 @@ changes the default query and adds CUDA double. The previous candidate
 suite does not qualify this new source. The [clean b4b69e3b replay](validation/data/free_energy_execution_2026-12-14/README.md#pinned-execution-on-ixtlilton)
 passed the four numerical cases and 53 focused tests. The [MolSysMT follow-up](validation/data/free_energy_execution_2026-12-14/README.md#receiving-mapped-partners-and-polar-obc2)
 recovered 60 terms and 20 signed differences, with separate polar and ACE
-diagnostics. Preparing the actual crystal parents remains open.
+diagnostics. The [observed-chain pilot](validation/data/free_energy_parents_2026-12-14/README.md)
+verified the 181L and 187L exports and all four partner projections.
+The two receptor cross-checks and two negative carbon exchanges passed.
+Review the charged 1–162 construct, then fix a common relaxation and
+sampling plan before scoring. No affinity result follows from preparation.
 
 The [area comparison](checkpoints/2026-12-14_tims_area_matching.md)
 found no near and discordant pair within 5% among 88 relaxed and 248

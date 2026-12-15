@@ -277,7 +277,8 @@ ligand do not increase the experimental denominator.
    the calcium decision for 3PTB, as a separate question.
 
 BindingMT owns these comparisons and records. MolSysMT owns the molecular
-operations. The next software check is a grouped-query regression with
-the existing negative controls. The next scientific input is a reviewed
-181L/187L preparation manifest. No production evaluator, GPU run,
-ligand ranking, tag or hosted CI result is added by this study.
+operations. The subsequent [execution record](validation/data/free_energy_execution_2026-12-14/README.md)
+covers grouped-query regression and CUDA on the archived geometries.
+The [181L/187L manifests](validation/data/free_energy_parents_2026-12-14/README.md) cover an
+unrelaxed charged 1–162 variant with HIP31. Review that choice against
+the assay and record the protocol in step 2 before producing scores.

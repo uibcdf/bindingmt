@@ -14,11 +14,13 @@ and the candidate wheel for its [Reference query comparison](validation/data/fre
 Check the shared manifest before rerunning. Use the [execution record](validation/data/free_energy_execution_2026-12-14/README.md)
 for the new estimator, both query modes and the deposited 181L/187L
 inputs. Reopen the [four pinned endpoints](validation/data/free_energy_execution_2026-12-14/README.md#pinned-execution-on-ixtlilton)
-without a GPU via the shared receipt. Confirm C-terminal treatment before
-preparing the pilot. Use MolSysMT `f4aec301e` for the [derived-partner
+without a GPU via the shared receipt. Use MolSysMT `f4aec301e` for the [derived-partner
 and polar replay](validation/data/free_energy_execution_2026-12-14/README.md#receiving-mapped-partners-and-polar-obc2).
-Reuse the supplied complex for this control. The five-source inventory
-contains no prepared AMBER parents.
+Reuse the supplied complex for this control. For the two new crystal
+parents run [the shared 181L/187L readback](validation/data/free_energy_parents_2026-12-14/README.md#replay-on-ixtlilton).
+It requires no AmberTools executables. Preserve both sets of original
+particles and maps. The charged Lys162 models are unrelaxed controls.
+Resolve the missing tail against the assay before choosing a baseline.
 
 Reproduce the [TIMs area comparison](checkpoints/2026-12-14_tims_area_matching.md#offline-replay)
 with the shared input ZIP and the earlier TcTIM records. Python alone
