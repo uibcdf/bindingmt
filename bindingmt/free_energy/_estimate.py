@@ -1,6 +1,7 @@
 """Evaluate the experimental three-model AMBER OBC2/ACE endpoint."""
 
 from math import fsum, isclose, isfinite
+from numbers import Integral
 
 from argdigest import arg_digest
 
@@ -14,26 +15,76 @@ from bindingmt._private.smonitor import (
 from bindingmt._pyunitwizard import pyunitwizard as puw
 
 from ._preparation import ROLES, admit_amber_models, require_opt_in
-from ._result import _REFERENCE_PLATFORM, _UNIT, MMGBSAResult, check_amber_evidence
+from ._result import (
+    _ENERGY_QUERIES,
+    _REFERENCE_PLATFORM,
+    _UNIT,
+    MMGBSAResult,
+    check_amber_evidence,
+    check_platform_properties,
+)
 
 
-def _role_energies(msm, carrier, imported, order, role):
+def _execution_options(platform, device_index, energy_query):
+    _require(
+        energy_query in _ENERGY_QUERIES,
+        'energy_query',
+        'Use grouped or decomposed energy queries.',
+    )
+    _require(
+        platform in (_REFERENCE_PLATFORM, 'CUDA'), 'platform', 'Use Reference or CUDA.'
+    )
+    if platform == _REFERENCE_PLATFORM:
+        _require(
+            device_index is None, 'device_index', 'Reference takes no device index.'
+        )
+        return {}
+    _require(
+        isinstance(device_index, Integral)
+        and not isinstance(device_index, bool)
+        and device_index >= 0,
+        'device_index',
+        'Select one visible CUDA device by its nonnegative logical index.',
+    )
+    return {'Precision': 'double', 'DeviceIndex': str(int(device_index))}
+
+
+def _context(msm, model, evaluator):
+    platform = evaluator['platform']
+    requested = evaluator['requested']
+    options = {'platform_properties': requested.copy()} if requested else {}
+    context = msm.convert(model, to_form='openmm.Context', platform=platform, **options)
+    actual = context.getPlatform()
+    _require(
+        actual.getName() == platform,
+        'platform',
+        'OpenMM must use the requested platform.',
+    )
+    effective = {}
+    if platform == 'CUDA':
+        effective = {
+            name: actual.getPropertyValue(context, name)
+            for name in ('Precision', 'DeviceIndex', 'DeviceName')
+        }
+    check_platform_properties(platform, requested, effective)
+    _require(
+        evaluator.setdefault('effective', effective) == effective,
+        'platform',
+        'Use the same execution properties for all three roles.',
+    )
+    return context
+
+
+def _energy(quantity):
+    return puw.get_value(quantity, to_unit=_UNIT, value_type=float)
+
+
+def _role_energies(msm, carrier, imported, order, role, evaluator):
     report = imported['report']
     force_names = {force['index']: force['name'] for force in report['forces']}
     gbsa_group = report['gbsa_group']
     mm_groups = report['mm_groups']
-    _require(
-        len(force_names) == len(report['forces'])
-        and len(set(force_names.values())) == len(force_names)
-        and len(force_names) == len(mm_groups) + 1
-        and gbsa_group not in mm_groups
-        and set(force_names) == {gbsa_group, *mm_groups},
-        role,
-        'The admitted AMBER model must expose distinct MM and GBSA force terms.',
-    )
-    context = msm.convert(
-        imported['system'], to_form='openmm.Context', platform=_REFERENCE_PLATFORM
-    )
+    context = _context(msm, imported['system'], evaluator)
     query = msm.molecular_mechanics.get_potential_energy
     axis = imported['atom_map']['output_to_source_atom_indices']
     for index in order:
@@ -46,16 +97,24 @@ def _role_energies(msm, carrier, imported, order, role):
                 coordinates=True,
             )
             msm.set(context, element='atom', coordinates=xyz)
-            contributions = {
-                name: puw.get_value(value, to_unit=_UNIT, value_type=float)
-                for name, value in query(context, decomposition=True).items()
-            }
-            mm = fsum(contributions[force_names[group]] for group in mm_groups)
-            gbsa = contributions[force_names[gbsa_group]]
-            total = puw.get_value(query(context), to_unit=_UNIT, value_type=float)
+            if evaluator['energy_query'] == 'grouped':
+                mm = _energy(query(context, force_groups=mm_groups))
+                gbsa = _energy(query(context, force_groups=[gbsa_group]))
+            else:
+                contributions = {
+                    name: _energy(value)
+                    for name, value in query(context, decomposition=True).items()
+                }
+                _require(
+                    set(contributions) == set(force_names.values()),
+                    role,
+                    'The decomposed terms must match the imported force inventory.',
+                )
+                mm = fsum(contributions[force_names[group]] for group in mm_groups)
+                gbsa = contributions[force_names[gbsa_group]]
+            total = _energy(query(context))
             _require(
-                set(contributions) == set(force_names.values())
-                and all(isfinite(value) for value in (mm, gbsa, total))
+                all(isfinite(value) for value in (mm, gbsa, total))
                 and isclose(fsum((mm, gbsa)), total, rel_tol=1e-12, abs_tol=1e-8),
                 role,
                 'The finite MM and GBSA terms must reproduce the reported system total.',
@@ -76,6 +135,9 @@ def estimate_mm_gbsa(
     preparation,
     structure_indices,
     population='Supplied bound structures',
+    platform='Reference',
+    device_index=None,
+    energy_query='grouped',
     experimental=False,
     skip_digestion=False,
 ):
@@ -88,13 +150,17 @@ def estimate_mm_gbsa(
 
     MolSysMT checks model inheritance before any energy evaluation. A
     failed comparison raises MMGBSAInheritanceError with the provider
-    report. Energies use the OpenMM Reference platform and the OBC2/ACE
-    profile. The detached MMGBSAResult preserves the reported model and
-    inheritance evidence and per-structure energies in kJ/mol.
+    report. Use platform='Reference' (default) or platform='CUDA' with
+    a visible logical device_index for double precision. The grouped
+    query reads MM and OBC2/ACE separately. Use energy_query='decomposed'
+    to repeat the original per-force reduction. Both check an independent
+    total. The detached result preserves the execution settings, model
+    and inheritance evidence and per-structure energies in kJ/mol.
     """
     import molsysmt as msm
 
     require_opt_in(experimental)
+    requested = _execution_options(platform, device_index, energy_query)
     _require(text(population), 'population', 'Describe the supplied bound structures.')
     manifest = json_copy(preparation, 'preparation')
     _require(
@@ -117,23 +183,26 @@ def estimate_mm_gbsa(
         len(versions) == 1, 'amber_evidence', 'Use one OpenMM version for all roles.'
     )
     (openmm_version,) = versions
+    evaluator = {
+        'name': 'MolSysMT / OpenMM',
+        'version': f'{msm.__version__} / {openmm_version}',
+        'platform': platform,
+        'energy_query': energy_query,
+        'requested': requested,
+    }
     frames = [
         {'structure_index': index, 'chemical_state_index': state, 'systems': {}}
         for index in order
     ]
     for role in ROLES:
-        energies = _role_energies(msm, carrier, models[role], order, role)
+        energies = _role_energies(msm, carrier, models[role], order, role, evaluator)
         for frame, energy in zip(frames, energies, strict=True):
             frame['systems'][role] = energy
     return MMGBSAResult._from_frames(
         manifest,
         order,
         frames,
-        {
-            'name': 'MolSysMT / OpenMM',
-            'version': f'{msm.__version__} / {openmm_version}',
-            'platform': _REFERENCE_PLATFORM,
-        },
+        evaluator,
         population,
         amber_evidence=amber_evidence,
     )

@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 
 import bindingmt as bmt
-from bindingmt.exceptions import CapabilityMismatchError
+from bindingmt.exceptions import CapabilityMismatchError, MMGBSAEvaluationError
 from bindingmt.free_energy import (
     MMGBSAResult,
     estimate_mm_gbsa,
@@ -401,10 +401,16 @@ def test_detached_read_without_engine(arguments, tmp_path):
         result.save(path)
     with pytest.raises(bmt.exceptions.ArgumentError):
         MMGBSAResult.read(path)
+    _check_without_openmm(path, result)
+    path.write_text('{"format": 1, "format": 2}')
+    with pytest.raises(bmt.exceptions.ArgumentError, match='Duplicate'):
+        MMGBSAResult.read(path, experimental=True)
+
+
+def _check_without_openmm(path, result):
     check = """
 import importlib.abc
 import sys
-from pathlib import Path
 
 class MissingOpenMM(importlib.abc.MetaPathFinder):
     def find_spec(self, fullname, path=None, target=None):
@@ -414,20 +420,25 @@ class MissingOpenMM(importlib.abc.MetaPathFinder):
 sys.meta_path.insert(0, MissingOpenMM())
 sys.path.insert(0, sys.argv[1])
 from bindingmt.free_energy import MMGBSAResult
-snapshot = MMGBSAResult.read('endpoint.json', experimental=True)
-assert snapshot.record_id == sys.argv[2]
-assert snapshot.to_dict()['structure_indices'] == [2, 1, 0]
+snapshot = MMGBSAResult.read(sys.argv[2], experimental=True)
+assert snapshot.to_dict()['content_sha256'] == sys.argv[3]
 assert 'openmm' not in sys.modules
 """
     root = Path(bmt.__file__).resolve().parent.parent
     subprocess.run(
-        [sys.executable, '-I', '-B', '-c', check, str(root), result.record_id],
+        [
+            sys.executable,
+            '-I',
+            '-B',
+            '-c',
+            check,
+            str(root),
+            str(path),
+            result.to_dict()['content_sha256'],
+        ],
         check=True,
-        cwd=tmp_path,
+        cwd=path.parent,
     )
-    path.write_text('{"format": 1, "format": 2}')
-    with pytest.raises(bmt.exceptions.ArgumentError, match='Duplicate'):
-        MMGBSAResult.read(path, experimental=True)
 
 
 @pytest.fixture
@@ -493,18 +504,224 @@ def test_evaluated_amber_reimports_three_models_without_scoring(
         altered.verify_inputs(carrier, topologies=paths)
 
 
-def test_evaluated_amber_reference_frame(evaluated_amber):
+@pytest.mark.parametrize('query_mode', ['grouped', 'decomposed'])
+def test_evaluated_amber_reference_frame(evaluated_amber, monkeypatch, query_mode):
+    import molsysmt as msm
+
     record, carrier, paths = evaluated_amber
+    calls = []
+    original = msm.molecular_mechanics.get_potential_energy
+
+    def observe(context, **kwargs):
+        calls.append(kwargs)
+        return original(context, **kwargs)
+
+    monkeypatch.setattr(msm.molecular_mechanics, 'get_potential_energy', observe)
+    options = {} if query_mode == 'grouped' else {'energy_query': query_mode}
     result = estimate_mm_gbsa(
         carrier,
         topologies=paths,
         preparation=record['preparation'],
         structure_indices=record['structure_indices'][:1],
         experimental=True,
+        **options,
     )
-    actual = result.to_dict()['frames'][0]
+    saved = result.to_dict()
+    assert saved['format_version'] == '0.3'
+    assert saved['evaluator']['energy_query'] == query_mode
+    assert saved['evaluator']['platform'] == 'Reference'
+    assert saved['evaluator']['requested'] == saved['evaluator']['effective'] == {}
+    assert MMGBSAResult(saved, experimental=True).to_dict() == saved
+    expected = []
+    actual = saved['frames'][0]
     for role in ROLES:
+        model = saved['amber_evidence']['models'][role]
+        if query_mode == 'grouped':
+            expected.extend(
+                [
+                    {'force_groups': model['mm_groups']},
+                    {'force_groups': [model['gbsa_group']]},
+                    {},
+                ]
+            )
+        else:
+            expected.extend([{'decomposition': True}, {}])
         for term in TERMS:
             assert actual['systems'][role][term] == pytest.approx(
                 record['frames'][0]['systems'][role][term], rel=0, abs=1e-6
             )
+    assert calls == expected
+
+
+@pytest.mark.parametrize(
+    'options',
+    [
+        {'platform': 'CPU'},
+        {'platform': 'CUDA'},
+        {'device_index': 0},
+        {'platform': 'CUDA', 'device_index': -1},
+        {'platform': 'CUDA', 'device_index': True},
+        {'platform': 'CUDA', 'device_index': '0,1'},
+        {'energy_query': 'auto'},
+    ],
+)
+def test_invalid_execution_request_precedes_import(evaluated_amber, options):
+    record, _, paths = evaluated_amber
+    with pytest.raises(
+        bmt.exceptions.ArgumentError, match='platform|device_index|energy_query'
+    ):
+        estimate_mm_gbsa(
+            'missing.h5msm',
+            topologies=paths,
+            preparation=record['preparation'],
+            structure_indices=[0],
+            experimental=True,
+            **options,
+        )
+
+
+@pytest.mark.parametrize('defect', ['overlap', 'missing', 'swap', 'bool', 'name'])
+def test_invalid_force_inventory(evaluated_amber, defect):
+    record, _, _ = evaluated_amber
+    model = record['amber_evidence']['models']['ligand']
+    if defect == 'overlap':
+        model['mm_groups'][0] = model['gbsa_group']
+    elif defect == 'missing':
+        model['mm_groups'].pop()
+    elif defect == 'swap':
+        model['mm_groups'][0], model['gbsa_group'] = (
+            model['gbsa_group'],
+            model['mm_groups'][0],
+        )
+    elif defect == 'bool':
+        model['mm_groups'][0] = False
+    else:
+        model['forces'][0]['name'] = model['forces'][1]['name']
+    rehash(record)
+    with pytest.raises(bmt.exceptions.ArgumentError, match='MM groups'):
+        MMGBSAResult(record, experimental=True)
+
+
+def test_inconsistent_live_total_is_rejected(evaluated_amber, monkeypatch):
+    import molsysmt as msm
+
+    record, carrier, paths = evaluated_amber
+
+    def inconsistent(context, **kwargs):
+        return bmt.pyunitwizard.quantity(1.0, 'kJ/mol')
+
+    monkeypatch.setattr(msm.molecular_mechanics, 'get_potential_energy', inconsistent)
+    with pytest.raises(MMGBSAEvaluationError) as error:
+        estimate_mm_gbsa(
+            carrier,
+            topologies=paths,
+            preparation=record['preparation'],
+            structure_indices=[3],
+            experimental=True,
+        )
+    assert error.value.role == 'complex'
+    assert error.value.structure_index == 3
+    assert 'reproduce the reported system total' in str(error.value.__cause__)
+
+
+def test_cuda_context_and_detached_evidence(evaluated_amber, monkeypatch):
+    """Check the CUDA contract on a host without requiring a CUDA plugin."""
+    import molsysmt as msm
+
+    record, carrier, paths = evaluated_amber
+    requested = {'Precision': 'double', 'DeviceIndex': '2'}
+    effective = {**requested, 'DeviceName': 'test GPU'}
+    contexts = []
+
+    class Platform:
+        def getName(self):
+            return 'CUDA'
+
+        def getPropertyValue(self, context, name):
+            assert context is self
+            return effective[name]
+
+        def getPlatform(self):
+            return self
+
+    def convert(model, **options):
+        assert options == dict(
+            to_form='openmm.Context', platform='CUDA', platform_properties=requested
+        )
+        contexts.append(Platform())
+        return contexts[-1]
+
+    def query(context, **options):
+        role = ROLES[contexts.index(context)]
+        model = record['amber_evidence']['models'][role]
+        groups = options.get('force_groups')
+        term = (
+            'total'
+            if groups is None
+            else ('mm' if groups == model['mm_groups'] else 'gbsa')
+        )
+        return bmt.pyunitwizard.quantity(
+            record['frames'][0]['systems'][role][term], 'kJ/mol'
+        )
+
+    monkeypatch.setattr(msm, 'convert', convert)
+    monkeypatch.setattr(msm, 'set', lambda *args, **kwargs: None)
+    monkeypatch.setattr(msm.molecular_mechanics, 'get_potential_energy', query)
+    result = estimate_mm_gbsa(
+        carrier,
+        topologies=paths,
+        preparation=record['preparation'],
+        structure_indices=[record['structure_indices'][0]],
+        platform='CUDA',
+        device_index=2,
+        experimental=True,
+    )
+    assert len(contexts) == 3
+    saved = result.to_dict()
+    assert saved['evaluator']['effective'] == effective
+    assert saved['evaluator']['requested'] == requested
+    endpoint = carrier.with_name('cuda.json')
+    result.save(endpoint)
+    _check_without_openmm(endpoint, result)
+    reopened = MMGBSAResult(saved, experimental=True)
+    assert reopened.to_dict() == saved
+    reopened.verify_inputs(carrier, topologies=paths)
+    assert len(contexts) == 3
+    for field, value in [
+        ('Precision', 'mixed'),
+        ('DeviceIndex', '0'),
+        ('DeviceName', ''),
+    ]:
+        broken = result.to_dict()
+        broken['evaluator']['effective'][field] = value
+        rehash(broken)
+        with pytest.raises(bmt.exceptions.ArgumentError, match='CUDA double'):
+            MMGBSAResult(broken, experimental=True)
+    for field, value in [
+        ('platform', 'Reference'),
+        ('energy_query', 'unknown'),
+        ('version', 'msm / other'),
+    ]:
+        broken = result.to_dict()
+        broken['evaluator'][field] = value
+        rehash(broken)
+        with pytest.raises(bmt.exceptions.ArgumentError):
+            MMGBSAResult(broken, experimental=True)
+    for field in ('requested', 'effective', 'energy_query'):
+        broken = result.to_dict()
+        del broken['evaluator'][field]
+        rehash(broken)
+        with pytest.raises(bmt.exceptions.ArgumentError):
+            MMGBSAResult(broken, experimental=True)
+    effective['Precision'] = 'mixed'
+    with pytest.raises(bmt.exceptions.ArgumentError, match='CUDA double'):
+        estimate_mm_gbsa(
+            carrier,
+            topologies=paths,
+            preparation=record['preparation'],
+            structure_indices=[3],
+            platform='CUDA',
+            device_index=2,
+            experimental=True,
+        )
+    assert len(contexts) == 4

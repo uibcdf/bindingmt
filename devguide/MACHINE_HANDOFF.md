@@ -11,8 +11,9 @@ need MolSysMT `75bbb6a46` from the start of the example.
 
 The [MM/GBSA study](mm_gbsa_openmm_study.md) uses that MolSysMT revision
 and the candidate wheel for its [Reference query comparison](validation/data/free_energy_queries_2026-12-14/README.md#replay-and-custody).
-Check the shared manifest before rerunning. The 181L/187L preparation
-and independent-replica protocol remain to be registered.
+Check the shared manifest before rerunning. Use the [execution record](validation/data/free_energy_execution_2026-12-14/README.md)
+for the new estimator, both query modes and the deposited 181L/187L
+inputs. Confirm C-terminal treatment before preparing the pilot.
 
 Reproduce the [TIMs area comparison](checkpoints/2026-12-14_tims_area_matching.md#offline-replay)
 with the shared input ZIP and the earlier TcTIM records. Python alone
@@ -207,8 +208,8 @@ The [GPU invocation](validation/data/free_energy_lysozyme_cuda_2026-12-02/README
 records the historical compiler setup. For a new run use the current
 driver and verify compiler compatibility in task-owned scratch.
 [MolSysMT #715](https://git.uibcdf.org/MolI/molsysmt/issues/715) now
-provides per-context controls. Repeat the four-frame check through the
-BindingMT evaluator before advertising CUDA support.
+provides per-context controls. The [four-frame replay](validation/data/free_energy_execution_2026-12-14/README.md#numerical-replay)
+checks CUDA double and Reference through the BindingMT evaluator.
 [AMBER model request](https://git.uibcdf.org/MolI/molsysmt/issues/711) ·
 [Selection defect](https://git.uibcdf.org/MolI/molsysmt/issues/710) ·
 [Provider controls](validation/data/free_energy_openmm_2026-12-01/README.md#molsysmt-provider-operations-on-2026-12-02).

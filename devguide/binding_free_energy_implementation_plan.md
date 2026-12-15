@@ -49,18 +49,19 @@ run through its reported-component result API. [Live importer replay](validation
 ## Available on the 0.5.0 development branch
 
 `bindingmt.free_energy.estimate_mm_gbsa` evaluates ordered fixed-state
-H5MSM structures on OpenMM Reference. Before creating a Context, it requires
+H5MSM structures on OpenMM Reference or CUDA double. Before creating a Context, it requires
 successful inheritance reports for both isolated AMBER models. It records
 the three model reports, both inheritance reports and the endpoint energies
-in result format 0.2. The detached reader also accepts format 0.1 results
-from `MMGBSAResult.from_components`. [Live endpoint](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#bindingmt-live-endpoint).
+in result format 0.3. The detached reader also accepts the [0.2 Reference
+results](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#bindingmt-live-endpoint)
+and 0.1 results from `MMGBSAResult.from_components`.
 
-The [December 14 study](mm_gbsa_openmm_study.md) measures grouped energy
-queries and prioritizes their regression checks. MolSysMT now supplies
-[per-context properties](https://git.uibcdf.org/MolI/molsysmt/issues/715).
-Before extending `estimate_mm_gbsa`, qualify CUDA double on the four
-frozen geometries, verify the effective device and precision and version
-the evaluator evidence for readback. The current runtime remains Reference.
+The [execution guide](validation/data/free_energy_execution_2026-12-14/README.md)
+uses grouped energy queries by default. `energy_query="decomposed"`
+retains the per-force reduction. Reference remains the default platform.
+Use `platform="CUDA"` with one explicit logical `device_index` to request
+double precision through [per-context properties](https://git.uibcdf.org/MolI/molsysmt/issues/715).
+Check the effective platform, device and precision for every role.
 
 `bindingmt.free_energy.validate_mm_gbsa_preparation` verifies the four
 input digests and the self-contained H5MSM 1.0 carrier. MolSysMT composes
@@ -131,7 +132,7 @@ report and live AMBER energy query. 3PTB remains the charged-site alternative.
 
 Provide the three files by role and use `population` to describe the bound
 structures. The source profile requires a MolSysMT installation that exposes
-the mapped importer and parameter comparator. MolSysMT owns the OpenMM and
+the mapped importer, parameter comparator and group query. MolSysMT owns the OpenMM and
 ParmEd dependencies.
 
 ```python
@@ -208,7 +209,9 @@ prepared axis must have coordinates in the fixed-state H5MSM.
    initial Reference platform, use `msm.convert(model["system"], to_form="openmm.Context",
    platform="Reference")`, then `msm.set(context, element="atom",
    coordinates=xyz)` for each structure. Query totals and individual terms
-   with `msm.molecular_mechanics.get_potential_energy`. Its
+   with `msm.molecular_mechanics.get_potential_energy`. The default reads
+   the combined MM groups, the GBSA group and the independent total.
+   For the earlier per-force calculation, its
    `decomposition=True` route on a live Context requires a distinct group for
    each force. Receive the prepared model and its force identities with this
    grouping established by MolSysMT before Context creation. BindingMT
@@ -229,7 +232,7 @@ prepared axis must have coordinates in the fixed-state H5MSM.
    Preserve whether the inputs are trajectory frames, selected poses
    or another documented population.
 3. Return a detached `MMGBSAResult` with `format="bindingmt.mm_gbsa_result"`,
-   `format_version="0.2"` and `origin="evaluated_amber"`. Use the existing exclusive save, digest
+   `format_version="0.3"` and `origin="evaluated_amber"`. Use the existing exclusive save, digest
    and strict JSON read conventions. Include the endpoint definition,
    preparation manifest digest, input roles and digests,
    atom maps, chemical-state and frame IDs, preparation, evaluator,
@@ -313,7 +316,10 @@ protein sequences, anchored at 181L. Their experimental ΔG° values,
 uncertainties and 302 K assay temperature are archived per ligand.
 First review the 181L and 187L preparations together. Register the common
 sampling protocol and independent replicate identities before extending
-to all five. Use the [pilot controls and contrast rules](mm_gbsa_openmm_study.md#the-first-ligand-comparison)
+to all five. The [five verified crystal inputs](validation/data/free_energy_execution_2026-12-14/README.md#pilot-inputs-before-preparation)
+share an unobserved C-terminal pair. Resolve the construct and
+[mapped parameterization](https://git.uibcdf.org/MolI/molsysmt/issues/752)
+before scoring. Use the [pilot controls and contrast rules](mm_gbsa_openmm_study.md#the-first-ligand-comparison)
 to distinguish starting-state sensitivity from a change of solvent model.
 The 4W52–4W54 deposits introduce a second construct and are tracked separately.
 [Registered affinity series and 3PTB assay](validation/data/free_energy_lysozyme_2026-12-02/README.md#affinity-series-anchored-at-181l) ·

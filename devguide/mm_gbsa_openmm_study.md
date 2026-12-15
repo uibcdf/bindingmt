@@ -5,6 +5,10 @@ Study of 2026-12-14 for [BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/is
 · [Numerical experiment](validation/data/free_energy_queries_2026-12-14/README.md)
 · [L99A pilot](#the-first-ligand-comparison)
 
+**Subsequent implementation.** The [execution record](validation/data/free_energy_execution_2026-12-14/README.md)
+supersedes the implementation status at the time of this review. It
+covers the grouped default, CUDA double and the five crystal inputs.
+
 **Keep the present OBC2/ACE calculation as the reference.** First reduce
 the cost of reading the same energies, qualify CUDA double and measure how
 sensitive the ligand contrasts are to starting geometry and sampling.

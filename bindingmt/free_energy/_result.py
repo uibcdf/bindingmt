@@ -32,6 +32,7 @@ from ._preparation import (
 _UNIT = 'kJ/mol'
 _TERMS = ('mm', 'gbsa', 'total')
 _REFERENCE_PLATFORM = 'Reference'
+_ENERGY_QUERIES = ('grouped', 'decomposed')
 _ENDPOINT = {
     'method': 'single_trajectory_mm_gbsa',
     'difference': 'complex - receptor - ligand',
@@ -62,6 +63,57 @@ _AMBER_SETTINGS = {
 }
 
 
+def _check_force_groups(model, role):
+    """Require the complete force partition assigned by the mapped AMBER importer."""
+    forces = model.get('forces')
+    mm = model.get('mm_groups')
+    gb = model.get('gbsa_group')
+    _require(
+        isinstance(forces, list)
+        and 2 <= len(forces) <= 32
+        and all(
+            isinstance(force, Mapping)
+            and type(force.get('index')) is int
+            and text(force.get('name'))
+            and text(force.get('type'))
+            for force in forces
+        )
+        and len({force['name'] for force in forces}) == len(forces)
+        and {force['index'] for force in forces} == set(range(len(forces)))
+        and type(gb) is int
+        and [f['index'] for f in forces if f['type'] == 'GBSAOBCForce'] == [gb]
+        and isinstance(mm, list)
+        and len(mm) == len(forces) - 1
+        and all(type(index) is int for index in mm)
+        and set(mm) == set(range(len(forces))) - {gb},
+        role,
+        'Require distinct MM groups and one separate OBC2/ACE group covering all forces.',
+    )
+
+
+def check_platform_properties(platform, requested, effective):
+    """Match the recorded properties to the two supported execution profiles."""
+    if platform == _REFERENCE_PLATFORM:
+        keys(requested, set(), 'requested')
+        keys(effective, set(), 'effective')
+        return
+    _require(platform == 'CUDA', 'platform', 'Use Reference or CUDA.')
+    keys(requested, {'Precision', 'DeviceIndex'}, 'requested')
+    keys(effective, {*requested, 'DeviceName'}, 'effective')
+    device = requested['DeviceIndex']
+    _require(
+        requested['Precision'] == 'double'
+        and text(device)
+        and device.isascii()
+        and device.isdecimal()
+        and (device == '0' or not device.startswith('0'))
+        and all(effective[k] == v for k, v in requested.items())
+        and text(effective['DeviceName']),
+        'evaluator',
+        'Require CUDA double precision on the single requested logical device.',
+    )
+
+
 def check_amber_evidence(evidence, manifest, structures, axes):
     """Verify the provider reports belong to this admitted result."""
     field = 'amber_evidence'
@@ -75,6 +127,7 @@ def check_amber_evidence(evidence, manifest, structures, axes):
     carrier = None
     for role, model in models.items():
         _require(isinstance(model, Mapping), field, 'Supply the MolSysMT model report.')
+        _check_force_groups(model, role)
         # The provider's amber_obc2_ace_model@1 wire digest uses default
         # JSON separators and the composed carrier axis in particle order.
         payload = [
@@ -238,6 +291,7 @@ def _record(
     population,
     *,
     producer_version,
+    format_version,
     saved,
     amber_evidence=None,
 ):
@@ -256,6 +310,13 @@ def _record(
     structures = structure_axis(structure_indices)
     evaluator = json_copy(evaluator, 'evaluator')
     evaluator_fields = {'name', 'version', 'platform'}
+    _require(
+        (format_version == '0.1') == (amber_evidence is None),
+        'amber_evidence',
+        'Retain AMBER evidence for each evaluated result.',
+    )
+    if format_version == '0.3':
+        evaluator_fields.update({'energy_query', 'requested', 'effective'})
     if saved or amber_evidence is None:
         evaluator_fields.add('energy_ref')
     keys(evaluator, evaluator_fields, 'evaluator')
@@ -296,11 +357,26 @@ def _record(
     if amber_evidence is not None:
         amber_evidence = json_copy(amber_evidence, 'amber_evidence')
         _require(
-            manifest['model_format'] == 'amber_prmtop'
-            and evaluator['platform'] == _REFERENCE_PLATFORM,
+            manifest['model_format'] == 'amber_prmtop',
             'amber_evidence',
-            'The evaluated AMBER profile uses the Reference platform.',
+            'Evaluated AMBER results require the three AMBER topologies.',
         )
+        if format_version == '0.2':
+            _require(
+                evaluator['platform'] == _REFERENCE_PLATFORM,
+                'platform',
+                'The 0.2 evaluated AMBER profile uses Reference.',
+            )
+        else:
+            _require(
+                evaluator['name'] == 'MolSysMT / OpenMM'
+                and evaluator['energy_query'] in _ENERGY_QUERIES,
+                'evaluator',
+                'Declare the MolSysMT / OpenMM energy query.',
+            )
+            check_platform_properties(
+                evaluator['platform'], evaluator['requested'], evaluator['effective']
+            )
         check_amber_evidence(
             amber_evidence,
             manifest,
@@ -310,6 +386,20 @@ def _record(
                 for role, report in maps.items()
             },
         )
+        if format_version == '0.3':
+            provider, separator, engine = evaluator['version'].partition(' / ')
+            _require(
+                text(provider)
+                and separator
+                and text(engine)
+                and all(
+                    isinstance(model.get('software'), Mapping)
+                    and model['software'].get('openmm') == engine
+                    for model in amber_evidence['models'].values()
+                ),
+                'evaluator',
+                'The OpenMM version must match the three imported models.',
+            )
         submitted = [
             {
                 key: row[key]
@@ -324,7 +414,7 @@ def _record(
 
     record = {
         'format': 'bindingmt.mm_gbsa_result',
-        'format_version': '0.1' if amber_evidence is None else '0.2',
+        'format_version': format_version,
         'experimental': True,
         'record_id': record_id,
         'origin': 'reported_components'
@@ -379,12 +469,12 @@ class MMGBSAResult(_InterfaceRecordIO):
             'summary',
             'content_sha256',
         }
-        if record.get('format_version') == '0.2':
+        if record.get('format_version') in ('0.2', '0.3'):
             fields.add('amber_evidence')
         keys(record, fields, 'record')
         _require(
             record['format'] == 'bindingmt.mm_gbsa_result'
-            and record['format_version'] in ('0.1', '0.2')
+            and record['format_version'] in ('0.1', '0.2', '0.3')
             and record['content_sha256'] == _digest(record),
             'record',
             'Supply an intact MM/GBSA result with a supported version and content digest.',
@@ -398,6 +488,7 @@ class MMGBSAResult(_InterfaceRecordIO):
             record['evaluator'],
             record['population'],
             producer_version=record['producer']['version'],
+            format_version=record['format_version'],
             saved=True,
             amber_evidence=record.get('amber_evidence'),
         )
@@ -462,6 +553,7 @@ class MMGBSAResult(_InterfaceRecordIO):
             evaluator,
             population,
             producer_version=__version__,
+            format_version='0.1' if amber_evidence is None else '0.3',
             saved=False,
             amber_evidence=amber_evidence,
         )
@@ -473,12 +565,13 @@ class MMGBSAResult(_InterfaceRecordIO):
     def verify_inputs(self, complex_h5msm, *, topologies):
         """Verify relocated inputs, reimporting evaluated AMBER models without scoring.
 
-        A 0.2 result requires the MolSysMT AMBER importer and its OpenMM
-        dependencies for this check. Detached reading remains independent
+        Evaluated results require the MolSysMT AMBER importer and its OpenMM
+        dependencies for this check, including results recorded on CUDA.
+        This check never creates a Context. Detached reading remains independent
         of the engine. Reported components retain their 0.1 input checks.
         """
         record = self.to_dict()
-        if record['format_version'] == '0.2':
+        if record['origin'] == 'evaluated_amber':
             admission, _, _, observed = admit_amber_models(
                 complex_h5msm,
                 topologies,
@@ -502,6 +595,9 @@ class MMGBSAResult(_InterfaceRecordIO):
                             'carrier_sha256',
                             'system_sha256',
                             'topology_sha256',
+                            'forces',
+                            'mm_groups',
+                            'gbsa_group',
                         )
                     ),
                     'amber_evidence',

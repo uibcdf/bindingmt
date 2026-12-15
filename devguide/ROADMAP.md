@@ -5,8 +5,10 @@ before any tag decision. Keep Sc work on hold. Praxis owns the
 [1TCD protocol](checkpoints/2026-12-14_candidate_review.md#series-handoff).
 For the [L99A study](mm_gbsa_openmm_study.md#the-first-ligand-comparison)
 register 181L and 187L preparations and a common sampling protocol before
-expanding to five ligands. Qualify grouped Reference queries and CUDA
-double separately. The [time comparison](validation/data/free_energy_queries_2026-12-14/README.md)
+expanding to five ligands. The [execution record](validation/data/free_energy_execution_2026-12-14/README.md)
+includes the grouped default and CUDA double. Resolve the common
+missing terminal residues and [AMBER mapping](https://git.uibcdf.org/MolI/molsysmt/issues/752).
+The [time comparison](validation/data/free_energy_queries_2026-12-14/README.md)
 covers the query stage only.
 
 The [three TIMs comparisons](checkpoints/2026-12-14_tims_area_matching.md)
@@ -642,8 +644,8 @@ the frozen geometries, including the change in sign as the original short
 contacts relax. The [Ixtlilton platform comparison](validation/data/free_energy_lysozyme_cuda_2026-12-02/README.md)
 records the cost of reusing the three contexts.
 [MolSysMT #715](https://git.uibcdf.org/MolI/molsysmt/issues/715) delivered
-per-context CUDA precision and device configuration. BindingMT still
-needs evaluator evidence and readback for that platform.
+per-context CUDA precision and device configuration. The 0.3 record
+retains the query mode and verified execution properties.
 [Importer replay](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#replay-through-the-public-amber-importer) ·
 [MolSysMT #711](https://git.uibcdf.org/MolI/molsysmt/issues/711).
 

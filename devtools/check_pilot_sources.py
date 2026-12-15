@@ -101,6 +101,8 @@ def main():
         'amber_import': callable(
             getattr(msm.molecular_mechanics, 'import_amber_model', None)
         ),
+        'grouped_energies': 'force_groups'
+        in signature(msm.molecular_mechanics.get_potential_energy).parameters,
         'parameter_inheritance': callable(
             getattr(
                 msm.molecular_mechanics, 'compare_amber_parameter_inheritance', None
