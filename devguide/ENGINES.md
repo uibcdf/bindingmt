@@ -72,8 +72,12 @@ MolSysMT-backed MM/GBSA endpoint with prepared AMBER inputs. MolSysMT
 owns model preparation, coordinate queries, optional OpenMM activation
 and per-force energy queries. BindingMT requests the physical profile
 and combines the returned terms. The experimental implementation evaluates
-the verified AMBER inputs on OpenMM Reference. CUDA precision and device
-selection are tracked under [MolSysMT #715](https://git.uibcdf.org/MolI/molsysmt/issues/715).
+the verified AMBER inputs on OpenMM Reference. MolSysMT has delivered
+[force-group queries](https://git.uibcdf.org/MolI/molsysmt/issues/692)
+and [per-context CUDA properties](https://git.uibcdf.org/MolI/molsysmt/issues/715).
+The [execution study](mm_gbsa_openmm_study.md#execution-improvements-in-order)
+measures the former and defines how to receive the latter. Alternative
+solvation models still require their own mapped provider contracts.
 
 ## Rust question
 

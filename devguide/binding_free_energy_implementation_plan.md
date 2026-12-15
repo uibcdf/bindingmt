@@ -55,10 +55,12 @@ the three model reports, both inheritance reports and the endpoint energies
 in result format 0.2. The detached reader also accepts format 0.1 results
 from `MMGBSAResult.from_components`. [Live endpoint](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#bindingmt-live-endpoint).
 
-The CUDA double control supplies the Reference comparison and the limits
-for a live CUDA replay. Extend `estimate_mm_gbsa` after MolSysMT exposes
-per-Context properties and the effective device and precision can be
-verified. [MolSysMT #715](https://git.uibcdf.org/MolI/molsysmt/issues/715).
+The [December 14 study](mm_gbsa_openmm_study.md) measures grouped energy
+queries and prioritizes their regression checks. MolSysMT now supplies
+[per-context properties](https://git.uibcdf.org/MolI/molsysmt/issues/715).
+Before extending `estimate_mm_gbsa`, qualify CUDA double on the four
+frozen geometries, verify the effective device and precision and version
+the evaluator evidence for readback. The current runtime remains Reference.
 
 `bindingmt.free_energy.validate_mm_gbsa_preparation` verifies the four
 input digests and the self-contained H5MSM 1.0 carrier. MolSysMT composes
@@ -203,7 +205,7 @@ prepared axis must have coordinates in the fixed-state H5MSM.
 ### Evaluate and record
 
 1. Reuse one MolSysMT-created OpenMM Context per admitted model. On the
-   initial Reference platform, use `msm.convert(model, to_form="openmm.Context",
+   initial Reference platform, use `msm.convert(model["system"], to_form="openmm.Context",
    platform="Reference")`, then `msm.set(context, element="atom",
    coordinates=xyz)` for each structure. Query totals and individual terms
    with `msm.molecular_mechanics.get_potential_energy`. Its
@@ -212,11 +214,12 @@ prepared axis must have coordinates in the fixed-state H5MSM.
    grouping established by MolSysMT before Context creation. BindingMT
    collects each identified contribution once under MM or GBSA and checks
    their sum against the total. Each model recomputes its own Born radii.
-   The alternative grouped query remains under MolSysMT #692. MolSysMT owns
+   The [grouped-query probe](validation/data/free_energy_queries_2026-12-14/README.md)
+   reproduced all signed terms with independent totals. MolSysMT owns
    optional OpenMM activation and availability diagnostics. Check detached
    result reading in a cold process with the engine unavailable.
    [Per-force evaluation](https://git.uibcdf.org/MolI/molsysmt/issues/629) ·
-   [Grouped-energy proposal](https://git.uibcdf.org/MolI/molsysmt/issues/692).
+   [Grouped energies](https://git.uibcdf.org/MolI/molsysmt/issues/692).
 2. Convert through PyUnitWizard. Compute `C − R − L` per frame for
    both terms and the total before rounding. Report the arithmetic
    mean of the paired differences with equal weight per supplied frame.
@@ -288,6 +291,8 @@ For a reference using another nonpolar surface model,
 isolate polar GB in a reference-only evaluation with the ACE coefficient set
 to zero. Report the terms actually compared and the coverage of ACE.
 The production result retains the combined OBC2/ACE energy.
+[MolSysMT #751](https://git.uibcdf.org/MolI/molsysmt/issues/751)
+requests a mapped polar-only control for routine analysis of the two terms.
 [OpenMM GBSA force](https://docs.openmm.org/latest/api-python/generated/openmm.openmm.GBSAOBCForce.html) ·
 [OpenMM AMBER implicit solvent](https://docs.openmm.org/latest/userguide/application/02_running_sims.html#amber-implicit-solvent).
 
@@ -306,8 +311,10 @@ and appropriate experimental conditions.
 Start with the five registered lysozyme structures with matching observed
 protein sequences, anchored at 181L. Their experimental ΔG° values,
 uncertainties and 302 K assay temperature are archived per ligand.
-Prescribe one preparation and equilibrium sampling protocol with independent
-replicates across the five ligands before comparing their endpoint means to experiment.
+First review the 181L and 187L preparations together. Register the common
+sampling protocol and independent replicate identities before extending
+to all five. Use the [pilot controls and contrast rules](mm_gbsa_openmm_study.md#the-first-ligand-comparison)
+to distinguish starting-state sensitivity from a change of solvent model.
 The 4W52–4W54 deposits introduce a second construct and are tracked separately.
 [Registered affinity series and 3PTB assay](validation/data/free_energy_lysozyme_2026-12-02/README.md#affinity-series-anchored-at-181l) ·
 [Endpoint definition](binding_free_energy_design.md#what-the-first-number-means).

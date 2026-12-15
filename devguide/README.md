@@ -2,6 +2,8 @@
 
 Start with the [December 14 candidate review](checkpoints/2026-12-14_candidate_review.md)
 for the integrated source, the TIMs findings and the proposed L99A study.
+The [MM/GBSA review](mm_gbsa_openmm_study.md) compares implementations,
+reports the grouped-query experiment and sets out the 181L/187L pilot.
 The [TcTIM walkthrough](../examples/interface_energy_contributions.md)
 shows how to inspect signed residue-pair contributions.
 See the [December 11 audit](checkpoints/2026-12-11_audit.md) for earlier priorities.

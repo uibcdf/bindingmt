@@ -3,6 +3,9 @@
 The experimental OBC2/ACE estimator is implemented. See [input verification
 for evaluated AMBER results](archive/amber_evidence_integrity.md) and the
 [Reference receipt](releases/0.5.0_candidate.md).
+The [December 14 study](mm_gbsa_openmm_study.md) reviews alternative
+implementations, surface models and sampling designs. The first
+follow-up compared energy query costs on the frozen p-xylene inputs.
 
 ## Recommendation
 
@@ -101,11 +104,11 @@ preparation and complete map support that geometry. Check that state
 after any H placement or coordinate transformation and link the endpoint
 record to the original pose and its digest. Use MolSysMT's explicit numeric
 coordinate queries and `element.atom.compose_atom_maps` on its preparation
-reports. The current file-to-AMBER-reader conversion returns the whole
-topology for the reproduced three-atom selection. Typed refusal or
-faithful projection belongs to the provider. A molecular calculation from
-three supplied files needs provider-verified OBC2/ACE import and parameter
-inheritance. Generating the two partner files can follow independently.
+reports. The original file-to-AMBER-reader probe returned the whole
+topology for a three-atom selection. MolSysMT subsequently closed that
+issue and supplied [mapped OBC2/ACE import and parameter inheritance](https://git.uibcdf.org/MolI/molsysmt/issues/711)
+for the three supplied files. Generating the two partner files can follow
+independently.
 [MolSysMT selection defect](https://git.uibcdf.org/MolI/molsysmt/issues/710) ·
 [H5BDM contracts](h5bdm_implementation_plan.md) ·
 [MolSysSuite responsibility map](../MOLSYSSUITE_GUIDE.md#component-responsibility-map).
