@@ -1,5 +1,10 @@
 # Roadmap
 
+The [three TIMs comparisons](checkpoints/2026-12-14_tims_area_matching.md)
+show that area alone separates the near and discordant classes in the
+screened archive. Keep artificial openings separate from relaxed models
+and defer any ranking claim until independent matched controls exist.
+
 The [16 TcTIM geometries](checkpoints/2026-12-14_tctim_orientations.md)
 connect energy, contact area and shape on identical archived structures.
 Keep reference-based overlap distinct from measurements available on a

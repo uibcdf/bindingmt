@@ -21,6 +21,14 @@ both partners reverses the order of a close comparison in the first
 provider trial. The binding question stays in BindingMT and admission in
 [Praxis #19](https://git.uibcdf.org/MolI/praxis/issues/19).
 
+## Comparable area on 2026-12-14
+
+The [area matching study](../checkpoints/2026-12-14_tims_area_matching.md)
+tested the archive before measuring new shape values. Interface size
+already distinguishes the near and discordant groups there. Keep the
+artificial opening test as a sensitivity check. An independent set with
+comparable areas and preparations is still needed to evaluate Sc.
+
 ## Archived TcTIM orientations on 2026-12-14
 
 The [paired study](../checkpoints/2026-12-14_tctim_orientations.md)

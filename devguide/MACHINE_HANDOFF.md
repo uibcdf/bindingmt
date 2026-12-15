@@ -1,5 +1,10 @@
 # New-machine development handoff
 
+Reproduce the [TIMs area comparison](checkpoints/2026-12-14_tims_area_matching.md#offline-replay)
+with the shared input ZIP and the earlier TcTIM records. Python alone
+can verify the trial selection, matched pairs and separation controls.
+Use a fresh output directory for any molecular replay.
+
 Start the [TcTIM orientation replay](checkpoints/2026-12-14_tctim_orientations.md#offline-replay)
 from the shared P52270 subset and prepared 1TCD. The CSV check only
 needs Python and the two local reduction scripts. Full measurements

@@ -40,7 +40,7 @@ def _run(executable, balls, mirrored=False):
     ]
 
 
-def _context(system, name, *, source_sha256=_SOURCE):
+def _context(system, name, *, source_sha256=_SOURCE, expected_size=(3850, 502)):
     # Preserve the prepared MolSys numbering. All heavy atoms occlude before filtering.
     assert list(msm.get(system, structure_chemical_state_index=True)) == [0]
     selection = msm.select(system, selection='atom_type!="H"')
@@ -59,7 +59,7 @@ def _context(system, name, *, source_sha256=_SOURCE):
         coordinates=True,
         output_type='dictionary',
     )
-    assert data['atom_index'] == list(selection) and len(selection) == 3850
+    assert data['atom_index'] == list(selection) and len(selection) == expected_size[0]
     xyz = puw.get_value(data['coordinates'], to_unit='angstrom')[0]
     radii = puw.get_value(
         msm.physchem.get_atomic_radius(system, selection=selection, definition='vdw'),
@@ -87,7 +87,7 @@ def _context(system, name, *, source_sha256=_SOURCE):
             group_id=label,
             group_name=residue,
         )
-    assert len(groups) == 502
+    assert len(groups) == expected_size[1]
     stream = io.BytesIO()
     np.savetxt(stream, np.column_stack([xyz, radii]), fmt='%.10f')
     context = dict(

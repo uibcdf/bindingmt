@@ -64,6 +64,15 @@ control has a positive contact area and zero mapped area overlap with
 their mapped areas can differ. Compare the supplied maps and positive
 pair witnesses before attributing a change to interface size or identity.
 
+## Area matching, 2026-12-14
+
+The [retrospective comparison](../checkpoints/2026-12-14_tims_area_matching.md)
+found no match at a symmetric difference of 5% across the three TIMs.
+The closest distinct grid comparison differed by 36.21%. In the relaxed
+panel the minimum was 63.15%. This leaves the incremental value of pair
+overlap at comparable area unresolved. Use the archived continuous data
+and both assignment maps when reviewing a future provider.
+
 ## Next decision
 
 TopoMT owns the pair calculation, its scope and its numerical validation.

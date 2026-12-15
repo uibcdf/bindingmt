@@ -1,9 +1,13 @@
 # Core and Extended delivery before stabilization
 
+The [area comparison](checkpoints/2026-12-14_tims_area_matching.md)
+found no near and discordant pair within 5% among 88 relaxed and 248
+distinct grid comparisons. Seek an independent archive with full-sized
+interfaces before testing discrimination at comparable area.
+
 In the [TcTIM panel](checkpoints/2026-12-14_tctim_orientations.md),
 two within-seed Sc comparisons reversed after a common rotation.
-Retain both copy assignments and the chemical strata. Before drawing
-prospective conclusions, seek a discordant control of comparable area.
+Retain both copy assignments and the chemical strata.
 
 The [capped-chain control](checkpoints/2026-12-14_terminal_caps.md)
 covers single comparisons, ordered pairs and series. TIMs reproduced
