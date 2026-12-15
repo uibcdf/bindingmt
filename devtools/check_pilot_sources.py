@@ -52,6 +52,28 @@ def check_sources(sources, capabilities):
     return reasons
 
 
+def interface_capabilities(msm):
+    """Require the provider paths exercised by the full interface pilot."""
+    openmm = getattr(getattr(msm, 'third_party', None), 'openmm', None)
+    operations = {
+        'steric_overlaps': (msm.structure, 'get_steric_overlaps'),
+        'peptide_termini': (
+            getattr(msm, 'chemical_states', None),
+            'get_peptide_termini',
+        ),
+        'parameterized_system': (openmm, 'build_parameterized_system'),
+        'model_identity': (openmm, 'verify_parameterized_system'),
+        'partition_energies': (
+            msm.molecular_mechanics,
+            'get_non_bonded_partition_energies',
+        ),
+    }
+    return {
+        key: callable(getattr(module, name, None))
+        for key, (module, name) in operations.items()
+    }
+
+
 def main():
     import molsysmt as msm
 
@@ -66,6 +88,7 @@ def main():
         sources['molsysmt']['native_sha256'] = file_digest(stream, 'sha256').hexdigest()
     sources['molsysmt']['native_path'] = str(native)
     capabilities = {
+        **interface_capabilities(msm),
         'merge_report': 'return_report' in signature(msm.merge).parameters,
         'align_report': {'selection_move', 'return_report'}
         <= signature(msm.structure.least_rmsd_align).parameters.keys(),
@@ -84,7 +107,7 @@ def main():
             )
         ),
     }
-    for name in ('unyt', 'vina'):
+    for name in ('openmm', 'unyt', 'vina'):
         try:
             import_module(name)
         except (ImportError, OSError):

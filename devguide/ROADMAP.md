@@ -1,5 +1,8 @@
 # Roadmap
 
+Prioritize [source qualification after the interface pilot](checkpoints/2026-12-14_candidate_review.md)
+and the interpretation of existing measurements. Defer further Sc work.
+
 The [three TIMs comparisons](checkpoints/2026-12-14_tims_area_matching.md)
 show that area alone separates the near and discordant classes in the
 screened archive. Keep artificial openings separate from relaxed models

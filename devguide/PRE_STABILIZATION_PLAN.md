@@ -1,5 +1,8 @@
 # Core and Extended delivery before stabilization
 
+Follow the [December 14 sequence](checkpoints/2026-12-14_candidate_review.md)
+for candidate checks, the TIMs review, series receiving and free energies.
+
 The [area comparison](checkpoints/2026-12-14_tims_area_matching.md)
 found no near and discordant pair within 5% among 88 relaxed and 248
 distinct grid comparisons. Seek an independent archive with full-sized

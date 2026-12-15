@@ -1,5 +1,8 @@
 # New-machine development handoff
 
+Start the [updated source qualification](checkpoints/2026-12-14_candidate_review.md#source-preflight)
+in isolated clean checkouts with the full interface capabilities.
+
 Reproduce the [TIMs area comparison](checkpoints/2026-12-14_tims_area_matching.md#offline-replay)
 with the shared input ZIP and the earlier TcTIM records. Python alone
 can verify the trial selection, matched pairs and separation controls.

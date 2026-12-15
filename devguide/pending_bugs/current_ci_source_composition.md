@@ -69,3 +69,8 @@ before manual qualification. The actual editable environment failed as
 expected. Fifteen preflight and historical source-declaration tests passed.
 The frozen CI composition predates these APIs on the
 GitHub route. Private Linux evidence and hosted validation remain separate.
+
+The [December 14 preflight](../checkpoints/2026-12-14_candidate_review.md#source-preflight)
+adds the provider and OpenMM checks for the new interface cases.
+The missing-verifier control leaves the partition method available.
+All 29 targeted checks passed. Keep the older source profiles frozen.
