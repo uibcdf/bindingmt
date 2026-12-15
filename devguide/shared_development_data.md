@@ -16,6 +16,7 @@ Paths below start at `local_data/`.
 
 | Data | Relative path |
 | --- | --- |
+| [MM/GBSA 0.3 replay](validation/data/free_energy_execution_2026-12-14/README.md#pinned-execution-on-ixtlilton) with four Reference/CUDA records, negative controls, five crystal identities and execution logs | `mmgbsa-execution-b4b69e3b-20261214/SHA256SUMS` |
 | [MM/GBSA query comparison](validation/data/free_energy_queries_2026-12-14/README.md#replay-and-custody) with individual Reference timings, energies and execution scripts | `mmgbsa-queries-20261214/SHA256SUMS` |
 | [MolSysMT per-cell energy coverage](checkpoints/2026-12-14_candidate_review.md#optional-cell-coverage) with the focused provider receipt, counts, scripts and test log | `interface-cell-coverage-75bbb6a46-20261214/SHA256SUMS` |
 | [December 14 candidate](checkpoints/2026-12-14_candidate_review.md#evidence-and-custody) with wheel, complete source run, interrupted attempt, installed checks and TcTIM walkthrough | `source-candidate-7aecab7d-20261214/SHA256SUMS` |

@@ -126,12 +126,77 @@ covers generation of the complex and inherited partners. The optional
 can proceed independently. None of these raw crystals constitute a
 prepared ensemble, a replicated binding score or a measured ΔG°.
 
+## Pinned execution on Ixtlilton
+
+The 2026-12-14 source replay used clean checkouts of
+[BindingMT b4b69e3b](https://git.uibcdf.org/MolI/bindingmt/commit/b4b69e3ba27632256faf759d7b05139b8d1f3775)
+and [MolSysMT 75bbb6a46](https://git.uibcdf.org/MolI/molsysmt/commit/75bbb6a46ec2107912eb43dfd5981ac9fbf63b3e).
+Generated versions matched both source revisions and distributions
+in scratch. Python 3.14.10 used the `MolI_dev@3.14` environment,
+OpenMM 8.6.1, Pint, nm and ps. The reused MolSysMT extension had
+SHA-256 `0a0d24ae5f1c15c47eae91b22a089ff2f2f5f25a66762825437786f6e3e4a78a`.
+Its original build revision remains unverified.
+
+These are maximum absolute deviations in kJ/mol from the original
+Reference file over all four minimization frames, including the custom
+ligand nonbonded term. Each cell passed its prespecified limit.
+
+| Platform | Query | 36 role energies | 12 signed differences |
+| --- | --- | ---: | ---: |
+| Reference | decomposed | 0 | 0 |
+| Reference | grouped | 1.78 × 10⁻¹⁵ | 0 |
+| CUDA double | decomposed | 0.00326179 | 0.000180731 |
+| CUDA double | grouped | 0.00326179 | 0.000180731 |
+
+The two CUDA queries differed by at most 1.46 × 10⁻¹¹ kJ/mol after
+subtraction. All four reports had identical preparation and AMBER
+evidence. Each was reopened and verified against the inputs. A separate
+process with OpenMM, ParmEd and simtk blocked reopened all four again,
+including from shared storage. The [earlier control](../free_energy_lysozyme_relaxation_2026-12-02/qualify_endpoint.py)
+also passed on the new grouped default. Both original mismatched partners
+failed before a context opened, with two improper differences each.
+An altered and rehashed inheritance result failed detached admission.
+
+The physical GPU was RTX 2080 Ti 1, UUID
+`GPU-7b50ae4d-5115-7aa2-d4eb-28dd84d20428`, driver 580.196.07.
+It was the only visible device in the CUDA subprocess. All three
+contexts reported logical device 0 and double precision. The Conda
+environment listed CUDA 13.5. The probe used the archived NVIDIA NVRTC
+13.0.88 wheel verified against the [compiler receipt](../free_energy_lysozyme_cuda_2026-12-02/README.md#reproduce-on-ixtlilton)
+and loaded it locally to this process. The pinned run reused task-local
+caches after the initial check. Reference took 54.61 s and CUDA 20.63 s
+for the complete two-mode replays, including verification. The serial
+guard bound work to logical CPU 13 at nice 10, one thread per library,
+118 s per check and a 16 GiB reserve. Minimum available memory for
+the two replays was 53,507,440 KiB. Peak RSS was unmeasured.
+
+The [shared data inventory](../../../shared_development_data.md) lists
+the source checks, endpoints, embedded run evidence and the five input
+records. Verify the manifest before opening them.
+
+```bash
+receipt=/fast_data_2/MolI/bindingmt/local_data/mmgbsa-execution-b4b69e3b-20261214
+(
+  cd "$receipt"
+  printf '%s  SHA256SUMS\n' ed4f87cec1bb464daaa638350eba9b515c618c958d2ed586116e64f5a71446aa | sha256sum -c -
+  sha256sum -c SHA256SUMS
+)
+python "$receipt/detached.py"
+```
+
+The original paths in the logs identify disposable execution directories.
+BindingMT maintains the receipt for the next profile comparison. Keep
+the original crystal inputs in their existing shared location. This
+receipt stores the selection and identities in `registered.json`.
+
 ## Source checks
 
 With MolSysMT `75bbb6a46` and Python 3.14.10, 53 tests passed across
 `tests/test_mm_gbsa.py` and `tests/test_reporting_protocol.py`.
 These include the two live Reference routes, an isolated read without
 OpenMM, rejection of altered force groups and a simulated CUDA property
-check. A preliminary RTX 2080 Ti run also passed the four-frame limits.
-Use a clean source replay for attributable endpoints. The local source
-tests do not replace installed-candidate or hosted CI evidence.
+check. The same 53 tests passed in the clean checkout. The broader
+source preflight initially lacked the Vina and unyt overlays and then
+SymPy. It passed with their retained test dependencies enabled. The
+numerical replays ran independently of those test overlays. The earlier
+candidate suite, installed package and hosted CI remain separate gates.

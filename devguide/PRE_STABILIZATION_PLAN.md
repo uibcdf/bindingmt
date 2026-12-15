@@ -9,7 +9,8 @@ available for interpretation. Praxis owns the next series integration.
 The [MM/GBSA study](mm_gbsa_openmm_study.md) measured a 33.6% reduction
 in Reference query time on four archived frames. The [subsequent implementation](validation/data/free_energy_execution_2026-12-14/README.md)
 changes the default query and adds CUDA double. The previous candidate
-suite does not qualify this new source. The [polar-only request](https://git.uibcdf.org/MolI/molsysmt/issues/751)
+suite does not qualify this new source. The [clean b4b69e3b replay](validation/data/free_energy_execution_2026-12-14/README.md#pinned-execution-on-ixtlilton)
+passed the four numerical cases and 53 focused tests. The [polar-only request](https://git.uibcdf.org/MolI/molsysmt/issues/751)
 supports the surface analysis. It leaves the current OBC2/ACE pilot usable.
 
 The [area comparison](checkpoints/2026-12-14_tims_area_matching.md)

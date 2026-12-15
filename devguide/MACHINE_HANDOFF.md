@@ -13,7 +13,9 @@ The [MM/GBSA study](mm_gbsa_openmm_study.md) uses that MolSysMT revision
 and the candidate wheel for its [Reference query comparison](validation/data/free_energy_queries_2026-12-14/README.md#replay-and-custody).
 Check the shared manifest before rerunning. Use the [execution record](validation/data/free_energy_execution_2026-12-14/README.md)
 for the new estimator, both query modes and the deposited 181L/187L
-inputs. Confirm C-terminal treatment before preparing the pilot.
+inputs. Reopen the [four pinned endpoints](validation/data/free_energy_execution_2026-12-14/README.md#pinned-execution-on-ixtlilton)
+without a GPU via the shared receipt. Confirm C-terminal treatment before
+preparing the pilot.
 
 Reproduce the [TIMs area comparison](checkpoints/2026-12-14_tims_area_matching.md#offline-replay)
 with the shared input ZIP and the earlier TcTIM records. Python alone
