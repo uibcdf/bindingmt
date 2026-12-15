@@ -16,6 +16,7 @@ Paths below start at `local_data/`.
 
 | Data | Relative path |
 | --- | --- |
+| [Terminal controls](validation/data/free_energy_tail_2026-12-14/README.md#replay-on-ixtlilton) with modeled 164-residue parents and four H-only relaxations. Requires the observed controls below. | `mmgbsa-terminal-controls-20261214/SHA256SUMS` |
 | [181L and 187L charged observed chains](validation/data/free_energy_parents_2026-12-14/README.md#replay-on-ixtlilton) with source maps, dry AMBER models, H5MSM carriers and preparation manifests | `mmgbsa-observed-181l-187l-20261214/SHA256SUMS` |
 | [Derived AMBER partners and polar control](validation/data/free_energy_execution_2026-12-14/README.md#receiving-mapped-partners-and-polar-obc2) with the two carrier axes, endpoint and signed contributions | `mmgbsa-partners-f4aec301e-20261214/SHA256SUMS` |
 | [MM/GBSA 0.3 replay](validation/data/free_energy_execution_2026-12-14/README.md#pinned-execution-on-ixtlilton) with four Reference/CUDA records, negative controls, five crystal identities and execution logs | `mmgbsa-execution-b4b69e3b-20261214/SHA256SUMS` |

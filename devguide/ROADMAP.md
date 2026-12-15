@@ -10,8 +10,10 @@ includes the grouped default and CUDA double. Both query modes passed
 on both platforms at `b4b69e3b`. [Partner generation and polar GB](validation/data/free_energy_execution_2026-12-14/README.md#receiving-mapped-partners-and-polar-obc2)
 passed on the supplied p-xylene parent. The [two new dry parents](validation/data/free_energy_parents_2026-12-14/README.md)
 preserve the observed chains, with charged termini at Met1 and Lys162.
-Next reconcile Asn163 and Leu164 with the assay, review His31 and
-register the protocol before generating relaxed baselines.
+The [terminal controls](validation/data/free_energy_tail_2026-12-14/README.md) add modeled Asn163 and Leu164.
+Use 164 residues as the primary computational model, 162 for sensitivity
+and HIP31 in both. Assay termini remain unconfirmed. Next apply the
+[paired all-atom and engine checks](mm_gbsa_openmm_study.md#next-comparison-on-the-two-crystals).
 The [time comparison](validation/data/free_energy_queries_2026-12-14/README.md)
 covers the query stage only.
 

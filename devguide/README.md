@@ -10,7 +10,9 @@ The [partner and polar control](validation/data/free_energy_execution_2026-12-14
 shows how to validate two projections and separate the GB and ACE terms.
 The [181L and 187L preparations](validation/data/free_energy_parents_2026-12-14/README.md)
 start from the crystals and verify the two dry parents, their maps and
-four inherited partners. Use them for readback before the construct review.
+four inherited partners. The [terminal comparison](validation/data/free_energy_tail_2026-12-14/README.md)
+adds the deposited sequence models and a verified hydrogen-only relaxation
+for both lengths. Resume with [the next two-crystal comparison](mm_gbsa_openmm_study.md#next-comparison-on-the-two-crystals).
 The [TcTIM walkthrough](../examples/interface_energy_contributions.md)
 shows how to inspect signed residue-pair contributions.
 See the [December 11 audit](checkpoints/2026-12-11_audit.md) for earlier priorities.

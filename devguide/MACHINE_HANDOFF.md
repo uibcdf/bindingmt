@@ -20,7 +20,11 @@ Reuse the supplied complex for this control. For the two new crystal
 parents run [the shared 181L/187L readback](validation/data/free_energy_parents_2026-12-14/README.md#replay-on-ixtlilton).
 It requires no AmberTools executables. Preserve both sets of original
 particles and maps. The charged Lys162 models are unrelaxed controls.
-Resolve the missing tail against the assay before choosing a baseline.
+Run [the terminal comparison readback](validation/data/free_energy_tail_2026-12-14/README.md#replay-on-ixtlilton)
+against both shared directories. The 164-residue parents include a modeled
+tail. All four hydrogen-only files were rechecked on the shared mount.
+Use the relaxation records to bind the new coordinates to their parent.
+Full relaxation and the cross-engine comparison remain open.
 
 Reproduce the [TIMs area comparison](checkpoints/2026-12-14_tims_area_matching.md#offline-replay)
 with the shared input ZIP and the earlier TcTIM records. Python alone

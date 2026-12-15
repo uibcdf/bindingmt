@@ -15,8 +15,10 @@ recovered 60 terms and 20 signed differences, with separate polar and ACE
 diagnostics. The [observed-chain pilot](validation/data/free_energy_parents_2026-12-14/README.md)
 verified the 181L and 187L exports and all four partner projections.
 The two receptor cross-checks and two negative carbon exchanges passed.
-Review the charged 1–162 construct, then fix a common relaxation and
-sampling plan before scoring. No affinity result follows from preparation.
+The [terminal comparison](validation/data/free_energy_tail_2026-12-14/README.md) includes two new
+full-length models and four converged H-only relaxations. Proceed with
+the [paired protocol](mm_gbsa_openmm_study.md#next-comparison-on-the-two-crystals)
+before scoring. The exact assay termini and sampling precision are unresolved.
 
 The [area comparison](checkpoints/2026-12-14_tims_area_matching.md)
 found no near and discordant pair within 5% among 88 relaxed and 248

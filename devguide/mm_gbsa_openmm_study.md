@@ -280,5 +280,53 @@ BindingMT owns these comparisons and records. MolSysMT owns the molecular
 operations. The subsequent [execution record](validation/data/free_energy_execution_2026-12-14/README.md)
 covers grouped-query regression and CUDA on the archived geometries.
 The [181L/187L manifests](validation/data/free_energy_parents_2026-12-14/README.md) cover an
-unrelaxed charged 1–162 variant with HIP31. Review that choice against
-the assay and record the protocol in step 2 before producing scores.
+unrelaxed charged 1–162 variant with HIP31. The [terminal comparison](validation/data/free_energy_tail_2026-12-14/README.md)
+adds two models of the full deposited sequence and four separate
+hydrogen-only relaxations. It establishes no ligand scores.
+
+## Next comparison on the two crystals
+
+These are prospective choices for this pilot. The experimental labels
+are already known. BindingMT owns the comparison and MolSysMT supplies
+the molecular operations. Keep all four starting files and both source
+manifests per crystal. Use 164 residues for the primary analysis and
+162 for sensitivity. Keep HIP31, ligand axes, parameters and initial
+Val111 rotamers fixed across length variants of a given crystal.
+Reopen the choice if the assay construct is recovered.
+
+1. **Static control.** Start from the checked H-only carriers. Verify
+   their digests from the relaxation reports and reimport the parent
+   on each new axis. Use MolSysMT L-BFGS on the unconstrained OBC2/ACE
+   complex with all atoms mobile, OpenMM CPU, one thread, up to 1000
+   iterations and 10 kJ mol⁻¹ nm⁻¹ RMS force tolerance. Record the
+   stopping reason, fixed-state identity, ligand and pocket displacement
+   after protein alignment, Val111 χ₁ and overlaps before and after.
+   Report unconverged cases separately. Never minimize partners separately.
+2. **Engine check.** Use the exact same mapped complex geometry for
+   the three role evaluations. Round-trip AMBER coordinate files and
+   verify the particle coordinates before comparing engines. Use the
+   [existing polar prescription](validation/data/free_energy_lysozyme_2026-12-02/prescription.json)
+   for OpenMM Reference and AmberTools sander with igb=5 and gbsa=0.
+   Check MM and polar GB separately at 2 kJ/mol per role and 0.03 kJ/mol
+   per signed difference. Keep the OpenMM ACE contribution separate.
+   A failure requires diagnosis before expanding the ligand panel.
+3. **Cost pilot for sampling.** Proposed primary arm only, three seeds
+   (18101, 18102, 18103 for 181L and 18701, 18702, 18703 for 187L).
+   Use the same dry parents after H relaxation, explicit TIP3P water,
+   cubic padding 1.2 nm, nine chloride counterions, no added salt, PME
+   with a 1.0 nm real-space cutoff, rigid water and constraints on covalent
+   bonds involving hydrogen. Verify neutralization to charge-rounding precision.
+   Use Langevin middle at 302 K, friction 1 ps⁻¹, 2 fs steps and 1 bar
+   isotropic pressure control. Minimize solvent, equilibrate for 100 ps
+   with 1000 kJ mol⁻¹ nm⁻² positional restraints on solute heavy atoms,
+   then 100 ps at 100 and 300 ps unrestrained. Exclude all equilibration.
+   Collect 1 ns per seed every 10 ps, starting at 10 ps. Record all
+   actual random seeds and engine settings. Confirm whole-image recovery,
+   dry maps, chemical state, ligand retention and coordinate readback
+   before applying the same dry endpoint. Flag any loss and retain all
+   attempted frames in the coverage report. This measures cost and
+   diagnostics only. Freeze any production length and alternate Val111
+   starts after reviewing the diagnostics above, before using affinities.
+
+Run the longer jobs under a separate agreed site budget. No full
+relaxation, solvent pilot or new cross-engine result has been run here.

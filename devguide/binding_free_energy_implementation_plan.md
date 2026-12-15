@@ -323,8 +323,12 @@ share an unobserved C-terminal pair. The [observed-chain preparation](validation
 exercises [mapped parameterization](https://git.uibcdf.org/MolI/molsysmt/issues/752)
 on 181L and 187L. The original structures, ff14SB/GAFF2 inputs,
 AM1-BCC charges, standalone exports, joint exports, carrier readback
-and partner inheritance have been checked. Resolve the construct and
-protonation assumptions and freeze the comparison before scoring.
+and partner inheritance have been checked. The [terminal controls](validation/data/free_energy_tail_2026-12-14/README.md)
+support the deposited sequence with modeled Asn163 and Leu164 as the
+primary computational variant, the observed 1–162 chain as a sensitivity
+control and HIP31 in both. The exact calorimetry construct is unverified.
+All four H-only relaxations converged. Use [the next comparison](mm_gbsa_openmm_study.md#next-comparison-on-the-two-crystals)
+to qualify all-atom relaxation and the engine comparison before sampling.
 Use the [pilot controls and contrast rules](mm_gbsa_openmm_study.md#the-first-ligand-comparison)
 to distinguish starting-state sensitivity from a change of solvent model.
 The 4W52–4W54 deposits introduce a second construct and are tracked separately.
