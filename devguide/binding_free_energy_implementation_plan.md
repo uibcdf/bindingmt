@@ -294,8 +294,10 @@ For a reference using another nonpolar surface model,
 isolate polar GB in a reference-only evaluation with the ACE coefficient set
 to zero. Report the terms actually compared and the coverage of ACE.
 The production result retains the combined OBC2/ACE energy.
-[MolSysMT #751](https://git.uibcdf.org/MolI/molsysmt/issues/751)
-requests a mapped polar-only control for routine analysis of the two terms.
+[MolSysMT #751](https://git.uibcdf.org/MolI/molsysmt/issues/751) supplied
+the mapped polar-only companion. The [consumer replay](validation/data/free_energy_execution_2026-12-14/README.md#receiving-mapped-partners-and-polar-obc2)
+uses this and the partner derivation from [MolSysMT #752](https://git.uibcdf.org/MolI/molsysmt/issues/752)
+on a prepared parent. It keeps the diagnostic separate from format 0.3.
 [OpenMM GBSA force](https://docs.openmm.org/latest/api-python/generated/openmm.openmm.GBSAOBCForce.html) ·
 [OpenMM AMBER implicit solvent](https://docs.openmm.org/latest/userguide/application/02_running_sims.html#amber-implicit-solvent).
 

@@ -6,6 +6,8 @@ The [MM/GBSA review](mm_gbsa_openmm_study.md) compares implementations,
 reports the grouped-query experiment and sets out the 181L/187L pilot.
 Use the [live evaluator guide](validation/data/free_energy_execution_2026-12-14/README.md)
 for Reference, CUDA double, 0.3 records and the verified crystal inventory.
+The [partner and polar control](validation/data/free_energy_execution_2026-12-14/README.md#receiving-mapped-partners-and-polar-obc2)
+shows how to validate two projections and separate the GB and ACE terms.
 The [TcTIM walkthrough](../examples/interface_energy_contributions.md)
 shows how to inspect signed residue-pair contributions.
 See the [December 11 audit](checkpoints/2026-12-11_audit.md) for earlier priorities.

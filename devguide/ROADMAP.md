@@ -7,8 +7,9 @@ For the [L99A study](mm_gbsa_openmm_study.md#the-first-ligand-comparison)
 register 181L and 187L preparations and a common sampling protocol before
 expanding to five ligands. The [execution record](validation/data/free_energy_execution_2026-12-14/README.md)
 includes the grouped default and CUDA double. Both query modes passed
-on both platforms at `b4b69e3b`. Resolve the common
-missing terminal residues and [AMBER mapping](https://git.uibcdf.org/MolI/molsysmt/issues/752).
+on both platforms at `b4b69e3b`. [Partner generation and polar GB](validation/data/free_energy_execution_2026-12-14/README.md#receiving-mapped-partners-and-polar-obc2)
+passed on the supplied p-xylene parent. Resolve the common missing terminal
+residues and [build mapped 181L and 187L parents](https://git.uibcdf.org/MolI/molsysmt/issues/752).
 The [time comparison](validation/data/free_energy_queries_2026-12-14/README.md)
 covers the query stage only.
 

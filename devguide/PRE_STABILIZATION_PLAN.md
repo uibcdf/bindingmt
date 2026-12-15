@@ -10,8 +10,9 @@ The [MM/GBSA study](mm_gbsa_openmm_study.md) measured a 33.6% reduction
 in Reference query time on four archived frames. The [subsequent implementation](validation/data/free_energy_execution_2026-12-14/README.md)
 changes the default query and adds CUDA double. The previous candidate
 suite does not qualify this new source. The [clean b4b69e3b replay](validation/data/free_energy_execution_2026-12-14/README.md#pinned-execution-on-ixtlilton)
-passed the four numerical cases and 53 focused tests. The [polar-only request](https://git.uibcdf.org/MolI/molsysmt/issues/751)
-supports the surface analysis. It leaves the current OBC2/ACE pilot usable.
+passed the four numerical cases and 53 focused tests. The [MolSysMT follow-up](validation/data/free_energy_execution_2026-12-14/README.md#receiving-mapped-partners-and-polar-obc2)
+recovered 60 terms and 20 signed differences, with separate polar and ACE
+diagnostics. Preparing the actual crystal parents remains open.
 
 The [area comparison](checkpoints/2026-12-14_tims_area_matching.md)
 found no near and discordant pair within 5% among 88 relaxed and 248

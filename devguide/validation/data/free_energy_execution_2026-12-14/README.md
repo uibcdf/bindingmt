@@ -200,3 +200,96 @@ source preflight initially lacked the Vina and unyt overlays and then
 SymPy. It passed with their retained test dependencies enabled. The
 numerical replays ran independently of those test overlays. The earlier
 candidate suite, installed package and hosted CI remain separate gates.
+
+## Receiving mapped partners and polar OBC2
+
+The [provider revision](https://git.uibcdf.org/MolI/molsysmt/commit/f4aec301e15503da122b6077b148b4c5e8602df5)
+supplies the two operations below. The [consumer control](receive_amber.py)
+starts with **one existing mapped complex**, its H5MSM and the declared
+receptor and ligand axes from the fixture. The matched reference partners
+are not supplied to the derivation.
+
+```python
+mm = msm.molecular_mechanics
+parent = mm.import_amber_model(
+    carrier, complex_prmtop, carrier_to_complex, structure_indices=[3, 0, 2, 1]
+)
+derived = mm.derive_amber_partner_models(
+    carrier, parent, receptor_indices, ligand_indices, output_directory=new_directory
+)
+receptor, ligand = derived["models"]
+polar_parent = mm.get_amber_polar_model(parent)
+```
+
+For [MolSysMT #752](https://git.uibcdf.org/MolI/molsysmt/issues/752),
+select on the carrier. The partner particle order follows the parent.
+BindingMT expects a carrier-to-complex map and two complex-to-partner
+maps. Compose the supplied inverse of the parent correspondence with
+each returned carrier-to-partner map using
+`msm.element.atom.compose_atom_maps`. Compare both directions with the
+declared fixture maps before retaining those declarations. Replace the
+two partner digests with the digests of the generated topology files
+and reference the derivation report in the new parameterization evidence.
+Reopen the scored endpoint and verify the relocated inputs.
+
+Both the original and a 17-position cyclic shift of the 2,621-atom carrier
+passed. The control reversed the atom selections in both trials and
+exchanged partner order on the shifted carrier. The original map was
+rejected on that carrier. The two generated partners retained 2,603
+and 18 particles and 516 and 6 impropers respectively. The bytes after
+the ParmEd date header matched between equivalent generated partners.
+Keep the SHA-256 of every complete file including the date. Each
+incompatible partner from the original preparation still returned
+two improper differences.
+
+For [MolSysMT #751](https://git.uibcdf.org/MolI/molsysmt/issues/751)
+the companion's `gbsa_group` returns polar GB on the same geometry.
+The diagnostic uses the full-model GBSA term minus that polar term
+for ACE. It checks distinct System digests, the link back to each
+source, unchanged maps, effective settings, original reports and
+inheritance within each profile. The public 0.3 endpoint retains the
+combined GBSA term. The diagnostic is a separate file bound to its
+endpoint SHA-256. Both use OpenMM Reference. This checks implementation
+consistency and does not supply independent experimental or cross-engine
+validation of ACE.
+
+| Absolute deviation against archived Reference | Values checked | Maximum (kJ/mol) | Limit (kJ/mol) |
+| --- | ---: | ---: | ---: |
+| MM, polar GB, ACE, GBSA and total for each of three roles in four frames | 60 | 1.78 × 10⁻¹⁵ | 1 × 10⁻⁶ |
+| The same terms after complex − receptor − ligand | 20 | 0 | 1 × 10⁻⁶ |
+
+Use the two pinned archives from the [original example](#choosing-the-evaluator)
+in `base` and `series` including the `negative` directory, with a new
+output directory. The log includes the expected stale-map error.
+
+```bash
+python devguide/validation/data/free_energy_execution_2026-12-14/receive_amber.py \
+    "$scratch/base" "$scratch/series" "$scratch/new-result"
+```
+
+The [mapped parent recipe](https://git.uibcdf.org/MolI/molsysmt/src/commit/f4aec301e15503da122b6077b148b4c5e8602df5/devguide/development_plan_0_24_0.md#preparing-a-mapped-parent)
+still requires a declared construct and ligand chemistry, validated
+templates, AMBER parameter files and a verified map after export.
+No parent was generated from 181L or 187L. In particular the
+`TLeap.save_unit` output alone does not certify particle correspondence.
+
+BindingMT `56e6fa3be826f47b653815d47a48d58a78c55143` and MolSysMT
+`f4aec301e15503da122b6077b148b4c5e8602df5` ran from clean checkouts
+with matching version metadata, the same Python, native extension and
+resource guard as the preceding replay, and ParmEd 4.3.1. Producer
+SHA-256 `37d7d7a0b7a1a8f3a34728a7781bf3ebc8d840fd626640b7a131479449cd4b1f`.
+The CPU run took 50.08 s with 54,365,580 KiB minimum available RAM.
+All 53 focused tests passed. Peak RSS was unmeasured. No CUDA replay
+or hosted CI was part of this receipt.
+
+The [shared receipt](../../../shared_development_data.md) contains the
+four derived files, both derivation reports, preparation, endpoint,
+diagnostic and logs. BindingMT owns it through the parent-preparation
+review. Reimport and energy closure checks passed after relocation.
+Verify the receipt before reuse.
+
+```bash
+cd /fast_data_2/MolI/bindingmt/local_data/mmgbsa-partners-f4aec301e-20261214
+printf '%s  SHA256SUMS\n' 86862c35d4c25130af72fbb661ecd3b3b4322a6d9e5230de4e33344e145adf46 | sha256sum -c -
+sha256sum -c SHA256SUMS
+```
