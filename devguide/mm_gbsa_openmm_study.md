@@ -328,5 +328,30 @@ Reopen the choice if the assay construct is recovered.
    diagnostics only. Freeze any production length and alternate Val111
    starts after reviewing the diagnostics above, before using affinities.
 
-Run the longer jobs under a separate agreed site budget. No full
-relaxation, solvent pilot or new cross-engine result has been run here.
+**15 December update.** The [static controls](validation/data/free_energy_static_2026-12-15/README.md)
+complete steps 1 and 2 using MolSysMT `26aa3071d`. All four dry
+complexes converged. The largest signed MM or polar GB discrepancy
+between sander and Reference was 0.001225 kJ/mol (rounded). This check
+does not qualify sampling or affinity prediction. Step 3 remains open.
+
+## Before starting solvent dynamics
+
+[MolSysMT #758](https://git.uibcdf.org/MolI/molsysmt/issues/758) owns
+construction and verification of a periodic model with the original
+solute parameters. `build.solvate` supplies solvent coordinates.
+The dry importer requires a nonperiodic OBC2/ACE topology. Neither
+operation alone certifies a PME System and its dry correspondence.
+
+For the **construction test**, go back to the H-only 164-residue
+inputs. Use the proposed `build_solvated_amber_model` with seed 732
+for both, 1.2 nm cubic clearance, rigid TIP3P, nine Joung–Cheatham
+chloride ions from OpenMM's `amber14/tip3p.xml`, no additional salt,
+1 nm real-space PME cutoff and constraints on bonds involving H.
+Retain the XML hash, PME tolerance, dispersion and switching settings.
+Check `verify_solvated_amber_model` before any propagation. Recover the
+original positions via the dry map and reported translation, account
+for every added particle and check the ligand charges, exceptions and
+solute bonded parameters. Preserve the original charge rounding within
+3 × 10⁻⁶ e of neutrality. Keep this seed separate from dynamics seeds.
+BindingMT owns the comparison. Start the cost pilot only after this
+check, explicit sampling settings and a separate compute budget.

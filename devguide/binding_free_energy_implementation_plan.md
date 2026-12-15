@@ -327,8 +327,12 @@ and partner inheritance have been checked. The [terminal controls](validation/da
 support the deposited sequence with modeled Asn163 and Leu164 as the
 primary computational variant, the observed 1–162 chain as a sensitivity
 control and HIP31 in both. The exact calorimetry construct is unverified.
-All four H-only relaxations converged. Use [the next comparison](mm_gbsa_openmm_study.md#next-comparison-on-the-two-crystals)
-to qualify all-atom relaxation and the engine comparison before sampling.
+All four H-only and all four [all-atom relaxations](validation/data/free_energy_static_2026-12-15/README.md)
+converged. MolSysMT [minimizes imported complexes](https://git.uibcdf.org/MolI/molsysmt/issues/756)
+and [exports mapped coordinates](https://git.uibcdf.org/MolI/molsysmt/issues/757).
+BindingMT verified MM and polar GB against sander on the same decoded
+frames. Next verify [the periodic model](https://git.uibcdf.org/MolI/molsysmt/issues/758)
+and recover the input solute before any sampling.
 Use the [pilot controls and contrast rules](mm_gbsa_openmm_study.md#the-first-ligand-comparison)
 to distinguish starting-state sensitivity from a change of solvent model.
 The 4W52–4W54 deposits introduce a second construct and are tracked separately.

@@ -16,9 +16,13 @@ diagnostics. The [observed-chain pilot](validation/data/free_energy_parents_2026
 verified the 181L and 187L exports and all four partner projections.
 The two receptor cross-checks and two negative carbon exchanges passed.
 The [terminal comparison](validation/data/free_energy_tail_2026-12-14/README.md) includes two new
-full-length models and four converged H-only relaxations. Proceed with
-the [paired protocol](mm_gbsa_openmm_study.md#next-comparison-on-the-two-crystals)
-before scoring. The exact assay termini and sampling precision are unresolved.
+full-length models and four converged H-only relaxations. The [static
+controls](validation/data/free_energy_static_2026-12-15/README.md) converged in 189–237 iterations.
+All 24 role comparisons and eight signed differences passed for MM
+and polar GB. ACE remains specific to OpenMM in this test. Qualify
+the [solvated model](mm_gbsa_openmm_study.md#before-starting-solvent-dynamics)
+before the sampling pilot. The exact assay termini and sampling precision
+are unresolved.
 
 The [area comparison](checkpoints/2026-12-14_tims_area_matching.md)
 found no near and discordant pair within 5% among 88 relaxed and 248

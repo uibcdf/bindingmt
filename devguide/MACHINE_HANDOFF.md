@@ -24,7 +24,12 @@ Run [the terminal comparison readback](validation/data/free_energy_tail_2026-12-
 against both shared directories. The 164-residue parents include a modeled
 tail. All four hydrogen-only files were rechecked on the shared mount.
 Use the relaxation records to bind the new coordinates to their parent.
-Full relaxation and the cross-engine comparison remain open.
+For the [static controls](validation/data/free_energy_static_2026-12-15/README.md#replay-on-ixtlilton)
+pin MolSysMT `26aa3071d`. The shared receipt covers the four all-atom
+minimizations, 12 AMBER restarts and four detached endpoint reports.
+Reopen with the two earlier input receipts. The numerical comparison
+used decoded AMBER coordinates for both engines. Use the original
+H-only 164-residue inputs for [the next box check](mm_gbsa_openmm_study.md#before-starting-solvent-dynamics).
 
 Reproduce the [TIMs area comparison](checkpoints/2026-12-14_tims_area_matching.md#offline-replay)
 with the shared input ZIP and the earlier TcTIM records. Python alone

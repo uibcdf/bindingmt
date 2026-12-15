@@ -12,8 +12,10 @@ passed on the supplied p-xylene parent. The [two new dry parents](validation/dat
 preserve the observed chains, with charged termini at Met1 and Lys162.
 The [terminal controls](validation/data/free_energy_tail_2026-12-14/README.md) add modeled Asn163 and Leu164.
 Use 164 residues as the primary computational model, 162 for sensitivity
-and HIP31 in both. Assay termini remain unconfirmed. Next apply the
-[paired all-atom and engine checks](mm_gbsa_openmm_study.md#next-comparison-on-the-two-crystals).
+and HIP31 in both. Assay termini remain unconfirmed.
+The [four all-atom and engine checks](validation/data/free_energy_static_2026-12-15/README.md)
+passed for single geometries. Next verify [periodic parameter inheritance](https://git.uibcdf.org/MolI/molsysmt/issues/758)
+on both primary H-only inputs before dynamics.
 The [time comparison](validation/data/free_energy_queries_2026-12-14/README.md)
 covers the query stage only.
 
