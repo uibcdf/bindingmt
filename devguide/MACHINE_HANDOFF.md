@@ -6,6 +6,8 @@ For the [residue-pair walkthrough](../examples/interface_energy_contributions.md
 reuse the P52270 ZIP in [shared storage](shared_development_data.md).
 Retain the prepared indices when calling the MolSysMT partition API.
 For the independent OpenMM Context check use mapped particle indices.
+The [optional cell counts](checkpoints/2026-12-14_candidate_review.md#optional-cell-coverage)
+need MolSysMT `75bbb6a46` from the start of the example.
 
 Reproduce the [TIMs area comparison](checkpoints/2026-12-14_tims_area_matching.md#offline-replay)
 with the shared input ZIP and the earlier TcTIM records. Python alone

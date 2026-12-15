@@ -16,6 +16,7 @@ Paths below start at `local_data/`.
 
 | Data | Relative path |
 | --- | --- |
+| [MolSysMT per-cell energy coverage](checkpoints/2026-12-14_candidate_review.md#optional-cell-coverage) with the focused provider receipt, counts, scripts and test log | `interface-cell-coverage-75bbb6a46-20261214/SHA256SUMS` |
 | [December 14 candidate](checkpoints/2026-12-14_candidate_review.md#evidence-and-custody) with wheel, complete source run, interrupted attempt, installed checks and TcTIM walkthrough | `source-candidate-7aecab7d-20261214/SHA256SUMS` |
 | 0.4.0 redocking panel | `redocking-panel-0.4.0-20261201/manifest.json` |
 | 0.4.0 redocking review | `redocking-panel-0.4.0-20261201-review/` |

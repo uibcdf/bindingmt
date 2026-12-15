@@ -29,6 +29,8 @@ fixed. Keep the receiver experimental pending TopoMT's geometry contract.
 link each signed contribution to a prepared model and a mapped group pair.
 The [walkthrough](../examples/interface_energy_contributions.md) reads both
 signs and distinguishes a single pair from a whole-residue sum.
+For exact zeros, [MolSysMT per-cell coverage](checkpoints/2026-12-14_candidate_review.md#optional-cell-coverage)
+now distinguishes cutoff, exclusions and evaluated terms.
 Use the two P52270 parent geometries to check the distinction between
 whole-chain sums and the subset reported at 5 Å. TIMs
 [confirmed the wider replay](checkpoints/2026-12-14_interface_energies.md#tims-reception).

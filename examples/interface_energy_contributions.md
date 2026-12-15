@@ -131,9 +131,9 @@ The 60 reported pairs contribute −503.099 kJ/mol. The remaining
 62,941 cells together contribute −83.085 kJ/mol, giving −586.184 kJ/mol.
 An omitted pair in the archived selection has unknown individual energy
 until measured. Zero energy alone cannot tell whether all atomic pairs
-were outside the cutoff, excluded or evaluated with zero sum. The current
-counts apply to the entire request. See [MolSysMT #750](https://git.uibcdf.org/MolI/molsysmt/issues/750)
-for the proposed per-cell counts.
+were outside the cutoff, excluded or evaluated with zero sum. The default
+counts apply to the entire request. The final optional block uses a newer
+MolSysMT revision to distinguish these cases.
 
 To ask whether the sign persists, use
 [`compare_interface_energies` with explicit group maps](../devguide/archive/interface_energies.md#compare-runs).
@@ -175,3 +175,49 @@ group indices differ on the second chain. For a separate OpenMM Reference
 check, use [the crossed potential on mapped particles](../devguide/validation/data/template_complex_tims_2026-12-11/replay_interface_energies.py)
 with `get_non_bonded_potential_energy`. In an OpenMM Context the selections
 must refer to the particle order.
+
+## Optional coverage for individual cells
+
+For this block use [MolSysMT 75bbb6a46](https://git.uibcdf.org/MolI/molsysmt/commit/75bbb6a46ec2107912eb43dfd5981ac9fbf63b3e)
+or a compatible provider from the start. The earlier provider in the
+candidate receipt supports the preceding blocks. Request counts directly
+from MolSysMT, preserving the same prepared model and both axes.
+
+```python
+import numpy as np
+
+detail = msm.molecular_mechanics.get_non_bonded_partition_energies(
+    model, *axes, return_cell_coverage=True,
+)
+if detail["status"] != "evaluated":
+    raise RuntimeError(detail["reason"])
+assert detail["energies"] == direct["energies"]
+counts = {key: np.asarray(value) for key, value in detail["cell_coverage"].items()}
+sizes = np.outer([len(g) for g in axes[0]], [len(g) for g in axes[1]])
+evaluated = counts["n_evaluated"]
+outside = counts["n_outside_cutoff"]
+excluded = counts["n_excluded"]
+assert np.array_equal(evaluated + outside + excluded, sizes)
+assert np.all(counts["n_modified"] <= evaluated)
+for key, matrix in counts.items():
+    assert matrix.sum() == detail["coverage"][key]
+
+zero = np.asarray(detail["energies"]["total_kj_mol"]) == 0.0
+print("All outside cutoff", np.count_nonzero(zero & (outside == sizes)))
+print("All excluded", np.count_nonzero(zero & (excluded == sizes)))
+print("Mixed exclusions and cutoff", np.count_nonzero(
+    zero & (evaluated == 0) & (excluded > 0) & (outside > 0)
+))
+print("Evaluated with zero net energy", np.count_nonzero(zero & (evaluated > 0)))
+```
+
+These are exact zeros. The sign table additionally sets aside nonzero
+values within numerical tolerance. Modified exceptions already contribute
+to the evaluated counts, even beyond the ordinary cutoff.
+
+For this geometry all 62,548 exact zeros are outside the cutoff. Of 453
+residue pairs with at least one evaluated atomic interaction, two fall
+within tolerance. The remaining 451 supply the two signed lists above.
+For Thr76–Gln66 the calculation included all 238 atomic pairs. For
+Thr76–Glu78 it included 168 of 210. These counts describe how the model
+was evaluated. They are not confidence scores.

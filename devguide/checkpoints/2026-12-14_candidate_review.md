@@ -111,8 +111,8 @@ Read `manifest.json`, `suite-results.json` and `review-results.json`.
 The completed source run is `suite-20261214T192337/`. Use its
 `pytest-events.jsonl` with `pytest_receptor.read_artifact`, its
 `junit.xml`, `sources.json`, `installed.json` and `wheels/`.
-The installed receipts are in `extra-20261214T194438/`. For the final
-worked example and distinct 2 × 2 control use `continue-20261214T194643/`.
+The installed receipts are in `extra-20261214T194438/`. For the first five
+example blocks and distinct 2 × 2 control use `continue-20261214T194643/`.
 The first example selected the same A group twice because both extrema
 share it. The repeat uses two distinct rows and preserves the original
 report digest. Both runs are retained.
@@ -198,13 +198,38 @@ calculation on groups [75, 77] × [316, 328] differed by at most
 2.69 × 10⁻¹³ kJ/mol. The full sum differed by 3.25 × 10⁻⁹ kJ/mol or
 less. These are numerical checks under the same model.
 
+### Optional cell coverage
+
 The synthetic control in `cell_control.py` demonstrates three distinct
 zero cells, one excluded, one evaluated and one outside the cutoff.
-The fourth is a modified exception beyond the cutoff. Current counts
-apply to the entire matrix. [MolSysMT #750](https://git.uibcdf.org/MolI/molsysmt/issues/750)
-requests optional per-cell coverage. Leave this computation to MolSysMT
-and check the four singleton results against the future report before
-displaying reasons for individual zeros in BindingMT.
+The fourth is a modified exception beyond the cutoff. The candidate's
+provider returned global counts only. [MolSysMT #750](https://git.uibcdf.org/MolI/molsysmt/issues/750)
+delivered optional matrices in [75bbb6a46](https://git.uibcdf.org/MolI/molsysmt/commit/75bbb6a46ec2107912eb43dfd5981ac9fbf63b3e).
+Use its `return_cell_coverage=True` on the partition function directly.
+BindingMT's installed API and default reports remain unchanged.
+
+Separately from the completed suite, the same BindingMT wheel passed
+all six [example blocks](../../examples/interface_energy_contributions.md)
+with MolSysMT `0.24.0+145.g75bbb6a46` and the same pinned native file.
+The first five blocks were identical to those above. All four count
+matrices reproduced the four singleton calls on the synthetic control.
+On TcTIM their cell budgets and global totals closed. Removing
+`cell_coverage` recovered the provider's default response exactly.
+The 62,548 exact zeros all had every atom pair outside the cutoff.
+Of 453 cells with evaluated atoms, two had nonzero absolute values
+below 10⁻⁵ kJ/mol. For [75, 316] and [75, 328] the evaluated atom
+counts were 238/238 and 168/210. All 11 BindingMT interface energy
+regressions passed with this provider. These focused checks used CPU 13
+at nice 10 with one native worker and a monitored 16 GiB reserve.
+
+In [shared data](../shared_development_data.md), verify
+`interface-cell-coverage-75bbb6a46-20261214/SHA256SUMS`
+against `45a6a8f051665fea8c7e8b4838942104847111b0966e92f70da3e002269885d2`
+and run `sha256sum -c SHA256SUMS` in that directory. Read
+`provider750.json` for counts, example digest, original indices and the
+two small nonzero terms. The archived scripts reference the initial
+candidate's `cell_control.py`, wheel installation and scratch layout.
+Use the example itself for a fresh calculation.
 
 ## Series handoff
 

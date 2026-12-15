@@ -29,6 +29,8 @@ covers one geometry and comparison across explicitly mapped runs.
 TIMs confirmed the 54 reports, four comparisons and negative identity
 controls for [#116](https://git.uibcdf.org/MolI/bindingmt/issues/116).
 Keep direct nonbonded contributions separate from binding free energy.
+The [optional coverage control](checkpoints/2026-12-14_candidate_review.md#optional-cell-coverage)
+passed on MolSysMT `75bbb6a46`. The full source run stays on `2611a71c6`.
 
 The [rigid trial contract](archive/rigid_body_trials.md)
 matched 84 individual MolSysMT readings. TIMs verified 24 additional
