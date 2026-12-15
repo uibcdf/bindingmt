@@ -55,6 +55,15 @@ positive pairs and cell counts on each side. Partial maps give only
 separate outcomes. This local ratio carries no claim of equivalence to any
 published score or biological threshold.
 
+## TcTIM orientations, 2026-12-14
+
+The [paired study](../checkpoints/2026-12-14_tctim_orientations.md)
+reopened all 32 comparisons across two chain assignments. The crystal
+control has a positive contact area and zero mapped area overlap with
+1TCD for both seeds. Even among proposals recovering 103 contacts,
+their mapped areas can differ. Compare the supplied maps and positive
+pair witnesses before attributing a change to interface size or identity.
+
 ## Next decision
 
 TopoMT owns the pair calculation, its scope and its numerical validation.

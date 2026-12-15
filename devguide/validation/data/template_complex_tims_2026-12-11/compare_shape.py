@@ -10,8 +10,6 @@ from pathlib import Path
 import molsysmt as msm
 import numpy as np
 import pyunitwizard as puw
-import shape_complementarity as sc
-from probe_shape import _move
 from replay import _heavy, _verify
 from review_burial_sampling import _MANIFEST, _ROTATIONS, _read
 from review_reference import _NON_TIM, _ROLES
@@ -43,6 +41,8 @@ def _digest(path):
 
 
 def _versions(root, executable):
+    import shape_complementarity as sc
+
     database = root / 'database/scoring/score_functions/sc/sc_radii.lib'
     assert _digest(database) == _RADII
     assert (
@@ -153,6 +153,8 @@ def _rosetta(root, executable, request, density, counts, separated):
 
 
 def _wrapper(sides, counts, separated):
+    import shape_complementarity as sc
+
     try:
         result = sc.compute_sc(*sides[0], *sides[1], parallel=False)
     except ValueError as error:
@@ -245,6 +247,8 @@ def _measure(system, case, order, root, executable, expected):
 
 
 def _cases(source, orientation, series, frame):
+    from probe_shape import _move
+
     if source == '1tcd':
         system, _ = _read(series)
         yield f'1TCD/{frame}', msm.extract(system, structure_indices=[frame]), 'AB', {}

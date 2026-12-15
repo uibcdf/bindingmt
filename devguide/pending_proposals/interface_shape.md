@@ -21,6 +21,15 @@ both partners reverses the order of a close comparison in the first
 provider trial. The binding question stays in BindingMT and admission in
 [Praxis #19](https://git.uibcdf.org/MolI/praxis/issues/19).
 
+## Archived TcTIM orientations on 2026-12-14
+
+The [paired study](../checkpoints/2026-12-14_tctim_orientations.md)
+used the isolated C++ control at 15 dots/Å² on 16 relaxed geometries and
+1TCD. Sc order changed under a common quarter turn in 2 of 42 within-seed
+comparisons of like chemistry. One reversal involved recovery of 109
+versus 16 reference contacts. Keep the paired measurements and sampling
+settings available alongside any future provider comparison.
+
 ## Matched numerical control on 2026-12-12
 
 The [two-calculator study](../checkpoints/2026-12-12_shape_controls.md)

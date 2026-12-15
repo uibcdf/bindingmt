@@ -1,5 +1,10 @@
 # Core and Extended delivery before stabilization
 
+In the [TcTIM panel](checkpoints/2026-12-14_tctim_orientations.md),
+two within-seed Sc comparisons reversed after a common rotation.
+Retain both copy assignments and the chemical strata. Before drawing
+prospective conclusions, seek a discordant control of comparable area.
+
 The [capped-chain control](checkpoints/2026-12-14_terminal_caps.md)
 covers single comparisons, ordered pairs and series. TIMs reproduced
 the lysozyme comparison in Praxis. Multi-frame support has BindingMT

@@ -1,5 +1,10 @@
 # Roadmap
 
+The [16 TcTIM geometries](checkpoints/2026-12-14_tctim_orientations.md)
+connect energy, contact area and shape on identical archived structures.
+Keep reference-based overlap distinct from measurements available on a
+single proposal. Praxis owns interpretation and any admission decision.
+
 [Terminal groups in coordinate-only copies](checkpoints/2026-12-14_terminal_caps.md)
 retain measured contacts and original indices. MolSysMT supplies peptide
 end recognition. [Praxis received the same-axis extension](checkpoints/2026-12-14_terminal_caps.md#praxis-receipt).

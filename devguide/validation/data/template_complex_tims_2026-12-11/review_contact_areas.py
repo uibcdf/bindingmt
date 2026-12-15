@@ -40,7 +40,7 @@ def _run(executable, balls, mirrored=False):
     ]
 
 
-def _context(system, name):
+def _context(system, name, *, source_sha256=_SOURCE):
     # Preserve the prepared MolSys numbering. All heavy atoms occlude before filtering.
     assert list(msm.get(system, structure_chemical_state_index=True)) == [0]
     selection = msm.select(system, selection='atom_type!="H"')
@@ -91,7 +91,7 @@ def _context(system, name):
     stream = io.BytesIO()
     np.savetxt(stream, np.column_stack([xyz, radii]), fmt='%.10f')
     context = dict(
-        source_sha256=_SOURCE,
+        source_sha256=source_sha256,
         case=name,
         structure_index=0,
         chemical_state_index=0,
