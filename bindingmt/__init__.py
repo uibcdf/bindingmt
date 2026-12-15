@@ -53,6 +53,7 @@ from .interface_changes import measure_interface_changes
 from .interface_ensemble import InterfaceEnsembleAnalysis, analyze_interface_ensemble
 from .burial_sampling import compare_burial_sampling
 from .interface_reference import assess_interface_against_reference
+from .interface_search import read_foldseek_interface_search
 from .rigid_body import sample_rigid_body_poses
 from .rigid_trials import replay_rigid_body_trial, screen_rigid_body_trials
 from .template_complex import model_complex_from_template
@@ -93,6 +94,7 @@ __all__ = [
     'analyze_interface_ensemble',
     'compare_burial_sampling',
     'assess_interface_against_reference',
+    'read_foldseek_interface_search',
     'sample_rigid_body_poses',
     'screen_rigid_body_trials',
     'replay_rigid_body_trial',

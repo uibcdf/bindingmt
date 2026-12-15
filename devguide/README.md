@@ -1,5 +1,8 @@
 # BindingMT Development Guide
 
+Use the [Foldseek-Interface reader](validation/data/interface_search_2026-12-15/README.md)
+for saved native dimer reports and their explicit input inventories.
+
 Start with the [December 14 candidate review](checkpoints/2026-12-14_candidate_review.md)
 for the integrated source, the TIMs findings and the proposed L99A study.
 The [MM/GBSA review](mm_gbsa_openmm_study.md) compares implementations,

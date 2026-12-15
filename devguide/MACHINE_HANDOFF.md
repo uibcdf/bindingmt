@@ -1,5 +1,10 @@
 # New-machine development handoff
 
+Replay the [31-query Foldseek-Interface panel](validation/data/interface_search_2026-12-15/README.md#replay-on-ixtlilton)
+using five shared files. Preserve the separate TSV and complex hashes.
+No executable is needed for this check. The extraction diagnostics and
+PDB transport probes have a separate scope.
+
 Start with the [December 14 review](checkpoints/2026-12-14_candidate_review.md)
 for the candidate pins, receipt and the remaining release boundaries.
 For the [residue-pair walkthrough](../examples/interface_energy_contributions.md)

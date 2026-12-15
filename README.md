@@ -21,7 +21,10 @@ portable H5BDM studies, Docking Explorer and an experimental [OpenMM
 MM/GBSA endpoint on Reference and CUDA double](devguide/validation/data/free_energy_execution_2026-12-14/README.md).
 [Rigid template placement, mapped comparison and interface
 burial](devguide/checkpoints/2026-12-11_praxis_interfaces.md) are available
-for explicit two-partner studies. General prediction, refinement and broader scientific
+for explicit two-partner studies. The experimental [Foldseek-Interface
+reader](devguide/validation/data/interface_search_2026-12-15/README.md) replays two saved local reports without
+requiring a search engine or a network connection.
+General prediction, refinement and broader scientific
 profiles remain in the [scope plan](devguide/SCIENTIFIC_SCOPE.md).
 
 Use `import bindingmt as bmt`. The distribution, viewer addon and development

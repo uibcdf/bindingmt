@@ -1,5 +1,10 @@
 # Core and Extended delivery before stabilization
 
+The [experimental interface search reader](validation/data/interface_search_2026-12-15/README.md)
+matched 210 assignments and 100 missing comparisons in the local TIMs
+receipt. Full-chain residue mapping and a public live adapter remain
+open under [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119).
+
 Review [the local candidate evidence](checkpoints/2026-12-14_candidate_review.md)
 separately from exact-tag, hosted and platform qualification. Keep the
 [TIMs diagnostics](checkpoints/2026-12-14_candidate_review.md#tims-review)

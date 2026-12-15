@@ -1,5 +1,10 @@
 # Roadmap
 
+For [local interface search](validation/data/interface_search_2026-12-15/README.md), replay the saved
+reports with the experimental reader. BindingMT's next step is to bind
+separate extraction evidence to the query and target inventories.
+Praxis owns reference selection and admission.
+
 Review the [December 14 candidate](checkpoints/2026-12-14_candidate_review.md)
 before any tag decision. Keep Sc work on hold. Praxis owns the
 [1TCD protocol](checkpoints/2026-12-14_candidate_review.md#series-handoff).
