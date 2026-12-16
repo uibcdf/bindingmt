@@ -17,7 +17,8 @@ four inherited partners. The [terminal comparison](validation/data/free_energy_t
 adds the deposited sequence models and a verified hydrogen-only relaxation
 for both lengths. The [static comparison](validation/data/free_energy_static_2026-12-15/README.md)
 reports all four relaxations and the matched sander and Reference checks.
-Resume with the [periodic model check](mm_gbsa_openmm_study.md#before-starting-solvent-dynamics).
+Both [initial periodic models](validation/data/free_energy_solvated_2026-12-15/README.md)
+preserve the dry solute. Resume with the [solvent-only minimization control](mm_gbsa_openmm_study.md#before-starting-solvent-dynamics).
 The [TcTIM walkthrough](../examples/interface_energy_contributions.md)
 shows how to inspect signed residue-pair contributions.
 See the [December 11 audit](checkpoints/2026-12-11_audit.md) for earlier priorities.

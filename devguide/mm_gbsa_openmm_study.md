@@ -343,7 +343,7 @@ The dry importer requires a nonperiodic OBC2/ACE topology. Neither
 operation alone certifies a PME System and its dry correspondence.
 
 For the **construction test**, go back to the H-only 164-residue
-inputs. Use the proposed `build_solvated_amber_model` with seed 732
+inputs. Use `build_solvated_amber_model` with seed 732
 for both, 1.2 nm cubic clearance, rigid TIP3P, nine Joung–Cheatham
 chloride ions from OpenMM's `amber14/tip3p.xml`, no additional salt,
 1 nm real-space PME cutoff and constraints on bonds involving H.
@@ -355,3 +355,18 @@ solute bonded parameters. Preserve the original charge rounding within
 3 × 10⁻⁶ e of neutrality. Keep this seed separate from dynamics seeds.
 BindingMT owns the comparison. Start the cost pilot only after this
 check, explicit sampling settings and a separate compute budget.
+
+**Construction received on 15 December.** The [periodic controls](validation/data/free_energy_solvated_2026-12-15/README.md)
+passed on MolSysMT `e2fbd869b`. Recovering either solute gave a
+maximum absolute error of 8.88 × 10⁻¹⁶ nm. The two OpenMM System
+hashes, original nonbonded parameters and all dry exceptions matched.
+Both incomplete generated-particle lists were rejected.
+
+The next step in the proposed cost pilot is [MolSysMT #759](https://git.uibcdf.org/MolI/molsysmt/issues/759).
+The current local minimizer cannot consume the verified periodic model
+directly. Receive a bounded run with water and ions mobile, retaining
+both correspondence maps and the original System. Require zero solute
+displacement, explicit handling of constraints between fixed atoms,
+intact rigid waters and an unambiguous stop reason. Inspect the
+constraint deviations before any release of the solute. A short
+budget control alone cannot establish convergence. No dynamics have run.

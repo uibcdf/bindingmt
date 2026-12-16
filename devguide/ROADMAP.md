@@ -19,8 +19,10 @@ The [terminal controls](validation/data/free_energy_tail_2026-12-14/README.md) a
 Use 164 residues as the primary computational model, 162 for sensitivity
 and HIP31 in both. Assay termini remain unconfirmed.
 The [four all-atom and engine checks](validation/data/free_energy_static_2026-12-15/README.md)
-passed for single geometries. Next verify [periodic parameter inheritance](https://git.uibcdf.org/MolI/molsysmt/issues/758)
-on both primary H-only inputs before dynamics.
+passed for single geometries. Both [initial periodic models](validation/data/free_energy_solvated_2026-12-15/README.md)
+retain the solute parameters and coordinates up to translation.
+Next check [solvent relaxation with a fixed solute](https://git.uibcdf.org/MolI/molsysmt/issues/759)
+on both primary inputs before dynamics.
 The [time comparison](validation/data/free_energy_queries_2026-12-14/README.md)
 covers the query stage only.
 

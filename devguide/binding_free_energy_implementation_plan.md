@@ -331,8 +331,10 @@ All four H-only and all four [all-atom relaxations](validation/data/free_energy_
 converged. MolSysMT [minimizes imported complexes](https://git.uibcdf.org/MolI/molsysmt/issues/756)
 and [exports mapped coordinates](https://git.uibcdf.org/MolI/molsysmt/issues/757).
 BindingMT verified MM and polar GB against sander on the same decoded
-frames. Next verify [the periodic model](https://git.uibcdf.org/MolI/molsysmt/issues/758)
-and recover the input solute before any sampling.
+frames. The [two periodic controls](validation/data/free_energy_solvated_2026-12-15/README.md)
+recovered the H-only inputs and matched the published System digests.
+Next receive [solvent-only minimization](https://git.uibcdf.org/MolI/molsysmt/issues/759)
+and check the fixed solute, water constraints and termination before sampling.
 Use the [pilot controls and contrast rules](mm_gbsa_openmm_study.md#the-first-ligand-comparison)
 to distinguish starting-state sensitivity from a change of solvent model.
 The 4W52–4W54 deposits introduce a second construct and are tracked separately.

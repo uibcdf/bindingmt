@@ -33,8 +33,12 @@ For the [static controls](validation/data/free_energy_static_2026-12-15/README.m
 pin MolSysMT `26aa3071d`. The shared receipt covers the four all-atom
 minimizations, 12 AMBER restarts and four detached endpoint reports.
 Reopen with the two earlier input receipts. The numerical comparison
-used decoded AMBER coordinates for both engines. Use the original
-H-only 164-residue inputs for [the next box check](mm_gbsa_openmm_study.md#before-starting-solvent-dynamics).
+used decoded AMBER coordinates for both engines.
+Reopen the [two periodic controls](validation/data/free_energy_solvated_2026-12-15/README.md#replay-on-ixtlilton)
+using the original H-only 164-residue inputs and MolSysMT `e2fbd869b`.
+The reports, atom maps and four Recorda operations passed. Preserve
+the initial construction reports separately when receiving
+[solvent-only minimization](https://git.uibcdf.org/MolI/molsysmt/issues/759).
 
 Reproduce the [TIMs area comparison](checkpoints/2026-12-14_tims_area_matching.md#offline-replay)
 with the shared input ZIP and the earlier TcTIM records. Python alone

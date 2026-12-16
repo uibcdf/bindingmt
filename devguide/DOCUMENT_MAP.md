@@ -230,6 +230,7 @@ Provider-owned root guides are read-only copies, not local policy forks.
 | [binding_free_energy_design.md](binding_free_energy_design.md) | How should BindingMT introduce MM/GBSA with OpenMM and prepare for PBSA, standard-state calculations and model inference? |
 | [binding_free_energy_implementation_plan.md](binding_free_energy_implementation_plan.md) | How do I receive reported MM/GBSA components today, and what remains for a qualified protein–ligand calculation? |
 | [MM/GBSA study](mm_gbsa_openmm_study.md) | Which OpenMM changes are worth testing, what did grouped queries save, and how will we assess ligand preferences on L99A? |
+| [Periodic L99A models](validation/data/free_energy_solvated_2026-12-15/README.md) | How do I verify the initial 181L and 187L water boxes and recover the dry solute before sampling? |
 | [MM/GBSA execution](validation/data/free_energy_execution_2026-12-14/README.md) | How do I run either query mode on Reference or CUDA double, read 0.3 results and check the five starting structures? |
 | [Matched lysozyme–p-xylene example](validation/data/free_energy_lysozyme_positive_2026-12-02/README.md) | How do I reproduce the molecular MM/GBSA endpoint, reopen the result and exercise both parameter-inheritance controls? |
 | [Four lysozyme–p-xylene geometries](validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md) | How much does relaxation change the endpoint, and how do I reproduce the CUDA, Reference and AMBER checks or reopen the four-frame result? |

@@ -24,8 +24,10 @@ The [terminal comparison](validation/data/free_energy_tail_2026-12-14/README.md)
 full-length models and four converged H-only relaxations. The [static
 controls](validation/data/free_energy_static_2026-12-15/README.md) converged in 189–237 iterations.
 All 24 role comparisons and eight signed differences passed for MM
-and polar GB. ACE remains specific to OpenMM in this test. Qualify
-the [solvated model](mm_gbsa_openmm_study.md#before-starting-solvent-dynamics)
+and polar GB. ACE remains specific to OpenMM in this test. Both
+[periodic inputs](validation/data/free_energy_solvated_2026-12-15/README.md)
+passed parameter inheritance, neutralization and solute recovery.
+Receive [solvent-only minimization](https://git.uibcdf.org/MolI/molsysmt/issues/759)
 before the sampling pilot. The exact assay termini and sampling precision
 are unresolved.
 

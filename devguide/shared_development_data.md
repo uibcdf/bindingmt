@@ -16,6 +16,7 @@ Paths below start at `local_data/`.
 
 | Data | Relative path |
 | --- | --- |
+| [Initial periodic L99A controls](validation/data/free_energy_solvated_2026-12-15/README.md#replay-on-ixtlilton) with construction, verification, Recorda journals and negative map controls. Reuse the terminal and observed inputs below. | `mmgbsa-solvated-181l-187l-20261215/SHA256SUMS` |
 | [Local Foldseek-Interface replay](validation/data/interface_search_2026-12-15/README.md#replay-on-ixtlilton) with paired native reports, input metadata, TIMs comparison table and provenance. | `foldseek-interface-replay-20261215/SHA256SUMS` |
 | [L99A static controls](validation/data/free_energy_static_2026-12-15/README.md#replay-on-ixtlilton) with all-atom relaxations, AMBER coordinates and matched single-point reports. Use both input receipts below. | `mmgbsa-static-181l-187l-20261215/SHA256SUMS` |
 | [Terminal controls](validation/data/free_energy_tail_2026-12-14/README.md#replay-on-ixtlilton) with modeled 164-residue parents and four H-only relaxations. Requires the observed controls below. | `mmgbsa-terminal-controls-20261214/SHA256SUMS` |
