@@ -261,6 +261,7 @@ Provider-owned root guides are read-only copies, not local policy forks.
 | [validation/installed_3ptb_interactions_hosted_registration.md](validation/installed_3ptb_interactions_hosted_registration.md) | Which exact inputs, unit profiles, budgets and amendments preceded hosted interaction receiving? |
 | [validation/public_candidate_readiness.md](validation/public_candidate_readiness.md) | Which reviewed public files cover required behavior, and which actual delivery gates remain? |
 | [validation/player_notifications_receiving.md](validation/player_notifications_receiving.md) | How was delivered MolSysViewer #291 received in controlled source/private installations? |
+| [View migration](checkpoints/2026-12-25_view.md) | Which sources passed molecular view reuse, pose and reference handling, panel subscriptions and the saved 3PTB filter? |
 | [validation/public_viewer_receiving.md](validation/public_viewer_receiving.md) | Why did the reviewed public Viewer 0.24.0 build 1 fail that addon profile? |
 | [validation/installed_validator_receiving.md](validation/installed_validator_receiving.md) | Does the shared multi-root verifier protect the actual private installed core/addon, and which candidate gates remain? |
 | [validation/installed_support_receiving.md](validation/installed_support_receiving.md) | How are unshipped scientific helpers isolated and what did the private installed receiving qualify? |

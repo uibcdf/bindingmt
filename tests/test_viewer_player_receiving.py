@@ -148,21 +148,32 @@ def test_real_widget_unmount_and_remount_preserve_other_subscribers(live_panels)
     view, runtime, panels, published = live_panels
     events = []
     view.on_frame_change(events.append)
-    panels[0].on_unmount(view)
-    before = len(published['explorer'])
-    domain_before = len(published['domain'])
-    view.player.go_to_structure(2)
-    assert len(published['explorer']) == before
-    assert len(published['domain']) == domain_before + 1
-    assert runtime.active_pose_index == 2
-    panels[0].on_mount(view)
-    assert panels[0].state['explorer']['active_index'] == 2
+    for index in (2, 0):
+        panels[0].on_unmount(view)
+        before = len(published['explorer'])
+        domain_before = len(published['domain'])
+        view.player.go_to_structure(index)
+        assert len(published['explorer']) == before
+        assert len(published['domain']) == domain_before + 1
+        assert runtime.active_pose_index == index
+        panels[0].on_mount(view)
+        assert panels[0].state['explorer']['active_index'] == index
+        for history in published.values():
+            history.clear()
+        view.player.go_to_structure(1)
+        assert len(published['explorer']) == len(published['domain']) == 1
+        assert panels[0].state['explorer']['active_index'] == 1
     panels[0].close()
     before = len(published['explorer'])
     view.player.go_to_first()
     assert len(published['explorer']) == before
-    assert [event['frame'] for event in events] == [2, 0]
     assert panels[1].state['domain']['domain_available'] is True
+    panels[1].close()
+    domain_before = len(published['domain'])
+    view.player.go_to_last()
+    assert len(published['domain']) == domain_before
+    assert len(published['explorer']) == before
+    assert [event['frame'] for event in events] == [2, 1, 0, 1, 0, 2]
     view.off_frame_change(events.append)
 
 

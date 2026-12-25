@@ -211,32 +211,33 @@ def test_real_viewer_reference_regions_frames_visibility_and_reload(
 
     receptor, partner, result = example
     reference = msm.extract(partner, structure_indices=[0] * reference_frames)
-    target = msv.MolSysView(debug_js=True)
-    for _ in range(2):
-        render_docking_result(target, result, receptor, partner, reference)
-        assert target.regions.contains('reference_ligand')
-        assert target.player.n_structures == 3
-        assert (
-            msm.get(target._molsys, n_atoms=True) == msm.get(receptor, n_atoms=True) + 6
-        )
-        region = target.regions.get('reference_ligand')
-        coordinates = region.get(element='atom', coordinates=True)
-        expected = puw.get_value(
-            msm.get(reference, coordinates=True), to_unit='angstrom'
-        )
-        if reference_frames == 1:
-            expected = np.repeat(expected, 3, axis=0)
-        np.testing.assert_allclose(
-            puw.get_value(coordinates, to_unit='angstrom'), expected
-        )
-        for rank in [3, 1, 2]:
-            set_active_pose(target, rank)
-            assert target.player.index == rank - 1
-            assert ensure_runtime(target).active_pose_rank == rank
-        set_reference_visibility(target, False)
-        assert ensure_runtime(target).reference_visible is False
-        set_reference_visibility(target, True)
-        assert ensure_runtime(target).reference_visible is True
+    with msv.View(debug_js=True) as target:
+        for _ in range(2):
+            render_docking_result(target, result, receptor, partner, reference)
+            assert target.regions.contains('reference_ligand')
+            assert target.player.n_structures == 3
+            assert (
+                msm.get(target.molsys, n_atoms=True)
+                == msm.get(receptor, n_atoms=True) + 6
+            )
+            region = target.regions.get('reference_ligand')
+            coordinates = region.get(element='atom', coordinates=True)
+            expected = puw.get_value(
+                msm.get(reference, coordinates=True), to_unit='angstrom'
+            )
+            if reference_frames == 1:
+                expected = np.repeat(expected, 3, axis=0)
+            np.testing.assert_allclose(
+                puw.get_value(coordinates, to_unit='angstrom'), expected
+            )
+            for rank in [3, 1, 2]:
+                set_active_pose(target, rank)
+                assert target.player.index == rank - 1
+                assert ensure_runtime(target).active_pose_rank == rank
+            set_reference_visibility(target, False)
+            assert ensure_runtime(target).reference_visible is False
+            set_reference_visibility(target, True)
+            assert ensure_runtime(target).reference_visible is True
 
 
 def test_reload_without_optional_inputs_releases_old_reference_and_domain(example):
@@ -246,7 +247,7 @@ def test_reload_without_optional_inputs_releases_old_reference_and_domain(exampl
     from molsysviewer_bindingmt import render_search_domain
 
     receptor, partner, result = example
-    target = msv.MolSysView()
+    target = msv.View()
     try:
         render_docking_result(target, result, receptor, partner, partner)
         render_search_domain(

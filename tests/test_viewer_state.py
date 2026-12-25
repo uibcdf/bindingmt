@@ -194,7 +194,7 @@ import sys
 import molsysviewer as msv
 from molsysviewer_bindingmt import ensure_runtime
 
-view = msv.MolSysView(debug_js=True)
+view = msv.View(debug_js=True)
 view.addons.enable('bindingmt')
 runtime = ensure_runtime(view)
 panels = [view.addons.resolve_panel_widget('bindingmt', name)
@@ -437,7 +437,7 @@ def test_public_resolved_widgets_keep_separate_reactive_state_and_owned_cleanup(
         to_form='molsysmt.MolSys',
     )
     msv.addons.register_module('molsysviewer_bindingmt')
-    view = msv.MolSysView()
+    view = msv.View()
     widgets = []
     try:
         view.load(msm.extract(source, structure_indices=[0, 0]))

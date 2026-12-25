@@ -124,15 +124,15 @@ def view(
         The default selects the first available pose in a saved study.
     entry : str, optional
         Required name of an entry when opening an H5BDM with multiple results.
-    view : MolSysView | None, optional
-        An existing MolSysView instance to reuse. If None, a new view is created.
+    view : molsysviewer.View | None, optional
+        Reuse an existing molecular view. If None, call molsysviewer.new_view().
         Displaying a result replaces its molecular scene. Provider loading and
         player failures propagate; several loading calls are not transactional.
 
     Returns
     -------
-    MolSysView
-        Interactive MolSysViewer widget with loaded docking components and addon.
+    molsysviewer.View
+        Molecular view with the docking components and BindingMT add-on.
     """
     saved = isinstance(item, (str, PathLike)) and Path(item).suffix.lower() == '.h5bdm'
     if saved:

@@ -1,5 +1,9 @@
 # Roadmap
 
+The add-on uses [MolSysViewer View](checkpoints/2026-12-25_view.md)
+without an alias. Next verify the installed pair and coordinate the
+current hosted pins separately from the historical checks.
+
 For [local interface search](validation/data/interface_search_2026-12-15/README.md), replay the saved
 reports with the experimental reader. BindingMT's next step is to bind
 separate extraction evidence to the query and target inventories.

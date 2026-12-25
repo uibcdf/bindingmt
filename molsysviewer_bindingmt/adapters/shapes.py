@@ -114,7 +114,7 @@ def render_search_domain(
     Parameters
     ----------
     view : Any
-        The target MolSysView instance.
+        The target molsysviewer.View instance.
     search_domain : Any
         The SearchDomain or BoxRegion to render.
     radius : str, default '0.1 angstrom'

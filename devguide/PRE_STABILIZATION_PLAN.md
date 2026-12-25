@@ -1,5 +1,9 @@
 # Core and Extended delivery before stabilization
 
+The [View migration](checkpoints/2026-12-25_view.md) passed 124 focused
+tests and the reordered 3PTB Python check. Qualify the first compatible
+installed provider pair before setting the optional viewer minimum.
+
 The [experimental interface search reader](validation/data/interface_search_2026-12-15/README.md)
 matched 210 assignments and 100 missing comparisons in the local TIMs
 receipt. Full-chain residue mapping and a public live adapter remain

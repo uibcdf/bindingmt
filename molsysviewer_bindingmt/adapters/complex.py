@@ -182,7 +182,7 @@ def render_docking_result(
     Parameters
     ----------
     view : Any
-        Target MolSysView instance.
+        Target molsysviewer.View instance.
     result : DockingResult
         The docking result to visualize.
     receptor : Any, optional
@@ -197,7 +197,7 @@ def render_docking_result(
     Returns
     -------
     Any
-        The MolSysView with loaded components.
+        The same molsysviewer.View with the loaded components.
     """
     runtime = ensure_runtime(view)
 

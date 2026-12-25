@@ -1,5 +1,8 @@
 # BindingMT Development Guide
 
+Use the [MolSysViewer View checkpoint](checkpoints/2026-12-25_view.md)
+for the current add-on source pair, view reuse and the 3PTB filter check.
+
 Use the [Foldseek-Interface reader](validation/data/interface_search_2026-12-15/README.md)
 for saved native dimer reports and their explicit input inventories.
 

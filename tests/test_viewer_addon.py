@@ -59,12 +59,18 @@ def test_addon_spec_matches_molsysviewer_contract():
     assert 'docking-summary-export' in export_ids
 
 
-def test_lifecycle_hooks_and_runtime_events():
-    """Verify on_enable, on_disable, and on_context_action lifecycle hooks."""
+@pytest.fixture
+def debug_view():
     msv = pytest.importorskip('molsysviewer')
+    with msv.View(debug_js=True) as target:
+        yield target
+
+
+def test_lifecycle_hooks_and_runtime_events(debug_view):
+    """Verify on_enable, on_disable, and on_context_action lifecycle hooks."""
     import molsysviewer_bindingmt as dmt_viewer
 
-    v = msv.MolSysView(debug_js=True)
+    v = debug_view
     dmt_viewer.on_enable(v)
     runtime = dmt_viewer.ensure_runtime(v)
 
@@ -116,16 +122,15 @@ def test_search_domain_wireframe_coordinate_pairs():
     assert np.allclose(max_bound, [20.0, 30.0, 40.0])
 
 
-def test_render_search_domain_and_visibility():
+def test_render_search_domain_and_visibility(debug_view):
     """Verify that render_search_domain creates a shape layer and can toggle visibility."""
-    msv = pytest.importorskip('molsysviewer')
     from molsysviewer_bindingmt.adapters.shapes import (
         render_search_domain,
         set_search_domain_visibility,
     )
     from molsysviewer_bindingmt.runtime import ensure_runtime
 
-    v = msv.MolSysView(debug_js=True)
+    v = debug_view
     box = BoxRegion(
         center=puw.quantity([1.0, 1.0, 1.0], 'nm'),
         lengths=puw.quantity([1.0, 1.0, 1.0], 'nm'),
@@ -145,9 +150,8 @@ def test_render_search_domain_and_visibility():
     assert runtime.domain_visible is True
 
 
-def test_build_docking_complex_system_and_set_active_pose():
+def test_build_docking_complex_system_and_set_active_pose(debug_view):
     """Verify building multi-structure complex and navigating poses."""
-    pytest.importorskip('molsysviewer')
     import molsysmt as msm
 
     from molsysviewer_bindingmt.adapters.complex import (
@@ -191,10 +195,7 @@ def test_build_docking_complex_system_and_set_active_pose():
         )
     assert [pose.rank for pose in poses] == [7, None, 1]
 
-    # Render into MolSysView
-    import molsysviewer as msv
-
-    v = msv.MolSysView(debug_js=True)
+    v = debug_view
     res = DockingResult(poses=poses)
     render_docking_result(v, res, receptor=rec, partner=partner)
 
@@ -220,7 +221,7 @@ def test_build_docking_complex_system_and_set_active_pose():
 
 def test_bindingmt_view_with_result_problem_and_search_domain():
     """Verify the high-level bindingmt.view() API."""
-    pytest.importorskip('molsysviewer')
+    msv = pytest.importorskip('molsysviewer')
     import molsysmt as msm
 
     rec = msm.convert(
@@ -244,23 +245,22 @@ def test_bindingmt_view_with_result_problem_and_search_domain():
     ]
     res = DockingResult(poses=poses, problem=problem)
 
-    # 1. view(result)
-    v1 = bindingmt.view(res)
-    assert v1.shapes.contains('bindingmt:search_domain')
-    assert v1.player.n_structures == 1
-    assert v1.addons.bindingmt.active_pose_rank == 1
+    with bindingmt.view(res) as target:
+        assert isinstance(target, msv.View)
+        assert msm.get_form(target) == 'molsysviewer.View'
+        assert target.shapes.contains('bindingmt:search_domain')
+        assert target.player.n_structures == 1
+        assert target.addons.bindingmt.active_pose_rank == 1
 
-    # 2. show(result) alias
-    v2 = show(res)
-    assert v2.shapes.contains('bindingmt:search_domain')
+    with msv.View() as existing:
+        assert show(res, view=existing) is existing
+        assert existing.shapes.contains('bindingmt:search_domain')
 
-    # 3. view(problem=problem)
-    v3 = view(problem=problem)
-    assert v3.shapes.contains('bindingmt:search_domain')
+    with view(problem=problem) as target:
+        assert target.shapes.contains('bindingmt:search_domain')
 
-    # 4. view(search_domain=box)
-    v4 = view(search_domain=box)
-    assert v4.shapes.contains('bindingmt:search_domain')
+    with view(search_domain=box) as target:
+        assert target.shapes.contains('bindingmt:search_domain')
 
 
 def test_viewer_rejects_unmapped_poses_without_inventing_ligand_atoms():
