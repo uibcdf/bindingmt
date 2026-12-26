@@ -1,5 +1,10 @@
 # Core and Extended delivery before stabilization
 
+For 0.5.0 use the [26 December integration review](checkpoints/2026-12-26_candidate_review.md).
+The [saved-panel diagnostics](validation/data/panel_diagnostics_2026-12-26/README.md)
+and [solvent convergence test](validation/data/free_energy_solvent_2026-12-26/README.md#bounded-convergence-and-restoration-test)
+retain separate scientific decisions.
+
 The [View migration](checkpoints/2026-12-25_view.md) passed 124 focused
 tests and the reordered 3PTB Python check. Qualify the first compatible
 installed provider pair before setting the optional viewer minimum.

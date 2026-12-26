@@ -196,8 +196,48 @@ def test_selected_input_roundtrip_records_provenance():
         DockingProblem.from_dict(changed_selection)
     assert serialized['molecular_inputs']['partner']['chemical_state_index'] == 0
     report = serialized['molecular_inputs']['partner']['conversion_report']
+    # The provider owns the classification of ordinary reciprocal CONECT records.
+    _, provider = msm.convert(path, to_form='molsysmt.MolSys', return_report=True)
+    assert report == {
+        'outcome': provider.outcome,
+        'audited_scopes': list(provider.audited_scopes),
+        'is_exhaustive': provider.is_exhaustive,
+        'issues': [
+            dict(attribute=i.attribute, reason=i.reason, kind=i.kind, scope=i.scope)
+            for i in provider.issues
+        ],
+    }
+    assert (
+        reconstructed.to_dict()['molecular_inputs']['partner']['conversion_report']
+        == report
+    )
+
+
+def test_repeated_pdb_neighbor_preserves_bond_order_warning(tmp_path):
+    # Repeating a target in one direction goes beyond an ordinary reverse pair.
+    path = tmp_path / 'repeated.pdb'
+    path.write_text(
+        'HETATM    1  C1  LIG A   1       0.000   0.000   0.000  1.00  0.00           C  \n'
+        'HETATM    2  C2  LIG A   1       1.500   0.000   0.000  1.00  0.00           C  \n'
+        'CONECT    1    2    2\n'
+        'END\n'
+    )
+    problem = DockingProblem(
+        receptor=path,
+        partner=path,
+        search_domain=BoxRegion(
+            center=puw.quantity([0.0, 0.0, 0.0], 'nm'),
+            size=puw.quantity([2.0, 2.0, 2.0], 'nm'),
+        ),
+    )
+    report = problem.to_dict()['molecular_inputs']['partner']['conversion_report']
     assert report['outcome'] == 'lossy'
-    assert any(issue['attribute'] == 'bond_order' for issue in report['issues'])
+    assert any(
+        issue['attribute'] == 'bond_order'
+        and issue['kind'] == 'adapter_limitation'
+        and issue['scope'] == 'chemical_state'
+        for issue in report['issues']
+    )
 
 
 def test_reconstruction_rejects_changed_source_file(tmp_path):

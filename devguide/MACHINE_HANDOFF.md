@@ -4,7 +4,12 @@ Use Forgejo `main` for development. To inspect the original producers of
 11 panel receipts, [restore their incremental bundle](shared_development_data.md#recovering-the-040-panel-producers)
 in a disposable repository. The former local branch is unnecessary.
 
-For current add-on checks use the [View source pair](checkpoints/2026-12-25_view.md)
+For the [26 December candidate](checkpoints/2026-12-26_candidate_review.md)
+use the [isolated environment and preflight profiles](validation/data/candidate_2026-12-26/README.md).
+Keep the [saved panel](validation/data/panel_diagnostics_2026-12-26/README.md)
+separate from new docking calculations.
+
+For the earlier [View source pair](checkpoints/2026-12-25_view.md) use the add-on
 with MolSysViewer [`f91a6164`](https://git.uibcdf.org/MolI/molsysviewer/commit/f91a6164a9f23205e59bba85f8cd427e498fc652)
 and MolSysMT `4c120436`. The requested viewer revision is now in the
 history of Forgejo `main` at `a35d909f`. Preserve the original providers

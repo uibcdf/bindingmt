@@ -1,8 +1,8 @@
 # BindingMT Development Guide
 
-Resume on Forgejo `main`. The [26 December solvent check](validation/data/free_energy_solvent_2026-12-26/README.md)
-verified one iteration for each L99A complex. Both need a convergence
-run before sampling. For audits of the 0.4.0 panel, the [shared producer
+Resume on Forgejo `main` with the [26 December decision table](checkpoints/2026-12-26_candidate_review.md#what-to-resume).
+It links the candidate, L99A solvent controls and saved docking panel
+to their evidence and next decisions. For audits of the 0.4.0 panel, the [shared producer
 history](shared_development_data.md#recovering-the-040-panel-producers)
 replaces the retired local branch.
 
@@ -12,8 +12,8 @@ for the current add-on source pair, view reuse and the 3PTB filter check.
 Use the [Foldseek-Interface reader](validation/data/interface_search_2026-12-15/README.md)
 for saved native dimer reports and their explicit input inventories.
 
-Start with the [December 14 candidate review](checkpoints/2026-12-14_candidate_review.md)
-for the integrated source, the TIMs findings and the proposed L99A study.
+The [December 14 candidate review](checkpoints/2026-12-14_candidate_review.md)
+records the previous source, TIMs findings and proposed L99A study.
 The [MM/GBSA review](mm_gbsa_openmm_study.md) compares implementations,
 reports the grouped-query experiment and sets out the 181L/187L pilot.
 Use the [live evaluator guide](validation/data/free_energy_execution_2026-12-14/README.md)

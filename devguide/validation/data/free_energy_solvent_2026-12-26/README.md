@@ -116,3 +116,48 @@ nice 10 and a monitored 16 GiB memory reserve.
 The focused local run of `tests/test_mm_gbsa.py` and
 `tests/test_reporting_protocol.py` passed all 53 tests. This check
 covered neither the full suite nor hosted CI.
+
+## Bounded convergence and restoration test
+
+[BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/issues/67) ·
+[Recipe](convergence.py) · [Sampling plan](../../../mm_gbsa_openmm_study.md#before-starting-solvent-dynamics)
+
+Rebuild both original periodic models from the H-only 164-residue
+parents. Require the original build reports, particle counts, charge
+balance, System digests, ligand maps and initial verification. The
+one-iteration geometries are not restart inputs.
+
+Use one serial OpenMM CPU L-BFGS call per system, with a maximum of
+2,048 callbacks across penalty phases, the same 10 kJ mol⁻¹ nm⁻¹
+mobile tolerance and at most 15 minutes per minimization including
+reconstruction. Sample the objective history every 25 callbacks,
+retaining the phase starts and final report. Keep solute and box
+exactly fixed. Check the constrained optimizer's convergence flag,
+termination reason and final water error against its relative tolerance.
+Its objective includes penalties and uses the mobile-fraction scaling.
+Report physical force RMS on the mobile particles separately. It
+includes components along constrained directions.
+
+Preserve the detached geometry, atom maps and journal, even for a
+completed budget stop. Reopen the H5MSM in a separate process and
+match the coordinate hash and particle order. Use the untouched
+original System and one OpenMM constraint projection in a new
+MolSysMT-created CPU Context. Record maximum atom displacements for
+the solute, ligand and solvent without superposition or wrapping.
+A successful journal records execution. A budget stop, an unresolved
+optimizer flag, changed model, failed projection or resource interruption
+does not admit sampling. Neither projection nor minimization runs
+a dynamics step or estimates affinity. Preserve interrupted attempts.
+
+Use the same shared `root` and a new `scratch` as above. Set the
+journal and thread limits in the monitored session. Review both
+projections before proposing a separate sampling budget.
+
+```bash
+case_dir=devguide/validation/data/free_energy_solvent_2026-12-26
+python -I -B devtools/check_pilot_sources.py --profile solvent
+for pdb in 181L 187L; do
+    python -I -B "$case_dir/convergence.py" "$root" "$scratch" "$pdb"
+    python -I -B "$case_dir/convergence.py" "$root" "$scratch" "$pdb" --project
+done
+```

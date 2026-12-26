@@ -1,16 +1,18 @@
 # Roadmap
 
-The add-on uses [MolSysViewer View](checkpoints/2026-12-25_view.md)
-without an alias. Next verify the installed pair and coordinate the
-current hosted pins separately from the historical checks.
+The [26 December review](checkpoints/2026-12-26_candidate_review.md)
+tracks the private 0.5.0 candidate after the [MolSysViewer View migration](checkpoints/2026-12-25_view.md).
+Keep hosted pins separate from historical checks. Use the [saved-panel
+diagnostics](validation/data/panel_diagnostics_2026-12-26/README.md) to
+distinguish returned-set coverage, ordering and steric overlap.
 
 For [local interface search](validation/data/interface_search_2026-12-15/README.md), replay the saved
 reports with the experimental reader. BindingMT's next step is to bind
 separate extraction evidence to the query and target inventories.
 Praxis owns reference selection and admission.
 
-Review the [December 14 candidate](checkpoints/2026-12-14_candidate_review.md)
-before any tag decision. Keep Sc work on hold. Praxis owns the
+Keep the [December 14 evidence](checkpoints/2026-12-14_candidate_review.md)
+at its original revision. Keep Sc work on hold. Praxis owns the
 [1TCD protocol](checkpoints/2026-12-14_candidate_review.md#series-handoff).
 For the [L99A study](mm_gbsa_openmm_study.md#the-first-ligand-comparison)
 register 181L and 187L preparations and a common sampling protocol before

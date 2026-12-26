@@ -1,5 +1,6 @@
-"""Check the editable BindingMT and MolSysMT sources before a pilot run."""
+"""Check clean editable sources and the providers needed by a local pilot."""
 
+import argparse
 import json
 import subprocess
 import sys
@@ -74,7 +75,118 @@ def interface_capabilities(msm):
     }
 
 
+def viewer_capabilities(msm, viewer):
+    """Exercise the public factory and the receiving form without a browser."""
+    view_type = getattr(viewer, 'View', None)
+    factory = getattr(viewer, 'new_view', None)
+    checks = {
+        'viewer_view': isinstance(view_type, type),
+        'viewer_factory': callable(factory),
+        'viewer_form': False,
+    }
+    if checks['viewer_view'] and checks['viewer_factory']:
+        with factory() as view:
+            checks['viewer_factory'] = isinstance(view, view_type)
+            checks['viewer_form'] = msm.get_form(view) == 'molsysviewer.View'
+    return checks
+
+
+def accepts(module, operation, *parameters):
+    function = getattr(module, operation, None)
+    if not callable(function):
+        return False
+    try:
+        return set(parameters) <= signature(function).parameters.keys()
+    except (TypeError, ValueError):
+        return False
+
+
+def solvent_capabilities(msm):
+    """Check the public operations used by the periodic L99A controls."""
+    mm = msm.molecular_mechanics
+    return {
+        'solvent_build': accepts(
+            mm, 'build_solvated_amber_model', 'random_seed', 'n_anions'
+        ),
+        'solvent_verification': callable(
+            getattr(mm, 'verify_solvated_amber_model', None)
+        ),
+        'solvent_minimization': accepts(
+            mm,
+            'potential_energy_minimization',
+            'prepared_model',
+            'model_inputs',
+            'mobile_selection',
+            'platform_properties',
+            'max_iterations',
+            'force_tolerance',
+            'history_stride',
+            'return_report',
+            'return_recorda',
+        ),
+    }
+
+
+def pilot_capabilities(msm, profile):
+    mm = msm.molecular_mechanics
+    capabilities = {
+        'amber_import': callable(getattr(mm, 'import_amber_model', None)),
+        'parameter_inheritance': callable(
+            getattr(mm, 'compare_amber_parameter_inheritance', None)
+        ),
+    }
+    diagnostics = {}
+    modules = ['openmm', 'parmed']
+    if profile == 'solvent':
+        modules.append('recorda')
+        capabilities.update(solvent_capabilities(msm))
+    elif profile == 'candidate':
+        modules.extend(('unyt', 'vina'))
+        capabilities.update(candidate_capabilities(msm))
+        try:
+            capabilities.update(viewer_capabilities(msm, import_module('molsysviewer')))
+        except Exception as exc:
+            # A broken optional installation must still produce a preflight report.
+            capabilities['viewer'] = False
+            diagnostics['viewer'] = f'{type(exc).__name__}: {exc}'
+    else:
+        raise ValueError(f'Unknown profile {profile!r}')
+    for name in modules:
+        try:
+            import_module(name)
+        except (ImportError, OSError) as exc:
+            capabilities[name] = False
+            diagnostics[name] = f'{type(exc).__name__}: {exc}'
+        else:
+            capabilities[name] = True
+    return capabilities, diagnostics
+
+
+def candidate_capabilities(msm):
+    return {
+        **interface_capabilities(msm),
+        'merge_report': accepts(msm, 'merge', 'return_report'),
+        'align_report': accepts(
+            msm.structure, 'least_rmsd_align', 'selection_move', 'return_report'
+        ),
+        'fit_report': accepts(msm.structure, 'least_rmsd_fit', 'return_report'),
+        'invariant_pairs': callable(
+            getattr(msm.topology, 'get_invariant_sequence_pairs', None)
+        ),
+        'cell_list': accepts(msm.physchem, 'get_sasa', 'use_cell_list'),
+        'grouped_energies': accepts(
+            msm.molecular_mechanics, 'get_potential_energy', 'force_groups'
+        ),
+    }
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        '--profile', choices=('candidate', 'solvent'), default='candidate'
+    )
+    args = parser.parse_args()
+
     import molsysmt as msm
 
     sources = {name: source_record(name) for name in ('bindingmt', 'molsysmt')}
@@ -87,40 +199,14 @@ def main():
     with native.open('rb') as stream:
         sources['molsysmt']['native_sha256'] = file_digest(stream, 'sha256').hexdigest()
     sources['molsysmt']['native_path'] = str(native)
-    capabilities = {
-        **interface_capabilities(msm),
-        'merge_report': 'return_report' in signature(msm.merge).parameters,
-        'align_report': {'selection_move', 'return_report'}
-        <= signature(msm.structure.least_rmsd_align).parameters.keys(),
-        'fit_report': 'return_report'
-        in signature(msm.structure.least_rmsd_fit).parameters,
-        'invariant_pairs': callable(
-            getattr(msm.topology, 'get_invariant_sequence_pairs', None)
-        ),
-        'cell_list': 'use_cell_list' in signature(msm.physchem.get_sasa).parameters,
-        'amber_import': callable(
-            getattr(msm.molecular_mechanics, 'import_amber_model', None)
-        ),
-        'grouped_energies': 'force_groups'
-        in signature(msm.molecular_mechanics.get_potential_energy).parameters,
-        'parameter_inheritance': callable(
-            getattr(
-                msm.molecular_mechanics, 'compare_amber_parameter_inheritance', None
-            )
-        ),
-    }
-    for name in ('openmm', 'unyt', 'vina'):
-        try:
-            import_module(name)
-        except (ImportError, OSError):
-            capabilities[name] = False
-        else:
-            capabilities[name] = True
+    capabilities, diagnostics = pilot_capabilities(msm, args.profile)
     reasons = check_sources(sources, capabilities)
     print(
         json.dumps(
             dict(
                 python=sys.version,
+                profile=args.profile,
+                diagnostics=diagnostics,
                 sources=sources,
                 capabilities=capabilities,
                 blockers=reasons,

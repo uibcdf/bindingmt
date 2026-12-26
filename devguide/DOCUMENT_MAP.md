@@ -1,6 +1,8 @@
 # Document Map
 
-Start with the [December 11 audit](checkpoints/2026-12-11_audit.md).
+Start with the [current decisions](checkpoints/2026-12-26_candidate_review.md#what-to-resume)
+and [candidate installation](validation/data/candidate_2026-12-26/README.md).
+The [December 11 audit](checkpoints/2026-12-11_audit.md) covers earlier work.
 TIMs reproduced the [two public interface routes](checkpoints/2026-12-11_praxis_interfaces.md).
 For changes on the original contacting residues, use the
 [1TCD comparison and saved report](checkpoints/2026-12-11_interface_changes.md#retained-report).
