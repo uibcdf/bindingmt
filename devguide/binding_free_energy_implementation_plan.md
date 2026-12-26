@@ -333,8 +333,11 @@ and [exports mapped coordinates](https://git.uibcdf.org/MolI/molsysmt/issues/757
 BindingMT verified MM and polar GB against sander on the same decoded
 frames. The [two periodic controls](validation/data/free_energy_solvated_2026-12-15/README.md)
 recovered the H-only inputs and matched the published System digests.
-Next receive [solvent-only minimization](https://git.uibcdf.org/MolI/molsysmt/issues/759)
-and check the fixed solute, water constraints and termination before sampling.
+The [bounded solvent minimizations](validation/data/free_energy_solvent_2026-12-26/README.md)
+passed the fixed-solute and rigid-water checks using [MolSysMT #759](https://git.uibcdf.org/MolI/molsysmt/issues/759).
+Both stopped at the iteration budget. Repeat from the initial models
+with an explicit convergence budget. Check the final mobile forces and
+the effect of restoring solute constraints before sampling.
 Use the [pilot controls and contrast rules](mm_gbsa_openmm_study.md#the-first-ligand-comparison)
 to distinguish starting-state sensitivity from a change of solvent model.
 The 4W52–4W54 deposits introduce a second construct and are tracked separately.

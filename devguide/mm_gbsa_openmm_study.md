@@ -362,11 +362,15 @@ maximum absolute error of 8.88 × 10⁻¹⁶ nm. The two OpenMM System
 hashes, original nonbonded parameters and all dry exceptions matched.
 Both incomplete generated-particle lists were rejected.
 
-The next step in the proposed cost pilot is [MolSysMT #759](https://git.uibcdf.org/MolI/molsysmt/issues/759).
-The current local minimizer cannot consume the verified periodic model
-directly. Receive a bounded run with water and ions mobile, retaining
-both correspondence maps and the original System. Require zero solute
-displacement, explicit handling of constraints between fixed atoms,
-intact rigid waters and an unambiguous stop reason. Inspect the
-constraint deviations before any release of the solute. A short
-budget control alone cannot establish convergence. No dynamics have run.
+**Solvent relaxation received on 26 December.** [MolSysMT #759](https://git.uibcdf.org/MolI/molsysmt/issues/759)
+at `3685b7072` consumed both verified periodic models. The [one-iteration
+checks](validation/data/free_energy_solvent_2026-12-26/README.md) preserved
+the original Systems, both maps, solute positions and boxes. Water and
+ions moved. Both runs stopped at the iteration budget with large residual
+forces. The fixed solute constraints were omitted only in the working copy.
+
+BindingMT should next rerun both initial models with a separate budget
+for convergence. Record the termination reason, physical forces on
+mobile atoms and final rigid-water errors. Measure any solute displacement
+from restoring constraints before releasing the solute. The sampling
+budget and equilibration protocol remain open. No dynamics have run.

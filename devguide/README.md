@@ -1,5 +1,11 @@
 # BindingMT Development Guide
 
+Resume on Forgejo `main`. The [26 December solvent check](validation/data/free_energy_solvent_2026-12-26/README.md)
+verified one iteration for each L99A complex. Both need a convergence
+run before sampling. For audits of the 0.4.0 panel, the [shared producer
+history](shared_development_data.md#recovering-the-040-panel-producers)
+replaces the retired local branch.
+
 Use the [MolSysViewer View checkpoint](checkpoints/2026-12-25_view.md)
 for the current add-on source pair, view reuse and the 3PTB filter check.
 
@@ -21,7 +27,7 @@ adds the deposited sequence models and a verified hydrogen-only relaxation
 for both lengths. The [static comparison](validation/data/free_energy_static_2026-12-15/README.md)
 reports all four relaxations and the matched sander and Reference checks.
 Both [initial periodic models](validation/data/free_energy_solvated_2026-12-15/README.md)
-preserve the dry solute. Resume with the [solvent-only minimization control](mm_gbsa_openmm_study.md#before-starting-solvent-dynamics).
+preserve the dry solute. See the [checks before solvent dynamics](mm_gbsa_openmm_study.md#before-starting-solvent-dynamics).
 The [TcTIM walkthrough](../examples/interface_energy_contributions.md)
 shows how to inspect signed residue-pair contributions.
 See the [December 11 audit](checkpoints/2026-12-11_audit.md) for earlier priorities.

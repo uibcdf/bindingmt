@@ -1,8 +1,14 @@
 # New-machine development handoff
 
+Use Forgejo `main` for development. To inspect the original producers of
+11 panel receipts, [restore their incremental bundle](shared_development_data.md#recovering-the-040-panel-producers)
+in a disposable repository. The former local branch is unnecessary.
+
 For current add-on checks use the [View source pair](checkpoints/2026-12-25_view.md)
-with MolSysViewer `f91a6164` and MolSysMT `4c120436`. Preserve the original
-providers for older wheel and notebook receipts.
+with MolSysViewer [`f91a6164`](https://git.uibcdf.org/MolI/molsysviewer/commit/f91a6164a9f23205e59bba85f8cd427e498fc652)
+and MolSysMT `4c120436`. The requested viewer revision is now in the
+history of Forgejo `main` at `a35d909f`. Preserve the original providers
+for older wheel and notebook receipts.
 
 Replay the [31-query Foldseek-Interface panel](validation/data/interface_search_2026-12-15/README.md#replay-on-ixtlilton)
 using five shared files. Preserve the separate TSV and complex hashes.
@@ -41,8 +47,10 @@ used decoded AMBER coordinates for both engines.
 Reopen the [two periodic controls](validation/data/free_energy_solvated_2026-12-15/README.md#replay-on-ixtlilton)
 using the original H-only 164-residue inputs and MolSysMT `e2fbd869b`.
 The reports, atom maps and four Recorda operations passed. Preserve
-the initial construction reports separately when receiving
-[solvent-only minimization](https://git.uibcdf.org/MolI/molsysmt/issues/759).
+those inputs and use MolSysMT `3685b7072` for the [solvent-only replay](validation/data/free_energy_solvent_2026-12-26/README.md#replay-on-ixtlilton).
+Both Recorda journals reopened. Each run stopped at one iteration.
+Rebuild the verified initial models for a separately budgeted convergence
+test. The retained reports do not contain restart coordinates.
 
 Reproduce the [TIMs area comparison](checkpoints/2026-12-14_tims_area_matching.md#offline-replay)
 with the shared input ZIP and the earlier TcTIM records. Python alone

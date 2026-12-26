@@ -5,8 +5,10 @@ tests and the reordered 3PTB Python check. Qualify the first compatible
 installed provider pair before setting the optional viewer minimum.
 
 The [experimental interface search reader](validation/data/interface_search_2026-12-15/README.md)
-matched 210 assignments and 100 missing comparisons in the local TIMs
-receipt. Full-chain residue mapping and a public live adapter remain
+was independently replayed by TIMs at `6adac575`. All 310 comparisons,
+210 assignments and 420 chain alignments matched. Marking the batch
+truncated changed the 100 missing comparisons to `indeterminate`.
+Full-chain residue mapping and a public live adapter remain
 open under [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119).
 
 Review [the local candidate evidence](checkpoints/2026-12-14_candidate_review.md)
@@ -31,9 +33,10 @@ All 24 role comparisons and eight signed differences passed for MM
 and polar GB. ACE remains specific to OpenMM in this test. Both
 [periodic inputs](validation/data/free_energy_solvated_2026-12-15/README.md)
 passed parameter inheritance, neutralization and solute recovery.
-Receive [solvent-only minimization](https://git.uibcdf.org/MolI/molsysmt/issues/759)
-before the sampling pilot. The exact assay termini and sampling precision
-are unresolved.
+The [one-iteration solvent checks](validation/data/free_energy_solvent_2026-12-26/README.md)
+kept both solutes and boxes fixed. Neither minimization converged.
+BindingMT must check convergence and constraint deviations before the
+sampling pilot. The exact assay termini and sampling precision are unresolved.
 
 The [area comparison](checkpoints/2026-12-14_tims_area_matching.md)
 found no near and discordant pair within 5% among 88 relaxed and 248

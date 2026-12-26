@@ -25,8 +25,9 @@ and HIP31 in both. Assay termini remain unconfirmed.
 The [four all-atom and engine checks](validation/data/free_energy_static_2026-12-15/README.md)
 passed for single geometries. Both [initial periodic models](validation/data/free_energy_solvated_2026-12-15/README.md)
 retain the solute parameters and coordinates up to translation.
-Next check [solvent relaxation with a fixed solute](https://git.uibcdf.org/MolI/molsysmt/issues/759)
-on both primary inputs before dynamics.
+The [solvent relaxation controls](validation/data/free_energy_solvent_2026-12-26/README.md)
+preserved both solutes and stopped at the one-iteration limit.
+Next establish convergence on both inputs and check constraints before dynamics.
 The [time comparison](validation/data/free_energy_queries_2026-12-14/README.md)
 covers the query stage only.
 

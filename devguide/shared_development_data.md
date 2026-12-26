@@ -16,6 +16,8 @@ Paths below start at `local_data/`.
 
 | Data | Relative path |
 | --- | --- |
+| [Original 0.4.0 panel producer commits](#recovering-the-040-panel-producers) with the commit list and receipt hashes. | `panel-0.4.0-producer-history-20261226/SHA256SUMS` |
+| [One-iteration solvent checks](validation/data/free_energy_solvent_2026-12-26/README.md#replay-on-ixtlilton) with both reports, Recorda journals and run metadata. | `mmgbsa-solvent-181l-187l-20261226/SHA256SUMS` |
 | [Initial periodic L99A controls](validation/data/free_energy_solvated_2026-12-15/README.md#replay-on-ixtlilton) with construction, verification, Recorda journals and negative map controls. Reuse the terminal and observed inputs below. | `mmgbsa-solvated-181l-187l-20261215/SHA256SUMS` |
 | [Local Foldseek-Interface replay](validation/data/interface_search_2026-12-15/README.md#replay-on-ixtlilton) with paired native reports, input metadata, TIMs comparison table and provenance. | `foldseek-interface-replay-20261215/SHA256SUMS` |
 | [L99A static controls](validation/data/free_energy_static_2026-12-15/README.md#replay-on-ixtlilton) with all-atom relaxations, AMBER coordinates and matched single-point reports. Use both input receipts below. | `mmgbsa-static-181l-187l-20261215/SHA256SUMS` |
@@ -133,3 +135,49 @@ through both the shared location and a legacy link. It verified all four
 named 181L entries from the shared archive. The 0.4.0 panel replay
 matched both saved native results and the evaluation fields for rows
 `000` and `012`, allowing for the recorded evaluator version.
+
+## Recovering the 0.4.0 panel producers
+
+The published history contains the code, tests and scientific files of
+the former local branch. Of 33 paths changed since the common base,
+28 matched [7824d2d0](https://git.uibcdf.org/MolI/bindingmt/commit/7824d2d004f8293acece7609937c8c009673bbb1)
+byte for byte. The other five were guides with later updates.
+Eleven execution records still identify their original `source_checkout`.
+BindingMT retains those identities for audits without requiring a local
+branch or another full clone.
+
+On 26 December 2026 we restored the incremental bundle into a separate
+bare repository populated only from Forgejo's `main` at `feaad50a`.
+It had no alternate object store and initially lacked the old tip.
+All 16 commit IDs, all 11 source references and the receipt bytes in
+both histories matched. `git fsck --full` passed before branch removal.
+
+To inspect a producer, run these commands at the root of a full BindingMT
+checkout with current `origin/main`. They create a disposable repository
+and read the original branch name from the bundle.
+
+```bash
+set -eu
+a=/fast_data_2/MolI/bindingmt/local_data/panel-0.4.0-producer-history-20261226
+(
+    cd "$a"
+    echo '421db57314074cb1928d8edf514e46a42a2d776dfe56b7ee6811ec90c95ee774  SHA256SUMS' | sha256sum -c -
+    sha256sum -c SHA256SUMS
+)
+sha256sum --quiet -c "$a/receipts.sha256"
+base=d23fea52d3f3622ee4b97a25c8944513a9d314d0
+mkdir -p .molsyssuite
+repo=$(mktemp -d "$PWD/.molsyssuite/panel-audit.XXXXXXXX")
+git init --bare --quiet --initial-branch main "$repo"
+git -C "$repo" fetch --no-tags "$PWD" refs/remotes/origin/main:refs/heads/main
+git -C "$repo" bundle verify "$a/producers.bundle"
+git -C "$repo" fetch --no-tags "$a/producers.bundle" refs/heads/archive/local-main-20261210:refs/heads/evidence
+git -C "$repo" rev-list --reverse "$base..evidence" | cmp - "$a/commits.txt"
+git -C "$repo" fsck --full --no-progress
+git -C "$repo" log --oneline "$base..evidence"
+```
+
+Inspect individual files with `git -C "$repo" show <producer>:<path>`.
+Remove the disposable repository when finished. BindingMT owns the
+shared bundle while these records are retained. Review access and
+recoverability at the next historical evidence migration.

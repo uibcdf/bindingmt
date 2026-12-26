@@ -12,9 +12,11 @@ Ixtlilton checkout was aligned to the published closeout at `bde2939e`.
 The editable installation was refreshed from that checkout. BindingMT and
 the viewer add-on imported from it, and `pip check` passed.
 
-The same clone retains the earlier local history in
-`archive/local-main-20261210` at `be8858c6`. This local reference keeps the
-exact producer commits cited by 11 records in the 0.4.0 panel accessible.
+On 26 December 2026, the [shared incremental Git bundle](../shared_development_data.md#recovering-the-040-panel-producers)
+replaced the local branch `archive/local-main-20261210` at `be8858c6`.
+It preserves the 16 original commits, including the source revisions
+cited by 11 records in the 0.4.0 panel. Resume development on Forgejo
+`main`. Only historical producer audits need the bundle.
 [Example producer receipt](../validation/data/panel_0.4.0/execution_rows_020_023_2026-12-01.json).
 
 ## Completed handoff work
