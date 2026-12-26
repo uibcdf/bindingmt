@@ -137,3 +137,10 @@ resources. The 1IEP reader reused its earlier SDK
 `e0685579f48ba90cfea17d23f1df297fd62957cc`. Each stage retired after
 use. BindingMT owns these records until review at the tag decision or
 when replacing this dependency composition.
+
+## Desktop follow-up
+
+Use the [View-compatible host](../../e4_qt_final_walkthrough.md#view-compatible-receiver)
+with the verified [follow-up receipt](../../../checkpoints/2026-12-26_candidate_review.md#follow-up-controls).
+The six Python selections match the archived desktop states. The latest
+Sabueso host still needs visible opening, filtering and reopening checks.

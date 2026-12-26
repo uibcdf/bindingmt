@@ -1,8 +1,9 @@
 # BindingMT Development Guide
 
 Resume on Forgejo `main` with the [26 December decision table](checkpoints/2026-12-26_candidate_review.md#what-to-resume).
-It links the candidate, L99A solvent controls and saved docking panel
-to their evidence and next decisions. For audits of the 0.4.0 panel, the [shared producer
+Use the [follow-up controls](checkpoints/2026-12-26_candidate_review.md#follow-up-controls)
+to resume the Sabueso review, L99A pair and independent 7U2Z search.
+For audits of the 0.4.0 panel, the [shared producer
 history](shared_development_data.md#recovering-the-040-panel-producers)
 replaces the retired local branch.
 

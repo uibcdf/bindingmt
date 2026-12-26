@@ -10,7 +10,8 @@ Verify the receipt before loading the two wheels. The receiving pair
 uses BindingMT `3611a93c`, MolSysMT `942c8483c` and MolSysViewer
 `a35d909f`. Use the additional solvent environment described below.
 Keep the [saved panel](validation/data/panel_diagnostics_2026-12-26/README.md)
-separate from new docking calculations.
+separate from new docking calculations. Verify the [follow-up receipt](checkpoints/2026-12-26_candidate_review.md#follow-up-controls)
+before staging the View-compatible Sabueso host or the 7U2Z inputs.
 
 For the earlier [View source pair](checkpoints/2026-12-25_view.md) use the add-on
 with MolSysViewer [`f91a6164`](https://git.uibcdf.org/MolI/molsysviewer/commit/f91a6164a9f23205e59bba85f8cd427e498fc652)
@@ -62,7 +63,7 @@ provide separate H5MSM carriers for the constraint check. Both reached
 the budget. Restore the historical MolSysMT Python provider to reproduce
 complete AMBER import reports. The newer provider adds a diagnostic.
 Keep the original verified periodic models as the starting point for
-the next convergence test.
+the [8,192-callback extension](validation/data/free_energy_solvent_2026-12-26/README.md#paired-extension).
 
 Reproduce the [TIMs area comparison](checkpoints/2026-12-14_tims_area_matching.md#offline-replay)
 with the shared input ZIP and the earlier TcTIM records. Python alone
@@ -394,8 +395,9 @@ and H5MSM outputs. Reuse the saved result for persistence checks.
 records exact catalog and coordinate hashes, three selected ligand instances
 and the saved 7U2Z Site, Interface and footprint. Resume from its mapped
 assembly 2 H5MSM views. Both mapped dry PDBQT inputs and the Vina 1.2.7
-overlay are retained. Resume from the frozen redocking plan after reviewing
-the recorded RSS interruption and available execution resources. Keep the
+overlay are retained. Use the [shared 30-input replay](validation/data/openplbind_7u2z_2026-12-26/README.md)
+and keep the documented interruption in the history. The current
+receiver verified the Vina and Boost hashes without a native search. Keep the
 recorded proximal waters with the observed reference.
 The [BindingMT offline replay](pending_proposals/qualify_openplbind_references.md#bindingmt-offline-receiving)
 verified all three assay assertions and structural instance keys using the

@@ -1,7 +1,8 @@
 # Final E4 walkthrough in Sabueso Qt
 
-Use Sabueso main `19d9ce72295af09ea3708015efdb88f83c485d51` for
-future H5BDM walkthroughs. The integrated commit includes the receiver
+For the December 26 candidate use the [View-compatible receiver](#view-compatible-receiver).
+The historical Sabueso host `19d9ce72295af09ea3708015efdb88f83c485d51`
+includes the receiver
 from `2bb4bcb5124b333b2c83db92a1d766192441832b`. Use BindingMT
 candidate `a127e0dbd6093691d5b00d4b976a26830c53624f` to reproduce
 the [integrated Sabueso replay](#integrated-sabueso-replay).
@@ -178,3 +179,61 @@ Verify `SHA256SUMS` with SHA-256
 `030bc142157cd603fabf09386403d85a1e3ad047701da4ed7b93109c72a3aced`.
 The profile pins the corrected panel source by SHA-256. The original
 six-case Qt receipt above remains bound to `a127e0db`.
+
+## View-compatible receiver
+
+[BindingMT #70](https://git.uibcdf.org/MolI/bindingmt/issues/70) ·
+[Follow-up controls and setup](../checkpoints/2026-12-26_candidate_review.md#follow-up-controls)
+
+Use [Sabueso c75be3c1](https://git.uibcdf.org/MolI/sabueso/commit/c75be3c192bcb3e2682813fc16fe95f311549909)
+with BindingMT `3611a93c`, MolSysViewer `a35d909f` and MolSysMT
+`942c8483c`. Sabueso adopted `View` in `79e0f55f` after the earlier
+desktop receipts. The staged host and distribution both report
+`0.17.0+114.gc75be3c1`. Qt WebEngine reports 6.11.2. The installed
+`viewer.js` SHA-256 is
+`8c9ae5681e45056a9945e5d74326ca4296bdb9a73ed67fc98727ae64413e2b24`.
+
+**Received without a new window.** [compare.mjs](data/candidate_2026-12-26/compare.mjs)
+matched both 3PTB cases and all four 181L entries from the December 5
+Qt receipt against the installed Python observations. It checked the
+active pose, row positions, rank and score presence, mapped counts,
+frame 0, saved interaction counts and refusal inventory. The first
+comparison incorrectly required two extra refusals for retained 3PTB.
+The original controller exercises those two inputs on reordered 3PTB
+only. The corrected comparison rejected seven altered records covering
+a missing frame, missing score, changed rank, missing refusal, lost
+keyboard focus, duplicate 181L entry and changed active pose.
+
+All 27 production panel DOM tests passed on Node 26.3.1 with npm
+11.16.0 and jsdom 30.1.3 from an offline installation of the existing
+lockfile. The historical [Node receipt](data/pose_interaction_view_source_2026-11-07.json)
+pins the verified archive and executable. The DOM tests cannot measure
+browser layout. For a fresh comparison after the setup above, run the
+Python receiver once in the new environment and verify its output.
+
+```bash
+prior="$root/pilot-handoff-800f4d21-20261205T152020"
+(cd "$target" && bash receive.sh views)
+views="$target/evidence/received/views.json"
+cmp "$views" "$saved/received/views.json"
+node "$scratch/controller/source/devtools/check_3ptb_receipt.mjs" \
+    "$prior/qt-3ptb-reordered/receipt.json" "$prior/qt-3ptb-retained/receipt.json"
+node "$data/candidate_2026-12-26/compare.mjs" "$prior" "$views"
+```
+
+**Pending in Qt.** The setup stages the verified controllers, including
+the serialized refusals, and [observe.mjs](data/candidate_2026-12-26/observe.mjs).
+It requires a measured frame 0 and records widths and text line counts
+for Rank and each pose ID. Use the following entry points in the
+confirmed turn, in separate monitored units from the scratch directory.
+Allow up to six minutes per invocation. The host uses offscreen Qt and
+software rendering. Preserve every receipt and review the actual captures
+against the [acceptance checks](#desktop-acceptance) before tagging.
+Omit transient session addresses and temporary input copies from shared
+evidence. No December 26 rendered result is claimed.
+
+```bash
+(cd "$scratch" && bash "$controls/desktop.sh" 3ptb-reordered)
+(cd "$scratch" && bash "$controls/desktop.sh" 3ptb-retained)
+(cd "$scratch" && bash "$controls/desktop.sh" 181l-comparison)
+```

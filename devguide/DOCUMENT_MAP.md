@@ -2,6 +2,8 @@
 
 Start with the [current decisions](checkpoints/2026-12-26_candidate_review.md#what-to-resume)
 and [candidate installation](validation/data/candidate_2026-12-26/README.md).
+The [follow-up controls](checkpoints/2026-12-26_candidate_review.md#follow-up-controls)
+link the desktop comparison, extended L99A recipe and 7U2Z reference.
 The [December 11 audit](checkpoints/2026-12-11_audit.md) covers earlier work.
 TIMs reproduced the [two public interface routes](checkpoints/2026-12-11_praxis_interfaces.md).
 For changes on the original contacting residues, use the

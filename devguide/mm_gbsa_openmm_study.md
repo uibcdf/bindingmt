@@ -376,5 +376,8 @@ Both stopped at the limit. The final penalized gradient RMS values were
 The final water errors passed after projection. During minimization
 the solutes stayed fixed. Restoring the original constraints moved
 solute atoms by up to 0.00287 nm in 181L and 0.00313 nm in 187L.
-BindingMT should budget a longer paired relaxation before proposing
-equilibration. Keep sampling on hold. No dynamics have run.
+The [paired extension](validation/data/free_energy_solvent_2026-12-26/README.md#paired-extension)
+allows 8,192 callbacks per original model and retains phase starts and
+every 50th callback. The dry run checked both journals and staged the
+recipe. Both minimizations and projections are pending. Keep sampling
+on hold. No dynamics have run.

@@ -258,10 +258,56 @@ The solvent-only minimizations themselves gave zero solute displacement.
 Keep both geometries as diagnostic outputs. No propagation, endpoint
 calculation or affinity comparison followed these runs.
 
-BindingMT should next register a larger paired run from the same
-verified initial models, with the same tolerance, phase history and
-restoration check. At the observed cost, four times the callbacks
-would take about 78 minutes for the pair if costs scale linearly.
-Treat that as a planning estimate. Reserve a new turn and decide the
-callback and time limits before running. A fresh run on the relaxed
-geometry would reset the penalty history and answer a different question.
+## Paired extension
+
+[BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/issues/67) ·
+[Follow-up receipt and environment](../../../checkpoints/2026-12-26_candidate_review.md#follow-up-controls)
+
+The two reopened journals agree with the saved geometries, optimizer
+summaries and projections. None of the 84 retained callbacks per model
+met both the scaled gradient threshold and the reported constraint
+error limit of 10⁻⁴. The last gradients were 3.5043 and 2.9772 times
+their scaled tolerances. This check covers sampled callbacks only.
+
+**Registered for the next turn.** Start again from each verified
+initial periodic model. Continuing from a projected geometry resets
+the penalty history. Keep the original optimizer, tolerance, CPU
+platform, mobile particles and restoration test. Set the maximum to
+8,192 callbacks per case and the scalar history stride to 50, retaining
+phase starts and the last callback. This leaves room under the 256-row
+limit. Reject truncated histories. Plan about 78 minutes for the two
+minimizations if the earlier costs scale linearly. Allow at most
+50 minutes per minimization and 3 minutes per projection, sequentially.
+Check the agreed time remaining before launching the pair.
+
+[extension.py](extension.py) verifies the archived 2,048-callback
+receipt and the original recipe hash before staging a new copy.
+Only the budget and history stride change. The staged script's SHA-256
+is `069aff442645b847e766309034ae7c864b13f9f6e145b270b463ae618f5ce8b7`.
+The staging and CLI import passed. No extended minimization ran.
+
+```bash
+old="$root/mmgbsa-convergence-181l-187l-20261226"
+plan="$data/free_energy_solvent_2026-12-26/extension.py"
+py="$target/solvent-wheel-env/bin/python"
+out="$scratch/relax"
+"$py" -I -B "$plan" "$old" --stage "$out"
+"$py" -I -B "$out/extended.py" --help
+```
+
+In an admitted session run each call in its own monitored process.
+Stop on error or interruption. Keep initial and working System digests,
+maps, carriers and Recorda journals. Reopen both geometries and require
+zero dynamics steps. Compare against the original starts and distinguish
+the last optimizer gradient, reported water error, final projected
+error and physical force. A budget stop or missing convergence evidence
+keeps sampling on hold. A successful pair still needs a separate
+review of constraint restoration before an equilibration decision.
+
+```bash
+for pdb in 181L 187L; do
+    "$py" -I -B "$out/extended.py" "$root" "$out" "$pdb"
+    "$py" -I -B "$out/extended.py" "$root" "$out" "$pdb" --project
+done
+"$py" -I -B "$plan" "$old" --compare "$out"
+```

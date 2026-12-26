@@ -16,6 +16,7 @@ Paths below start at `local_data/`.
 
 | Data | Relative path |
 | --- | --- |
+| [December 26 follow-up controls](checkpoints/2026-12-26_candidate_review.md#follow-up-controls) with archived Qt comparisons, checked 7U2Z inputs and solvent replay diagnostics. | `candidate-controls-3611a93c-20261226/SHA256SUMS` |
 | [Integrated 0.5.0 development candidate](validation/data/candidate_2026-12-26/README.md#rebuild-the-local-installation) with two wheels, offline extras, source and installed checks and environment recipes. | `source-candidate-3611a93c-20261226/SHA256SUMS` |
 | [L99A convergence and constraint checks](validation/data/free_energy_solvent_2026-12-26/README.md#receiving-the-convergence-test) with two diagnostic geometries, maps, optimizer histories, journals and projections. | `mmgbsa-convergence-181l-187l-20261226/SHA256SUMS` |
 | [Saved-panel diagnosis](validation/data/panel_diagnostics_2026-12-26/README.md#reproduction) with all 24 observed controls and 91 pose reports. Reuse the original 0.4.0 inputs. | `panel-diagnostics-20261226/SHA256SUMS` |

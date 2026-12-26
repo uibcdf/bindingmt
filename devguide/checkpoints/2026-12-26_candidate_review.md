@@ -8,9 +8,9 @@
 
 | Question | Owner and evidence | Next decision |
 | --- | --- | --- |
-| Can a second installation reopen the studies? | BindingMT [candidate checks](../validation/data/candidate_2026-12-26/README.md) passed, including reordered 3PTB in a second installation. | Review the exact tag target with the desktop host and decide which inherited evidence needs fresh receiving. |
-| Can we release the solute? | [BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/issues/67) found two [budget stops](../validation/data/free_energy_solvent_2026-12-26/README.md#results-and-decision). Neither converged. | Keep dynamics on hold. Budget a longer paired test with the original starting models. |
-| Can reordering rescue missed poses? | [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8) found [seven absences and zero later-only recoveries](../validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel). | Review the interrupted [7U2Z control](https://git.uibcdf.org/MolI/bindingmt/issues/100) before a new search. Both observed references triggered the overlap screen. |
+| Can a second installation reopen the studies? | BindingMT [candidate checks](../validation/data/candidate_2026-12-26/README.md) passed, including reordered 3PTB in a second installation. | Run the [View-compatible desktop walkthrough](../validation/e4_qt_final_walkthrough.md#view-compatible-receiver) before choosing a tag target. The six historical Qt records agree with the installed Python reader. |
+| Can we release the solute? | [BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/issues/67) found two [budget stops](../validation/data/free_energy_solvent_2026-12-26/README.md#results-and-decision). Neither converged. | Run the [registered 8,192-callback pair](../validation/data/free_energy_solvent_2026-12-26/README.md#paired-extension) from the original models. Keep dynamics on hold. |
+| Can reordering rescue missed poses? | [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8) found [seven absences and zero later-only recoveries](../validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel). | The independent [7U2Z reference](../validation/data/openplbind_7u2z_2026-12-26/README.md) passed its geometry and input checks. Run its single frozen search in a new turn. |
 
 ## Candidate boundary
 
@@ -148,3 +148,90 @@ the earlier Qt and Chromium walkthroughs at their original viewer and
 host versions. Use the [planned Sabueso review](../releases/0.5.0_plan.md#6-verify-portability-and-finish-the-candidate)
 on the chosen target to check visible restoration and filtering. The
 development pair alone cannot establish the minimum viewer dependency.
+
+## Follow-up controls
+
+The first turn ended at 13:50 CDMX. The later work used focused checks
+only. A new operator-confirmed Ixtlilton turn and end time are still
+needed for the desktop runs, the two longer minimizations and the
+single native search. No tag, hosted run or publication followed.
+BindingMT owns the [desktop review](../validation/e4_qt_final_walkthrough.md#view-compatible-receiver),
+the [L99A pair](../validation/data/free_energy_solvent_2026-12-26/README.md#paired-extension)
+and the [7U2Z control](../validation/data/openplbind_7u2z_2026-12-26/README.md).
+Review each part of this receipt before launching the corresponding job.
+Keep new outputs in separate directories.
+
+The two candidate preflights matched the original composition apart
+from paths. The fresh Python receiver reproduced all six entries
+byte for byte. A comparison with the December 5 Qt records and seven
+altered-record controls passed. The 27 DOM cases passed on Node
+24.22.3 and the declared Node 26 line. The 84 focused Python tests
+covered the source preflight, panel diagnosis, frontend protocol,
+saved-result audit and reporting. Ruff, formatting, guide indexes and the installed-test
+resource inventory are the local publication checks. The full-suite count above belongs
+to the earlier run. The follow-up added no runtime files.
+
+The shared [receipt](../shared_development_data.md#data-locations)
+has 97 members, including the input inventory, host identities, command
+files, logs and monitors. It passed SHA-256, size and group access
+checks on both mounts. After transfer a new scratch directory reproduced
+the 7U2Z reference report and extended solvent script byte for byte.
+The 7U2Z inputs retain their November producer hashes. The six Python
+records reuse the identical candidate file. The historical desktop
+records, wheels and two 2,048-callback journals stay in their original
+receipts. See `run.json` for each parent hash and recipe identity.
+
+Run from the checkout root. Keep the following variables for the
+linked checks. Use [task-owned scratch and monitored units](../local_development_resources.md).
+The first block verifies files without creating environments.
+
+```bash
+set -eu
+root=/fast_data_2/MolI/bindingmt/local_data
+controls="$root/candidate-controls-3611a93c-20261226"
+saved="$root/source-candidate-3611a93c-20261226"
+data="$PWD/devguide/validation/data"
+(
+    cd "$controls"
+    echo 'b720d05716633c9993198aa3f3df6d056380ecc6d41756f695445c350d77d852  SHA256SUMS' | sha256sum -c -
+    sha256sum --check --quiet SHA256SUMS
+)
+python -I -B - "$controls" "$data" <<'PY'
+import hashlib, json, sys
+from pathlib import Path
+controls, data = map(Path, sys.argv[1:])
+for path, digest in json.loads((controls / 'run.json').read_bytes())['recipes'].items():
+    assert hashlib.sha256((data / path).read_bytes()).hexdigest() == digest
+PY
+```
+
+For a new isolated installation use the [candidate prerequisites](../validation/data/candidate_2026-12-26/README.md#rebuild-the-local-installation)
+and the sibling Sabueso checkout. The setup verifies the historical
+inputs and controllers, reconstructs both environments offline and
+aligns Sabueso metadata to its archived source. The host check initially
+saw the inherited distribution `0.14.0+310.gda861abc`. Use the corrected
+`evidence/host-verified.json` for the pinned host. No shared installation
+needs modification. Run these commands serially inside the site limits.
+
+```bash
+mkdir -p .molsyssuite
+scratch=$(mktemp -d "$PWD/.molsyssuite/candidate-review.XXXXXXXX")
+target="$scratch/receiver"
+(
+    cd "$scratch"
+    mkdir evidence
+    bash "$controls/preflight.sh"
+    bash "$controls/stage.sh"
+    bash "$controls/host.sh"
+)
+```
+
+The first standalone template inventory used an incorrectly expanded
+interpreter path. Its header-only trace has no scientific result.
+The corrected run used the absolute wheel interpreter. The individual
+guides describe the other errors and the controls that caught them.
+For the next turn keep one CPU, nice 10, one worker, zero swap, no GPU,
+128 tasks, 10/12 GiB high and maximum limits and a 16 GiB monitored
+reserve. Inspect available memory, pressure, free disk and the agreed
+deadline before each job. Preserve interruptions and review the cause
+before scheduling any repeat.
