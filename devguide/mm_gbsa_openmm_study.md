@@ -369,8 +369,12 @@ the original Systems, both maps, solute positions and boxes. Water and
 ions moved. Both runs stopped at the iteration budget with large residual
 forces. The fixed solute constraints were omitted only in the working copy.
 
-BindingMT should next rerun both initial models with a separate budget
-for convergence. Record the termination reason, physical forces on
-mobile atoms and final rigid-water errors. Measure any solute displacement
-from restoring constraints before releasing the solute. The sampling
-budget and equilibration protocol remain open. No dynamics have run.
+**Convergence remains open.** The [longer runs](validation/data/free_energy_solvent_2026-12-26/README.md#results-and-decision)
+used the same verified starting models and 2,048 callbacks per complex.
+Both stopped at the limit. The final penalized gradient RMS values were
+33.81 and 28.72 kJ mol⁻¹ nm⁻¹ against scaled tolerances near 9.65.
+The final water errors passed after projection. During minimization
+the solutes stayed fixed. Restoring the original constraints moved
+solute atoms by up to 0.00287 nm in 181L and 0.00313 nm in 187L.
+BindingMT should budget a longer paired relaxation before proposing
+equilibration. Keep sampling on hold. No dynamics have run.

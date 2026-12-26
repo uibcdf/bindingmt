@@ -2,9 +2,12 @@
 
 The [26 December review](checkpoints/2026-12-26_candidate_review.md)
 tracks the private 0.5.0 candidate after the [MolSysViewer View migration](checkpoints/2026-12-25_view.md).
-Keep hosted pins separate from historical checks. Use the [saved-panel
-diagnostics](validation/data/panel_diagnostics_2026-12-26/README.md) to
-distinguish returned-set coverage, ordering and steric overlap.
+The integrated source passed on Linux with 26 missing-input skips.
+Review visible restoration in Sabueso on the selected target before
+tagging. In the [saved panel](validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel)
+all seven misses lacked a qualifying saved pose. Review the resources
+for the [independent 7U2Z control](pending_proposals/qualify_openplbind_references.md#7u2z-dry-preparation-and-interrupted-redocking)
+before considering changes to pose ordering.
 
 For [local interface search](validation/data/interface_search_2026-12-15/README.md), replay the saved
 reports with the experimental reader. BindingMT's next step is to bind
@@ -27,9 +30,10 @@ and HIP31 in both. Assay termini remain unconfirmed.
 The [four all-atom and engine checks](validation/data/free_energy_static_2026-12-15/README.md)
 passed for single geometries. Both [initial periodic models](validation/data/free_energy_solvated_2026-12-15/README.md)
 retain the solute parameters and coordinates up to translation.
-The [solvent relaxation controls](validation/data/free_energy_solvent_2026-12-26/README.md)
-preserved both solutes and stopped at the one-iteration limit.
-Next establish convergence on both inputs and check constraints before dynamics.
+The [solvent relaxation controls](validation/data/free_energy_solvent_2026-12-26/README.md#results-and-decision)
+preserved both solutes. Neither run converged in 2,048 callbacks.
+The separate restoration check moved solute atoms by up to 0.00313 nm.
+Budget a longer paired test on the initial models before any dynamics.
 The [time comparison](validation/data/free_energy_queries_2026-12-14/README.md)
 covers the query stage only.
 

@@ -16,6 +16,9 @@ Paths below start at `local_data/`.
 
 | Data | Relative path |
 | --- | --- |
+| [Integrated 0.5.0 development candidate](validation/data/candidate_2026-12-26/README.md#rebuild-the-local-installation) with two wheels, offline extras, source and installed checks and environment recipes. | `source-candidate-3611a93c-20261226/SHA256SUMS` |
+| [L99A convergence and constraint checks](validation/data/free_energy_solvent_2026-12-26/README.md#receiving-the-convergence-test) with two diagnostic geometries, maps, optimizer histories, journals and projections. | `mmgbsa-convergence-181l-187l-20261226/SHA256SUMS` |
+| [Saved-panel diagnosis](validation/data/panel_diagnostics_2026-12-26/README.md#reproduction) with all 24 observed controls and 91 pose reports. Reuse the original 0.4.0 inputs. | `panel-diagnostics-20261226/SHA256SUMS` |
 | [Original 0.4.0 panel producer commits](#recovering-the-040-panel-producers) with the commit list and receipt hashes. | `panel-0.4.0-producer-history-20261226/SHA256SUMS` |
 | [One-iteration solvent checks](validation/data/free_energy_solvent_2026-12-26/README.md#replay-on-ixtlilton) with both reports, Recorda journals and run metadata. | `mmgbsa-solvent-181l-187l-20261226/SHA256SUMS` |
 | [Initial periodic L99A controls](validation/data/free_energy_solvated_2026-12-15/README.md#replay-on-ixtlilton) with construction, verification, Recorda journals and negative map controls. Reuse the terminal and observed inputs below. | `mmgbsa-solvated-181l-187l-20261215/SHA256SUMS` |

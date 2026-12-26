@@ -5,7 +5,10 @@ Use Forgejo `main` for development. To inspect the original producers of
 in a disposable repository. The former local branch is unnecessary.
 
 For the [26 December candidate](checkpoints/2026-12-26_candidate_review.md)
-use the [isolated environment and preflight profiles](validation/data/candidate_2026-12-26/README.md).
+use the [isolated installation and preflight profiles](validation/data/candidate_2026-12-26/README.md#rebuild-the-local-installation).
+Verify the receipt before loading the two wheels. The receiving pair
+uses BindingMT `3611a93c`, MolSysMT `942c8483c` and MolSysViewer
+`a35d909f`. Use the additional solvent environment described below.
 Keep the [saved panel](validation/data/panel_diagnostics_2026-12-26/README.md)
 separate from new docking calculations.
 
@@ -20,8 +23,8 @@ using five shared files. Preserve the separate TSV and complex hashes.
 No executable is needed for this check. The extraction diagnostics and
 PDB transport probes have a separate scope.
 
-Start with the [December 14 review](checkpoints/2026-12-14_candidate_review.md)
-for the candidate pins, receipt and the remaining release boundaries.
+Use the [December 14 review](checkpoints/2026-12-14_candidate_review.md)
+for the earlier candidate pins and receipt.
 For the [residue-pair walkthrough](../examples/interface_energy_contributions.md)
 reuse the P52270 ZIP in [shared storage](shared_development_data.md).
 Retain the prepared indices when calling the MolSysMT partition API.
@@ -54,8 +57,12 @@ using the original H-only 164-residue inputs and MolSysMT `e2fbd869b`.
 The reports, atom maps and four Recorda operations passed. Preserve
 those inputs and use MolSysMT `3685b7072` for the [solvent-only replay](validation/data/free_energy_solvent_2026-12-26/README.md#replay-on-ixtlilton).
 Both Recorda journals reopened. Each run stopped at one iteration.
-Rebuild the verified initial models for a separately budgeted convergence
-test. The retained reports do not contain restart coordinates.
+The [2,048-callback runs](validation/data/free_energy_solvent_2026-12-26/README.md#receiving-the-convergence-test)
+provide separate H5MSM carriers for the constraint check. Both reached
+the budget. Restore the historical MolSysMT Python provider to reproduce
+complete AMBER import reports. The newer provider adds a diagnostic.
+Keep the original verified periodic models as the starting point for
+the next convergence test.
 
 Reproduce the [TIMs area comparison](checkpoints/2026-12-14_tims_area_matching.md#offline-replay)
 with the shared input ZIP and the earlier TcTIM records. Python alone

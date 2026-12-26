@@ -36,11 +36,10 @@ include the initial water projection and cannot establish ligand preference.
 | 181L | 15526616.60 | 694613.13 | 46.47 |
 | 187L | 16055280.60 | 671644.69 | 47.68 |
 
-BindingMT's next step is a separately budgeted convergence test from
-the same starting models. Check mobile forces, water constraints and any
-solute displacement upon restoring fixed constraints. These receipts
-contain diagnostics and hashes only. No restart, dynamics, endpoint
-estimate or binding free energy was produced.
+The one-iteration receipts contain diagnostics and hashes only.
+No restart, dynamics, endpoint estimate or binding free energy was
+produced. The [longer test](#bounded-convergence-and-restoration-test)
+starts again from the original verified models.
 
 ## Replay on Ixtlilton
 
@@ -161,3 +160,108 @@ for pdb in 181L 187L; do
     python -I -B "$case_dir/convergence.py" "$root" "$scratch" "$pdb" --project
 done
 ```
+
+## Receiving the convergence test
+
+The first 181L attempt stopped during dry admission, before optimization.
+The earlier reader requires complete equality with archived AMBER import
+reports. On [MolSysMT 942c8483c](https://git.uibcdf.org/MolI/molsysmt/commit/942c8483cfcd63ad5dc864c6caf76323359f27c1)
+the only difference on either dry **complex** was an additional
+`lennard_jones` field. A passing signature preflight cannot establish
+report equality. See `min181.log`, `compare_parents.py` and `compare.log`
+in the [candidate receipt](../candidate_2026-12-26/README.md#rebuild-the-local-installation).
+The historical reader and input manifests remain intact.
+
+For this experiment the BindingMT wheel kept its original identity.
+Use MolSysMT [3685b7072](https://git.uibcdf.org/MolI/molsysmt/commit/3685b70721369f54fb90bbc85dcad7b50bbe49f2),
+the Python source of the one-iteration checks, in a separate environment.
+The native module comes from the December 26 candidate composition.
+It differs from the unidentified build used in the one-iteration checks.
+This is a measured receiving combination, with no native build claim
+for the historical Python revision. Both complex reports matched and
+the solvent profile passed. Keep `942c8483c` for the docking panel.
+
+After following the candidate installation instructions, use its
+`saved` and `target` variables in an admitted session. Set `root` to
+the BindingMT shared data directory. This step creates the additional
+environments and checks the source. It does not start a minimization.
+
+```bash
+(
+    cd "$target"
+    python -I -B "$saved/solvent_env.py"
+    cd source
+    "$target/solvent-env/bin/python" -I -B devtools/check_pilot_sources.py --profile solvent
+)
+```
+
+Use `$target/solvent-wheel-env/bin/python` for the two
+`convergence.py` calls above. To repeat only the constraint check,
+create a fresh directory per case beneath `$scratch`, copy the verified
+`minimize.json`, `maps.json` and `relaxed.h5msm` there and use only
+`--project`. The output location must be writable. Keep the original
+shared files frozen.
+
+For **offline inspection** verify the receipt, then read the two Recorda
+journals and check their outputs, sampled histories and projection
+identities. This command does not rebuild the periodic models. BindingMT
+owns these files for review before a subsequent relaxation or sampling
+pilot. Use the same `root`, `saved` and `target` as above.
+
+```bash
+set -eu
+results="$root/mmgbsa-convergence-181l-187l-20261226"
+(
+    cd "$results"
+    echo 'c41940f59ef4ddfa221cdb6302760b8ebf65420ccae3df71a0f4aa3215c365cc  SHA256SUMS' | sha256sum -c -
+    sha256sum -c --quiet SHA256SUMS
+)
+"$target/solvent-wheel-env/bin/python" -I -B "$saved/read_solvent.py" "$results"
+```
+
+## Results and decision
+
+**Neither model converged.** Both requested minimizations completed on
+the registered inputs and returned `iteration_budget` and
+`converged=False` at 2,048 callbacks. The 181L admission failure above
+did not enter the optimizer. The completed runs retained both original
+Systems, atom maps, periodic boxes and all solute coordinates. They used
+OpenMM `8.6.1.dev-b399af4` on CPU. The elapsed times below include
+reconstruction, minimization, verification and writing the carrier.
+
+| PDB | Elapsed (s) | Last objective RMS | Scaled tolerance | Final mobile physical RMS | Last reported relative error | Final relative error |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 181L | 645.34 | 33.8115 | 9.6486 | 663.3044 | 0.002748 | 3.085 × 10⁻⁸ |
+| 187L | 526.56 | 28.7214 | 9.6470 | 661.4543 | 0.002517 | 3.085 × 10⁻⁸ |
+
+The three force columns use kJ mol⁻¹ nm⁻¹. The optimizer compares its
+penalized gradient to 10 times the square root of the mobile fraction.
+Both histories retain 84 records. The penalty strength increased from
+10⁶ to 10⁷ kJ mol⁻¹ nm⁻² at callbacks 762 and 783 respectively. The
+last reported water errors exceed 10⁻⁴. After projection on budget
+exit both final errors satisfy 10⁻⁵. A small projected error does not
+establish optimizer convergence. The physical force includes components
+along constrained directions and has a separate diagnostic role.
+
+In two fresh processes the H5MSM hashes, maps and coordinate digests
+matched. One projection with all original constraints gave the following
+maximum displacements from the saved geometries in nm. Solute includes
+ligand. Solvent includes water and ions.
+
+| PDB | Solute | Ligand | Solvent |
+| --- | ---: | ---: | ---: |
+| 181L | 0.00287096 | 0.00057402 | 1.54 × 10⁻¹⁵ |
+| 187L | 0.00313011 | 0.00129716 | 1.33 × 10⁻¹⁵ |
+
+These solute changes occur when **restoring** the omitted constraints.
+The solvent-only minimizations themselves gave zero solute displacement.
+Keep both geometries as diagnostic outputs. No propagation, endpoint
+calculation or affinity comparison followed these runs.
+
+BindingMT should next register a larger paired run from the same
+verified initial models, with the same tolerance, phase history and
+restoration check. At the observed cost, four times the callbacks
+would take about 78 minutes for the pair if costs scale linearly.
+Treat that as a planning estimate. Reserve a new turn and decide the
+callback and time limits before running. A fresh run on the relaxed
+geometry would reset the penalty history and answer a different question.

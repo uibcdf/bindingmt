@@ -1,13 +1,17 @@
 # Core and Extended delivery before stabilization
 
 For 0.5.0 use the [26 December integration review](checkpoints/2026-12-26_candidate_review.md).
-The [saved-panel diagnostics](validation/data/panel_diagnostics_2026-12-26/README.md)
-and [solvent convergence test](validation/data/free_energy_solvent_2026-12-26/README.md#bounded-convergence-and-restoration-test)
-retain separate scientific decisions.
+The [saved-panel diagnostics](validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel)
+found no later-only recoveries across 24 searches. Both observed
+geometries triggered the 0.04 nm overlap screen. Keep this measurement
+diagnostic. Review 7U2Z admission before extending the comparison.
 
 The [View migration](checkpoints/2026-12-25_view.md) passed 124 focused
-tests and the reordered 3PTB Python check. Qualify the first compatible
-installed provider pair before setting the optional viewer minimum.
+tests and the reordered 3PTB Python check. The integrated source passed
+4,466 tests with 26 missing-input skips. Its installed development pair
+restored both 3PTB files and all four 181L entries through Python.
+Review the visible desktop behavior on the chosen target. A minimum
+supported viewer version still requires a compatible published pair.
 
 The [experimental interface search reader](validation/data/interface_search_2026-12-15/README.md)
 was independently replayed by TIMs at `6adac575`. All 310 comparisons,
@@ -24,8 +28,9 @@ available for interpretation. Praxis owns the next series integration.
 
 The [MM/GBSA study](mm_gbsa_openmm_study.md) measured a 33.6% reduction
 in Reference query time on four archived frames. The [subsequent implementation](validation/data/free_energy_execution_2026-12-14/README.md)
-changes the default query and adds CUDA double. The previous candidate
-suite does not qualify this new source. The [clean b4b69e3b replay](validation/data/free_energy_execution_2026-12-14/README.md#pinned-execution-on-ixtlilton)
+changes the default query and adds CUDA double. The December 26 wheel
+passed the Reference controls, with CUDA as an archived comparator.
+The [clean b4b69e3b replay](validation/data/free_energy_execution_2026-12-14/README.md#pinned-execution-on-ixtlilton)
 passed the four numerical cases and 53 focused tests. The [MolSysMT follow-up](validation/data/free_energy_execution_2026-12-14/README.md#receiving-mapped-partners-and-polar-obc2)
 recovered 60 terms and 20 signed differences, with separate polar and ACE
 diagnostics. The [observed-chain pilot](validation/data/free_energy_parents_2026-12-14/README.md)
@@ -40,8 +45,10 @@ and polar GB. ACE remains specific to OpenMM in this test. Both
 passed parameter inheritance, neutralization and solute recovery.
 The [one-iteration solvent checks](validation/data/free_energy_solvent_2026-12-26/README.md)
 kept both solutes and boxes fixed. Neither minimization converged.
-BindingMT must check convergence and constraint deviations before the
-sampling pilot. The exact assay termini and sampling precision are unresolved.
+The [longer tests](validation/data/free_energy_solvent_2026-12-26/README.md#results-and-decision)
+measured the displacement on restoring constraints and reached 2,048
+callbacks without convergence. Budget a longer paired test before
+sampling. The exact assay termini and sampling precision are unresolved.
 
 The [area comparison](checkpoints/2026-12-14_tims_area_matching.md)
 found no near and discordant pair within 5% among 88 relaxed and 248
