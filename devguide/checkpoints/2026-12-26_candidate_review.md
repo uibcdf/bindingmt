@@ -8,7 +8,7 @@
 
 | Question | Owner and evidence | Next decision |
 | --- | --- | --- |
-| Which source should we review for the private tag? | [The integrated viewer](#integrated-viewer) passed the first display. Returning from Studio revealed two mounts on BindingMT `3611a93c`. | Hold the tag and requalify [the single destination](https://git.uibcdf.org/MolI/bindingmt/issues/120) for [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7). |
+| Which source should we review for the private tag? | [BindingMT b12b1c07](#corrected-source) with MolSysViewer `8e7f336a` and MolSysMT `942c8483c`. The suite and all six saved selections passed. | [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7) should review this exact source, the inherited evidence and the open [camera observation](https://git.uibcdf.org/MolI/molsysviewer/issues/414) before tagging. |
 | Which coordinates can start the L99A trial? | Both [projected starts](#l99a-projected-starts) passed all constraints at step zero. The archived carriers precede projection. | [BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/issues/67) should review the [paired cost pilot](../mm_gbsa_openmm_study.md#paired-cost-pilot) and secure an operator turn before dynamics. |
 | Can reordering rescue missed poses? | No qualifying pose was returned in the [seven panel misses](../validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel). Separately, the [single dry 7U2Z search](../validation/data/openplbind_7u2z_2026-12-26/README.md#one-admitted-search) missed at 2 Å even at its best rank. | [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100) should review the retained water shell and state assumptions before proposing another preparation. Reopen the saved output without searching. |
 
@@ -32,8 +32,51 @@ call. All 253 focused source tests passed with the integrated viewer.
 The six original Qt observations matched Python. The notebook reader
 rejected all 23 altered navigation and editor states. Ruff, report
 indexes and the shared inspection of 95 paths and 719 support files
-passed locally. Keep `3611a93c` as the earlier producer. Verify the changed source,
-wheel and both navigation paths before selecting a successor.
+passed locally. Keep `3611a93c` as the earlier producer. See the
+[three original sessions](../validation/data/candidate_2026-12-26/README.md#reproduction-on-the-earlier-bindingmt-wheel)
+for the failed and successful notebook checks and the separate Studio
+transition.
+
+## Corrected source
+
+[BindingMT b12b1c07](https://git.uibcdf.org/MolI/bindingmt/commit/b12b1c0721522bb9745be00e590eb2860dc2cd47)
+changes the saved-study navigation in `bindingmt/view.py` and adds one
+regression in `tests/test_h5bdm.py`. These are the only two changed
+paths outside `devguide/` since `3611a93c`. The [new wheel and full
+source run](../validation/data/candidate_2026-12-26/README.md#corrected-source-and-wheel)
+used MolSysViewer `8e7f336a` and MolSysMT `942c8483c`.
+The runtime Git tree is `7db5d3a5e170c87b20d1ba45afb0532551aad716`
+and the add-on tree remains `fcfb2ecec80069e1d9fa455f6069a82aa847ae8a`.
+
+| Check | Result |
+| --- | --- |
+| Linux x86_64 source, Python 3.14.10 | 4,467 passed, 26 skipped and zero failures. JUnit and Pytest Receptor agreed. All 4,492 previous case identities and the new regression were present. The same 11 PharmacophoreMT and 15 TopoMT inputs were missing. |
+| Installed Python | 207 focused tests and 18 H5BDM checks passed. The six saved selections agreed with the baseline. Reopening the study from Studio requested only the explicit explorer destination. |
+| Saved calculations | Verified 285 panel files and relocated rows 0 and 12. Only the evaluator versions changed. Recovered 28 jobs and 70 poses for 181L. The 1IEP maps and saved results matched. The new reader fingerprint caused the expected strict replay refusal. |
+| JupyterLab | In a fresh session first display, direct return from Studio and explicit panel navigation each had one request and one mount. In a second session all six selections passed. After replacement the editor was closed and empty. Neither session reported a page error. The reader rejected 16 altered Studio traces or results and 23 altered display or editor states. |
+| [Sabueso Qt](../validation/e4_qt_final_walkthrough.md#integrated-viewer-and-studio-correction) | All six selections opened and reopened on frame 0. Pose, coverage and interaction counts matched Python and JupyterLab. The two rejected 3PTB inputs preserved the active preview. |
+
+The [offline check](../validation/data/candidate_2026-12-26/README.md#verify-the-integrated-runs)
+reopens both receipts including the [archived navigation defect](../archive/saved_explorer_navigation.md).
+The [operator turn](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
+ended at 23:56 CDMX on 26 December. The 14 stages for the corrected
+source ran serially on CPU 13 with nice 10, a single native worker,
+10/12 GiB memory thresholds, 128 tasks, zero swap and no hardware GPU.
+Maximum sampled memory was 2,994.2 MiB and the largest task count was
+113. Available memory stayed at or above 45.81 GiB with a 16 GiB
+reserve. There were no resource interruptions.
+
+Ruff lint and formatting passed on 481 files. The guide indexes and
+both reporting tests passed. MolSysSuite `c4ce9c80` verified 95 required
+paths and 719 support files, including on an export of `b12b1c07`.
+
+The camera check succeeded in the new full notebook. The earlier
+[intermittent readback](https://git.uibcdf.org/MolI/molsysviewer/issues/414)
+remains with MolSysViewer. This change concerns only BindingMT navigation.
+The original [Core and Extended evidence](#what-this-candidate-verifies)
+retains its producers, including the native E5 replay. The private pair
+has no hosted CI result, cross-platform matrix or public installation
+claim. No tag, release or publication was made.
 
 ## L99A projected starts
 
@@ -65,7 +108,7 @@ Available memory reached a low of 47.78 GiB with a 16 GiB reserve and
 no resource interruptions. The receipt keeps both earlier unit test
 failures. Review the time limits and seed allocation for the two
 discarded trials and the screening criteria for later equilibration.
-The viewer decision, hosted CI and the private tag remain open.
+See the [current review](#corrected-source) for the viewer and tag decision.
 
 ## Candidate boundary
 
@@ -353,8 +396,9 @@ data. No search, desktop launch or minimization is needed for readback.
 
 ## Private source selection
 
-Review [3611a93c32a621d0b0f1f2c7cb34d516d4687be7](https://git.uibcdf.org/MolI/bindingmt/commit/3611a93c32a621d0b0f1f2c7cb34d516d4687be7)
-for the private 0.5.0 tag. This commit has the [full Linux source run
+The original proposal for a private 0.5.0 tag was
+[3611a93c32a621d0b0f1f2c7cb34d516d4687be7](https://git.uibcdf.org/MolI/bindingmt/commit/3611a93c32a621d0b0f1f2c7cb34d516d4687be7).
+This commit has the [full Linux source run
 and wheel identities](#integrated-source-and-wheels). The three subsequent
 commits through [15a1fcec](https://git.uibcdf.org/MolI/bindingmt/commit/15a1fcec0a9fd497a3fe71bce8f23d0e22367c4a)
 changed 21 paths, all under `devguide/`. That includes new research
@@ -440,17 +484,14 @@ MolSysMT source from the original receiving pair.
 | BindingMT guide and resources | Ruff passed on 478 files, the guide indexes were current and both reporting tests passed again. MolSysSuite `c4ce9c80` verified 95 required paths and 719 support files. |
 
 See the [replay and captures](../validation/data/candidate_2026-12-26/README.md#viewer-panel-retest).
-The provider owns integration. [BindingMT #70](https://git.uibcdf.org/MolI/bindingmt/issues/70)
-and [#76](https://git.uibcdf.org/MolI/bindingmt/issues/76) own first display
-and the editor check on the integrated revision. Record that exact provider
-and its packaging scope in [#7](https://git.uibcdf.org/MolI/bindingmt/issues/7)
-before a private tag decision. The earlier full Linux run, Qt session and
+The later [integrated viewer](#integrated-viewer) covers first display
+and the editor on the accepted build. The earlier full Linux run, Qt session and
 two-wheel result keep their original provider identities. This increment
 ran no new Qt session, full suite, package build or hosted CI.
 
 ## Private viewer wheels
 
-**Keep BindingMT `3611a93c` under review.** The [original wheel](#integrated-source-and-wheels)
+During the PR review the [original wheel](#integrated-source-and-wheels)
 and MolSysMT `942c8483c` stayed fixed while the viewer changed.
 The first private viewer wheel at `7f5339cf` opened the five rows, but
 JupyterLab reported an anywidget initialization error. A separate
@@ -480,9 +521,8 @@ and TypeScript. With the same build version, recompiling produced the
 same JavaScript as Git's proposed combination. This check covered the
 frontend only. Both installed pairs above used the PR branch.
 
-The provider owns integration. On the accepted build, [BindingMT #70](https://git.uibcdf.org/MolI/bindingmt/issues/70)
-should count the first mount and [#76](https://git.uibcdf.org/MolI/bindingmt/issues/76)
-should verify editor replacement. Then [#7](https://git.uibcdf.org/MolI/bindingmt/issues/7)
-can record the exact pair for the private tag decision. No full suite
+The [integrated build](#integrated-viewer) supersedes this PR preview for
+[first display](https://git.uibcdf.org/MolI/bindingmt/issues/70) and
+[editor replacement](https://git.uibcdf.org/MolI/bindingmt/issues/76). No full suite
 ran on these PR wheels. Hosted CI, a published dependency combination,
 other platforms, tagging and release remain outside this check.

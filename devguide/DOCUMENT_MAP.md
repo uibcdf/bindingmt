@@ -7,6 +7,8 @@ for the first display, interaction filter and offline comparison across hosts.
 The [viewer panel retest](validation/data/candidate_2026-12-26/README.md#viewer-panel-retest)
 records the first source result. The [private viewer wheels](validation/data/candidate_2026-12-26/README.md#private-viewer-wheels)
 include the failed display, the two kernel traces and the three-host comparison.
+The [integrated viewer](validation/data/candidate_2026-12-26/README.md#integrated-viewer-and-studio)
+separates the first display from opening another saved study directly from Studio.
 The [second turn](checkpoints/2026-12-26_candidate_review.md#admitted-results)
 links the Qt captures, converged L99A pair and saved 7U2Z evaluation.
 The [December 11 audit](checkpoints/2026-12-11_audit.md) covers earlier work.

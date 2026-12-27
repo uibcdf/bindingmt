@@ -2,7 +2,8 @@
 
 [Review and scope](../../../checkpoints/2026-12-26_candidate_review.md) ·
 [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7) ·
-[View adoption](https://git.uibcdf.org/MolI/bindingmt/issues/70)
+[View adoption](https://git.uibcdf.org/MolI/bindingmt/issues/70) ·
+[Integrated viewer and Studio](#integrated-viewer-and-studio)
 
 ## Before a new run
 
@@ -466,8 +467,8 @@ The complete preview used `git merge-tree` on `978044ec` and
 JavaScript from the combined sources matched Git object
 `bc9e7e3ba2ce361e683cfb5262642efe45aed3d1`. The preview passed
 56 selected Node tests and TypeScript. See `preview.sh` and
-`evidence/pair412-preview2.log`. No branch was merged. Recheck the
-actual integrated package when the provider makes it available.
+`evidence/pair412-preview2.log`. The [integrated package](#integrated-viewer-and-studio)
+was checked separately after the provider merged the branch.
 
 ### Verify the private pair offline
 
@@ -494,3 +495,134 @@ The 211 entries in `SHA256SUMS` were checked on both site paths with
 BindingMT retains these private development wheels, scripts and records
 through the integrated viewer review and private tag decision. Keep
 the original full Linux result with its original viewer.
+
+## Integrated viewer and Studio
+
+MolSysViewer merged [PR 412](https://git.uibcdf.org/MolI/molsysviewer/pulls/412)
+at `d46fdabf`. Use the [provider receipt](https://git.uibcdf.org/MolI/molsysviewer/issues/413)
+for [8e7f336a](https://git.uibcdf.org/MolI/molsysviewer/commit/8e7f336a7bb4768bcbdaa6d757ba9ba91a8ee020).
+The private wheel reports `0.26.0+301.g8e7f336a`. The embedded JavaScript
+reports its build at `d46fdabf`. All 746 installed package files matched
+the wheel and the selected viewer checkout.
+
+| Input | SHA-256 |
+| --- | --- |
+| `molsysviewer/local_data/qualification/pre-1.0/2026-12-26-bindingmt-413/SHA256SUMS` under the shared MolI root | `7d4a6b43ca36b566af8bec5f25bfd29938d1f7bdeaa7edf4a3c4cc58f6d04c66` |
+| MolSysViewer wheel | `53c2ed0338f5273c9c77ecfb5b6d9e36fa071980597480ad949dca6aa42c5355` |
+| `molsysviewer/viewer.js` | `82fa9bfa62f9ef5f3c5e0404920def48dd47c7163653bf21122801ff785b0be0` |
+| MolSysMT native module | `ccc6c90705b87ffd1a0d453fcbbbc0ad92e3221216a751e582ede35831b81fdf` |
+| `viewer-integrated-8e7f336a-20261226/SHA256SUMS` under BindingMT local data | `16e367b76d37340f3083e801e8767c76e1cbb0f9689baa025cb74ed964b6efbf` |
+
+The provider kernel reported MolSysMT `0+unknown` from an archive.
+Its provenance identifies `942c8483cfcd63ad5dc864c6caf76323359f27c1`.
+BindingMT checked out that revision and verified the module and
+distribution as `0.24.0+369.g942c8483c`. Keep the two reports separate.
+Both kernels used the same three H5BDM files, JupyterLab 4.6.6 and
+anywidget 0.11.0.
+
+### Reproduction on the earlier BindingMT wheel
+
+The original `3611a93c` wheel passed the 18 installed H5BDM checks
+and the same 206 focused tests as the revised PR. The panel, 181L
+and 1IEP reports were byte-identical to the original receipt. All six
+Sabueso selections agreed with Python. No new full suite ran on this
+combination. The three notebook records below used fresh kernels.
+
+| Record | Observation |
+| --- | --- |
+| `initial/` | One request and one mount opened the five-row table in 12.686 s after the first canvas. The first camera read returned perspective at radius 28.787. The next returned the requested orthographic view at radius 14. This failed the comparison before editor inspection and the explicit return to the explorer. Opening retained 3PTB directly from Studio then produced an anywidget initialization error. |
+| `records/` | With a passive listener recording widget lifetimes, the first table took 14.817 s. Both camera reads matched. The two captures matched their counterparts from the first run byte for byte. Filtering changed 462 pixels by at least ten channel levels. All six selections and editor replacement passed without page errors. |
+| `switch/` | Opening retained 3PTB directly from Studio again produced an initialization error. Two panel requests came 2 ms apart. The first explorer model closed 52 ms after it opened. The three navigation calls alone duplicated the mount without a page error. The explicit destination alone mounted once. All three paths displayed a single table. |
+
+The traces do not identify which widget failed to initialize.
+[MolSysViewer #414](https://git.uibcdf.org/MolI/molsysviewer/issues/414)
+tracks the camera observation. [BindingMT #120](https://git.uibcdf.org/MolI/bindingmt/issues/120)
+tracks the redundant request. The installed regression failed on
+`set_workspace` before the correction. The corrected checkout passed
+253 focused tests. Keep both JUnit records under `evidence/`.
+
+### Corrected source and wheel
+
+Use [BindingMT b12b1c07](https://git.uibcdf.org/MolI/bindingmt/commit/b12b1c0721522bb9745be00e590eb2860dc2cd47)
+with the integrated viewer and MolSysMT above. The only changes outside
+`devguide/` since `3611a93c` are the saved-study branch in
+`bindingmt/view.py` and the regression in `tests/test_h5bdm.py`.
+
+| Artifact | Identity |
+| --- | --- |
+| BindingMT source | `b12b1c0721522bb9745be00e590eb2860dc2cd47` |
+| Private wheel | `bindingmt-0.4.0+115.gb12b1c07-py3-none-any.whl`, 363,282 bytes |
+| Wheel SHA-256 | `479aae4eed5d7861cb3828d89a96e596c4fdcb7876703007f88c84e056308b36` |
+| Pytest Receptor integrity digest | `f62cdb62247e809318759f50712a502feeb6aa4ea48f27eb4a7fc4b54d9d7140` for 15,028 records |
+
+On Ixtlilton the clean clones used the [earlier environment](#source-composition)
+with only BindingMT and MolSysViewer replaced. `composition.py` uses
+the original version bases in each isolated clone. Both preflight
+profiles passed. The default report matched before and after the suite.
+On Linux x86_64 with Conda Python 3.14.10, Pytest Receptor 1.2.2 and the
+Pint nm/ps baseline, 4,467 tests passed in 1,319.68 s. The same 11
+PharmacophoreMT and 15 TopoMT cases lacked their input archives.
+The stream and JUnit agreed on all 4,493 cases. See `full.sh`,
+`reconcile.py` and `evidence/results.json`.
+
+The guarded source run used `python -I -B -m pytest --receptor=llm`
+with separate events, JUnit, cache and temporary paths. The subsequent
+`build-installed.sh` used `python -I -B -m pip wheel --no-index --no-deps
+--no-build-isolation` on that commit and installed the pair without
+dependencies. `identity.py` verified all 116 BindingMT files including
+the add-on, all 746 MolSysViewer files, the JavaScript and the package
+origins. The development wheels stay private.
+
+### Verify the integrated runs
+
+Use `MolI_dev@3.14` with Pytest Receptor and Node on Ixtlilton. The
+reader checks both inventories and each reused file. It reconstructs
+the original paths with temporary links, compares JUnit with the
+previous selection, checks the event stream and opens the saved
+Python, JupyterLab and Qt observations. It runs no molecular search,
+browser or desktop.
+
+```bash
+set -eu
+root=/fast_data_2/MolI/bindingmt/local_data
+guide=devguide/validation/data/candidate_2026-12-26
+python -I -B "$guide/verify_integrated.py" "$root"
+candidate="$root/source-candidate-b12b1c07-20261226"
+python -I -B "$candidate/altered.py" "$guide/verify_integrated.py" "$candidate/switch"
+```
+
+| BindingMT directory | New manifest entries | Reused files | SHA-256 of `SHA256SUMS` |
+| --- | ---: | ---: | --- |
+| `viewer-integrated-8e7f336a-20261226` | 62 | 111 | `16e367b76d37340f3083e801e8767c76e1cbb0f9689baa025cb74ed964b6efbf` |
+| `source-candidate-b12b1c07-20261226` | 72 | 81 | `bb100195179ef298338a9315fe28755d2e9d6ef84c77f761d0bac6377313950a` |
+
+Each `run.json` identifies the parents and maps identical files by
+owner, relative path and SHA-256. Reused viewer files start at the
+[MolSysViewer receipt](#integrated-viewer-and-studio). Other reused
+files start at BindingMT local data. Both directories passed SHA-256,
+size and `moli-users` access checks through both mount paths. BindingMT
+retains them through the private tag review and will review retention
+again before replacing the candidate, viewer or host.
+
+For the direct transition, compare `switch/events.json` with
+`switch/receipt.json` in each directory. The new kernel mounted once
+on first display, once on opening retained 3PTB from Studio and once
+in the single-call control. Neither return reported a page error.
+The last command rejects 16 mutations, including a second mount even
+when the final table remains correct.
+
+In the other new kernel the table appeared in 12.672 s. Opening the
+editor, filtering, switching studies and clearing the draft passed.
+Both camera reads were orthographic with radius 14. Both captures
+matched those of the earlier wheel. The filter changed 462 pixels by
+at least ten levels in one channel. All 23 earlier display and editor
+controls still failed as intended. Keep the [camera issue](https://git.uibcdf.org/MolI/molsysviewer/issues/414)
+open for the earlier mismatch.
+
+The 207 focused tests and 18 H5BDM cases passed on the new pair.
+The reader checks rows 0 and 12 of the original panel by replacing
+only the evaluator metadata and comparing the entire report digest.
+It also checks the 181L summary and the refusal to replay 1IEP with a
+different source fingerprint. The [six Qt selections](../../e4_qt_final_walkthrough.md#integrated-viewer-and-studio-correction)
+matched both Python and JupyterLab. See the [decision table](../../../checkpoints/2026-12-26_candidate_review.md#what-to-resume)
+for the release limits.

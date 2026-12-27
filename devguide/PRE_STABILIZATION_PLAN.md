@@ -24,8 +24,10 @@ passed both cases on MolSysViewer `7f5339cf`. Its wheel still requested
 two mounts on entry. The [revised wheel](checkpoints/2026-12-26_candidate_review.md#private-viewer-wheels)
 at `3cd17c6d` requested one. The [integrated viewer](checkpoints/2026-12-26_candidate_review.md#integrated-viewer)
 also requested one, but exposed a separate double mount when opening
-a saved file from Studio. Check the single destination on a new wheel
-and on the full source candidate before tagging.
+a saved file from Studio. The [successor at b12b1c07](checkpoints/2026-12-26_candidate_review.md#corrected-source)
+passed the full Linux source suite and both notebook transitions
+on the integrated viewer. Review the exact pair and the unresolved
+camera readback before a private tag decision.
 A minimum supported viewer version still
 requires a compatible published pair.
 

@@ -4,7 +4,14 @@ Use Forgejo `main` for development. To inspect the original producers of
 11 panel receipts, [restore their incremental bundle](shared_development_data.md#recovering-the-040-panel-producers)
 in a disposable repository. The former local branch is unnecessary.
 
-For the [26 December candidate](checkpoints/2026-12-26_candidate_review.md)
+Start with the [corrected source](checkpoints/2026-12-26_candidate_review.md#corrected-source)
+at `b12b1c07`, MolSysViewer `8e7f336a` and MolSysMT `942c8483c`.
+[Verify the two integrated runs](validation/data/candidate_2026-12-26/README.md#verify-the-integrated-runs)
+before rebuilding. Preserve the failed original notebook and the
+separate Studio reproduction. Keep the camera observation with
+[MolSysViewer #414](https://git.uibcdf.org/MolI/molsysviewer/issues/414).
+
+For the [26 December baseline](checkpoints/2026-12-26_candidate_review.md#integrated-source-and-wheels)
 use the [isolated installation and preflight profiles](validation/data/candidate_2026-12-26/README.md#rebuild-the-local-installation).
 Verify the receipt before loading the two wheels. The receiving pair
 uses BindingMT `3611a93c`, MolSysMT `942c8483c` and MolSysViewer

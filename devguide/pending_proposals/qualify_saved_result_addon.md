@@ -19,9 +19,13 @@ supersedes: []
 
 [BindingMT #120](https://git.uibcdf.org/MolI/bindingmt/issues/120)
 reproduced duplicate requests on a live View with MolSysViewer
-`8e7f336a`. The first cell opened once. The new saved-study path
-requests the explorer and workspace in one public call. Count the
-mounts again after returning from Studio as well as on first display.
+`8e7f336a`. With the [corrected wheel](../validation/data/candidate_2026-12-26/README.md#corrected-source-and-wheel)
+at `b12b1c07`, one public call specifies the explorer and workspace.
+The initial cell, the direct saved open from Studio and the explicit
+panel control each sent one request and received one mount. The table
+returned to position 1 and frame 0 without a page error. All 16
+altered transition records failed offline. Repeat the count on
+any replacement for this private viewer.
 
 ## Initial mount count on the installed branch, 26 December 2026
 
@@ -31,9 +35,8 @@ found that a single visible table could hide two widget requests. The
 separate first-cell trace recorded two requests and two replies without
 the error. With `3cd17c6d`, the same first display recorded one request,
 one reply and the correct active row. [BindingMT #70](https://git.uibcdf.org/MolI/bindingmt/issues/70)
-should repeat the count on the integrated provider. Keep
-[MolSysViewer #410](https://git.uibcdf.org/MolI/molsysviewer/issues/410)
-with the provider for review.
+received the [integrated provider](../validation/data/candidate_2026-12-26/README.md#integrated-viewer-and-studio)
+after [MolSysViewer #410](https://git.uibcdf.org/MolI/molsysviewer/issues/410) closed.
 
 ## Automatic first display on the provider branch, 26 December 2026
 

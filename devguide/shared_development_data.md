@@ -16,6 +16,8 @@ Paths below start at `local_data/`.
 
 | Data | Relative path |
 | --- | --- |
+| [Corrected candidate](validation/data/candidate_2026-12-26/README.md#verify-the-integrated-runs) with the BindingMT wheel, full suite, before and after source checks, Studio trace and installed comparisons. | `source-candidate-b12b1c07-20261226/SHA256SUMS` |
+| [Integrated viewer and Studio](validation/data/candidate_2026-12-26/README.md#integrated-viewer-and-studio) with the earlier BindingMT wheel, both notebook attempts, direct Studio transition, Qt checks and regression. | `viewer-integrated-8e7f336a-20261226/SHA256SUMS` |
 | [Projected L99A starts](validation/data/free_energy_solvent_2026-12-26/README.md#verify-and-replay-the-starts) with per-crystal reports, restraint checks, negative controls and measured resources. Reuse the December 26 solvent carriers. | `mmgbsa-starts-181l-187l-20261226/SHA256SUMS` |
 | [Private viewer wheels](validation/data/candidate_2026-12-26/README.md#private-viewer-wheels), first-display traces, notebook records and the new Sabueso Qt comparison. | `viewer-wheel-3cd17c6d-20261226/SHA256SUMS` |
 | [MolSysViewer PR 412 retest](validation/data/candidate_2026-12-26/README.md#viewer-panel-retest) with the source viewer, initial table, interaction form before and after replacement, and regression records. | `viewer-panels-7f5339cf-20261226/SHA256SUMS` |

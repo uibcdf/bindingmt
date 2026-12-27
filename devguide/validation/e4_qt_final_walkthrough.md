@@ -298,3 +298,19 @@ evidence.
 (cd "$scratch" && bash "$controls/desktop.sh" 3ptb-retained)
 (cd "$scratch" && bash "$controls/desktop.sh" 181l-comparison)
 ```
+
+### Integrated viewer and Studio correction
+
+On 26 December Sabueso `c75be3c1` and Qt WebEngine 6.11.2 received
+MolSysViewer `8e7f336a` with MolSysMT `942c8483c`. Both the earlier
+BindingMT `3611a93c` wheel and the corrected `b12b1c07` wheel opened
+and reopened the six selections in the table above. Each retained the
+active pose, frame, mapped counts and single-line layout. The two
+incompatible 3PTB files left the current preview intact. Tab and Enter
+opened the score for unavailable position 2 without changing the active
+pose. Filtering retained the five stored observations.
+
+Use the [integrated checks](data/candidate_2026-12-26/README.md#verify-the-integrated-runs)
+to compare each set of Qt receipts with its installed Python and
+JupyterLab results. The direct transition from Studio was measured in
+the live notebook. Qt validates the saved-file receiving path.

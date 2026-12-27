@@ -21,8 +21,16 @@ With `8e7f336a`, the first run stopped the interaction check on a
 before editing. The fresh kernel opened the editor, preserved five
 observations through filtering and cleared the draft on replacement.
 The [separate transition from Studio](https://git.uibcdf.org/MolI/bindingmt/issues/120)
-needs a single destination even when the caller skips explicit
-navigation back to the explorer.
+now requests a single destination even when the caller opens a saved
+study without first returning to the explorer.
+
+The [corrected BindingMT wheel](../validation/data/candidate_2026-12-26/README.md#corrected-source-and-wheel)
+at `b12b1c07` repeated the editor check. Both camera reads matched the
+requested orthographic view and both captures matched the earlier
+session. The filter kept three hydrogen bonds visible and both hidden
+hydrophobic observations stored. Replacing the study cleared the layer,
+tag and edit action. Keep the camera issue open for the provider to
+investigate the earlier discrepancy.
 
 ## Installed editor check, 26 December 2026
 
@@ -31,8 +39,8 @@ at `3cd17c6d` kept the hydrogen-bond edit filter and all five stored 3PTB
 observations. After the benzene entries and a para-xylene switch from
 pose 1 to 4 and back, the same View had zero sets and a closed creation
 form with no stale tag or edit action. [BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76)
-should verify the accepted provider build after
-[MolSysViewer review](https://git.uibcdf.org/MolI/molsysviewer/pulls/412).
+received the [integrated build](../validation/data/candidate_2026-12-26/README.md#integrated-viewer-and-studio)
+after [MolSysViewer review](https://git.uibcdf.org/MolI/molsysviewer/pulls/412).
 
 ## Editor replacement on the provider branch, 26 December 2026
 

@@ -129,8 +129,9 @@ have their own plans.
 The [0.5.0 plan](releases/0.5.0_plan.md) adds a portable comparison of
 single-receptor and ensemble docking on the verified 181L site. It couples
 that workflow to the live E4 review, independent receiving and exact-candidate
-qualification of Core plus Extended. The [private source proposal](checkpoints/2026-12-26_candidate_review.md#private-source-selection)
-identifies `3611a93c` and the notebook limitations for review.
+qualification of Core plus Extended. The [private review](checkpoints/2026-12-26_candidate_review.md#what-to-resume)
+identifies the Studio correction at `b12b1c07` and the remaining limits
+on the integrated viewer.
 Public installation and support retain
 their completion requirements in the release ladder. Conda publication
 remains deferred under [BindingMT #66](https://git.uibcdf.org/MolI/bindingmt/issues/66).

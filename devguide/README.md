@@ -1,10 +1,10 @@
 # BindingMT Development Guide
 
 Resume on Forgejo `main` with the [26 December decision table](checkpoints/2026-12-26_candidate_review.md#what-to-resume).
-Review [3611a93c for the private tag](checkpoints/2026-12-26_candidate_review.md#private-source-selection)
-and [compare JupyterLab with Qt and Python](validation/data/candidate_2026-12-26/README.md#verify-the-notebook-evidence).
-The [private viewer wheels](checkpoints/2026-12-26_candidate_review.md#private-viewer-wheels)
-track the first-display regression, the revised PR and the pending integration check.
+Review the [corrected private wheel at b12b1c07](validation/data/candidate_2026-12-26/README.md#corrected-source-and-wheel)
+after [the integrated viewer exposed duplicate navigation from Studio](checkpoints/2026-12-26_candidate_review.md#integrated-viewer).
+The [earlier viewer wheels](checkpoints/2026-12-26_candidate_review.md#private-viewer-wheels)
+track the first-display regression and its correction before integration.
 Use the [shared results](checkpoints/2026-12-26_candidate_review.md#reopen-the-shared-results)
 to replay the Sabueso review, L99A convergence and independent 7U2Z miss.
 For L99A, [verify the projected starts](validation/data/free_energy_solvent_2026-12-26/README.md#verify-and-replay-the-starts)
@@ -13,8 +13,8 @@ For audits of the 0.4.0 panel, the [shared producer
 history](shared_development_data.md#recovering-the-040-panel-producers)
 replaces the retired local branch.
 
-Use the [installed pair](validation/data/candidate_2026-12-26/README.md#rebuild-the-local-installation)
-for the integrated checks. The [MolSysViewer View checkpoint](checkpoints/2026-12-25_view.md)
+Use the [original installed pair](validation/data/candidate_2026-12-26/README.md#rebuild-the-local-installation)
+to reproduce the baseline. The [MolSysViewer View checkpoint](checkpoints/2026-12-25_view.md)
 records the earlier source pair, view reuse and the 3PTB filter check.
 
 Use the [Foldseek-Interface reader](validation/data/interface_search_2026-12-15/README.md)

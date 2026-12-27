@@ -7,8 +7,11 @@ The [Sabueso receiver](validation/e4_qt_final_walkthrough.md#view-compatible-rec
 passed all six Qt opens and reopens, including the narrow tables and
 3PTB display filter. The [integrated viewer](checkpoints/2026-12-26_candidate_review.md#integrated-viewer)
 opened the initial table once. Returning from Studio on `3611a93c`
-triggered two mounts. Requalify the [single panel request](https://git.uibcdf.org/MolI/bindingmt/issues/120)
-with MolSysViewer `8e7f336a` before a private tag decision.
+triggered two mounts. The [corrected source at b12b1c07](checkpoints/2026-12-26_candidate_review.md#corrected-source)
+passed 4,467 tests with the same 26 skips. Its wheel mounted the panel
+once on both paths with MolSysViewer `8e7f336a`. Review this pair for
+the [private tag](https://git.uibcdf.org/MolI/bindingmt/issues/7)
+and follow [the camera readback](https://git.uibcdf.org/MolI/molsysviewer/issues/414).
 In the [saved panel](validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel)
 all seven misses lacked a qualifying saved pose. The [independent 7U2Z control](validation/data/openplbind_7u2z_2026-12-26/README.md)
 returned five poses. The first was closest at 2.220 Å, outside the
