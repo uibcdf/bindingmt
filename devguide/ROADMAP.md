@@ -4,11 +4,13 @@ The [26 December review](checkpoints/2026-12-26_candidate_review.md)
 tracks the private 0.5.0 candidate after the [MolSysViewer View migration](checkpoints/2026-12-25_view.md).
 The integrated source passed on Linux with 26 missing-input skips.
 The [Sabueso receiver](validation/e4_qt_final_walkthrough.md#view-compatible-receiver)
-matches the earlier desktop records through Python. Review visible
-restoration on the current host before tagging. In the [saved panel](validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel)
+passed all six Qt opens and reopens, including the narrow tables and
+3PTB display filter. Next select the exact private candidate and check
+its [remaining host and portability evidence](releases/0.5.0_plan.md#6-verify-portability-and-finish-the-candidate).
+In the [saved panel](validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel)
 all seven misses lacked a qualifying saved pose. The [independent 7U2Z control](validation/data/openplbind_7u2z_2026-12-26/README.md)
-reproduced the observed contacts and passed the positional controls.
-Run the registered search before considering changes to pose ordering.
+returned five poses. The first was closest at 2.220 Å, outside the
+2 Å cutoff. Keep the ordering and review the preparation assumptions.
 
 For [local interface search](validation/data/interface_search_2026-12-15/README.md), replay the saved
 reports with the experimental reader. BindingMT's next step is to bind
@@ -34,8 +36,9 @@ retain the solute parameters and coordinates up to translation.
 The [solvent relaxation controls](validation/data/free_energy_solvent_2026-12-26/README.md#results-and-decision)
 preserved both solutes. Neither run converged in 2,048 callbacks.
 The separate restoration check moved solute atoms by up to 0.00313 nm.
-Run the [8,192-callback pair](validation/data/free_energy_solvent_2026-12-26/README.md#paired-extension)
-on the initial models before any dynamics.
+The [paired extension](validation/data/free_energy_solvent_2026-12-26/README.md#extension-results)
+converged at 2,295 and 2,282 iterations with identical restoration
+maxima. Review the projected starts before budgeting equilibration.
 The [time comparison](validation/data/free_energy_queries_2026-12-14/README.md)
 covers the query stage only.
 
@@ -737,8 +740,9 @@ Its assembly 2 and three-water shell are preserved in verified mapped H5MSM
 views. The receptor and ligand have verified dry PDBQT exports after
 aromatic normalization and explicit arginine correspondence. The first
 Vina request with the qualified binary was interrupted at the task RSS cap.
-The [checked inputs and evaluator](validation/data/openplbind_7u2z_2026-12-26/README.md)
-are ready for a new monitored turn.
+The December [saved-result replay](validation/data/openplbind_7u2z_2026-12-26/README.md#saved-result-replay)
+verified all five poses despite a post-write assertion in the producer.
+Use that receipt for analysis without repeating the search.
 Keep the 7QC5 partial occupancy and 7LA9 bivalent dimer contexts in the ledger.
 The [BindingMT offline replay](pending_proposals/qualify_openplbind_references.md#bindingmt-offline-receiving)
 verifies the three DOI and instance matches through the pinned Sabueso reader.

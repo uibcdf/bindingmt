@@ -4,6 +4,11 @@
 [Original chemistry and interruption](../../../pending_proposals/qualify_openplbind_references.md#7u2z-dry-preparation-and-interrupted-redocking) ·
 [Inputs and registration](../openplbind_7u2z_preparation_2026-11-26.json)
 
+**One search completed, five poses evaluated, zero within 2 Å.**
+Use the [saved result](#saved-result-replay) for further checks. The
+original producer failed a Python equality assertion after writing the
+result. A separate reader verified the saved data. No second search ran.
+
 ## Reference evidence
 
 The observed chain B versus L7C comparison recovered all **45 original
@@ -19,7 +24,7 @@ The November attempt stopped at 537,210,880 bytes of family RSS
 against a 536,870,912-byte task cap with more than 38 GiB available.
 It produced no poses. The later checks verified the exact original
 PDBQT bytes, maps, preparation receipts, box, Vina 1.2.7 extension and
-two mapped Boost libraries. They made **zero new native searches**.
+two mapped Boost libraries. These preflight checks made zero searches.
 Keep this known-site, rigid, bound-geometry control separate from the
 [24-search panel](../panel_diagnostics_2026-12-26/README.md).
 
@@ -81,25 +86,76 @@ the scientific record. The original case files retain their custody.
 
 ## One admitted search
 
-BindingMT will use one monitored CPU-only attempt, with a three-minute
-wall limit, the site memory limits and a 16 GiB reserve. The more
-permissive **resource** limit changes no scientific parameter. Use
-the saved reference-derived box, seed 7126, exhaustiveness 2, up to
-five poses and the 3 kcal/mol window. The plan SHA-256 remains
+On 26 December the registered Vina 1.2.7 search used one CPU,
+the original dry rigid inputs and the observed L7C bounds plus 8 Å
+per side. Seed 7126, exhaustiveness 2, five requested poses and a
+3 kcal/mol window stayed fixed. The process took 10.02 s of its 180 s
+budget and reached 620.4 MiB of sampled cgroup memory. November's limit
+applied to family RSS, a different measure. The plan SHA-256 remains
 `73de2fee58bde2d50c7ce51256e13e0b1f4d6302e96391231b75e51f510a847f`.
 
-Use the first command only in the new operator-confirmed turn.
-Preserve every attempted output including interruption evidence.
-If a result exists, examine it before considering any new attempt.
-The second command opens the saved result in a new process and has
-no search path.
+**The first pose was also the closest.** All five poses retained C6 R.
+The 25 heavy atoms had one admissible mapping, so raw and
+symmetry-corrected RMSDs agree without fitting or imaging. Counts
+below give all direct contacts within 4 Å followed by the number
+also present among the 45 observed atom pairs or 11 group pairs.
+
+| Rank | Vina (kcal/mol) | Both RMSDs (Å) | Atom pairs, total / retained | Group pairs, total / retained | Maximum overlap (nm) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | −9.453 | 2.22006 | 49 / 20 | 13 / 9 | 0.024824 |
+| 2 | −9.354 | 6.50127 | 38 / 1 | 10 / 8 | 0.005379 |
+| 3 | −7.860 | 6.81475 | 21 / 5 | 9 / 5 | 0.009789 |
+| 4 | −7.720 | 6.37422 | 26 / 0 | 11 / 7 | 0.022177 |
+| 5 | −7.282 | 7.68479 | 24 / 0 | 10 / 1 | −0.000386 |
+
+The screen for each pose covered 69,625 cross-partner pairs and
+found zero overlaps at 0.04 nm. Neither first-pose nor any-returned
+recovery passed. Changing the order cannot recover this geometry.
+Keep this one bound-geometry experiment separate from the frozen
+panel. It cannot distinguish search limitations from the dry model
+or support an affinity claim. Review the three proximal waters and
+Tyr216 state before proposing an independent sensitivity test.
+
+## Saved result replay
+
+The original `redock.py --search` wrote the reference, request and
+five-pose result, then exited 1 at the comparison of the in-memory
+and restored dictionaries. There is **no producer receipt**.
+BindingMT saves the native [engine information](../../../../bindingmt/engines/vina.py)
+from `v.info()`. The `metadata_check.py` probe confirmed it returns a tuple
+for the weights and JSON stores a list. Those containers compare
+unequal in Python. All seven values agree with the recorded engine
+weights and each pose's score definition. The probe reproduced this
+type difference independently. It cannot enumerate every in-memory
+difference in the terminated producer.
+
+[receive_saved.py](receive_saved.py) pins the three file hashes,
+rechecks the recipe, protocol, seed, box, PDBQT bytes, pose order,
+state IDs, energy columns and result audit, then reproduces the
+entire saved JSON byte for byte. It writes a separate receipt marked
+`independent_readback_after_producer_assertion`. With Vina imports
+blocked, a fresh process rejected a one-byte change to each input
+in turn and reproduced the full evaluation. The documented readback
+also refused to overwrite an existing output or to accept an unexpected
+producer receipt.
+
+| File in the [shared results](../../../checkpoints/2026-12-26_candidate_review.md#reopen-the-shared-results) | SHA-256 |
+| --- | --- |
+| `search/result.json` | `783a861cb5be60a777635585d9dfa74d3998db433b6892ebc090700563ac1795` |
+| `readback/receipt.json` | `1e5754d457db770080d57d98fb4339724155c690ea250c34fac8d0d026ed2925` |
+| `evaluation.json` | `5cfdc1b3b5a8362bd6f2205df1bd7ae28f003eb9155acdc86399fa3a0979f014` |
+
+After the [reference setup](#reopen-without-searching), verify the
+shared results and keep its `results` variable. Reassemble the three
+original files in fresh scratch. The reference written by the producer
+matched the control byte for byte. Keep the shared files read-only.
 
 ```bash
-"$py" -I -B "$case_dir/redock.py" "$inputs" "$scratch/search" --search
-"$py" -I -B "$case_dir/redock.py" "$inputs" "$scratch/evaluation.json" --evaluate "$scratch/search"
+original="$scratch/original"
+mkdir "$original"
+ln -s "$results/search/result.json" "$results/search/requested.json" "$controls/reference.json" "$original/"
+"$py" -I -B "$case_dir/receive_saved.py" "$inputs" "$original" "$scratch/readback"
+cmp "$scratch/readback/receipt.json" "$results/readback/receipt.json"
+"$py" -I -B "$case_dir/redock.py" "$inputs" "$scratch/evaluation.json" --evaluate "$scratch/readback"
+cmp "$scratch/evaluation.json" "$results/evaluation.json"
 ```
-
-Report first-pose and any-returned recovery, raw and symmetry-corrected
-RMSD, retained observed contacts, steric overlaps and native scores
-for each returned pose. Zero returned poses leave recovery undefined.
-A single local case cannot establish prospective ranking or affinity.

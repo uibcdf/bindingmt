@@ -4,6 +4,10 @@
 [MolSysMT #759](https://git.uibcdf.org/MolI/molsysmt/issues/759) ·
 [Sampling plan](../../../mm_gbsa_openmm_study.md#before-starting-solvent-dynamics)
 
+**Current outcome.** The [paired extension](#extension-results) reached
+the optimizer criteria for both systems. The one-iteration and
+2,048-callback controls below describe earlier attempts. No dynamics ran.
+
 ## What passed
 
 On both [initial periodic models](../free_energy_solvated_2026-12-15/README.md),
@@ -221,7 +225,7 @@ results="$root/mmgbsa-convergence-181l-187l-20261226"
 
 ## Results and decision
 
-**Neither model converged.** Both requested minimizations completed on
+**Neither model converged at 2,048 callbacks.** Both minimizations completed on
 the registered inputs and returned `iteration_budget` and
 `converged=False` at 2,048 callbacks. The 181L admission failure above
 did not enter the optimizer. The completed runs retained both original
@@ -269,7 +273,7 @@ met both the scaled gradient threshold and the reported constraint
 error limit of 10⁻⁴. The last gradients were 3.5043 and 2.9772 times
 their scaled tolerances. This check covers sampled callbacks only.
 
-**Registered for the next turn.** Start again from each verified
+**Registered before the second turn.** Start again from each verified
 initial periodic model. Continuing from a projected geometry resets
 the penalty history. Keep the original optimizer, tolerance, CPU
 platform, mobile particles and restoration test. Set the maximum to
@@ -284,7 +288,7 @@ Check the agreed time remaining before launching the pair.
 receipt and the original recipe hash before staging a new copy.
 Only the budget and history stride change. The staged script's SHA-256
 is `069aff442645b847e766309034ae7c864b13f9f6e145b270b463ae618f5ce8b7`.
-The staging and CLI import passed. No extended minimization ran.
+Staging and CLI import passed before either minimization ran.
 
 ```bash
 old="$root/mmgbsa-convergence-181l-187l-20261226"
@@ -311,3 +315,51 @@ for pdb in 181L 187L; do
 done
 "$py" -I -B "$plan" "$old" --compare "$out"
 ```
+
+## Extension results
+
+Both systems returned `engine_returned` with `converged=True` on
+OpenMM `8.6.1.dev-b399af4` CPU. Each run started from its original
+periodic model, kept solute displacement at zero and finished below
+the 8,192-callback ceiling. The three force columns use kJ mol⁻¹ nm⁻¹.
+
+| PDB | Iterations | Elapsed (s) | Objective RMS | Scaled tolerance | Mobile physical RMS | Last reported relative error | Final relative error |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 181L | 2,295 | 701.00 | 4.3574 | 9.6486 | 666.5461 | 2.371 × 10⁻⁵ | 3.085 × 10⁻⁸ |
+| 187L | 2,282 | 669.86 | 5.4489 | 9.6470 | 664.1993 | 2.345 × 10⁻⁵ | 3.085 × 10⁻⁸ |
+
+Each history retained 50 rows without truncation. All 42 rows with a
+matching callback in the shorter run agreed exactly for each system.
+Penalty phases from 10⁶ through 10⁹ kJ mol⁻¹ nm⁻² started at callbacks
+1, 762, 2,284 and 2,290 for 181L and 1, 783, 2,271 and 2,277 for
+187L. Only the final retained row in each run met both the gradient
+and 10⁻⁴ reported-error criteria. The final projected water error
+met 10⁻⁵. The physical force includes constrained components.
+
+Two fresh processes reopened the respective carriers and restored
+the original constraints once, in 40.08 and 35.57 s. Each rejected
+the changed atom map. All six displacement maxima matched the
+[shorter-run table](#results-and-decision) exactly. The additional
+solvent relaxation resolved the optimizer stop. It left the displacement
+on restoring solute constraints unchanged. The H5MSM files contain
+the relaxed coordinates **before** restoration. Each `projection.json`
+binds the carrier and original System to the projected coordinate digest
+and records zero steps.
+
+For readback, use the [verified results](../../../checkpoints/2026-12-26_candidate_review.md#reopen-the-shared-results)
+and the isolated solvent interpreter. These commands read both sets of
+journals and summaries without restarting either model.
+
+```bash
+old="$root/mmgbsa-convergence-181l-187l-20261226"
+py="$target/solvent-wheel-env/bin/python"
+"$py" -I -B "$data/free_energy_solvent_2026-12-26/extension.py" "$old" --compare "$results/relax"
+"$py" -I -B "$results/history.py" "$old" "$results/relax"
+```
+
+Before proposing equilibration, review the original constraint
+projection as the common starting convention. Require the stored
+coordinate digest, ligand map and original System for each case.
+Agree on the release protocol, checks and budget separately. No
+trajectory, sampled endpoint or affinity comparison follows from
+these minimizations.

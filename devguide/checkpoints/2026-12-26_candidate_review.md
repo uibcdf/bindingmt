@@ -8,9 +8,9 @@
 
 | Question | Owner and evidence | Next decision |
 | --- | --- | --- |
-| Can a second installation reopen the studies? | BindingMT [candidate checks](../validation/data/candidate_2026-12-26/README.md) passed, including reordered 3PTB in a second installation. | Run the [View-compatible desktop walkthrough](../validation/e4_qt_final_walkthrough.md#view-compatible-receiver) before choosing a tag target. The six historical Qt records agree with the installed Python reader. |
-| Can we release the solute? | [BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/issues/67) found two [budget stops](../validation/data/free_energy_solvent_2026-12-26/README.md#results-and-decision). Neither converged. | Run the [registered 8,192-callback pair](../validation/data/free_energy_solvent_2026-12-26/README.md#paired-extension) from the original models. Keep dynamics on hold. |
-| Can reordering rescue missed poses? | [BindingMT #8](https://git.uibcdf.org/MolI/bindingmt/issues/8) found [seven absences and zero later-only recoveries](../validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel). | The independent [7U2Z reference](../validation/data/openplbind_7u2z_2026-12-26/README.md) passed its geometry and input checks. Run its single frozen search in a new turn. |
+| Can a second installation reopen the studies? | Yes. The [installed pair](../validation/data/candidate_2026-12-26/README.md) and [Sabueso Qt](../validation/e4_qt_final_walkthrough.md#view-compatible-receiver) agree on all six selections. | BindingMT #7 should select the exact private candidate and check the remaining [portability and host evidence](../releases/0.5.0_plan.md#6-verify-portability-and-finish-the-candidate) against it. |
+| Can we release the solute? | Both [solvent minimizations](../validation/data/free_energy_solvent_2026-12-26/README.md#extension-results) converged. Restoring all constraints still moves the solutes by up to 0.00313 nm. | [BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/issues/67) should review the projected start and define common equilibration checks and a separate budget before dynamics. |
+| Can reordering rescue missed poses? | No qualifying pose was returned in the [seven panel misses](../validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel). Separately, the [single dry 7U2Z search](../validation/data/openplbind_7u2z_2026-12-26/README.md#one-admitted-search) missed at 2 Å even at its best rank. | [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100) should review the retained water shell and state assumptions before proposing another preparation. Reopen the saved output without searching. |
 
 ## Candidate boundary
 
@@ -97,7 +97,7 @@ keeps the machine-readable reports under `received/`.
 | C1.1–4, C2.1–5 and C3.1–3 | Verified the [0.4.0 panel](../releases/0.4.0.md) manifest with 285 entries. Relocated rows 0 and 12 preserved result bytes and maps. Repeating the registered 2 Å evaluation changed only the reader versions. Original search domains and native scores keep their producers. |
 | C4.1–3 and C6.1–3 | Checked saved poses, interactions and frame restoration through Python. Inherit the domain rendering, fixed-camera and desktop evidence. |
 | [E1, E2 and E3](../releases/0.5.0_candidate.md#extended-and-comparative-workflows) | Inherit the rigid13 scores, 5X72 collection including the refusal, and P59 geometry and clustering receipts. These installed experiments were not repeated. |
-| [E4](../validation/e4_qt_final_walkthrough.md#integrated-sabueso-replay) | Both 3PTB files selected `pose_1` on frame 0 at positions 1 and 4. Filtering hid two hydrophobic segments and kept three hydrogen bonds. Stored observations survived cleanup. Each of six selections reopened in a fresh View with two panel mounts each time. Qt and Chromium remain on their original revisions. |
+| [E4](../validation/e4_qt_final_walkthrough.md#view-compatible-receiver) | Both 3PTB files selected `pose_1` on frame 0 at positions 1 and 4. Filtering hid two hydrophobic segments and kept three hydrogen bonds. Stored observations survived cleanup. Each of six selections reopened in a fresh View with two panel mounts each time in Python. The new Qt check below covers all six. The Chromium evidence remains on its original revision. |
 | [E5](../validation/data/e5_candidate_replay_2026-12-04/README.md) | Verified 1IEP reference and control bytes, maps, 40 positions including 37 heavy atoms, and 1 + 3 poses. Strict replay rejected a different source fingerprint before Vina. The independent native E5 replay stays with its producer. |
 | [181L](../validation/data/site_ensemble_181l/docking_comparison_2026-12-03/README.md) | With Vina imports blocked, 28 jobs, 70 poses, four entries and the recomputed summary matched apart from reader version. The four entries have 1 + 1 + 3 + 4 mapped poses. The two benzene entries each retained 15 hydrophobic observations and zero hydrogen bonds on frame 0. |
 | [Experimental MM/GBSA](../validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#bindingmt-live-endpoint) | On frames 3, 0, 2 and 1 in state 0 the largest absolute error across 36 Reference terms was 1.78 × 10⁻¹⁵ kJ/mol against 10⁻⁶. Signed differences from archived CUDA double were within 0.000181 kJ/mol against 0.01. Both invalid partners failed before Context creation. Rehashing failed inheritance still failed. A new reader opened the result with OpenMM, ParmEd and Vina blocked. |
@@ -145,21 +145,20 @@ A private tag, hosted CI, the release platform and Python matrix and
 public installation are separate decisions. Conda publication remains
 [deferred](https://git.uibcdf.org/MolI/bindingmt/issues/66). Retain
 the earlier Qt and Chromium walkthroughs at their original viewer and
-host versions. Use the [planned Sabueso review](../releases/0.5.0_plan.md#6-verify-portability-and-finish-the-candidate)
-on the chosen target to check visible restoration and filtering. The
-development pair alone cannot establish the minimum viewer dependency.
+host versions. Compare the selected target against the [tested revisions](#admitted-results)
+and record which checks it inherits. The development pair alone cannot
+establish the minimum viewer dependency.
 
 ## Follow-up controls
 
-The first turn ended at 13:50 CDMX. The later work used focused checks
-only. A new operator-confirmed Ixtlilton turn and end time are still
-needed for the desktop runs, the two longer minimizations and the
-single native search. No tag, hosted run or publication followed.
+The first turn ended at 13:50 CDMX. This section records the focused
+preparation at [db0362b7](https://git.uibcdf.org/MolI/bindingmt/commit/db0362b71fb2b5fa5ea0688a515ab639ab5b556c)
+between turns. The [second turn](#admitted-results) has separate results.
 BindingMT owns the [desktop review](../validation/e4_qt_final_walkthrough.md#view-compatible-receiver),
 the [L99A pair](../validation/data/free_energy_solvent_2026-12-26/README.md#paired-extension)
 and the [7U2Z control](../validation/data/openplbind_7u2z_2026-12-26/README.md).
-Review each part of this receipt before launching the corresponding job.
-Keep new outputs in separate directories.
+These controls contain no native search, rendered window or new
+minimization. Keep them distinct from the outputs.
 
 The two candidate preflights matched the original composition apart
 from paths. The fresh Python receiver reproduced all six entries
@@ -230,8 +229,70 @@ The first standalone template inventory used an incorrectly expanded
 interpreter path. Its header-only trace has no scientific result.
 The corrected run used the absolute wheel interpreter. The individual
 guides describe the other errors and the controls that caught them.
-For the next turn keep one CPU, nice 10, one worker, zero swap, no GPU,
+For substantial work keep one CPU, nice 10, one worker, zero swap, no GPU,
 128 tasks, 10/12 GiB high and maximum limits and a 16 GiB monitored
 reserve. Inspect available memory, pressure, free disk and the agreed
 deadline before each job. Preserve interruptions and review the cause
 before scheduling any repeat.
+
+## Admitted results
+
+The second [Ixtlilton turn](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
+ran from 17:18 to 17:54 CDMX on 26 December, within the 19:00 limit.
+The isolated installation matched both source preflights again. It used
+the two wheels above, Sabueso `c75be3c1`, MolSysMT `942c8483c` for
+docking and viewing, and `3685b7072` for the solvent work. See
+`evidence/host-verified.json` and `evidence/solvent.json`.
+
+| Independent check | Observation and evidence |
+| --- | --- |
+| [E4 desktop](../validation/e4_qt_final_walkthrough.md#view-compatible-receiver) | Six Qt opens and reopens agreed with Python. The narrow tables kept Rank and every pose ID on one line. An additional retained 3PTB inspection tested Tab, Enter, atom roles and a fixed-camera filter. See `qt-*/`, `inspection/` and `evidence/desktop.json`. |
+| [L99A](../validation/data/free_energy_solvent_2026-12-26/README.md#extension-results) | The two original models reached the optimizer criteria in 2,295 and 2,282 iterations. Both zero-step projections reproduced the earlier displacement maxima. See `relax/` and `evidence/history.log`. |
+| [7U2Z](../validation/data/openplbind_7u2z_2026-12-26/README.md#saved-result-replay) | Vina returned five poses. A post-write assertion stopped the producer with exit 1. The separate reader verified every saved byte and reproduced the evaluation without Vina. Best RMSD was 2.220 Å. Keep `evidence/redock.log`, `search/`, `readback/` and `evaluation.json` together. |
+
+The sequential units used CPU 13 and the limits above. The maximum
+sampled unit memory was 2,282.9 MiB, the maximum task count was 88
+and minimum available memory was 46.44 GiB. No resource interruption
+occurred. `resources.json` covers the 15 monitored steps through
+the offline control. Packaging, transfer and readback followed.
+No dynamics, fresh Chromium run, hosted CI, tag or release was attempted.
+
+The validation reader is the only new Python source in this increment.
+All 84 focused tests passed again on Python 3.14.10, covering preflight,
+panel diagnostics, viewer protocol, result audit and reporting. The
+reader itself passed the transferred-data replay and refusal checks.
+Ruff lint and formatting passed for 477 files. Guide indexes were
+current. MolSysSuite `c4ce9c80` found 95 required paths and 719 support
+files. Keep the full source run attributed to `3611a93c`.
+
+### Reopen the shared results
+
+From the repository root use the [controls](#follow-up-controls) above
+for the variables and parent verification. BindingMT retains the 92
+manifest entries under `candidate-results-3611a93c-20261226/`. Both
+mounts passed size, SHA-256 and `moli-users` access checks. Review at
+candidate selection, before planning equilibration and before admitting
+another reference case. The parent archives retain the wheels, frozen
+inputs and byte-identical reference report. The desktop receipts omit
+temporary input copies and debugging addresses.
+
+```bash
+set -eu
+results="$root/candidate-results-3611a93c-20261226"
+(
+    cd "$results"
+    echo '2a64294b9ecb23c2cb5c679fd82de426b4245738661b3f09548f2a3744ecd119  SHA256SUMS' | sha256sum -c -
+    sha256sum --check --quiet SHA256SUMS
+)
+```
+
+After the isolated setup above, run the following in task scratch on
+Ixtlilton. It checks the parent and recipe hashes, resolves all 30
+7U2Z inputs in a fresh directory, rejects three altered files, compares
+the independent receipt and evaluation byte for byte, and checks the
+desktop records, geometries and journals. It passed on the transferred
+data. No search, desktop launch or minimization is needed for readback.
+
+```bash
+(cd "$scratch" && bash "$results/postread.sh")
+```

@@ -142,5 +142,6 @@ when replacing this dependency composition.
 
 Use the [View-compatible host](../../e4_qt_final_walkthrough.md#view-compatible-receiver)
 with the verified [follow-up receipt](../../../checkpoints/2026-12-26_candidate_review.md#follow-up-controls).
-The six Python selections match the archived desktop states. The latest
-Sabueso host still needs visible opening, filtering and reopening checks.
+All six Python selections also match the [new desktop observations](../../e4_qt_final_walkthrough.md#rendered-review-on-26-december)
+on Sabueso `c75be3c1`. The [shared readback](../../../checkpoints/2026-12-26_candidate_review.md#reopen-the-shared-results)
+compares those records without opening new windows.

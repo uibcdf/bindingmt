@@ -294,9 +294,8 @@ Keep the full artifacts under `.molsyssuite/t1-installed-20261125/` in
 `openplbind-7u2z-normalization-02/`, `openplbind-7u2z-fixed-state-01/`,
 `openplbind-7u2z-prepared-*-01/` and `openplbind-7u2z-local-redocking-03/`.
 The overlay lives in `.molsyssuite/openplbind-v2-20261126/vina-1.2.7/`.
-Resume the frozen search with a suitable monitored resource envelope and
-a task-owned temporary directory. Subsequent analysis starts only after
-the complete declared search result is saved. Chemical-state sensitivity,
+The [December search](../validation/data/openplbind_7u2z_2026-12-26/README.md#one-admitted-search)
+used a separate monitored session and saved the result. Chemical-state sensitivity,
 hydrated preparation and any affinity claim retain independent evidence.
 
 ### 7U2Z reference replay on 26 December
@@ -307,8 +306,13 @@ pairs. Strict correspondence on the original applied template lacks
 explicit stereo metadata at 24 sites. [MolSysMT #777](https://git.uibcdf.org/MolI/molsysmt/issues/777)
 tracks that boundary. A checked, detached MolSysMT conversion admits
 only the identity and preserves C6 R. A 3 Å translation remains 3 Å.
-The native search is pending a new turn. Preserve the original failed
-attempt and the distinct experimental chemistry described above.
+The one admitted December search returned five poses. An equality
+assertion after writing the result left the producer without a receipt.
+The [independent readback](../validation/data/openplbind_7u2z_2026-12-26/README.md#saved-result-replay)
+reproduced the saved bytes and the full evaluation without another
+search. No pose passed at 2 Å. The first was closest at 2.220 Å and
+retained 20 of 45 direct atom pairs and 9 of 11 group pairs. Preserve
+the original failed attempt and the distinct experimental chemistry.
 
 ## Access options and limits
 
@@ -397,10 +401,10 @@ python -B devguide/validation/data/openplbind_offline_2026-12-05/replay.py \
 ## Acceptance and next action
 
 - For 7U2Z, preserve the prepared inputs and observed contact Site and
-  Interface. Use the [checked search recipe](../validation/data/openplbind_7u2z_2026-12-26/README.md#one-admitted-search)
-  to run one dry redocking in the next approved turn.
-  Review water-containing preparation
-  against the recorded shell. For 7QC5, resolve symmetry-related ligand placements and
+  Interface. Use the [saved output](../validation/data/openplbind_7u2z_2026-12-26/README.md#saved-result-replay)
+  for the dry result. Review the three proximal waters and Tyr216 state
+  before registering a different preparation.
+  For 7QC5, resolve symmetry-related ligand placements and
   preserve the original occupancy documented above. Confirm the applicability
   of the dimeric bivalent profile for 7LA9. Keep unavailable facts and failed
   admissions in the ledger. A merged assembly may omit occupancy under

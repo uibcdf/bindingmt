@@ -6,15 +6,17 @@ found no later-only recoveries across 24 searches. Both observed
 geometries triggered the 0.04 nm overlap screen. Keep this measurement
 diagnostic. The [7U2Z reference](validation/data/openplbind_7u2z_2026-12-26/README.md)
 had zero overlaps at that threshold and passed the identity and
-translation checks. Its independent search is pending.
+translation checks. The independent dry search missed at 2 Å for
+all five poses. Its closest pose was already ranked first.
 
 The [View migration](checkpoints/2026-12-25_view.md) passed 124 focused
 tests and the reordered 3PTB Python check. The integrated source passed
 4,466 tests with 26 missing-input skips. Its installed development pair
 restored both 3PTB files and all four 181L entries through Python.
-All six selections match the archived Qt observations. Check the
+All six selections opened and reopened on the
 [View-compatible host](validation/e4_qt_final_walkthrough.md#view-compatible-receiver)
-in a new desktop run before target selection. A minimum
+with the expected frame, coverage and table layout. Select the exact
+private target and assess the remaining host checks. A minimum
 supported viewer version still requires a compatible published pair.
 
 The [experimental interface search reader](validation/data/interface_search_2026-12-15/README.md)
@@ -52,7 +54,9 @@ kept both solutes and boxes fixed. Neither minimization converged.
 The [longer tests](validation/data/free_energy_solvent_2026-12-26/README.md#results-and-decision)
 measured the displacement on restoring constraints and reached 2,048
 callbacks without convergence. The [paired extension](validation/data/free_energy_solvent_2026-12-26/README.md#paired-extension)
-sets an 8,192-callback limit. Keep sampling on hold. The exact assay termini and sampling precision are unresolved.
+converged in 2,295 and 2,282 iterations. Review the zero-step projections
+and agree on a common equilibration protocol before sampling. The exact
+assay termini and sampling precision are unresolved.
 
 The [area comparison](checkpoints/2026-12-14_tims_area_matching.md)
 found no near and discordant pair within 5% among 88 relaxed and 248
@@ -303,8 +307,9 @@ reader verified all five stored poses and their frame and atom bindings.
 The [OpenPLBind v2 proposal](pending_proposals/qualify_openplbind_references.md)
 records three original structures, the 7U2Z observed Site and Interface,
 and its full assembly, protein and water-shell projections. Verified dry
-PDBQT exports and the frozen Vina plan await a suitable resource envelope
-after the recorded task RSS interruption. The
+PDBQT exports and the frozen Vina plan produced five poses after the
+November resource stop. The [independent reader](validation/data/openplbind_7u2z_2026-12-26/README.md#saved-result-replay)
+preserves the post-write failure and reproduces the evaluation. The
 [offline replay](pending_proposals/qualify_openplbind_references.md#bindingmt-offline-receiving)
 verified the three original assays and their structural instances with the
 pinned Sabueso reader. Review BindingMT API scope when a pilot needs it.

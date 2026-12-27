@@ -12,6 +12,9 @@ uses BindingMT `3611a93c`, MolSysMT `942c8483c` and MolSysViewer
 Keep the [saved panel](validation/data/panel_diagnostics_2026-12-26/README.md)
 separate from new docking calculations. Verify the [follow-up receipt](checkpoints/2026-12-26_candidate_review.md#follow-up-controls)
 before staging the View-compatible Sabueso host or the 7U2Z inputs.
+Use the [second turn results](checkpoints/2026-12-26_candidate_review.md#reopen-the-shared-results)
+to check six Qt selections, the five saved poses and both solvent
+histories in one offline readback.
 
 For the earlier [View source pair](checkpoints/2026-12-25_view.md) use the add-on
 with MolSysViewer [`f91a6164`](https://git.uibcdf.org/MolI/molsysviewer/commit/f91a6164a9f23205e59bba85f8cd427e498fc652)
@@ -62,8 +65,10 @@ The [2,048-callback runs](validation/data/free_energy_solvent_2026-12-26/README.
 provide separate H5MSM carriers for the constraint check. Both reached
 the budget. Restore the historical MolSysMT Python provider to reproduce
 complete AMBER import reports. The newer provider adds a diagnostic.
-Keep the original verified periodic models as the starting point for
-the [8,192-callback extension](validation/data/free_energy_solvent_2026-12-26/README.md#paired-extension).
+The [paired extension](validation/data/free_energy_solvent_2026-12-26/README.md#extension-results)
+started from the original periodic models. Both converged. The carriers
+precede the zero-step constraint projections. Verify the projected
+coordinate digests before considering a sampling protocol.
 
 Reproduce the [TIMs area comparison](checkpoints/2026-12-14_tims_area_matching.md#offline-replay)
 with the shared input ZIP and the earlier TcTIM records. Python alone
@@ -321,7 +326,8 @@ H5BDM in a fresh process. The [executed receipt](h5bdm_implementation_plan.md#3p
 identifies the artifacts in `.molsyssuite/bindingmt-3ptb.xdgXOO/`.
 
 The independent [7U2Z pilot](pending_proposals/qualify_openplbind_references.md)
-is paused at prepared input recovery.
+has a verified five-pose dry result. Review the observed water shell
+before proposing another preparation.
 
 The original scientific panel stays paused at its recorded template assessment.
 
@@ -396,9 +402,9 @@ records exact catalog and coordinate hashes, three selected ligand instances
 and the saved 7U2Z Site, Interface and footprint. Resume from its mapped
 assembly 2 H5MSM views. Both mapped dry PDBQT inputs and the Vina 1.2.7
 overlay are retained. Use the [shared 30-input replay](validation/data/openplbind_7u2z_2026-12-26/README.md)
-and keep the documented interruption in the history. The current
-receiver verified the Vina and Boost hashes without a native search. Keep the
-recorded proximal waters with the observed reference.
+and preserve the November interruption and December post-write assertion.
+The independent receipt and evaluation reproduce without loading Vina.
+Keep the recorded proximal waters with the observed reference.
 The [BindingMT offline replay](pending_proposals/qualify_openplbind_references.md#bindingmt-offline-receiving)
 verified all three assay assertions and structural instance keys using the
 pinned Sabueso reader. Reuse its receipt when admitting a pilot case.

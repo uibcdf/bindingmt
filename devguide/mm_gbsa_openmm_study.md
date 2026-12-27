@@ -369,15 +369,26 @@ the original Systems, both maps, solute positions and boxes. Water and
 ions moved. Both runs stopped at the iteration budget with large residual
 forces. The fixed solute constraints were omitted only in the working copy.
 
-**Convergence remains open.** The [longer runs](validation/data/free_energy_solvent_2026-12-26/README.md#results-and-decision)
+**First budget test.** The [longer runs](validation/data/free_energy_solvent_2026-12-26/README.md#results-and-decision)
 used the same verified starting models and 2,048 callbacks per complex.
 Both stopped at the limit. The final penalized gradient RMS values were
 33.81 and 28.72 kJ mol⁻¹ nm⁻¹ against scaled tolerances near 9.65.
 The final water errors passed after projection. During minimization
 the solutes stayed fixed. Restoring the original constraints moved
 solute atoms by up to 0.00287 nm in 181L and 0.00313 nm in 187L.
-The [paired extension](validation/data/free_energy_solvent_2026-12-26/README.md#paired-extension)
-allows 8,192 callbacks per original model and retains phase starts and
-every 50th callback. The dry run checked both journals and staged the
-recipe. Both minimizations and projections are pending. Keep sampling
-on hold. No dynamics have run.
+
+**Solvent convergence received.** The [paired extension](validation/data/free_energy_solvent_2026-12-26/README.md#extension-results)
+started from each original periodic model. Both converged within
+8,192 callbacks. The last penalized gradient RMS values were 4.3574
+and 5.4489 kJ mol⁻¹ nm⁻¹ at iterations 2,295 and 2,282 respectively.
+The 42 sampled callbacks shared with the shorter run matched exactly
+in each system. Both zero-step projections reproduced the previous
+displacement maxima. The fixed solute still needs the original
+constraints restored before release.
+
+**Next decision for [BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/issues/67).**
+Review the displacement of each ligand and solute under the original
+System and confirm the projected coordinate digests. Specify the
+common starting convention, restraints and release schedule, stability
+checks, seeds and compute budget before admitting equilibration.
+No dynamics, sampling or new MM/GBSA endpoint has run on this pair.

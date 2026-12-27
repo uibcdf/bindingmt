@@ -16,6 +16,7 @@ Paths below start at `local_data/`.
 
 | Data | Relative path |
 | --- | --- |
+| [December 26 results and readback](checkpoints/2026-12-26_candidate_review.md#reopen-the-shared-results) with Qt captures, two converged solvent geometries and the original 7U2Z output and independent receipt. | `candidate-results-3611a93c-20261226/SHA256SUMS` |
 | [December 26 follow-up controls](checkpoints/2026-12-26_candidate_review.md#follow-up-controls) with archived Qt comparisons, checked 7U2Z inputs and solvent replay diagnostics. | `candidate-controls-3611a93c-20261226/SHA256SUMS` |
 | [Integrated 0.5.0 development candidate](validation/data/candidate_2026-12-26/README.md#rebuild-the-local-installation) with two wheels, offline extras, source and installed checks and environment recipes. | `source-candidate-3611a93c-20261226/SHA256SUMS` |
 | [L99A convergence and constraint checks](validation/data/free_energy_solvent_2026-12-26/README.md#receiving-the-convergence-test) with two diagnostic geometries, maps, optimizer histories, journals and projections. | `mmgbsa-convergence-181l-187l-20261226/SHA256SUMS` |

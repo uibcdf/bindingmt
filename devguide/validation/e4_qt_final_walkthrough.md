@@ -193,7 +193,7 @@ desktop receipts. The staged host and distribution both report
 `viewer.js` SHA-256 is
 `8c9ae5681e45056a9945e5d74326ca4296bdb9a73ed67fc98727ae64413e2b24`.
 
-**Received without a new window.** [compare.mjs](data/candidate_2026-12-26/compare.mjs)
+**Preflight against the prior run.** [compare.mjs](data/candidate_2026-12-26/compare.mjs)
 matched both 3PTB cases and all four 181L entries from the December 5
 Qt receipt against the installed Python observations. It checked the
 active pose, row positions, rank and score presence, mapped counts,
@@ -221,16 +221,55 @@ node "$scratch/controller/source/devtools/check_3ptb_receipt.mjs" \
 node "$data/candidate_2026-12-26/compare.mjs" "$prior" "$views"
 ```
 
-**Pending in Qt.** The setup stages the verified controllers, including
-the serialized refusals, and [observe.mjs](data/candidate_2026-12-26/observe.mjs).
-It requires a measured frame 0 and records widths and text line counts
-for Rank and each pose ID. Use the following entry points in the
-confirmed turn, in separate monitored units from the scratch directory.
-Allow up to six minutes per invocation. The host uses offscreen Qt and
-software rendering. Preserve every receipt and review the actual captures
-against the [acceptance checks](#desktop-acceptance) before tagging.
+### Rendered review on 26 December
+
+The [installed pair](data/candidate_2026-12-26/README.md#source-composition)
+passed all six opens and reopens on the host above with Node 24.22.3,
+Python 3.14.10 and software-rendered offscreen Linux Qt. The 1280 × 900
+window had a 1280 × 643 canvas. The [observer](data/candidate_2026-12-26/observe.mjs)
+measured frame 0, the Rank label and every pose ID. Each label occupied
+one line, including the reordered table that wrapped on December 5.
+The [Python reader](data/candidate_2026-12-26/views.py) verifies the
+input digests and ordered maps. Qt checks the displayed rows, selected
+entry, saved analyses and frame. The reopens create fresh Views.
+Camera, scene and selection persistence remain outside this check.
+
+| Entry | Panel / table width (px) | Mapped / rows | Position of `pose_1` | Ordered atoms | Hydrogen bonds / hydrophobic |
+| --- | ---: | ---: | ---: | --- | --- |
+| 3PTB reordered | 337 / 325 | 1 / 5 | 4 | 3220–3232 | 3 / 2 |
+| 3PTB retained | 337 / 325 | 1 / 5 | 1 | 3220–3232 | 3 / 2 |
+| `benzene_ensemble` | 347 / 345 | 1 / 3 | 1 | 1615–1620 | 0 / 15 |
+| `benzene_reference_only` | 347 / 345 | 1 / 3 | 1 | 1615–1620 | 0 / 15 |
+| `p-xylene_ensemble` | 347 / 345 | 4 / 4 | 1 | 1615–1622 | Geometry only |
+| `p-xylene_reference_only` | 347 / 345 | 3 / 3 | 1 | 1615–1622 | Geometry only |
+
+Both 3PTB tables kept rank 1 and the mapped frame when inspecting
+an unavailable pose. On retained 3PTB, Tab from the first score
+gave visible focus to position 2. Enter focused the details heading
+and exposed the Vina score of −6.258 kcal/mol. Inspection showed
+MolSysMT's Baker–Hubbard method (0.25 nm, 2.094395 rad) with ordered
+donor, hydrogen and acceptor indices 3227→3229→1252, 3228→3231→1251
+and 3228→3232→1415. The 0.45 nm hydrophobic atom-pair criterion
+gave 1270→3224 and 1421→3225. Filtering the hydrophobic layer to
+`hydrogen_bond` hid both segments. All three hydrogen bonds remained
+visible and both hydrophobic observations remained stored.
+
+An incompatible version and a contradictory association preserved the
+active preview. The 181L archive above the automatic opening size limit
+required a named entry. An unknown entry was also refused.
+
+The [shared results](../checkpoints/2026-12-26_candidate_review.md#reopen-the-shared-results)
+include 17 captures and four receipts. See `qt-3ptb-reordered/`,
+`qt-3ptb-retained/`, `qt-181l/` and the additional `inspection/` run.
+Compare `inspection/all-families.png` and `hydrophobic-filtered.png`
+at the same camera position. `inspection/receipt.json` records keyboard
+focus, the full scientific metadata and all five observations.
+The controller additions are in `more-qt.py` and `qt-detail.mjs`.
+
+For a fresh rendered run, use the setup above and separate monitored
+units in a confirmed turn. Allow up to six minutes per invocation.
 Omit transient session addresses and temporary input copies from shared
-evidence. No December 26 rendered result is claimed.
+evidence.
 
 ```bash
 (cd "$scratch" && bash "$controls/desktop.sh" 3ptb-reordered)

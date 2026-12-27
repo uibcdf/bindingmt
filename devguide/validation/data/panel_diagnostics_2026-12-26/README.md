@@ -111,10 +111,10 @@ describes these two cases under their original protocols.
 No unassessed pairs or exclusions were reported. The screen flagged
 10 missed 1HSG poses. Another 32 missed poses in that case and every
 missed 1STP pose were below threshold. A clean screen cannot establish
-recovery. Before changing ranking, test returned-set coverage on an
-independent case. Review the [interrupted 7U2Z control](../../../pending_proposals/qualify_openplbind_references.md#7u2z-dry-preparation-and-interrupted-redocking)
-and its resource needs first. Keep its symmetry-corrected metric separate
-from the positional comparisons here.
+recovery. The [independent 7U2Z control](../openplbind_7u2z_2026-12-26/README.md#one-admitted-search)
+also returned no qualifying geometry, with zero flagged overlaps in
+five poses. Its symmetry-corrected metric and single search remain
+separate from the 24 positional comparisons here.
 
 ## Reading the overlap control
 
