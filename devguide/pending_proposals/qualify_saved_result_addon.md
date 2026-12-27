@@ -15,6 +15,14 @@ supersedes: []
 
 # Saved-result addon explorer
 
+## Returning from Studio on the integrated viewer
+
+[BindingMT #120](https://git.uibcdf.org/MolI/bindingmt/issues/120)
+reproduced duplicate requests on a live View with MolSysViewer
+`8e7f336a`. The first cell opened once. The new saved-study path
+requests the explorer and workspace in one public call. Count the
+mounts again after returning from Studio as well as on first display.
+
 ## Initial mount count on the installed branch, 26 December 2026
 
 The [private wheel review](../validation/data/candidate_2026-12-26/README.md#private-viewer-wheels)

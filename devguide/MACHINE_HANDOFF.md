@@ -20,8 +20,9 @@ checks six selections against Python and Qt with the standard library.
 On the original viewer wheel, select the BindingMT workspace after the first
 canvas appears. For [PR 412](https://git.uibcdf.org/MolI/molsysviewer/pulls/412)
 run [`verify_lab.py` with the shared root and `--pair`](validation/data/candidate_2026-12-26/README.md#private-viewer-wheels).
-It includes the earlier source retest. On the integrated viewer count one
-explorer request and one mount before the second cell. Check for page
+It includes the earlier source retest. On [the integrated viewer](checkpoints/2026-12-26_candidate_review.md#integrated-viewer)
+count one explorer request and one mount before the second cell and
+again when opening a saved study directly from Studio. Check for page
 errors even when the five rows appear. Require an empty creation form
 after switching to geometry alone. Use the pinned version bases below the
 [installation steps](validation/data/candidate_2026-12-26/README.md#rebuild-the-local-installation)

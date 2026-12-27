@@ -14,6 +14,16 @@ supersedes: []
 
 # Structured interaction analysis for docking poses
 
+## Integrated viewer on 26 December 2026
+
+With `8e7f336a`, the first run stopped the interaction check on a
+[camera mismatch](https://git.uibcdf.org/MolI/molsysviewer/issues/414)
+before editing. The fresh kernel opened the editor, preserved five
+observations through filtering and cleared the draft on replacement.
+The [separate transition from Studio](https://git.uibcdf.org/MolI/bindingmt/issues/120)
+needs a single destination even when the caller skips explicit
+navigation back to the explorer.
+
 ## Installed editor check, 26 December 2026
 
 The [revised viewer wheel](../validation/data/candidate_2026-12-26/README.md#private-viewer-wheels)

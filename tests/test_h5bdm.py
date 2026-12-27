@@ -7,6 +7,7 @@ import subprocess
 import sys
 from hashlib import sha256
 from pathlib import Path
+from unittest.mock import patch
 
 import h5py
 import numpy as np
@@ -81,6 +82,24 @@ def reordered_complex(inputs):
     original = msm.h5msm.read(str(files['complex']))
     carrier = msm.extract(original, structure_indices=[1, 0])
     return result, carrier, expected['docking']['ligand_atom_indices']
+
+
+def test_view_saved_docking_requests_one_explorer_from_studio(inputs, tmp_path):
+    msv = pytest.importorskip('molsysviewer')
+    archive = write_docking(inputs, tmp_path / 'saved.h5bdm')
+    with msv.new_view() as view:
+        view.set_workspace('core')
+        with (
+            patch.object(view, 'set_panel_mode', wraps=view.set_panel_mode) as mode,
+            patch.object(view, 'set_workspace', wraps=view.set_workspace) as workspace,
+            patch.object(
+                view, 'set_workspace_panel', wraps=view.set_workspace_panel
+            ) as panel,
+        ):
+            assert bmt.view(archive, view=view) is view
+        panel.assert_called_once_with('explorer', workspace='bindingmt')
+        workspace.assert_not_called()
+        mode.assert_not_called()
 
 
 def test_view_saved_docking_uses_the_verified_carrier_mapping(

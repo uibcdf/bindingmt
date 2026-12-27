@@ -219,8 +219,8 @@ def view(
             reference,
             interaction_binding=interaction_binding,
         )
-        view.set_panel_mode('addons')
-        view.set_workspace('bindingmt')
+        # The explicit destination opens the workspace too. A separate workspace
+        # request can start a second mount before the first widget is ready.
         view.set_workspace_panel('explorer', workspace='bindingmt')
         return view
 

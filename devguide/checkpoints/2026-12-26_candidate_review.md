@@ -8,9 +8,32 @@
 
 | Question | Owner and evidence | Next decision |
 | --- | --- | --- |
-| Which source should we review for the private tag? | [3611a93c](#private-source-selection) carries the full Linux run with the original providers. The [private viewer wheels](#private-viewer-wheels) show why the initial mount count matters even when five rows appear. | After [MolSysViewer review](https://git.uibcdf.org/MolI/molsysviewer/pulls/412), [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7) should confirm the integrated viewer and record the exact pair before tagging. |
+| Which source should we review for the private tag? | [The integrated viewer](#integrated-viewer) passed the first display. Returning from Studio revealed two mounts on BindingMT `3611a93c`. | Hold the tag and requalify [the single destination](https://git.uibcdf.org/MolI/bindingmt/issues/120) for [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7). |
 | Which coordinates can start the L99A trial? | Both [projected starts](#l99a-projected-starts) passed all constraints at step zero. The archived carriers precede projection. | [BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/issues/67) should review the [paired cost pilot](../mm_gbsa_openmm_study.md#paired-cost-pilot) and secure an operator turn before dynamics. |
 | Can reordering rescue missed poses? | No qualifying pose was returned in the [seven panel misses](../validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel). Separately, the [single dry 7U2Z search](../validation/data/openplbind_7u2z_2026-12-26/README.md#one-admitted-search) missed at 2 Å even at its best rank. | [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100) should review the retained water shell and state assumptions before proposing another preparation. Reopen the saved output without searching. |
+
+## Integrated viewer
+
+MolSysViewer accepted [PR 412](https://git.uibcdf.org/MolI/molsysviewer/pulls/412)
+at `d46fdabf` and supplied the [integrated wheel](https://git.uibcdf.org/MolI/molsysviewer/issues/413)
+at `8e7f336a`. The original BindingMT `3611a93c` wheel and MolSysMT
+`942c8483c` passed 206 focused tests and 18 installed checks with it.
+The panel, 181L and 1IEP readbacks matched byte for byte. The first
+display opened the five rows once in both fresh notebooks. The first
+run failed at the [camera comparison](https://git.uibcdf.org/MolI/molsysviewer/issues/414)
+and reported an anywidget error on switching from Studio. The next
+kernel completed the full editor check and had no page errors.
+
+A separate controlled return from Studio reproduced two mounts and
+the page error with the original BindingMT wheel. [BindingMT #120](https://git.uibcdf.org/MolI/bindingmt/issues/120)
+replaces three navigation calls with one explicit panel destination.
+The regression failed on the original wheel at the redundant workspace
+call. All 253 focused source tests passed with the integrated viewer.
+The six original Qt observations matched Python. The notebook reader
+rejected all 23 altered navigation and editor states. Ruff, report
+indexes and the shared inspection of 95 paths and 719 support files
+passed locally. Keep `3611a93c` as the earlier producer. Verify the changed source,
+wheel and both navigation paths before selecting a successor.
 
 ## L99A projected starts
 
