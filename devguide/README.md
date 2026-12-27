@@ -1,8 +1,10 @@
 # BindingMT Development Guide
 
-Resume on Forgejo `main` with the [26 December decision table](checkpoints/2026-12-26_candidate_review.md#what-to-resume).
-Review the [corrected private wheel at b12b1c07](validation/data/candidate_2026-12-26/README.md#corrected-source-and-wheel)
-after [the integrated viewer exposed duplicate navigation from Studio](checkpoints/2026-12-26_candidate_review.md#integrated-viewer).
+Resume on Forgejo `main` with the [27 December private review](releases/0.5.0_private_review.md).
+[Verify the two receipts](validation/data/candidate_2026-12-27/README.md#verify-the-receipts)
+for `b12b1c07` before the [source tag decision](https://git.uibcdf.org/MolI/bindingmt/issues/7).
+The [decision table](checkpoints/2026-12-26_candidate_review.md#what-to-resume)
+also tracks the L99A and redocking studies.
 The [earlier viewer wheels](checkpoints/2026-12-26_candidate_review.md#private-viewer-wheels)
 track the first-display regression and its correction before integration.
 Use the [shared results](checkpoints/2026-12-26_candidate_review.md#reopen-the-shared-results)

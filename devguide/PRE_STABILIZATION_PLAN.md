@@ -1,6 +1,12 @@
 # Core and Extended delivery before stabilization
 
-For 0.5.0 use the [26 December integration review](checkpoints/2026-12-26_candidate_review.md).
+For 0.5.0 use the [27 December private source review](releases/0.5.0_private_review.md).
+It maps each Core and Extended criterion to its original evidence and
+the checks on `b12b1c07`. The [focused runs](validation/data/candidate_2026-12-27/README.md)
+covered all 26 earlier skips on source and wheel, reopened E1–E3 and
+1IEP and reproduced the experimental Reference endpoint in both
+environments. Independent native 1IEP replay stays with `a127e0db`.
+
 The [saved-panel diagnostics](validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel)
 found no later-only recoveries across 24 searches. Both observed
 geometries triggered the 0.04 nm overlap screen. Keep this measurement

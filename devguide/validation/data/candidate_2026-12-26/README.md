@@ -575,6 +575,10 @@ origins. The development wheels stay private.
 
 ### Verify the integrated runs
 
+After this check, [verify the 27 December receipt](../candidate_2026-12-27/README.md#verify-the-receipts)
+for the 26 previously skipped cases, H5BDM refusals, E1–E3, the 1IEP
+pair and the two Reference results.
+
 Use `MolI_dev@3.14` with Pytest Receptor and Node on Ixtlilton. The
 reader checks both inventories and each reused file. It reconstructs
 the original paths with temporary links, compares JUnit with the

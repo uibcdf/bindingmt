@@ -6,9 +6,12 @@ in a disposable repository. The former local branch is unnecessary.
 
 Start with the [corrected source](checkpoints/2026-12-26_candidate_review.md#corrected-source)
 at `b12b1c07`, MolSysViewer `8e7f336a` and MolSysMT `942c8483c`.
-[Verify the two integrated runs](validation/data/candidate_2026-12-26/README.md#verify-the-integrated-runs)
-before rebuilding. Preserve the failed original notebook and the
-separate Studio reproduction. Keep the camera observation with
+[Verify the integration and follow-up](validation/data/candidate_2026-12-27/README.md#verify-the-receipts)
+before rebuilding. For the next authorized full suite, [export the pinned
+site fixtures](validation/data/candidate_2026-12-27/README.md#previously-skipped-tests)
+in scratch and pass all three input variables to pytest. Use the explicit
+candidate configuration in isolated wheel runs. Preserve the failed
+original notebook and the separate Studio reproduction. Keep the camera observation with
 [MolSysViewer #414](https://git.uibcdf.org/MolI/molsysviewer/issues/414).
 
 For the [26 December baseline](checkpoints/2026-12-26_candidate_review.md#integrated-source-and-wheels)

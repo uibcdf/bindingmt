@@ -9,9 +9,13 @@ passed all six Qt opens and reopens, including the narrow tables and
 opened the initial table once. Returning from Studio on `3611a93c`
 triggered two mounts. The [corrected source at b12b1c07](checkpoints/2026-12-26_candidate_review.md#corrected-source)
 passed 4,467 tests with the same 26 skips. Its wheel mounted the panel
-once on both paths with MolSysViewer `8e7f336a`. Review this pair for
-the [private tag](https://git.uibcdf.org/MolI/bindingmt/issues/7)
-and follow [the camera readback](https://git.uibcdf.org/MolI/molsysviewer/issues/414).
+once on both paths with MolSysViewer `8e7f336a`. All 26 cases passed on
+source and wheel in [separate runs with the pinned inputs](validation/data/candidate_2026-12-27/README.md#previously-skipped-tests).
+Use the [27 December review](releases/0.5.0_private_review.md) to decide
+under [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7) whether
+the earlier [camera observation](https://git.uibcdf.org/MolI/molsysviewer/issues/414)
+needs another check before a private tag.
+
 In the [saved panel](validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel)
 all seven misses lacked a qualifying saved pose. The [independent 7U2Z control](validation/data/openplbind_7u2z_2026-12-26/README.md)
 returned five poses. The first was closest at 2.220 Å, outside the

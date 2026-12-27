@@ -126,6 +126,11 @@ installed/scientific population. Original artifact qualification remains intact.
 
 ### Candidate review for the rigid Vina profile
 
+The [27 December review](releases/0.5.0_private_review.md#core-criteria)
+links each criterion to its original evidence and the private checks
+on `b12b1c07`. The historical native runs and the mapped-reference
+display retain their original producers.
+
 The audit retains the 35 criteria below and the original identity of every
 scientific producer. C0 and C1 use the current public boundary, preparation and
 PDBQT correspondence checks. C2, C3 and C5 also use the preserved native

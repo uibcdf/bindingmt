@@ -1,7 +1,10 @@
 # Document Map
 
-Start with the [current decisions](checkpoints/2026-12-26_candidate_review.md#what-to-resume)
-and [candidate installation](validation/data/candidate_2026-12-26/README.md).
+Start with the [private source review](releases/0.5.0_private_review.md)
+for the 35 Core criteria, E1–E5, 181L and MM/GBSA. The
+[focused checks](validation/data/candidate_2026-12-27/README.md)
+cover the previously skipped tests and saved studies on the
+[candidate installation](validation/data/candidate_2026-12-26/README.md).
 Use the [notebook walkthrough](validation/data/candidate_2026-12-26/README.md#jupyterlab-walkthrough)
 for the first display, interaction filter and offline comparison across hosts.
 The [viewer panel retest](validation/data/candidate_2026-12-26/README.md#viewer-panel-retest)

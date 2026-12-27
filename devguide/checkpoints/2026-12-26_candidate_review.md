@@ -6,6 +6,11 @@
 
 ## What to resume
 
+The [27 December follow-up](../releases/0.5.0_private_review.md)
+consolidates the private source evidence. The [focused checks](../validation/data/candidate_2026-12-27/README.md)
+passed the 26 missing-input cases in both environments. All counts
+below remain those of the original runs.
+
 | Question | Owner and evidence | Next decision |
 | --- | --- | --- |
 | Which source should we review for the private tag? | [BindingMT b12b1c07](#corrected-source) with MolSysViewer `8e7f336a` and MolSysMT `942c8483c`. The suite and all six saved selections passed. | [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7) should review this exact source, the inherited evidence and the open [camera observation](https://git.uibcdf.org/MolI/molsysviewer/issues/414) before tagging. |
