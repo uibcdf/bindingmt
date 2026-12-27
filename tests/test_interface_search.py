@@ -428,3 +428,12 @@ def test_rehashed_extraction_must_agree_with_inputs_and_hits(tmp_path, bad):
     attach(args, report)
     with pytest.raises(bmt.exceptions.ArgumentError):
         bmt.read_foldseek_interface_search(**args)
+
+
+def test_two_version_strings_do_not_justify_mixing_producers(tmp_path):
+    args = files(tmp_path)
+    report = extraction(args)
+    report['version'] = '11.b853a93'
+    attach(args, report)
+    with pytest.raises(bmt.exceptions.ArgumentError, match='same binary'):
+        bmt.read_foldseek_interface_search(**args)

@@ -163,7 +163,7 @@ def test_optional_dependency_inventory_is_complete():
     } == hard
     assert {
         name for name, entry in dependencies.items() if entry['type'] == 'soft'
-    } == optional | {'pharmacophoremt', 'topomt', 'ackredit', 'pandas'}
+    } == optional | {'pharmacophoremt', 'topomt', 'ackredit', 'pandas', 'foldseek'}
     # Explicit development-source receiving routes have no published extra/floor.
     assert not hard & {'pharmacophoremt', 'topomt', 'ackredit', 'pandas'}
 

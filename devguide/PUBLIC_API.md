@@ -276,6 +276,13 @@ records use experimental 0.2; `ContactFootprint` uses 0.1 and has its own copy/s
 Both readers preserve history without molecular operations or current-use reassessment.
 The format version 0.1 is separate from the package's 0.1.0 tag.
 
+[Local Foldseek-Interface retrieval](validation/data/interface_search_2026-12-27/README.md)
+provides `run_foldseek_interface_search` for explicit single-state dimers
+and `read_foldseek_interface_search` for offline replay. Both require
+`experimental=True`. Only the local runner requires a Foldseek executable.
+Scores and assignments use extracted interface axes. Full-chain
+correspondence remains unresolved.
+
 The optional [saved PISA profile](binding_interface_topomt_receiving.md) adds
 `BindingInterface.from_topomt` for actual public `PisaOutput`/`ProviderRun` input,
 detached `topomt_analyses` and explicit `recover_topomt`. Experimental Interface

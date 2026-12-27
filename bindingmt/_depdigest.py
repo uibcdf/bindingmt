@@ -54,6 +54,14 @@ LIBRARIES = {
         'channel': 'uibcdf',
     },
     'vina': {'type': 'soft', 'pypi': 'vina', 'conda': 'vina'},
+    'foldseek': {
+        'type': 'soft',
+        'kind': 'executable',
+        'executable': 'foldseek',
+        'pypi': None,
+        'conda': 'foldseek',
+        'channel': 'bioconda',
+    },
     'molsysviewer': {
         'type': 'soft',
         'pypi': None,

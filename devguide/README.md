@@ -1,9 +1,10 @@
 # BindingMT Development Guide
 
-Resume on Forgejo `main` with [local interface search](pending_proposals/local_interface_search.md).
-The [offline example](validation/data/interface_search_2026-12-15/README.md#check-extraction-evidence)
-checks independent extraction evidence for the 31 TIMs queries.
-The next input is extraction evidence for all ten references.
+On Forgejo `main`, [run or replay a local interface search](validation/data/interface_search_2026-12-27/README.md).
+[BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119) now
+covers the ten reference dimers and separate controls for missing
+interfaces and missing matches. Keep the [earlier TIMs replay](validation/data/interface_search_2026-12-15/README.md#check-extraction-evidence)
+with its original executable identity.
 
 The maintainer deferred 0.5.0 on 27 December. Keep the
 [private review](releases/0.5.0_private_review.md) and its

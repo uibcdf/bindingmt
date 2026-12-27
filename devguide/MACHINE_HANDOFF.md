@@ -4,12 +4,15 @@ Use Forgejo `main` for development. To inspect the original producers of
 11 panel receipts, [restore their incremental bundle](shared_development_data.md#recovering-the-040-panel-producers)
 in a disposable repository. The former local branch is unnecessary.
 
-Start with the [offline extraction replay](validation/data/interface_search_2026-12-15/README.md#check-extraction-evidence).
-Use the five verified panel files and compare the generated query record
-with `foldseek-interface-extraction-20261227/queries.json` in shared
-storage. [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119)
-tracks the ten reference inputs still needed. No Foldseek binary is
-required for replay.
+For [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119),
+[reopen the two receipts](validation/data/interface_search_2026-12-27/README.md#repeat-the-controls)
+before running a new search. Use the December 15 panel and the
+`foldseek-interface-local-20261227` directory. Replay needs no executable.
+The optional live check needs the exact Bioconda binary. The older TIMs
+query report and the current reference extractions came from separate
+binaries. Check their assigned spans independently. Do not combine their
+provenance. Next check the experimental API from a clean installed
+artifact when package qualification resumes.
 
 The 0.5.0 release is on hold. For its earlier review use the
 [corrected source](checkpoints/2026-12-26_candidate_review.md#corrected-source)

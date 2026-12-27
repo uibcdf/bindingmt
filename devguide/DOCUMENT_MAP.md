@@ -1,7 +1,8 @@
 # Document Map
 
-Start with [local interface search](pending_proposals/local_interface_search.md)
-and the [extraction report and replay](validation/data/interface_search_2026-12-15/README.md#check-extraction-evidence).
+Use the [Foldseek-Interface runner and verification steps](validation/data/interface_search_2026-12-27/README.md),
+[offline file contract](validation/data/interface_search_2026-12-15/README.md)
+and [local qualification](archive/local_interface_search.md) for supplied dimers.
 The 0.5.0 release is on hold. Use the [private source review](releases/0.5.0_private_review.md)
 for the 35 Core criteria, E1–E5, 181L and MM/GBSA. The
 [focused checks](validation/data/candidate_2026-12-27/README.md)

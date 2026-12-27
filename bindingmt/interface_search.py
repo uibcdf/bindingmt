@@ -13,7 +13,7 @@ from bindingmt._private.interface_records import _require, decode_json
 from bindingmt._private.serialization import json_copy
 from bindingmt._private.smonitor import signal
 
-_VERSION = 'b853a934220a12e4a1815dbc7640b88dc9f17c75'
+_VERSIONS = ('b853a934220a12e4a1815dbc7640b88dc9f17c75', '11.b853a93')
 _SCORES = (
     'complexqtmscore',
     'complexttmscore',
@@ -130,7 +130,7 @@ def _lines(path, key, evidence):
 def _check_profile(evidence, field):
     _require(
         isinstance(evidence, dict)
-        and evidence.get('version') == _VERSION
+        and evidence.get('version') in _VERSIONS
         and _sha(evidence.get('executable_sha256'))
         and isinstance(evidence.get('parameters'), dict),
         field,
@@ -171,6 +171,7 @@ def _read_extraction(path, evidence, queries, references):
     _require(
         report.get('schema') == _EXTRACTION_SCHEMA
         and report.get('status') == 'completed'
+        and report['version'] == evidence['version']
         and report['executable_sha256'] == evidence['executable_sha256']
         and report['parameters'] == evidence['parameters'],
         field,

@@ -1,8 +1,9 @@
 # Core and Extended delivery before stabilization
 
-As of 27 December the maintainer has deferred 0.5.0. Continue with
-[independent extraction evidence](pending_proposals/local_interface_search.md)
-under [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119).
+As of 27 December the maintainer has deferred 0.5.0.
+[Local interface retrieval](archive/local_interface_search.md) is
+available on development sources. Verify offline and live routes
+separately in the next installed qualification.
 The [private source review](releases/0.5.0_private_review.md) stays at its measured revision.
 It maps each Core and Extended criterion to its original evidence and
 the checks on `b12b1c07`. The [focused runs](validation/data/candidate_2026-12-27/README.md)
@@ -46,9 +47,10 @@ was independently replayed by TIMs at `6adac575`. All 310 comparisons,
 truncated changed the 100 missing comparisons to `indeterminate`.
 The new [extraction replay](validation/data/interface_search_2026-12-15/README.md#check-extraction-evidence)
 verified 62 extracted query sides. All ten queries without hits had two
-sides. The complete reference-side inventory remains to be received.
-Full-chain residue mapping and a public live adapter remain
-open under [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119).
+sides. The [new local search](validation/data/interface_search_2026-12-27/README.md)
+measured the twenty reference sides independently. The two executable
+digests differ. All historical spans fit the assigned axes. The
+experimental runner keeps full-chain residue mapping unresolved.
 
 Review [the local candidate evidence](checkpoints/2026-12-14_candidate_review.md)
 separately from exact-tag, hosted and platform qualification. Keep the

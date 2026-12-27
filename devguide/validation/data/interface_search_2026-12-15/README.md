@@ -4,6 +4,8 @@
 [Independent reference measurements](https://git.uibcdf.org/MolI/bindingmt/issues/109) ·
 [Sabueso #183](https://git.uibcdf.org/MolI/sabueso/issues/183)
 
+For new searches see the [27 December local runner](../interface_search_2026-12-27/README.md).
+
 ## What the user can do
 
 **Replay the two native reports offline** with
@@ -46,7 +48,7 @@ self control, and checks each comparison against the TIMs table.
   An assignment can reverse either side. Match IDs back to the
   inventory before using a copy.
 * The provenance dictionary contains `version` (the full native
-  version below), `executable_sha256`, `chain_tsv_sha256`,
+  version below or `11.b853a93` from Bioconda), `executable_sha256`, `chain_tsv_sha256`,
   `complex_report_sha256`, `parameters` and `status`. The supported
   profile has `threads=1`, `distance_threshold_angstrom=10` and
   `min_interface_residues_perchain=4`. Use `completed` or `truncated`
@@ -143,12 +145,9 @@ coordinates-only Structures copy. The resulting 3920 ATOM records
 match TIMs exactly, with the original coordinates, occupancies and
 H5MSM bytes preserved. Transport placeholders are not observations.
 
-The [27 December reader](#check-extraction-evidence) accepts separate
-extraction evidence. A live adapter still needs to capture it for
-both inventories. That adapter must preserve the original atom and
-copy axes and distinguish a missing executable, timeout, provider error,
-incomplete result and absent interface. Sabueso owns external catalogs.
-Praxis owns independent selection and interpretation.
+The [27 December runner](../interface_search_2026-12-27/README.md)
+now captures both inventories separately and replays the native files.
+The original controls above remain a separate producer.
 
 ## Check extraction evidence
 
@@ -228,8 +227,9 @@ Use `--output` with a new local path to write a reproducible copy of
 `queries.json`. The retained file has 7,022 bytes and SHA-256
 `58a8dd4019a0d9551c10622f89236e5363e548e3b645efaa8051240f2685b39a`.
 BindingMT checked both [shared mounts](../../../shared_development_data.md)
-and group access. Review this derivative with the original inputs when
-the full reference inventory arrives.
+and group access. Retain this query-only receipt with the original
+inputs. The [independent comparison](../interface_search_2026-12-27/README.md#repeat-the-controls)
+uses a different binary for the ten reference extractions.
 
 On 27 December all 310 comparisons, 210 assignments and 420 chain
 alignments matched the original reader. The 100 missing pairs came from
@@ -240,7 +240,7 @@ byte-identical query copy to check both roles. It confirms 21 assignments,
 42 chain alignments and ten missing pairs. This control does not supply
 independent target measurements for the full panel. Empty extractions
 are exercised by reader tests. No native job ran during this replay.
-See the [open work and local checks](../../../pending_proposals/local_interface_search.md).
+See the [implementation and local checks](../../../archive/local_interface_search.md).
 
 ## Replay on Ixtlilton
 

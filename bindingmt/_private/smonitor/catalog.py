@@ -25,6 +25,7 @@ CATALOG = {
         'MMGBSAInheritanceError': {'code': 'BMT-E012', 'category': 'validation'},
         'MMGBSAEvaluationError': {'code': 'BMT-E013', 'category': 'domain'},
         'TemplatePlacementError': {'code': 'BMT-E014', 'category': 'domain'},
+        'FoldseekOutputError': {'code': 'BMT-E015', 'category': 'provider'},
     },
     'warnings': {
         'BackendApproximationWarning': {'code': 'BMT-W001', 'category': 'domain'},
@@ -41,6 +42,9 @@ CODES = {
     },
     'BMT-E002': {
         'user_message': "Invalid argument '{arg_name}': {reason}",
+    },
+    'BMT-E015': {
+        'user_message': 'Invalid Foldseek output for {stage}. {reason}',
     },
     'BMT-E003': {
         'user_message': "Requested capability '{capability}' is not supported by engine '{engine}'.",

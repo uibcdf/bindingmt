@@ -1,11 +1,13 @@
 # Roadmap
 
 On 27 December the maintainer deferred 0.5.0. Continue development
-on Forgejo `main`. The [local interface search reader](pending_proposals/local_interface_search.md)
-now checks extraction on either or both inventories. The [TIMs replay](validation/data/interface_search_2026-12-15/README.md#check-extraction-evidence)
-preserved all 310 comparisons. [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119)
-next needs the independent extraction for all ten references. Keep
-reference selection and admission with Praxis.
+on Forgejo `main`. [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119)
+delivered a [bounded local Foldseek-Interface search](validation/data/interface_search_2026-12-27/README.md)
+with offline replay. Ten independently rebuilt references reproduced
+the control rows and bounded all 420 earlier chain alignments.
+The next packaging check is installed-artifact replay and optional
+execution. Keep full-chain mapping unresolved until a checked residue
+map exists. Praxis retains reference selection and admission.
 
 The [26 December review](checkpoints/2026-12-26_candidate_review.md)
 tracks the private 0.5.0 candidate after the [MolSysViewer View migration](checkpoints/2026-12-25_view.md).
@@ -624,8 +626,9 @@ The roadmap defines direction and gates, not dates.
 
 ## Current operational plan
 
-The [interface work](pending_proposals/local_interface_search.md) continues
-while the private source tag and 0.5.0 qualification are on hold.
+The [local interface search](archive/local_interface_search.md) is available
+on development sources. The private source tag and 0.5.0 qualification
+remain on hold.
 The following release history preserves the earlier scope and producers.
 
 The [0.5.0 work plan](releases/0.5.0_plan.md) follows the private 0.4.0

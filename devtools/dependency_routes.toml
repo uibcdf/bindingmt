@@ -21,7 +21,7 @@ path = "devtools/conda-envs/e4_env.yaml"
 kind = "runtime"
 purpose = "test"
 channel_priority = "strict"
-narrowing_reason = "Current source requires PyUnitWizard >=0.29.3; original E4 0.29.0 receipts retain their exact historical consumer/manifest. Other qualified E4 support versions, RDKit 2026.03.1 and Conda notebook tooling remain unchanged; this live declaration supplies no new scientific receiving."
+narrowing_reason = "Current source requires PyUnitWizard >=0.29.3 and h5py >=3.11.0. Original E4 receipts retain their exact consumer and manifest. Other qualified E4 support versions, RDKit 2026.03.1 and Conda notebook tooling remain unchanged. This live declaration supplies no new scientific receiving."
 reason = "BindingMT #80 normal/pm-fs hosted receiving after the local resource stop; same immutable sibling routes as ordinary CI, serial Python 3.14 only."
 
 [[source_routes]]
@@ -154,7 +154,7 @@ reason = "Six-cell weekly/manual/daily conditional source science and recovery w
 
 [[workflows]]
 path = ".github/workflows/molsyssuite-policy.yml"
-sha256 = "6cc62208156f765ca0456e3bc5f398934263e03afc7063c69afa692c5dafdffd"
+sha256 = "a4b0263dd8cb7b1e4ea947cec4209ceed44abbf0a45b0cbe1c9c5c22098a0112"
 reason = "Shared policy administrative caller; installs no member runtime."
 
 [[workflows]]
@@ -269,7 +269,7 @@ reason = "Current 0.1.0 milestone, exact same-run consumer wheel and six freshly
 
 [[workflows]]
 path = ".github/workflows/qualify-current-0.1.0.yml"
-sha256 = "bebe78435ff2ae714b265d0c9c984583017f6fcec3863265b05b4f9909f14e43"
+sha256 = "c92c97cf6842aedac290d9ff3a01d318a80f4175a12cdc404fdfaa298d27620d"
 reason = "BindingMT #74 explicit current 0.1.0 milestone checkpoint: one lightweight-tagged private wheel, serial fresh Linux 3.11-3.14 source/installed cells, six immutable development providers, shared SDK checks and retained original source wheels. No publisher or automatic trigger. Retire after the first-tag decision or a received common source-candidate route; suite #31 retains shared source-acquisition ownership."
 
 [[workflows]]

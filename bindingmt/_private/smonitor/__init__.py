@@ -43,6 +43,12 @@ class CapabilityMismatchError(BindingMTException):
     catalog_key = 'CapabilityMismatchError'
 
 
+class FoldseekOutputError(BindingMTException):
+    """A successful native step did not produce a coherent result."""
+
+    catalog_key = 'FoldseekOutputError'
+
+
 class TemplatePlacementError(BindingMTException):
     """The placement report identifies why the candidate is unavailable."""
 
@@ -132,6 +138,7 @@ __all__ = [
     'LibraryNotFoundError',
     'ArgumentError',
     'CapabilityMismatchError',
+    'FoldseekOutputError',
     'MMGBSAInheritanceError',
     'MMGBSAEvaluationError',
     'BindingMTViewerError',

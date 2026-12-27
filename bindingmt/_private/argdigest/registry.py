@@ -758,6 +758,8 @@ ARGUMENT_DIGESTERS = {
     'max_candidates': _integer('max_candidates', minimum=1),
     'reference_id': _optional_string('reference_id'),
     'chain_tsv': _request_path('chain_tsv'),
+    'output_directory': _request_path('output_directory'),
+    'timeout_seconds': _integer('timeout_seconds', minimum=1),
     'complex_report': _request_path('complex_report'),
     'extraction_report': _request_path('extraction_report', optional=True),
     'queries': _mapping('queries'),

@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (104)
+### Resolved (105)
 
 - [`add_displaced_search_domain_control_to_1iep_validation.md`](add_displaced_search_domain_control_to_1iep_validation.md) — [#15](https://github.com/uibcdf/bindingmt/issues/15) — Add displaced-search-domain control to 1IEP validation *(resolved, measured)*
 - [`amber_evidence_integrity.md`](amber_evidence_integrity.md) — [#112](https://git.uibcdf.org/MolI/bindingmt/issues/112) — Verify evaluated AMBER result maps offline and reimport original models on explicit input verification. *(resolved, measured)*
@@ -54,6 +54,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`length_quantity_oserror.md`](length_quantity_oserror.md) — [#115](https://github.com/uibcdf/bindingmt/issues/115) — Shared length admission masks an original OS/resource error as invalid input. *(resolved, reproduced)*
 - [`ligand_pdbqt_writer_shifts_columns_for_four_character_atom_names.md`](ligand_pdbqt_writer_shifts_columns_for_four_character_atom_names.md) — [#18](https://github.com/uibcdf/bindingmt/issues/18) — Ligand PDBQT writer shifts columns for four-character atom names *(resolved, measured)*
 - [`link_1iep_external_pdbqt_to_source_ligand.md`](link_1iep_external_pdbqt_to_source_ligand.md) — [#14](https://github.com/uibcdf/bindingmt/issues/14) — Link the 1IEP external PDBQT check to its source ligand *(resolved, measured)*
+- [`local_interface_search.md`](local_interface_search.md) — [#119](https://git.uibcdf.org/MolI/bindingmt/issues/119) — Run and replay bounded local Foldseek-Interface searches over supplied dimers. *(resolved, measured)*
 - [`maintain_python_coverage_reporting.md`](maintain_python_coverage_reporting.md) — [#22](https://github.com/uibcdf/bindingmt/issues/22) — Measure the existing Python suite and publish truthful exact-source coverage. *(resolved, measured)*
 - [`missing_installed_typing_marker.md`](missing_installed_typing_marker.md) — [#45](https://github.com/uibcdf/bindingmt/issues/45) — The declared py.typed resource is absent from source and installed wheels. *(resolved, measured)*
 - [`molecular_input_os_resource_error.md`](molecular_input_os_resource_error.md) — [#116](https://github.com/uibcdf/bindingmt/issues/116) — Molecular input normalization wraps an original OS ENOMEM failure as invalid input. *(resolved, reproduced)*
