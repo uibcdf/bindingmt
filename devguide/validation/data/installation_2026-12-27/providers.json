@@ -1,0 +1,66 @@
+{
+  "ackredit": {
+    "head": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+    "tag": "0.12.2",
+    "tag_commit": "52e05baecef89043cc4220623fadc1ce1bd1f2f6",
+    "version": "0.12.2+7.ga95a95b",
+    "metadata_sha256": "437dc412b4ddb2da9bfb508b89332348eb0bc3e997f43c4a5db170f8806f40da",
+    "version_file_sha256": "101b31d4ff4af55b861dfa1e2377192e547415c2d8894b213e5e2bf12d1085c6"
+  },
+  "argdigest": {
+    "head": "81f1c55e59a00f5afa3d5469b43cb23fc53833fe",
+    "tag": "0.17.1",
+    "tag_commit": "c9c9ee623dab5331fdfa4227bd784dd38620e18b",
+    "version": "0.17.1+20.g81f1c55",
+    "metadata_sha256": "8e310fbf926a867b65fb5e07fb42b796310ad1bb9b824f5af6c4c730c1db54e4",
+    "version_file_sha256": "815deac65da52dafa3686b22e9f6ac67e078f4fc87f5105479069dd8b5b3106d"
+  },
+  "depdigest": {
+    "head": "5ef6b22c8dc1ddec99cf33f030d9ec70d693bc4b",
+    "tag": "0.15.2",
+    "tag_commit": "028f8dd8fdcdbaae4d52897deabb690383379195",
+    "version": "0.15.2+8.g5ef6b22",
+    "metadata_sha256": "85f0b0b0892aadb2a19f10098c73bdd8c9413d5fe8bbc932dfd60d7818702bb9",
+    "version_file_sha256": "52edb51fe0c3504e305bacd56ebc328f8a61aeca6b8f852b229ef307b8e53dee"
+  },
+  "pharmacophoremt": {
+    "head": "4dbe63c91729fc570bc16f9b273be7f371634b53",
+    "tag": "0.9.0",
+    "tag_commit": "74d564fbe583df67eeaa97cb504c10b2c7278f59",
+    "version": "0.9.0+39.g4dbe63c",
+    "metadata_sha256": "ecd670b3003145192d774e99d127aebf02c2c8dd83d2efa60e417e3e8bcfc6de",
+    "version_file_sha256": "5cdc42f3fce8c1b41cc155e3ce8aac1ef92d63f2a0d4405c5aaec9c7582dcfdd"
+  },
+  "pyunitwizard": {
+    "head": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "tag": "0.29.6",
+    "tag_commit": "0be3c75ab2721847b0dce1b3ac13e0b2313b047e",
+    "version": "0.29.6+1.ge26492d",
+    "metadata_sha256": "3642f6a29c00263348567025c61b27c5d842395d1f5b9f0b8de97e10bfbffe9b",
+    "version_file_sha256": "e5254586589119aed6d62c1118b1b8028c7c4fd7ad26315cb6adbbe754f405c4"
+  },
+  "recorda": {
+    "head": "90017534c0d4019111f143f5b25c0301a901bb5a",
+    "tag": "0.3.3",
+    "tag_commit": "99f6ca12295ef675abebfe8c42cbd3ad7881bb07",
+    "version": "0.3.3",
+    "metadata_sha256": "2af60c19eec9a5783fa97b975ed9dfe31ffe66f6da6a8b9d83ef14ab116f0361",
+    "version_file_sha256": "28b55f7d0c8c71ddce86392fe0745586c637f504bc7958aaecf05ab7e01f738c"
+  },
+  "smonitor": {
+    "head": "6ff940ccd9a67b5521611ad1bc8a4981b575f412",
+    "tag": "0.27.0",
+    "tag_commit": "ae7dd11f92b9093148a88d539a4a970e04159941",
+    "version": "0.27.0+3.g6ff940c",
+    "metadata_sha256": "cb7503c4e37dee33fbb379889c96a6e6c40be6fda0493152cc4968d6ea342525",
+    "version_file_sha256": "70429410dad48d774962dde9ae74dff600f18981bead734d29a3da811a1fea28"
+  },
+  "topomt": {
+    "head": "5aa8407e4e65a61b4fc8addac995f2915c72e15b",
+    "tag": "0.5.0",
+    "tag_commit": "07b31010ace3f64beed37763f7de27a35aaef5f1",
+    "version": "0.5.0+1179.g5aa8407e",
+    "metadata_sha256": "17ff15259231ea7434e3d36419edfe9917823f8c47f566bde147d042e99b7136",
+    "version_file_sha256": "1b45e6ada7771c2414bf38db7ccb949b28c0ac286efae5d048fc9426cc0b3217"
+  }
+}

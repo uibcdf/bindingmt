@@ -7,8 +7,13 @@ in a disposable repository. The former local branch is unnecessary.
 For the [private 0.5.0 milestone](releases/0.5.0.md) use `e4bba9a4`.
 [Verify the retained wheel and run](validation/data/source_0_5_0_2026-12-27/README.md)
 from the later documentation commit on `main`. The source suite included
-all 26 site cases. Preserve the nine fixture hashes and compare the
-two distribution inventories before [planning the next installation](ROADMAP.md#current-operational-plan).
+all 26 site cases. Preserve the nine fixture hashes.
+
+For 0.6.0 [verify the installation comparison](validation/data/installation_2026-12-27/README.md#verify-offline)
+before starting a new environment. The original 257 distributions and
+the isolated 174 are separate inventories. The [recovery command](validation/data/installation_2026-12-27/README.md#repeat-the-comparison)
+copies the scripts and lock into new scratch. Check provider identity
+in both interpreters before the [next full run](ROADMAP.md#current-operational-plan).
 
 For [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119),
 [reopen the two receipts](validation/data/interface_search_2026-12-27/README.md#repeat-the-controls)

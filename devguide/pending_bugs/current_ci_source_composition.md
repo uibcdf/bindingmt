@@ -74,3 +74,26 @@ The [December 14 preflight](../checkpoints/2026-12-14_candidate_review.md#source
 adds the provider and OpenMM checks for the new interface cases.
 The missing-verifier control leaves the partition method available.
 All 29 targeted checks passed. Keep the older source profiles frozen.
+
+## Isolated installation on 2026-12-27
+
+[BindingMT #45](https://git.uibcdf.org/MolI/bindingmt/issues/45) remains
+partial. The [comparison with the private tag](../validation/data/installation_2026-12-27/README.md)
+matched all 28 bootstrap selectors and 64 direct requirements in both
+Linux Python 3.14 inventories. Seven staged providers nevertheless had
+stale versions. Recorda read matching metadata from another root.
+The [new checks](../../devtools/tests/test_candidate_providers.py)
+exercise stale pairs, mismatched roots, altered metadata, missing
+providers and incomplete pins. They accepted both isolated receivers
+and rejected the real mixed composition.
+
+The wheel already carried all 117 files. Its Conda inventory omitted 20
+Site and Interface paths. Requiring them and correcting the stale floor
+assertions restored the [distribution tests](../../devtools/tests/test_distribution_contract.py).
+All 152 administrative and reporting tests passed with the two pinned SDKs.
+
+BindingMT next needs a normally installed set of private providers that
+reproduces the tested `View` API and TopoMT identity. Keep the original
+CI references unchanged until the selected sources are available on the
+intended route. [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7)
+owns the missing full isolated and platform checks.

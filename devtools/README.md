@@ -3,6 +3,29 @@
 Owner: uibcdf/bindingmt#47; suite distribution coordination: uibcdf/molsyssuite#45.
 Scientific source tests and release decisions stay with BindingMT.
 
+## Private site and viewer installation
+
+Use the [installation comparison](../devguide/validation/data/installation_2026-12-27/README.md)
+to recover the two isolated interpreters. From the repository root,
+check the source and wheel separately after staging them.
+
+```bash
+receiver=.molsyssuite/repeat-045/receiver
+pins=devguide/validation/data/installation_2026-12-27/providers.json
+status=0
+for env in env wheel-env; do
+  "$receiver/$env/bin/python" -I -B devtools/check_candidate_providers.py "$pins" || status=1
+  "$receiver/$env/bin/python" -I -B -m pip check || status=1
+done
+test "$status" = 0
+```
+
+The provider check reports every mismatch and exits nonzero
+on failure. It checks the eight staged package roots, versions and hashes.
+Use `check_pilot_sources.py` separately for BindingMT, MolSysMT and
+MolSysViewer. The eight-package selection applies to this private
+installation only.
+
 ## Dependency routes and immutable scientific clones
 
 `check_dependency_routes.py` is a thin loader for the accepted shared source SDK

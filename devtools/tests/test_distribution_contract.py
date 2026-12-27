@@ -111,6 +111,9 @@ class TestDistributionContract(unittest.TestCase):
             'molsysviewer_bindingmt/addon.py',
             'bindingmt/py.typed',
             'bindingmt/__init__.py',
+            'bindingmt/core/site.py',
+            'bindingmt/_private/interface_records.py',
+            'bindingmt/contacts.py',
         ):
             entries = self.payload()
             del entries['site-packages/' + p]
@@ -160,10 +163,11 @@ class TestDistributionContract(unittest.TestCase):
             {
                 'python>=3.11,<3.15',
                 'argdigest',
-                'depdigest',
+                'depdigest>=0.12.0',
+                'h5py>=3.11.0',
                 'molsysmt',
                 'numpy',
-                'pyunitwizard',
+                'pyunitwizard>=0.29.3',
                 'smonitor',
             },
         )
@@ -229,7 +233,7 @@ class TestDistributionContract(unittest.TestCase):
     def test_changed_public_floor_and_missing_non_source_dependency_fail(self):
         p = self.root / 'pyproject.toml'
         original = p.read_text()
-        self.mutate('pyproject.toml', '"depdigest",', '"depdigest>=999",')
+        self.mutate('pyproject.toml', '"depdigest>=0.12.0",', '"depdigest>=999",')
         with self.assertRaises(ValueError):
             self.routes.audit(self.root)
         p.write_text(original)

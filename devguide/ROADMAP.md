@@ -2,8 +2,9 @@
 
 On 27 December the [private 0.5.0 tag](releases/0.5.0.md) selected
 `e4bba9a4` after 4,559 passes and zero skips on Linux Python 3.14.
-Continue development on Forgejo `main` with the
-[installed baseline](validation/data/source_0_5_0_2026-12-27/README.md).
+Keep that [installed baseline](validation/data/source_0_5_0_2026-12-27/README.md).
+For 0.6.0 use the [isolated comparison](validation/data/installation_2026-12-27/README.md)
+and the [next installation steps](#current-operational-plan).
 
 [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119)
 delivered a [bounded local Foldseek-Interface search](validation/data/interface_search_2026-12-27/README.md)
@@ -628,14 +629,23 @@ The roadmap defines direction and gates, not dates.
 
 ## Current operational plan
 
-For 0.6.0 planning, start with [BindingMT #45](https://git.uibcdf.org/MolI/bindingmt/issues/45).
-Compare the [0.5.0 source and wheel inventories](validation/data/source_0_5_0_2026-12-27/README.md)
-with the declared CI inputs. Identify which provider revisions and
-metadata can be reproduced on a clean installation, including TopoMT.
-Keep the scientific producer pins fixed. Record the gaps for Python
-3.11–3.14 under [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7)
-before proposing the next validation matrix. Public Conda delivery
-remains deferred under [BindingMT #66](https://git.uibcdf.org/MolI/bindingmt/issues/66).
+The [27 December installation review](validation/data/installation_2026-12-27/README.md)
+found seven stale versions and eight provider roots separated from their
+metadata. Reconstructed metadata and the smaller Linux Python 3.14 base
+passed 26 source and 180 installed checks. All 117 wheel files now have
+required paths. Keep the scientific producer pins fixed.
+
+1. Under [BindingMT #45](https://git.uibcdf.org/MolI/bindingmt/issues/45),
+   select installable private dependencies with the tested `View` API.
+   Verify [TopoMT metadata](https://git.uibcdf.org/MolI/topomt/issues/74)
+   from a clean installation and compare against the retained versions.
+   Keep the historical hosted and scientific profiles separate.
+2. Under [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7),
+   run the full source suite and installed selections on that isolated
+   Linux 3.14 installation. Record Python 3.11–3.13 and macOS separately.
+   The explicit local lock supplies no solver or hosted evidence.
+3. Keep public Conda delivery deferred under
+   [BindingMT #66](https://git.uibcdf.org/MolI/bindingmt/issues/66).
 
 The following release history preserves the earlier scope and producers.
 
