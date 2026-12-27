@@ -15,6 +15,22 @@ supersedes: []
 
 # Saved-result addon explorer
 
+## First display on the installed View pair, 26 December 2026
+
+BindingMT `3611a93c` and MolSysViewer `a35d909f` load the saved molecule,
+pose association and interactions. On first JupyterLab display the
+BindingMT add-on was enabled but the table did not appear within 23.5 s
+of the canvas. In the next cell `view.set_workspace('bindingmt')` opened
+all five rows. Use this step until [MolSysViewer #410](https://git.uibcdf.org/MolI/molsysviewer/issues/410)
+provides a supported first-display route. Verify the table, position 4
+and frame 0 on a fresh kernel before removing the instruction.
+
+The [installed notebook record](../validation/data/candidate_2026-12-26/README.md#jupyterlab-walkthrough)
+distinguishes activation from saved-state correctness and preserves
+the failed widget attempts. It also shows an [obsolete edit target](https://git.uibcdf.org/MolI/molsysviewer/issues/411)
+after replacement despite an empty interaction inventory. [BindingMT #70](https://git.uibcdf.org/MolI/bindingmt/issues/70)
+owns the consumer checks.
+
 ## Direct H5BDM reopen
 
 BindingMT opens a saved docking archive in Docking Explorer and selects

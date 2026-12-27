@@ -15,9 +15,13 @@ tests and the reordered 3PTB Python check. The integrated source passed
 restored both 3PTB files and all four 181L entries through Python.
 All six selections opened and reopened on the
 [View-compatible host](validation/e4_qt_final_walkthrough.md#view-compatible-receiver)
-with the expected frame, coverage and table layout. Select the exact
-private target and assess the remaining host checks. A minimum
-supported viewer version still requires a compatible published pair.
+with the expected frame, coverage and table layout. The
+[private target](checkpoints/2026-12-26_candidate_review.md#private-source-selection)
+is `3611a93c`. [JupyterLab](validation/data/candidate_2026-12-26/README.md#jupyterlab-walkthrough)
+needs explicit workspace selection on first display and can retain an
+old edit target after replacement. Review both before tagging.
+A minimum supported viewer version still
+requires a compatible published pair.
 
 The [experimental interface search reader](validation/data/interface_search_2026-12-15/README.md)
 was independently replayed by TIMs at `6adac575`. All 310 comparisons,

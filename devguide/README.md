@@ -1,6 +1,8 @@
 # BindingMT Development Guide
 
 Resume on Forgejo `main` with the [26 December decision table](checkpoints/2026-12-26_candidate_review.md#what-to-resume).
+Review [3611a93c for the private tag](checkpoints/2026-12-26_candidate_review.md#private-source-selection)
+and [compare JupyterLab with Qt and Python](validation/data/candidate_2026-12-26/README.md#verify-the-notebook-evidence).
 Use the [shared results](checkpoints/2026-12-26_candidate_review.md#reopen-the-shared-results)
 to replay the Sabueso review, L99A convergence and independent 7U2Z miss.
 For audits of the 0.4.0 panel, the [shared producer

@@ -15,6 +15,13 @@ before staging the View-compatible Sabueso host or the 7U2Z inputs.
 Use the [second turn results](checkpoints/2026-12-26_candidate_review.md#reopen-the-shared-results)
 to check six Qt selections, the five saved poses and both solvent
 histories in one offline readback.
+The [notebook readback](validation/data/candidate_2026-12-26/README.md#verify-the-notebook-evidence)
+checks six selections against Python and Qt with the standard library.
+For a live notebook select the BindingMT workspace after the first
+canvas appears. Track the [provider response](https://git.uibcdf.org/MolI/molsysviewer/issues/410)
+before removing this step. When switching to geometry alone, check
+the [edit form](https://git.uibcdf.org/MolI/molsysviewer/issues/411)
+as well as the empty interaction inventory.
 
 For the earlier [View source pair](checkpoints/2026-12-25_view.md) use the add-on
 with MolSysViewer [`f91a6164`](https://git.uibcdf.org/MolI/molsysviewer/commit/f91a6164a9f23205e59bba85f8cd427e498fc652)

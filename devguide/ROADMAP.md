@@ -5,8 +5,10 @@ tracks the private 0.5.0 candidate after the [MolSysViewer View migration](check
 The integrated source passed on Linux with 26 missing-input skips.
 The [Sabueso receiver](validation/e4_qt_final_walkthrough.md#view-compatible-receiver)
 passed all six Qt opens and reopens, including the narrow tables and
-3PTB display filter. Next select the exact private candidate and check
-its [remaining host and portability evidence](releases/0.5.0_plan.md#6-verify-portability-and-finish-the-candidate).
+3PTB display filter. [3611a93c](checkpoints/2026-12-26_candidate_review.md#private-source-selection)
+is the proposed private tag target. Review [JupyterLab activation](https://git.uibcdf.org/MolI/molsysviewer/issues/410)
+and the [stale interaction form](https://git.uibcdf.org/MolI/molsysviewer/issues/411)
+before a tag decision.
 In the [saved panel](validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel)
 all seven misses lacked a qualifying saved pose. The [independent 7U2Z control](validation/data/openplbind_7u2z_2026-12-26/README.md)
 returned five poses. The first was closest at 2.220 Å, outside the

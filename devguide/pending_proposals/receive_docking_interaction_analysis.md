@@ -14,6 +14,25 @@ supersedes: []
 
 # Structured interaction analysis for docking poses
 
+## Same-view notebook review, 26 December 2026
+
+The [installed review](../validation/data/candidate_2026-12-26/README.md#jupyterlab-walkthrough)
+adds evidence to the [five criteria](#current-evidence-for-the-five-acceptance-criteria)
+on BindingMT `3611a93c`. The six saved entries keep their carrier and
+ordered map. Studio exposes the two 3PTB methods, roles and thresholds.
+The wrong association leaves the current result in place. Filtering
+preserves five observations. The same View clears the benzene layers
+and lets the user move to para-xylene pose 4 and back. The translated
+control separates zero occurrences from missing evaluation.
+
+[BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76) retains
+the interaction review. The [stale edit form](https://git.uibcdf.org/MolI/molsysviewer/issues/411)
+still shows the old tag and filter with zero sets. Recheck the form
+after replacement when the provider supplies a fix. The
+[first-display limitation](https://git.uibcdf.org/MolI/molsysviewer/issues/410)
+and [Qt results](../validation/e4_qt_final_walkthrough.md#view-compatible-receiver)
+have distinct host scopes.
+
 ## Candidate desktop receiving — 2026-12-05
 
 The pinned 0.5.0 candidate passed the Sabueso Qt walkthrough on both

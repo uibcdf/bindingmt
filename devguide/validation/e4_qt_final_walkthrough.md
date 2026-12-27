@@ -1,6 +1,8 @@
 # Final E4 walkthrough in Sabueso Qt
 
 For the December 26 candidate use the [View-compatible receiver](#view-compatible-receiver).
+The [notebook readback](data/candidate_2026-12-26/README.md#verify-the-notebook-evidence)
+compares its six saved selections with the same wheels in Python and JupyterLab.
 The historical Sabueso host `19d9ce72295af09ea3708015efdb88f83c485d51`
 includes the receiver
 from `2bb4bcb5124b333b2c83db92a1d766192441832b`. Use BindingMT

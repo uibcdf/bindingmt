@@ -8,7 +8,7 @@
 
 | Question | Owner and evidence | Next decision |
 | --- | --- | --- |
-| Can a second installation reopen the studies? | Yes. The [installed pair](../validation/data/candidate_2026-12-26/README.md) and [Sabueso Qt](../validation/e4_qt_final_walkthrough.md#view-compatible-receiver) agree on all six selections. | BindingMT #7 should select the exact private candidate and check the remaining [portability and host evidence](../releases/0.5.0_plan.md#6-verify-portability-and-finish-the-candidate) against it. |
+| Which source should we review for the private tag? | [3611a93c](#private-source-selection) carries the full Linux run and both installed wheels. Python, [Sabueso Qt](../validation/e4_qt_final_walkthrough.md#view-compatible-receiver) and [JupyterLab](../validation/data/candidate_2026-12-26/README.md#jupyterlab-walkthrough) agree on the six saved selections. | BindingMT #7 should review [explicit notebook activation](https://git.uibcdf.org/MolI/molsysviewer/issues/410) and the [stale interaction editor](https://git.uibcdf.org/MolI/molsysviewer/issues/411) before tagging. |
 | Can we release the solute? | Both [solvent minimizations](../validation/data/free_energy_solvent_2026-12-26/README.md#extension-results) converged. Restoring all constraints still moves the solutes by up to 0.00313 nm. | [BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/issues/67) should review the projected start and define common equilibration checks and a separate budget before dynamics. |
 | Can reordering rescue missed poses? | No qualifying pose was returned in the [seven panel misses](../validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel). Separately, the [single dry 7U2Z search](../validation/data/openplbind_7u2z_2026-12-26/README.md#one-admitted-search) missed at 2 Å even at its best rank. | [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100) should review the retained water shell and state assumptions before proposing another preparation. Reopen the saved output without searching. |
 
@@ -95,9 +95,9 @@ keeps the machine-readable reports under `received/`.
 | --- | --- |
 | C0.1–11 and C5.1–6 | Import paths and package bytes matched. The installed H5BDM selection passed 18 checks including incompatible versions and profiles, incorrect pose mappings and contradictory saved associations. The 719 support files were staged outside the wheels. |
 | C1.1–4, C2.1–5 and C3.1–3 | Verified the [0.4.0 panel](../releases/0.4.0.md) manifest with 285 entries. Relocated rows 0 and 12 preserved result bytes and maps. Repeating the registered 2 Å evaluation changed only the reader versions. Original search domains and native scores keep their producers. |
-| C4.1–3 and C6.1–3 | Checked saved poses, interactions and frame restoration through Python. Inherit the domain rendering, fixed-camera and desktop evidence. |
+| C4.1–3 and C6.1–3 | Python checked the saved poses, interactions and frame restoration. JupyterLab checked box visibility, pose navigation and the keyboard inspector. Inherit the mapped-reference display from the Core review. |
 | [E1, E2 and E3](../releases/0.5.0_candidate.md#extended-and-comparative-workflows) | Inherit the rigid13 scores, 5X72 collection including the refusal, and P59 geometry and clustering receipts. These installed experiments were not repeated. |
-| [E4](../validation/e4_qt_final_walkthrough.md#view-compatible-receiver) | Both 3PTB files selected `pose_1` on frame 0 at positions 1 and 4. Filtering hid two hydrophobic segments and kept three hydrogen bonds. Stored observations survived cleanup. Each of six selections reopened in a fresh View with two panel mounts each time in Python. The new Qt check below covers all six. The Chromium evidence remains on its original revision. |
+| [E4](../validation/e4_qt_final_walkthrough.md#view-compatible-receiver) | Both 3PTB files selected `pose_1` on frame 0 at positions 1 and 4. Filtering hid two hydrophobic segments and kept three hydrogen bonds. Stored observations survived cleanup. Each of six selections reopened in a fresh View with two panel mounts each time in Python. Qt reopened all six. The [notebook review](../validation/data/candidate_2026-12-26/README.md#jupyterlab-walkthrough) used one View across the six selections. |
 | [E5](../validation/data/e5_candidate_replay_2026-12-04/README.md) | Verified 1IEP reference and control bytes, maps, 40 positions including 37 heavy atoms, and 1 + 3 poses. Strict replay rejected a different source fingerprint before Vina. The independent native E5 replay stays with its producer. |
 | [181L](../validation/data/site_ensemble_181l/docking_comparison_2026-12-03/README.md) | With Vina imports blocked, 28 jobs, 70 poses, four entries and the recomputed summary matched apart from reader version. The four entries have 1 + 1 + 3 + 4 mapped poses. The two benzene entries each retained 15 hydrophobic observations and zero hydrogen bonds on frame 0. |
 | [Experimental MM/GBSA](../validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md#bindingmt-live-endpoint) | On frames 3, 0, 2 and 1 in state 0 the largest absolute error across 36 Reference terms was 1.78 × 10⁻¹⁵ kJ/mol against 10⁻⁶. Signed differences from archived CUDA double were within 0.000181 kJ/mol against 0.01. Both invalid partners failed before Context creation. Rehashing failed inheritance still failed. A new reader opened the result with OpenMM, ParmEd and Vina blocked. |
@@ -143,10 +143,9 @@ and caches are unnecessary for these readbacks.
 
 A private tag, hosted CI, the release platform and Python matrix and
 public installation are separate decisions. Conda publication remains
-[deferred](https://git.uibcdf.org/MolI/bindingmt/issues/66). Retain
-the earlier Qt and Chromium walkthroughs at their original viewer and
-host versions. Compare the selected target against the [tested revisions](#admitted-results)
-and record which checks it inherits. The development pair alone cannot
+[deferred](https://git.uibcdf.org/MolI/bindingmt/issues/66). The
+[source selection](#private-source-selection) preserves the original
+producers of every inherited result. These development wheels cannot
 establish the minimum viewer dependency.
 
 ## Follow-up controls
@@ -296,3 +295,73 @@ data. No search, desktop launch or minimization is needed for readback.
 ```bash
 (cd "$scratch" && bash "$results/postread.sh")
 ```
+
+## Private source selection
+
+Review [3611a93c32a621d0b0f1f2c7cb34d516d4687be7](https://git.uibcdf.org/MolI/bindingmt/commit/3611a93c32a621d0b0f1f2c7cb34d516d4687be7)
+for the private 0.5.0 tag. This commit has the [full Linux source run
+and wheel identities](#integrated-source-and-wheels). The three subsequent
+commits through [15a1fcec](https://git.uibcdf.org/MolI/bindingmt/commit/15a1fcec0a9fd497a3fe71bce8f23d0e22367c4a)
+changed 21 paths, all under `devguide/`. That includes new research
+recipes, so retain their individual revisions. The following check
+also covers tests, packaging metadata and the add-on.
+
+```bash
+git diff --exit-code 3611a93c 15a1fcec -- . ':!devguide'
+```
+
+For the [35 Core criteria](../releases/0.5.0_candidate.md#core-evidence)
+and [E1–E5 and the 181L comparison](../releases/0.5.0_candidate.md#extended-and-comparative-workflows),
+read the original owners and producers alongside the [candidate table](#what-this-candidate-verifies).
+The earlier experiments supply the original molecular and native-engine
+evidence. E1–E3 retain their original receiving runs. The experimental
+Reference and interface checks retain the scopes above.
+
+### Repeat installation and host review
+
+After the second turn a fresh isolated installation used the saved
+wheels on the same Linux host. The [notebook receipt](../validation/data/candidate_2026-12-26/README.md#verify-the-notebook-evidence)
+records four byte-identical JSON reports and all 18 installed H5BDM
+test names. The test run passed with a single SMonitor assertion
+rewrite warning. The 1IEP source mismatch still stops strict replay.
+No new native search, preparation, minimization, build or full suite was
+needed for this readback.
+
+| Installed report | Observation | SHA-256 |
+| --- | --- | --- |
+| `panel.json` | 285 manifest entries and the relocated 2 Å evaluations for rows 0 and 12 | `fc43fdb9cdfde3dd8af46ee63caee10bc0564efa375e385d5086271a54fd9916` |
+| `181l-readback.json` | 28 jobs, 70 poses, four named entries and the original summary | `e18417d8b704708686ab227e14fbf9f38412b3e602a83da72a7cdcc6411974d1` |
+| `1iep-audit.json` | Both saved records, atom maps and the expected strict refusal | `246ad7c5c5012b85edeb849a413d843163705ed956f83603ab6ef1772725c6fb` |
+| `views.json` | Six saved selections in Python | `d549bd62081afaab27e7695d58d5d12d32cbb508cd07e054381fca99c1026a2e` |
+
+The [live JupyterLab review](../validation/data/candidate_2026-12-26/README.md#jupyterlab-walkthrough)
+used those same wheels, the relocated files and one View. The initial
+canvas needed a subsequent workspace selection. [BindingMT #70](https://git.uibcdf.org/MolI/bindingmt/issues/70)
+owns the consumer retest after [MolSysViewer #410](https://git.uibcdf.org/MolI/molsysviewer/issues/410).
+[BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76) owns
+the [interaction criteria](../pending_proposals/receive_docking_interaction_analysis.md#current-evidence-for-the-five-acceptance-criteria).
+The geometry-only entry correctly showed zero interaction sets after
+the switch, yet the open edit form still named the previous set and
+filter. Check `records/xylene-studio.png` against `xylene-back.json`.
+[MolSysViewer #411](https://git.uibcdf.org/MolI/molsysviewer/issues/411)
+tracks this visual defect. No edit was submitted against the stale tag.
+
+The notebook completed in 219.21 s using Mesa software rendering
+after rejecting the earlier SwiftShader attempts. All 84 focused tests
+passed again, covering the source preflight, panel diagnostics, viewer
+protocol, result audit and reporting. The transferred receipt passed
+the standard-library readback and all nine altered-input checks.
+Ruff checked all 478 Python files, the report indexes were current
+and MolSysSuite `c4ce9c80` verified 95 required paths and 719 support
+files. BindingMT retains the 126 [manifest entries](../validation/data/candidate_2026-12-26/README.md#verify-the-notebook-evidence)
+through the next viewer review. The scratch installation, browser
+profiles and temporary study copies are disposable.
+
+For [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7),
+the recommendation is to wait for review of the stale edit target
+before tagging. Retest first display and the edit form against the
+next provider revision. The installed version remains
+`0.4.0+107.g3611a93c`. There is
+no 0.5.0 tag, versioned artifact, new hosted CI result or public release
+from this review. Keep the platform matrix and public support work in
+the [release ladder](../RELEASE_MILESTONES.md#proposed-ladder).
