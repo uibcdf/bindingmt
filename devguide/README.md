@@ -1,8 +1,14 @@
 # BindingMT Development Guide
 
-Resume on Forgejo `main` with the [27 December private review](releases/0.5.0_private_review.md).
-[Verify the two receipts](validation/data/candidate_2026-12-27/README.md#verify-the-receipts)
-for `b12b1c07` before the [source tag decision](https://git.uibcdf.org/MolI/bindingmt/issues/7).
+Resume on Forgejo `main` with [local interface search](pending_proposals/local_interface_search.md).
+The [offline example](validation/data/interface_search_2026-12-15/README.md#check-extraction-evidence)
+checks independent extraction evidence for the 31 TIMs queries.
+The next input is extraction evidence for all ten references.
+
+The maintainer deferred 0.5.0 on 27 December. Keep the
+[private review](releases/0.5.0_private_review.md) and its
+[two receipts](validation/data/candidate_2026-12-27/README.md#verify-the-receipts)
+with `b12b1c07`. Revisit source selection when work on the release resumes.
 The [decision table](checkpoints/2026-12-26_candidate_review.md#what-to-resume)
 also tracks the L99A and redocking studies.
 The [earlier viewer wheels](checkpoints/2026-12-26_candidate_review.md#private-viewer-wheels)
@@ -18,9 +24,6 @@ replaces the retired local branch.
 Use the [original installed pair](validation/data/candidate_2026-12-26/README.md#rebuild-the-local-installation)
 to reproduce the baseline. The [MolSysViewer View checkpoint](checkpoints/2026-12-25_view.md)
 records the earlier source pair, view reuse and the 3PTB filter check.
-
-Use the [Foldseek-Interface reader](validation/data/interface_search_2026-12-15/README.md)
-for saved native dimer reports and their explicit input inventories.
 
 The [December 14 candidate review](checkpoints/2026-12-14_candidate_review.md)
 records the previous source, TIMs findings and proposed L99A study.

@@ -1,6 +1,9 @@
 # Core and Extended delivery before stabilization
 
-For 0.5.0 use the [27 December private source review](releases/0.5.0_private_review.md).
+As of 27 December the maintainer has deferred 0.5.0. Continue with
+[independent extraction evidence](pending_proposals/local_interface_search.md)
+under [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119).
+The [private source review](releases/0.5.0_private_review.md) stays at its measured revision.
 It maps each Core and Extended criterion to its original evidence and
 the checks on `b12b1c07`. The [focused runs](validation/data/candidate_2026-12-27/README.md)
 covered all 26 earlier skips on source and wheel, reopened E1–E3 and
@@ -32,8 +35,8 @@ at `3cd17c6d` requested one. The [integrated viewer](checkpoints/2026-12-26_cand
 also requested one, but exposed a separate double mount when opening
 a saved file from Studio. The [successor at b12b1c07](checkpoints/2026-12-26_candidate_review.md#corrected-source)
 passed the full Linux source suite and both notebook transitions
-on the integrated viewer. Review the exact pair and the unresolved
-camera readback before a private tag decision.
+on the integrated viewer. Reassess the proposed source and the camera
+readback when the release resumes.
 A minimum supported viewer version still
 requires a compatible published pair.
 
@@ -41,6 +44,9 @@ The [experimental interface search reader](validation/data/interface_search_2026
 was independently replayed by TIMs at `6adac575`. All 310 comparisons,
 210 assignments and 420 chain alignments matched. Marking the batch
 truncated changed the 100 missing comparisons to `indeterminate`.
+The new [extraction replay](validation/data/interface_search_2026-12-15/README.md#check-extraction-evidence)
+verified 62 extracted query sides. All ten queries without hits had two
+sides. The complete reference-side inventory remains to be received.
 Full-chain residue mapping and a public live adapter remain
 open under [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119).
 

@@ -1,6 +1,7 @@
 """Native dimer assignments, separate transport copies and explicit non-hits."""
 
 import json
+from copy import deepcopy
 from hashlib import sha256
 
 import pytest
@@ -179,5 +180,251 @@ def test_inventory_and_provenance_are_required(tmp_path, bad):
         info['parameters']['threads'] = True
     else:
         args['queries'] = {}
+    with pytest.raises(bmt.exceptions.ArgumentError):
+        bmt.read_foldseek_interface_search(**args)
+
+
+def extraction(args):
+    info = args['provenance']
+    # Two queries with different input bytes can have different extraction outcomes.
+    args['queries']['other_A_B'] = dict(args['queries']['self_A_B'], sha256='d' * 64)
+    return dict(
+        schema='bindingmt.foldseek_interface_extraction@0.1',
+        version=info['version'],
+        executable_sha256=info['executable_sha256'],
+        parameters=deepcopy(info['parameters']),
+        status='completed',
+        queries={
+            'self_A_B': dict(
+                pdb_sha256='a' * 64,
+                status='extracted',
+                chain_lengths={'B': 53, 'A': 52},
+            ),
+            'other_A_B': dict(pdb_sha256='d' * 64, status='empty', chain_lengths={}),
+        },
+        references={
+            'ref_C_D': dict(
+                pdb_sha256='b' * 64,
+                status='extracted',
+                chain_lengths={'C': 51, 'D': 52},
+            )
+        },
+    )
+
+
+def attach(args, record):
+    path = args['chain_tsv'].with_name('extraction.json')
+    path.write_bytes(
+        json.dumps(record).encode() if isinstance(record, dict) else record
+    )
+    args['extraction_report'] = path
+    args['provenance']['extraction_report_sha256'] = sha256(
+        path.read_bytes()
+    ).hexdigest()
+
+
+def test_empty_native_reports_distinguish_extraction_from_search(tmp_path):
+    args = files(tmp_path, [], [])
+    before = bmt.read_foldseek_interface_search(**args)
+    assert before['schema'] == 'bindingmt.foldseek_interface_search@0.1'
+    assert 'extraction' not in before
+    report = extraction(args)
+    report['queries']['self_A_B']['chain_lengths'] = {'A': 5, 'B': 9}
+    attach(args, report)
+    result = bmt.read_foldseek_interface_search(**args)
+    assert result['schema'] == 'bindingmt.foldseek_interface_search@0.2'
+    assert result['extraction'] == report
+    assert result['residue_correspondence'] == 'unresolved'
+    assert [r['status'] for r in result['comparisons']] == [
+        'no_reported_match',
+        'no_interface_extracted',
+    ]
+    assert not result['hits'] and not any(
+        r['hit_indices'] for r in result['comparisons']
+    )
+    assert json.loads(json.dumps(result, allow_nan=False)) == result
+    args['provenance']['status'] = 'truncated'
+    truncated = bmt.read_foldseek_interface_search(**args)
+    assert all(r['status'] == 'indeterminate' for r in truncated['comparisons'])
+    assert truncated['extraction'] == report
+
+
+def test_extraction_on_references_only(tmp_path):
+    args = files(tmp_path, [], [])
+    report = extraction(args)
+    del report['queries']
+    report['references']['ref_C_D'].update(status='empty', chain_lengths={})
+    attach(args, report)
+    result = bmt.read_foldseek_interface_search(**args)
+    assert all(r['status'] == 'no_interface_extracted' for r in result['comparisons'])
+    assert 'queries' not in result['extraction']
+
+
+def test_span_checks_follow_assigned_chain_ids_not_row_order(tmp_path):
+    args = files(
+        tmp_path,
+        [
+            CHAIN.format('B', 'C', 5),
+            CHAIN.format('A', 'D', 5).replace('1\t52\t1\t51', '1\t52\t2\t52'),
+        ],
+    )
+    baseline = bmt.read_foldseek_interface_search(**args)
+    report = extraction(args)
+    attach(args, report)
+    result = bmt.read_foldseek_interface_search(**args)
+    assert result['hits'] == baseline['hits']
+    assert result['comparisons'][0]['status'] == 'reported'
+    assert result['comparisons'][1]['status'] == 'no_interface_extracted'
+    report['references']['ref_C_D']['chain_lengths'] = {'C': 52, 'D': 51}
+    attach(args, report)
+    with pytest.raises(bmt.exceptions.ArgumentError):
+        bmt.read_foldseek_interface_search(**args)
+    del report['references']
+    attach(args, report)
+    assert bmt.read_foldseek_interface_search(**args)['hits'] == baseline['hits']
+
+
+def test_shared_transport_must_agree_across_roles(tmp_path):
+    args = files(tmp_path, [], [])
+    report = extraction(args)
+    args['references'] = {'self_A_B': deepcopy(args['queries']['self_A_B'])}
+    report['references'] = {'self_A_B': deepcopy(report['queries']['self_A_B'])}
+    attach(args, report)
+    result = bmt.read_foldseek_interface_search(**args)
+    assert result['comparisons'][0]['status'] == 'no_reported_match'
+    report['references']['self_A_B']['chain_lengths']['B'] = 52
+    attach(args, report)
+    with pytest.raises(bmt.exceptions.ArgumentError):
+        bmt.read_foldseek_interface_search(**args)
+
+
+@pytest.mark.parametrize(
+    'bad',
+    [
+        'missing_file',
+        'missing_hash',
+        'wrong_hash',
+        'no_path',
+        'invalid_path',
+        'malformed',
+        'duplicate',
+        'nonfinite',
+        'oversized',
+    ],
+)
+def test_extraction_cannot_be_silently_ignored(tmp_path, bad, monkeypatch):
+    args = files(tmp_path)
+    report = extraction(args)
+    attach(args, report)
+    if bad == 'missing_file':
+        args['extraction_report'].unlink()
+    elif bad == 'missing_hash':
+        del args['provenance']['extraction_report_sha256']
+    elif bad == 'wrong_hash':
+        # The JSON is still valid. Only the bytes covered by the digest changed.
+        with args['extraction_report'].open('ab') as stream:
+            stream.write(b'\n')
+    elif bad == 'no_path':
+        del args['extraction_report']
+    elif bad == 'invalid_path':
+        args['extraction_report'] = False
+    elif bad == 'malformed':
+        attach(args, b'{')
+    elif bad == 'duplicate':
+        attach(args, b'{"status":"completed",' + json.dumps(report).encode()[1:])
+    elif bad == 'nonfinite':
+        attach(args, dict(report, score=float('nan')))
+    elif bad == 'oversized':
+        monkeypatch.setattr(
+            'bindingmt.interface_search._MAX_BYTES',
+            args['extraction_report'].stat().st_size - 1,
+        )
+    with pytest.raises(bmt.exceptions.ArgumentError):
+        bmt.read_foldseek_interface_search(**args)
+
+
+@pytest.mark.parametrize(
+    'bad',
+    [
+        'schema',
+        'version',
+        'binary',
+        'parameter',
+        'profile',
+        'failed',
+        'truncated',
+        'no_roles',
+        'wrong_role',
+        'unknown_field',
+        'missing',
+        'extra',
+        'swapped_pdb',
+        'conflict',
+        'one_side',
+        'unknown_chain',
+        'short',
+        'fraction',
+        'boolean',
+        'queried_span',
+        'empty_with_lengths',
+        'hit_on_empty',
+        'target_hit_on_empty',
+        'empty_without_status',
+    ],
+)
+def test_rehashed_extraction_must_agree_with_inputs_and_hits(tmp_path, bad):
+    args = files(tmp_path)
+    report = extraction(args)
+    query = report['queries']['self_A_B']
+    other = report['queries']['other_A_B']
+    if bad == 'schema':
+        del report['schema']
+    elif bad == 'version':
+        report['version'] = 'new'
+    elif bad == 'binary':
+        report['executable_sha256'] = 'f' * 64
+    elif bad == 'parameter':
+        report['parameters']['threads'] = True
+    elif bad == 'profile':
+        report['parameters']['extra_filter'] = True
+    elif bad in ('failed', 'truncated'):
+        report['status'] = bad
+    elif bad == 'no_roles':
+        del report['queries'], report['references']
+    elif bad == 'wrong_role':
+        report['targets'] = report.pop('references')
+    elif bad == 'unknown_field':
+        query['residue_correspondence'] = 'verified'
+    elif bad == 'missing':
+        del report['queries']['other_A_B']
+    elif bad == 'extra':
+        report['references']['unknown_C_D'] = other
+    elif bad == 'swapped_pdb':
+        query['pdb_sha256'] = other['pdb_sha256']
+    elif bad == 'conflict':
+        args['queries']['other_A_B']['sha256'] = other['pdb_sha256'] = 'a' * 64
+    elif bad == 'one_side':
+        del query['chain_lengths']['B']
+    elif bad == 'unknown_chain':
+        query['chain_lengths'] = {'A': 52, 'C': 53}
+    elif bad in ('short', 'fraction', 'boolean'):
+        other.update(
+            status='extracted',
+            chain_lengths={
+                'A': 4,
+                'B': {'short': 3, 'fraction': 9.5, 'boolean': True}[bad],
+            },
+        )
+    elif bad == 'queried_span':
+        query['chain_lengths']['A'] = 51
+    elif bad == 'empty_with_lengths':
+        other['chain_lengths'] = {'A': 4, 'B': 4}
+    elif bad == 'hit_on_empty':
+        query.update(status='empty', chain_lengths={})
+    elif bad == 'target_hit_on_empty':
+        report['references']['ref_C_D'].update(status='empty', chain_lengths={})
+    elif bad == 'empty_without_status':
+        del other['status']
+    attach(args, report)
     with pytest.raises(bmt.exceptions.ArgumentError):
         bmt.read_foldseek_interface_search(**args)

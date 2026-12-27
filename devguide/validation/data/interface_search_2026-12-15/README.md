@@ -12,7 +12,9 @@ local files only. It needs neither a Foldseek installation nor a service.
 It never sends a query, downloads a database, selects a reference or
 certifies a biological interface. The caller provides the provenance,
 complete input inventories and native files. The reader checks the
-two file digests. The reported executable and input PDB hashes remain
+two file digests. A separate [extraction report](#check-extraction-evidence)
+can also bound the alignments and identify an empty extraction.
+The reported executable and input PDB hashes remain
 producer declarations. Use a trusted source for those declarations.
 
 ```python
@@ -61,8 +63,9 @@ self control, and checks each comparison against the TIMs table.
 `queries` and `references` retain the input metadata. `comparisons`
 contains the full Cartesian product. A reported pair indexes every
 assignment through zero-based `hit_indices`. A missing pair has an
-empty list and status `no_reported_match` for a completed run or
-`indeterminate` for a truncated run. The reader assigns no numeric
+empty list. With only the two native reports the status is
+`no_reported_match` for a completed run or `indeterminate` for a
+truncated run. The reader assigns no numeric
 score to a missing row. A completed command need not find every
 possible alignment.
 
@@ -140,12 +143,104 @@ coordinates-only Structures copy. The resulting 3920 ATOM records
 match TIMs exactly, with the original coordinates, occupancies and
 H5MSM bytes preserved. Transport placeholders are not observations.
 
-BindingMT's next execution step is to bind extraction evidence to each
-query and reference, including empty extractions, before exposing a
-live command adapter. That adapter must preserve the original atom and
+The [27 December reader](#check-extraction-evidence) accepts separate
+extraction evidence. A live adapter still needs to capture it for
+both inventories. That adapter must preserve the original atom and
 copy axes and distinguish a missing executable, timeout, provider error,
 incomplete result and absent interface. Sabueso owns external catalogs.
 Praxis owns independent selection and interpretation.
+
+## Check extraction evidence
+
+Use the optional `extraction_report` argument on development sources
+from 27 December. Supply its independently recorded SHA-256 in the
+search provenance. Omitting both preserves the exact 0.1 result.
+A declared digest requires the corresponding file. With the file,
+the result schema is `bindingmt.foldseek_interface_search@0.2` and
+`result["extraction"]` preserves the validated report.
+
+```python
+result = bmt.read_foldseek_interface_search(
+    chain_tsv, complex_report, queries=queries, references=references,
+    provenance={**provenance, "extraction_report_sha256": expected_sha256},
+    extraction_report=report_path, experimental=True,
+)
+for pair in result["comparisons"]:
+    if not pair["hit_indices"]:
+        print(pair["query"], pair["target"], pair["status"])
+```
+
+The report is a local UTF-8 JSON object, at most 16 MiB, with unique
+keys. Use `schema="bindingmt.foldseek_interface_extraction@0.1"`,
+`status="completed"` and the same `version`, `executable_sha256` and
+`parameters` as the native search. Include `queries`, `references` or
+both. Each supplied dictionary must cover every label in that role.
+Omit a role when its extraction is unavailable. Unknown fields, partial
+inventories and failed or truncated extractions are refused.
+
+Each label maps to one of these two records. The examples use the
+transported PDB digest for the corresponding label.
+
+```python
+short = dict(pdb_sha256=pdb_digest, status="extracted", chain_lengths={"A": 5, "B": 9})
+empty = dict(pdb_sha256=other_digest, status="empty", chain_lengths={})
+```
+
+Lengths count extracted residues per transport chain. Both chain IDs
+must match, with integer lengths of at least four for this profile.
+The same transported bytes must have consistent lengths across roles.
+An empty record explicitly declares that extraction produced no sides.
+Never generate an empty record from a missing hit or an absent file.
+The reader checks the bytes of the report and its agreement with the
+declared PDB identities. It cannot independently verify the producer's
+extraction or recover a full-chain residue map.
+
+| Search and extraction | Comparison |
+| --- | --- |
+| Reported assignment | `reported`. Each supplied side must cover its one-based inclusive span, following the native assignment even when reversed. An empty side or overrun rejects the input. |
+| Missing pair in a truncated search | `indeterminate`. The separate extraction observation remains available. |
+| Missing pair in a completed search, explicit empty on either side | `no_interface_extracted` under this extraction profile. This says nothing about biological binding. |
+| Other missing pair in a completed search | `no_reported_match`. No score or cause is inferred. |
+
+### Replay the TIMs extraction record
+
+The [verification script](check_extraction.py) checks the original five
+files, runs the original replay, and reconstructs the 31 query records
+from `exportacion.json` and the two `extracted_*` columns in
+`interfaces.csv`. All ten rows for each query must agree. It uses
+neither hit counts nor alignment endpoints to estimate lengths.
+Run from the BindingMT checkout with `MolI_dev@3.14`.
+
+```bash
+set -eu
+root=/fast_data_2/MolI/bindingmt/local_data
+base="$root/foldseek-interface-replay-20261215"
+record="$root/foldseek-interface-extraction-20261227"
+(
+    cd "$record"
+    echo 'd65861cc08c99dcc7a8696a3d41aca223747a62166d4453625dbbb14548f7345  SHA256SUMS' | sha256sum -c -
+    sha256sum -c SHA256SUMS
+)
+python -I -B devguide/validation/data/interface_search_2026-12-15/check_extraction.py "$base"
+```
+
+Use `--output` with a new local path to write a reproducible copy of
+`queries.json`. The retained file has 7,022 bytes and SHA-256
+`58a8dd4019a0d9551c10622f89236e5363e548e3b645efaa8051240f2685b39a`.
+BindingMT checked both [shared mounts](../../../shared_development_data.md)
+and group access. Review this derivative with the original inputs when
+the full reference inventory arrives.
+
+On 27 December all 310 comparisons, 210 assignments and 420 chain
+alignments matched the original reader. The 100 missing pairs came from
+ten queries that each had two extracted sides. Marking the same search
+truncated changed those 100 statuses to `indeterminate`. In a separate
+control the script filters the original rows to 1TCD and uses the
+byte-identical query copy to check both roles. It confirms 21 assignments,
+42 chain alignments and ten missing pairs. This control does not supply
+independent target measurements for the full panel. Empty extractions
+are exercised by reader tests. No native job ran during this replay.
+See the [open work and local checks](../../../pending_proposals/local_interface_search.md).
 
 ## Replay on Ixtlilton
 

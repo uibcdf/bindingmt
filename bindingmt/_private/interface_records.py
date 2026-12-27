@@ -8,6 +8,7 @@ from pathlib import Path
 
 from argdigest import arg_digest
 
+from bindingmt._private.serialization import json_copy
 from bindingmt._private.smonitor import ArgumentError
 
 
@@ -33,6 +34,17 @@ def _unique_object(pairs):
         )
         result[name] = value
     return result
+
+
+def decode_json(data, field):
+    """Decode a finite UTF-8 record with unambiguous keys from verified bytes."""
+    try:
+        record = json.loads(data.decode('utf-8'), object_pairs_hook=_unique_object)
+        return json_copy(record, field)
+    except (ValueError, RecursionError) as error:
+        raise ArgumentError(
+            arg_name=field, reason='Supply a finite UTF-8 JSON record.'
+        ) from error
 
 
 def _names_on_axes(participants, axes):

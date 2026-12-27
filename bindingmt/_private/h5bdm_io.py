@@ -1,6 +1,5 @@
 """Byte transport for BindingMT's experimental HDF5 snapshots."""
 
-import json
 import os
 import re
 from contextlib import contextmanager
@@ -11,9 +10,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from bindingmt._private.interface_records import _require, _unique_object
-from bindingmt._private.serialization import json_copy
-from bindingmt._private.smonitor import ArgumentError
+from bindingmt._private.interface_records import _require, decode_json
 
 DEFAULT_WRITE_VERSION = '0.1'
 BLOCK_SIZE = 1024 * 1024
@@ -43,16 +40,6 @@ KINDS = {
     },
     DOCKING_STUDY: {},
 }
-
-
-def decode_json(data, field):
-    try:
-        record = json.loads(data.decode('utf-8'), object_pairs_hook=_unique_object)
-        return json_copy(record, field)
-    except (ValueError, RecursionError) as error:
-        raise ArgumentError(
-            arg_name=field, reason='Supply a finite UTF-8 JSON record.'
-        ) from error
 
 
 def schema_version(record):

@@ -1,6 +1,8 @@
 # Document Map
 
-Start with the [private source review](releases/0.5.0_private_review.md)
+Start with [local interface search](pending_proposals/local_interface_search.md)
+and the [extraction report and replay](validation/data/interface_search_2026-12-15/README.md#check-extraction-evidence).
+The 0.5.0 release is on hold. Use the [private source review](releases/0.5.0_private_review.md)
 for the 35 Core criteria, E1–E5, 181L and MM/GBSA. The
 [focused checks](validation/data/candidate_2026-12-27/README.md)
 cover the previously skipped tests and saved studies on the

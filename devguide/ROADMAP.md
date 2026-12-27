@@ -1,5 +1,12 @@
 # Roadmap
 
+On 27 December the maintainer deferred 0.5.0. Continue development
+on Forgejo `main`. The [local interface search reader](pending_proposals/local_interface_search.md)
+now checks extraction on either or both inventories. The [TIMs replay](validation/data/interface_search_2026-12-15/README.md#check-extraction-evidence)
+preserved all 310 comparisons. [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119)
+next needs the independent extraction for all ten references. Keep
+reference selection and admission with Praxis.
+
 The [26 December review](checkpoints/2026-12-26_candidate_review.md)
 tracks the private 0.5.0 candidate after the [MolSysViewer View migration](checkpoints/2026-12-25_view.md).
 The integrated source passed on Linux with 26 missing-input skips.
@@ -11,20 +18,15 @@ triggered two mounts. The [corrected source at b12b1c07](checkpoints/2026-12-26_
 passed 4,467 tests with the same 26 skips. Its wheel mounted the panel
 once on both paths with MolSysViewer `8e7f336a`. All 26 cases passed on
 source and wheel in [separate runs with the pinned inputs](validation/data/candidate_2026-12-27/README.md#previously-skipped-tests).
-Use the [27 December review](releases/0.5.0_private_review.md) to decide
-under [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7) whether
-the earlier [camera observation](https://git.uibcdf.org/MolI/molsysviewer/issues/414)
-needs another check before a private tag.
+Keep the [27 December review](releases/0.5.0_private_review.md) at that
+source. Revisit [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7)
+and the [camera observation](https://git.uibcdf.org/MolI/molsysviewer/issues/414)
+when the release resumes.
 
 In the [saved panel](validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel)
 all seven misses lacked a qualifying saved pose. The [independent 7U2Z control](validation/data/openplbind_7u2z_2026-12-26/README.md)
 returned five poses. The first was closest at 2.220 Å, outside the
 2 Å cutoff. Keep the ordering and review the preparation assumptions.
-
-For [local interface search](validation/data/interface_search_2026-12-15/README.md), replay the saved
-reports with the experimental reader. BindingMT's next step is to bind
-separate extraction evidence to the query and target inventories.
-Praxis owns reference selection and admission.
 
 Keep the [December 14 evidence](checkpoints/2026-12-14_candidate_review.md)
 at its original revision. Keep Sc work on hold. Praxis owns the
@@ -621,6 +623,10 @@ than treating the skipped push as passing.
 The roadmap defines direction and gates, not dates.
 
 ## Current operational plan
+
+The [interface work](pending_proposals/local_interface_search.md) continues
+while the private source tag and 0.5.0 qualification are on hold.
+The following release history preserves the earlier scope and producers.
 
 The [0.5.0 work plan](releases/0.5.0_plan.md) follows the private 0.4.0
 source closeout. Its main delivery is a portable comparative docking

@@ -24,7 +24,6 @@ from bindingmt._private.h5bdm_io import (
     _token,
     check_h5msm,
     copy_payload,
-    decode_json,
     publication,
     read_manifest,
     require_new_destination,
@@ -40,7 +39,7 @@ from bindingmt._private.h5bdm_profiles import (
     verify_pose,
     verify_site_context,
 )
-from bindingmt._private.interface_records import _require
+from bindingmt._private.interface_records import _require, decode_json
 from bindingmt._private.serialization import json_copy
 from bindingmt._private.smonitor import signal
 from bindingmt._version import __version__

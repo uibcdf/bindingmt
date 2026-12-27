@@ -9,7 +9,7 @@ from pathlib import Path
 
 from argdigest import arg_digest
 
-from bindingmt._private.interface_records import _require
+from bindingmt._private.interface_records import _require, decode_json
 from bindingmt._private.serialization import json_copy
 from bindingmt._private.smonitor import signal
 
@@ -36,6 +36,16 @@ _HEADER = (
 )
 _MAX_BYTES = 16 * 1024 * 1024
 _MAX_HITS = 50_000
+_EXTRACTION_SCHEMA = 'bindingmt.foldseek_interface_extraction@0.1'
+_EXTRACTION_FIELDS = {
+    'schema',
+    'version',
+    'executable_sha256',
+    'parameters',
+    'status',
+    'queries',
+    'references',
+}
 
 
 def _sha(value):
@@ -91,7 +101,7 @@ def _inventory(items, name):
     return data
 
 
-def _lines(path, key, evidence):
+def _report_bytes(path, key, evidence):
     path = Path(path)
     _require(path.is_file(), key, 'Supply a regular local file.')
     with path.open('rb') as stream:
@@ -102,6 +112,11 @@ def _lines(path, key, evidence):
         key,
         'Expected a matching SHA-256 and at most 16 MiB per file.',
     )
+    return data
+
+
+def _lines(path, key, evidence):
+    data = _report_bytes(path, key, evidence)
     _require(
         data.isascii()
         and data.count(b'\n') <= 2 * _MAX_HITS + 1
@@ -110,6 +125,114 @@ def _lines(path, key, evidence):
         'Use bounded native ASCII reports.',
     )
     return data.decode('ascii').splitlines()
+
+
+def _check_profile(evidence, field):
+    _require(
+        isinstance(evidence, dict)
+        and evidence.get('version') == _VERSION
+        and _sha(evidence.get('executable_sha256'))
+        and isinstance(evidence.get('parameters'), dict),
+        field,
+        'Identify the supported executable and settings.',
+    )
+    params = evidence['parameters']
+    _require(
+        all(
+            type(params.get(key)) in (int, float) and params[key] == value
+            for key, value in [
+                ('threads', 1),
+                ('distance_threshold_angstrom', 10),
+                ('min_interface_residues_perchain', 4),
+            ]
+        ),
+        field,
+        'Expected the single-threaded 10 angstrom, four-residue profile.',
+    )
+
+
+def _read_extraction(path, evidence, queries, references):
+    field = 'extraction_report'
+    if path is None:
+        _require(
+            'extraction_report_sha256' not in evidence,
+            field,
+            'Supply the declared extraction report.',
+        )
+        return None
+    report = decode_json(_report_bytes(path, field, evidence), field)
+    _check_profile(report, field)
+    _require(
+        report.keys() <= _EXTRACTION_FIELDS
+        and ('queries' in report or 'references' in report),
+        field,
+        'Use the extraction profile with queries, references or both. Unknown fields are invalid.',
+    )
+    _require(
+        report.get('schema') == _EXTRACTION_SCHEMA
+        and report.get('status') == 'completed'
+        and report['executable_sha256'] == evidence['executable_sha256']
+        and report['parameters'] == evidence['parameters'],
+        field,
+        'Supply completed extraction for the same binary and search profile.',
+    )
+    minimum = report['parameters']['min_interface_residues_perchain']
+    seen = {}
+    for role, inventory in (('queries', queries), ('references', references)):
+        if role not in report:
+            continue
+        rows = report[role]
+        _require(
+            isinstance(rows, dict) and rows.keys() == inventory.keys(),
+            field,
+            f'Account for every label in {role}, including empty extractions.',
+        )
+        for label, entry in inventory.items():
+            row = rows[label]
+            digest = entry['sha256']
+            _require(
+                isinstance(row, dict)
+                and row.keys() == {'pdb_sha256', 'status', 'chain_lengths'}
+                and row['pdb_sha256'] == digest,
+                field,
+                f'Identify {label} in {role} by its PDB hash, status and chain lengths.',
+            )
+            lengths = row['chain_lengths']
+            _require(
+                (row['status'] == 'empty' and lengths == {})
+                or (
+                    row['status'] == 'extracted'
+                    and isinstance(lengths, dict)
+                    and lengths.keys() == set(entry['chain_ids'])
+                    and all(type(n) is int and n >= minimum for n in lengths.values())
+                ),
+                field,
+                f'Declare both extracted chain lengths or an explicit empty result for {label} in {role}.',
+            )
+            _require(
+                seen.setdefault(digest, lengths) == lengths,
+                field,
+                'The same transported PDB has conflicting extractions.',
+            )
+    return report
+
+
+def _check_hit_extraction(hit, extraction):
+    # Report order can reverse either side. Bind each span to its assigned ID.
+    for role, label, axis, end in (
+        ('queries', hit['query'], 0, 'qend'),
+        ('references', hit['target'], 1, 'tend'),
+    ):
+        if role not in extraction:
+            continue
+        lengths = extraction[role][label]['chain_lengths']
+        for pair, alignment in zip(hit['chain_pairs'], hit['alignments'], strict=True):
+            chain = pair[axis]
+            _require(
+                chain in lengths and alignment[end] <= lengths[chain],
+                'extraction_report',
+                f'Alignment on line {alignment["line"]} falls outside the extraction for {label}_{chain} in {role}.',
+            )
 
 
 def _number(text, score=True):
@@ -263,6 +386,7 @@ def read_foldseek_interface_search(
     queries,
     references,
     provenance,
+    extraction_report=None,
     experimental=False,
     skip_digestion=False,
 ):
@@ -273,14 +397,22 @@ def read_foldseek_interface_search(
     complex label. Each entry identifies the PDB SHA-256, ordered chain_ids
     and source.file. Assembly sources also require assembly and copies.
     Supply version, executable_sha256, chain_tsv_sha256, complex_report_sha256,
-    parameters and completion status in provenance. Only the two result
-    file hashes are checked here. Set experimental=True to use this profile.
+    parameters and completion status in provenance. Set experimental=True.
+
+    Optionally supply a local extraction_report JSON file and its
+    extraction_report_sha256 in provenance. A completed extraction covers
+    all queries, all references or both. Each label binds its pdb_sha256
+    to either two chain_lengths keyed by transport ID (status extracted)
+    or an empty mapping (status empty). The reader checks report bytes
+    and alignment bounds. PDB and executable hashes are producer declarations.
 
     Returns a JSON-compatible record. Each hit keeps its original one-based
     report row and directional scores. Alignments refer to extracted
     interfaces, with no inferred full-chain residue mapping. Comparisons
-    reference zero-based hit indices. Missing rows do not give a score
-    or identify why a search returned no match.
+    reference zero-based hit indices. Missing rows have no score. Only a
+    completed search with explicit empty extraction on either side can
+    yield no_interface_extracted. Missing rows of a truncated search stay
+    indeterminate. Without extraction evidence the original schema is retained.
     """
     _require(
         experimental is True,
@@ -299,28 +431,13 @@ def read_foldseek_interface_search(
     queries = _inventory(queries, 'queries')
     references = _inventory(references, 'references')
     evidence = json_copy(provenance, 'provenance')
+    _check_profile(evidence, 'provenance')
     _require(
-        isinstance(evidence, dict)
-        and evidence.get('version') == _VERSION
-        and _sha(evidence.get('executable_sha256'))
-        and evidence.get('status') in ('completed', 'truncated')
-        and isinstance(evidence.get('parameters'), dict),
+        evidence.get('status') in ('completed', 'truncated'),
         'provenance',
-        'Identify the supported executable, settings and completion state.',
+        'Identify the search completion state.',
     )
-    params = evidence['parameters']
-    _require(
-        all(
-            type(params.get(key)) in (int, float) and params[key] == value
-            for key, value in [
-                ('threads', 1),
-                ('distance_threshold_angstrom', 10),
-                ('min_interface_residues_perchain', 4),
-            ]
-        ),
-        'provenance',
-        'Expected the single-threaded 10 angstrom, four-residue profile.',
-    )
+    extraction = _read_extraction(extraction_report, evidence, queries, references)
     grouped = _chains(_lines(chain_tsv, 'chain_tsv', evidence))
     rows = _lines(complex_report, 'complex_report', evidence)
     _require(
@@ -332,25 +449,36 @@ def read_foldseek_interface_search(
     by_pair = defaultdict(list)
     for number, row in enumerate(rows, start=1):
         hit = _hit(row, number, queries, references, grouped)
+        if extraction is not None:
+            _check_hit_extraction(hit, extraction)
         by_pair[hit['query'], hit['target']].append(len(hits))
         hits.append(hit)
     _require(not grouped, 'chain_tsv', 'Unmatched chain rows remain.')
-    absent = (
-        'no_reported_match' if evidence['status'] == 'completed' else 'indeterminate'
-    )
+    query_rows = extraction.get('queries') if extraction else None
+    reference_rows = extraction.get('references') if extraction else None
     comparisons = []
     for query in queries:
         for target in references:
             indices = by_pair.get((query, target), [])
+            if indices:
+                status = 'reported'
+            elif evidence['status'] == 'truncated':
+                status = 'indeterminate'
+            elif (query_rows and query_rows[query]['status'] == 'empty') or (
+                reference_rows and reference_rows[target]['status'] == 'empty'
+            ):
+                status = 'no_interface_extracted'
+            else:
+                status = 'no_reported_match'
             comparisons.append(
                 dict(
                     query=query,
                     target=target,
-                    status='reported' if indices else absent,
+                    status=status,
                     hit_indices=indices,
                 )
             )
-    return dict(
+    result = dict(
         schema='bindingmt.foldseek_interface_search@0.1',
         provider='Foldseek-Interface',
         route='saved_local_reports',
@@ -364,3 +492,8 @@ def read_foldseek_interface_search(
         position_convention='one_based_inclusive',
         residue_correspondence='unresolved',
     )
+    if extraction is not None:
+        result.update(
+            schema='bindingmt.foldseek_interface_search@0.2', extraction=extraction
+        )
+    return result

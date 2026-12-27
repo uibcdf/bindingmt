@@ -126,6 +126,9 @@ have their own plans.
 
 ## 0.5.0 development plan
 
+The maintainer deferred this release on 27 December 2026. Continue
+development on `main` and review the exact source again when resuming.
+
 The [0.5.0 plan](releases/0.5.0_plan.md) adds a portable comparison of
 single-receptor and ensemble docking on the verified 181L site. It couples
 that workflow to the live E4 review, independent receiving and exact-candidate

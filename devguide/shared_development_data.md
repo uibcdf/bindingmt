@@ -16,6 +16,7 @@ Paths below start at `local_data/`.
 
 | Data | Relative path |
 | --- | --- |
+| [31 query extractions](validation/data/interface_search_2026-12-15/README.md#check-extraction-evidence) derived from the verified TIMs panel. | `foldseek-interface-extraction-20261227/SHA256SUMS` |
 | [Private review follow-up](validation/data/candidate_2026-12-27/README.md#verify-the-receipts) with the previously skipped tests, H5BDM controls, saved studies, Reference endpoints and excluded attempts. | `candidate-review-b12b1c07-20261227/SHA256SUMS` |
 | [Corrected candidate](validation/data/candidate_2026-12-26/README.md#verify-the-integrated-runs) with the BindingMT wheel, full suite, before and after source checks, Studio trace and installed comparisons. | `source-candidate-b12b1c07-20261226/SHA256SUMS` |
 | [Integrated viewer and Studio](validation/data/candidate_2026-12-26/README.md#integrated-viewer-and-studio) with the earlier BindingMT wheel, both notebook attempts, direct Studio transition, Qt checks and regression. | `viewer-integrated-8e7f336a-20261226/SHA256SUMS` |

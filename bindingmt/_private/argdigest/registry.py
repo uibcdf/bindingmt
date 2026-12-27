@@ -53,8 +53,10 @@ def _boolean(argument):
     return digest
 
 
-def _request_path(argument):
+def _request_path(argument, *, optional=False):
     def digest(value, caller=None):
+        if value is None and optional:
+            return None
         if not isinstance(value, (str, Path)) or not str(value):
             raise _invalid(argument, caller, 'Supply a nonempty filesystem path.')
         return Path(value)
@@ -757,6 +759,7 @@ ARGUMENT_DIGESTERS = {
     'reference_id': _optional_string('reference_id'),
     'chain_tsv': _request_path('chain_tsv'),
     'complex_report': _request_path('complex_report'),
+    'extraction_report': _request_path('extraction_report', optional=True),
     'queries': _mapping('queries'),
     'references': _mapping('references'),
     'comparisons': _declaration_value,

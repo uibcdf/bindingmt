@@ -4,7 +4,15 @@ Use Forgejo `main` for development. To inspect the original producers of
 11 panel receipts, [restore their incremental bundle](shared_development_data.md#recovering-the-040-panel-producers)
 in a disposable repository. The former local branch is unnecessary.
 
-Start with the [corrected source](checkpoints/2026-12-26_candidate_review.md#corrected-source)
+Start with the [offline extraction replay](validation/data/interface_search_2026-12-15/README.md#check-extraction-evidence).
+Use the five verified panel files and compare the generated query record
+with `foldseek-interface-extraction-20261227/queries.json` in shared
+storage. [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119)
+tracks the ten reference inputs still needed. No Foldseek binary is
+required for replay.
+
+The 0.5.0 release is on hold. For its earlier review use the
+[corrected source](checkpoints/2026-12-26_candidate_review.md#corrected-source)
 at `b12b1c07`, MolSysViewer `8e7f336a` and MolSysMT `942c8483c`.
 [Verify the integration and follow-up](validation/data/candidate_2026-12-27/README.md#verify-the-receipts)
 before rebuilding. For the next authorized full suite, [export the pinned
@@ -43,11 +51,6 @@ with MolSysViewer [`f91a6164`](https://git.uibcdf.org/MolI/molsysviewer/commit/f
 and MolSysMT `4c120436`. The requested viewer revision is now in the
 history of Forgejo `main` at `a35d909f`. Preserve the original providers
 for older wheel and notebook receipts.
-
-Replay the [31-query Foldseek-Interface panel](validation/data/interface_search_2026-12-15/README.md#replay-on-ixtlilton)
-using five shared files. Preserve the separate TSV and complex hashes.
-No executable is needed for this check. The extraction diagnostics and
-PDB transport probes have a separate scope.
 
 Use the [December 14 review](checkpoints/2026-12-14_candidate_review.md)
 for the earlier candidate pins and receipt.
