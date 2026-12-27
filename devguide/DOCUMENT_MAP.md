@@ -1,9 +1,13 @@
 # Document Map
 
+The [0.5.0 source record](releases/0.5.0.md) identifies the private tag,
+wheel, checks and limits. [Reopen its evidence](validation/data/source_0_5_0_2026-12-27/README.md)
+before comparing a successor.
+
 Use the [Foldseek-Interface runner and verification steps](validation/data/interface_search_2026-12-27/README.md),
 [offline file contract](validation/data/interface_search_2026-12-15/README.md)
 and [local qualification](archive/local_interface_search.md) for supplied dimers.
-The 0.5.0 release is on hold. Use the [private source review](releases/0.5.0_private_review.md)
+Use the [earlier private source review](releases/0.5.0_private_review.md)
 for the 35 Core criteria, E1–E5, 181L and MM/GBSA. The
 [focused checks](validation/data/candidate_2026-12-27/README.md)
 cover the previously skipped tests and saved studies on the
@@ -24,7 +28,6 @@ For changes on the original contacting residues, use the
 The [1TCD series notebook](../examples/1tcd_interface_ensemble.ipynb)
 uses an archived proposal set. See the [original reports](checkpoints/2026-12-11_interface_ensemble.md#retained-evidence)
 and the [sampling controls at 0ce915fd](checkpoints/2026-12-11_burial_sampling.md#retained-evidence).
-Exact 0.5.0 qualification remains open.
 
 See the earlier [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md)
 for the December 5 closeout. The
@@ -164,6 +167,7 @@ making a bounded contribution.
 | [releases/0.4.0.md](releases/0.4.0.md) | What does the private 0.4.0 source milestone cover, and where are the shared panel and exact-source evidence? |
 | [releases/0.5.0_plan.md](releases/0.5.0_plan.md) | How do we deliver a portable comparative receptor-ensemble docking study and qualify the complete Core-plus-Extended workflows? |
 | [releases/0.5.0_candidate.md](releases/0.5.0_candidate.md) | What passed on the exact 0.5.0 candidate and which evidence is still needed for admission? |
+| [releases/0.5.0.md](releases/0.5.0.md) | Which checks ran on the tagged source and private wheel, and which results retain earlier producers? |
 | [releases/0.1.0.md](releases/0.1.0.md) | What is the fixed private source candidate, its received evidence and its still-unpublished disposition? |
 | [archive/qualify_same_state_rescoring.md](archive/qualify_same_state_rescoring.md) | Which bounded E1/#78 profile is accepted, with which original evidence, failures and remaining broader limits? |
 | [archive/qualify_small_ligand_collection.md](archive/qualify_small_ligand_collection.md) | Which bounded E2/#81 collection, adverse control and empirical study order are accepted, and which broader scientific/public/full-plan gates remain? |

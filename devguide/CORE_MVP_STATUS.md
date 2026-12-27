@@ -128,7 +128,9 @@ installed/scientific population. Original artifact qualification remains intact.
 
 The [27 December review](releases/0.5.0_private_review.md#core-criteria)
 links each criterion to its original evidence and the private checks
-on `b12b1c07`. The historical native runs and the mapped-reference
+on `b12b1c07`. The [private 0.5.0 source record](releases/0.5.0.md)
+describes what was repeated on `e4bba9a4` and its installed wheel.
+The historical native runs and the mapped-reference
 display retain their original producers.
 
 The audit retains the 35 criteria below and the original identity of every

@@ -1,12 +1,16 @@
 # Roadmap
 
-On 27 December the maintainer deferred 0.5.0. Continue development
-on Forgejo `main`. [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119)
+On 27 December the [private 0.5.0 tag](releases/0.5.0.md) selected
+`e4bba9a4` after 4,559 passes and zero skips on Linux Python 3.14.
+Continue development on Forgejo `main` with the
+[installed baseline](validation/data/source_0_5_0_2026-12-27/README.md).
+
+[BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119)
 delivered a [bounded local Foldseek-Interface search](validation/data/interface_search_2026-12-27/README.md)
 with offline replay. Ten independently rebuilt references reproduced
 the control rows and bounded all 420 earlier chain alignments.
-The next packaging check is installed-artifact replay and optional
-execution. Keep full-chain mapping unresolved until a checked residue
+The local wheel passed offline replay and optional execution.
+Keep full-chain mapping unresolved until a checked residue
 map exists. Praxis retains reference selection and admission.
 
 The [26 December review](checkpoints/2026-12-26_candidate_review.md)
@@ -21,9 +25,8 @@ passed 4,467 tests with the same 26 skips. Its wheel mounted the panel
 once on both paths with MolSysViewer `8e7f336a`. All 26 cases passed on
 source and wheel in [separate runs with the pinned inputs](validation/data/candidate_2026-12-27/README.md#previously-skipped-tests).
 Keep the [27 December review](releases/0.5.0_private_review.md) at that
-source. Revisit [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7)
-and the [camera observation](https://git.uibcdf.org/MolI/molsysviewer/issues/414)
-when the release resumes.
+source. The [camera observation](https://git.uibcdf.org/MolI/molsysviewer/issues/414)
+remains with MolSysViewer.
 
 In the [saved panel](validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel)
 all seven misses lacked a qualifying saved pose. The [independent 7U2Z control](validation/data/openplbind_7u2z_2026-12-26/README.md)
@@ -134,7 +137,6 @@ Keep Sc experimental pending surface provenance and calibration.
 The [1TCD series notebook](../examples/1tcd_interface_ensemble.ipynb)
 uses an archived proposal set. See the [original reports](checkpoints/2026-12-11_interface_ensemble.md#retained-evidence)
 and the [sampling controls at 0ce915fd](checkpoints/2026-12-11_burial_sampling.md#retained-evidence).
-Exact 0.5.0 qualification remains open.
 
 The [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md) records the
 verified development baseline. Work resumes from a real case and a
@@ -626,9 +628,15 @@ The roadmap defines direction and gates, not dates.
 
 ## Current operational plan
 
-The [local interface search](archive/local_interface_search.md) is available
-on development sources. The private source tag and 0.5.0 qualification
-remain on hold.
+For 0.6.0 planning, start with [BindingMT #45](https://git.uibcdf.org/MolI/bindingmt/issues/45).
+Compare the [0.5.0 source and wheel inventories](validation/data/source_0_5_0_2026-12-27/README.md)
+with the declared CI inputs. Identify which provider revisions and
+metadata can be reproduced on a clean installation, including TopoMT.
+Keep the scientific producer pins fixed. Record the gaps for Python
+3.11–3.14 under [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7)
+before proposing the next validation matrix. Public Conda delivery
+remains deferred under [BindingMT #66](https://git.uibcdf.org/MolI/bindingmt/issues/66).
+
 The following release history preserves the earlier scope and producers.
 
 The [0.5.0 work plan](releases/0.5.0_plan.md) follows the private 0.4.0

@@ -4,6 +4,12 @@ Use Forgejo `main` for development. To inspect the original producers of
 11 panel receipts, [restore their incremental bundle](shared_development_data.md#recovering-the-040-panel-producers)
 in a disposable repository. The former local branch is unnecessary.
 
+For the [private 0.5.0 milestone](releases/0.5.0.md) use `e4bba9a4`.
+[Verify the retained wheel and run](validation/data/source_0_5_0_2026-12-27/README.md)
+from the later documentation commit on `main`. The source suite included
+all 26 site cases. Preserve the nine fixture hashes and compare the
+two distribution inventories before [planning the next installation](ROADMAP.md#current-operational-plan).
+
 For [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119),
 [reopen the two receipts](validation/data/interface_search_2026-12-27/README.md#repeat-the-controls)
 before running a new search. Use the December 15 panel and the
@@ -11,10 +17,9 @@ before running a new search. Use the December 15 panel and the
 The optional live check needs the exact Bioconda binary. The older TIMs
 query report and the current reference extractions came from separate
 binaries. Check their assigned spans independently. Do not combine their
-provenance. Next check the experimental API from a clean installed
-artifact when package qualification resumes.
+provenance. The 0.5.0 private wheel exercised both paths.
 
-The 0.5.0 release is on hold. For its earlier review use the
+For the earlier review use the
 [corrected source](checkpoints/2026-12-26_candidate_review.md#corrected-source)
 at `b12b1c07`, MolSysViewer `8e7f336a` and MolSysMT `942c8483c`.
 [Verify the integration and follow-up](validation/data/candidate_2026-12-27/README.md#verify-the-receipts)
@@ -187,7 +192,7 @@ BindingMT `5f4a357a` predates the reference function.
 For [shape controls](checkpoints/2026-12-12_shape_controls.md), start
 with the saved reports and offline summary. Recalculation requires the
 pinned wheel and an authorized local Rosetta tree. No backend is enabled.
-The corrected source passed 369 focused tests. Exact 0.5.0 qualification is next.
+The corrected source passed 369 focused tests. See the later [0.5.0 qualification](releases/0.5.0.md).
 
 For the transition to case-led work, start from Forgejo `main` with the
 [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md) and the

@@ -16,6 +16,7 @@ Paths below start at `local_data/`.
 
 | Data | Relative path |
 | --- | --- |
+| [Private source tag 0.5.0](validation/data/source_0_5_0_2026-12-27/README.md) with the installed wheel, full suite, provider pins, saved studies and viewer checks. | `source-0.5.0-e4bba9a4/SHA256SUMS` |
 | [Foldseek local controls and reference extractions](validation/data/interface_search_2026-12-27/README.md#repeat-the-controls) with eight BCIFs, ten rebuilt assemblies, three queries and native outputs. | `foldseek-interface-local-20261227/SHA256SUMS` |
 | [31 query extractions](validation/data/interface_search_2026-12-15/README.md#check-extraction-evidence) derived from the verified TIMs panel. | `foldseek-interface-extraction-20261227/SHA256SUMS` |
 | [Private review follow-up](validation/data/candidate_2026-12-27/README.md#verify-the-receipts) with the previously skipped tests, H5BDM controls, saved studies, Reference endpoints and excluded attempts. | `candidate-review-b12b1c07-20261227/SHA256SUMS` |

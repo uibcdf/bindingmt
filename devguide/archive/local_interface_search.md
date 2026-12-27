@@ -152,3 +152,11 @@ remote CI, public release and compatibility outside this profile are
 unmeasured for this increment. Keep 0.5.0 on hold. Full-chain mapping
 needs independent evidence before use in
 [reference assessment](https://git.uibcdf.org/MolI/bindingmt/issues/109).
+
+## Installed follow-up on 27 December 2026
+
+The later [private 0.5.0 qualification](../releases/0.5.0.md) ran the
+complete source suite and checked the installed wheel at `e4bba9a4`.
+The [receipt](../validation/data/source_0_5_0_2026-12-27/README.md) covers
+136 tests with Foldseek absent and a separate live run with all 23
+native files matching. The full-chain mapping limit still applies.

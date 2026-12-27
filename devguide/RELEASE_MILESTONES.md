@@ -126,16 +126,19 @@ have their own plans.
 
 ## 0.5.0 development plan
 
-The maintainer deferred this release on 27 December 2026. Continue
-development on `main` and review the exact source again when resuming.
+On 27 December 2026 the maintainer selected the [private source tag](releases/0.5.0.md)
+at `e4bba9a4`. Its [qualification](validation/data/source_0_5_0_2026-12-27/README.md)
+covers Linux x86_64 with Python 3.14 and a local wheel. The
+[0.6.0 planning step](ROADMAP.md#current-operational-plan) concerns the
+remaining installation and support requirements.
 
 The [0.5.0 plan](releases/0.5.0_plan.md) adds a portable comparison of
 single-receptor and ensemble docking on the verified 181L site. It couples
 that workflow to the live E4 review, independent receiving and exact-candidate
 qualification of Core plus Extended. The [private review](releases/0.5.0_private_review.md)
 maps the candidate checks on `b12b1c07` and the inherited observations.
-[BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7) retains the
-source tag decision. [MolSysViewer #414](https://git.uibcdf.org/MolI/molsysviewer/issues/414)
+[BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7) tracks
+the remaining support matrix. [MolSysViewer #414](https://git.uibcdf.org/MolI/molsysviewer/issues/414)
 tracks the earlier camera observation.
 Public installation and support retain
 their completion requirements in the release ladder. Conda publication

@@ -1,9 +1,12 @@
 # Core and Extended delivery before stabilization
 
-As of 27 December the maintainer has deferred 0.5.0.
-[Local interface retrieval](archive/local_interface_search.md) is
-available on development sources. Verify offline and live routes
-separately in the next installed qualification.
+The [private 0.5.0 source](releases/0.5.0.md) at `e4bba9a4` passed the
+Linux Python 3.14 suite with 4,559 tests and zero skips. The
+[installed checks](validation/data/source_0_5_0_2026-12-27/README.md)
+include separate offline and live [local interface retrieval](archive/local_interface_search.md).
+The [next review](ROADMAP.md#current-operational-plan) concerns supported
+dependencies and the outstanding platform evidence. Public delivery remains open.
+
 The [private source review](releases/0.5.0_private_review.md) stays at its measured revision.
 It maps each Core and Extended criterion to its original evidence and
 the checks on `b12b1c07`. The [focused runs](validation/data/candidate_2026-12-27/README.md)
@@ -161,7 +164,6 @@ provider provenance before considering adoption.
 The [1TCD series notebook](../examples/1tcd_interface_ensemble.ipynb)
 uses an archived proposal set. See the [original reports](checkpoints/2026-12-11_interface_ensemble.md#retained-evidence)
 and the [sampling controls at 0ce915fd](checkpoints/2026-12-11_burial_sampling.md#retained-evidence).
-Exact 0.5.0 qualification remains open.
 
 The [pilot handoff](checkpoints/2026-12-05_pilot_handoff.md) records the
 scope for closing the current development phase and resuming with a real case.

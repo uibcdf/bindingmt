@@ -1,15 +1,20 @@
 # BindingMT Development Guide
 
+Start with the [private 0.5.0 source tag](releases/0.5.0.md) at
+`e4bba9a4`. The [offline verification](validation/data/source_0_5_0_2026-12-27/README.md)
+covers the full Linux Python 3.14 run and the installed wheel.
+For 0.6.0 planning, [review the dependency composition](ROADMAP.md#current-operational-plan)
+before expanding the support claim.
+
 On Forgejo `main`, [run or replay a local interface search](validation/data/interface_search_2026-12-27/README.md).
 [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119) now
 covers the ten reference dimers and separate controls for missing
 interfaces and missing matches. Keep the [earlier TIMs replay](validation/data/interface_search_2026-12-15/README.md#check-extraction-evidence)
 with its original executable identity.
 
-The maintainer deferred 0.5.0 on 27 December. Keep the
-[private review](releases/0.5.0_private_review.md) and its
+Keep the [prior review](releases/0.5.0_private_review.md) and its
 [two receipts](validation/data/candidate_2026-12-27/README.md#verify-the-receipts)
-with `b12b1c07`. Revisit source selection when work on the release resumes.
+with `b12b1c07`.
 The [decision table](checkpoints/2026-12-26_candidate_review.md#what-to-resume)
 also tracks the L99A and redocking studies.
 The [earlier viewer wheels](checkpoints/2026-12-26_candidate_review.md#private-viewer-wheels)
@@ -51,7 +56,6 @@ For changes on the original contacting residues, use the
 The [1TCD series notebook](../examples/1tcd_interface_ensemble.ipynb)
 uses an archived proposal set. See the [original reports](checkpoints/2026-12-11_interface_ensemble.md#retained-evidence)
 and the [sampling controls at 0ce915fd](checkpoints/2026-12-11_burial_sampling.md#retained-evidence).
-Exact 0.5.0 qualification remains open.
 
 ## Start here
 
@@ -1177,11 +1181,12 @@ remain. The full plan and handoff name the next owners and preserved evidence.
 ## Accepted destination and present limits
 
 The accepted product scope is **Core C0–C6 plus Extended E1–E5**, bounded scientific
-qualification, independent reproducibility and public installation. Prospective
-**0.5.0** remains the functional planning milestone; stabilization uses as many
+qualification, independent reproducibility and public installation.
+[Private 0.5.0](releases/0.5.0.md) records the local evidence for this
+objective. Stabilization uses as many
 ordinary **0.x.0** releases as verified progress requires, followed by the
 **1.0.0** stable-contract decision. [BMT-048](DECISIONS.md#bmt-048--let-pre-10-versions-follow-verified-progress)
-records the open-ended version sequence. These are gates, not published versions. The separate
+records the open-ended version sequence. The separate
 fixed private 0.1.0 candidate has [its own dossier](releases/0.1.0.md).
 
 The starting profile is a declared single-state small molecule and rigid protein,
