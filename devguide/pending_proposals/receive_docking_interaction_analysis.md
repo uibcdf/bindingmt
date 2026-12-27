@@ -14,6 +14,16 @@ supersedes: []
 
 # Structured interaction analysis for docking poses
 
+## Editor replacement on the provider branch, 26 December 2026
+
+[MolSysViewer PR 412](https://git.uibcdf.org/MolI/molsysviewer/pulls/412)
+passed the [same-view retest](../validation/data/candidate_2026-12-26/README.md#viewer-panel-retest).
+The hydrophobic set remained editable after filtering. With geometry alone
+the former tag, layer, filter and edit action disappeared. All six selections
+kept the recorded counts. [BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76)
+should confirm this on the integrated revision before retiring the warning
+for newer hosts.
+
 ## Same-view notebook review, 26 December 2026
 
 The [installed review](../validation/data/candidate_2026-12-26/README.md#jupyterlab-walkthrough)
@@ -26,9 +36,8 @@ and lets the user move to para-xylene pose 4 and back. The translated
 control separates zero occurrences from missing evaluation.
 
 [BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76) retains
-the interaction review. The [stale edit form](https://git.uibcdf.org/MolI/molsysviewer/issues/411)
-still shows the old tag and filter with zero sets. Recheck the form
-after replacement when the provider supplies a fix. The
+the interaction review. On the original wheel the [stale edit form](https://git.uibcdf.org/MolI/molsysviewer/issues/411)
+showed the old tag and filter with zero sets. The
 [first-display limitation](https://git.uibcdf.org/MolI/molsysviewer/issues/410)
 and [Qt results](../validation/e4_qt_final_walkthrough.md#view-compatible-receiver)
 have distinct host scopes.

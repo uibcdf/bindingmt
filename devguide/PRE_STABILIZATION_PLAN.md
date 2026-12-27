@@ -17,9 +17,11 @@ All six selections opened and reopened on the
 [View-compatible host](validation/e4_qt_final_walkthrough.md#view-compatible-receiver)
 with the expected frame, coverage and table layout. The
 [private target](checkpoints/2026-12-26_candidate_review.md#private-source-selection)
-is `3611a93c`. [JupyterLab](validation/data/candidate_2026-12-26/README.md#jupyterlab-walkthrough)
-needs explicit workspace selection on first display and can retain an
-old edit target after replacement. Review both before tagging.
+is `3611a93c`. The [installed viewer](validation/data/candidate_2026-12-26/README.md#jupyterlab-walkthrough)
+needed explicit workspace selection and retained an obsolete edit target.
+The [source retest](checkpoints/2026-12-26_candidate_review.md#viewer-panel-retest)
+passed both cases on MolSysViewer `7f5339cf`. Confirm the reviewed
+provider revision before tagging.
 A minimum supported viewer version still
 requires a compatible published pair.
 

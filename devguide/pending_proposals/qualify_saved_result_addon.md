@@ -15,15 +15,25 @@ supersedes: []
 
 # Saved-result addon explorer
 
+## Automatic first display on the provider branch, 26 December 2026
+
+With the same BindingMT wheel, [MolSysViewer PR 412](https://git.uibcdf.org/MolI/molsysviewer/pulls/412)
+opened the five rows in a fresh kernel without a second cell. The
+[automated retest](../validation/data/candidate_2026-12-26/README.md#viewer-panel-retest)
+checked both widths, the active pose at position 4 and frame 0, and all six
+saved selections. [BindingMT #70](https://git.uibcdf.org/MolI/bindingmt/issues/70)
+should repeat this on the integrated provider. Retain the explicit step
+below for the original wheel.
+
 ## First display on the installed View pair, 26 December 2026
 
 BindingMT `3611a93c` and MolSysViewer `a35d909f` load the saved molecule,
 pose association and interactions. On first JupyterLab display the
 BindingMT add-on was enabled but the table did not appear within 23.5 s
 of the canvas. In the next cell `view.set_workspace('bindingmt')` opened
-all five rows. Use this step until [MolSysViewer #410](https://git.uibcdf.org/MolI/molsysviewer/issues/410)
-provides a supported first-display route. Verify the table, position 4
-and frame 0 on a fresh kernel before removing the instruction.
+all five rows. [MolSysViewer #410](https://git.uibcdf.org/MolI/molsysviewer/issues/410)
+tracks this behavior. Verify the table, position 4 and frame 0 in a
+fresh kernel before removing the instruction for an updated pair.
 
 The [installed notebook record](../validation/data/candidate_2026-12-26/README.md#jupyterlab-walkthrough)
 distinguishes activation from saved-state correctness and preserves

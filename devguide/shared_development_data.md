@@ -16,6 +16,7 @@ Paths below start at `local_data/`.
 
 | Data | Relative path |
 | --- | --- |
+| [MolSysViewer PR 412 retest](validation/data/candidate_2026-12-26/README.md#viewer-panel-retest) with the source viewer, initial table, interaction form before and after replacement, and regression records. | `viewer-panels-7f5339cf-20261226/SHA256SUMS` |
 | [Installed JupyterLab review](validation/data/candidate_2026-12-26/README.md#verify-the-notebook-evidence) including captures, browser and kernel reports, repeat installation checks and failed attempts. | `candidate-jupyter-3611a93c-20261226/SHA256SUMS` |
 | [December 26 results and readback](checkpoints/2026-12-26_candidate_review.md#reopen-the-shared-results) with Qt captures, two converged solvent geometries and the original 7U2Z output and independent receipt. | `candidate-results-3611a93c-20261226/SHA256SUMS` |
 | [December 26 follow-up controls](checkpoints/2026-12-26_candidate_review.md#follow-up-controls) with archived Qt comparisons, checked 7U2Z inputs and solvent replay diagnostics. | `candidate-controls-3611a93c-20261226/SHA256SUMS` |

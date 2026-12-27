@@ -86,12 +86,25 @@ environment loads installed BindingMT and MolSysViewer without their
 source paths. Its MolSysMT provider remains the verified source and
 native extension pair.
 
+The later MolSysMT `0.25.0` tag changes the computed version at the
+same `942c8483c` commit. The original script then stops at the version
+assertion. Use the [retest receipt](#viewer-panel-retest) to restrict
+each disposable clone to its recorded base tag. This reproduces
+`0.24.0+369.g942c8483c` without changing tags in any working repository.
+Verify the original receipt above and the adapter below before executing it.
+
 ```bash
 set -eu
 mkdir -p .molsyssuite
 work=$(mktemp -d "$PWD/.molsyssuite/reopen-3611a93c.XXXXXXXX")
 target="$work/receiver"
-python -I -B "$saved/recreate.py" "$target"
+retest="$root/viewer-panels-7f5339cf-20261226"
+(
+    cd "$retest"
+    echo '74b9809396cefe9a4bf915235f5279c2e1381fc79c672b2f551aa076a6a72d78  SHA256SUMS' | sha256sum -c -
+    sha256sum -c --quiet SHA256SUMS
+)
+python -I -B "$retest/reproduce.py" "$saved/recreate.py" "$target"
 (
     cd "$target/source"
     "$target/env/bin/python" -I -B devtools/check_pilot_sources.py
@@ -166,10 +179,12 @@ view = bmt.view(files / '3ptb-reordered.h5bdm', height='660px')
 view.widget
 ```
 
-**After the canvas appears**, select the workspace in the next cell.
+**On the original viewer wheel**, select the workspace in the next cell
+after the canvas appears.
 The add-on was enabled. The five rows did not appear automatically in
 the 23.5 s observation window. This selection opened Docking Explorer.
-Retest first display after [MolSysViewer #410](https://git.uibcdf.org/MolI/molsysviewer/issues/410).
+Skip this cell when testing the [proposed fix](#viewer-panel-retest)
+for [MolSysViewer #410](https://git.uibcdf.org/MolI/molsysviewer/issues/410).
 
 ```python
 view.set_workspace('bindingmt')
@@ -219,7 +234,7 @@ first. The trajectory moves from frame 0 to 3 and back. Studio has
 no interaction sets and the kernel has no stored or drawn layers.
 The last entry has three mapped poses.
 
-**The native editor can retain a previous target.** In
+**The original viewer wheel can retain a previous edit target.** In
 `records/xylene-studio.png`, Studio reports zero sets but still shows
 `Edit bindingmt:interactions:1` and the old `hydrogen_bond` filter.
 We did not submit the stale form. Treat the form as unreliable after
@@ -326,3 +341,59 @@ messages and anywidget's direct-render deprecation remain visible.
 The association diagnostic in the narrow screenshot is intentional.
 The manual check of the edit form above is outside the automated
 zero-set assertion.
+
+## Viewer panel retest
+
+[MolSysViewer PR 412](https://git.uibcdf.org/MolI/molsysviewer/pulls/412)
+passed the [two notebook checks](../../../checkpoints/2026-12-26_candidate_review.md#viewer-panel-retest)
+in one fresh JupyterLab 4.6.6 kernel. Use the walkthrough above without
+the second activation cell. After the 3PTB filter, keep the editor open.
+Return to the explorer, replace the study in the same View, and inspect
+Studio after moving to para-xylene pose 4 and back.
+
+| Observation | Evidence under `viewer-panels-7f5339cf-20261226/` |
+| --- | --- |
+| Five rows opened automatically at position 4, frame 0. Both widths and keyboard focus passed. | `review.mjs`, `records/receipt.json`, `records/narrow.png`, `records/normal.png` |
+| The editor showed `bindingmt:interactions:1` and `hydrogen_bond` after applying the filter. Only the displayed count changed. With the camera fixed, 462 pixels changed by at least 10 channel levels. | `records/editing.png`, `records/filter.json`, `evidence/pixels.json` |
+| Zero sets remained. The closed **New interaction set** form had empty tag, layer and types, all structures and no **Apply changes**. | `records/xylene-studio.png`, `records/xylene-back.json`, `afterReplacement` in `records/receipt.json` |
+| Each Python selection was received twice with two panel mounts per open. The results agreed with the earlier Qt records and the new notebook. | `check_mixed.py`, `evidence/views.json`, `evidence/negative.xml`, `evidence/view-checks.log` |
+
+The kernel checked the installed BindingMT wheel `3611a93c` and add-on,
+MolSysMT `942c8483c`, and MolSysViewer source
+[`7f5339cf`](https://git.uibcdf.org/MolI/molsysviewer/commit/7f5339cfd2dbedd4322cf3675940f705fd567748).
+The runtime from `0f5448ad` had SHA-256
+`6ab9a1e4e6f5e7185050df7d4f5edbc0ddcd0774d58d61ec5159d56505a933d2`.
+The local JS development dependency semver was 7.7.3 against 7.8.6 in
+the lockfile. The optional dependency and anywidget warnings above
+remained visible. The 18 H5BDM checks emitted one SMonitor assertion
+rewrite warning.
+
+The browser used Chrome 159 and Mesa llvmpipe with one CPU and no hardware
+GPU. The 237.24 s unit peaked at 108 sampled tasks and 1,809.6 MiB.
+Available memory stayed above 48 GiB with a 16 GiB reserve. `run.json`
+distinguishes the initial tag and adapter failures from the expected
+pre-fix regression failures. `evidence/units.json` covers the attempts
+through the consumer tests. No resource interruption occurred.
+
+### Verify both notebook records
+
+Run from BindingMT with the shared data available. The first command
+verifies the 126 original files, 110 follow-up files, matching selections,
+H5BDM test identities and editor states. The second rejects ten altered
+panel observations in memory. The [nine original controls](#verify-the-notebook-evidence)
+remain independent.
+
+```bash
+root=/fast_data_2/MolI/bindingmt/local_data
+retest="$root/viewer-panels-7f5339cf-20261226"
+check=devguide/validation/data/candidate_2026-12-26/verify_lab.py
+python -I -B "$check" "$root" --viewer
+python -I -B "$retest/falsify.py" "$check" "$retest/records/receipt.json"
+```
+
+BindingMT retains the [receipt](../../../shared_development_data.md#data-locations)
+through the integrated provider review and private tag decision. Both mounts
+passed SHA-256 and `moli-users` access checks. The manifest digest is
+`74b9809396cefe9a4bf915235f5279c2e1381fc79c672b2f551aa076a6a72d78`.
+The historical Qt and full Linux results apply to the original pair.
+Retest the accepted viewer before choosing a packaged version.

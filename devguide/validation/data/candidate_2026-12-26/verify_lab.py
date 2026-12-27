@@ -10,6 +10,9 @@ LAB = 'candidate-jupyter-3611a93c-20261226'
 LAB_SUM = 'b2d69de653890a3c98cce22857557d86a0aac5a4c30cdbb6d65f931eec635b95'
 SOURCE = 'source-candidate-3611a93c-20261226'
 DESKTOP = 'candidate-results-3611a93c-20261226'
+VIEWER = 'viewer-panels-7f5339cf-20261226'
+VIEWER_SUM = '74b9809396cefe9a4bf915235f5279c2e1381fc79c672b2f551aa076a6a72d78'
+VIEWER_HEAD = '7f5339cfd2dbedd4322cf3675940f705fd567748'
 
 
 def digest(file):
@@ -117,14 +120,42 @@ def passed_tests(path):
     return [row.get('name') for row in suite.findall('testcase')]
 
 
-def verify(root):
-    lab = root / LAB
-    hashes = inventory(lab, LAB_SUM)
+def verify_inventory(lab, expected):
+    hashes = inventory(lab, expected)
     assert {
         p.relative_to(lab).as_posix() for p in lab.rglob('*') if p.is_file()
     } == set(hashes) | {'SHA256SUMS'}
     for path, checksum in hashes.items():
         assert digest(lab / path) == checksum, path
+    return len(hashes)
+
+
+def check_editor(receipt):
+    assert receipt['automatic'] is True
+    tag = 'bindingmt:interactions:1'
+    assert receipt['editing'] == {
+        'title': f'Edit {tag}',
+        'open': True,
+        'tag': tag,
+        'layer': tag,
+        'types': 'hydrogen_bond',
+        'structures': '0',
+        'apply': True,
+    }
+    assert receipt['afterReplacement'] == {
+        'title': 'New interaction set',
+        'open': False,
+        'tag': '',
+        'layer': '',
+        'types': '',
+        'structures': 'all',
+        'apply': False,
+    }
+
+
+def verify(root, *, viewer=False):
+    lab = root / LAB
+    count = verify_inventory(lab, LAB_SUM)
     parents = read(lab / 'run.json')['parents']
     manifests = {key: inventory(root / key, value) for key, value in parents.items()}
 
@@ -151,6 +182,34 @@ def verify(root):
     views = parent(SOURCE, 'received/views.json')
     comparison = parent(SOURCE, 'received/181l-readback.json')
     qt = {row['case']: row for row in parent(DESKTOP, 'evidence/desktop.json')}
+    check_notebook(lab, views, qt, comparison)
+    print(f'{count} verified files, 6 matching selections, 18 installed H5BDM checks')
+    if viewer:
+        follow = root / VIEWER
+        count = verify_inventory(follow, VIEWER_SUM)
+        provider = read(follow / 'evidence/provider.json')
+        assert provider['head'] == VIEWER_HEAD
+        kernel = read(follow / 'records/kernel.json')
+        assert kernel['provider'] == provider
+        assert kernel['inputs'] == read(lab / 'records/kernel.json')['inputs']
+        assert read(follow / 'evidence/profile.json')['blockers'] == []
+        assert (
+            passed_tests(follow / 'evidence/negative.xml') == replay['installed_passed']
+        )
+        updated = read(follow / 'evidence/views.json')
+        assert updated == {**views, 'molsysviewer': provider['version']}
+        assert not (follow / 'records/activation.json').exists()
+        check_editor(read(follow / 'records/receipt.json'))
+        check_notebook(follow, updated, qt, comparison)
+        print(
+            f'{count} viewer files, automatic first display and a clean replacement form'
+        )
+    print(
+        'Keyboard, saved interactions, display filter, pose changes and refusal controls agree.'
+    )
+
+
+def check_notebook(lab, views, qt, comparison):
     records = lab / 'records'
     notebook = read(records / 'kernel.json')
     for package in ('bindingmt', 'molsysviewer', 'molsysmt'):
@@ -176,12 +235,6 @@ def verify(root):
     assert receipt['zero'][0] != receipt['empty'][0]
     check_interactions(records, receipt)
     assert read(lab / 'evidence/pixels.json')['count'] > 0
-    print(
-        f'{len(hashes)} verified files, 6 matching selections, 18 installed H5BDM checks'
-    )
-    print(
-        'Keyboard, saved interactions, display filter, pose changes and refusal controls agree.'
-    )
 
 
 if __name__ == '__main__':
@@ -189,4 +242,8 @@ if __name__ == '__main__':
         raise SystemExit('Verification requires assertions.')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('local_data', type=Path)
-    verify(parser.parse_args().local_data)
+    parser.add_argument(
+        '--viewer', action='store_true', help='Also verify the source viewer retest.'
+    )
+    args = parser.parse_args()
+    verify(args.local_data, viewer=args.viewer)

@@ -4,6 +4,8 @@ Start with the [current decisions](checkpoints/2026-12-26_candidate_review.md#wh
 and [candidate installation](validation/data/candidate_2026-12-26/README.md).
 Use the [notebook walkthrough](validation/data/candidate_2026-12-26/README.md#jupyterlab-walkthrough)
 for the first display, interaction filter and offline comparison across hosts.
+The [viewer panel retest](validation/data/candidate_2026-12-26/README.md#viewer-panel-retest)
+checks the same six selections on the proposed MolSysViewer changes.
 The [second turn](checkpoints/2026-12-26_candidate_review.md#admitted-results)
 links the Qt captures, converged L99A pair and saved 7U2Z evaluation.
 The [December 11 audit](checkpoints/2026-12-11_audit.md) covers earlier work.

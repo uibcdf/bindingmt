@@ -8,7 +8,7 @@
 
 | Question | Owner and evidence | Next decision |
 | --- | --- | --- |
-| Which source should we review for the private tag? | [3611a93c](#private-source-selection) carries the full Linux run and both installed wheels. Python, [Sabueso Qt](../validation/e4_qt_final_walkthrough.md#view-compatible-receiver) and [JupyterLab](../validation/data/candidate_2026-12-26/README.md#jupyterlab-walkthrough) agree on the six saved selections. | BindingMT #7 should review [explicit notebook activation](https://git.uibcdf.org/MolI/molsysviewer/issues/410) and the [stale interaction editor](https://git.uibcdf.org/MolI/molsysviewer/issues/411) before tagging. |
+| Which source should we review for the private tag? | [3611a93c](#private-source-selection) carries the full Linux run and both installed wheels. The [source viewer retest](#viewer-panel-retest) passed initial display and editor replacement. | After [MolSysViewer review](https://git.uibcdf.org/MolI/molsysviewer/pulls/412), [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7) should confirm the integrated viewer and record the exact pair before tagging. |
 | Can we release the solute? | Both [solvent minimizations](../validation/data/free_energy_solvent_2026-12-26/README.md#extension-results) converged. Restoring all constraints still moves the solutes by up to 0.00313 nm. | [BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/issues/67) should review the projected start and define common equilibration checks and a separate budget before dynamics. |
 | Can reordering rescue missed poses? | No qualifying pose was returned in the [seven panel misses](../validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel). Separately, the [single dry 7U2Z search](../validation/data/openplbind_7u2z_2026-12-26/README.md#one-admitted-search) missed at 2 Å even at its best rank. | [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100) should review the retained water shell and state assumptions before proposing another preparation. Reopen the saved output without searching. |
 
@@ -357,11 +357,37 @@ files. BindingMT retains the 126 [manifest entries](../validation/data/candidate
 through the next viewer review. The scratch installation, browser
 profiles and temporary study copies are disposable.
 
-For [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7),
-the recommendation is to wait for review of the stale edit target
-before tagging. Retest first display and the edit form against the
-next provider revision. The installed version remains
+The installed version remains
 `0.4.0+107.g3611a93c`. There is
 no 0.5.0 tag, versioned artifact, new hosted CI result or public release
 from this review. Keep the platform matrix and public support work in
 the [release ladder](../RELEASE_MILESTONES.md#proposed-ladder).
+
+### Viewer panel retest
+
+**Both notebook cases passed on the proposed viewer branch.**
+[MolSysViewer PR 412](https://git.uibcdf.org/MolI/molsysviewer/pulls/412)
+is open for provider review against `e9d18615`. The
+[source change](https://git.uibcdf.org/MolI/molsysviewer/commit/0f5448ad11a303d05c969a759634fcdde58db987)
+delivers pending navigation once after the first catalog and retires an
+editor whose set, analysis or system has changed. The
+[runtime commit](https://git.uibcdf.org/MolI/molsysviewer/commit/7f5339cfd2dbedd4322cf3675940f705fd567748)
+contains the generated bundle. BindingMT kept the selected wheel and
+MolSysMT source from the original receiving pair.
+
+| Check | Evidence and limit |
+| --- | --- |
+| [First display](https://git.uibcdf.org/MolI/molsysviewer/issues/410) | The first cell opened all five rows. Position 4, rank 1 and frame 0 agreed with the saved association. No activation fallback ran. |
+| [Interaction editor](https://git.uibcdf.org/MolI/molsysviewer/issues/411) | The live filter hid two hydrophobic contacts and preserved all five stored observations. After replacing the study and seeking to pose 4 and back, Studio showed an empty creation form and zero sets. |
+| Provider checks | Three Python and three Node regressions failed on the base. The branch passed 108 focused Python cases, 466 reporting cases, 49 selected Node cases, TypeScript, scoped Ruff and the guide index. |
+| Consumer checks | All 206 focused tests and 18 installed BindingMT H5BDM tests passed. Six reopened Python selections matched the live notebook and the original Qt records. The offline checks rejected nine altered baseline records and ten altered panel states. |
+| BindingMT guide and resources | Ruff passed on 478 files, the guide indexes were current and both reporting tests passed again. MolSysSuite `c4ce9c80` verified 95 required paths and 719 support files. |
+
+See the [replay and captures](../validation/data/candidate_2026-12-26/README.md#viewer-panel-retest).
+The provider owns integration. [BindingMT #70](https://git.uibcdf.org/MolI/bindingmt/issues/70)
+and [#76](https://git.uibcdf.org/MolI/bindingmt/issues/76) own first display
+and the editor check on the integrated revision. Record that exact provider
+and its packaging scope in [#7](https://git.uibcdf.org/MolI/bindingmt/issues/7)
+before a private tag decision. The earlier full Linux run, Qt session and
+two-wheel result keep their original provider identities. This increment
+ran no new Qt session, full suite, package build or hosted CI.
