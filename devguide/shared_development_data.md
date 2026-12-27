@@ -16,6 +16,7 @@ Paths below start at `local_data/`.
 
 | Data | Relative path |
 | --- | --- |
+| [Projected L99A starts](validation/data/free_energy_solvent_2026-12-26/README.md#verify-and-replay-the-starts) with per-crystal reports, restraint checks, negative controls and measured resources. Reuse the December 26 solvent carriers. | `mmgbsa-starts-181l-187l-20261226/SHA256SUMS` |
 | [Private viewer wheels](validation/data/candidate_2026-12-26/README.md#private-viewer-wheels), first-display traces, notebook records and the new Sabueso Qt comparison. | `viewer-wheel-3cd17c6d-20261226/SHA256SUMS` |
 | [MolSysViewer PR 412 retest](validation/data/candidate_2026-12-26/README.md#viewer-panel-retest) with the source viewer, initial table, interaction form before and after replacement, and regression records. | `viewer-panels-7f5339cf-20261226/SHA256SUMS` |
 | [Installed JupyterLab review](validation/data/candidate_2026-12-26/README.md#verify-the-notebook-evidence) including captures, browser and kernel reports, repeat installation checks and failed attempts. | `candidate-jupyter-3611a93c-20261226/SHA256SUMS` |

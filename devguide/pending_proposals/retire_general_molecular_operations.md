@@ -14,6 +14,18 @@ supersedes: []
 
 # General molecular operations belong to their provider
 
+## L99A starting positions on 2026-12-26
+
+[BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/issues/67) received
+the [two projected starts](../validation/data/free_energy_solvent_2026-12-26/README.md#projected-starts).
+MolSysMT supplied periodic model construction, map composition, atom
+selection, ordered distances, Context conversion and detached point
+restraints. OpenMM applied the original constraints. BindingMT checked
+the geometry against the archived projections and defined the
+[proposed paired trial](../mm_gbsa_openmm_study.md#paired-cost-pilot).
+All 74,000 constraints passed at zero steps. The trial still needs
+review and a compute turn. No runtime API changed.
+
 ## Binding free-energy input and evaluation on 2026-12-02
 
 The [MM/GBSA plan](../binding_free_energy_implementation_plan.md) uses

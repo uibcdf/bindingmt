@@ -42,7 +42,10 @@ preserved both solutes. Neither run converged in 2,048 callbacks.
 The separate restoration check moved solute atoms by up to 0.00313 nm.
 The [paired extension](validation/data/free_energy_solvent_2026-12-26/README.md#extension-results)
 converged at 2,295 and 2,282 iterations with identical restoration
-maxima. Review the projected starts before budgeting equilibration.
+maxima. The [projected starts](validation/data/free_energy_solvent_2026-12-26/README.md#projected-starts)
+reproduced both coordinate digests and met all constraints at zero steps.
+Review the [paired cost pilot](mm_gbsa_openmm_study.md#paired-cost-pilot)
+and obtain a separate compute turn before any dynamics.
 The [time comparison](validation/data/free_energy_queries_2026-12-14/README.md)
 covers the query stage only.
 

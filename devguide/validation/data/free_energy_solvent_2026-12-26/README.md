@@ -4,9 +4,11 @@
 [MolSysMT #759](https://git.uibcdf.org/MolI/molsysmt/issues/759) ·
 [Sampling plan](../../../mm_gbsa_openmm_study.md#before-starting-solvent-dynamics)
 
-**Current outcome.** The [paired extension](#extension-results) reached
-the optimizer criteria for both systems. The one-iteration and
-2,048-callback controls below describe earlier attempts. No dynamics ran.
+**Current outcome.** Both [solvent minimizations](#extension-results)
+converged. The [projected starts](#projected-starts) reproduced both
+coordinate digests and passed all 74,000 constraints at zero steps.
+Use those positions for the proposed [cost pilot](../../../mm_gbsa_openmm_study.md#paired-cost-pilot).
+No dynamics ran.
 
 ## What passed
 
@@ -357,9 +359,113 @@ py="$target/solvent-wheel-env/bin/python"
 "$py" -I -B "$results/history.py" "$old" "$results/relax"
 ```
 
-Before proposing equilibration, review the original constraint
-projection as the common starting convention. Require the stored
-coordinate digest, ligand map and original System for each case.
-Agree on the release protocol, checks and budget separately. No
-trajectory, sampled endpoint or affinity comparison follows from
-these minimizations.
+## Projected starts
+
+**Use the projected coordinates for both initial positions and restraint
+centers.** The H5MSM carriers still contain the pre-projection positions.
+For each crystal, [starts.py](starts.py) verifies the carrier, maps,
+optimizer summary, Recorda journal and projection against the frozen
+[extension results](../../../checkpoints/2026-12-26_candidate_review.md#reopen-the-shared-results).
+It reconstructs the original periodic System with MolSysMT, verifies
+the ligand, both maps and box, then calls `applyConstraints(1e-5)` once.
+The solvent minimizer's working copy lacks the fixed constraints.
+
+We measured each original constrained distance in the intact image
+through MolSysMT, in particle-pair order. The relative error is
+|distance / target − 1|. A value above 10⁻⁵ fails. The last two columns
+give the maxima over **all** constrained pairs, including water.
+
+| Crystal | Constraints | Outside before | Outside after | Max before | Max after |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 181L, benzene | 37,043 | 1,333 | 0 | 0.028557 | 1.7942 × 10⁻⁶ |
+| 187L, p-xylene | 36,957 | 1,336 | 0 | 0.031169 | 7.2079 × 10⁻⁶ |
+
+The table below gives maximum shifts in nm during projection only.
+The solute includes ligand and protein. Every archived displacement
+maximum matched exactly. Solvent shifts stayed below 1.54 × 10⁻¹⁵ nm.
+
+| Crystal | All solute | All ligand | Protein heavy | Ligand heavy | Heavy sites |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 181L | 0.00287096 | 0.00057402 | 0.00024172 | 0.00004818 | 1,306 + 6 |
+| 187L | 0.00313011 | 0.00129716 | 0.00026759 | 0.00010887 | 1,306 + 8 |
+
+The projected coordinate digests cover the full particle axis in nm
+as little-endian float64 triples. Both matched the original projections
+at step zero. The reports also bind each ordered list of heavy particle
+indices as little-endian int64.
+
+| Crystal | Projected coordinates SHA-256 |
+| --- | --- |
+| 181L | `8f1460d2b71f1a58c7a50acc8d0cbc4c0d76747989dfe07e6ee4a45b207001cd` |
+| 187L | `9342206a097c5bd29e9a7f817562a786c7322f9b6675ee82ef4df9807db0ee0f` |
+
+We selected non-hydrogen atoms on the dry parent and mapped them to
+their projected sites. MolSysMT returned **detached** periodic point
+restraints for 1,000, 100 and 0 kJ mol⁻¹ nm⁻². Each had the expected
+expression, parameter, indices and centers. The original System force
+count stayed fixed. No force was attached or evaluated, and we drew
+no velocities. The check establishes a reproducible geometry. Thermal
+stability, cost and ligand retention under dynamics remain open.
+
+### Verify and replay the starts
+
+BindingMT retains `mmgbsa-starts-181l-187l-20261226/` through the
+[paired cost review](../../../mm_gbsa_openmm_study.md#paired-cost-pilot).
+From the repository root, verify the shared receipt and the guide
+scripts before running them. The two JSON reports are sufficient for
+offline review. `run.json` pins the parent manifests and environment.
+
+```bash
+set -eu
+root=/fast_data_2/MolI/bindingmt/local_data
+starts="$root/mmgbsa-starts-181l-187l-20261226"
+(
+    cd "$starts"
+    echo 'e90e6c9c8107ddd8ce80cf5daae9e09bffcf392b5f20ea7ca02a3d94e67c12ab  SHA256SUMS' | sha256sum -c -
+    sha256sum -c --quiet SHA256SUMS
+)
+python -I -B - "$starts/run.json" "$root" <<'PY'
+import hashlib, json, sys
+from pathlib import Path
+run = json.loads(Path(sys.argv[1]).read_bytes())
+for name, expected in run['recipe_sha256'].items():
+    assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == expected, name
+for name, expected in run['parent_sums_sha256'].items():
+    path = Path(sys.argv[2]) / name / 'SHA256SUMS'
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, name
+PY
+```
+
+Use the [candidate installation](../candidate_2026-12-26/README.md#rebuild-the-local-installation)
+through the `reproduce.py` step, then the [solvent environment](#receiving-the-convergence-test).
+Keep the absolute `target` and `work` paths. The receiving combination
+was BindingMT wheel `0.4.0+107.g3611a93c`, MolSysMT Python `3685b7072`
+with the candidate native module, OpenMM `8.6.1.dev-b399af4` CPU with
+one thread, Python 3.14.10 and PyUnitWizard `0.29.5+5.g4b68ca4` with
+Pint, nm and ps. In a monitored workspace run each case serially.
+Use a fresh output directory and keep the original carriers read-only.
+This replay skips the optimizer.
+
+```bash
+guide="$PWD/devguide/validation/data/free_energy_solvent_2026-12-26"
+py="$target/solvent-wheel-env/bin/python"
+out=$(mktemp -d "$work/starts.XXXXXXXX")
+"$py" -I -B -m pytest --receptor=llm --import-mode=importlib -o pythonpath= \
+    --basetemp="$out/tmp" -o cache_dir="$out/cache" "$guide/test_starts.py"
+for pdb in 181L 187L; do
+    "$py" -I -B "$guide/starts.py" "$root" "$pdb" "$out/$pdb.json"
+    cmp "$out/$pdb.json" "$starts/$pdb.json"
+done
+```
+
+Both final reports matched the earlier readbacks byte for byte.
+Changing one bit in a scratch copy of the manifest or any one of the
+five input files failed before reconstruction in all 12 cases.
+[Five tests](test_starts.py) cover an unrestored bond, incorrect
+displacements or units and reordered sites under an Å/fs policy.
+The first test attempts exposed missing energy standards and a
+one-unit-in-the-last-place conversion difference. The corrected test
+keeps all other standards. Only rescaled centers permit that rounding
+difference. Centers already in nm, indices, displacement maxima and
+coordinate digests require exact agreement. See `pretest.log`,
+`fixtures.log`, `focused.xml` and `control.log` in the receipt.

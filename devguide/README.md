@@ -7,6 +7,8 @@ The [private viewer wheels](checkpoints/2026-12-26_candidate_review.md#private-v
 track the first-display regression, the revised PR and the pending integration check.
 Use the [shared results](checkpoints/2026-12-26_candidate_review.md#reopen-the-shared-results)
 to replay the Sabueso review, L99A convergence and independent 7U2Z miss.
+For L99A, [verify the projected starts](validation/data/free_energy_solvent_2026-12-26/README.md#verify-and-replay-the-starts)
+before reviewing the [proposed cost pilot](mm_gbsa_openmm_study.md#paired-cost-pilot).
 For audits of the 0.4.0 panel, the [shared producer
 history](shared_development_data.md#recovering-the-040-panel-producers)
 replaces the retired local branch.

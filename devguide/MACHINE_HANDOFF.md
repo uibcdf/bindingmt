@@ -78,8 +78,11 @@ the budget. Restore the historical MolSysMT Python provider to reproduce
 complete AMBER import reports. The newer provider adds a diagnostic.
 The [paired extension](validation/data/free_energy_solvent_2026-12-26/README.md#extension-results)
 started from the original periodic models. Both converged. The carriers
-precede the zero-step constraint projections. Verify the projected
-coordinate digests before considering a sampling protocol.
+precede the zero-step constraint projections. [Verify both starts](validation/data/free_energy_solvent_2026-12-26/README.md#verify-and-replay-the-starts)
+with the solvent wheel interpreter. Both reports reproduced exactly.
+Use the projected positions for the solute restraint centers. Review the
+[paired cost pilot](mm_gbsa_openmm_study.md#paired-cost-pilot) before
+requesting a new operator turn. No dynamics ran.
 
 Reproduce the [TIMs area comparison](checkpoints/2026-12-14_tims_area_matching.md#offline-replay)
 with the shared input ZIP and the earlier TcTIM records. Python alone

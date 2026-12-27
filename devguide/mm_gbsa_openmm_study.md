@@ -4,6 +4,7 @@ Study of 2026-12-14 for [BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/is
 [Current estimator](binding_free_energy_implementation_plan.md#available-on-the-050-development-branch)
 · [Numerical experiment](validation/data/free_energy_queries_2026-12-14/README.md)
 · [L99A pilot](#the-first-ligand-comparison)
+· [Next cost decision](#paired-cost-pilot)
 
 **Subsequent implementation.** The [execution record](validation/data/free_energy_execution_2026-12-14/README.md)
 supersedes the implementation status at the time of this review. It
@@ -383,12 +384,99 @@ started from each original periodic model. Both converged within
 and 5.4489 kJ mol⁻¹ nm⁻¹ at iterations 2,295 and 2,282 respectively.
 The 42 sampled callbacks shared with the shorter run matched exactly
 in each system. Both zero-step projections reproduced the previous
-displacement maxima. The fixed solute still needs the original
-constraints restored before release.
+displacement maxima.
 
-**Next decision for [BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/issues/67).**
-Review the displacement of each ligand and solute under the original
-System and confirm the projected coordinate digests. Specify the
-common starting convention, restraints and release schedule, stability
-checks, seeds and compute budget before admitting equilibration.
-No dynamics, sampling or new MM/GBSA endpoint has run on this pair.
+**Starting convention received.** Both [projected starts](validation/data/free_energy_solvent_2026-12-26/README.md#projected-starts)
+reproduce the full coordinate digests, ligand maps and original boxes.
+All 74,000 distances satisfy the original constraints at 10⁻⁵ after
+one projection. The maximum ligand shifts were 0.000574 nm for benzene
+and 0.001297 nm for p-xylene. Use these projected coordinates at step
+zero and as the fixed heavy-atom reference in each crystal. The two
+carriers on disk precede this correction. Only detached restraint
+parameters have been checked. No dynamics or new endpoint has run.
+
+## Paired cost pilot
+
+**Proposal for [BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/issues/67).**
+Review the settings below before requesting an Ixtlilton turn. The
+first decision concerns the cost of **two discarded 2 ps trials**.
+The six equilibration runs and any subsequent sampling require a
+separate decision based on the measurements.
+
+1. Reopen the 164-residue HIP31 pair with the [verified recipe](validation/data/free_energy_solvent_2026-12-26/README.md#verify-and-replay-the-starts).
+   Keep each starting Val111 rotamer, dry map, ligand and parameter set.
+   Preserve the original constrained System. On a fresh copy use
+   one MolSysMT periodic point restraint over the mapped protein and
+   ligand heavy atoms. Check the sites and the global parameter name
+   before creating the Context. Use ½ k d² with OpenMM's
+   [periodicdistance](https://docs.openmm.org/latest/api-python/generated/openmm.openmm.CustomExternalForce.html)
+   to the projected site. Hold those reference coordinates fixed in nm
+   through box changes. Exclude water, ions and hydrogens.
+2. Use [Langevin middle](https://docs.openmm.org/latest/api-python/generated/openmm.openmm.LangevinMiddleIntegrator.html)
+   at 302 K, 1 ps⁻¹, 2 fs, constraint tolerance 10⁻⁵, and an isotropic
+   [Monte Carlo barostat](https://docs.openmm.org/latest/api-python/generated/openmm.openmm.MonteCarloBarostat.html)
+   at 1 bar and 302 K with an attempt every 25 steps. Retain TIP3P,
+   PME, cutoffs and all original constraints. Record the modified
+   System identity separately. Verify positions and box at step zero.
+3. Reserve base seeds 18100 and 18700 for the discarded trials. For
+   later replicas keep 18101–18103 and 18701–18703. Use the base for
+   the single 302 K velocity draw, base + 100,000 for the integrator
+   and base + 200,000 for the barostat. Log all three, the software
+   versions and platform settings. Apply the [velocity constraints](https://docs.openmm.org/latest/api-python/generated/openmm.openmm.Context.html)
+   at 10⁻⁵ before stepping. Use MolSysMT `molecular_dynamics.run_steps`
+   on that Context without drawing velocities again. Check the actual
+   step and time increments after every call.
+
+**Bounded measurement.** After operator confirmation with an end time,
+allow up to 15 minutes including preparation and readback, at most
+5 minutes per crystal. Use one CPU, low priority, one thread, 128
+tasks maximum, 12 GiB maximum, no swap or GPU. Admit at 28 GiB available,
+reserve 16 GiB and stop below 17 GiB. Run the two crystals serially.
+Keep k at 1,000 kJ mol⁻¹ nm⁻² for both blocks of 500 steps per crystal.
+Measure setup and each block separately. Check finite coordinates,
+velocities, energies, temperature and density, positive volume, the
+full constraint tolerance, recovered maps and intact molecular images
+at step zero and each block end. Save the final state and reopen it
+in a fresh process. Retain failures and interrupted attempts. Stop on
+error or insufficient headroom without automatic restart.
+
+Report seconds per block, resource peaks and readback costs per
+crystal. Use the slower block of each crystal to estimate the cost of
+500 such blocks per replica for equilibration, plus setup and output.
+Report the separate estimate for 1,000 sampling blocks per replica.
+These short timings cannot establish stability or long-run throughput.
+Discard the two trial states before starting any replicas.
+
+### Proposed equilibration and review
+
+Start each of the six replicas afresh. Within a replica keep one
+Context and change only k at the two boundaries. Retain positions,
+velocities, box and random streams. Exclude all 250,000 steps per
+replica from sampling, 1,500,000 steps across the pair.
+
+| Elapsed time | Steps in block | k (kJ mol⁻¹ nm⁻²) |
+| --- | ---: | ---: |
+| 0–100 ps | 50,000 | 1,000 |
+| 100–200 ps | 50,000 | 100 |
+| 200–500 ps | 150,000 | 0 |
+
+Repeat the integrity checks every 1 ps. Record box volume, density,
+energy, temperature with the constrained degrees of freedom, Val111
+χ₁ and ligand pose after making the complex whole and fitting the
+protein backbone to its own start. Record the closest protein–ligand
+heavy-atom distance and flag every frame with no contact within 0.5 nm.
+Save a checkpoint at each boundary. Check state readback before use.
+
+For each replica compare the two final 100 ps blocks, (300, 400] and
+(400, 500] ps, with 100 reports each. Propose a mean temperature within
+5 K of 302 K in each block and at most 2% change in mean density relative
+to the first block. Treat these as screening thresholds. Require joint
+review of both crystals for failed checks, loss of contact, pose drift
+or a rotamer change. Keep all attempts visible and hold the pair until
+review. Passing these screens alone cannot establish equilibration.
+
+If admitted later, the separate 1 ns per replica would add 3,000,000
+steps in total. Count frames every 10 ps from 10 through 1,000 ps after
+equilibration, 100 per replica. Report coverage, including losses, before
+any dry endpoint. Assay termini, sensitivity to the 162-residue model,
+alternative Val111 starts and sampling precision remain unresolved.

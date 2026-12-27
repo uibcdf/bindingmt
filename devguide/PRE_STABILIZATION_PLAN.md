@@ -61,9 +61,11 @@ kept both solutes and boxes fixed. Neither minimization converged.
 The [longer tests](validation/data/free_energy_solvent_2026-12-26/README.md#results-and-decision)
 measured the displacement on restoring constraints and reached 2,048
 callbacks without convergence. The [paired extension](validation/data/free_energy_solvent_2026-12-26/README.md#paired-extension)
-converged in 2,295 and 2,282 iterations. Review the zero-step projections
-and agree on a common equilibration protocol before sampling. The exact
-assay termini and sampling precision are unresolved.
+converged in 2,295 and 2,282 iterations. Both [projected starts](validation/data/free_energy_solvent_2026-12-26/README.md#projected-starts)
+passed all constraint and detached restraint checks. Review the
+[two discarded trials](mm_gbsa_openmm_study.md#paired-cost-pilot)
+before budgeting the proposed six replicas. Dynamics, the exact assay
+termini and sampling precision remain open.
 
 The [area comparison](checkpoints/2026-12-14_tims_area_matching.md)
 found no near and discordant pair within 5% among 88 relaxed and 248

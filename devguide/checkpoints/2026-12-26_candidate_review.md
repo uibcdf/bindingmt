@@ -9,8 +9,40 @@
 | Question | Owner and evidence | Next decision |
 | --- | --- | --- |
 | Which source should we review for the private tag? | [3611a93c](#private-source-selection) carries the full Linux run with the original providers. The [private viewer wheels](#private-viewer-wheels) show why the initial mount count matters even when five rows appear. | After [MolSysViewer review](https://git.uibcdf.org/MolI/molsysviewer/pulls/412), [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7) should confirm the integrated viewer and record the exact pair before tagging. |
-| Can we release the solute? | Both [solvent minimizations](../validation/data/free_energy_solvent_2026-12-26/README.md#extension-results) converged. Restoring all constraints still moves the solutes by up to 0.00313 nm. | [BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/issues/67) should review the projected start and define common equilibration checks and a separate budget before dynamics. |
+| Which coordinates can start the L99A trial? | Both [projected starts](#l99a-projected-starts) passed all constraints at step zero. The archived carriers precede projection. | [BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/issues/67) should review the [paired cost pilot](../mm_gbsa_openmm_study.md#paired-cost-pilot) and secure an operator turn before dynamics. |
 | Can reordering rescue missed poses? | No qualifying pose was returned in the [seven panel misses](../validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel). Separately, the [single dry 7U2Z search](../validation/data/openplbind_7u2z_2026-12-26/README.md#one-admitted-search) missed at 2 Å even at its best rank. | [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100) should review the retained water shell and state assumptions before proposing another preparation. Reopen the saved output without searching. |
+
+## L99A projected starts
+
+The [zero-step replay](../validation/data/free_energy_solvent_2026-12-26/README.md#projected-starts)
+used the two converged carriers from `candidate-results-3611a93c-20261226/relax/`.
+It retained the BindingMT `3611a93c` wheel and MolSysMT `3685b7072`
+Python sources with the candidate native module. The guide additions
+on top of `4bcdfd64` are pinned in `run.json`. Both projected coordinate
+digests matched. Restoring the original constraints reduced the count
+outside tolerance from 1,333 to zero in 181L and 1,336 to zero in
+187L. Use these positions for the proposed trial. We checked detached
+restraints only. No propagation, endpoint, affinity comparison or new
+release qualification followed.
+
+BindingMT retains [the two reports and checks](../validation/data/free_energy_solvent_2026-12-26/README.md#verify-and-replay-the-starts)
+under `mmgbsa-starts-181l-187l-20261226/` through the cost review.
+The SHA-256 of `SHA256SUMS` is
+`e90e6c9c8107ddd8ce80cf5daae9e09bffcf392b5f20ea7ca02a3d94e67c12ab`.
+All 14 entries passed on both Ixtlilton mounts with access through
+`moli-users`. Five focused tests passed after correcting the alternate
+unit policy and rounding check. All 12 altered inputs failed as expected.
+On `MolI_dev@3.14` the 13 reporting and molecular delegation tests,
+Ruff lint and formatting, report indexes and shared resource inspection
+passed. MolSysSuite `c4ce9c80` counted 95 paths and 719 support files.
+
+The final checks took 37.08 and 37.07 seconds serially on CPU 13.
+Across preparation and verification, peak sampled use was 1,851.3 MiB.
+Available memory reached a low of 47.78 GiB with a 16 GiB reserve and
+no resource interruptions. The receipt keeps both earlier unit test
+failures. Review the time limits and seed allocation for the two
+discarded trials and the screening criteria for later equilibration.
+The viewer decision, hosted CI and the private tag remain open.
 
 ## Candidate boundary
 
