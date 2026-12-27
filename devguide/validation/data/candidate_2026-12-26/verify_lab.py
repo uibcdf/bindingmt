@@ -5,6 +5,7 @@ import json
 from hashlib import file_digest
 from pathlib import Path
 from xml.etree import ElementTree
+from zipfile import ZipFile
 
 LAB = 'candidate-jupyter-3611a93c-20261226'
 LAB_SUM = 'b2d69de653890a3c98cce22857557d86a0aac5a4c30cdbb6d65f931eec635b95'
@@ -13,6 +14,9 @@ DESKTOP = 'candidate-results-3611a93c-20261226'
 VIEWER = 'viewer-panels-7f5339cf-20261226'
 VIEWER_SUM = '74b9809396cefe9a4bf915235f5279c2e1381fc79c672b2f551aa076a6a72d78'
 VIEWER_HEAD = '7f5339cfd2dbedd4322cf3675940f705fd567748'
+PAIR = 'viewer-wheel-3cd17c6d-20261226'
+PAIR_SUM = '6867c30b762e0fd3649c9d9af7a61d13a8ce661a7f96aa83c4378453714d090c'
+PAIR_HEAD = '3cd17c6d299286583e0dc4de85623a120ef977ba'
 
 
 def digest(file):
@@ -153,7 +157,83 @@ def check_editor(receipt):
     }
 
 
-def verify(root, *, viewer=False):
+def check_first_display(receipt, mounts):
+    assert receipt['automatic'] is True
+    assert receipt['initial'] == {
+        'panels': 1,
+        'rows': ['pose_2', 'pose_3', 'pose_4', 'pose_1', 'pose_5'],
+        'position': 4,
+        'frame': 0,
+        'active': 'pose_1',
+        'rank': '1',
+    }
+    panel = {'addon': 'bindingmt', 'panel': 'explorer'}
+    request = {**panel, 'direction': 'send', 'action': 'panel_navigate'}
+    reply = {**panel, 'direction': 'recv', 'action': 'mount_addon_panel'}
+    assert receipt['trace'] == [request] * mounts + [reply] * mounts
+
+
+def check_installed(folder, head, binding, inputs, tests, views):
+    evidence = folder / 'evidence'
+    wheels = read(evidence / 'wheel.json')
+    assert wheels['bindingmt'] == binding
+    viewer = wheels['molsysviewer']
+    provider = read(evidence / 'provider.json')
+    assert viewer['head'] == provider['head'] == head
+    assert viewer['version'] == provider['version']
+    archive = folder / 'wheels' / viewer['wheel']
+    assert digest(archive) == viewer['sha256']
+    with ZipFile(archive) as wheel, wheel.open('molsysviewer/viewer.js') as bundle:
+        assert file_digest(bundle, 'sha256').hexdigest() == provider['sha256']
+    kernel = read(folder / 'records/kernel.json')
+    assert kernel['wheels'] == wheels and kernel['provider'] == provider
+    assert kernel['inputs'] == inputs
+    assert passed_tests(evidence / 'negative.xml') == tests
+    updated = read(evidence / 'views.json')
+    assert updated == {**views, 'molsysviewer': viewer['version']}
+    return updated
+
+
+def check_pair(root, views, comparison, binding, tests):
+    folder = root / PAIR
+    count = verify_inventory(folder, PAIR_SUM)
+    inputs = read(root / LAB / 'records/kernel.json')['inputs']
+    initial = folder / 'initial'
+    check_installed(initial, VIEWER_HEAD, binding, inputs, tests, views)
+    failed = read(initial / 'records/receipt.json')
+    assert failed['phase'] != 'complete' and failed['failure']
+    assert failed['errors'] == [
+        {
+            'phase': '3ptb-reordered',
+            'message': '[anywidget] Failed to initialize model.',
+        }
+    ]
+    assert read(initial / 'trace/kernel.json') == read(initial / 'records/kernel.json')
+    repeat = read(initial / 'trace/receipt.json')
+    assert repeat['initial'] == failed['initial'] and not repeat['errors']
+    check_first_display(repeat, 2)
+
+    updated = check_installed(folder, PAIR_HEAD, binding, inputs, tests, views)
+    host = read(folder / 'evidence/host-verified.json')
+    assert host['host_commit'] == 'c75be3c192bcb3e2682813fc16fe95f311549909'
+    for name in ('bindingmt', 'molsysviewer', 'molsysmt'):
+        assert host['origins'][name]['display_version'] == updated[name]
+    bundles = [
+        v for k, v in host['sha256'].items() if k.endswith('/molsysviewer/viewer.js')
+    ]
+    assert bundles == [read(folder / 'evidence/provider.json')['sha256']]
+    qt = {row['case']: row for row in read(folder / 'evidence/desktop.json')}
+    receipt = read(folder / 'records/receipt.json')
+    assert not (folder / 'records/activation.json').exists()
+    check_first_display(receipt, 1)
+    check_editor(receipt)
+    check_notebook(folder, updated, qt, comparison)
+    print(
+        f'{count} private pair files, one initial mount, 6 Python, Qt and notebook matches'
+    )
+
+
+def verify(root, *, viewer=False, pair=False):
     lab = root / LAB
     count = verify_inventory(lab, LAB_SUM)
     parents = read(lab / 'run.json')['parents']
@@ -184,7 +264,7 @@ def verify(root, *, viewer=False):
     qt = {row['case']: row for row in parent(DESKTOP, 'evidence/desktop.json')}
     check_notebook(lab, views, qt, comparison)
     print(f'{count} verified files, 6 matching selections, 18 installed H5BDM checks')
-    if viewer:
+    if viewer or pair:
         follow = root / VIEWER
         count = verify_inventory(follow, VIEWER_SUM)
         provider = read(follow / 'evidence/provider.json')
@@ -204,6 +284,16 @@ def verify(root, *, viewer=False):
         print(
             f'{count} viewer files, automatic first display and a clean replacement form'
         )
+    if pair:
+        binding = parent(SOURCE, 'wheel.json')['bindingmt']
+        archive = root / SOURCE / 'wheels' / binding['wheel']
+        assert digest(archive) == binding['sha256']
+        binding = {
+            **binding,
+            'head': '3611a93c32a621d0b0f1f2c7cb34d516d4687be7',
+            'version': views['bindingmt'],
+        }
+        check_pair(root, views, comparison, binding, replay['installed_passed'])
     print(
         'Keyboard, saved interactions, display filter, pose changes and refusal controls agree.'
     )
@@ -245,5 +335,10 @@ if __name__ == '__main__':
     parser.add_argument(
         '--viewer', action='store_true', help='Also verify the source viewer retest.'
     )
+    parser.add_argument(
+        '--pair',
+        action='store_true',
+        help='Include the source retest and both private viewer wheels.',
+    )
     args = parser.parse_args()
-    verify(args.local_data, viewer=args.viewer)
+    verify(args.local_data, viewer=args.viewer, pair=args.pair)

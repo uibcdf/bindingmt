@@ -8,7 +8,7 @@
 
 | Question | Owner and evidence | Next decision |
 | --- | --- | --- |
-| Which source should we review for the private tag? | [3611a93c](#private-source-selection) carries the full Linux run and both installed wheels. The [source viewer retest](#viewer-panel-retest) passed initial display and editor replacement. | After [MolSysViewer review](https://git.uibcdf.org/MolI/molsysviewer/pulls/412), [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7) should confirm the integrated viewer and record the exact pair before tagging. |
+| Which source should we review for the private tag? | [3611a93c](#private-source-selection) carries the full Linux run with the original providers. The [private viewer wheels](#private-viewer-wheels) show why the initial mount count matters even when five rows appear. | After [MolSysViewer review](https://git.uibcdf.org/MolI/molsysviewer/pulls/412), [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7) should confirm the integrated viewer and record the exact pair before tagging. |
 | Can we release the solute? | Both [solvent minimizations](../validation/data/free_energy_solvent_2026-12-26/README.md#extension-results) converged. Restoring all constraints still moves the solutes by up to 0.00313 nm. | [BindingMT #67](https://git.uibcdf.org/MolI/bindingmt/issues/67) should review the projected start and define common equilibration checks and a separate budget before dynamics. |
 | Can reordering rescue missed poses? | No qualifying pose was returned in the [seven panel misses](../validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel). Separately, the [single dry 7U2Z search](../validation/data/openplbind_7u2z_2026-12-26/README.md#one-admitted-search) missed at 2 Å even at its best rank. | [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100) should review the retained water shell and state assumptions before proposing another preparation. Reopen the saved output without searching. |
 
@@ -365,7 +365,8 @@ the [release ladder](../RELEASE_MILESTONES.md#proposed-ladder).
 
 ### Viewer panel retest
 
-**Both notebook cases passed on the proposed viewer branch.**
+**Both notebook cases passed in the first source retest.** The later
+[private wheel check](#private-viewer-wheels) also counts widget requests.
 [MolSysViewer PR 412](https://git.uibcdf.org/MolI/molsysviewer/pulls/412)
 is open for provider review against `e9d18615`. The
 [source change](https://git.uibcdf.org/MolI/molsysviewer/commit/0f5448ad11a303d05c969a759634fcdde58db987)
@@ -391,3 +392,42 @@ and its packaging scope in [#7](https://git.uibcdf.org/MolI/bindingmt/issues/7)
 before a private tag decision. The earlier full Linux run, Qt session and
 two-wheel result keep their original provider identities. This increment
 ran no new Qt session, full suite, package build or hosted CI.
+
+## Private viewer wheels
+
+**Keep BindingMT `3611a93c` under review.** The [original wheel](#integrated-source-and-wheels)
+and MolSysMT `942c8483c` stayed fixed while the viewer changed.
+The first private viewer wheel at `7f5339cf` opened the five rows, but
+JupyterLab reported an anywidget initialization error. A separate
+first-cell run recorded two requests and two mounts without the error.
+The duplicate is reproducible. The cause of the intermittent error
+remains uncertain.
+
+[MolSysViewer 814280f6](https://git.uibcdf.org/MolI/molsysviewer/commit/814280f69fdbbcdba4a92c3558eaf293fc0b0ecb)
+resolves the requested panel before asking Python to mount a widget.
+The [runtime at 3cd17c6d](https://git.uibcdf.org/MolI/molsysviewer/commit/3cd17c6d299286583e0dc4de85623a120ef977ba)
+is the revised head of [PR 412](https://git.uibcdf.org/MolI/molsysviewer/pulls/412).
+See the [wheel hashes, captures and offline checks](../validation/data/candidate_2026-12-26/README.md#private-viewer-wheels).
+
+| Scope | Observation |
+| --- | --- |
+| Controller | Two regressions failed before the change. All 54 selected Node cases passed afterwards, including entry, alternate, unknown and active panel destinations. TypeScript and 466 provider reporting tests passed. |
+| Python | Both installed pairs passed the same 18 H5BDM checks and reopened each saved selection twice. With `3cd17c6d`, 206 focused BindingMT tests passed. The test session verified the installed origins of both packages and the add-on. |
+| JupyterLab | One request and one mount opened the five-row table before the next cell. Position 4, rank 1 and frame 0 matched the reordered file. The filter left all five stored observations intact. After replacement the editor was empty and closed. No page errors or failed steps were recorded. |
+| [Sabueso Qt](../validation/e4_qt_final_walkthrough.md#private-viewer-wheel) | All six selections reopened at frame 0. The two 3PTB files preserved the active pose at positions 4 and 1. All four 181L entries matched the Python and notebook observations. |
+| Offline controls | The reader rejected 13 changes to navigation and selection and ten changes to activation and editing. |
+| BindingMT guide | Ruff passed on 478 files. Both reporting tests passed again, the indexes were current and 21 changed links resolved. MolSysSuite `c4ce9c80` verified 95 paths and 719 support files. |
+
+The PR branched from `e9d18615`. MolSysViewer `main` advanced to
+[`978044ec`](https://git.uibcdf.org/MolI/molsysviewer/commit/978044ec9e12af22087643fd7469dc77c9828bf7).
+A temporary export of Git's proposed tree passed 56 selected Node tests
+and TypeScript. With the same build version, recompiling produced the
+same JavaScript as Git's proposed combination. This check covered the
+frontend only. Both installed pairs above used the PR branch.
+
+The provider owns integration. On the accepted build, [BindingMT #70](https://git.uibcdf.org/MolI/bindingmt/issues/70)
+should count the first mount and [#76](https://git.uibcdf.org/MolI/bindingmt/issues/76)
+should verify editor replacement. Then [#7](https://git.uibcdf.org/MolI/bindingmt/issues/7)
+can record the exact pair for the private tag decision. No full suite
+ran on these PR wheels. Hosted CI, a published dependency combination,
+other platforms, tagging and release remain outside this check.

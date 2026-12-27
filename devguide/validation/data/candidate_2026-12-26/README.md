@@ -397,3 +397,100 @@ passed SHA-256 and `moli-users` access checks. The manifest digest is
 `74b9809396cefe9a4bf915235f5279c2e1381fc79c672b2f551aa076a6a72d78`.
 The historical Qt and full Linux results apply to the original pair.
 Retest the accepted viewer before choosing a packaged version.
+
+## Private viewer wheels
+
+Use the [private wheel checkpoint](../../../checkpoints/2026-12-26_candidate_review.md#private-viewer-wheels)
+for the current decision. Both tests used the original BindingMT wheel
+`3611a93c`, MolSysMT source `942c8483c` and the same three saved files.
+The viewer wheels came from clean, offline builds on
+[PR 412](https://git.uibcdf.org/MolI/molsysviewer/pulls/412).
+The first wheel remains available under `initial/` to investigate an
+intermittent initialization error.
+
+| Wheel version | SHA-256 | Location |
+| --- | --- | --- |
+| BindingMT `0.4.0+107.g3611a93c` | `87e8b0ff5b766fbcec33863de650a4a59d28cfcb17eaedca07ec2937845a7bbd` | `source-candidate-3611a93c-20261226/wheels/` |
+| MolSysViewer `0.26.0+293.g7f5339cf` | `df3e15ada63af9cf8d0ddf9936ebfa2396153835a5d80ac83989b69e8f91cc5c` | `initial/wheels/` |
+| MolSysViewer `0.26.0+295.g3cd17c6d` | `164e0dc95219dd89dcd10bd523ae05afac8eec11233133be1cdba891c2a547f0` | `wheels/` |
+
+The viewer paths start at `viewer-wheel-3cd17c6d-20261226/`.
+The new runtime from [814280f6](https://git.uibcdf.org/MolI/molsysviewer/commit/814280f69fdbbcdba4a92c3558eaf293fc0b0ecb)
+has SHA-256 `7ca7eb122688f8d8a0d832de48ef67706f9de2a6d311dd1bf255df518584fdf4`.
+The installed payloads matched the wheel members and source files for
+116 BindingMT files and 743 viewer files. The kernel verified package
+origins and runtime bytes before opening the first study.
+
+### What to inspect
+
+1. In `initial/records/receipt.json` the first table has five rows and
+   one active row, yet JupyterLab raised `[anywidget] Failed to initialize model.`
+   during the first study. Keep this full run as a failure.
+2. In a fresh first-cell replay, `initial/trace/receipt.json` recorded
+   two `panel_navigate` messages and two `mount_addon_panel` replies for
+   `bindingmt/explorer`. That replay had no page error. The trace shows
+   the duplicate work, but cannot establish why initialization failed.
+3. On `3cd17c6d`, `records/receipt.json` records one request and one
+   reply. The passive observer in `review.mjs` listens to JupyterLab's
+   kernel signal until the first screenshot. It retains direction,
+   action, add-on and panel only. Check `records/first-display.png`
+   for rank 1 at position 4. The five IDs appear in `initial.rows`.
+   The first viewport shows four rows before scrolling.
+4. Compare `records/editing.png`, `records/filter.json` and
+   `records/xylene-studio.png`. Filtering changed 462 pixels by at
+   least ten channel levels at the fixed camera. The three hydrogen
+   bonds stayed visible. Both hidden contacts remained in storage.
+   The final creation form was closed and contained no previous edit.
+5. Inspect the [Qt receipt](../../e4_qt_final_walkthrough.md#private-viewer-wheel)
+   for the same wheel pair. The host recorded the viewer runtime hash
+   and checked the Python and native provider paths. All six entries
+   matched the new notebook and Python observations.
+
+The successful notebook ran for 233.75 seconds on Linux in JupyterLab
+4.6.6 with anywidget 0.11.0, Chrome 159 and Mesa llvmpipe. All 21
+thread samples had one llvmpipe worker. No page errors or failed steps
+were recorded. The optional beartype and OpenCASTP warnings remained
+visible. Both installed H5BDM selections emitted the SMonitor assertion
+rewrite warning. The JS development tree used semver 7.7.3 with 7.8.6
+in the lockfile. The package declarations did not change.
+
+The 23 monitored steps through the frontend comparison peaked at
+1,808.4 MiB and 113 sampled tasks. Available memory stayed above
+44.3 GiB with a 16 GiB reserve, one CPU, no hardware GPU and no
+resource interruptions. See `evidence/units.json` and `run.json` for
+the unsuccessful notebook, the two failing controller tests and a
+first preview export which omitted the parent protocol files.
+
+The complete preview used `git merge-tree` on `978044ec` and
+`3cd17c6d` in scratch. With the same `814280f6` build version, the
+JavaScript from the combined sources matched Git object
+`bc9e7e3ba2ce361e683cfb5262642efe45aed3d1`. The preview passed
+56 selected Node tests and TypeScript. See `preview.sh` and
+`evidence/pair412-preview2.log`. No branch was merged. Recheck the
+actual integrated package when the provider makes it available.
+
+### Verify the private pair offline
+
+Run from this checkout with the [shared mount](../../../shared_development_data.md#data-locations).
+The Python reader includes the earlier notebook and source retest.
+It checks the exact files, viewer bundles, test identities, initial
+messages and final editor. Node reads the Qt receipts directly and
+compares the six selections with the new Python results. The last
+command tests 13 altered initial states in memory.
+
+```bash
+set -eu
+root=/fast_data_2/MolI/bindingmt/local_data
+pair="$root/viewer-wheel-3cd17c6d-20261226"
+guide=devguide/validation/data/candidate_2026-12-26
+python -I -B "$guide/verify_lab.py" "$root" --pair
+node "$guide/compare.mjs" "$pair" "$pair/evidence/views.json"
+python -I -B "$pair/falsify-pair.py" "$guide/verify_lab.py" "$pair/records/receipt.json"
+```
+
+The 211 entries in `SHA256SUMS` were checked on both site paths with
+`moli-users` access. The SHA-256 of the file is
+`6867c30b762e0fd3649c9d9af7a61d13a8ce661a7f96aa83c4378453714d090c`.
+BindingMT retains these private development wheels, scripts and records
+through the integrated viewer review and private tag decision. Keep
+the original full Linux result with its original viewer.

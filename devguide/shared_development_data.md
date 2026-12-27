@@ -16,6 +16,7 @@ Paths below start at `local_data/`.
 
 | Data | Relative path |
 | --- | --- |
+| [Private viewer wheels](validation/data/candidate_2026-12-26/README.md#private-viewer-wheels), first-display traces, notebook records and the new Sabueso Qt comparison. | `viewer-wheel-3cd17c6d-20261226/SHA256SUMS` |
 | [MolSysViewer PR 412 retest](validation/data/candidate_2026-12-26/README.md#viewer-panel-retest) with the source viewer, initial table, interaction form before and after replacement, and regression records. | `viewer-panels-7f5339cf-20261226/SHA256SUMS` |
 | [Installed JupyterLab review](validation/data/candidate_2026-12-26/README.md#verify-the-notebook-evidence) including captures, browser and kernel reports, repeat installation checks and failed attempts. | `candidate-jupyter-3611a93c-20261226/SHA256SUMS` |
 | [December 26 results and readback](checkpoints/2026-12-26_candidate_review.md#reopen-the-shared-results) with Qt captures, two converged solvent geometries and the original 7U2Z output and independent receipt. | `candidate-results-3611a93c-20261226/SHA256SUMS` |

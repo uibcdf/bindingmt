@@ -14,6 +14,16 @@ supersedes: []
 
 # Structured interaction analysis for docking poses
 
+## Installed editor check, 26 December 2026
+
+The [revised viewer wheel](../validation/data/candidate_2026-12-26/README.md#private-viewer-wheels)
+at `3cd17c6d` kept the hydrogen-bond edit filter and all five stored 3PTB
+observations. After the benzene entries and a para-xylene switch from
+pose 1 to 4 and back, the same View had zero sets and a closed creation
+form with no stale tag or edit action. [BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76)
+should verify the accepted provider build after
+[MolSysViewer review](https://git.uibcdf.org/MolI/molsysviewer/pulls/412).
+
 ## Editor replacement on the provider branch, 26 December 2026
 
 [MolSysViewer PR 412](https://git.uibcdf.org/MolI/molsysviewer/pulls/412)

@@ -20,8 +20,9 @@ with the expected frame, coverage and table layout. The
 is `3611a93c`. The [installed viewer](validation/data/candidate_2026-12-26/README.md#jupyterlab-walkthrough)
 needed explicit workspace selection and retained an obsolete edit target.
 The [source retest](checkpoints/2026-12-26_candidate_review.md#viewer-panel-retest)
-passed both cases on MolSysViewer `7f5339cf`. Confirm the reviewed
-provider revision before tagging.
+passed both cases on MolSysViewer `7f5339cf`. Its wheel still requested
+two mounts on entry. The [revised wheel](checkpoints/2026-12-26_candidate_review.md#private-viewer-wheels)
+at `3cd17c6d` requested one. Repeat on the integrated viewer before tagging.
 A minimum supported viewer version still
 requires a compatible published pair.
 

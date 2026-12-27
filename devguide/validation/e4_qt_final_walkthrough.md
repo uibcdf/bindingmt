@@ -3,6 +3,7 @@
 For the December 26 candidate use the [View-compatible receiver](#view-compatible-receiver).
 The [notebook readback](data/candidate_2026-12-26/README.md#verify-the-notebook-evidence)
 compares its six saved selections with the same wheels in Python and JupyterLab.
+For the proposed MolSysViewer fixes see the [private viewer wheel](#private-viewer-wheel).
 The historical Sabueso host `19d9ce72295af09ea3708015efdb88f83c485d51`
 includes the receiver
 from `2bb4bcb5124b333b2c83db92a1d766192441832b`. Use BindingMT
@@ -222,6 +223,25 @@ node "$scratch/controller/source/devtools/check_3ptb_receipt.mjs" \
     "$prior/qt-3ptb-reordered/receipt.json" "$prior/qt-3ptb-retained/receipt.json"
 node "$data/candidate_2026-12-26/compare.mjs" "$prior" "$views"
 ```
+
+### Private viewer wheel
+
+The [installed PR retest](data/candidate_2026-12-26/README.md#private-viewer-wheels)
+used Sabueso `c75be3c1` and Qt WebEngine 6.11.2 with BindingMT `3611a93c`
+and MolSysViewer `3cd17c6d`. Both 3PTB opens and reopens preserved
+`pose_1` at position 4 or 1. All four named 181L entries reopened in
+fresh views. The six tables matched the measurements below, including
+the one-line rank and IDs. Wrong version and association left the live
+preview intact. The 181L controls rejected missing and unknown entries.
+In retained 3PTB, keyboard inspection of position 2 kept position 1 active
+and exposed the score of −6.258 kcal/mol.
+
+The new receipt has 17 Qt captures in `qt-3ptb-reordered/`,
+`qt-3ptb-retained/`, `qt-181l/` and `inspection/`. Check
+`evidence/host-verified.json` for the package paths and runtime hash.
+Use the [offline comparison](data/candidate_2026-12-26/README.md#verify-the-private-pair-offline)
+to check these records against the notebook and Python. Keep the original
+December 26 receiver below at its original viewer revision.
 
 ### Rendered review on 26 December
 

@@ -19,10 +19,11 @@ The [notebook readback](validation/data/candidate_2026-12-26/README.md#verify-th
 checks six selections against Python and Qt with the standard library.
 On the original viewer wheel, select the BindingMT workspace after the first
 canvas appears. For [PR 412](https://git.uibcdf.org/MolI/molsysviewer/pulls/412)
-use the [source retest](validation/data/candidate_2026-12-26/README.md#viewer-panel-retest)
-and run `verify_lab.py --viewer` with the shared root. On the integrated
-viewer require automatic first display and an empty creation form after
-switching to geometry alone. Use the pinned version bases below the
+run [`verify_lab.py` with the shared root and `--pair`](validation/data/candidate_2026-12-26/README.md#private-viewer-wheels).
+It includes the earlier source retest. On the integrated viewer count one
+explorer request and one mount before the second cell. Check for page
+errors even when the five rows appear. Require an empty creation form
+after switching to geometry alone. Use the pinned version bases below the
 [installation steps](validation/data/candidate_2026-12-26/README.md#rebuild-the-local-installation)
 when later MolSysMT tags change the computed version.
 

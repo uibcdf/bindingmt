@@ -15,6 +15,18 @@ supersedes: []
 
 # Saved-result addon explorer
 
+## Initial mount count on the installed branch, 26 December 2026
+
+The [private wheel review](../validation/data/candidate_2026-12-26/README.md#private-viewer-wheels)
+found that a single visible table could hide two widget requests. The
+`7f5339cf` notebook failed with an anywidget initialization error. A
+separate first-cell trace recorded two requests and two replies without
+the error. With `3cd17c6d`, the same first display recorded one request,
+one reply and the correct active row. [BindingMT #70](https://git.uibcdf.org/MolI/bindingmt/issues/70)
+should repeat the count on the integrated provider. Keep
+[MolSysViewer #410](https://git.uibcdf.org/MolI/molsysviewer/issues/410)
+with the provider for review.
+
 ## Automatic first display on the provider branch, 26 December 2026
 
 With the same BindingMT wheel, [MolSysViewer PR 412](https://git.uibcdf.org/MolI/molsysviewer/pulls/412)
