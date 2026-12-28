@@ -1,5 +1,9 @@
 # Core and Extended delivery before stabilization
 
+Continue [scientific work](ROADMAP.md#current-operational-plan) with local
+editable installations. The maintainer deferred installation qualification
+while the suite is in development.
+
 The [private 0.5.0 source](releases/0.5.0.md) at `e4bba9a4` passed the
 Linux Python 3.14 suite with 4,559 tests and zero skips. The
 [installed checks](validation/data/source_0_5_0_2026-12-27/README.md)
@@ -7,9 +11,8 @@ include separate offline and live [local interface retrieval](archive/local_inte
 The [separate installation review](validation/data/installation_2026-12-27/README.md)
 reconstructed eight provider identities and passed 180 wheel cases and
 26 source cases on an isolated Linux 3.14 base. The declared CI revisions
-predate the tested `View` integration. BindingMT still needs an
-[installable dependency set and full platform checks](ROADMAP.md#current-operational-plan).
-Public delivery remains open.
+predate the tested `View` integration. Platform coverage and public
+delivery remain open.
 
 The [private source review](releases/0.5.0_private_review.md) stays at its measured revision.
 It maps each Core and Extended criterion to its original evidence and

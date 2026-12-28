@@ -92,8 +92,10 @@ Site and Interface paths. Requiring them and correcting the stale floor
 assertions restored the [distribution tests](../../devtools/tests/test_distribution_contract.py).
 All 152 administrative and reporting tests passed with the two pinned SDKs.
 
-BindingMT next needs a normally installed set of private providers that
-reproduces the tested `View` API and TopoMT identity. Keep the original
-CI references unchanged until the selected sources are available on the
+The maintainer deferred installation qualification on 27 December.
+[Local development](../ROADMAP.md#current-operational-plan) continues
+with editable checkouts. When this review resumes, verify that a normal
+installation reproduces the tested `View` API and TopoMT identity. Keep
+the original CI references until the selected sources are available on the
 intended route. [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7)
 owns the missing full isolated and platform checks.

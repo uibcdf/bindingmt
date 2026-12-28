@@ -1,10 +1,11 @@
 # BindingMT Development Guide
 
-Start with the [private 0.5.0 source tag](releases/0.5.0.md) at
-`e4bba9a4`. The [offline verification](validation/data/source_0_5_0_2026-12-27/README.md)
+For 0.6.0, follow the [current development plan](ROADMAP.md#current-operational-plan)
+using the local editable suite in `MolI_dev@3.14`.
+
+The [private 0.5.0 source tag](releases/0.5.0.md) points to
+`e4bba9a4`. Its [offline verification](validation/data/source_0_5_0_2026-12-27/README.md)
 covers the full Linux Python 3.14 run and the installed wheel.
-For 0.6.0, [reopen the isolated installation](validation/data/installation_2026-12-27/README.md)
-and [review the remaining dependency and platform checks](ROADMAP.md#current-operational-plan).
 
 On Forgejo `main`, [run or replay a local interface search](validation/data/interface_search_2026-12-27/README.md).
 [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119) now

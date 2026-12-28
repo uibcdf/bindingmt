@@ -1,6 +1,8 @@
 # New-machine development handoff
 
-Use Forgejo `main` for development. To inspect the original producers of
+Use Forgejo `main` and the local editable suite in `MolI_dev@3.14` for
+[current development](ROADMAP.md#current-operational-plan). Resume the
+workflow under study directly. To inspect the original producers of
 11 panel receipts, [restore their incremental bundle](shared_development_data.md#recovering-the-040-panel-producers)
 in a disposable repository. The former local branch is unnecessary.
 
@@ -9,11 +11,9 @@ For the [private 0.5.0 milestone](releases/0.5.0.md) use `e4bba9a4`.
 from the later documentation commit on `main`. The source suite included
 all 26 site cases. Preserve the nine fixture hashes.
 
-For 0.6.0 [verify the installation comparison](validation/data/installation_2026-12-27/README.md#verify-offline)
-before starting a new environment. The original 257 distributions and
-the isolated 174 are separate inventories. The [recovery command](validation/data/installation_2026-12-27/README.md#repeat-the-comparison)
-copies the scripts and lock into new scratch. Check provider identity
-in both interpreters before the [next full run](ROADMAP.md#current-operational-plan).
+If installation qualification resumes, the [comparison](validation/data/installation_2026-12-27/README.md#verify-offline)
+and [recovery command](validation/data/installation_2026-12-27/README.md#repeat-the-comparison)
+preserve the separate inventories of 257 and 174 distributions.
 
 For [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119),
 [reopen the two receipts](validation/data/interface_search_2026-12-27/README.md#repeat-the-controls)

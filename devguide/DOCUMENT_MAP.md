@@ -1,5 +1,9 @@
 # Document Map
 
+Use the [current plan](ROADMAP.md#current-operational-plan) for work in the
+local development environment. The [scientific follow-ups](checkpoints/2026-12-26_candidate_review.md#what-to-resume)
+link each open question to its saved results.
+
 The [0.5.0 source record](releases/0.5.0.md) identifies the private tag,
 wheel, checks and limits. [Reopen its evidence](validation/data/source_0_5_0_2026-12-27/README.md)
 before comparing a successor. The [installation comparison](validation/data/installation_2026-12-27/README.md)

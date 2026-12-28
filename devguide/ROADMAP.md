@@ -3,8 +3,8 @@
 On 27 December the [private 0.5.0 tag](releases/0.5.0.md) selected
 `e4bba9a4` after 4,559 passes and zero skips on Linux Python 3.14.
 Keep that [installed baseline](validation/data/source_0_5_0_2026-12-27/README.md).
-For 0.6.0 use the [isolated comparison](validation/data/installation_2026-12-27/README.md)
-and the [next installation steps](#current-operational-plan).
+Continue [scientific development](#current-operational-plan) with the
+local editable installations of BindingMT and its suite dependencies.
 
 [BindingMT #119](https://git.uibcdf.org/MolI/bindingmt/issues/119)
 delivered a [bounded local Foldseek-Interface search](validation/data/interface_search_2026-12-27/README.md)
@@ -629,23 +629,26 @@ The roadmap defines direction and gates, not dates.
 
 ## Current operational plan
 
-The [27 December installation review](validation/data/installation_2026-12-27/README.md)
-found seven stale versions and eight provider roots separated from their
-metadata. Reconstructed metadata and the smaller Linux Python 3.14 base
-passed 26 source and 180 installed checks. All 117 wheel files now have
-required paths. Keep the scientific producer pins fixed.
+For 0.6.0 development, use the local editable checkouts in
+`MolI_dev@3.14` while the suite evolves. Investigate a dependency when
+it affects the workflow being studied. Keep the original source revisions
+and inputs attached to each recorded result.
 
-1. Under [BindingMT #45](https://git.uibcdf.org/MolI/bindingmt/issues/45),
-   select installable private dependencies with the tested `View` API.
-   Verify [TopoMT metadata](https://git.uibcdf.org/MolI/topomt/issues/74)
-   from a clean installation and compare against the retained versions.
-   Keep the historical hosted and scientific profiles separate.
-2. Under [BindingMT #7](https://git.uibcdf.org/MolI/bindingmt/issues/7),
-   run the full source suite and installed selections on that isolated
-   Linux 3.14 installation. Record Python 3.11–3.13 and macOS separately.
-   The explicit local lock supplies no solver or hosted evidence.
-3. Keep public Conda delivery deferred under
-   [BindingMT #66](https://git.uibcdf.org/MolI/bindingmt/issues/66).
+One ready follow-up is [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100).
+The closest of the five [saved 7U2Z poses](validation/data/openplbind_7u2z_2026-12-26/README.md#saved-result-replay)
+was already first at 2.220 Å, outside the registered 2 Å cutoff.
+Review the [three nearby waters](pending_proposals/qualify_openplbind_references.md#7u2z-assembly-and-water-disposition)
+and the difference between deposited and experimental Tyr216 states
+before deciding whether another preparation is justified. Preserve the
+dry result and pose order.
+
+The [27 December installation review](validation/data/installation_2026-12-27/README.md)
+remains available for later distribution work. The maintainer deferred
+installation qualification while local development continues.
+[BindingMT #45](https://git.uibcdf.org/MolI/bindingmt/issues/45) retains
+dependency composition, [#7](https://git.uibcdf.org/MolI/bindingmt/issues/7)
+retains platform evidence and [#66](https://git.uibcdf.org/MolI/bindingmt/issues/66)
+retains public Conda delivery.
 
 The following release history preserves the earlier scope and producers.
 
