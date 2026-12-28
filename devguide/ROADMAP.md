@@ -657,6 +657,12 @@ All four original members matched under nm, Å and pm. PharmacophoreMT
 can repeat its annotation with its own unit policy. The broader
 sampling qualification remains with ElastNetMT.
 
+For [BindingMT #118](https://git.uibcdf.org/MolI/bindingmt/issues/118),
+the [1SUX comparison](pending_proposals/compare_reported_binding_sites.md)
+reopened both annotations and the four protein and water contact records.
+Both local cutoffs include A Phe75. Next verify whether source-specific
+assembly, atom selection or contact criteria explain the difference.
+
 The [27 December installation review](validation/data/installation_2026-12-27/README.md)
 remains available for later distribution work. The maintainer deferred
 installation qualification while local development continues.

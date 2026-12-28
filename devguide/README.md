@@ -9,6 +9,8 @@ The [three-water check](validation/data/openplbind_7u2z_shell_2026-12-27/README.
 links the verified receptor files. [Replay the four seed pairs](validation/data/openplbind_7u2z_pairs_2026-12-27/README.md)
 to inspect all 34 poses and compare their observed contacts without
 running a new search.
+The [1SUX comparison](pending_proposals/compare_reported_binding_sites.md)
+shows how to preserve two residue lists when checking local contacts.
 
 The [private 0.5.0 source tag](releases/0.5.0.md) points to
 `e4bba9a4`. Its [offline verification](validation/data/source_0_5_0_2026-12-27/README.md)

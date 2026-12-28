@@ -10,6 +10,9 @@ Use the [7U2Z receptor check](validation/data/openplbind_7u2z_shell_2026-12-27/R
 for the water atom map, the orientation control and the paired design.
 The [four completed pairs](validation/data/openplbind_7u2z_pairs_2026-12-27/README.md)
 record the recovery counts, exact inputs and offline replay.
+See [reported site definitions](pending_proposals/compare_reported_binding_sites.md)
+for source decisions and [1SUX replay](validation/data/site_1sux_2026-12-27/README.md)
+for residue mapping, separate water contacts and coverage controls.
 
 The [0.5.0 source record](releases/0.5.0.md) identifies the private tag,
 wheel, checks and limits. [Reopen its evidence](validation/data/source_0_5_0_2026-12-27/README.md)

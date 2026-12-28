@@ -38,6 +38,11 @@ retained 36 of 45 observed contacts, versus 20–21 dry. All 34 poses
 replayed. Check the specific contact changes on these saved poses.
 Keep the pilot separate and the interpretation specific to this site.
 
+The [1SUX pilot](pending_proposals/compare_reported_binding_sites.md)
+keeps ROAD and Q-BioLiP membership distinct while comparing the same
+BTS occurrence. It covers partial mapping and incompatible ligand
+controls. Review source definitions before generalizing the comparison.
+
 The [View migration](checkpoints/2026-12-25_view.md) passed 124 focused
 tests and the reordered 3PTB Python check. The integrated source passed
 4,466 tests with 26 missing-input skips. Its installed development pair

@@ -6,6 +6,11 @@ workflow under study directly. To inspect the original producers of
 11 panel receipts, [restore their incremental bundle](shared_development_data.md#recovering-the-040-panel-producers)
 in a disposable repository. The former local branch is unnecessary.
 
+For [1SUX](validation/data/site_1sux_2026-12-27/README.md#replay-and-remeasure)
+use the Sabueso comparison, `site-1sux-20261227/` and the PDB in
+MolSysMT. The two annotations remain distinct on replay. Check source
+contact definitions before interpreting A Phe75.
+
 For the [private 0.5.0 milestone](releases/0.5.0.md) use `e4bba9a4`.
 [Verify the retained wheel and run](validation/data/source_0_5_0_2026-12-27/README.md)
 from the later documentation commit on `main`. The source suite included

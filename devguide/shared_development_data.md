@@ -16,6 +16,7 @@ Paths below start at `local_data/`.
 
 | Data | Relative path |
 | --- | --- |
+| [1SUX site comparison](validation/data/site_1sux_2026-12-27/README.md#replay-and-remeasure) with saved annotations, region projections and contact profiles. Reuse the Sabueso originals and the MolSysMT PDB. | `site-1sux-20261227/SHA256SUMS` |
 | [7U2Z paired searches](validation/data/openplbind_7u2z_pairs_2026-12-27/README.md#replay-without-docking) with the echo, eight calls, 34 poses and detached reports. Keep with the shell and December 26 controls for the contact review. | `openplbind-7u2z-pairs-20261227/SHA256SUMS` |
 | [7U2Z receptor and map controls](validation/data/openplbind_7u2z_shell_2026-12-27/README.md#repeat-locally), including the mapped three-water PDBQT, software origins, readback and grid comparisons. Retain both with the December 26 controls for the paired comparison. | `openplbind-7u2z-shell-20261227/SHA256SUMS` and `openplbind-7u2z-maps-20261227/SHA256SUMS` |
 | [Saved 7U2Z pose analysis](validation/data/openplbind_7u2z_review_2026-12-27/README.md#reproduce-the-measurements) with per-atom displacements, water overlays and local software identities. Keep with the December 26 controls and results. | `openplbind-7u2z-review-20261227/SHA256SUMS` |
