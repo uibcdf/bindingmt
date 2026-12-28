@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (105)
+### Resolved (107)
 
 - [`add_displaced_search_domain_control_to_1iep_validation.md`](add_displaced_search_domain_control_to_1iep_validation.md) — [#15](https://github.com/uibcdf/bindingmt/issues/15) — Add displaced-search-domain control to 1IEP validation *(resolved, measured)*
 - [`amber_evidence_integrity.md`](amber_evidence_integrity.md) — [#112](https://git.uibcdf.org/MolI/bindingmt/issues/112) — Verify evaluated AMBER result maps offline and reimport original models on explicit input verification. *(resolved, measured)*
@@ -18,6 +18,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`batch_os_allocation_failure.md`](batch_os_allocation_failure.md) — [#106](https://github.com/uibcdf/bindingmt/issues/106) — Stop recorded batch execution on OS-level memory allocation failure. *(resolved, measured)*
 - [`box_record_coerces_invalid_vectors.md`](box_record_coerces_invalid_vectors.md) — [#85](https://github.com/uibcdf/bindingmt/issues/85) — Saved box vectors bypass scalar admission through float coercion. *(resolved, measured)*
 - [`cell_list_burial.md`](cell_list_burial.md) — [#108](https://git.uibcdf.org/MolI/bindingmt/issues/108) — Receive CPU cell-list SASA for the isolated partners and their union with explicit work and grid limits. *(resolved, measured)*
+- [`compare_reported_binding_sites.md`](compare_reported_binding_sites.md) — [#118](https://git.uibcdf.org/MolI/bindingmt/issues/118) — Compare reported BTS site memberships with explicit local contacts on the 1SUX dimer. *(resolved, measured)*
 - [`complete_molsyssuite_governance_baseline.md`](complete_molsyssuite_governance_baseline.md) — [#1](https://github.com/uibcdf/bindingmt/issues/1) — Complete the MolSysSuite governance baseline omitted from the initial seed. *(resolved, measured)*
 - [`consume_fixed_state_hydrogens.md`](consume_fixed_state_hydrogens.md) — [#41](https://github.com/uibcdf/bindingmt/issues/41) — Consume explicit fixed-state ligand hydrogen and charge stages with provenance. *(resolved, measured)*
 - [`consume_named_autodock_types.md`](consume_named_autodock_types.md) — [#43](https://github.com/uibcdf/bindingmt/issues/43) — Consume named MolSysMT AutoDock types with explicit stages and parent-label projection. *(resolved, measured)*
@@ -77,6 +78,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`qualify_pose_comparison_and_clustering.md`](qualify_pose_comparison_and_clustering.md) — [#79](https://github.com/uibcdf/bindingmt/issues/79) — Qualify provider-backed positional pose comparison and declared geometric clustering for E3. *(resolved, reproduced)*
 - [`qualify_same_state_rescoring.md`](qualify_same_state_rescoring.md) — [#78](https://github.com/uibcdf/bindingmt/issues/78) — Qualify same-state multi-pose rescoring with explicit reference and comparison evidence. *(resolved, measured)*
 - [`qualify_small_ligand_collection.md`](qualify_small_ligand_collection.md) — [#81](https://github.com/uibcdf/bindingmt/issues/81) — Qualify a bounded multi-ligand study with isolated outcomes and explicit comparison policy. *(resolved, measured)*
+- [`receive_depdigest_tracing_guide.md`](receive_depdigest_tracing_guide.md) — [#122](https://git.uibcdf.org/MolI/bindingmt/issues/122) — Receive the DepDigest SMonitor tracing correction and separate development migration notes. *(resolved, measured)*
 - [`receptor_pdbqt_atom_name_overflow.md`](receptor_pdbqt_atom_name_overflow.md) — [#44](https://github.com/uibcdf/bindingmt/issues/44) — Reject receptor atom names that overflow fixed PDBQT columns *(resolved, measured)*
 - [`recover_saved_human_case.md`](recover_saved_human_case.md) — [#58](https://github.com/uibcdf/bindingmt/issues/58) — Recover the saved 3PTB human result from verified linked evidence *(resolved, measured)*
 - [`redocking_summary_receiving_controls.md`](redocking_summary_receiving_controls.md) — [#113](https://github.com/uibcdf/bindingmt/issues/113) — Existing summary controls fail on frozen producer fields and pm/fs floating equality. *(resolved, measured)*

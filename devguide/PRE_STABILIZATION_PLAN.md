@@ -35,13 +35,22 @@ retained all nine water atoms and preserved the dry protein rows.
 In the [four registered pairs](validation/data/openplbind_7u2z_pairs_2026-12-27/README.md)
 only the three-water input recovered L7C in every block. At rank one it
 retained 36 of 45 observed contacts, versus 20–21 dry. All 34 poses
-replayed. Check the specific contact changes on these saved poses.
-Keep the pilot separate and the interpretation specific to this site.
+replayed. The [first-pose comparison](validation/data/openplbind_7u2z_contacts_2026-12-27/README.md)
+found 19 consistently restored pairs, eight on the fluorophenyl group,
+and four consistent losses. Keep the pilot separate and the conclusion
+specific to this site. Next [check 7QC5](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
+for alternative AQI placements in the tetramer before preparation.
 
-The [1SUX pilot](pending_proposals/compare_reported_binding_sites.md)
+The [1SUX pilot](archive/compare_reported_binding_sites.md)
 keeps ROAD and Q-BioLiP membership distinct while comparing the same
 BTS occurrence. It covers partial mapping and incompatible ligand
-controls. Review source definitions before generalizing the comparison.
+controls. [Applying both rules](validation/data/site_1sux_rules_2026-12-27/README.md)
+accounts for A Phe75 with a 3.975552 Å carbon pair against a 3.90 Å
+radius limit. Keep the exact database production details unverified.
+These case scripts consume MolSysMT's public molecular operations.
+The [DepDigest correction](archive/receive_depdigest_tracing_guide.md)
+changes documentation only. Keep the current requirements and review
+the migration notes before adopting a new runtime.
 
 The [View migration](checkpoints/2026-12-25_view.md) passed 124 focused
 tests and the reordered 3PTB Python check. The integrated source passed

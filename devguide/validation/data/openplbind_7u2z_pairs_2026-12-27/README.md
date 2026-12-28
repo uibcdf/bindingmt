@@ -3,7 +3,8 @@
 [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100) ·
 [Registered comparison](../openplbind_7u2z_shell_2026-12-27/paired.md) ·
 [Receptor preparation](../openplbind_7u2z_shell_2026-12-27/README.md) ·
-[Execution and readback](pairs.py)
+[Execution and readback](pairs.py) ·
+[Follow-up on the eight first poses](../openplbind_7u2z_contacts_2026-12-27/README.md)
 
 **All four seeds recovered the observed L7C pose with three fixed
 waters. None recovered it with the dry receptor.** Each successful

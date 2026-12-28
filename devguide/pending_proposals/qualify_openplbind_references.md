@@ -437,15 +437,31 @@ with waters and 2.200–2.222 Å dry. The first poses retained 36 and
 replayed without another engine call. These technical repeats leave
 transferability, the role of individual waters and affinity open.
 
+## 7U2Z individual contacts on 27 December
+
+The [eight rank-one poses](../validation/data/openplbind_7u2z_contacts_2026-12-27/README.md)
+show smaller displacements for all 25 ligand atoms with three waters
+in every block. The seven fluorophenyl atoms go from 3.671–3.712 Å
+RMSD dry to 0.397–0.412 Å with waters. Of 45 reference pairs, 19
+consistently return, four consistently disappear, 15 persist in both
+conditions, four are missing in both and three depend on the dry seed.
+The four losses fall 0.028–0.166 Å outside the cutoff. MolSysMT
+reproduced all 405 distance classifications in the reference and
+eight poses. The seven flagged water pairs in every dry overlay
+disappear with the three waters. This closes the requested comparison
+on the saved poses with no change to the search or preparation defaults.
+
 ## Acceptance and next action
 
 - For 7U2Z, preserve the prepared inputs and observed contact Site and
   Interface. Use the [saved output](../validation/data/openplbind_7u2z_2026-12-26/README.md#saved-result-replay)
-  for the original dry result. Compare individual contact changes
-  and fluorophenyl displacements in the eight saved first poses.
+  for the original dry result and the [contact replay](../validation/data/openplbind_7u2z_contacts_2026-12-27/README.md#reproduce-the-measurements)
+  for the eight first poses.
   Keep the pilot out of the [registered counts](../validation/data/openplbind_7u2z_shell_2026-12-27/paired.md).
-  For 7QC5, resolve symmetry-related ligand placements and
-  preserve the original occupancy documented above. Confirm the applicability
+  Next use MolSysMT to check operations 1 and 2 of 7QC5 assembly 1.
+  Trace AQI 201, author A and label C, altloc A and occupancy 0.50
+  from the original mmCIF into each candidate placement before
+  choosing a reference orientation. Confirm the applicability
   of the dimeric bivalent profile for 7LA9. Keep unavailable facts and failed
   admissions in the ledger. A merged assembly may omit occupancy under
   [MolSysMT #667](https://git.uibcdf.org/MolI/molsysmt/issues/667), so the

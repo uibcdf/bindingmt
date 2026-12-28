@@ -8,9 +8,11 @@ what the deposited water positions can test.
 The [three-water check](validation/data/openplbind_7u2z_shell_2026-12-27/README.md)
 links the verified receptor files. [Replay the four seed pairs](validation/data/openplbind_7u2z_pairs_2026-12-27/README.md)
 to inspect all 34 poses and compare their observed contacts without
-running a new search.
-The [1SUX comparison](pending_proposals/compare_reported_binding_sites.md)
-shows how to preserve two residue lists when checking local contacts.
+running a new search. The [rank-one review](validation/data/openplbind_7u2z_contacts_2026-12-27/README.md)
+identifies all 45 pairs and their distances in the eight first poses.
+The [1SUX comparison](archive/compare_reported_binding_sites.md)
+preserves both residue lists. Its [contact rules](validation/data/site_1sux_rules_2026-12-27/README.md)
+account for the difference at A Phe75 on the same coordinates.
 
 The [private 0.5.0 source tag](releases/0.5.0.md) points to
 `e4bba9a4`. Its [offline verification](validation/data/source_0_5_0_2026-12-27/README.md)

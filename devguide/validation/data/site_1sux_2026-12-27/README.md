@@ -1,7 +1,8 @@
 # 1SUX · two site definitions for one BTS occurrence
 
 [BindingMT #118](https://git.uibcdf.org/MolI/bindingmt/issues/118) ·
-[Resource decisions and remaining work](../../../pending_proposals/compare_reported_binding_sites.md) ·
+[Resource decisions](../../../archive/compare_reported_binding_sites.md) ·
+[Follow-up with the published criteria](../site_1sux_rules_2026-12-27/README.md) ·
 [Local comparison](compare.py) · 27 December 2026
 
 ## Protein contacts

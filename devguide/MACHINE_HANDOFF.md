@@ -8,8 +8,28 @@ in a disposable repository. The former local branch is unnecessary.
 
 For [1SUX](validation/data/site_1sux_2026-12-27/README.md#replay-and-remeasure)
 use the Sabueso comparison, `site-1sux-20261227/` and the PDB in
-MolSysMT. The two annotations remain distinct on replay. Check source
-contact definitions before interpreting A Phe75.
+MolSysMT. The [source rules](validation/data/site_1sux_rules_2026-12-27/README.md#repeat-locally)
+recover both annotations, including the A Phe75 difference.
+`site-contact-reviews-20261227/` contains the two case reviews,
+the 7U2Z distance table and the optional AlloMT input comparison.
+Use `run.json` and `evidence/projection.log` to identify the producers.
+MolSysMT `942c8483` and PyUnitWizard `e26492d6` match the original
+editable environment. Keep those identities when comparing later runs.
+Both case reports and all 405 distances matched under nm and pm.
+The 29 focused tests passed with Pytest Receptor. No full suite, wheel
+or hosted validation accompanied this review. Repeat from the repository
+root in Bash under the [local limits](local_development_resources.md).
+
+```bash
+python -B -m pytest --receptor=llm \
+  devtools/tests/test_{binding_contact_reviews,1sux_sites}.py \
+  devtools/tests/test_7u2z_{pairs,review,maps,shell}.py \
+  tests/test_reporting_protocol.py
+```
+
+Use the [received DepDigest guide](archive/receive_depdigest_tracing_guide.md)
+for caller tracing and the boundary between 0.15.2 and development
+source. Continue local work on Python 3.14.
 
 For the [private 0.5.0 milestone](releases/0.5.0.md) use `e4bba9a4`.
 [Verify the retained wheel and run](validation/data/source_0_5_0_2026-12-27/README.md)
@@ -380,8 +400,10 @@ from `openplbind-7u2z-shell-20261227/` and
 verified local inputs in task scratch. [Reopen the four seed pairs](validation/data/openplbind_7u2z_pairs_2026-12-27/README.md#replay-without-docking)
 with `openplbind-7u2z-pairs-20261227/`, the shell and December 26
 controls. This replay needs no Vina. It reproduces all 34 poses and
-the four recoveries with fixed waters. Use those results for the
-first-pose contact review.
+the four recoveries with fixed waters. [Replay the eight first poses](validation/data/openplbind_7u2z_contacts_2026-12-27/README.md#reproduce-the-measurements)
+to verify all 45 contact histories and 405 distances. Next check the
+[7QC5 AQI placements](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
+against the original assembly, altloc and occupancy with MolSysMT.
 
 The original scientific panel stays paused at its recorded template assessment.
 

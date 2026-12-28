@@ -646,9 +646,13 @@ all seven unchanged at written precision.
 All [four registered pairs](validation/data/openplbind_7u2z_pairs_2026-12-27/README.md)
 recovered the reference with three waters and none did in the dry
 condition. Detached readback reproduced all 34 poses. The pilot stays
-separate. Next use the saved first poses to check which fluorophenyl
-displacements decreased and which exact protein contacts returned.
+separate. The [rank-one comparison](validation/data/openplbind_7u2z_contacts_2026-12-27/README.md)
+found all 25 atoms closer to the reference in every block. Nineteen
+observed contacts consistently return with waters and four disappear.
 This one known site cannot determine a general water policy.
+Next map [7QC5 assembly 1](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
+with MolSysMT. Check the symmetry-related AQI placements against
+the original altloc and occupancy before choosing an orientation.
 
 For [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103),
 the [181L reader and exporter](pending_proposals/export_binding_site_ensembles.md#exact-coordinate-readback-on-27-december)
@@ -658,10 +662,17 @@ can repeat its annotation with its own unit policy. The broader
 sampling qualification remains with ElastNetMT.
 
 For [BindingMT #118](https://git.uibcdf.org/MolI/bindingmt/issues/118),
-the [1SUX comparison](pending_proposals/compare_reported_binding_sites.md)
-reopened both annotations and the four protein and water contact records.
-Both local cutoffs include A Phe75. Next verify whether source-specific
-assembly, atom selection or contact criteria explain the difference.
+the [1SUX comparison](archive/compare_reported_binding_sites.md)
+reopened both annotations and the four protein and water records.
+The [published site criteria](validation/data/site_1sux_rules_2026-12-27/README.md)
+recover three ROAD groups and two Q-BioLiP groups on one dimer.
+Keep this as a case study until a second mapped input needs a shared
+comparison. MolSysMT provides the reusable molecular operations.
+
+The [DepDigest guide receipt](archive/receive_depdigest_tracing_guide.md)
+records the tracing correction and the separate development migration
+notes. The admitted Python badge covers 3.11–3.13. The required
+source range still includes 3.14.
 
 The [27 December installation review](validation/data/installation_2026-12-27/README.md)
 remains available for later distribution work. The maintainer deferred

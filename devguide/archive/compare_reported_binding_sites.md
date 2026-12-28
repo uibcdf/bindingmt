@@ -1,9 +1,9 @@
 ---
 summary: Compare reported BTS site memberships with explicit local contacts on the 1SUX dimer.
 issue: https://git.uibcdf.org/MolI/bindingmt/issues/118
-status: partial
+status: resolved
 opened: 2026-12-27
-closed:
+closed: 2026-12-27
 verification: measured
 area: [binding-site, interoperability, scientific-validation]
 guard: devtools/tests/test_1sux_sites.py
@@ -43,23 +43,33 @@ need for a general operation. Use MolSysMT for molecular correspondence.
 | Resource | BindingMT decision |
 | --- | --- |
 | ROAD | Use `1SUX_B401BTS` as a mapped three-residue reference. Keep the functional set and its minimum distance separate from the ligand contacts. |
-| Q-BioLiP | Retain `BL554375` as an independent definition with two listed addresses. Assembly identity and source contact rules need review before explaining the difference. |
+| Q-BioLiP | Retain `BL554375` as an independent two-residue definition. The [radius control](../validation/data/site_1sux_rules_2026-12-27/README.md) reproduces its membership on the same dimer. |
 | PDBe | Preserve `bm8` as a third source with its two water interactions. The local distance profile has separate semantics. |
-| ASBench | Defer intake until authorized access, redistribution conditions and overlap with related datasets, structures and families are established. Coordinate the site-recovery question through [AlloMT #35](https://git.uibcdf.org/MolI/allomt/issues/35). |
+| ASBench | Defer acquisition. The [AlloMT review](https://git.uibcdf.org/MolI/allomt/src/commit/4a0038de95325148aa266d69936d2a48e04b261e/devguide/site_recovery_references.md#resource-decisions) documents research-only access, redistribution restrictions, ASD ancestry and PASSer training overlap. An authorized subset would need site, structure and family checks. |
+
+For [AlloMT #35](https://git.uibcdf.org/MolI/allomt/issues/35) the
+[file comparison](../validation/data/site_1sux_rules_2026-12-27/README.md#independent-file-comparison)
+establishes a common atom axis and identical coordinates on import.
+Site recovery remains AlloMT's separate question.
 
 ## What was refuted
 
 Both 4.0 and 4.5 Å local heavy-atom cutoffs retain A Phe75 on the
 fixed input. Switching between those two limits cannot reproduce its
-omission in Q-BioLiP. Withholding its map yields an unassessed address.
-No source is treated as ground truth by majority vote.
+omission in Q-BioLiP. The [published criteria applied locally](../validation/data/site_1sux_rules_2026-12-27/README.md#rules-assembly-and-atoms)
+give 30 pairs across three groups for ROAD and 13 across two for
+the radius screen. All seven A Phe75 pairs fail the latter. The
+closest carbon pair is 3.975552 Å apart against a 3.90 Å limit.
+Withholding its map instead yields an unassessed address. No source
+is treated as ground truth by majority vote.
 
 ## Scope and exclusions
 
 The separate Enamine ALK-5 proposal could exercise [prepared batch docking](../../bindingmt/batch.py)
 with a user-supplied, authorized collection and a defined receptor.
 Preserve compound and state identities, explicit preparation and each
-`DockingOutcome`. The iterator accepts prepared problems. It does
+`DockingOutcome`. The `dock_many` iterator accepts prepared problems.
+Use `on_error='record'` to keep supported item failures. It does
 not directly ingest a vendor catalog. Catalog membership provides no
 activity evidence. No purchase, library acquisition or screening was
 part of this review.
@@ -67,8 +77,10 @@ part of this review.
 ## Acceptance criteria
 
 The two memberships, explicit coverage, altered ligand and partial
-map controls, and fresh-process readback are complete for this input.
-Next check the original methods for assembly choice, atom filters and
-minimum contact counts against the saved pair counts. Record which
-differences the supplied sources can explain. Leave unsupported causes
-unknown. Sabueso owns source provenance and BindingMT owns the comparison.
+map controls, fresh-process readback and source rule comparison are
+complete for this input. The [strict-boundary guards](../../devtools/tests/test_binding_contact_reviews.py)
+cover equality, incomplete evidence and unit changes. The actual
+database builders' atom preparation and radii remain unverified.
+Sabueso owns source provenance, MolSysMT owns reusable molecular
+operations and BindingMT owns this comparison. Revisit a general
+comparison API only if another mapped example requires it.
