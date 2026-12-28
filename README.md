@@ -40,6 +40,12 @@ development dependencies. Public delivery through `uibcdf` Conda has its
 Use the [worked cases](examples/README.md) to choose a runnable example,
 replay a benchmark or locate the tests for a supported workflow.
 
+The [binding site cookbook](examples/binding_cases/README.md) walks through
+four real structures. Start with the PDB bundled with MolSysMT to compare
+site definitions on 1SUX. Then inspect the effect of waters on 7U2Z,
+separate ligand orientations on 7QC5 or map both sides of the 7LA9 dimer.
+Each recipe links its expected output to the underlying measurements.
+
 Internal development now uses [private Forgejo](https://git.uibcdf.org/MolI/bindingmt)
 and the maintainer-selected `MolI_dev@3.14` workspace. The
 [continuity checkpoint](devguide/checkpoints/2026-11-19_forgejo_continuity.md)

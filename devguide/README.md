@@ -2,6 +2,10 @@
 
 For 0.6.0, follow the [current development plan](ROADMAP.md#current-operational-plan)
 using the local editable suite in `MolI_dev@3.14`.
+The [binding site cookbook](../examples/binding_cases/README.md)
+connects 1SUX, 7U2Z, 7QC5 and 7LA9 to the measurements below.
+The [7LA9 dimer](validation/data/openplbind_7la9_2026-12-27/README.md)
+keeps both receptor chains and records the solvent contacts separately.
 The [7QC5 tetramer](validation/data/openplbind_7qc5_2026-12-27/README.md)
 shows which AQI orientations share a site and how to replay the
 contact comparison under alternative protein coordinates.

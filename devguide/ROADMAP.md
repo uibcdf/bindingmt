@@ -654,11 +654,17 @@ This one known site cannot determine a general water policy.
 [7QC5 assembly 1](validation/data/openplbind_7qc5_2026-12-27/README.md) gives two sites
 with two mutually exclusive orientations each. Compare the indexed
 site against C and I separately. MolSysMT retained all 4,140 primary
-occupancies. Resolve alternative locations on the asymmetric unit
-until both orders give identical coordinates under
-[MolSysMT #800](https://git.uibcdf.org/MolI/molsysmt/issues/800).
-Next [review 7LA9](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
-for bivalent placement across two protein partners.
+occupancies. The [provider check](validation/data/openplbind_7qc5_2026-12-27/README.md#provider-confirmation)
+confirmed both orders on MolSysMT `b003b8a3`. Resolve alternative
+locations on the asymmetric unit on the older editable revision.
+
+The [7LA9 dimer](validation/data/openplbind_7la9_2026-12-27/README.md)
+has 115 direct XR7 pairs across chains C and E, nine nearby waters
+and one nearby EDO. Keep the two-chain site and solvent records
+separate. Next [check XR7 chemistry and the two receptor chains](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
+through MolSysMT before preparation. The [cookbook](../examples/binding_cases/README.md)
+connects these cases and 1SUX with their executed examples. All 447
+focused tests passed locally. Remote CI remains unassessed for this work.
 
 For [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103),
 the [181L reader and exporter](pending_proposals/export_binding_site_ensembles.md#exact-coordinate-readback-on-27-december)

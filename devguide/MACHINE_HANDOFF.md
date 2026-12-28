@@ -6,15 +6,26 @@ workflow under study directly. To inspect the original producers of
 11 panel receipts, [restore their incremental bundle](shared_development_data.md#recovering-the-040-panel-producers)
 in a disposable repository. The former local branch is unnecessary.
 
+Start with the [binding site cookbook](../examples/binding_cases/README.md)
+or [replay 7LA9](validation/data/openplbind_7la9_2026-12-27/README.md#replay-offline)
+from `openplbind-7la9-20261227/` using `previous.json` from the 7QC5
+directory. The 115 protein pairs span C and E. Check the XR7 state
+and the two protein chains against this [reference](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
+before preparation. The four recipes and 447 focused tests passed in
+`MolI_dev@3.14` with optional test packages in scratch. `run.json`,
+`evidence/review.log` and `evidence/fixtures.log` identify the producers
+and checks. No full suite or hosted CI ran for this increment.
+
 [Replay 7QC5](validation/data/openplbind_7qc5_2026-12-27/README.md#replay-offline)
 from `openplbind-7qc5-20261227/`. The four AQI placements, interfaces,
 footprints and sites reopen without an engine. The 437 focused tests
 passed in `MolI_dev@3.14` with optional test dependencies in scratch.
 Use `run.json` and `evidence/review2.log` for exact inputs and
-provider identities. [Resolve alternatives before assembly](validation/data/openplbind_7qc5_2026-12-27/README.md#order-of-operations)
-pending [MolSysMT #800](https://git.uibcdf.org/MolI/molsysmt/issues/800).
-Keep the indexed C/I site separate from D/J. Next check the
-[7LA9 dimer](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action).
+provider identities. Resolve alternatives before assembly on `942c8483`.
+The [provider check](validation/data/openplbind_7qc5_2026-12-27/README.md#provider-confirmation)
+confirmed both orders on MolSysMT `b003b8a3`. Its separate output is
+`openplbind-7la9-20261227/evidence/control.log`. Keep the indexed C/I
+site separate from D/J.
 
 For [1SUX](validation/data/site_1sux_2026-12-27/README.md#replay-and-remeasure)
 use the Sabueso comparison, `site-1sux-20261227/` and the PDB in

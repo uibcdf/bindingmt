@@ -6,6 +6,11 @@ Use the [development checkout](../devguide/README.md) and the
 [shared data guide](../devguide/shared_development_data.md) for the private
 archives on Ixtlilton.
 
+The [binding site cookbook](binding_cases/README.md) has four short
+recipes with expected results. [Start with 1SUX](binding_cases/README.md#1sux)
+using the PDB included with MolSysMT. No network or shared archive is
+needed for that example.
+
 ## What you can run
 
 | Goal | Starting point | Result you can inspect |
@@ -37,11 +42,16 @@ for applicability, input requirements and diagnostics.
 | **T4 lysozyme L99A–p-xylene · matched AMBER models** | Separate one-frame and four-frame MM/GBSA controls verify the numerical endpoint, inherited partner parameters, reordered frames and a refusal for changed impropers. [One-frame control](../devguide/validation/data/free_energy_lysozyme_positive_2026-12-02/README.md) · [Four-frame control](../devguide/validation/data/free_energy_lysozyme_relaxation_2026-12-02/README.md) |
 | **2PK4 and a saved TopoMT PISA reference** | The 2PK4 example reuses a source-bound pocket during mapped receptor preparation and Vina staging. The PISA example projects reported contacts and recovers their original source context. [Mapped pocket](../devguide/checkpoints/2026-11-24_topomt_source_frame.md#production-mapped-receptor-admission) · [Preserved interface](preserved_interface/README.md) |
 | **181L with 4W52 and 4W59** | The ensemble handoff exercises per-occurrence sites, chemical states, ordered maps and accessibility controls. PharmacophoreMT received both prepared crystals and compared results in a six-receptor run. Physical access remains unresolved for both crystals. [Manifest, controls and consumer results](../devguide/pending_proposals/export_binding_site_ensembles.md) |
-| **7U2Z, 7QC5 and 7LA9 · OpenPLBind v2** | The three source addresses and assay provenance were verified. BindingMT has a saved observed Site and Interface for 7U2Z. Its dry redocking attempt stopped at its resource limit, with zero saved poses. [Case and offline metadata evidence](../devguide/pending_proposals/qualify_openplbind_references.md) |
+| **1SUX · BTS** | Locate the Phe75 pair that separates two residue lists on identical coordinates. [Recipe](binding_cases/README.md#1sux) · [Rules and controls](../devguide/validation/data/site_1sux_rules_2026-12-27/README.md) |
+| **7U2Z · L7C** | Inspect the [interrupted attempt and subsequent five-pose pilot](../devguide/validation/data/openplbind_7u2z_2026-12-26/README.md) separately from the 34 poses in [four paired searches](../devguide/validation/data/openplbind_7u2z_pairs_2026-12-27/README.md). [Compare the first poses](binding_cases/README.md#7u2z) |
+| **7QC5 · AQI** | Distinguish two alternative orientations at each of two sites in the tetramer. [Recipe](binding_cases/README.md#7qc5) · [Atom maps and alternate coordinates](../devguide/validation/data/openplbind_7qc5_2026-12-27/README.md) |
+| **7LA9 · XR7** | Measure one ligand against chains C and E separately and together. Keep waters and ethylene glycol outside the protein footprint. [Recipe](binding_cases/README.md#7la9) · [Dimer and environment](../devguide/validation/data/openplbind_7la9_2026-12-27/README.md) |
 | **Mouse MDM2–p53 · saved HADDOCK3 tutorial** | Two native protein–peptide models exercise H5BDM transport, original score and stage provenance and independent complex geometry by pose ID. This recipe starts from archived poses made by HADDOCK3. [Saved-geometry recipe](../devguide/validation/haddock3_saved_pose_receiving.md) |
 | **TIMs · 1TPD and 2JK2** | Both chain assignments per template exercise the alignment ambiguity guard on the retained de novo monomer. A constructed complex independently verifies coordinate replay and interface projection. [Placement controls and offline replay](../devguide/archive/rigid_template_complex_placement.md#receiving) |
 | **Four-ion and reported-energy fixtures** | Small deterministic controls exercise Site/Interface state and source mapping, positive and evaluated-empty results, and three-role MM/GBSA arithmetic and detached readback. [Site/Interface fixture](site_interface/README.md) · [Energy fixture](../devguide/validation/data/free_energy_reported_2026-12-02/README.md) |
 
+The [OpenPLBind v2 record](../devguide/pending_proposals/qualify_openplbind_references.md)
+documents the source addresses and assay provenance for 7U2Z, 7QC5 and 7LA9.
 The [scientific evidence overview](../devguide/validation/scientific_evidence_overview_2026-11-04.md)
 indexes additional preparation, seed, effort and scoring controls, including
 earlier configurations of 3PTB, 5X72 and 1IEP. The

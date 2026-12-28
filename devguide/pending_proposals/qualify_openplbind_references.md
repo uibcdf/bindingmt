@@ -95,8 +95,8 @@ dispositions below govern later preparation.
 | Entry | Selected instance, author/label chain | Source assembly for that instance | Contacting groups in deposited frame | Disposition |
 | --- | --- | --- | --- | --- |
 | 7U2Z | `L7C 401`, `B/E`, 25 heavy atoms, occupancy 1.00 | 2, monomer, identity operation | 11 amino acid groups on `B` and three waters on `H` | First interface reference. The [environment disposition](#7u2z-assembly-and-water-disposition) freezes the complete observation and two mapped receptor views. |
-| 7QC5 | `AQI 201`, `A/C`, 21 heavy atoms, altloc `A`, occupancy 0.50 | 1, tetramer, operations `1` and `2` | Nine amino acid groups on `A` and two waters on `E` | Review the assembly and symmetry-related ligand sites before resolving the reference orientation. Carry observed occupancy from original mmCIF through the reference mapping. |
-| 7LA9 | `XR7 201`, `C/R`, 61 heavy atoms, occupancy 1.00 | 3, dimer, identity operation | 14 amino acid groups on `C`, 12 on `E`, nine waters and one `EDO` | Retain both contacting receptor chains. Treat this as a bivalent interface case and decide the additional solvent context before preparation. |
+| 7QC5 | `AQI 201`, `A/C`, 21 heavy atoms, altloc `A`, occupancy 0.50 | 1, tetramer, operations `1` and `2` | Nine amino acid groups on `A` and two waters on `E` | The [assembly review](../validation/data/openplbind_7qc5_2026-12-27/README.md) retains C/I as separate orientations and D/J as the second site. |
+| 7LA9 | `XR7 201`, `C/R`, 61 heavy atoms, occupancy 1.00 | 3, dimer, identity operation | 14 amino acid groups on `C`, 12 on `E`, nine waters and one `EDO` | The [dimer review](../validation/data/openplbind_7la9_2026-12-27/README.md) retains both chains and separates water and EDO observations from the protein site. |
 
 The catalog records `selected_maximum_protein_burial` for 7U2Z and
 `selected_burial_tie` for the other two entries. The explicit instance keys
@@ -469,7 +469,27 @@ Each mate has the same contacts after exchanging the protein and
 ligand copies together. The [order check](../validation/data/openplbind_7qc5_2026-12-27/README.md#order-of-operations)
 exposed a separate problem with stored alternate coordinates on
 transformed chains, tracked in [MolSysMT #800](https://git.uibcdf.org/MolI/molsysmt/issues/800).
-Resolve labels on the source before building each assembly.
+The [consumer check](../validation/data/openplbind_7qc5_2026-12-27/README.md#provider-confirmation)
+on MolSysMT `b003b8a3` gave identical coordinates on all 4,140 atoms
+in both orders for three label policies. The original contact summary
+also matched. Resolve labels before assembly on `942c8483`.
+
+## 7LA9 dimer and solvent on 27 December
+
+The [reference measurement](../validation/data/openplbind_7la9_2026-12-27/README.md)
+retains the 61 XR7 atoms on label R and all 1,920 atom correspondences
+in assembly 3. Its 115 direct protein pairs equal the union of 62 on C
+and 53 on E. The 26 residues contribute 60 atoms to the protein site.
+Six of the 48 contacting ligand atoms touch both chains.
+
+The 14 water and eight EDO pairs agree with the original group counts.
+Five waters contact C. Four waters and EDO CA 201 contact E. None of
+the three ions contacts XR7 at 4 Å. Keep both protein chains, record
+the solvent separately and leave solvent retention open for preparation.
+The [cookbook](../../examples/binding_cases/README.md) links all three
+OpenPLBind cases to their inputs, runnable comparisons and limits.
+The 447 focused tests passed locally. No new docking, installation
+qualification or hosted CI ran.
 
 ## Acceptance and next action
 
@@ -479,14 +499,14 @@ Resolve labels on the source before building each assembly.
   for the eight first poses.
   Keep the pilot out of the [registered counts](../validation/data/openplbind_7u2z_shell_2026-12-27/paired.md).
 - For 7QC5, [reopen the four observations](../validation/data/openplbind_7qc5_2026-12-27/README.md#replay-offline).
-  Before accepting alternate choices on built assemblies, receive
-  the provider correction and verify both orders with the original
-  identity and transformed copies. Retain the primary observations.
-- Next check 7LA9 assembly 3 with MolSysMT. Map XR7 201 (author C,
-  label R) to the two contacting protein chains C and E. Preserve
-  their separate and combined contacts, and assess EDO and waters
-  independently before deciding whether to admit the bivalent case.
-  Preparation and search admission remain open for 7QC5 and 7LA9.
+  Use one orientation per site in a physical model. Retain the original
+  observations and the separately confirmed provider revision.
+- Next check XR7 chemical identity and correspondence through MolSysMT.
+  Compare one declared state to all 61 observed atoms of 7LA9 label R.
+  Check missing atoms and chain breaks on C and E against the saved
+  protein footprint before deciding on preparation or any solvent arm.
+  Keep the assay separate. Preparation and search admission remain
+  open for both 7QC5 and 7LA9.
 - Offline metadata receiving is complete for the three references. Use the
   recorded assay and instance context in a chosen BindingMT pilot.
   Keep original structures on the MolSysMT route. Review the need for a

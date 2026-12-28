@@ -4,6 +4,9 @@
 [November receipt](../openplbind_case_receiving_2026-11-26.json) ·
 [Measurement and reader](reference.py) · 27 December 2026
 
+[Cookbook example](../../../../examples/binding_cases/README.md#7qc5) ·
+[Provider confirmation](#provider-confirmation)
+
 **Keep C and I as alternative reference orientations of the indexed
 site.** Test a given placement separately against each. The second
 site, D and J, provides a different local environment. Keep it outside
@@ -130,6 +133,50 @@ with the pinned `7QC5.cif` in the current directory, then
 `evidence/alternate_checked.py 7QC5.cif`. Require agreement for
 identity and transformed copies with all supported choices before
 accepting post-assembly resolution. No local transformation was added.
+
+## Provider confirmation
+
+On 27 December BindingMT received and confirmed
+[the MolSysMT fix](https://git.uibcdf.org/MolI/molsysmt/commit/b003b8a3fbe3b3ee0881f94d4a059e4092dcc3e8)
+in [MolSysMT #800](https://git.uibcdf.org/MolI/molsysmt/issues/800).
+The original reproducer returned **0 Å** for all 21 AQI atoms on
+each of C and I. With the 107 source sites and 214 assembly sites,
+choosing maximum occupancy, A or B (on sites carrying both labels)
+gave a maximum absolute coordinate difference of **0 Å** over all
+4,140 atoms between the two orders. The four placements and all
+Ser117/Thr119 controls reproduced the original summary byte for byte.
+This confirms the corrected provider on 7QC5. Continue to select on
+the source when using the older editable revision `942c8483`.
+
+The consumer check used a temporary package export on Python 3.14.10.
+Its build stamp was absent (`0+unknown`). We verified the import path
+and reused the editable native extension with SHA-256
+`baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce`.
+The Rust sources and Cargo files had no changes between these revisions.
+The editable installation and original receipts were unchanged.
+
+To repeat, use a separate empty `scratch` under the same local controls
+and verify both manifests as in the [7LA9 offline replay](../openplbind_7la9_2026-12-27/README.md#replay-offline).
+Keep its `data` (7LA9) and `prior` (7QC5) variables for this block.
+Run from the BindingMT repository with the commit available in
+the sibling MolSysMT repository. See `$data/evidence/control.log`
+for the original consumer output.
+
+```bash
+set -eu
+root="$PWD"
+fix=b003b8a3fbe3b3ee0881f94d4a059e4092dcc3e8
+mkdir "$scratch/fixed"
+git -C ../molsysmt archive "$fix" molsysmt > "$scratch/package.tar"
+tar -xf "$scratch/package.tar" -C "$scratch/fixed"
+cp -L ../molsysmt/molsysmt/_rust.abi3.so "$scratch/fixed/molsysmt/"
+cp "$prior/7QC5.cif" "$scratch/"
+(
+    cd "$scratch"
+    python -I -B "$data/confirm.py" fixed "$prior" \
+        "$root/devguide/validation/data/openplbind_7qc5_2026-12-27/reference.py"
+)
+```
 
 ## Replay offline
 
