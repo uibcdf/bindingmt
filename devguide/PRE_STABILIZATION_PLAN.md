@@ -38,8 +38,16 @@ retained 36 of 45 observed contacts, versus 20–21 dry. All 34 poses
 replayed. The [first-pose comparison](validation/data/openplbind_7u2z_contacts_2026-12-27/README.md)
 found 19 consistently restored pairs, eight on the fluorophenyl group,
 and four consistent losses. Keep the pilot separate and the conclusion
-specific to this site. Next [check 7QC5](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
-for alternative AQI placements in the tetramer before preparation.
+specific to this site.
+
+The [7QC5 reference](validation/data/openplbind_7qc5_2026-12-27/README.md)
+preserves both orientations of AQI at the indexed site. Each has
+59 protein pairs across 15 residues. Changing the Ser117 alternative
+leaves 59 pairs but replaces four. BindingMT retained the primary
+coordinates with source-first resolution while [MolSysMT #800](https://git.uibcdf.org/MolI/molsysmt/issues/800)
+tracks the alternate records of generated chains. Next check the
+[7LA9 dimer](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
+before attempting preparation.
 
 The [1SUX pilot](archive/compare_reported_binding_sites.md)
 keeps ROAD and Q-BioLiP membership distinct while comparing the same

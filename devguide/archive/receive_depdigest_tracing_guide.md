@@ -73,3 +73,22 @@ to resolve the published target. A plain checker export lacked that
 identity and was replaced by the central checkout for this check.
 No dependency, runtime or policy change, full suite, package build
 or hosted CI result accompanies these documentation merges.
+
+## Client isolation follow-up on 27 December
+
+[PR 125](https://git.uibcdf.org/MolI/bindingmt/pulls/125) delivered
+[the next guide](https://git.uibcdf.org/MolI/bindingmt/src/commit/50bea82646686fd4cb2f80a10891b51fc2546508/DEPDIGEST_GUIDE.md)
+on main at `50bea82646686fd4cb2f80a10891b51fc2546508`. Both
+the proposed copy and the clean merge export matched [DepDigest
+`321022d8`](https://git.uibcdf.org/MolI/depdigest/src/commit/321022d8a4cda58418f8c25c03f70e03c34ea14d/standards/DEPDIGEST_GUIDE.md)
+byte for byte, SHA-256 `458fe495e78cbd82100a931e19cfd12a5e008c65084bb9c08c3ddaf85bf29820`.
+The same frozen policy, live published-policy check (`3f69f216`),
+instruction routes, resources, report indexes and two reporting tests
+passed on both exports.
+
+The additional notes cover unreleased `b27966a`. The application owns
+logging and warning capture. A passive check can miss paths exposed
+only by package initialization. Test actual execution independently
+and avoid initialization cycles in lazy registries. Keep current
+requirements and the separate [compatibility review](https://git.uibcdf.org/MolI/MolSysSuite/issues/152).
+No runtime or environment change accompanied this guide.

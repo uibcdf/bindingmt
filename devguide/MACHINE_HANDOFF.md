@@ -6,6 +6,16 @@ workflow under study directly. To inspect the original producers of
 11 panel receipts, [restore their incremental bundle](shared_development_data.md#recovering-the-040-panel-producers)
 in a disposable repository. The former local branch is unnecessary.
 
+[Replay 7QC5](validation/data/openplbind_7qc5_2026-12-27/README.md#replay-offline)
+from `openplbind-7qc5-20261227/`. The four AQI placements, interfaces,
+footprints and sites reopen without an engine. The 437 focused tests
+passed in `MolI_dev@3.14` with optional test dependencies in scratch.
+Use `run.json` and `evidence/review2.log` for exact inputs and
+provider identities. [Resolve alternatives before assembly](validation/data/openplbind_7qc5_2026-12-27/README.md#order-of-operations)
+pending [MolSysMT #800](https://git.uibcdf.org/MolI/molsysmt/issues/800).
+Keep the indexed C/I site separate from D/J. Next check the
+[7LA9 dimer](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action).
+
 For [1SUX](validation/data/site_1sux_2026-12-27/README.md#replay-and-remeasure)
 use the Sabueso comparison, `site-1sux-20261227/` and the PDB in
 MolSysMT. The [source rules](validation/data/site_1sux_rules_2026-12-27/README.md#repeat-locally)
@@ -401,9 +411,9 @@ verified local inputs in task scratch. [Reopen the four seed pairs](validation/d
 with `openplbind-7u2z-pairs-20261227/`, the shell and December 26
 controls. This replay needs no Vina. It reproduces all 34 poses and
 the four recoveries with fixed waters. [Replay the eight first poses](validation/data/openplbind_7u2z_contacts_2026-12-27/README.md#reproduce-the-measurements)
-to verify all 45 contact histories and 405 distances. Next check the
-[7QC5 AQI placements](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
-against the original assembly, altloc and occupancy with MolSysMT.
+to verify all 45 contact histories and 405 distances. The separate
+[7QC5 observations](validation/data/openplbind_7qc5_2026-12-27/README.md) use their
+own original assembly, atom map and occupancies.
 
 The original scientific panel stays paused at its recorded template assessment.
 

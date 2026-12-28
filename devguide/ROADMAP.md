@@ -650,9 +650,15 @@ separate. The [rank-one comparison](validation/data/openplbind_7u2z_contacts_202
 found all 25 atoms closer to the reference in every block. Nineteen
 observed contacts consistently return with waters and four disappear.
 This one known site cannot determine a general water policy.
-Next map [7QC5 assembly 1](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
-with MolSysMT. Check the symmetry-related AQI placements against
-the original altloc and occupancy before choosing an orientation.
+
+[7QC5 assembly 1](validation/data/openplbind_7qc5_2026-12-27/README.md) gives two sites
+with two mutually exclusive orientations each. Compare the indexed
+site against C and I separately. MolSysMT retained all 4,140 primary
+occupancies. Resolve alternative locations on the asymmetric unit
+until both orders give identical coordinates under
+[MolSysMT #800](https://git.uibcdf.org/MolI/molsysmt/issues/800).
+Next [review 7LA9](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
+for bivalent placement across two protein partners.
 
 For [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103),
 the [181L reader and exporter](pending_proposals/export_binding_site_ensembles.md#exact-coordinate-readback-on-27-december)
@@ -670,9 +676,9 @@ Keep this as a case study until a second mapped input needs a shared
 comparison. MolSysMT provides the reusable molecular operations.
 
 The [DepDigest guide receipt](archive/receive_depdigest_tracing_guide.md)
-records the tracing correction and the separate development migration
-notes. The admitted Python badge covers 3.11–3.13. The required
-source range still includes 3.14.
+records the tracing correction and development notes on client
+isolation and passive discovery. The admitted Python badge covers
+3.11–3.13. The required source range still includes 3.14.
 
 The [27 December installation review](validation/data/installation_2026-12-27/README.md)
 remains available for later distribution work. The maintainer deferred

@@ -451,6 +451,26 @@ eight poses. The seven flagged water pairs in every dry overlay
 disappear with the three waters. This closes the requested comparison
 on the saved poses with no change to the search or preparation defaults.
 
+## 7QC5 assembly and reference choices on 27 December
+
+The [tetramer review](../validation/data/openplbind_7qc5_2026-12-27/README.md) maps
+AQI 201, author A and label C, to C and I in assembly 1. Each has
+altloc A and occupancy 0.50. The second site has D and J, from
+author B and label D, altloc B and occupancy 0.428. The minimum
+distance between orientations is below 0.30 Å at either site.
+Preserve both orientations as separate references for each site.
+Use C and I for the indexed site and D and J as a distinct control.
+
+MolSysMT verified the transform correspondence and all 4,140 primary
+occupancies on `942c8483`, receiving [MolSysMT #667](https://git.uibcdf.org/MolI/molsysmt/issues/667)
+for this input. The indexed site has 59 protein atom pairs across
+15 residues. Changing Ser117 alone replaces four of those pairs.
+Each mate has the same contacts after exchanging the protein and
+ligand copies together. The [order check](../validation/data/openplbind_7qc5_2026-12-27/README.md#order-of-operations)
+exposed a separate problem with stored alternate coordinates on
+transformed chains, tracked in [MolSysMT #800](https://git.uibcdf.org/MolI/molsysmt/issues/800).
+Resolve labels on the source before building each assembly.
+
 ## Acceptance and next action
 
 - For 7U2Z, preserve the prepared inputs and observed contact Site and
@@ -458,15 +478,15 @@ on the saved poses with no change to the search or preparation defaults.
   for the original dry result and the [contact replay](../validation/data/openplbind_7u2z_contacts_2026-12-27/README.md#reproduce-the-measurements)
   for the eight first poses.
   Keep the pilot out of the [registered counts](../validation/data/openplbind_7u2z_shell_2026-12-27/paired.md).
-  Next use MolSysMT to check operations 1 and 2 of 7QC5 assembly 1.
-  Trace AQI 201, author A and label C, altloc A and occupancy 0.50
-  from the original mmCIF into each candidate placement before
-  choosing a reference orientation. Confirm the applicability
-  of the dimeric bivalent profile for 7LA9. Keep unavailable facts and failed
-  admissions in the ledger. A merged assembly may omit occupancy under
-  [MolSysMT #667](https://git.uibcdf.org/MolI/molsysmt/issues/667), so the
-  original observation retains its independent source. Preparation and
-  search admission remain open for 7QC5 and 7LA9.
+- For 7QC5, [reopen the four observations](../validation/data/openplbind_7qc5_2026-12-27/README.md#replay-offline).
+  Before accepting alternate choices on built assemblies, receive
+  the provider correction and verify both orders with the original
+  identity and transformed copies. Retain the primary observations.
+- Next check 7LA9 assembly 3 with MolSysMT. Map XR7 201 (author C,
+  label R) to the two contacting protein chains C and E. Preserve
+  their separate and combined contacts, and assess EDO and waters
+  independently before deciding whether to admit the bivalent case.
+  Preparation and search admission remain open for 7QC5 and 7LA9.
 - Offline metadata receiving is complete for the three references. Use the
   recorded assay and instance context in a chosen BindingMT pilot.
   Keep original structures on the MolSysMT route. Review the need for a

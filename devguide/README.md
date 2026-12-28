@@ -2,6 +2,10 @@
 
 For 0.6.0, follow the [current development plan](ROADMAP.md#current-operational-plan)
 using the local editable suite in `MolI_dev@3.14`.
+The [7QC5 tetramer](validation/data/openplbind_7qc5_2026-12-27/README.md)
+shows which AQI orientations share a site and how to replay the
+contact comparison under alternative protein coordinates.
+
 The [7U2Z review](validation/data/openplbind_7u2z_review_2026-12-27/README.md)
 explains where the closest dry pose differs from the reference and
 what the deposited water positions can test.

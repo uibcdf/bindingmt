@@ -16,6 +16,7 @@ Paths below start at `local_data/`.
 
 | Data | Relative path |
 | --- | --- |
+| [7QC5 tetramer](validation/data/openplbind_7qc5_2026-12-27/README.md#replay-offline) with the original mmCIF, November inventory, four placements, public records and provider reproduction. Review when MolSysMT resolves the alternate-coordinate report or before receptor preparation. | `openplbind-7qc5-20261227/SHA256SUMS` (`c35decfec98c50efaf29ca8ecab236de09d022e97536a9bda00a3e7293ba9d41`) |
 | [1SUX site rules](validation/data/site_1sux_rules_2026-12-27/README.md#repeat-locally) and [7U2Z first poses](validation/data/openplbind_7u2z_contacts_2026-12-27/README.md#reproduce-the-measurements) with all three reports, unit checks and input comparison. BindingMT retains these through the next independent reference review. | `site-contact-reviews-20261227/SHA256SUMS` (`17ffb49bee7973f984ef3a3ed53b37c6fb5755b76fae89bd186590a6c6dad5a6`) |
 | [1SUX site comparison](validation/data/site_1sux_2026-12-27/README.md#replay-and-remeasure) with saved annotations, region projections and contact profiles. Reuse the Sabueso originals and the MolSysMT PDB. | `site-1sux-20261227/SHA256SUMS` |
 | [7U2Z paired searches](validation/data/openplbind_7u2z_pairs_2026-12-27/README.md#replay-without-docking) with the echo, eight calls, 34 poses and detached reports. Keep with the shell and December 26 controls for the contact review. | `openplbind-7u2z-pairs-20261227/SHA256SUMS` |

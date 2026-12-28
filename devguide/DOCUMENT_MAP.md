@@ -3,6 +3,10 @@
 Use the [current plan](ROADMAP.md#current-operational-plan) for work in the
 local development environment. The [scientific follow-ups](checkpoints/2026-12-26_candidate_review.md#what-to-resume)
 link each open question to its saved results.
+The [7QC5 assembly review](validation/data/openplbind_7qc5_2026-12-27/README.md)
+maps original AQI observations to four placements and documents
+the alternate-coordinate control for MolSysMT.
+
 The [7U2Z analysis](validation/data/openplbind_7u2z_review_2026-12-27/README.md)
 covers ligand displacement, fixed water positions and the Tyr216
 preparation decision.
