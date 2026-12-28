@@ -7,7 +7,9 @@ The [7U2Z analysis](validation/data/openplbind_7u2z_review_2026-12-27/README.md)
 covers ligand displacement, fixed water positions and the Tyr216
 preparation decision.
 Use the [7U2Z receptor check](validation/data/openplbind_7u2z_shell_2026-12-27/README.md)
-for the water atom map, the orientation control and the next paired test.
+for the water atom map, the orientation control and the paired design.
+The [four completed pairs](validation/data/openplbind_7u2z_pairs_2026-12-27/README.md)
+record the recovery counts, exact inputs and offline replay.
 
 The [0.5.0 source record](releases/0.5.0.md) identifies the private tag,
 wheel, checks and limits. [Reopen its evidence](validation/data/source_0_5_0_2026-12-27/README.md)

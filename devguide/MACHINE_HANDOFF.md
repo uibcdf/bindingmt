@@ -372,8 +372,11 @@ in the local editable environment. Use `openplbind-7u2z-review-20261227/`
 with the original controls and results. [Reproduce the receptor and maps](validation/data/openplbind_7u2z_shell_2026-12-27/README.md#repeat-locally)
 from `openplbind-7u2z-shell-20261227/` and
 `openplbind-7u2z-maps-20261227/`. The engine comes from
-verified local inputs in task scratch. Next validate both requests
-and their JSON readback for the registered pairs.
+verified local inputs in task scratch. [Reopen the four seed pairs](validation/data/openplbind_7u2z_pairs_2026-12-27/README.md#replay-without-docking)
+with `openplbind-7u2z-pairs-20261227/`, the shell and December 26
+controls. This replay needs no Vina. It reproduces all 34 poses and
+the four recoveries with fixed waters. Use those results for the
+first-pose contact review.
 
 The original scientific panel stays paused at its recorded template assessment.
 

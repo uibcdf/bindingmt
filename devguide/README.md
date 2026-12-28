@@ -6,7 +6,9 @@ The [7U2Z review](validation/data/openplbind_7u2z_review_2026-12-27/README.md)
 explains where the closest dry pose differs from the reference and
 what the deposited water positions can test.
 The [three-water check](validation/data/openplbind_7u2z_shell_2026-12-27/README.md)
-links the verified receptor files and the registered paired comparison.
+links the verified receptor files. [Replay the four seed pairs](validation/data/openplbind_7u2z_pairs_2026-12-27/README.md)
+to inspect all 34 poses and compare their observed contacts without
+running a new search.
 
 The [private 0.5.0 source tag](releases/0.5.0.md) points to
 `e4bba9a4`. Its [offline verification](validation/data/source_0_5_0_2026-12-27/README.md)

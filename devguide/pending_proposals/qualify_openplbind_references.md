@@ -425,15 +425,25 @@ The [orientation control](../validation/data/openplbind_7u2z_shell_2026-12-27/RE
 found identical exported Vina maps after rotating the six water H.
 Removing the waters changed 428,764 of 1,954,701 written values.
 These observations justify a fixed-water sensitivity test in this
-one reference-derived box. No new pose has been scored or sampled.
+one reference-derived box.
+
+## 7U2Z paired sensitivity on 27 December
+
+After eight echo and readback controls, the [registered comparison](../validation/data/openplbind_7u2z_pairs_2026-12-27/README.md)
+found recovery only with the three fixed waters for all four seeds.
+The closest pose always ranked first. The RMSD ranges were 0.406–0.413 Å
+with waters and 2.200–2.222 Å dry. The first poses retained 36 and
+20–21 of 45 original protein contacts respectively. The 34 poses
+replayed without another engine call. These technical repeats leave
+transferability, the role of individual waters and affinity open.
 
 ## Acceptance and next action
 
 - For 7U2Z, preserve the prepared inputs and observed contact Site and
   Interface. Use the [saved output](../validation/data/openplbind_7u2z_2026-12-26/README.md#saved-result-replay)
-  for the original dry result. Test the dry and three-water requests
-  and reloaded records against the [paired registration](../validation/data/openplbind_7u2z_shell_2026-12-27/paired.md)
-  before the four new blocks. Keep the pilot out of their counts.
+  for the original dry result. Compare individual contact changes
+  and fluorophenyl displacements in the eight saved first poses.
+  Keep the pilot out of the [registered counts](../validation/data/openplbind_7u2z_shell_2026-12-27/paired.md).
   For 7QC5, resolve symmetry-related ligand placements and
   preserve the original occupancy documented above. Confirm the applicability
   of the dimeric bivalent profile for 7LA9. Keep unavailable facts and failed

@@ -32,8 +32,11 @@ The [7U2Z overlay](validation/data/openplbind_7u2z_review_2026-12-27/README.md)
 found overlaps with H/556 and H/565 in each dry pose. The comparison
 used fixed deposited oxygens. The [three-water receptor](validation/data/openplbind_7u2z_shell_2026-12-27/README.md)
 retained all nine water atoms and preserved the dry protein rows.
-The [four registered pairs](validation/data/openplbind_7u2z_shell_2026-12-27/paired.md)
-await request and readback checks. Keep them separate from the pilot.
+In the [four registered pairs](validation/data/openplbind_7u2z_pairs_2026-12-27/README.md)
+only the three-water input recovered L7C in every block. At rank one it
+retained 36 of 45 observed contacts, versus 20–21 dry. All 34 poses
+replayed. Check the specific contact changes on these saved poses.
+Keep the pilot separate and the interpretation specific to this site.
 
 The [View migration](checkpoints/2026-12-25_view.md) passed 124 focused
 tests and the reordered 3PTB Python check. The integrated source passed

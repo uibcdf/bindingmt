@@ -643,11 +643,12 @@ The protein rows match the dry receptor. Removing the waters changed
 all seven written Vina maps. The tested rotations of water H left
 all seven unchanged at written precision.
 
-Next verify both requests and the detached JSON round trip for the
-[registered paired test](validation/data/openplbind_7u2z_shell_2026-12-27/paired.md).
-Four new seeds compare dry and three-water inputs while keeping Tyr216
-and ligand rigidity fixed. No search in this comparison has run. Preserve
-the original dry pilot and its ranking separately.
+All [four registered pairs](validation/data/openplbind_7u2z_pairs_2026-12-27/README.md)
+recovered the reference with three waters and none did in the dry
+condition. Detached readback reproduced all 34 poses. The pilot stays
+separate. Next use the saved first poses to check which fluorophenyl
+displacements decreased and which exact protein contacts returned.
+This one known site cannot determine a general water policy.
 
 The [27 December installation review](validation/data/installation_2026-12-27/README.md)
 remains available for later distribution work. The maintainer deferred
