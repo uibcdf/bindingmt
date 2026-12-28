@@ -560,6 +560,25 @@ was 0.3022 Å. Keep it as a geometry control. The [recipe](../../examples/bindin
 and 496 focused tests passed locally. The [resource correction](../validation/data/openplbind_7la9_leu164_2026-12-27/README.md#resource-correction-on-27-december)
 covers both studies. No full suite, hosted validation or docking ran.
 
+## Solvent oxygens on 28 December
+
+In the [indexed dimer](../validation/data/openplbind_7la9_solvent_2026-12-28/README.md#indexed-dimer)
+the same solvent oxygen must approach N or O atoms on both XR7 and
+the protein. At 3.5 Å the qualifying waters are JA 301, JA 312
+and LA 302. At 3 Å only JA 312 and LA 302 remain. Both lie close
+to Tyr97. LA 301 enters only at 4 Å. The two EDO all-heavy minima
+involve different oxygen atoms and carbon partners. No EDO oxygen
+qualifies. All 115 direct pairs and the 60-atom site are unchanged.
+
+The [within-crystal comparison](../validation/data/openplbind_7la9_solvent_2026-12-28/README.md#tyr97-across-the-three-dimers)
+found one water oxygen within 3 Å of Tyr97 OH and XR7 O02 or O08
+on each of the six chains. No Tyr97 has a direct 4 Å contact with
+XR7. The three author dimers belong to a single deposition.
+The [cookbook](../../examples/binding_cases/solvent.md) reads both summaries
+without shared inputs. All 24 interface calculations matched on
+readback and 514 focused tests passed locally. No full suite,
+remote validation or docking ran.
+
 ## Acceptance and next action
 
 - For 7U2Z, preserve the prepared inputs and observed contact Site and
@@ -571,11 +590,12 @@ covers both studies. No full suite, hosted validation or docking ran.
   Use one orientation per site in a physical model. Retain the original
   observations and the separately confirmed provider revision.
 - Keep the 7LA9 observation, neutral XR7 hypothesis and receptor
-  models separate. Next compare the [nine waters and EDO](../validation/data/openplbind_7la9_2026-12-27/README.md#water-and-ethylene-glycol)
-  by solvent oxygen identity. Test which oxygen positions approach
-  N or O atoms on both XR7 and the protein as the cutoff changes.
-  Distinguish the two EDO oxygens and keep all ten groups in the
-  denominator. Distance alone cannot support hydrogen-bond claims.
+  models separate. Next compare the [six observed waters](../validation/data/openplbind_7la9_solvent_2026-12-28/tyr97.json)
+  after fitting equivalent BRD4 atoms through MolSysMT.
+  Check coverage of the [twelve shared contact residues](../validation/data/openplbind_7la9_2026-12-27/README.md#direct-contacts)
+  before choosing the fit. Exclude XR7, waters and Tyr97 from the
+  fit. Keep JA 312 and LA 302 paired for a later solvent control.
+  Keep JA 301 separate. No hydrogen bonding or retention is inferred.
   BindingMT owns solvent and boundary choices. Recheck [capped
   chemistry](https://git.uibcdf.org/MolI/molsysmt/issues/655) before
   receptor admission. Preparation and search remain open for both

@@ -669,12 +669,17 @@ retain the original site. The [Leu164 controls](validation/data/openplbind_7la9_
 removed the two remaining local overlaps at 0.4 Å after moving
 three reconstructed and two observed atoms. An extra −120° copy
 also passed at 0.35 Å. Keep all six new copies for geometry only.
-Next [check individual solvent oxygens](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action).
+The [solvent comparison](validation/data/openplbind_7la9_solvent_2026-12-28/README.md)
+found three waters at 3.5 Å near N or O atoms of both partners.
+One water per chain contacts both Tyr97 OH and an XR7 oxygen
+within 3 Å across all three dimers of the same crystal.
+Next [compare the six water positions](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
+after a protein-only fit.
 Require [capped chemistry](https://git.uibcdf.org/MolI/molsysmt/issues/655)
 before considering these models for docking.
 The [cookbook](../examples/binding_cases/chemical_state.md) contrasts
 XR7 with the verified L7C route. MolSysMT reproduced all 39 saved
-7U2Z RMSDs without an intermediate conversion. All 496 focused tests
+7U2Z RMSDs without an intermediate conversion. All 514 focused tests
 passed locally. Remote CI remains unassessed for this work.
 
 For [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103),

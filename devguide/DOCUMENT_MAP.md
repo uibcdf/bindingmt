@@ -7,6 +7,8 @@ The [binding site cookbook](../examples/binding_cases/README.md) is the
 reader entry point for 1SUX, 7U2Z, 7QC5 and 7LA9. The [7LA9 record](validation/data/openplbind_7la9_2026-12-27/README.md)
 maps the two protein chains to the joint XR7 site and gives the water
 and EDO distances.
+For the [solvent oxygen comparison](../examples/binding_cases/solvent.md),
+read the two summaries in Git or [replay the 24 interfaces](validation/data/openplbind_7la9_solvent_2026-12-28/README.md#replay-offline).
 For ligand identity, aromaticity conflicts and protein gaps use
 the [chemical reference checks](validation/data/openplbind_chemical_references_2026-12-27/README.md)
 and the [cookbook recipe](../examples/binding_cases/chemical_state.md).

@@ -10,6 +10,7 @@ results and follow the links to the measurements without any local files.
 | Did retaining waters change the result? | [7U2Z · L7C](#7u2z) | Read the saved contact counts for the first poses of four paired searches. |
 | Are there four sites or four ligand placements? | [7QC5 · AQI](#7qc5) | Build the tetramer and measure one orientation at a time. |
 | What would I miss by keeping only one chain? | [7LA9 · XR7](#7la9) | Measure both chains and project a single protein site. |
+| Which waters lie close to both partners? | [7LA9 · Tyr97 and XR7](solvent.md) | Inspect four cutoffs and three dimers using only the saved tables in Git. |
 
 Use the [local development environment](../../devguide/MACHINE_HANDOFF.md).
 The code uses experimental source APIs. MolSysMT manages the molecules,
@@ -195,6 +196,7 @@ during receptor preparation.
 [Check the XR7 aromaticity flags](chemical_state.md#inspect-rejected-xr7-matches)
 · [Test a separate neutral model and inspect six receptor variants](xr7_model.md)
 · [Trace which Leu164 positions moved and check two overlap thresholds](leu164.md)
+· [Locate the waters near both Tyr97 and XR7](solvent.md)
 · [Review the missing protein atoms](../../devguide/validation/data/openplbind_chemical_references_2026-12-27/README.md#protein-completeness)
 · [Inspect the original atom map and solvent distances](../../devguide/validation/data/openplbind_7la9_2026-12-27/README.md)
 · [Build a site from a footprint](../footprint_site/README.md)

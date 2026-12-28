@@ -1,0 +1,597 @@
+{
+  "source_sha256": "859e94a303797cd166d2ddcd0cb7f3778ce1f0e958f0c0916f8191a1c0659954",
+  "frame": 0,
+  "assemblies": {
+    "1": {
+      "source": "RCSB:PDB:7LA9:assembly-1:model-1",
+      "atoms": {
+        "327": {
+          "source_index": 327,
+          "chain": "A",
+          "group": "97",
+          "name": "OH"
+        },
+        "1213": {
+          "source_index": 2973,
+          "chain": "D",
+          "group": "97",
+          "name": "OH"
+        },
+        "1824": {
+          "source_index": 5362,
+          "chain": "G",
+          "group": "201",
+          "name": "O02"
+        },
+        "1830": {
+          "source_index": 5368,
+          "chain": "G",
+          "group": "201",
+          "name": "O08"
+        },
+        "1877": {
+          "source_index": 5570,
+          "chain": "HA",
+          "group": "303",
+          "name": "O"
+        },
+        "1937": {
+          "source_index": 5726,
+          "chain": "KA",
+          "group": "305",
+          "name": "O"
+        }
+      },
+      "chains": [
+        "A",
+        "D"
+      ],
+      "water_count": 114,
+      "direct_pairs": [],
+      "screens": [
+        {
+          "cutoff": {
+            "manifest": {
+              "format": "qrec/0.3",
+              "field": "bindingmt.contacts.cutoff",
+              "unit": "nanometer",
+              "si": {
+                "factor": 1e-09,
+                "offset": 0.0,
+                "exponents": {
+                  "m": 1
+                }
+              },
+              "dtype": "float64",
+              "shape": [],
+              "blocks": [
+                1
+              ]
+            },
+            "values": 0.3,
+            "block_digests": [
+              "blake2b-128:8d9080b5200472c82276854f33ca94f0"
+            ],
+            "digest": "blake2b-128:cf90d607e52a0d30fd40c05ac6d5534b"
+          },
+          "triples": [
+            [
+              327,
+              1877,
+              1824
+            ],
+            [
+              1213,
+              1937,
+              1830
+            ]
+          ],
+          "distances": {
+            "manifest": {
+              "format": "qrec/0.3",
+              "field": "7LA9.solvent.distances",
+              "unit": "angstrom",
+              "si": {
+                "factor": 1e-10,
+                "offset": 0.0,
+                "exponents": {
+                  "m": 1
+                }
+              },
+              "dtype": "float64",
+              "shape": [
+                2,
+                2
+              ],
+              "blocks": [
+                4
+              ]
+            },
+            "values": [
+              [
+                2.544193,
+                2.84965
+              ],
+              [
+                2.568094,
+                2.806904
+              ]
+            ],
+            "block_digests": [
+              "blake2b-128:2d84a390cedb9877a9cbffe4bd17e953"
+            ],
+            "digest": "blake2b-128:80984fbe9b3a2607203418abd65518a1"
+          }
+        },
+        {
+          "cutoff": {
+            "manifest": {
+              "format": "qrec/0.3",
+              "field": "bindingmt.contacts.cutoff",
+              "unit": "nanometer",
+              "si": {
+                "factor": 1e-09,
+                "offset": 0.0,
+                "exponents": {
+                  "m": 1
+                }
+              },
+              "dtype": "float64",
+              "shape": [],
+              "blocks": [
+                1
+              ]
+            },
+            "values": 0.35,
+            "block_digests": [
+              "blake2b-128:3da4a3a2ad49117f96bf877835a9b26a"
+            ],
+            "digest": "blake2b-128:7f3c79791956e13aee5c5b06a788d935"
+          },
+          "triples": [
+            [
+              327,
+              1877,
+              1824
+            ],
+            [
+              1213,
+              1937,
+              1830
+            ]
+          ],
+          "distances": {
+            "manifest": {
+              "format": "qrec/0.3",
+              "field": "7LA9.solvent.distances",
+              "unit": "angstrom",
+              "si": {
+                "factor": 1e-10,
+                "offset": 0.0,
+                "exponents": {
+                  "m": 1
+                }
+              },
+              "dtype": "float64",
+              "shape": [
+                2,
+                2
+              ],
+              "blocks": [
+                4
+              ]
+            },
+            "values": [
+              [
+                2.544193,
+                2.84965
+              ],
+              [
+                2.568094,
+                2.806904
+              ]
+            ],
+            "block_digests": [
+              "blake2b-128:2d84a390cedb9877a9cbffe4bd17e953"
+            ],
+            "digest": "blake2b-128:80984fbe9b3a2607203418abd65518a1"
+          }
+        }
+      ]
+    },
+    "2": {
+      "source": "RCSB:PDB:7LA9:assembly-2:model-1",
+      "atoms": {
+        "327": {
+          "source_index": 1213,
+          "chain": "B",
+          "group": "97",
+          "name": "OH"
+        },
+        "1209": {
+          "source_index": 4751,
+          "chain": "F",
+          "group": "97",
+          "name": "OH"
+        },
+        "1820": {
+          "source_index": 5445,
+          "chain": "O",
+          "group": "201",
+          "name": "O02"
+        },
+        "1826": {
+          "source_index": 5451,
+          "chain": "O",
+          "group": "201",
+          "name": "O08"
+        },
+        "1861": {
+          "source_index": 5641,
+          "chain": "IA",
+          "group": "316",
+          "name": "O"
+        },
+        "1899": {
+          "source_index": 5808,
+          "chain": "MA",
+          "group": "301",
+          "name": "O"
+        }
+      },
+      "chains": [
+        "B",
+        "F"
+      ],
+      "water_count": 81,
+      "direct_pairs": [],
+      "screens": [
+        {
+          "cutoff": {
+            "manifest": {
+              "format": "qrec/0.3",
+              "field": "bindingmt.contacts.cutoff",
+              "unit": "nanometer",
+              "si": {
+                "factor": 1e-09,
+                "offset": 0.0,
+                "exponents": {
+                  "m": 1
+                }
+              },
+              "dtype": "float64",
+              "shape": [],
+              "blocks": [
+                1
+              ]
+            },
+            "values": 0.3,
+            "block_digests": [
+              "blake2b-128:8d9080b5200472c82276854f33ca94f0"
+            ],
+            "digest": "blake2b-128:cf90d607e52a0d30fd40c05ac6d5534b"
+          },
+          "triples": [
+            [
+              327,
+              1861,
+              1826
+            ],
+            [
+              1209,
+              1899,
+              1820
+            ]
+          ],
+          "distances": {
+            "manifest": {
+              "format": "qrec/0.3",
+              "field": "7LA9.solvent.distances",
+              "unit": "angstrom",
+              "si": {
+                "factor": 1e-10,
+                "offset": 0.0,
+                "exponents": {
+                  "m": 1
+                }
+              },
+              "dtype": "float64",
+              "shape": [
+                2,
+                2
+              ],
+              "blocks": [
+                4
+              ]
+            },
+            "values": [
+              [
+                2.724115,
+                2.723376
+              ],
+              [
+                2.453242,
+                2.688601
+              ]
+            ],
+            "block_digests": [
+              "blake2b-128:e1742dc95244ae0ad3a1af4a4a3657b3"
+            ],
+            "digest": "blake2b-128:5f473863a35bd7c6c712e2c5bac5b070"
+          }
+        },
+        {
+          "cutoff": {
+            "manifest": {
+              "format": "qrec/0.3",
+              "field": "bindingmt.contacts.cutoff",
+              "unit": "nanometer",
+              "si": {
+                "factor": 1e-09,
+                "offset": 0.0,
+                "exponents": {
+                  "m": 1
+                }
+              },
+              "dtype": "float64",
+              "shape": [],
+              "blocks": [
+                1
+              ]
+            },
+            "values": 0.35,
+            "block_digests": [
+              "blake2b-128:3da4a3a2ad49117f96bf877835a9b26a"
+            ],
+            "digest": "blake2b-128:7f3c79791956e13aee5c5b06a788d935"
+          },
+          "triples": [
+            [
+              327,
+              1861,
+              1826
+            ],
+            [
+              1209,
+              1899,
+              1820
+            ]
+          ],
+          "distances": {
+            "manifest": {
+              "format": "qrec/0.3",
+              "field": "7LA9.solvent.distances",
+              "unit": "angstrom",
+              "si": {
+                "factor": 1e-10,
+                "offset": 0.0,
+                "exponents": {
+                  "m": 1
+                }
+              },
+              "dtype": "float64",
+              "shape": [
+                2,
+                2
+              ],
+              "blocks": [
+                4
+              ]
+            },
+            "values": [
+              [
+                2.724115,
+                2.723376
+              ],
+              [
+                2.453242,
+                2.688601
+              ]
+            ],
+            "block_digests": [
+              "blake2b-128:e1742dc95244ae0ad3a1af4a4a3657b3"
+            ],
+            "digest": "blake2b-128:5f473863a35bd7c6c712e2c5bac5b070"
+          }
+        }
+      ]
+    },
+    "3": {
+      "source": "RCSB:PDB:7LA9:assembly-3:model-1",
+      "atoms": {
+        "327": {
+          "source_index": 2095,
+          "chain": "C",
+          "group": "97",
+          "name": "OH"
+        },
+        "1205": {
+          "source_index": 3862,
+          "chain": "E",
+          "group": "97",
+          "name": "OH"
+        },
+        "1816": {
+          "source_index": 5511,
+          "chain": "R",
+          "group": "201",
+          "name": "O02"
+        },
+        "1822": {
+          "source_index": 5517,
+          "chain": "R",
+          "group": "201",
+          "name": "O08"
+        },
+        "1858": {
+          "source_index": 5690,
+          "chain": "JA",
+          "group": "312",
+          "name": "O"
+        },
+        "1891": {
+          "source_index": 5779,
+          "chain": "LA",
+          "group": "302",
+          "name": "O"
+        }
+      },
+      "chains": [
+        "C",
+        "E"
+      ],
+      "water_count": 73,
+      "direct_pairs": [],
+      "screens": [
+        {
+          "cutoff": {
+            "manifest": {
+              "format": "qrec/0.3",
+              "field": "bindingmt.contacts.cutoff",
+              "unit": "nanometer",
+              "si": {
+                "factor": 1e-09,
+                "offset": 0.0,
+                "exponents": {
+                  "m": 1
+                }
+              },
+              "dtype": "float64",
+              "shape": [],
+              "blocks": [
+                1
+              ]
+            },
+            "values": 0.3,
+            "block_digests": [
+              "blake2b-128:8d9080b5200472c82276854f33ca94f0"
+            ],
+            "digest": "blake2b-128:cf90d607e52a0d30fd40c05ac6d5534b"
+          },
+          "triples": [
+            [
+              327,
+              1858,
+              1816
+            ],
+            [
+              1205,
+              1891,
+              1822
+            ]
+          ],
+          "distances": {
+            "manifest": {
+              "format": "qrec/0.3",
+              "field": "7LA9.solvent.distances",
+              "unit": "angstrom",
+              "si": {
+                "factor": 1e-10,
+                "offset": 0.0,
+                "exponents": {
+                  "m": 1
+                }
+              },
+              "dtype": "float64",
+              "shape": [
+                2,
+                2
+              ],
+              "blocks": [
+                4
+              ]
+            },
+            "values": [
+              [
+                2.82049,
+                2.7201
+              ],
+              [
+                2.579005,
+                2.853598
+              ]
+            ],
+            "block_digests": [
+              "blake2b-128:0ff28e2c721932238dec6a4959fa1a66"
+            ],
+            "digest": "blake2b-128:30001bc3107aba4fcf9a407cb34782b1"
+          }
+        },
+        {
+          "cutoff": {
+            "manifest": {
+              "format": "qrec/0.3",
+              "field": "bindingmt.contacts.cutoff",
+              "unit": "nanometer",
+              "si": {
+                "factor": 1e-09,
+                "offset": 0.0,
+                "exponents": {
+                  "m": 1
+                }
+              },
+              "dtype": "float64",
+              "shape": [],
+              "blocks": [
+                1
+              ]
+            },
+            "values": 0.35,
+            "block_digests": [
+              "blake2b-128:3da4a3a2ad49117f96bf877835a9b26a"
+            ],
+            "digest": "blake2b-128:7f3c79791956e13aee5c5b06a788d935"
+          },
+          "triples": [
+            [
+              327,
+              1858,
+              1816
+            ],
+            [
+              1205,
+              1891,
+              1822
+            ]
+          ],
+          "distances": {
+            "manifest": {
+              "format": "qrec/0.3",
+              "field": "7LA9.solvent.distances",
+              "unit": "angstrom",
+              "si": {
+                "factor": 1e-10,
+                "offset": 0.0,
+                "exponents": {
+                  "m": 1
+                }
+              },
+              "dtype": "float64",
+              "shape": [
+                2,
+                2
+              ],
+              "blocks": [
+                4
+              ]
+            },
+            "values": [
+              [
+                2.82049,
+                2.7201
+              ],
+              [
+                2.579005,
+                2.853598
+              ]
+            ],
+            "block_digests": [
+              "blake2b-128:0ff28e2c721932238dec6a4959fa1a66"
+            ],
+            "digest": "blake2b-128:30001bc3107aba4fcf9a407cb34782b1"
+          }
+        }
+      ]
+    }
+  }
+}

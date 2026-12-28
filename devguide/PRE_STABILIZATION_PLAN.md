@@ -60,9 +60,12 @@ positions. All six receptor variants retain all 115 contact pairs.
 The [Leu164 comparison](validation/data/openplbind_7la9_leu164_2026-12-27/README.md)
 kept the site fixed and replaced two observed E positions only on
 model copies. One additional geometry passed the 0.35 Å local
-screen. [Review solvent oxygen identities and terminal chemistry](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
-before docking. The [cookbook](../examples/binding_cases/leu164.md)
-and 496 focused tests passed locally. No full suite or hosted workflow ran.
+screen. The [solvent study](validation/data/openplbind_7la9_solvent_2026-12-28/README.md)
+found a water near Tyr97 and XR7 on each of the six chains in the
+three author dimers. The site definition stays fixed. [Compare
+the water positions and review terminal chemistry](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
+before docking. The [cookbook](../examples/binding_cases/solvent.md)
+and 514 focused tests passed locally. No full suite or hosted workflow ran.
 
 The [1SUX pilot](archive/compare_reported_binding_sites.md)
 keeps ROAD and Q-BioLiP membership distinct while comparing the same

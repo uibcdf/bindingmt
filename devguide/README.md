@@ -15,6 +15,9 @@ retains every contact and separates the changes to reconstructed
 atoms from [two replaced observations](../examples/binding_cases/leu164.md).
 The [7LA9 dimer](validation/data/openplbind_7la9_2026-12-27/README.md)
 keeps both receptor chains and records the solvent contacts separately.
+The [solvent recipe](../examples/binding_cases/solvent.md) reads
+[the three dimers](validation/data/openplbind_7la9_solvent_2026-12-28/README.md) from Git and shows
+which waters lie near both Tyr97 and XR7.
 The [7QC5 tetramer](validation/data/openplbind_7qc5_2026-12-27/README.md)
 shows which AQI orientations share a site and how to replay the
 contact comparison under alternative protein coordinates.

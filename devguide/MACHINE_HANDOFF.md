@@ -6,7 +6,16 @@ workflow under study directly. To inspect the original producers of
 11 panel receipts, [restore their incremental bundle](shared_development_data.md#recovering-the-040-panel-producers)
 in a disposable repository. The former local branch is unnecessary.
 
-To resume 7LA9, [reopen the Leu164 controls](validation/data/openplbind_7la9_leu164_2026-12-27/README.md#replay-offline)
+Resume 7LA9 with the [solvent cookbook](../examples/binding_cases/solvent.md).
+The two summaries are in Git. [Recalculate the 24 interfaces](validation/data/openplbind_7la9_solvent_2026-12-28/README.md#replay-offline)
+from the original dimer inputs using MolSysMT `942c8483`. Compare
+with `openplbind-7la9-solvent-20261228/`. Tyr97 has one nearby
+water next to XR7 on each of six chains in one crystal. Next
+[compare their positions](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
+using equivalent protein atoms. Four example cells and 514 focused
+tests passed locally. No full suite or hosted validation ran.
+
+For the separate receptor models, [reopen the Leu164 controls](validation/data/openplbind_7la9_leu164_2026-12-27/README.md#replay-offline)
 from `openplbind-7la9-leu164-20261227/`. With MolSysMT `560fdfd9`,
 compare `tp-phi-60-generated` (all observations fixed) to
 `tp-phi-120-sensitivity` (two E observations replaced). Use
@@ -15,9 +24,8 @@ study](validation/data/openplbind_xr7_model_2026-12-27/README.md#replay-offline)
 for each parent map. Read the [corrected resource values](validation/data/openplbind_7la9_leu164_2026-12-27/README.md#resource-correction-on-27-december)
 for both studies. All 115 contacts are unchanged. Capped chemistry
 remains incomplete and neutral XR7 is a separate hypothesis.
-Next, [check the original solvent oxygens](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
-on the observed assembly. The [cookbook](../examples/binding_cases/leu164.md)
-and 496 focused tests passed locally. No full suite or hosted CI ran.
+The [Leu164 recipe](../examples/binding_cases/leu164.md) compares
+the two movement rules and checks the threshold sensitivity.
 
 Use [the chemical reference replay](validation/data/openplbind_chemical_references_2026-12-27/README.md#replay-offline)
 with `openplbind-chemical-references-20261227/`. MolSysMT `565e1b08`

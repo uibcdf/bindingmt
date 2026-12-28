@@ -104,6 +104,11 @@ search, check whether a single mapped XR7 chemical state and both
 protein chains can be prepared with their relevant atoms preserved.
 Decide explicitly which solvent condition to test.
 
+The [28 December follow-up](../openplbind_7la9_solvent_2026-12-28/README.md)
+requires the same solvent oxygen near N or O atoms on both partners.
+The [worked example](../../../../examples/binding_cases/solvent.md) compares
+the Tyr97 neighbors in all three author dimers.
+
 ## Replay offline
 
 Use `MolI_dev@3.14` and an empty owned `scratch` under the

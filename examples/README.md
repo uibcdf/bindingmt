@@ -6,8 +6,8 @@ Use the [development checkout](../devguide/README.md) and the
 [shared data guide](../devguide/shared_development_data.md) for the private
 archives on Ixtlilton.
 
-The [binding site cookbook](binding_cases/README.md) has four short
-recipes with expected results. [Start with 1SUX](binding_cases/README.md#1sux)
+The [binding site cookbook](binding_cases/README.md) covers four
+structures with worked examples. [Start with 1SUX](binding_cases/README.md#1sux)
 using the PDB included with MolSysMT. No network or shared archive is
 needed for that example.
 The [chemical reference recipe](binding_cases/chemical_state.md)
@@ -16,6 +16,9 @@ The [7LA9 preparation example](binding_cases/xr7_model.md) shows why a
 model can have all the original contacts and still need local repair.
 In the [Leu164 example](binding_cases/leu164.md), check which atoms
 moved and whether changing the overlap threshold changes the result.
+The [solvent recipe](binding_cases/solvent.md) uses only records in
+Git and PyUnitWizard to trace individual waters next to Tyr97 and XR7
+in three dimers.
 
 ## What you can run
 
