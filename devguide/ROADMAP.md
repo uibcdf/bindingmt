@@ -638,11 +638,16 @@ and inputs attached to each recorded result.
 Under [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100),
 the [7U2Z overlay](validation/data/openplbind_7u2z_review_2026-12-27/README.md#what-the-fixed-water-positions-show)
 found that all five dry poses overlap deposited waters H/556 and H/565.
-The reference had no flagged pairs. Next verify that the original
-three-water shell can be explicitly prepared and exported with checked
-atom maps, hydrogen choices, charges and types. Only then decide on a
-[paired comparison](validation/data/openplbind_7u2z_review_2026-12-27/README.md#preparation-decision).
-Keep Tyr216 and ligand rigidity fixed. Preserve the dry outcome and ranking.
+The reference had no flagged pairs. BindingMT [prepared and exported the full shell](validation/data/openplbind_7u2z_shell_2026-12-27/README.md).
+The protein rows match the dry receptor. Removing the waters changed
+all seven written Vina maps. The tested rotations of water H left
+all seven unchanged at written precision.
+
+Next verify both requests and the detached JSON round trip for the
+[registered paired test](validation/data/openplbind_7u2z_shell_2026-12-27/paired.md).
+Four new seeds compare dry and three-water inputs while keeping Tyr216
+and ligand rigidity fixed. No search in this comparison has run. Preserve
+the original dry pilot and its ranking separately.
 
 The [27 December installation review](validation/data/installation_2026-12-27/README.md)
 remains available for later distribution work. The maintainer deferred

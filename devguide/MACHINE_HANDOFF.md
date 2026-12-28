@@ -369,8 +369,11 @@ identifies the artifacts in `.molsyssuite/bindingmt-3ptb.xdgXOO/`.
 The independent [7U2Z pilot](pending_proposals/qualify_openplbind_references.md)
 has a [reproducible five-pose review](validation/data/openplbind_7u2z_review_2026-12-27/README.md#reproduce-the-measurements)
 in the local editable environment. Use `openplbind-7u2z-review-20261227/`
-with the original controls and results. The next step is a three-water
-selection and export check before any new search.
+with the original controls and results. [Reproduce the receptor and maps](validation/data/openplbind_7u2z_shell_2026-12-27/README.md#repeat-locally)
+from `openplbind-7u2z-shell-20261227/` and
+`openplbind-7u2z-maps-20261227/`. The engine comes from
+verified local inputs in task scratch. Next validate both requests
+and their JSON readback for the registered pairs.
 
 The original scientific panel stays paused at its recorded template assessment.
 

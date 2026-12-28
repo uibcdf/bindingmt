@@ -30,8 +30,10 @@ translation checks. The independent dry search missed at 2 Å for
 all five poses. Its closest pose was already ranked first.
 The [7U2Z overlay](validation/data/openplbind_7u2z_review_2026-12-27/README.md)
 found overlaps with H/556 and H/565 in each dry pose. The comparison
-used fixed deposited oxygens. Check whether an explicit three-water
-receptor can be represented and exported before testing water sensitivity.
+used fixed deposited oxygens. The [three-water receptor](validation/data/openplbind_7u2z_shell_2026-12-27/README.md)
+retained all nine water atoms and preserved the dry protein rows.
+The [four registered pairs](validation/data/openplbind_7u2z_shell_2026-12-27/paired.md)
+await request and readback checks. Keep them separate from the pilot.
 
 The [View migration](checkpoints/2026-12-25_view.md) passed 124 focused
 tests and the reordered 3PTB Python check. The integrated source passed

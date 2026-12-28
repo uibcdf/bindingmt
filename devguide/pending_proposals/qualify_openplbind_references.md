@@ -412,13 +412,28 @@ H/565. No single oxygen meets the two 3.5 Å limits. The deposited
 Tyr216 has no direct 4 Å contact in any geometry. These observations
 leave water exchange and indirect phosphorylation effects unresolved.
 
+## 7U2Z three-water receptor on 27 December
+
+The [preparation check](../validation/data/openplbind_7u2z_shell_2026-12-27/README.md)
+preserved all 3,408 original protein records and added three neutral
+OA/HD/HD waters with a checked map from observed oxygens to written
+serials. The default selection reproduced the complete dry file.
+The explicit receptor passed both charge and Vina reader checks.
+General preparation quality remains unassessed.
+
+The [orientation control](../validation/data/openplbind_7u2z_shell_2026-12-27/README.md#orientation-and-contacts)
+found identical exported Vina maps after rotating the six water H.
+Removing the waters changed 428,764 of 1,954,701 written values.
+These observations justify a fixed-water sensitivity test in this
+one reference-derived box. No new pose has been scored or sampled.
+
 ## Acceptance and next action
 
 - For 7U2Z, preserve the prepared inputs and observed contact Site and
   Interface. Use the [saved output](../validation/data/openplbind_7u2z_2026-12-26/README.md#saved-result-replay)
-  for the dry result. Check the [explicit three-water preparation and export](../validation/data/openplbind_7u2z_review_2026-12-27/README.md#preparation-decision)
-  before registering a paired test. Hold the deposited Tyr216 state and
-  ligand rigidity fixed for that comparison.
+  for the original dry result. Test the dry and three-water requests
+  and reloaded records against the [paired registration](../validation/data/openplbind_7u2z_shell_2026-12-27/paired.md)
+  before the four new blocks. Keep the pilot out of their counts.
   For 7QC5, resolve symmetry-related ligand placements and
   preserve the original occupancy documented above. Confirm the applicability
   of the dimeric bivalent profile for 7LA9. Keep unavailable facts and failed
