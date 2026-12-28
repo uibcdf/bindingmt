@@ -12,6 +12,10 @@ the [chemical reference checks](validation/data/openplbind_chemical_references_2
 and the [cookbook recipe](../examples/binding_cases/chemical_state.md).
 For the neutral model and receptor variants, [inspect the residual
 overlaps](../examples/binding_cases/xr7_model.md) or [rebuild the eight H5MSM files](validation/data/openplbind_xr7_model_2026-12-27/README.md#replay-offline).
+For the two Leu164 regions, [trace the moved atoms](../examples/binding_cases/leu164.md)
+or [replay both overlap thresholds](validation/data/openplbind_7la9_leu164_2026-12-27/README.md#replay-offline).
+The same record [corrects resource summaries](validation/data/openplbind_7la9_leu164_2026-12-27/README.md#resource-correction-on-27-december)
+for both studies.
 The [7QC5 assembly review](validation/data/openplbind_7qc5_2026-12-27/README.md)
 maps original AQI observations to four placements and documents
 the alternate-coordinate control for MolSysMT.

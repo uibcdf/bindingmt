@@ -245,3 +245,10 @@ No resource interruption occurred. The [new controls](../../../../devtools/tests
 cover wrong input, incomplete and duplicate maps, substituted pairs,
 missing fields and unassessed steric checks. All 480 focused tests
 passed locally. No installation change, full suite or hosted CI ran.
+
+## Follow-up on 27 December
+
+The [Leu164 study](../openplbind_7la9_leu164_2026-12-27/README.md)
+tests local changes on separate copies. For the resource readings
+of these 17 earlier jobs, use the [corrected table](../openplbind_7la9_leu164_2026-12-27/README.md#resource-correction-on-27-december).
+The original logs and all six receptor geometries remain unchanged.

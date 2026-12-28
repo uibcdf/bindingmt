@@ -14,6 +14,8 @@ The [chemical reference recipe](binding_cases/chemical_state.md)
 shows how to check the CCD assignment before preparing a ligand.
 The [7LA9 preparation example](binding_cases/xr7_model.md) shows why a
 model can have all the original contacts and still need local repair.
+In the [Leu164 example](binding_cases/leu164.md), check which atoms
+moved and whether changing the overlap threshold changes the result.
 
 ## What you can run
 

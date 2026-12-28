@@ -10,6 +10,9 @@ preparation remains open and how L7C reproduces the saved results.
 The [neutral XR7 model and six receptor variants](validation/data/openplbind_xr7_model_2026-12-27/README.md)
 show how a binding site can retain all 115 contacts despite local
 overlaps. [Inspect the affected atoms](../examples/binding_cases/xr7_model.md).
+The [Leu164 comparison](validation/data/openplbind_7la9_leu164_2026-12-27/README.md)
+retains every contact and separates the changes to reconstructed
+atoms from [two replaced observations](../examples/binding_cases/leu164.md).
 The [7LA9 dimer](validation/data/openplbind_7la9_2026-12-27/README.md)
 keeps both receptor chains and records the solvent contacts separately.
 The [7QC5 tetramer](validation/data/openplbind_7qc5_2026-12-27/README.md)

@@ -6,14 +6,18 @@ workflow under study directly. To inspect the original producers of
 11 panel receipts, [restore their incremental bundle](shared_development_data.md#recovering-the-040-panel-producers)
 in a disposable repository. The former local branch is unnecessary.
 
-To resume 7LA9, [reopen the ligand and receptor variants](validation/data/openplbind_xr7_model_2026-12-27/README.md#replay-offline)
-from `openplbind-xr7-model-20261227/`. Inspect
-`protein/tp-phi-60.h5msm` and its own `protein.json` witnesses.
-Retain the 115 mapped contacts and [review the two Leu164 regions](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action).
-The neutral XR7 is a separate hypothesis. Receptor chemistry remains
-incomplete. Both `565e1b08` and `560fdfd9` produced the same baseline
-reports. The [cookbook](../examples/binding_cases/xr7_model.md) and 480 focused
-tests passed locally. No full suite or hosted CI ran.
+To resume 7LA9, [reopen the Leu164 controls](validation/data/openplbind_7la9_leu164_2026-12-27/README.md#replay-offline)
+from `openplbind-7la9-leu164-20261227/`. With MolSysMT `560fdfd9`,
+compare `tp-phi-60-generated` (all observations fixed) to
+`tp-phi-120-sensitivity` (two E observations replaced). Use
+`comparison.json` for movements and `protein.json` in the [parent
+study](validation/data/openplbind_xr7_model_2026-12-27/README.md#replay-offline)
+for each parent map. Read the [corrected resource values](validation/data/openplbind_7la9_leu164_2026-12-27/README.md#resource-correction-on-27-december)
+for both studies. All 115 contacts are unchanged. Capped chemistry
+remains incomplete and neutral XR7 is a separate hypothesis.
+Next, [check the original solvent oxygens](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
+on the observed assembly. The [cookbook](../examples/binding_cases/leu164.md)
+and 496 focused tests passed locally. No full suite or hosted CI ran.
 
 Use [the chemical reference replay](validation/data/openplbind_chemical_references_2026-12-27/README.md#replay-offline)
 with `openplbind-chemical-references-20261227/`. MolSysMT `565e1b08`

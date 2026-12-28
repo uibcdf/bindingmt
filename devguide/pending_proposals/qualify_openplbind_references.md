@@ -542,6 +542,24 @@ The two MolSysMT source exports produced identical results on the
 default unit policy. All 480 focused tests passed. No docking, full
 suite or hosted CI ran.
 
+## Two Leu164 regions on 27 December
+
+The [local study](../validation/data/openplbind_7la9_leu164_2026-12-27/README.md)
+tested 30 single-axis changes against the expanded 24-atom steric
+selection. All retained the 115 mapped XR7 contacts and the fixed
+site. C χ1 +5° removed the C overlap with every observation fixed.
+E χ2 +10° removed the E overlap on a separate model by replacing
+CD1 and CD2 positions, at most 0.2591 Å away. On both Thr60 φ
+controls the combined maximum was 0.3984 Å. The original ACE
+placements retained all three unrelated overlaps at 0.4 Å.
+
+The [threshold check](../validation/data/openplbind_7la9_leu164_2026-12-27/README.md#sensitivity-to-the-threshold)
+followed the primary result. At 0.35 Å only the extra +10°/+10°
+copy with Thr60 φ −120° cleared the local screen. Its maximum
+was 0.3022 Å. Keep it as a geometry control. The [recipe](../../examples/binding_cases/leu164.md)
+and 496 focused tests passed locally. The [resource correction](../validation/data/openplbind_7la9_leu164_2026-12-27/README.md#resource-correction-on-27-december)
+covers both studies. No full suite, hosted validation or docking ran.
+
 ## Acceptance and next action
 
 - For 7U2Z, preserve the prepared inputs and observed contact Site and
@@ -552,14 +570,16 @@ suite or hosted CI ran.
 - For 7QC5, [reopen the four observations](../validation/data/openplbind_7qc5_2026-12-27/README.md#replay-offline).
   Use one orientation per site in a physical model. Retain the original
   observations and the separately confirmed provider revision.
-- Keep 7LA9 as an observation and the mapped neutral XR7 hypothesis
-  separate. Next assess a local treatment of the C and E Leu164
-  regions with the observed site fixed. Require a declared mobility
-  mask, comparison with the saved overlap witnesses and another
-  mapped contact check. Revisit capped chemistry through MolSysMT
-  before choosing receptor ends. If unresolved, retain these models
-  for geometry only. Keep solvent decisions separate. Preparation
-  and search admission remain open for both 7QC5 and 7LA9.
+- Keep the 7LA9 observation, neutral XR7 hypothesis and receptor
+  models separate. Next compare the [nine waters and EDO](../validation/data/openplbind_7la9_2026-12-27/README.md#water-and-ethylene-glycol)
+  by solvent oxygen identity. Test which oxygen positions approach
+  N or O atoms on both XR7 and the protein as the cutoff changes.
+  Distinguish the two EDO oxygens and keep all ten groups in the
+  denominator. Distance alone cannot support hydrogen-bond claims.
+  BindingMT owns solvent and boundary choices. Recheck [capped
+  chemistry](https://git.uibcdf.org/MolI/molsysmt/issues/655) before
+  receptor admission. Preparation and search remain open for both
+  7QC5 and 7LA9.
 - Offline metadata receiving is complete for the three references. Use the
   recorded assay and instance context in a chosen BindingMT pilot.
   Keep original structures on the MolSysMT route. Review the need for a

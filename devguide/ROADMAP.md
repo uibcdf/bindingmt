@@ -665,13 +665,16 @@ separate. The [chemical review](validation/data/openplbind_chemical_references_2
 found eight XR7 aromaticity disagreements. All 26 protein contact
 residues passed the heavy-atom check. The [neutral ligand and six
 receptor geometries](validation/data/openplbind_xr7_model_2026-12-27/README.md)
-retain the original site. The two best capped controls still have
-two Leu164 overlaps. [Check both ends](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
-and [capped chemistry](https://git.uibcdf.org/MolI/molsysmt/issues/655)
-before considering 7LA9 for docking.
+retain the original site. The [Leu164 controls](validation/data/openplbind_7la9_leu164_2026-12-27/README.md)
+removed the two remaining local overlaps at 0.4 Å after moving
+three reconstructed and two observed atoms. An extra −120° copy
+also passed at 0.35 Å. Keep all six new copies for geometry only.
+Next [check individual solvent oxygens](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action).
+Require [capped chemistry](https://git.uibcdf.org/MolI/molsysmt/issues/655)
+before considering these models for docking.
 The [cookbook](../examples/binding_cases/chemical_state.md) contrasts
 XR7 with the verified L7C route. MolSysMT reproduced all 39 saved
-7U2Z RMSDs without an intermediate conversion. All 480 focused tests
+7U2Z RMSDs without an intermediate conversion. All 496 focused tests
 passed locally. Remote CI remains unassessed for this work.
 
 For [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103),
