@@ -16,6 +16,7 @@ Paths below start at `local_data/`.
 
 | Data | Relative path |
 | --- | --- |
+| [Saved 7U2Z pose analysis](validation/data/openplbind_7u2z_review_2026-12-27/README.md#reproduce-the-measurements) with per-atom displacements, water overlays and local software identities. Keep with the December 26 controls and results. | `openplbind-7u2z-review-20261227/SHA256SUMS` |
 | [Isolated 0.5.0 installation](validation/data/installation_2026-12-27/README.md#verify-offline) with the Linux cache inventory, provider metadata, scripts, CI comparison and focused runs. | `installation-0.5.0-20261227/SHA256SUMS` |
 | [Private source tag 0.5.0](validation/data/source_0_5_0_2026-12-27/README.md) with the installed wheel, full suite, provider pins, saved studies and viewer checks. | `source-0.5.0-e4bba9a4/SHA256SUMS` |
 | [Foldseek local controls and reference extractions](validation/data/interface_search_2026-12-27/README.md#repeat-the-controls) with eight BCIFs, ten rebuilt assemblies, three queries and native outputs. | `foldseek-interface-local-20261227/SHA256SUMS` |

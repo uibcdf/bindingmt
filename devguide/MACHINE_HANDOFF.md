@@ -367,8 +367,10 @@ H5BDM in a fresh process. The [executed receipt](h5bdm_implementation_plan.md#3p
 identifies the artifacts in `.molsyssuite/bindingmt-3ptb.xdgXOO/`.
 
 The independent [7U2Z pilot](pending_proposals/qualify_openplbind_references.md)
-has a verified five-pose dry result. Review the observed water shell
-before proposing another preparation.
+has a [reproducible five-pose review](validation/data/openplbind_7u2z_review_2026-12-27/README.md#reproduce-the-measurements)
+in the local editable environment. Use `openplbind-7u2z-review-20261227/`
+with the original controls and results. The next step is a three-water
+selection and export check before any new search.
 
 The original scientific panel stays paused at its recorded template assessment.
 

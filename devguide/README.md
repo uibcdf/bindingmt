@@ -2,6 +2,9 @@
 
 For 0.6.0, follow the [current development plan](ROADMAP.md#current-operational-plan)
 using the local editable suite in `MolI_dev@3.14`.
+The [7U2Z review](validation/data/openplbind_7u2z_review_2026-12-27/README.md)
+explains where the closest dry pose differs from the reference and
+what the deposited water positions can test.
 
 The [private 0.5.0 source tag](releases/0.5.0.md) points to
 `e4bba9a4`. Its [offline verification](validation/data/source_0_5_0_2026-12-27/README.md)

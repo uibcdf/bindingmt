@@ -32,7 +32,8 @@ remains with MolSysViewer.
 In the [saved panel](validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel)
 all seven misses lacked a qualifying saved pose. The [independent 7U2Z control](validation/data/openplbind_7u2z_2026-12-26/README.md)
 returned five poses. The first was closest at 2.220 Å, outside the
-2 Å cutoff. Keep the ordering and review the preparation assumptions.
+2 Å cutoff. The [saved-pose review](validation/data/openplbind_7u2z_review_2026-12-27/README.md)
+locates most of its squared displacement in the fluorophenyl group.
 
 Keep the [December 14 evidence](checkpoints/2026-12-14_candidate_review.md)
 at its original revision. Keep Sc work on hold. Praxis owns the
@@ -634,13 +635,14 @@ For 0.6.0 development, use the local editable checkouts in
 it affects the workflow being studied. Keep the original source revisions
 and inputs attached to each recorded result.
 
-One ready follow-up is [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100).
-The closest of the five [saved 7U2Z poses](validation/data/openplbind_7u2z_2026-12-26/README.md#saved-result-replay)
-was already first at 2.220 Å, outside the registered 2 Å cutoff.
-Review the [three nearby waters](pending_proposals/qualify_openplbind_references.md#7u2z-assembly-and-water-disposition)
-and the difference between deposited and experimental Tyr216 states
-before deciding whether another preparation is justified. Preserve the
-dry result and pose order.
+Under [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100),
+the [7U2Z overlay](validation/data/openplbind_7u2z_review_2026-12-27/README.md#what-the-fixed-water-positions-show)
+found that all five dry poses overlap deposited waters H/556 and H/565.
+The reference had no flagged pairs. Next verify that the original
+three-water shell can be explicitly prepared and exported with checked
+atom maps, hydrogen choices, charges and types. Only then decide on a
+[paired comparison](validation/data/openplbind_7u2z_review_2026-12-27/README.md#preparation-decision).
+Keep Tyr216 and ligand rigidity fixed. Preserve the dry outcome and ranking.
 
 The [27 December installation review](validation/data/installation_2026-12-27/README.md)
 remains available for later distribution work. The maintainer deferred

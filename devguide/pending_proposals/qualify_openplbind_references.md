@@ -398,12 +398,27 @@ python -B devguide/validation/data/openplbind_offline_2026-12-05/replay.py \
   "$snapshot_dir" "$sabueso_receipt" "$original_7u2z_mmcif"
 ```
 
+## 7U2Z saved geometry on 27 December
+
+The [retrospective review](../validation/data/openplbind_7u2z_review_2026-12-27/README.md)
+reproduces the five original RMSDs and all direct contact pairs without
+searching. At rank 1, the seven fluorophenyl atoms account for 78.1% of
+squared displacement. The other 18 atoms have a positional RMSD of
+1.225 Å. Keep the full 25-atom miss at 2.220 Å.
+
+Overlaying all 67 deposited water oxygens flags seven pairs at rank 1
+and none in the reference at 0.04 nm. Every pose overlaps H/556 and
+H/565. No single oxygen meets the two 3.5 Å limits. The deposited
+Tyr216 has no direct 4 Å contact in any geometry. These observations
+leave water exchange and indirect phosphorylation effects unresolved.
+
 ## Acceptance and next action
 
 - For 7U2Z, preserve the prepared inputs and observed contact Site and
   Interface. Use the [saved output](../validation/data/openplbind_7u2z_2026-12-26/README.md#saved-result-replay)
-  for the dry result. Review the three proximal waters and Tyr216 state
-  before registering a different preparation.
+  for the dry result. Check the [explicit three-water preparation and export](../validation/data/openplbind_7u2z_review_2026-12-27/README.md#preparation-decision)
+  before registering a paired test. Hold the deposited Tyr216 state and
+  ligand rigidity fixed for that comparison.
   For 7QC5, resolve symmetry-related ligand placements and
   preserve the original occupancy documented above. Confirm the applicability
   of the dimeric bivalent profile for 7LA9. Keep unavailable facts and failed
