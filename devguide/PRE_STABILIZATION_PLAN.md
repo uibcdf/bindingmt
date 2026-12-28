@@ -50,11 +50,14 @@ reproduced the same coordinates in either order on `b003b8a3`.
 
 The [7LA9 dimer](validation/data/openplbind_7la9_2026-12-27/README.md)
 places 60 protein atoms in the XR7 footprint. Both chains contribute.
-Water, EDO and ion comparisons are independent records. The next
-[preparation checks](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
-concern ligand identity and missing protein atoms. The [cookbook](../examples/binding_cases/README.md)
-examples and 447 focused tests passed locally. No full suite or
-hosted workflow ran for this reference.
+Water, EDO and ion comparisons are independent records. The
+[chemical reference checks](validation/data/openplbind_chemical_references_2026-12-27/README.md)
+confirmed MolSysMT's XR7 diagnostic and the direct L7C comparison.
+All 26 contacting residues have the expected heavy atoms. Eight
+XR7 aromaticity declarations still conflict. Keep the [state and
+boundary decisions](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
+open before preparation. The [cookbook](../examples/binding_cases/chemical_state.md)
+and 461 focused tests passed locally. No full suite or hosted workflow ran.
 
 The [1SUX pilot](archive/compare_reported_binding_sites.md)
 keeps ROAD and Q-BioLiP membership distinct while comparing the same

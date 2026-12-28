@@ -5,6 +5,9 @@
 [Example](../../../../examples/binding_cases/7la9.py) ·
 [Measurement and reader](reference.py) · 27 December 2026
 
+[Follow-up on XR7 chemistry and incomplete residues](../openplbind_chemical_references_2026-12-27/README.md)
+identifies eight aromaticity disagreements and checks both protein chains.
+
 **Use both C and E to describe the observed site.** One XR7 touches
 60 protein atoms across 26 residues in assembly 3. Keeping only chain C
 would lose 53 of 115 protein–ligand pairs. Preserve the solvent

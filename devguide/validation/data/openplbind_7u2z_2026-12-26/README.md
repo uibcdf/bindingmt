@@ -30,6 +30,10 @@ Keep this known-site, rigid, bound-geometry control separate from the
 
 ### Chemical correspondence
 
+The [27 December follow-up](../openplbind_chemical_references_2026-12-27/README.md#l7c-comparison)
+verified the direct MolSysMT route on `95e83a3a` and two later revisions.
+The original producer and comparison below retain their earlier revision.
+
 The original CCD CACTVS template and applied H5MSM ligand agree.
 Both declare C6 R at index 15 and leave 24 atom labels null.
 MolSysMT `942c8483c` requires explicit metadata at every context atom

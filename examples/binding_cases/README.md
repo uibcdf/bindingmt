@@ -17,6 +17,10 @@ assembly, correspondence and geometry. BindingMT records the participants,
 contact definition and interpretation of a site. Distances below are in
 ångströms (Å) in the deposited frame. No recipe starts a docking engine.
 
+Before using a ligand for preparation, try the [chemical reference
+recipe](chemical_state.md). It compares a successful L7C assignment
+with the XR7 aromaticity discrepancy and shows when to stop.
+
 ## 1SUX
 
 **Does a different fixed distance explain the missing Phe75?** Keep BTS
@@ -188,6 +192,8 @@ an explicit claim and reason. Waters and ethylene glycol (EDO) stay in
 separate interfaces. Their proximity alone cannot decide which to retain
 during receptor preparation.
 
-[Inspect the original atom map and solvent distances](../../devguide/validation/data/openplbind_7la9_2026-12-27/README.md)
+[Check the XR7 aromaticity flags](chemical_state.md#inspect-rejected-xr7-matches)
+· [Review the missing protein atoms](../../devguide/validation/data/openplbind_chemical_references_2026-12-27/README.md#protein-completeness)
+· [Inspect the original atom map and solvent distances](../../devguide/validation/data/openplbind_7la9_2026-12-27/README.md)
 · [Build a site from a footprint](../footprint_site/README.md)
 · [All worked cases](../README.md)

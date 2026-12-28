@@ -1,0 +1,122 @@
+[
+  {
+    "name": "C04",
+    "ccd_row": 3,
+    "template": 3,
+    "source": 5465,
+    "assembly": 1770,
+    "pairs": {
+      "C": 1,
+      "E": 0,
+      "dimer": 1,
+      "waters": 0,
+      "EDO": 0,
+      "ions": 0
+    }
+  },
+  {
+    "name": "C11",
+    "ccd_row": 10,
+    "template": 10,
+    "source": 5472,
+    "assembly": 1777,
+    "pairs": {
+      "C": 4,
+      "E": 0,
+      "dimer": 4,
+      "waters": 0,
+      "EDO": 0,
+      "ions": 0
+    }
+  },
+  {
+    "name": "C13",
+    "ccd_row": 12,
+    "template": 12,
+    "source": 5474,
+    "assembly": 1779,
+    "pairs": {
+      "C": 2,
+      "E": 0,
+      "dimer": 2,
+      "waters": 1,
+      "EDO": 0,
+      "ions": 0
+    }
+  },
+  {
+    "name": "C27",
+    "ccd_row": 26,
+    "template": 26,
+    "source": 5488,
+    "assembly": 1793,
+    "pairs": {
+      "C": 0,
+      "E": 0,
+      "dimer": 0,
+      "waters": 0,
+      "EDO": 0,
+      "ions": 0
+    }
+  },
+  {
+    "name": "C28",
+    "ccd_row": 27,
+    "template": 27,
+    "source": 5489,
+    "assembly": 1794,
+    "pairs": {
+      "C": 0,
+      "E": 3,
+      "dimer": 3,
+      "waters": 1,
+      "EDO": 0,
+      "ions": 0
+    }
+  },
+  {
+    "name": "C30",
+    "ccd_row": 29,
+    "template": 29,
+    "source": 5491,
+    "assembly": 1796,
+    "pairs": {
+      "C": 0,
+      "E": 2,
+      "dimer": 2,
+      "waters": 1,
+      "EDO": 0,
+      "ions": 0
+    }
+  },
+  {
+    "name": "N02",
+    "ccd_row": 45,
+    "template": 45,
+    "source": 5507,
+    "assembly": 1812,
+    "pairs": {
+      "C": 3,
+      "E": 0,
+      "dimer": 3,
+      "waters": 0,
+      "EDO": 0,
+      "ions": 0
+    }
+  },
+  {
+    "name": "N03",
+    "ccd_row": 46,
+    "template": 46,
+    "source": 5508,
+    "assembly": 1813,
+    "pairs": {
+      "C": 0,
+      "E": 3,
+      "dimer": 3,
+      "waters": 0,
+      "EDO": 0,
+      "ions": 0
+    }
+  }
+]

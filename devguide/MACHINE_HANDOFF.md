@@ -6,12 +6,22 @@ workflow under study directly. To inspect the original producers of
 11 panel receipts, [restore their incremental bundle](shared_development_data.md#recovering-the-040-panel-producers)
 in a disposable repository. The former local branch is unnecessary.
 
+Use [the chemical reference replay](validation/data/openplbind_chemical_references_2026-12-27/README.md#replay-offline)
+with `openplbind-chemical-references-20261227/`. MolSysMT `565e1b08`
+identifies all eight CCD aromaticity conflicts and reproduces 39
+saved L7C RMSDs. The `942c8483` editable can run the original 7LA9
+assessment. Keep its installation untouched during the replay. The
+shared `run.json` covers the initial checks. The [diagnostic output](validation/data/openplbind_chemical_references_2026-12-27/aromaticity.json)
+and 461 focused tests include the later provider check. No full
+suite or hosted CI ran. [Review the XR7 state and observed protein
+ends](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
+before considering docking.
+
 Start with the [binding site cookbook](../examples/binding_cases/README.md)
 or [replay 7LA9](validation/data/openplbind_7la9_2026-12-27/README.md#replay-offline)
 from `openplbind-7la9-20261227/` using `previous.json` from the 7QC5
-directory. The 115 protein pairs span C and E. Check the XR7 state
-and the two protein chains against this [reference](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
-before preparation. The four recipes and 447 focused tests passed in
+directory. The 115 protein pairs span C and E. The four original
+recipes and 447 focused tests passed in
 `MolI_dev@3.14` with optional test packages in scratch. `run.json`,
 `evidence/review.log` and `evidence/fixtures.log` identify the producers
 and checks. No full suite or hosted CI ran for this increment.

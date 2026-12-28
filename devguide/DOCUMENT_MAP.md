@@ -7,6 +7,9 @@ The [binding site cookbook](../examples/binding_cases/README.md) is the
 reader entry point for 1SUX, 7U2Z, 7QC5 and 7LA9. The [7LA9 record](validation/data/openplbind_7la9_2026-12-27/README.md)
 maps the two protein chains to the joint XR7 site and gives the water
 and EDO distances.
+For ligand identity, aromaticity conflicts and protein gaps use
+the [chemical reference checks](validation/data/openplbind_chemical_references_2026-12-27/README.md)
+and the [cookbook recipe](../examples/binding_cases/chemical_state.md).
 The [7QC5 assembly review](validation/data/openplbind_7qc5_2026-12-27/README.md)
 maps original AQI observations to four placements and documents
 the alternate-coordinate control for MolSysMT.

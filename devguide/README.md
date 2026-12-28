@@ -4,6 +4,9 @@ For 0.6.0, follow the [current development plan](ROADMAP.md#current-operational-
 using the local editable suite in `MolI_dev@3.14`.
 The [binding site cookbook](../examples/binding_cases/README.md)
 connects 1SUX, 7U2Z, 7QC5 and 7LA9 to the measurements below.
+The [chemical reference recipe](../examples/binding_cases/chemical_state.md)
+and [replay](validation/data/openplbind_chemical_references_2026-12-27/README.md) show why XR7
+preparation remains open and how L7C reproduces the saved results.
 The [7LA9 dimer](validation/data/openplbind_7la9_2026-12-27/README.md)
 keeps both receptor chains and records the solvent contacts separately.
 The [7QC5 tetramer](validation/data/openplbind_7qc5_2026-12-27/README.md)

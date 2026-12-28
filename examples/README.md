@@ -10,6 +10,8 @@ The [binding site cookbook](binding_cases/README.md) has four short
 recipes with expected results. [Start with 1SUX](binding_cases/README.md#1sux)
 using the PDB included with MolSysMT. No network or shared archive is
 needed for that example.
+The [chemical reference recipe](binding_cases/chemical_state.md)
+shows how to check the CCD assignment before preparing a ligand.
 
 ## What you can run
 

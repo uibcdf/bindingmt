@@ -661,10 +661,14 @@ locations on the asymmetric unit on the older editable revision.
 The [7LA9 dimer](validation/data/openplbind_7la9_2026-12-27/README.md)
 has 115 direct XR7 pairs across chains C and E, nine nearby waters
 and one nearby EDO. Keep the two-chain site and solvent records
-separate. Next [check XR7 chemistry and the two receptor chains](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
-through MolSysMT before preparation. The [cookbook](../examples/binding_cases/README.md)
-connects these cases and 1SUX with their executed examples. All 447
-focused tests passed locally. Remote CI remains unassessed for this work.
+separate. The [chemical review](validation/data/openplbind_chemical_references_2026-12-27/README.md)
+found eight XR7 aromaticity disagreements. All 26 protein contact
+residues passed the heavy-atom check. Keep 7LA9 as an observation
+while [reviewing a justifiable ligand state and receptor boundaries](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action).
+The [cookbook](../examples/binding_cases/chemical_state.md) contrasts
+XR7 with the verified L7C route. MolSysMT reproduced all 39 saved
+7U2Z RMSDs without an intermediate conversion. All 461 focused tests
+passed locally. Remote CI remains unassessed for this work.
 
 For [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103),
 the [181L reader and exporter](pending_proposals/export_binding_site_ensembles.md#exact-coordinate-readback-on-27-december)

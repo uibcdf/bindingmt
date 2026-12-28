@@ -491,6 +491,33 @@ OpenPLBind cases to their inputs, runnable comparisons and limits.
 The 447 focused tests passed locally. No new docking, installation
 qualification or hosted CI ran.
 
+## Chemical references on 27 December
+
+The [7LA9 preflight](../validation/data/openplbind_chemical_references_2026-12-27/README.md) matches
+61 XR7 heavy atoms and 66 bonds by the stored declarations. MolSysMT
+`565e1b08` identified the [cause of the rejection](https://git.uibcdf.org/MolI/molsysmt/issues/802).
+Both canonical descriptors disagree with the original CCD aromatic
+flags at eight atoms under both H policies. Seven of the eight take
+part in 18 of the 115 direct protein pairs. Preserve the observed
+geometry. The table-only template leaves radical assignments unknown.
+
+The [receptor check](../validation/data/openplbind_chemical_references_2026-12-27/README.md#protein-completeness)
+matches all 40 absent terminal residues and the 11 missing side-chain
+atoms on C. All 26 contacting groups passed the heavy-atom inventory.
+Both observed segments have uninterrupted peptide geometry. The two
+OXT suggestions on an inferred copy depend on treating Leu164 as a
+terminus. The deposited sequence continues through Glu168.
+
+The [7U2Z replay](../validation/data/openplbind_chemical_references_2026-12-27/README.md#l7c-comparison)
+confirmed [MolSysMT #777](https://git.uibcdf.org/MolI/molsysmt/issues/777)
+on `95e83a3a`, `5a481668` and `565e1b08`. The assessed and applied
+CCD template and explicit aromatic normalization give the original
+strict map. All 39 saved RMSDs matched. Use this route on those
+revisions for new comparisons. Keep the old conversion only with
+its original producer. The [cookbook](../../examples/binding_cases/chemical_state.md)
+shows both outcomes. All 461 focused tests passed locally. No search,
+full suite or hosted validation ran.
+
 ## Acceptance and next action
 
 - For 7U2Z, preserve the prepared inputs and observed contact Site and
@@ -501,12 +528,14 @@ qualification or hosted CI ran.
 - For 7QC5, [reopen the four observations](../validation/data/openplbind_7qc5_2026-12-27/README.md#replay-offline).
   Use one orientation per site in a physical model. Retain the original
   observations and the separately confirmed provider revision.
-- Next check XR7 chemical identity and correspondence through MolSysMT.
-  Compare one declared state to all 61 observed atoms of 7LA9 label R.
-  Check missing atoms and chain breaks on C and E against the saved
-  protein footprint before deciding on preparation or any solvent arm.
-  Keep the assay separate. Preparation and search admission remain
-  open for both 7QC5 and 7LA9.
+- Next review the primary ligand definition for a separately justified
+  chemical state of XR7. Require a named chemical model, explicit H
+  and charge decisions and a MolSysMT correspondence to label R.
+  Keep the original CCD and contact observation unchanged. If no
+  supported state can be justified, retain 7LA9 for observations only.
+  Decide the two chain boundaries before building a receptor. Keep
+  any solvent hypothesis separate. Preparation and search admission
+  remain open for both 7QC5 and 7LA9.
 - Offline metadata receiving is complete for the three references. Use the
   recorded assay and instance context in a chosen BindingMT pilot.
   Keep original structures on the MolSysMT route. Review the need for a
