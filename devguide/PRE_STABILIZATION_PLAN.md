@@ -54,10 +54,12 @@ Water, EDO and ion comparisons are independent records. The
 [chemical reference checks](validation/data/openplbind_chemical_references_2026-12-27/README.md)
 confirmed MolSysMT's XR7 diagnostic and the direct L7C comparison.
 All 26 contacting residues have the expected heavy atoms. Eight
-XR7 aromaticity declarations still conflict. Keep the [state and
-boundary decisions](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
-open before preparation. The [cookbook](../examples/binding_cases/chemical_state.md)
-and 461 focused tests passed locally. No full suite or hosted workflow ran.
+XR7 aromaticity declarations still conflict. A [separate neutral
+model](validation/data/openplbind_xr7_model_2026-12-27/README.md) preserves the 61 observed
+positions. All six receptor variants retain all 115 contact pairs.
+[Resolve Leu164 geometry and terminal chemistry](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
+before docking. The [cookbook](../examples/binding_cases/xr7_model.md)
+and 480 focused tests passed locally. No full suite or hosted workflow ran.
 
 The [1SUX pilot](archive/compare_reported_binding_sites.md)
 keeps ROAD and Q-BioLiP membership distinct while comparing the same

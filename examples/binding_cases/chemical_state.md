@@ -64,6 +64,8 @@ declared aromatic bonds cannot settle an atom flag discrepancy. The
 direct protein contacts. Seven of the affected atoms participate in
 18 of them. Keep that result while reviewing which chemical state, if
 any, is appropriate for preparation.
+The [next recipe](xr7_model.md) evaluates a separate neutral model
+and shows how to locate residual overlaps outside the site.
 
 ## L7C · check the symmetry map
 

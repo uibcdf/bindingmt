@@ -193,6 +193,7 @@ separate interfaces. Their proximity alone cannot decide which to retain
 during receptor preparation.
 
 [Check the XR7 aromaticity flags](chemical_state.md#inspect-rejected-xr7-matches)
+· [Test a separate neutral model and inspect six receptor variants](xr7_model.md)
 · [Review the missing protein atoms](../../devguide/validation/data/openplbind_chemical_references_2026-12-27/README.md#protein-completeness)
 · [Inspect the original atom map and solvent distances](../../devguide/validation/data/openplbind_7la9_2026-12-27/README.md)
 · [Build a site from a footprint](../footprint_site/README.md)

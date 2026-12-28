@@ -208,3 +208,6 @@ files through the next chemical-state review.
 assess whether a separately documented XR7 state can be justified
 and mapped without changing the observation. Resolve the protein
 boundaries separately before any receptor preparation.
+
+[Follow-up on the neutral model and six boundary controls](../openplbind_xr7_model_2026-12-27/README.md)
+preserves the original rejection and identifies the remaining local overlaps.

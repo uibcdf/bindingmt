@@ -7,6 +7,9 @@ connects 1SUX, 7U2Z, 7QC5 and 7LA9 to the measurements below.
 The [chemical reference recipe](../examples/binding_cases/chemical_state.md)
 and [replay](validation/data/openplbind_chemical_references_2026-12-27/README.md) show why XR7
 preparation remains open and how L7C reproduces the saved results.
+The [neutral XR7 model and six receptor variants](validation/data/openplbind_xr7_model_2026-12-27/README.md)
+show how a binding site can retain all 115 contacts despite local
+overlaps. [Inspect the affected atoms](../examples/binding_cases/xr7_model.md).
 The [7LA9 dimer](validation/data/openplbind_7la9_2026-12-27/README.md)
 keeps both receptor chains and records the solvent contacts separately.
 The [7QC5 tetramer](validation/data/openplbind_7qc5_2026-12-27/README.md)

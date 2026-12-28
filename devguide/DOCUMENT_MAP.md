@@ -10,6 +10,8 @@ and EDO distances.
 For ligand identity, aromaticity conflicts and protein gaps use
 the [chemical reference checks](validation/data/openplbind_chemical_references_2026-12-27/README.md)
 and the [cookbook recipe](../examples/binding_cases/chemical_state.md).
+For the neutral model and receptor variants, [inspect the residual
+overlaps](../examples/binding_cases/xr7_model.md) or [rebuild the eight H5MSM files](validation/data/openplbind_xr7_model_2026-12-27/README.md#replay-offline).
 The [7QC5 assembly review](validation/data/openplbind_7qc5_2026-12-27/README.md)
 maps original AQI observations to four placements and documents
 the alternate-coordinate control for MolSysMT.

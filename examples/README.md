@@ -12,6 +12,8 @@ using the PDB included with MolSysMT. No network or shared archive is
 needed for that example.
 The [chemical reference recipe](binding_cases/chemical_state.md)
 shows how to check the CCD assignment before preparing a ligand.
+The [7LA9 preparation example](binding_cases/xr7_model.md) shows why a
+model can have all the original contacts and still need local repair.
 
 ## What you can run
 

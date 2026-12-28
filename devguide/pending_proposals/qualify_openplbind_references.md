@@ -518,6 +518,30 @@ its original producer. The [cookbook](../../examples/binding_cases/chemical_stat
 shows both outcomes. All 461 focused tests passed locally. No search,
 full suite or hosted validation ran.
 
+## A fixed XR7 model and receptor ends on 27 December
+
+The [neutral model](../validation/data/openplbind_xr7_model_2026-12-27/README.md) uses
+CHEMBL5170488 from the same activity as the original assay. The
+PubChem encoding admits eight strict maps. All eight maps into
+observation order preserve 61 heavy atoms, 66 relationships and the
+same 50 H by parent. A separate model carries the measured positions,
+occupancies and B factors through H5MSM. Keep the original CCD and
+its rejection. Direct application remains unassessed on ten bonds.
+This state tests one hypothesis. No pH preference has been established.
+
+All [six variants](../validation/data/openplbind_xr7_model_2026-12-27/README.md#local-geometry)
+preserve all 115 pairs. The 11 reconstructed side-chain atoms, OXT
+or ACE/NME geometries stay outside the site. The Leu164 rotamer
+on C and two Thr60 angle controls reduced six overlaps to two with
+the caps. Both remaining overlaps involve Leu164. The OXT controls
+leave terminal H placements unassessed. MolSysMT owns the missing
+[capped template](https://git.uibcdf.org/MolI/molsysmt/issues/655)
+capability. BindingMT owns end selection and docking admission.
+The [cookbook](../../examples/binding_cases/xr7_model.md) reproduces the distinction.
+The two MolSysMT source exports produced identical results on the
+default unit policy. All 480 focused tests passed. No docking, full
+suite or hosted CI ran.
+
 ## Acceptance and next action
 
 - For 7U2Z, preserve the prepared inputs and observed contact Site and
@@ -528,14 +552,14 @@ full suite or hosted validation ran.
 - For 7QC5, [reopen the four observations](../validation/data/openplbind_7qc5_2026-12-27/README.md#replay-offline).
   Use one orientation per site in a physical model. Retain the original
   observations and the separately confirmed provider revision.
-- Next review the primary ligand definition for a separately justified
-  chemical state of XR7. Require a named chemical model, explicit H
-  and charge decisions and a MolSysMT correspondence to label R.
-  Keep the original CCD and contact observation unchanged. If no
-  supported state can be justified, retain 7LA9 for observations only.
-  Decide the two chain boundaries before building a receptor. Keep
-  any solvent hypothesis separate. Preparation and search admission
-  remain open for both 7QC5 and 7LA9.
+- Keep 7LA9 as an observation and the mapped neutral XR7 hypothesis
+  separate. Next assess a local treatment of the C and E Leu164
+  regions with the observed site fixed. Require a declared mobility
+  mask, comparison with the saved overlap witnesses and another
+  mapped contact check. Revisit capped chemistry through MolSysMT
+  before choosing receptor ends. If unresolved, retain these models
+  for geometry only. Keep solvent decisions separate. Preparation
+  and search admission remain open for both 7QC5 and 7LA9.
 - Offline metadata receiving is complete for the three references. Use the
   recorded assay and instance context in a chosen BindingMT pilot.
   Keep original structures on the MolSysMT route. Review the need for a

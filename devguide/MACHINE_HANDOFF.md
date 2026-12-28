@@ -6,6 +6,15 @@ workflow under study directly. To inspect the original producers of
 11 panel receipts, [restore their incremental bundle](shared_development_data.md#recovering-the-040-panel-producers)
 in a disposable repository. The former local branch is unnecessary.
 
+To resume 7LA9, [reopen the ligand and receptor variants](validation/data/openplbind_xr7_model_2026-12-27/README.md#replay-offline)
+from `openplbind-xr7-model-20261227/`. Inspect
+`protein/tp-phi-60.h5msm` and its own `protein.json` witnesses.
+Retain the 115 mapped contacts and [review the two Leu164 regions](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action).
+The neutral XR7 is a separate hypothesis. Receptor chemistry remains
+incomplete. Both `565e1b08` and `560fdfd9` produced the same baseline
+reports. The [cookbook](../examples/binding_cases/xr7_model.md) and 480 focused
+tests passed locally. No full suite or hosted CI ran.
+
 Use [the chemical reference replay](validation/data/openplbind_chemical_references_2026-12-27/README.md#replay-offline)
 with `openplbind-chemical-references-20261227/`. MolSysMT `565e1b08`
 identifies all eight CCD aromaticity conflicts and reproduces 39
@@ -13,9 +22,7 @@ saved L7C RMSDs. The `942c8483` editable can run the original 7LA9
 assessment. Keep its installation untouched during the replay. The
 shared `run.json` covers the initial checks. The [diagnostic output](validation/data/openplbind_chemical_references_2026-12-27/aromaticity.json)
 and 461 focused tests include the later provider check. No full
-suite or hosted CI ran. [Review the XR7 state and observed protein
-ends](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
-before considering docking.
+suite or hosted CI ran for that earlier assessment.
 
 Start with the [binding site cookbook](../examples/binding_cases/README.md)
 or [replay 7LA9](validation/data/openplbind_7la9_2026-12-27/README.md#replay-offline)
