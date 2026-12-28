@@ -108,24 +108,23 @@ def _verify_provider_region(path, site, current):
 
 
 def _carrier_points(path, region, structure, state, indices):
-    import molsysmt as msm
-
     system, actual_state = inspect_site_carrier(path, structure, region)
     _require(
         actual_state == state,
         'chemical_state_index',
         'The carrier has a different local chemical state.',
     )
-    # Select on the full atom axis to preserve the declared order even when the
-    # provider normalizes an index selection to its native order.
-    coordinates = msm.get(system, coordinates=True, structure_indices=[structure])
+    # The native reader preserves atom order and returns nm directly. A round
+    # trip through the caller's length unit can change an exact occurrence.
+    coordinates = system.structures.get_coordinates(
+        indices=indices, structure_indices=[structure]
+    )
     _require(
         coordinates is not None,
         'receptor_h5msm',
         'The receptor needs coordinates in the selected structure.',
     )
-    values = np.asarray(puw.get_value(coordinates, to_unit='nm'))
-    selected = values[0, indices]
+    selected = np.asarray(puw.get_value(coordinates, to_unit='nm'))[0]
     _require(
         np.isfinite(selected).all(),
         'receptor_h5msm',

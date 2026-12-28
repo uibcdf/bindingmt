@@ -306,7 +306,10 @@ owner readback remains pending for #54. An executable adapter and complete
 
 The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) supplies [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) with four prepared
 occurrences and an independently checked PharmacophoreMT handoff. The
-reusable export preserves the reference by occurrence ID. The
+reusable export preserves the reference by occurrence ID.
+[Exact occurrence readback](pending_proposals/export_binding_site_ensembles.md#exact-coordinate-readback-on-27-december)
+now agrees across nm, Å and pm for all four carriers. Rehashed
+coordinate or atom-order changes remain invalid. The
 [accessibility controls](pending_proposals/export_binding_site_ensembles.md#accessibility-qualification)
 supply occurrence-keyed results, deposited-to-carrier maps and a pair of
 physical certificates on synthetic inputs. PharmacophoreMT received all five

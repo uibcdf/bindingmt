@@ -172,6 +172,86 @@ state and changed-carrier refusals. The registered 0.4.0 runtime was also
 reopened from its detached source and reproduced row 1 inputs in a dry
 check. Remote CI remains skipped for this increment.
 
+## Exact coordinate readback on 27 December
+
+[PharmacophoreMT reported](https://git.uibcdf.org/MolI/bindingmt/issues/103)
+that the original four-member export opened under nm and failed under
+Å. BindingMT reproduced the failure with the original ZIP on source
+`b8eb9fe5`, MolSysMT `942c8483` and PyUnitWizard `e26492d6` in
+`MolI_dev@3.14` on Linux (Python 3.14.10). Picometers also failed.
+The session conversion followed by conversion back to nm changed
+the following numbers of scalar coordinates out of 105 per member.
+The largest absolute discrepancy was 4.44 × 10⁻¹⁶ nm.
+
+| Occurrence suffix | nm | Å | pm |
+| --- | ---: | ---: | ---: |
+| /0 | 0 | 0 | 1 |
+| /1 | 0 | 8 | 3 |
+| /2 | 0 | 10 | 3 |
+| /3 | 0 | 6 | 3 |
+
+Both export and readback now use the public
+`system.structures.get_coordinates` operation on the ordered site
+indices and the selected local structure. It returns native nm.
+PyUnitWizard extracts the values in that same unit. All four records
+matched exactly under all three policies and each caller retained
+its settings. The original manifest, H5MSMs, schema and comparison
+remain unchanged. The reference transform tolerance applies only to
+landmark placement. A historical export containing rounded coordinates
+that differ from its carrier still fails verification.
+
+Run in [owned scratch](../local_development_resources.md) with
+`TMPDIR` pointing there. This check uses the [retained ZIP](../shared_development_data.md#data-locations).
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+import bindingmt as bmt
+from bindingmt import pyunitwizard as puw
+
+data = Path("/fast_data_2/MolI/bindingmt/local_data")
+archive = data / "site-ensemble-181l-0.1/bindingmt-181l-site-ensemble-0.1.zip"
+assert sha256(archive.read_bytes()).hexdigest() == (
+    "2456d893ee28d083ecd4f9c8959a23e11db3d113a0e4ab078b0f75cc9679795c"
+)
+digest = "cc7e82af3bbcb009f3c4ae837e899b5c7f3782e3c7928b19f285430863d8f571"
+with TemporaryDirectory() as tmp:
+    with ZipFile(archive) as bundle:
+        bundle.extractall(tmp)
+    manifest = Path(tmp) / "181l-site-ensemble-0.1/ensemble.json"
+    results = []
+    for length in ("nm", "angstrom", "pm"):
+        with puw.context(standard_units=[length, "ps"]):
+            policy = puw.configure.report()
+            record = bmt.read_site_ensemble(
+                manifest, manifest_sha256=digest, experimental=True
+            )
+            assert puw.configure.report() == policy
+            assert len(record["members"]) == 4
+            assert all(
+                len(row["ordered_site_atom_indices"]) == 35
+                for row in record["occurrences"].values()
+            )
+            results.append(record)
+    assert results[0] == results[1] == results[2]
+```
+
+The two [cross-policy regressions](../../tests/test_site_ensemble.py)
+failed before the change and passed afterward. With updated digests,
+the reader still rejected a one-step floating-point change, reversed
+atom indices and an invalid local state. The ensemble and reporting
+selection passed 14 tests. Adding BindingRequest, site membership and
+region tests exposed a missing optional `unyt` backend (169 passed,
+one failed). All 170 passed with verified `unyt` 3.2.0, SymPy 1.14.0
+and mpmath 1.3.0 from `source-candidate-3611a93c-20261226/inputs/`
+on the test process path in scratch. No environment changes, full
+suite, hosted workflow or new docking. The original consumer may
+now repeat [its annotation](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+in its own units. Sampling and physical access remain open separately.
+
 ## Paired docking rehearsal for 0.5.0
 
 BindingMT independently reopened the verified four-occurrence ZIP and sent

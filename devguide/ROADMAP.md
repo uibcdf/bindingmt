@@ -650,6 +650,13 @@ separate. Next use the saved first poses to check which fluorophenyl
 displacements decreased and which exact protein contacts returned.
 This one known site cannot determine a general water policy.
 
+For [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103),
+the [181L reader and exporter](pending_proposals/export_binding_site_ensembles.md#exact-coordinate-readback-on-27-december)
+now preserve exact native nm coordinates under different caller units.
+All four original members matched under nm, Å and pm. PharmacophoreMT
+can repeat its annotation with its own unit policy. The broader
+sampling qualification remains with ElastNetMT.
+
 The [27 December installation review](validation/data/installation_2026-12-27/README.md)
 remains available for later distribution work. The maintainer deferred
 installation qualification while local development continues.

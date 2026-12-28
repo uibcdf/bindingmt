@@ -13,6 +13,8 @@ from bindingmt._private.site_carrier import file_sha256
 puw = msm.pyunitwizard
 CARRIER = Path(__file__).parent / 'data/interface_native_handoff/cb6af716/source.h5msm'
 INDICES = [2, 0, 1]
+# These nm coordinates change in the last bit on a round trip through Å.
+SAMPLE_POINT = [0.007, 0.013, 0.014]
 
 
 @pytest.fixture
@@ -20,6 +22,11 @@ def declarations(tmp_path):
     source = msm.h5msm.read(CARRIER)
     sample = msm.structure.translate(
         source, translation=puw.quantity([0.2, 0, 0], 'nm')
+    )
+    sample.structures.set_coordinates(
+        indices=[INDICES[0]],
+        structure_indices=[0],
+        value=puw.quantity([[SAMPLE_POINT]], 'nm'),
     )
     sample.chemical_states.append_state()
     sample_state = msm.get(sample, n_chemical_states=True) - 1
@@ -99,6 +106,28 @@ def test_length_boundary_uses_declared_units(declarations, tmp_path):
 
 
 @pytest.mark.parametrize(
+    'write_unit, read_unit', [('nm', 'angstrom'), ('angstrom', 'nm')]
+)
+def test_exact_readback_crosses_unit_policies(
+    declarations, tmp_path, write_unit, read_unit
+):
+    with puw.context(standard_units=[write_unit, 'ps']):
+        before = puw.configure.report()
+        manifest = bmt.export_site_ensemble(tmp_path / 'exported', **declarations)
+        assert puw.configure.report() == before
+    with puw.context(standard_units=[read_unit, 'ps']):
+        before = puw.configure.report()
+        data = bmt.read_site_ensemble(
+            manifest, manifest_sha256=file_sha256(manifest), experimental=True
+        )
+        assert puw.configure.report() == before
+    record = data['occurrences']['sample']
+    assert record['ordered_site_atom_indices'] == INDICES
+    assert record['site_coordinates']['unit'] == 'nm'
+    assert record['site_coordinates']['value'][0] == SAMPLE_POINT
+
+
+@pytest.mark.parametrize(
     'case', ['duplicate', 'unlisted', 'wrong_reference', 'improper_rotation']
 )
 def test_identity_or_landmark_failure_prevents_publication(
@@ -122,19 +151,31 @@ def test_identity_or_landmark_failure_prevents_publication(
     assert not destination.exists()
 
 
-def test_reader_checks_local_state_after_checksums(declarations, tmp_path):
+@pytest.mark.parametrize(
+    'change, expected',
+    [
+        ('state', 'local structure and chemical-state'),
+        ('coordinate', 'mapped coordinates'),
+        ('map', 'ordered site map'),
+    ],
+)
+def test_reader_rejects_rehashed_occurrence(declarations, tmp_path, change, expected):
     manifest = bmt.export_site_ensemble(tmp_path / 'exported', **declarations)
     inventory = json.loads(manifest.read_text())
     sample = inventory['members'][0]
     occurrence = manifest.parent / sample['directory'] / 'occurrence.json'
     updated = json.loads(occurrence.read_text())
-    updated['chemical_state_index'] = -1
+    if change == 'state':
+        updated['chemical_state_index'] = -1
+    elif change == 'coordinate':
+        point = updated['site_coordinates']['value'][0]
+        point[0] = float(np.nextafter(point[0], np.inf))
+    else:
+        updated['ordered_site_atom_indices'].reverse()
     occurrence.write_text(json.dumps(updated))
     sample['sha256'] = file_sha256(occurrence)
     manifest.write_text(json.dumps(inventory))
-    with pytest.raises(
-        bmt.exceptions.ArgumentError, match='local structure and chemical-state'
-    ):
+    with pytest.raises(bmt.exceptions.ArgumentError, match=expected):
         bmt.read_site_ensemble(manifest, experimental=True)
 
 

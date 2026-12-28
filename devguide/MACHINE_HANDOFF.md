@@ -424,7 +424,10 @@ adds submitted-to-saved maps, native model ancestry and unmatched hydrogen
 indices as a companion manifest.
 
 The [181L site ensemble](pending_proposals/export_binding_site_ensembles.md) is available for [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103),
-with the exact ZIP identity and reusable export receipt. Resume the
+with the exact ZIP identity and reusable export receipt.
+[Verify the unchanged ZIP under three unit policies](pending_proposals/export_binding_site_ensembles.md#exact-coordinate-readback-on-27-december)
+before repeating consumer annotation. The reader uses native nm for
+each ordered site and preserves the caller's units. Resume the
 accessibility qualification from the
 [control manifest and ZIP](pending_proposals/export_binding_site_ensembles.md#accessibility-qualification).
 PharmacophoreMT verified all five observed controls by occurrence ID.
