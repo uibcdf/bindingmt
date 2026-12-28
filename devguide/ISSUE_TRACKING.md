@@ -13,6 +13,26 @@ for Site and [#44](https://git.uibcdf.org/MolI/bindingmt/issues/44) for Interfac
 The [interim plan](github_partial_recovery_plan.md) covers eventual
 reconciliation. The migration tables below retain the original import snapshot.
 
+## Review during development
+
+At the maintainer's request, revisit the private BindingMT queue from
+the local checkout periodically, for example when choosing the next
+work item. Recent comments on existing issues can contain a reproducible
+defect even when the title and status have stayed the same.
+
+```bash
+fj -H git.uibcdf.org issue search --state open --all
+fj -H git.uibcdf.org issue view "$number" comments
+```
+
+Set `number` to the issue under review. Compare the latest evidence
+with the [current plan](ROADMAP.md#current-operational-plan) and active
+reports. Highlight new work for BindingMT with its link and next step.
+Distinguish outstanding provider decisions and deferred work. Use the
+[reporting protocol](reporting_protocol.md) when taking up an issue.
+
+## Current follow-ups
+
 [Forgejo #42](https://git.uibcdf.org/MolI/bindingmt/issues/42) owns the Site 0.5
 lineage correction. Its scope and results are in the
 [local checkpoint](checkpoints/2026-11-23_site_origin_lineage.md).

@@ -117,6 +117,10 @@ before publishing. GitHub operations remain prohibited while the maintainer's
 account suspension persists; earlier GitHub push authority does not permit them.
 Use `fj -H git.uibcdf.org` for daily work and the Forgejo API for automation.
 
+During ongoing BindingMT development, periodically [review open Forgejo
+issues and recent comments](devguide/ISSUE_TRACKING.md#review-during-development).
+Flag new requests that need a BindingMT decision or change the current plan.
+
 Read `devguide/ISSUE_TRACKING.md` for imported issue correspondence. Keep
 historical GitHub numbers/producer records unchanged; new internal references
 use complete Forgejo URLs. The continuity checkpoint at
