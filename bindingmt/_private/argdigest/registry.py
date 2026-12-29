@@ -268,6 +268,14 @@ def digest_result(result, caller=None, native_view=None, native_constructor=None
     return result
 
 
+def digest_other_result(other_result, caller=None):
+    from bindingmt.core.results import DockingResult
+
+    if not isinstance(other_result, DockingResult):
+        raise _invalid('other_result', caller, 'Use a DockingResult instance.')
+    return other_result
+
+
 def digest_pose_interactions(pose_interactions, caller=None):
     from bindingmt.interactions import PoseInteractions
 
@@ -885,6 +893,7 @@ ARGUMENT_DIGESTERS = {
     'evaluations': _mapping('evaluations'),
     'failures': digest_failures,
     'result': digest_result,
+    'other_result': digest_other_result,
     'reference': _required_provider_input('reference'),
     'reference_info': digest_reference_info,
     'rmsd_cutoff': digest_rmsd_cutoff,

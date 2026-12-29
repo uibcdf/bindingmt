@@ -7,10 +7,13 @@ while the suite is in development.
 [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2) now
 supports [explicit fixed-water receptors](../examples/binding_cases/fixed_waters.md)
 in development. The [320 focused tests and reference checks](validation/data/fixed_waters_2026-12-28/README.md)
-cover the rigid receptor and preparation record. Next check matched
-`dock_many` inputs across water selections, including rejection of a
-changed base receptor or ligand. Keep automatic water choice and
-displacement outside this profile. Full and remote validation remain open.
+cover the rigid receptor and preparation record. The [matched comparison](../examples/binding_cases/compare_fixed_waters.md)
+checks captured searches, including changed receptor and ligand controls.
+674 focused tests passed. The [method review and 1UW6 check](validation/water_docking.md)
+support using existing Vina AD4 tools in a separate workflow. BindingMT
+owns external map verification next. [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
+tracks W correspondence. Automatic water choice, native hydrated
+docking, full and remote validation remain open.
 
 The [private 0.5.0 source](releases/0.5.0.md) at `e4bba9a4` passed the
 Linux Python 3.14 suite with 4,559 tests and zero skips. The

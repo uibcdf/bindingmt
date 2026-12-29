@@ -589,6 +589,13 @@ result. No new reference search ran. All 320 focused tests passed.
 The [cookbook](../../examples/binding_cases/fixed_waters.md) demonstrates
 the reusable route.
 
+The [subsequent comparison](../validation/water_docking.md#what-the-comparison-checks)
+confirmed 3,408 identical base atoms on readback for all three exports.
+O index 5601 is shared when the other two waters are added. This checks
+the receptor part only. The original searches keep their producer and
+population. Use [the paired API](../../examples/binding_cases/compare_fixed_waters.md)
+for new captured results.
+
 All six BRD4 chains supply the same 48 backbone atoms across the
 twelve shared contact residues. The [15 oxygen separations](../validation/data/fixed_waters_2026-12-28/positions.json)
 span 0.042–0.297 Å after fitting to C and 0.051–0.282 Å with Cα alone.

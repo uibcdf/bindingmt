@@ -10,6 +10,8 @@ archives on Ixtlilton.
 with `prepare_receptor(fixed_waters=...)`. Follow a water from the
 modeled input to its three PDBQT rows, then set up a comparison with
 the same ligand, box and protocol using `dock_many`.
+[Compare two fixed-water results](binding_cases/compare_fixed_waters.md)
+after reopening them, or try the self-contained example with no downloads.
 
 The [binding site cookbook](binding_cases/README.md) covers four
 structures with worked examples. [Start with 1SUX](binding_cases/README.md#1sux)

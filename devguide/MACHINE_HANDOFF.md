@@ -6,13 +6,16 @@ workflow under study directly. To inspect the original producers of
 11 panel receipts, [restore their incremental bundle](shared_development_data.md#recovering-the-040-panel-producers)
 in a disposable repository. The former local branch is unnecessary.
 
-Resume with the [fixed-water recipe](../examples/binding_cases/fixed_waters.md)
-and [replay](validation/data/fixed_waters_2026-12-28/README.md#replay).
-Run `tests/test_fixed_waters.py` with RDKit and Vina. The 320 focused
-tests passed locally. No full suite or hosted CI ran. Use
-`fixed-waters-20261228/` for H/556, the producer records and the
-synthetic `dock_many` exercise. Next test the [matched-pair checks](pending_proposals/select_molecular_states_and_record_preparation_decisions_for_docking.md#fixed-waters-in-rigid-receptors)
-under [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2).
+For [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2), run
+the [paired recipe](../examples/binding_cases/compare_fixed_waters.md)
+and [local replay](validation/water_docking.md#replay-locally).
+`water-docking-20261228/` has the 674-test selection and upstream
+1UW6 inputs. `fixed-waters-20261228/` preserves the H/556 preparation
+at `147e5481`. The standalone Vina 1.2.7 AD4 run reproduced its water
+map and processed the reference output. No full suite or hosted CI ran.
+Next check external map integrity independently of
+[MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807).
+Do not use a generated W as a physical atom in pose reconstruction.
 
 For 7LA9 start with the [solvent cookbook](../examples/binding_cases/solvent.md).
 The two summaries are in Git. [Recalculate the 24 interfaces](validation/data/openplbind_7la9_solvent_2026-12-28/README.md#replay-offline)

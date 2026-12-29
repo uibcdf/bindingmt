@@ -640,9 +640,13 @@ under [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2).
 Use [`fixed_waters`](../examples/binding_cases/fixed_waters.md) to
 retain modeled waters. The [checks](validation/data/fixed_waters_2026-12-28/README.md)
 reproduce both earlier 7U2Z receptor inputs and isolate H/556.
-The 320 focused tests passed locally. Next verify that reopened paired
-`dock_many` results differ only in the requested water set before comparing
-poses. Include deliberately changed ligand and protein controls.
+Use [`compare_fixed_water_docking`](../examples/binding_cases/compare_fixed_waters.md)
+on captured pairs. The [674 focused tests and external 1UW6 check](validation/water_docking.md)
+cover different scopes. Reopened Vina/Vinardo comparisons are available
+in development. The external Vina AD4 example runs outside BindingMT.
+Next verify the supplied AD4 map set and reject inconsistent grids
+before search. [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
+tracks physical ligand and generated W correspondence.
 
 Under [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100),
 the [7U2Z overlay](validation/data/openplbind_7u2z_review_2026-12-27/README.md#what-the-fixed-water-positions-show)

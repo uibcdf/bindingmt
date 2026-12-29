@@ -27,6 +27,10 @@ modeled system, use the default protein selection and
 with `prepare_receptor(system, fixed_waters=..., **preparation)`.
 Each water needs two indexed hydrogens. Keep the ligand outside the
 receptor. This option is available in the current development source.
+To [compare two selections](examples/binding_cases/compare_fixed_waters.md),
+use `capture_backend_inputs=True` in a shared protocol with an explicit
+CPU count and a positive seed. Pass the two results to
+`bmt.compare_fixed_water_docking(before, after)`.
 
 For installation use the [current source composition and receiving route](devguide/releases/0.1.0_source_install.md).
 The source dossier links the exact candidate, qualification and availability;

@@ -7,6 +7,9 @@ The [fixed-water recipe](../examples/binding_cases/fixed_waters.md)
 covers receptor selection, PDBQT numbering and paired docking. See
 [preparation decisions](pending_proposals/select_molecular_states_and_record_preparation_decisions_for_docking.md#fixed-waters-in-rigid-receptors)
 and [the two reference checks](validation/data/fixed_waters_2026-12-28/README.md).
+The [comparison recipe](../examples/binding_cases/compare_fixed_waters.md)
+uses saved captures. The [water docking review](validation/water_docking.md)
+separates rigid receptor waters, predicted sites and ligand hydration.
 The [binding site cookbook](../examples/binding_cases/README.md) is the
 reader entry point for 1SUX, 7U2Z, 7QC5 and 7LA9. The [7LA9 record](validation/data/openplbind_7la9_2026-12-27/README.md)
 maps the two protein chains to the joint XR7 site and gives the water

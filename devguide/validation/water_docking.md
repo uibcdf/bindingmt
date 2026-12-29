@@ -1,0 +1,213 @@
+# Water in small-molecule docking
+
+28 December 2026 · [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2)
+· [Run a paired comparison](../../examples/binding_cases/compare_fixed_waters.md)
+
+**Use the existing AutoDock4 implementation in Vina for a future
+displaceable-water experiment.** A different question already has an
+executable BindingMT workflow. If a user can specify which modeled
+waters to retain, the [fixed-water API](../../examples/binding_cases/fixed_waters.md)
+can test the sensitivity of the ligand pose to that choice.
+
+## Which method answers which question?
+
+| Question | What the algorithm does | Consequence for BindingMT |
+| --- | --- | --- |
+| What changes if this water stays in the receptor? | Include a specified O,H,H molecule in the rigid receptor. Change the subset between matched searches. | Available with Vina or Vinardo. The user supplies positions and chemical state. Water selection and orientation stay fixed during each search. |
+| Where might an ordered water bind? | [WaterDock, Ross, Morris and Biggin (2012)](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0032036) repeatedly docks a water probe with Vina, filters and clusters candidate sites. The paper also investigates separate conservation and displacement classifiers. | A way to propose sites, with its own validation against water positions. A predicted site still needs a model before inclusion in the rigid workflow. |
+| Which known waters can rotate or leave? | [GOLD, Verdonk et al. (2005)](https://pubmed.ncbi.nlm.nih.gov/16190776/) varies occupancy and orientation of selected waters during search. Keeping a water incurs an entropic penalty. | Useful comparator for joint sampling. A set of independent rigid receptor searches lacks both the rotations and the retention cost. |
+| Can the ligand bring a potential bridging water? | [Forli and Olson (2012)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3319101/) place displaceable spherical water sites along ligand hydrogen-bond vectors. They travel with the ligand. The model rewards displacement on overlap and evaluates possible retained waters on an affinity grid. | [Vina supports this method with AutoDock4](https://pmc.ncbi.nlm.nih.gov/articles/PMC10683950/). A generated `W` site needs its own identity, separate from the physical ligand and from receptor O,H,H. |
+| Can the interface determine water positions during sampling? | [PlaceWaters (2022)](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0269072) samples explicit interface waters during RosettaLigand docking. The full protocol did not improve ligand docking over omitting that step in its comparison. | Measure water recovery, ligand sampling and top-pose ranking independently. |
+
+**Keep a paired dry control.** [Eberhardt et al. (2021)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10683950/)
+tested six HSP90 ligands with AutoDock4 scoring. Hydrated docking improved
+top-one success from 50% to 67% overall. One case worsened from a mean
+top-pose RMSD of 1.9 Å to 5.2 Å. These numbers belong to that small
+experiment. The [2025 fragment study by Almena Rodriguez, Spanke and Kersten](https://pubmed.ncbi.nlm.nih.gov/41284474/)
+also found target-dependent preferences for docking tool and solvent
+model. Report per-target reversals alongside aggregate recovery.
+
+## Reuse in Vina
+
+The [official 1UW6 example](https://autodock-vina.readthedocs.io/en/latest/docking_hydrated.html)
+uses nicotine and acetylcholine-binding protein. Its stages are separable.
+
+1. The upstream example supplies a ligand with additional `W` rows.
+   [Meeko documents `-w` or `--hydrate`](https://meeko.readthedocs.io/en/develop/lig_cli_options.html).
+   Treat that prepared ligand as an external control under
+   [BMT-029](../DECISIONS.md#bmt-029--native-mvp-preparation-uses-molsysmt-and-bindingmt).
+   The current native preparation path has no Meeko dependency.
+2. AutoGrid4 computes receptor maps. `mapwater.py` combines the `OA` and
+   `HD` maps into a dedicated `W` map. A normal Vina affinity grid is
+   insufficient for this protocol.
+3. Use Vina with `--scoring ad4 --maps PREFIX` or the
+   [Python API](https://autodock-vina.readthedocs.io/en/stable/vina.html)
+   with `Vina(sf_name="ad4")` and `load_maps(prefix)`.
+4. Keep raw poses. The upstream `dry.py` removes displaced waters and
+   classifies retained sites using the receptor and the water map.
+   Its name refers to processing hydrated poses. A dry control requires
+   an independent search. The tutorial cautions that scores across
+   different ligands need normalization. Do not pool them for screening.
+
+The [BindingMT adapter](../../bindingmt/engines/vina.py) currently
+computes maps internally for Vina and Vinardo. Recognition of `ad4` by
+`VinaProtocol` does not enable an external-map search. No new scoring
+term, runtime dependency or automatic water selection is introduced.
+
+## What the comparison checks
+
+[`compare_fixed_water_docking`](../../bindingmt/water_docking.py) accepts
+two results, including reopened JSON. Pass the baseline first. Keep the
+same modeled receptor source, chemical state and input indexing. The
+tool checks recorded input consistency. It cannot authenticate a source,
+recover information rounded away in PDBQT or prove the chemical model.
+
+- Require complete captured receptor and ligand bytes, consistent result
+  audit, backend ranking and the native first total. The producer must
+  be the Vina 1.2.7 Python adapter with Vina or Vinardo scoring. Each
+  preparation record must agree with its problem declaration.
+- Match the recorded versions, protocol including explicit positive seed
+  and CPU count, requested box and submitted box, resolved search calls,
+  weights, spacing and refinement policy. Match ligand bytes, prepared
+  declaration, atom order and identities. Keep the same base selection
+  and charge, typing and hydrogen policies.
+- Read each captured receptor through MolSysMT. Check ordered fields,
+  submitted charges within 0.0005000001 e of the declared charges and
+  their preparation digest. Check the O,H,H triplets through the saved
+  extraction and projection maps. Match base atoms and shared waters
+  by ordered IDs, labels, types, declared and written charges and zero
+  MolSysMT RMSD at submitted precision. PDBQT serials may change.
+- Return `water_oxygen_indices` on the input axis plus per-result
+  `sites`, hashes, pose counts, pose IDs and scores. `top_pose_rmsd` in
+  Å uses the existing MolSysMT-backed pose comparison, including
+  retained ligand H, without alignment or symmetry correction. It
+  compares two placements. For accuracy use `evaluate_redocking` against
+  a common reference. Keep scores separate across different receptors.
+
+The [synthetic controls](../../tests/test_fixed_waters.py) include real
+paired searches, changed ligand, base and shared-water coordinates
+(0.001 Å), changed settings, damaged captures, stale maps, a reranking
+and a pm/fs readback alongside the standard Pint nm/ps policy. A first
+attempt exposed the distinction between Vina's live weight tuple and
+its JSON list. The comparison now checks the same numeric values in both.
+
+As a separate **receptor-only** check, the three [7U2Z exports](data/fixed_waters_2026-12-28/receptors.json)
+matched their earlier SHA-256 values. All 3,408 base rows agreed. Going
+from H/556 alone to the three-water receptor added input O indices 5598
+and 5604. O index 5601 stayed in place despite the shift from serial
+3409 to 3412. No new 7U2Z ligand search ran. The [earlier four pairs](data/openplbind_7u2z_pairs_2026-12-27/README.md)
+predate the explicit site records and remain separate evidence.
+
+## External 1UW6 check
+
+The [small standalone driver](data/hydrated_vina_2026-12-28/native.py)
+uses the **upstream prepared ligand and AD4 maps** from the local
+AutoDock-Vina checkout at `bb64e5e26b520569a86360d69248069b5e665b3f`.
+No Meeko import, ligand preparation, AutoGrid4 calculation or BindingMT
+docking was involved. Treat external chemistry as unassessed.
+
+| Check on Linux, 28 December 2026 | Observation |
+| --- | --- |
+| Regenerate the water map with upstream `mapwater.py` from the supplied OA and HD maps | Identical to the distributed W map, SHA-256 `8f875bb5f74eff214d7a47cd5d51896d2b931d318d67c920fea89e2948242d20` |
+| Call Vina 1.2.7 with `ad4`, seed 123, one CPU, exhaustiveness 1, up to two poses, 3 kcal/mol window | Two poses, coordinates of shape (2, 15, 3), energy rows of shape (2, 5). Repeated raw output SHA-256 `dd6621344aaded47e8e8d9f77816077ac0b6325a5726cd4dd0b5d2cfb51648c5` |
+| Run the upstream `dry.py` on those raw poses | Pose one retained W serials 13 and 15. Pose two retained 13. The tool classified one strong, two weak and one displaced across the two poses. Repeated output SHA-256 `8608b17c1bc8a703beb07680200689bb70827a610b03c965e4c6bcc72c52b36b` |
+| Run the same script on the separate upstream example output | Byte-identical to the distributed processed result, SHA-256 `39e432b4135f9a5b1295303ce10321e1226e47265ff590b50ef088f083c5b27d` |
+
+The low-budget run establishes local interoperability. It cannot
+establish pose recovery, experimental water occupancy, or an advantage
+over dry docking. The names strong, weak and displaced are script
+classifications. The two local runs repeat one seed.
+
+## Integration decision
+
+**BindingMT can proceed with the map contract.** Start with a read-only
+check of a supplied AD4 map set against this fixture. Bind the receptor,
+map types, grid shape, center, spacing, units and checksums. Exercise
+missing W, mismatched grids and changed bytes before invoking Vina.
+Keep this protocol separate from internally computed Vina maps. Preserve
+the original poses, map provenance, postprocessing version and per-pose
+site decisions. Do not implement another water potential.
+
+[MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807) owns
+the requested representation of generated sites. On `942c8483c`,
+`msm.get(text, element="atom", atom_ff_type=True)` rejects the first
+`W` row in the official prepared ligand and the raw pose file. In the
+processed file a retained `W` has a blank charge field. Never treat
+either form as ordinary water or substitute a chemical element. Serial
+14 is a physical H between the two generated rows. Preserve all 13
+physical ligand rows for mapping. A fixed suffix removal would corrupt
+that correspondence. Keep [native preparation ownership](meeko_native_capability_review.md)
+and require explicit provider maps before exposing hydrated poses as
+`DockingResult` objects.
+
+## Replay locally
+
+Use [the shared data guide](../shared_development_data.md). BindingMT
+keeps `water-docking-20261228/` through the first external-map and
+provider review. The folder contains the upstream license and files in
+`reference/`, independent input hashes, driver, scripts and results.
+The earlier `fixed-waters-20261228/` remains the preparation reference.
+Use [its producer revision](https://git.uibcdf.org/MolI/bindingmt/src/commit/147e5481de8806ecbc4a5ce857966d0394990ac1/devguide/validation/data/fixed_waters_2026-12-28/README.md)
+for its frozen source checks.
+
+Run from the revision matching `run.json` on Ixtlilton, in `MolI_dev@3.14`,
+with an empty task directory under `.molsyssuite/`. Follow the
+[resource limits](../local_development_resources.md) for each serial
+step. Verification of the shared copy does not execute the stored scripts.
+
+```bash
+set -euo pipefail
+data=/fast_data_2/MolI/bindingmt/local_data
+saved="$data/water-docking-20261228"
+(
+    cd "$saved"
+    echo '77623262129b95a66ae1b9b0ab18a40d7d20e761270a9016289a91afda7466a8  SHA256SUMS' | sha256sum -c -
+    sha256sum --quiet -c SHA256SUMS
+    cd reference
+    sha256sum --quiet -c ../inputs.sha256
+)
+python -I -B - "$saved" <<'PY'
+import json, sys
+from hashlib import sha256
+from pathlib import Path
+producer = json.loads((Path(sys.argv[1]) / "run.json").read_text())
+for name, digest in producer["files"].items():
+    assert sha256(Path(name).read_bytes()).hexdigest() == digest
+PY
+```
+
+The next block runs the external example twice, tests the upstream
+postprocessor, runs the focused tests and the four new cookbook cells,
+and checks the three 7U2Z preparations. The example uses supplied maps
+and the existing verified Vina 1.2.7 files from the December 26 source
+candidate. The 7U2Z part also needs the [previous inputs](data/fixed_waters_2026-12-28/README.md#replay).
+The expected provider diagnostics are recorded in `evidence/inventory.log`
+and `evidence/echo.log`.
+
+```bash
+test -d "${scratch:?Set the empty task directory}"
+cp -r "$saved/reference" "$saved/inputs.sha256" "$saved"/*.py "$saved"/*.sh "$scratch/"
+(
+    cd "$scratch"
+    mkdir tmp evidence
+    bash frozen.sh
+    bash hydro.sh hydrate
+    bash repeat_native.sh
+    cmp tmp/hydrate/probe.pdbqt "$saved/evidence/probe.pdbqt"
+    cmp tmp/hydrate/probe_DRY_SCORED.pdbqt "$saved/evidence/probe_DRY_SCORED.pdbqt"
+    bash selection.sh repeat ../..
+    python -I -B walkpair.py ../..
+    PYTHONPATH="$PWD/frozen:$(realpath ../..)" python -B real.py
+)
+```
+
+The source was `147e5481` plus the exact files in `run.json`.
+Python 3.14.10, MolSysMT `942c8483c`, PyUnitWizard `e26492d6`,
+SMonitor `dd332330`, RDKit 2026.09.2. See `evidence/audit.log` for
+source identities and `selection.sh` for the exact selection.
+**674 tests passed** with zero skips and three attribute-drop warnings.
+Pytest Receptor verified the artifact. `run.json` also records the
+earlier failed weight comparison and its correction. The jobs ran
+serially on logical CPU 13 at nice 10, with one native worker, no GPU,
+12 GiB maximum and 16 GiB reserved. Full-suite, package and remote
+qualification remain open.

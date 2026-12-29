@@ -39,12 +39,22 @@ molecules. [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100)
 supplies the real export and negative controls. The 320 focused tests
 passed locally. No full suite, installed or hosted qualification ran.
 
-BindingMT owns the next step. Check paired `dock_many` outcomes after
-reopening. Match the protein, ligand, box, protocol and seed and identify
-which complete waters changed, including runs with different PDBQT serials.
-Reject a changed protein or ligand before attributing pose differences
-to waters. Keep molecular comparison in MolSysMT. General cofactor,
-protonation and mobile-water treatment remain open.
+### Comparing captured results on 28 December 2026
+
+[`compare_fixed_water_docking`](../../examples/binding_cases/compare_fixed_waters.md)
+now checks two native results after reopening. MolSysMT reads the
+captured receptor and measures displacement. BindingMT checks matching
+conditions and the preparation maps, then reports site changes and
+the two native scores. The [comparison checks and replay](../validation/water_docking.md#what-the-comparison-checks)
+include the 7U2Z receptor inputs and 674 passing focused tests.
+
+The [1UW6 check](../validation/water_docking.md#external-1uw6-check)
+uses Vina directly. Keep the upstream AD4 workflow distinct from
+fixed waters. BindingMT next checks external maps and their association
+with the receptor. [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
+tracks the observed PDBQT refusal of generated W sites. Maintain the
+native ligand axis for RMSD. General cofactor, protonation and mobile
+water treatment remain open. Full, installed and remote checks are pending.
 
 ## Installed public nine-atom evaluation delivered — 2026-11-03
 

@@ -194,3 +194,226 @@ def test_preassigned_receptor_and_serialized_docking_result(source):
         assert record['preparation']['partner']['metadata'][
             'retained_atom_indices'
         ] == [0, 1, 5]
+
+
+@pytest.fixture(scope='module')
+def searches(source):
+    """Keep one source and run real, small paired searches with captured inputs."""
+    ligand = bmt.prepare_ligand(source, selection=BASE, **OPTIONS)
+    box = bmt.BoxRegion(
+        puw.quantity([0, 0, 0], 'angstrom'), puw.quantity([10, 10, 10], 'angstrom')
+    )
+    receptors = [
+        bmt.prepare_receptor(
+            source, selection=BASE, state_id=name, fixed_waters=waters, **OPTIONS
+        )
+        for name, waters in [('dry', None), ('one', [12]), ('two', [0, 12])]
+    ]
+    problems = [
+        bmt.DockingProblem(receptor=rec, partner=ligand, search_domain=box)
+        for rec in receptors
+    ]
+
+    def run(scoring, items):
+        protocol = bmt.VinaProtocol(
+            exhaustiveness=1,
+            n_poses=2,
+            cpu=1,
+            seed=123,
+            scoring=scoring,
+            capture_backend_inputs=True,
+        )
+        return [outcome.result for outcome in bmt.dock_many(items, protocol)]
+
+    return run('vina', problems) + run('vinardo', problems[:2])
+
+
+def reopen(result):
+    return bmt.DockingResult.from_dict(
+        json.loads(json.dumps(result.to_dict(), allow_nan=False))
+    )
+
+
+@pytest.mark.parametrize('start', [0, 3])
+def test_dry_to_wet_compares_native_top_poses_after_reopening(searches, start):
+    dry, one = searches[start : start + 2]
+    first, second = reopen(dry), reopen(one)
+    before = first.to_dict()
+    after = second.to_dict()
+    report = bmt.compare_fixed_water_docking(first, second)
+    assert report == bmt.compare_fixed_water_docking(dry, one)
+    assert json.loads(json.dumps(report, allow_nan=False)) == report
+    assert report['base_n_atoms'] == 3
+    assert report['conditions']['protocol']['parameters']['seed'] == 123
+    assert report['water_oxygen_indices'] == {
+        'added': [12],
+        'removed': [],
+        'shared': [],
+    }
+    assert report['before']['sites'] == []
+    method = 'vina' if start == 0 else 'vinardo'
+    for key, result in [('before', dry), ('after', one)]:
+        observation = report[key]
+        assert observation['n_poses'] == len(result)
+        assert observation['score'] == dict(
+            name=method, value=result.top_pose.scores[method], unit='kcal/mol'
+        )
+        assert observation['pose_id'] == result.top_pose.pose_id
+        assert (
+            observation['receptor_sha256']
+            == result.provenance['backend_artifacts']['receptor']['sha256']
+        )
+    expected = dry.top_pose.get_rmsd(reference=one.top_pose)
+    assert report['top_pose_rmsd']['unit'] == 'angstrom'
+    assert report['top_pose_rmsd']['value'] == pytest.approx(
+        puw.get_value(expected, to_unit='angstrom')
+    )
+    report['after']['sites'].clear()
+    report['conditions']['protocol']['parameters'].clear()
+    assert first.to_dict() == before and second.to_dict() == after
+
+
+def test_shared_water_matches_input_indices_across_serial_changes_and_units(searches):
+    _, one, two = searches[:3]
+    forward = bmt.compare_fixed_water_docking(one, two)
+    assert forward['water_oxygen_indices'] == dict(added=[0], removed=[], shared=[12])
+    assert forward['before']['sites'][0]['pdbqt_serials'] == [4, 5, 6]
+    assert forward['after']['sites'][1]['pdbqt_serials'] == [7, 8, 9]
+    with puw.context(standard_units=['pm', 'fs', 'coulomb', 'kJ/mol']):
+        reverse = bmt.compare_fixed_water_docking(reopen(two), reopen(one))
+    assert reverse['water_oxygen_indices'] == dict(added=[], removed=[0], shared=[12])
+    assert reverse['top_pose_rmsd']['value'] == pytest.approx(
+        forward['top_pose_rmsd']['value']
+    )
+
+
+def test_unmatched_native_inputs_and_order_are_rejected(searches):
+    dry, one, _, _, vinardo = searches
+    with pytest.raises(ArgumentError, match='distinct captured'):
+        bmt.compare_fixed_water_docking(one, reopen(one))
+    with pytest.raises(ArgumentError, match='protocol'):
+        bmt.compare_fixed_water_docking(dry, vinardo)
+    with pytest.raises(ArgumentError, match='backend order'):
+        bmt.compare_fixed_water_docking(dry, one.rank_by('vina'))
+    for pair in [(None, one), (dry, one.to_dict())]:
+        with pytest.raises(ArgumentError):
+            bmt.compare_fixed_water_docking(*pair)
+
+
+@pytest.mark.parametrize(
+    'change,reason',
+    [
+        ('seed', 'protocol'),
+        ('cpu', 'protocol'),
+        ('random_seed', 'positive seed'),
+        ('grid', 'Vina settings'),
+        ('box', 'Vina settings'),
+        ('weights', 'Vina settings'),
+        ('max_evals', 'resolved_calls'),
+        ('energy', 'backend order'),
+        ('missing', 'capture_backend_inputs'),
+        ('integrity', 'capture_backend_inputs'),
+        ('order', 'ligand order'),
+        ('keys', 'verified atom identities'),
+        ('ligand', 'ligand order'),
+        ('site', 'projection'),
+        ('serial', 'projection'),
+        ('duplicate', 'distinct'),
+        ('missing_site', 'fixed-water decisions'),
+        ('partial', 'complete'),
+        ('oxygen', 'oxygen identity'),
+        ('preparation', 'preparation records'),
+        ('charge', 'captured PDBQT'),
+        ('type', 'captured PDBQT'),
+    ],
+)
+def test_incoherent_or_unmatched_evidence_refused(searches, change, reason):
+    dry, one = searches[:2]
+    altered = reopen(one)
+    prov = altered.provenance
+    rec = altered.problem_info['receptor']['value']
+    fixed = rec['metadata']['fixed_waters']
+    engine = prov['backend_output']['engine_info']
+    if change in ('seed', 'cpu', 'random_seed'):
+        key = 'cpu' if change == 'cpu' else 'seed'
+        value = 0 if change == 'random_seed' else 2
+        for protocol in (prov['protocol'], altered.protocol_info):
+            protocol['parameters'][key] = value
+        if key == 'seed':
+            engine[key] = prov[key] = value
+    elif change == 'grid':
+        engine['box_spacing'] = 0.5
+    elif change == 'box':
+        engine['box_center'][1] = 1.0
+    elif change == 'weights':
+        engine['weights'][1] = -2
+    elif change == 'max_evals':
+        prov['backend_output']['resolved_calls']['dock']['max_evals'] = 17
+    elif change == 'energy':
+        prov['backend_output']['energies'][0][0] += 1.0
+    elif change == 'missing':
+        del prov['backend_artifacts']['receptor']['content_base64']
+    elif change == 'integrity':
+        prov['backend_artifacts']['partner']['content_base64'] = 'YWJj'
+    elif change == 'order':
+        altered.top_pose.metadata['prepared_atom_indices'].reverse()
+    elif change == 'keys':
+        altered.top_pose.metadata['source_atom_keys'].reverse()
+    elif change == 'ligand':
+        engine['ligands'].clear()
+    elif change == 'charge':
+        rec['charges'][0] += 0.00001
+    elif change == 'type':
+        rec['atom_types'][0] = 'A'
+    elif change == 'preparation':
+        fixed['sites'].clear()
+    else:
+        site = fixed['sites'][0]
+        if change == 'duplicate':
+            fixed['sites'].append(site)
+        elif change == 'missing_site':
+            fixed['sites'].clear()
+        elif change == 'partial':
+            fixed['requested_atom_indices'].append(13)
+        elif change == 'oxygen':
+            site['oxygen_atom_id'] = '999'
+        elif change == 'site':
+            site['prepared_atom_indices'] = [0, 1, 2]
+        elif change == 'serial':
+            site['pdbqt_serials'][0] = 10
+        prov['preparation']['receptor']['metadata']['fixed_waters'] = fixed
+    with pytest.raises(ArgumentError, match=reason):
+        bmt.compare_fixed_water_docking(dry, altered)
+
+
+@pytest.mark.parametrize(
+    'index, reason',
+    [(3, 'base receptor'), (14, 'shared water'), (None, 'partner_sha256')],
+)
+def test_real_changes_in_captured_geometry_are_refused(source, searches, index, reason):
+    _, one, two = searches[:3]
+    edited = msm.extract(source, selection='all', copy_if_all=True)
+    xyz = puw.get_value(
+        msm.get(edited, element='atom', coordinates=True), to_unit='angstrom'
+    ).copy()
+    xyz[0, 3 if index is None else index, 1] += 0.001
+    msm.set(edited, element='atom', coordinates=puw.quantity(xyz, 'angstrom'))
+    receptor = bmt.prepare_receptor(
+        source if index is None else edited,
+        selection=BASE,
+        fixed_waters=[0, 12],
+        state_id='two',
+        **OPTIONS,
+    )
+    ligand = bmt.prepare_ligand(
+        edited if index is None else source, selection=BASE, **OPTIONS
+    )
+    changed = bmt.dock(
+        bmt.DockingProblem(
+            receptor=receptor, partner=ligand, search_domain=two.problem.search_domain
+        ),
+        bmt.VinaProtocol.from_dict(two.protocol_info),
+    )
+    assert bmt.audit_result(changed.to_dict())['status'] == 'consistent'
+    with pytest.raises(ArgumentError, match=reason):
+        bmt.compare_fixed_water_docking(reopen(one), reopen(changed))
