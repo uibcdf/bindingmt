@@ -80,6 +80,7 @@ required_paths = [
   "site-packages/bindingmt/core/site.py",
   "site-packages/bindingmt/dock.py",
   "site-packages/bindingmt/engines/__init__.py",
+  "site-packages/bindingmt/engines/autodock4_maps.py",
   "site-packages/bindingmt/engines/_vina_scoring.py",
   "site-packages/bindingmt/engines/base.py",
   "site-packages/bindingmt/engines/vina.py",

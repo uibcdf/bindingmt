@@ -6,6 +6,10 @@ For docking, [choose waters to retain](../examples/binding_cases/fixed_waters.md
 with `prepare_receptor(fixed_waters=...)` and trace them through Vina.
 [Compare the saved results](../examples/binding_cases/compare_fixed_waters.md)
 or read [how published docking methods handle water](validation/water_docking.md).
+For 1UW6, [validate external AD4 maps](../examples/binding_cases/autodock4_maps.md)
+or [dock a water probe](../examples/binding_cases/water_probe.md).
+The [two checks](validation/data/autodock4_maps_2026-12-28/README.md)
+share a receptor and box and use separate scoring functions.
 The [development checks](validation/data/fixed_waters_2026-12-28/README.md)
 cover dry, single-water and three-water export and the limits of raw observations.
 The [binding site cookbook](../examples/binding_cases/README.md)

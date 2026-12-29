@@ -66,7 +66,7 @@ from .aggregation import summarize_redocking
 from .comparison import compare_scores
 from .water_docking import compare_fixed_water_docking
 from .interactions import PoseInteractions, bind_interactions
-from .engines import DockingBackend, VinaBackend
+from .engines import DockingBackend, VinaBackend, validate_autodock4_maps
 from .preparation import (
     PreparedLigand,
     PreparedReceptor,
@@ -133,6 +133,7 @@ __all__ = [
     'VinaProtocol',
     'DockingBackend',
     'VinaBackend',
+    'validate_autodock4_maps',
     'PreparedReceptor',
     'prepare_receptor',
     'PreparedLigand',

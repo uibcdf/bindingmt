@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "scope": "autodock4_maps",
+  "map_prefix": "1uw6_receptor",
+  "receptor_pdbqt": "1uw6_receptor.pdbqt",
+  "ligand_types": [
+    "A",
+    "C",
+    "HD",
+    "N",
+    "NA"
+  ],
+  "hydrated": true,
+  "required_map_types": [
+    "A",
+    "C",
+    "HD",
+    "N",
+    "NA",
+    "W",
+    "d",
+    "e"
+  ],
+  "map_types": [
+    "A",
+    "B",
+    "Br",
+    "C",
+    "Cl",
+    "F",
+    "HD",
+    "I",
+    "N",
+    "NA",
+    "OA",
+    "P",
+    "S",
+    "SA",
+    "Si",
+    "W",
+    "d",
+    "e"
+  ],
+  "grid": {
+    "grid_parameter_file": "1uw6_receptor.gpf",
+    "grid_data_file": "1uw6_receptor.maps.fld",
+    "macromolecule": "1uw6_receptor.pdbqt",
+    "center": {
+      "manifest": {
+        "format": "qrec/0.3",
+        "field": "bindingmt.autodock4.center",
+        "unit": "angstrom",
+        "si": {
+          "factor": 1e-10,
+          "offset": 0.0,
+          "exponents": {
+            "m": 1
+          }
+        },
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "blocks": [
+          3
+        ]
+      },
+      "values": [
+        83.64,
+        69.684,
+        -10.124
+      ],
+      "block_digests": [
+        "blake2b-128:006308f840869eff25146b5cdabd60f9"
+      ],
+      "digest": "blake2b-128:d2248d89554bddb1b0e367ad8b427fa2"
+    },
+    "spacing": {
+      "manifest": {
+        "format": "qrec/0.3",
+        "field": "bindingmt.autodock4.spacing",
+        "unit": "angstrom",
+        "si": {
+          "factor": 1e-10,
+          "offset": 0.0,
+          "exponents": {
+            "m": 1
+          }
+        },
+        "dtype": "float64",
+        "shape": [],
+        "blocks": [
+          1
+        ]
+      },
+      "values": 0.375,
+      "block_digests": [
+        "blake2b-128:10bc98617dd0ab85b9d1a211b00e5f7e"
+      ],
+      "digest": "blake2b-128:b675107795b6b420828dab3284ccfc97"
+    },
+    "size": {
+      "manifest": {
+        "format": "qrec/0.3",
+        "field": "bindingmt.autodock4.size",
+        "unit": "angstrom",
+        "si": {
+          "factor": 1e-10,
+          "offset": 0.0,
+          "exponents": {
+            "m": 1
+          }
+        },
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "blocks": [
+          3
+        ]
+      },
+      "values": [
+        15.0,
+        15.0,
+        15.0
+      ],
+      "block_digests": [
+        "blake2b-128:0048993d0b5af374167b6b73c437f64e"
+      ],
+      "digest": "blake2b-128:5665dca3db58eff9534e8d4a193fbfdb"
+    },
+    "nelements": [
+      40,
+      40,
+      40
+    ],
+    "shape": [
+      41,
+      41,
+      41
+    ],
+    "samples_per_map": 68921
+  },
+  "sha256": {
+    "1uw6_receptor.pdbqt": "9b76ee48f4630d6ac70053f9c06876aee9772c8b2e67be715eb52cd5dad07208",
+    "1uw6_receptor.A.map": "3f5aec43a82d3069b350f86276ce79d54720eed31159e09849f020b81f1692b8",
+    "1uw6_receptor.B.map": "e6649271829c384ee5733235f6d2fbb91af065a07e44f7dcb3c0bec590057621",
+    "1uw6_receptor.Br.map": "71b5b70ce559ffaae8b84c7791bbf527121393fe8266ea041d7b8bf350129e25",
+    "1uw6_receptor.C.map": "e87cae7806385e233971947195828f16303a43ed897e046e409ca7a9c8ed2419",
+    "1uw6_receptor.Cl.map": "74d531c94db8b7b60e08316d2e60571db1c9cf7d1539f7b1e0854ded5027f201",
+    "1uw6_receptor.F.map": "2902acda5aa04b1fa111e5813a8aa3ab2ed3518113b6ace0e4dda5d629120432",
+    "1uw6_receptor.HD.map": "47670b896283cb6176c79b4fad25863032302d655f802274ed65e2e095dd82eb",
+    "1uw6_receptor.I.map": "25c8b888c16f800ec6c0e9c52beb59a13b1308f9830f2dba3e2cb09510ffd79c",
+    "1uw6_receptor.N.map": "87f317d8640677255384b9531d37cc40d9ae915942493165f410de0217ae89e3",
+    "1uw6_receptor.NA.map": "5d8c42dcbd1c9eac18a574171c5ea35f706cb786ae0be5c878c4f4d98e0c2563",
+    "1uw6_receptor.OA.map": "abef33d7ef7b28d18c61faac50a8422d8d21c0ef083951f847a47701aa5fcc6f",
+    "1uw6_receptor.P.map": "e8a2b5a2eef0fee30453f98f9d7affdc8a5700d2fbdd8fd4776a51d3099072ac",
+    "1uw6_receptor.S.map": "dbd8cc5b2a95f3e030c775a5c3c6a2e6a3578793e9925a4f407991d02b789258",
+    "1uw6_receptor.SA.map": "4fe5c266529e0d372a6706a501894d0f4f96e20ba7e858920cc9922d62866e36",
+    "1uw6_receptor.Si.map": "167e10fa25266da2cf5fba0325ae405670dca3066be38357b6d04471ba0f6124",
+    "1uw6_receptor.W.map": "8f875bb5f74eff214d7a47cd5d51896d2b931d318d67c920fea89e2948242d20",
+    "1uw6_receptor.d.map": "5516479adaa4d54f5f6612fc1e8f0100ac4dda9a76ea1a59d8d8742348fa6c65",
+    "1uw6_receptor.e.map": "45c28eaaea0674f576598f0a1be09b518e72262ae0c4df1496a288c598057461"
+  },
+  "sha256_status": "matched"
+}

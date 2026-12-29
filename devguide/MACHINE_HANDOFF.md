@@ -13,9 +13,16 @@ and [local replay](validation/water_docking.md#replay-locally).
 1UW6 inputs. `fixed-waters-20261228/` preserves the H/556 preparation
 at `147e5481`. The standalone Vina 1.2.7 AD4 run reproduced its water
 map and processed the reference output. No full suite or hosted CI ran.
-Next check external map integrity independently of
-[MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807).
-Do not use a generated W as a physical atom in pose reconstruction.
+
+Use [the current replay](validation/data/autodock4_maps_2026-12-28/README.md#replay-locally)
+for `validate_autodock4_maps` and three single-water searches with
+MolSysMT `950998d1`. `ad4-maps-20261228/` contains the captures and
+453-test regression record. The upstream raw output and both summaries
+repeated exactly. Next bind the reviewed files to a matched unhydrated
+AD4 search and evaluate the two recurrent probe positions plus the
+four single-seed candidates against independent structures. Check
+[MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
+before mapping generated W sites. Preserve the physical atom axis.
 
 For 7LA9 start with the [solvent cookbook](../examples/binding_cases/solvent.md).
 The two summaries are in Git. [Recalculate the 24 interfaces](validation/data/openplbind_7la9_solvent_2026-12-28/README.md#replay-offline)

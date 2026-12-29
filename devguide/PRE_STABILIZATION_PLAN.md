@@ -10,8 +10,13 @@ in development. The [320 focused tests and reference checks](validation/data/fix
 cover the rigid receptor and preparation record. The [matched comparison](../examples/binding_cases/compare_fixed_waters.md)
 checks captured searches, including changed receptor and ligand controls.
 674 focused tests passed. The [method review and 1UW6 check](validation/water_docking.md)
-support using existing Vina AD4 tools in a separate workflow. BindingMT
-owns external map verification next. [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
+support using existing Vina AD4 tools in a separate workflow.
+The [map validator and probe replay](validation/data/autodock4_maps_2026-12-28/README.md)
+matched all 19 files, reproduced the upstream raw output and found
+six candidate oxygen positions with ordinary Vina scoring. The focused
+regression selection passed 453 tests. Next run an unhydrated control
+on matched AD4 inputs and test site recovery against independent data.
+[MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
 tracks W correspondence. Automatic water choice, native hydrated
 docking, full and remote validation remain open.
 

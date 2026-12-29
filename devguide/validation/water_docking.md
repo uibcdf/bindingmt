@@ -120,13 +120,15 @@ classifications. The two local runs repeat one seed.
 
 ## Integration decision
 
-**BindingMT can proceed with the map contract.** Start with a read-only
-check of a supplied AD4 map set against this fixture. Bind the receptor,
-map types, grid shape, center, spacing, units and checksums. Exercise
-missing W, mismatched grids and changed bytes before invoking Vina.
-Keep this protocol separate from internally computed Vina maps. Preserve
-the original poses, map provenance, postprocessing version and per-pose
-site decisions. Do not implement another water potential.
+**BindingMT now checks a complete external grid set.** The
+[read-only validator](../../examples/binding_cases/autodock4_maps.md)
+checks the receptor name, required map types, geometry, sample counts
+and optional producer hashes. The [1UW6 replay](data/autodock4_maps_2026-12-28/README.md)
+first validates an isolated copy, then runs the standalone AD4 driver.
+This is separate from the normal Vina adapter. Before integrating the
+search, bind the reviewed files and the prepared ligand to that exact
+execution. Preserve raw poses, postprocessing version and per-pose site
+decisions. Reuse the existing water potential.
 
 [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807) owns
 the requested representation of generated sites. On `942c8483c`,
@@ -140,6 +142,49 @@ that correspondence. Keep [native preparation ownership](meeko_native_capability
 and require explicit provider maps before exposing hydrated poses as
 `DockingResult` objects.
 
+## Comparing the approaches
+
+Prioritize the workflow that answers the user's question. Keep the
+fixed-water comparison as a sensitivity test. Two complementary
+experiments can proceed without adding another docking engine.
+
+1. **Predict candidate sites without the drug ligand.** The new
+   [probe recipe](../../examples/binding_cases/water_probe.md) uses one
+   modeled water, ordinary Vina and MolSysMT distances, single linkage
+   and centers. The [WaterDock study](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0032036)
+   ran three searches at exhaustiveness 20, filtered predictions and
+   clustered twice at 0.5 and 1.6 Å. Our small run exercises the search
+   and grouping with a lower budget and all returned poses. Before
+   recommending sites, fix the probe representation, search budget,
+   score filter and region independently of the evaluation structures.
+   Measure one-to-one oxygen matches, unmatched predictions and missed
+   reference sites using a declared distance threshold. Start with a
+   consensus from independent structures. Several chains in one
+   crystal are a within-crystal control.
+2. **Allow displacement as the drug ligand moves.** Pair hydrated AD4
+   with an independently run unhydrated AD4 search. Keep receptor,
+   physical ligand preparation, torsions, box, scoring, per-seed budget
+   and all common maps fixed. Vary only the generated sites and their
+   required map. Check for double counting if modeled receptor waters
+   are present. A postprocessed hydrated pose cannot serve as its own
+   baseline. The independent control needs a physical ligand map
+   including H serial 14.
+
+Two further approaches answer questions that neither experiment settles.
+
+| Mechanism | Smallest informative comparison | Evidence needed before adoption |
+| --- | --- | --- |
+| [GOLD](https://pubmed.ncbi.nlm.nih.gov/16190776/) can turn selected waters on or off and rotate them with a retention penalty. | For one known site, compare dry, fixed, rotatable and displaceable settings with identical scoring and ligand sampling within that engine. | Record input identities, final poses, per-water decisions and the penalty. Use an authorized engine or published matched fixtures. Enumerating fixed subsets cannot reproduce joint rotation and sampling. |
+| [PlaceWaters](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0269072) searches unoccupied space around the current ligand pose, groups voids and considers nearby polar partners on both sides. | In one RosettaLigand protocol compare the placement step enabled and disabled. First test candidate positions for the same saved ligand poses to isolate placement from refinement. | Keep the pose-to-site correspondence and compare predicted bridges and native ligand recovery separately. Prefer the existing implementation. Any general geometry or chemical recognition belongs in MolSysMT. |
+
+For all ligand comparisons, use the same independent reference frame,
+physical atom correspondence, symmetry policy and recovery threshold.
+Report top-one and best-of-k recovery per target and paired seed,
+alongside search failures and computational cost. Examine reversals.
+A site prediction has no ligand rank. Compare recovery across engines
+on the same cases and keep their score scales separate. Neither GOLD
+nor Rosetta was run or added as a BindingMT dependency.
+
 ## Replay locally
 
 Use [the shared data guide](../shared_development_data.md). BindingMT
@@ -150,7 +195,8 @@ The earlier `fixed-waters-20261228/` remains the preparation reference.
 Use [its producer revision](https://git.uibcdf.org/MolI/bindingmt/src/commit/147e5481de8806ecbc4a5ce857966d0394990ac1/devguide/validation/data/fixed_waters_2026-12-28/README.md)
 for its frozen source checks.
 
-Run from the revision matching `run.json` on Ixtlilton, in `MolI_dev@3.14`,
+Run the original controls from [`d5b9d4c9`](https://git.uibcdf.org/MolI/bindingmt/src/commit/d5b9d4c9896553ccd1289851272f102158a9bb55/devguide/validation/water_docking.md)
+matching `run.json` on Ixtlilton, in `MolI_dev@3.14`,
 with an empty task directory under `.molsyssuite/`. Follow the
 [resource limits](../local_development_resources.md) for each serial
 step. Verification of the shared copy does not execute the stored scripts.

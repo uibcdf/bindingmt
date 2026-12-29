@@ -635,7 +635,7 @@ For 0.6.0 development, use the local editable checkouts in
 it affects the workflow being studied. Keep the original source revisions
 and inputs attached to each recorded result.
 
-The immediate product work is [rigid receptor preparation](pending_proposals/select_molecular_states_and_record_preparation_decisions_for_docking.md#fixed-waters-in-rigid-receptors)
+The immediate product work is [docking with water](pending_proposals/select_molecular_states_and_record_preparation_decisions_for_docking.md#fixed-waters-in-rigid-receptors)
 under [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2).
 Use [`fixed_waters`](../examples/binding_cases/fixed_waters.md) to
 retain modeled waters. The [checks](validation/data/fixed_waters_2026-12-28/README.md)
@@ -644,9 +644,16 @@ Use [`compare_fixed_water_docking`](../examples/binding_cases/compare_fixed_wate
 on captured pairs. The [674 focused tests and external 1UW6 check](validation/water_docking.md)
 cover different scopes. Reopened Vina/Vinardo comparisons are available
 in development. The external Vina AD4 example runs outside BindingMT.
-Next verify the supplied AD4 map set and reject inconsistent grids
-before search. [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
-tracks physical ligand and generated W correspondence.
+
+[`validate_autodock4_maps`](../examples/binding_cases/autodock4_maps.md)
+matched all 18 maps and the receptor. The [separate probe](../examples/binding_cases/water_probe.md)
+found two candidate positions in all three searches. [Replay both experiments](validation/data/autodock4_maps_2026-12-28/README.md).
+BindingMT next needs a matched unhydrated AD4 search with the reviewed
+files and a physical ligand map. [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
+tracks physical ligand and generated W correspondence. Independently,
+assess probe positions against other structures before using them to
+choose waters. [Compare methods](validation/water_docking.md#comparing-the-approaches)
+with separate measures of site recovery, ligand sampling and ranking.
 
 Under [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100),
 the [7U2Z overlay](validation/data/openplbind_7u2z_review_2026-12-27/README.md#what-the-fixed-water-positions-show)

@@ -1,0 +1,153 @@
+{
+  "scope": "single_water_probe_smoke_test",
+  "poses_per_search": [
+    2,
+    5,
+    4
+  ],
+  "member_seed_and_pose": [
+    [
+      [
+        123,
+        "pose_1"
+      ],
+      [
+        124,
+        "pose_1"
+      ],
+      [
+        125,
+        "pose_1"
+      ]
+    ],
+    [
+      [
+        123,
+        "pose_2"
+      ],
+      [
+        124,
+        "pose_3"
+      ],
+      [
+        125,
+        "pose_2"
+      ],
+      [
+        125,
+        "pose_3"
+      ]
+    ],
+    [
+      [
+        124,
+        "pose_2"
+      ]
+    ],
+    [
+      [
+        124,
+        "pose_4"
+      ]
+    ],
+    [
+      [
+        124,
+        "pose_5"
+      ]
+    ],
+    [
+      [
+        125,
+        "pose_4"
+      ]
+    ]
+  ],
+  "centers": {
+    "manifest": {
+      "format": "qrec/0.3",
+      "field": "bindingmt.water_probe.centers",
+      "unit": "nanometer",
+      "si": {
+        "factor": 1e-09,
+        "offset": 0.0,
+        "exponents": {
+          "m": 1
+        }
+      },
+      "dtype": "float64",
+      "shape": [
+        6,
+        3
+      ],
+      "blocks": [
+        18
+      ]
+    },
+    "values": [
+      [
+        8.307933333333333,
+        7.372333333333334,
+        -1.7245
+      ],
+      [
+        7.7959000000000005,
+        6.660433333333333,
+        -1.29975
+      ],
+      [
+        8.299,
+        7.5247,
+        -0.311
+      ],
+      [
+        8.4352,
+        6.4863,
+        -1.5239
+      ],
+      [
+        8.1903,
+        7.1754999999999995,
+        -0.5649
+      ],
+      [
+        7.737399999999999,
+        6.5006,
+        -1.4455
+      ]
+    ],
+    "block_digests": [
+      "blake2b-128:0ea36cb27cbae8606ddddf158bc0f129"
+    ],
+    "digest": "blake2b-128:15698dbefb8f6eb89707d61b3063e5e2"
+  },
+  "cutoffs": {
+    "manifest": {
+      "format": "qrec/0.3",
+      "field": "bindingmt.water_probe.cutoffs",
+      "unit": "angstrom",
+      "si": {
+        "factor": 1e-10,
+        "offset": 0.0,
+        "exponents": {
+          "m": 1
+        }
+      },
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "blocks": [
+        2
+      ]
+    },
+    "values": [
+      0.5,
+      1.6
+    ],
+    "block_digests": [
+      "blake2b-128:872058f3a306152719a96410a3f3033b"
+    ],
+    "digest": "blake2b-128:9ea73f6c9aeba1aac49b4aecf5bb9d91"
+  }
+}

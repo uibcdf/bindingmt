@@ -60,6 +60,7 @@ See the [validation checkpoint](checkpoints/2026-11-23_footprint_site.md) for th
 | Search or evaluate a prepared pose | `dock`, `score`, `VinaBackend` | Invoke the selected engine; may prepare supported inputs, allocate maps and perform native work. Scoring is a distinct operation from search. |
 | Run a prepared collection | `dock_many` → `DockingOutcome` | Execute serially as the caller advances the iterator; no hidden preparation phase, global ranking or parallel executor. |
 | Compare two native docking results with different fixed waters | `compare_fixed_water_docking` | [Check the captured inputs](../examples/binding_cases/compare_fixed_waters.md), identify waters on the original axis and measure the change in top ligand pose. |
+| Validate an external AutoGrid4 map set | `validate_autodock4_maps` | [Check required types, grid and hashes](../examples/binding_cases/autodock4_maps.md) and recover the box without starting Vina. |
 | Compare existing fixed-score observations | `compare_scores` | Validate actual matching preparations/identity through MolSysMT; no new scoring/search. The accepted profile is Vina/Vinardo 1.2.7 `lig_inter`. |
 | Measure recovery against a reference | `evaluate_redocking` | Molecular correspondence/geometry through MolSysMT with explicit reference, cutoff and frame/symmetry policy; no new search. |
 | Combine compatible evaluation reports | `summarize_redocking` | Offline cohort/denominator checks; incompatible populations are refused. |
@@ -487,6 +488,19 @@ describes the change from the first result to the second in input oxygen
 indices. It preserves each native score and measures the top ligand pose
 RMSD without alignment. It runs no new docking.
 
+`validate_autodock4_maps(map_prefix, *, receptor_pdbqt, ligand_types,
+hydrated=False, expected_sha256=None)` checks the files for a declared
+Vina 1.2.7 AD4 experiment. Supply the prefix without `.TYPE.map` and a
+nonempty list or tuple of physical AutoDock4 types. The procedure always
+requires `e` and `d` and requires `W` when `hydrated=True`. It checks
+all matching maps, including extras, against the same six header fields
+and the declared point counts. It compares the receptor basename with
+`MACROMOLECULE`. The report contains a SHA-256 inventory by basename
+and PyUnitWizard records for center, size and spacing. With a trusted
+`expected_sha256` the inventory must match exactly. Otherwise the hashes
+describe the supplied files only. See the [1UW6 replay](validation/data/autodock4_maps_2026-12-28/README.md)
+for file checks and the limits of the external workflow.
+
 Select molecular states, hydrogens, charges, waters/cofactors and active bonds
 deliberately. `assess_preparation(...)` declarations, charge audits and
 provisional admission have separate meanings, explained in the
@@ -588,6 +602,7 @@ Private implementation names and arbitrary provider attributes are outside it.
 | [bind_interactions](../bindingmt/interactions.py) | `bind_interactions(result: DockingResult, molecular_system: Any, *, pose_index: int, pose_atom_indices: Any, partner_state_id: str, receptor_state_id: str, assume_aligned: bool=False, coordinate_tolerance: Any=None) -> PoseInteractions` |
 | [compare_scores](../bindingmt/comparison.py) | `compare_scores(result, score_name, *, problems, ascending)` |
 | [compare_fixed_water_docking](../bindingmt/water_docking.py) | `compare_fixed_water_docking(result: DockingResult, other_result: DockingResult) -> dict` |
+| [validate_autodock4_maps](../bindingmt/engines/autodock4_maps.py) | `validate_autodock4_maps(map_prefix: str \| Path, *, receptor_pdbqt: str \| Path, ligand_types: list[str] \| tuple[str, ...], hydrated: bool=False, expected_sha256=None) -> dict` |
 | [summarize_redocking](../bindingmt/aggregation.py) | `summarize_redocking(evaluations: Mapping, *, failures: Mapping \| None=None) -> dict` |
 | [evaluate_redocking](../bindingmt/evaluation.py) | `evaluate_redocking(result: DockingResult, reference: Any, *, rmsd_cutoff: Any, top_n: tuple[int, ...]=(1, 5), selection: Any='all', reference_info: Mapping \| None=None, symmetry_options: Mapping \| None=None) -> dict[str, Any]` |
 | [dock_many](../bindingmt/batch.py) | `dock_many(problems, protocol=None, backend=None, on_error='raise')` |

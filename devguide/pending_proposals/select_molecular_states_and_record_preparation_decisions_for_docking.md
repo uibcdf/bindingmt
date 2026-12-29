@@ -50,11 +50,27 @@ include the 7U2Z receptor inputs and 674 passing focused tests.
 
 The [1UW6 check](../validation/water_docking.md#external-1uw6-check)
 uses Vina directly. Keep the upstream AD4 workflow distinct from
-fixed waters. BindingMT next checks external maps and their association
-with the receptor. [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
+fixed waters. [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
 tracks the observed PDBQT refusal of generated W sites. Maintain the
 native ligand axis for RMSD. General cofactor, protonation and mobile
 water treatment remain open. Full, installed and remote checks are pending.
+
+### External maps and a mobile water probe on 28 December 2026
+
+[`validate_autodock4_maps`](../../examples/binding_cases/autodock4_maps.md)
+checks coverage, headers, sample counts and optional digests. All 18
+example maps and the receptor matched. The [isolated replay](../validation/data/autodock4_maps_2026-12-28/README.md)
+reproduced the standalone hydrated poses. A separate [water probe](../../examples/binding_cases/water_probe.md)
+with ordinary Vina returned 11 poses. MolSysMT grouped their oxygens
+into six centers. Two appeared with every seed. The regression selection
+passed 453 tests. No site selection or AD4 search was added to `dock`.
+
+BindingMT owns a matched unhydrated AD4 control next. Check the physical
+ligand including H serial 14 and bind the files to the recorded execution.
+Independently, evaluate all probe candidates against structural evidence.
+Use [the comparison plan](../validation/water_docking.md#comparing-the-approaches)
+for rotatable waters and pose-dependent placement. Provider correspondence
+and full, installed and remote checks remain open.
 
 ## Installed public nine-atom evaluation delivered — 2026-11-03
 

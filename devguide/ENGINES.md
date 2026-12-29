@@ -101,6 +101,13 @@ maps and rejects `scoring_ad4` before preparation or execution. AD4 intent remai
 representable in the protocol. See [issue #23](https://github.com/uibcdf/bindingmt/issues/23)
 and the [local evidence](archive/vina_adapter_advertises_unsupported_ad4_scoring.md).
 
+[`validate_autodock4_maps`](../examples/binding_cases/autodock4_maps.md)
+checks files independently of the backend. It validates the declared
+map inventory and returns box dimensions and hashes. It cannot establish
+ligand correspondence or supply maps to `dock`. The [external AD4 replay](validation/data/autodock4_maps_2026-12-28/README.md)
+uses the upstream Python API. The [single-water probe](../examples/binding_cases/water_probe.md)
+uses the existing `vina` scoring path.
+
 
 ## Licensing and distribution
 

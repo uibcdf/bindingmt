@@ -32,6 +32,13 @@ use `capture_backend_inputs=True` in a shared protocol with an explicit
 CPU count and a positive seed. Pass the two results to
 `bmt.compare_fixed_water_docking(before, after)`.
 
+To explore possible water positions using a receptor PDBQT and a box,
+try the [single-water probe](examples/binding_cases/water_probe.md) with
+ordinary Vina scoring. For external AutoDock4 experiments,
+[check the supplied grids](examples/binding_cases/autodock4_maps.md)
+with `bmt.validate_autodock4_maps`. Running AD4 still requires the
+separate upstream workflow.
+
 For installation use the [current source composition and receiving route](devguide/releases/0.1.0_source_install.md).
 The source dossier links the exact candidate, qualification and availability;
 a public Conda package is a separate milestone. The [development guide](devguide/DEVELOPMENT.md) describes

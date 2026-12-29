@@ -187,6 +187,20 @@ def digest_scoring(scoring, caller=None):
     return scoring
 
 
+def digest_ligand_types(ligand_types, caller=None):
+    if (
+        not isinstance(ligand_types, (list, tuple))
+        or not ligand_types
+        or any(not isinstance(label, str) or not label for label in ligand_types)
+    ):
+        raise _invalid(
+            'ligand_types',
+            caller,
+            'Supply a nonempty list or tuple of ligand atom types.',
+        )
+    return sorted(set(ligand_types))
+
+
 def _required_provider_input(argument):
     def digest(value, caller=None):
         if value is None:
@@ -827,6 +841,10 @@ ARGUMENT_DIGESTERS = {
     'snapshots': _mapping('snapshots'),
     'assets': _optional_mapping('assets'),
     'expected_sha256': _optional_mapping('expected_sha256'),
+    'map_prefix': _request_path('map_prefix'),
+    'receptor_pdbqt': _request_path('receptor_pdbqt'),
+    'ligand_types': digest_ligand_types,
+    'hydrated': _boolean('hydrated'),
     'records': _mapping('records'),
     'chemical_state_index': _integer('chemical_state_index', minimum=0),
     'peptide_sequence': _optional_string('peptide_sequence'),

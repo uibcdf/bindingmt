@@ -74,6 +74,10 @@ In the development checkout, [keep selected waters fixed](examples/binding_cases
 with the receptor and trace them in the saved result.
 [Compare two water selections](examples/binding_cases/compare_fixed_waters.md)
 with `compare_fixed_water_docking` using captured inputs.
+To explore a pocket without the drug ligand, [dock a water probe](examples/binding_cases/water_probe.md)
+and inspect recurring positions. For a separate hydrated Vina experiment,
+[validate external AutoDock4 maps](examples/binding_cases/autodock4_maps.md)
+with `validate_autodock4_maps` before running the engine.
 The [PDBQT route](QUICKSTART.md#use-existing-vina-pdbqt-inputs) accepts existing
 Vina inputs. To exchange a receptor and a peptide declaration, follow the
 [binding request quickstart](QUICKSTART.md#export-a-binding-request).

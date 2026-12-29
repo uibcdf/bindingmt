@@ -13,8 +13,13 @@ the same ligand, box and protocol using `dock_many`.
 [Compare two fixed-water results](binding_cases/compare_fixed_waters.md)
 after reopening them, or try the self-contained example with no downloads.
 
-The [binding site cookbook](binding_cases/README.md) covers four
-structures with worked examples. [Start with 1SUX](binding_cases/README.md#1sux)
+For 1UW6, [check an external AutoDock4 map set](binding_cases/autodock4_maps.md)
+and recover the physical box. [Use a single water as a probe](binding_cases/water_probe.md)
+with that box or your own. Inspect how often each position recurs across
+three searches.
+
+The [binding site cookbook](binding_cases/README.md) connects these
+recipes with structural examples. [Start with 1SUX](binding_cases/README.md#1sux)
 using the PDB included with MolSysMT. No network or shared archive is
 needed for that example.
 The [chemical reference recipe](binding_cases/chemical_state.md)
