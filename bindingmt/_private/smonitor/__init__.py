@@ -43,6 +43,12 @@ class CapabilityMismatchError(BindingMTException):
     catalog_key = 'CapabilityMismatchError'
 
 
+class WaterSiteOutputError(BindingMTException):
+    """AutoDock's postprocessing evidence cannot identify every site."""
+
+    catalog_key = 'WaterSiteOutputError'
+
+
 class FoldseekOutputError(BindingMTException):
     """A successful native step did not produce a coherent result."""
 
@@ -139,6 +145,7 @@ __all__ = [
     'ArgumentError',
     'CapabilityMismatchError',
     'FoldseekOutputError',
+    'WaterSiteOutputError',
     'MMGBSAInheritanceError',
     'MMGBSAEvaluationError',
     'BindingMTViewerError',

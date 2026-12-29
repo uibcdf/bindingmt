@@ -328,3 +328,153 @@ def test_w_map_required_even_with_matching_dry_inventory(setup):
         bmt.dock(**request_case(setup, wet=True))
     assert not setup.calls
     assert len(bmt.dock(**request_case(setup))) == 1
+
+
+@pytest.fixture
+def water_case(setup, tmp_path, monkeypatch):
+    if not hasattr(msm.form.string_pdbqt_text, 'read_hydrated_poses'):
+        pytest.skip('Requires the MolSysMT hydrated reader')
+    import bindingmt.water_sites as sites
+
+    script = tmp_path / 'dry script.py'
+    script.write_text('raise AssertionError("must never be executed")')
+    monkeypatch.setattr(sites, '_DRY_SHA256', digest(script))
+    grid = setup.prefix.with_name(setup.prefix.name + '.W.map')
+    return dict(dry_script=script, water_map=grid, timeout_seconds=9)
+
+
+def test_classify_reopened_sites_without_vina(setup, water_case, monkeypatch):
+    import subprocess
+
+    record = bmt.dock(**request_case(setup, wet=True)).to_dict()
+    result = bmt.DockingResult.from_dict(deepcopy(record))
+    monkeypatch.setitem(sys.modules, 'vina', None)
+    paths = []
+
+    def command(args, *, cwd, **kwargs):
+        paths.append(cwd)
+        assert args == [
+            sys.executable,
+            '-I',
+            '-B',
+            'dry.py',
+            '-d',
+            '-F',
+            '-r',
+            'receptor.pdbqt',
+            '-m',
+            'W.map',
+            '-i',
+            'poses.pdbqt',
+        ]
+        assert kwargs == dict(
+            check=True, timeout=9, capture_output=True, stdin=subprocess.DEVNULL
+        )
+        assert digest(cwd / 'W.map') == digest(water_case['water_map'])
+        assert digest(cwd / 'dry.py') == digest(water_case['dry_script'])
+        assert digest(cwd / 'receptor.pdbqt') == digest(setup.rec)
+        assert (cwd / 'poses.pdbqt').read_text() == returned(True)
+        (cwd / 'poses_DRY_SCORED.pdbqt').write_text(
+            'MODEL 1\nREMARK  WEAK   water ( score: -0.50 )\nENDMDL\n'
+        )
+        (cwd / 'poses_ADT_WEAK.pdb').write_text(SITE.replace('-1.000', '-2.000'))
+        (cwd / 'poses_ADT_STRONG.pdb').write_bytes(b'')
+        for role in ('lig', 'rec'):
+            (cwd / f'DEBUG_{role}_overlap.pdb').write_text('MODEL\nENDMDL\n')
+        return subprocess.CompletedProcess(
+            args,
+            0,
+            b'[ filtered pose contains 1 waters ]\nGrid range: 1.00 [ +/- 3 points : 1.12 ]  in getpoints, best: -0.50 \t [ Water  WEAK  ( -0.50 )  +  ]\n',
+            b'',
+        )
+
+    monkeypatch.setattr(subprocess, 'run', command)
+    with puw.context(standard_units=['pm', 'fs']):
+        report = bmt.classify_water_sites(result, **water_case)
+    assert len(paths) == 1 and not paths[0].exists()
+    assert json.loads(json.dumps(report, allow_nan=False)) == report
+    assert report['counts'] == {'retained': 1, 'displaced': 0, 'unresolved': 0}
+    assert report['coordinate_unit'] == 'nm'
+    (pose,) = report['poses']
+    assert (pose['pose_id'], pose['model_id'], pose['rank']) == ('pose_1', '1', 1)
+    (site,) = pose['sites']
+    assert (site['input_row_index'], site['serial']) == (1, 7)
+    assert site['coordinates_nm'] == pytest.approx([0.2, 0, -0.2])
+    assert site['provider_label'] == 'WEAK' and not site['overlap_name_eligible']
+    site['coordinates_nm'][0] = 999
+    assert result.to_dict() == record
+
+
+@pytest.mark.parametrize(
+    'fault,expected',
+    [
+        ('dry', 'hydrated AD4'),
+        ('missing', 'capture_backend_inputs'),
+        ('map', 'W map differs'),
+        ('script', 'reviewed AutoDock'),
+        ('water', 'fixed waters'),
+        ('site', 'Generated sites'),
+        ('coordinates', 'Physical pose'),
+        ('timeout', 'timeout_seconds'),
+        ('bad_path', 'dry_script'),
+    ],
+)
+def test_refuse_water_classification_before_launch(
+    setup, water_case, fault, expected, monkeypatch
+):
+    import subprocess
+
+    from bindingmt._private.interface_records import _digest
+
+    if fault == 'water':
+        setup.rec.write_text(CARBON.replace('LIG', 'HOH'))
+        setup.expected[setup.rec.name] = digest(setup.rec)
+    result = bmt.dock(
+        **request_case(setup, wet=fault != 'dry', capture=fault != 'missing')
+    )
+    if fault == 'map':
+        water_case['water_map'].write_text('altered')
+    if fault == 'script':
+        water_case['dry_script'].write_bytes(b'')
+    if fault == 'timeout':
+        water_case['timeout_seconds'] = 0
+    if fault == 'bad_path':
+        water_case['dry_script'] = None
+    if fault == 'site':
+        data = result.provenance['backend_output']['autodock4']
+        data['output_projection']['poses'][0]['sites'][0]['serial'] = 8
+        data['content_sha256'] = _digest(data)
+    if fault == 'coordinates':
+        record = result.to_dict()
+        record['poses'][0]['coordinates']['value'][0][0] += 1
+        result = bmt.DockingResult.from_dict(record)
+    monkeypatch.setattr(subprocess, 'run', lambda *a, **k: pytest.fail('ran dry.py'))
+    with pytest.raises(ArgumentError, match=expected):
+        bmt.classify_water_sites(result, **water_case)
+
+
+@pytest.mark.parametrize('error', ['exit', 'timeout', 'missing_output'])
+def test_processing_failure_is_not_displacement(setup, water_case, monkeypatch, error):
+    import subprocess
+
+    result = bmt.dock(**request_case(setup, wet=True))
+    paths = []
+
+    def fail(args, *, cwd, **kw):
+        paths.append(cwd)
+        if error == 'exit':
+            raise subprocess.CalledProcessError(1, args)
+        if error == 'timeout':
+            raise subprocess.TimeoutExpired(args, kw['timeout'])
+        return subprocess.CompletedProcess(args, 0, b'', b'')
+
+    monkeypatch.setattr(subprocess, 'run', fail)
+    with pytest.raises(
+        {
+            'exit': subprocess.CalledProcessError,
+            'timeout': subprocess.TimeoutExpired,
+            'missing_output': bmt.exceptions.WaterSiteOutputError,
+        }[error]
+    ):
+        bmt.classify_water_sites(result, **water_case)
+    assert len(paths) == 1 and not paths[0].exists()

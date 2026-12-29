@@ -79,7 +79,8 @@ and [summarize recurring sites](examples/binding_cases/water_probe_sites.md)
 from the saved results with `summarize_water_probes`. For a separate hydrated Vina experiment,
 [validate external AutoDock4 maps](examples/binding_cases/autodock4_maps.md)
 with `validate_autodock4_maps` and [dock with or without generated W sites](examples/binding_cases/ad4_docking.md)
-using the same physical ligand.
+using the same physical ligand. Then [classify each generated site](examples/binding_cases/water_sites.md)
+with `classify_water_sites` on the live or saved hydrated result.
 The [PDBQT route](QUICKSTART.md#use-existing-vina-pdbqt-inputs) accepts existing
 Vina inputs. To exchange a receptor and a peptide declaration, follow the
 [binding request quickstart](QUICKSTART.md#export-a-binding-request).

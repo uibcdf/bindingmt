@@ -106,6 +106,15 @@ The [measured profile](validation/data/ad4_adapter_2026-12-29/README.md)
 records provider versions, the physical coordinate axis, original scores,
 staged files, failure controls and separate offline receiving.
 
+The optional [water-site analysis](../examples/binding_cases/water_sites.md)
+operates on a captured hydrated result. The caller selects the local
+AutoDock `dry.py` and original W map explicitly. The [protocol and probe](validation/data/water_sites_2026-12-29/README.md#protocol)
+document the verified bytes, Python subprocess, timeout and output checks.
+The adapter uses the existing NumPy and MolSysMT dependencies. It neither
+imports Vina for analysis nor needs a new engine installer. Saved-result
+loading alone never launches the script. No independent engine release
+or general compatibility claim follows from this source check.
+
 [`validate_autodock4_maps`](../examples/binding_cases/autodock4_maps.md)
 checks files independently of the backend. It validates the declared
 map inventory and returns box dimensions and hashes. The configured

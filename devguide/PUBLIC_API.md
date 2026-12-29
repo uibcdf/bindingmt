@@ -61,6 +61,8 @@ See the [validation checkpoint](checkpoints/2026-11-23_footprint_site.md) for th
 | Run a prepared collection | `dock_many` → `DockingOutcome` | Execute serially as the caller advances the iterator; no hidden preparation phase, global ranking or parallel executor. |
 | Compare two native docking results with different fixed waters | `compare_fixed_water_docking` | [Check the captured inputs](../examples/binding_cases/compare_fixed_waters.md), identify waters on the original axis and measure the change in top ligand pose. |
 | Validate an external AutoGrid4 map set | `validate_autodock4_maps` | [Check required types, grid and hashes](../examples/binding_cases/autodock4_maps.md) and recover the box without starting Vina. |
+| Run a dry or hydrated AD4 search | `VinaBackend.from_autodock4_maps`, `dock` | [Use external maps](../examples/binding_cases/ad4_docking.md) and retain the physical ligand and generated sites separately. |
+| Classify generated water sites | `classify_water_sites` | [Process captured poses](../examples/binding_cases/water_sites.md) with a verified local AutoDock script and original W map. |
 | Summarize repeated single-water docking | `summarize_water_probes` | [Reopen the captured searches](../examples/binding_cases/water_probe_sites.md) and inspect candidate positions, seeds and pose membership. |
 | Compare existing fixed-score observations | `compare_scores` | Validate actual matching preparations/identity through MolSysMT; no new scoring/search. The accepted profile is Vina/Vinardo 1.2.7 `lig_inter`. |
 | Measure recovery against a reference | `evaluate_redocking` | Molecular correspondence/geometry through MolSysMT with explicit reference, cutoff and frame/symmetry policy; no new search. |
@@ -501,6 +503,18 @@ and PyUnitWizard records for center, size and spacing. With a trusted
 `expected_sha256` the inventory must match exactly. Otherwise the hashes
 describe the supplied files only. See the [1UW6 replay](validation/data/autodock4_maps_2026-12-28/README.md)
 for file checks and the limits of the external workflow.
+
+`classify_water_sites(result, *, dry_script, water_map, timeout_seconds=60)`
+accepts a live or reopened [hydrated AD4 result](../examples/binding_cases/ad4_docking.md)
+with `capture_backend_inputs=True`. It checks the supplied paths against
+the reviewed script digest and original map inventory, rejects named
+receptor waters and runs one local Python subprocess per pose. The
+positive integer timeout applies separately to each invocation. The
+detached JSON report follows original model order and keeps the current
+rank, site serial, branch, row index, position in nm, label, status,
+reason and sampled map affinity where available. Missing map samples
+and overlap removals remain unresolved. See the [protocol and limitations](validation/data/water_sites_2026-12-29/README.md#protocol),
+especially the WAT name rule. Results do not measure water occupancy.
 
 `summarize_water_probes(probe_results, *, overlap_cutoff='0.5 angstrom',
 site_cutoff='1.6 angstrom')` groups all oxygen positions from at least

@@ -43,8 +43,10 @@ uses nicotine and acetylcholine-binding protein. Its stages are separable.
 3. Use Vina with `--scoring ad4 --maps PREFIX` or the
    [Python API](https://autodock-vina.readthedocs.io/en/stable/vina.html)
    with `Vina(sf_name="ad4")` and `load_maps(prefix)`.
-4. Keep raw poses. The upstream `dry.py` removes displaced waters and
-   classifies retained sites using the receptor and the water map.
+4. Keep raw poses. [Classify each site](../../examples/binding_cases/water_sites.md)
+   with the reviewed upstream `dry.py`. Only DISPLC with a sampled
+   map score counts as displaced. Keep upstream overlap removals and
+   missing samples unresolved.
    Its name refers to processing hydrated poses. A dry control requires
    an independent search. The tutorial cautions that scores across
    different ligands need normalization. Do not pool them for screening.
@@ -52,8 +54,10 @@ uses nicotine and acetylcholine-binding protein. Its stages are separable.
 The [BindingMT adapter](../../bindingmt/engines/vina.py) computes
 maps internally for Vina and Vinardo. For AD4, configure a separate
 `VinaBackend.from_autodock4_maps` instance. The [two 1UW6 searches](data/ad4_adapter_2026-12-29/README.md)
-use the original maps. The output retains generated sites for later
-classification. Automatic water selection remains open.
+use the original maps. [The site replay](data/water_sites_2026-12-29/README.md)
+matched the earlier scored bytes. It also showed that the upstream
+name-based overlap filter skips the WAT rows used here. Automatic
+water selection remains open.
 
 ## What the comparison checks
 
@@ -128,8 +132,9 @@ and optional producer hashes. The [1UW6 replay](data/autodock4_maps_2026-12-28/R
 first validates an isolated copy, then runs the standalone AD4 driver.
 The [29 December adapter replay](data/ad4_adapter_2026-12-29/README.md)
 checks the actual ligand and copied files at execution and keeps the raw
-poses. Next identify the postprocessing version and preserve decisions
-for each site in every pose.
+poses. The [classification protocol](data/water_sites_2026-12-29/README.md#protocol)
+checks the original pose identities before running the postprocessor
+separately on each MODEL. Never infer displacement from absence alone.
 
 [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
 delivered an explicit `read_hydrated_poses` operation in `1e838a157`.
@@ -199,6 +204,43 @@ alongside search failures and computational cost. Examine reversals.
 A site prediction has no ligand rank. Compare recovery across engines
 on the same cases and keep their score scales separate. Neither GOLD
 nor Rosetta was run or added as a BindingMT dependency.
+
+## Independent pocket protocol
+
+29 December 2026 · Objective eight under [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2)
+is prospective. No second target has been selected or measured.
+These rules extend the [nicotine comparison](data/nct_2026-12-28/README.md)
+and the [oxygen matching rule](data/water_probes_2026-12-28/README.md#crystal-comparison).
+
+1. Before inspecting docking outcomes, record the first eligible
+   independent protein pocket in the reviewed input inventory. Exclude
+   the 1UW6 family and equivalent sites from its crystal comparisons.
+   Require a deposited, unambiguous ligand reference in the receptor
+   frame, resolved water oxygen positions in the search box, a reviewed
+   rigid receptor without fixed waters, hydrated input with its physical
+   projection and a complete matching AD4 map inventory. Record each
+   refusal and its reason. Freeze the identifiers, hashes, box, ligand
+   heavy-atom correspondence and reference oxygen indices first.
+2. Use the local Vina 1.2.7 AD4 adapter with one CPU, seeds 123, 124
+   and 125, exhaustiveness 8, up to two poses and a 3 kcal/mol window
+   for each arm. Use identical receptor, physical ligand, box and common
+   maps. Only the hydrated search gets the generated sites and W map.
+   Keep both captures. Do not change the budget after seeing the poses.
+3. Compare the native first and best returned heavy-atom RMSDs at
+   ≤2 Å per seed. Use the fixed mapping without ligand fitting, symmetry
+   remapping or reranking. Report actual counts, both gains and losses,
+   incomplete pairs, execution failures and cost. A short return stays
+   short. Exclude failed pairs from paired rates and report their count.
+4. For every returned hydrated pose, tabulate all W decisions with
+   the same pinned processor and report overlap eligibility. Separately
+   compare the retained sites to reference oxygens using MolSysMT in
+   the receptor frame, mutual nearest neighbors at ≤1.5 Å and first
+   local position for ties. Report unmatched predictions and missed
+   oxygens per pose. Do not count a missing reference as a negative
+   or use these observations to choose the ligand rank.
+
+The first transfer test evaluates tool behavior on a separate input.
+It cannot establish a general advantage for hydrated docking.
 
 ## Replay locally
 

@@ -885,6 +885,8 @@ ARGUMENT_DIGESTERS = {
     'assets': _optional_mapping('assets'),
     'expected_sha256': _optional_mapping('expected_sha256'),
     'map_prefix': _request_path('map_prefix'),
+    'dry_script': _request_path('dry_script'),
+    'water_map': _request_path('water_map'),
     'receptor_pdbqt': _request_path('receptor_pdbqt'),
     'ligand_types': digest_ligand_types,
     'hydrated': _boolean('hydrated'),

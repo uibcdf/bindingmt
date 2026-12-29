@@ -5,8 +5,9 @@ editable installations. The maintainer deferred installation qualification
 while the suite is in development.
 The [28 December estimate](checkpoints/2026-12-28_progress.md) assigns
 12 of 15 points for local functional coverage. The [29 December adapter
-check](validation/data/ad4_adapter_2026-12-29/README.md) brings the water
-estimate from five to **six of eight** practical objectives demonstrated.
+check](validation/data/ad4_adapter_2026-12-29/README.md) and
+[per-site analysis](validation/data/water_sites_2026-12-29/README.md)
+bring the water estimate to **seven of eight** practical objectives.
 
 [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2) now
 supports [explicit fixed-water receptors](../examples/binding_cases/fixed_waters.md)
@@ -33,10 +34,12 @@ evaluated 23 poses in the common receptor frame. The
 retains which seeds changed outcome. The [fixed-pose comparison](validation/data/nct_2026-12-28/ranking.md)
 found four gains at 2 Å and three increases in first-pose RMSD under
 both candidate rules. The [configured Vina backend](../examples/binding_cases/ad4_docking.md)
-reproduced both external seed-123 controls with AD4 scoring. Next
-compare site classification on the original raw poses. Freeze the
-evaluation protocol before choosing another pocket. Automatic water
-choice, full and remote validation remain open.
+reproduced both external seed-123 controls with AD4 scoring. The
+[site classifier](../examples/binding_cases/water_sites.md) recovered
+three retained rows and one displacement. Its 1,065 focused tests
+passed. Next select the first eligible [independent pocket](validation/water_docking.md#independent-pocket-protocol).
+Automatic water choice, [native Recorda coverage](pending_proposals/recorda_review.md),
+full and remote validation remain open.
 
 The [private 0.5.0 source](releases/0.5.0.md) at `e4bba9a4` passed the
 Linux Python 3.14 suite with 4,559 tests and zero skips. The

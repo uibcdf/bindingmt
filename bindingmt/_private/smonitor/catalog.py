@@ -26,6 +26,7 @@ CATALOG = {
         'MMGBSAEvaluationError': {'code': 'BMT-E013', 'category': 'domain'},
         'TemplatePlacementError': {'code': 'BMT-E014', 'category': 'domain'},
         'FoldseekOutputError': {'code': 'BMT-E015', 'category': 'provider'},
+        'WaterSiteOutputError': {'code': 'BMT-E016', 'category': 'provider'},
     },
     'warnings': {
         'BackendApproximationWarning': {'code': 'BMT-W001', 'category': 'domain'},
@@ -45,6 +46,9 @@ CODES = {
     },
     'BMT-E015': {
         'user_message': 'Invalid Foldseek output for {stage}. {reason}',
+    },
+    'BMT-E016': {
+        'user_message': 'Invalid AutoDock water analysis. {reason}',
     },
     'BMT-E003': {
         'user_message': "Requested capability '{capability}' is not supported by engine '{engine}'.",

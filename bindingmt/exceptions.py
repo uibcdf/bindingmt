@@ -22,6 +22,7 @@ from bindingmt._private.smonitor import (
     ViewerShapeOwnershipError,
     ViewerStateError,
     ViewerStructureCountError,
+    WaterSiteOutputError,
 )
 
 __all__ = [
@@ -42,4 +43,5 @@ __all__ = [
     'ViewerStateError',
     'ViewerCapabilityError',
     'ViewerActionError',
+    'WaterSiteOutputError',
 ]

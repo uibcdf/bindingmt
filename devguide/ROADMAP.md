@@ -673,11 +673,19 @@ The [new AD4 backend configuration](../examples/binding_cases/ad4_docking.md)
 now runs both searches with verified maps through `bmt.dock`. The
 [29 December replay](validation/data/ad4_adapter_2026-12-29/README.md)
 matches both raw controls byte for byte. All 1,037 focused tests passed.
-Next check per-site retention, displacement and unresolved cases against
-versioned upstream processing. Freeze a protocol for an independent
-pocket before measuring transfer.
+The [postprocessing recipe](../examples/binding_cases/water_sites.md)
+now classifies each generated site on reopened results. The [1UW6
+check](validation/data/water_sites_2026-12-29/README.md) reproduced
+the original scored bytes and identified the WAT overlap limitation.
+All 1,065 focused tests passed. Next register an eligible target
+under the [independent pocket protocol](validation/water_docking.md#independent-pocket-protocol).
 [Compare methods](validation/water_docking.md#comparing-the-approaches)
 with separate measures of site recovery, ligand sampling and ranking.
+
+[BindingMT #127](https://git.uibcdf.org/MolI/bindingmt/issues/127)
+tracks the [Recorda review](pending_proposals/recorda_review.md). In
+this workflow the two provider reads can succeed before BindingMT
+rejects a mismatched map. Native decision capture remains pending.
 
 Under [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100),
 the [7U2Z overlay](validation/data/openplbind_7u2z_review_2026-12-27/README.md#what-the-fixed-water-positions-show)

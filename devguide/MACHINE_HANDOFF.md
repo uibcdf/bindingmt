@@ -50,9 +50,18 @@ and [adapter replay](validation/data/ad4_adapter_2026-12-29/README.md#replay-on-
 with `ad4-adapter-20261229/`. The MolSysMT export at `1e838a157`
 has the W reader missing in the local `950998d1` checkout. Both
 BindingMT runs matched the original outputs. The 1,037 focused
-tests passed. Next trace the two W sites in each hydrated pose through
-upstream processing. Keep an independent pocket for testing transfer.
+tests passed. Run the [site recipe](../examples/binding_cases/water_sites.md)
+and [replay](validation/data/water_sites_2026-12-29/README.md#replay-on-ixtlilton)
+using `water-sites-20261229/`. The scored bytes matched the control,
+with three retained rows and one displacement. All 1,065 focused tests
+passed. Use the [transfer protocol](validation/water_docking.md#independent-pocket-protocol)
+to choose and register the next pocket before measuring it.
 Complete, installed and hosted validation remain open.
+
+For [BindingMT #127](https://git.uibcdf.org/MolI/bindingmt/issues/127)
+see the [provider-only Recorda check](pending_proposals/recorda_review.md).
+[PR 128](https://git.uibcdf.org/MolI/bindingmt/pulls/128) supplies the
+canonical guide separately. Keep the full-suite check for its integration.
 
 For 7LA9 start with the [solvent cookbook](../examples/binding_cases/solvent.md).
 The two summaries are in Git. [Recalculate the 24 interfaces](validation/data/openplbind_7la9_solvent_2026-12-28/README.md#replay-offline)

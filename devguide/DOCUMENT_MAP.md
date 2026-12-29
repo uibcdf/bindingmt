@@ -23,6 +23,10 @@ compares paired ligand poses with and without the polar H.
 The [AD4 docking recipe](../examples/binding_cases/ad4_docking.md)
 uses the configured Vina backend. See the [1UW6 results and replay](validation/data/ad4_adapter_2026-12-29/README.md)
 for the checks on W identity and the saved coordinate axis.
+The [site analysis](../examples/binding_cases/water_sites.md) and
+[replay](validation/data/water_sites_2026-12-29/README.md) account for
+every W decision. See the [Recorda review](pending_proposals/recorda_review.md)
+for the distinction between a provider call and a BindingMT decision.
 The [1UW6 reference map](validation/data/nct_2026-12-28/README.md#which-atoms-count)
 defines the physical comparison. [Compare saved evaluations](../examples/binding_cases/paired_redocking.md)
 using the [paired recovery policy](validation/redocking_summary.md#paired-recovery).

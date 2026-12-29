@@ -32,6 +32,10 @@ requires.
 the preserved BindingMT seed. Treat
 those documents as the living design authority.
 
+When a public scientific operation family, provider or recording capability
+changes, follow the [Recorda review](devguide/pending_proposals/recorda_review.md).
+Keep BindingMT's decisions and optional capture distinct from provider records.
+
 Use MolSysMT's public operations for molecular-system management, queries and
 manipulation, including chemical states, atom correspondence, coordinates and
 parameterized models. When a binding workflow needs a missing molecular

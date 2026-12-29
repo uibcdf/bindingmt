@@ -135,11 +135,22 @@ focused tests passed with two existing attribute warnings. The older
 editable provider lacks the W reader. Full, installed and remote checks
 remain pending.
 
-**BindingMT next** trace each generated site to a retained, displaced
-or unresolved result with the versioned upstream postprocessor.
-Keep per-pose identities and physical rows unchanged. General molecular
-reading remains in MolSysMT. Reserve an independent pocket for the
-last objective in the [working breakdown](../checkpoints/2026-12-28_progress.md#water-docking).
+### Generated site outcomes on 29 December 2026
+
+The [classification operation](../../examples/binding_cases/water_sites.md)
+rechecks the captured ligand and raw models through MolSysMT. BindingMT
+refuses recognized receptor waters and runs the reviewed upstream
+processor once per pose. The [source and replay](../validation/data/water_sites_2026-12-29/README.md)
+account for four decisions in 1UW6 and show how name-based overlap
+checks skip WAT. The original scored bytes matched. All 1,065 focused
+tests passed with two existing warnings. The [provider records](recorda_review.md)
+cover the two projections independently of the final interpretation.
+
+**BindingMT next** register the independent target, evidence and controls
+under the [transfer protocol](../validation/water_docking.md#independent-pocket-protocol)
+before running the last [water objective](../checkpoints/2026-12-28_progress.md#water-docking).
+Keep general molecular queries in MolSysMT. Full, installed and hosted
+validation remain pending.
 
 ## Installed public nine-atom evaluation delivered — 2026-11-03
 
