@@ -564,6 +564,12 @@ independently of requested top-N; with no evaluated reports it is `None`.
 See the [collection contract](devguide/validation/redocking_summary.md)
 and [offline notebook](devguide/validation/redocking_summary.ipynb).
 
+Use [`bindingmt.compare_redocking(baseline_evaluations, candidate_evaluations)`](examples/binding_cases/paired_redocking.md)
+to see which matched cases recover a reference under each protocol.
+Inspect changes in the first pose separately from recovery anywhere
+in the returned set. The [paired comparison contract](devguide/validation/redocking_summary.md#paired-recovery)
+defines the checks for reference identity and paired seeds.
+
 The [5X72 positional-sensitivity control](devguide/validation/5x72_displacement_workflow.md)
 provides a bounded scientific workflow with fixed inputs, public MolSysMT operations,
 all 112 retained evaluations and a saved-result notebook. Constructed-point score

@@ -23,8 +23,12 @@ other pockets before recommending a water selection.
 [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
 delivered [the explicit W reader](validation/data/water_probes_2026-12-28/README.md#receiving-the-hydrated-reader).
 The projected ligand and both paired raw outputs matched the original
-hashes. Next verify the prepared-to-crystal nicotine map. Automatic water choice, native hydrated
-docking, full and remote validation remain open.
+hashes. The [prepared-to-crystal check](validation/data/nct_2026-12-28/README.md)
+evaluated 23 poses in the common receptor frame. The
+[paired comparison](../examples/binding_cases/paired_redocking.md)
+retains which seeds changed outcome. Next fix the evaluation protocol
+before choosing another pocket. Automatic water choice, native
+hydrated docking, full and remote validation remain open.
 
 The [private 0.5.0 source](releases/0.5.0.md) at `e4bba9a4` passed the
 Linux Python 3.14 suite with 4,559 tests and zero skips. The

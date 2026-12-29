@@ -399,3 +399,184 @@ def summarize_redocking(
         },
         'evaluations',
     )
+
+
+def _paired_population(first, second, case_id):
+    """The same molecular reference can cover different retained H subsets."""
+    from bindingmt.core.results import _atom_key, _valid_atom_keys
+
+    reference = first['reference']
+    positional = reference['kind'] == 'coordinates'
+    allowed = None
+    if not positional:
+        keys = reference.get('atom_keys')
+        size = len(reference['coordinates']['value'])
+        if not _valid_atom_keys(keys, size):
+            _invalid(case_id, 'Supply the reference atom identities.')
+        indices = reference.get('selected_atom_indices')
+        if reference['kind'] == 'pose':
+            indices = list(range(size))
+        if (
+            not isinstance(indices, list)
+            or not indices
+            or any(type(i) is not int or not 0 <= i < size for i in indices)
+            or len(set(indices)) != len(indices)
+        ):
+            _invalid(case_id, 'Supply the selected reference atom indices.')
+        allowed = {_atom_key(keys[i]) for i in indices}
+
+    populations = set()
+    for report in (first, second):
+        for row in report['poses']:
+            keys = row.get('atom_keys')
+            if positional and keys is None:
+                populations.add(None)
+                continue
+            if not _valid_atom_keys(keys, row['n_atoms']):
+                _invalid(case_id, 'Supply the measured atom identities.')
+            axis = tuple(map(_atom_key, keys))
+            if positional:
+                populations.add(axis)
+            else:
+                measured = frozenset(axis)
+                if not measured <= allowed or any(
+                    key[2] != 'H' or reference['kind'] == 'pose'
+                    for key in allowed - measured
+                ):
+                    _invalid(
+                        case_id, 'Pose atom identities disagree with the reference.'
+                    )
+                populations.add(measured)
+    if len(populations) > 1:
+        _invalid(case_id, 'Use the same measured atoms within a pair.')
+
+
+def _paired_policy(policy, case_id):
+    common = {key: policy[key] for key in ('criterion', 'top_n', 'evaluator')}
+    method = {key: value for key, value in policy.items() if key not in common}
+    protocol = method['protocol_info'].copy()
+    method['protocol_info'] = protocol
+    seed = protocol.get('seed')
+    if seed is not None:
+        if not _positive_integer(seed):
+            _invalid(case_id, 'Use a positive seed when declared.')
+        del protocol['seed']
+    common['paired_seeds'] = seed is not None
+    return common, method, seed
+
+
+def _paired_observation(report):
+    return {
+        'evaluation_sha256': _digest(report),
+        'n_poses': report['n_poses'],
+        'closest_position': report['closest_pose']['position']
+        if report['closest_pose']
+        else None,
+        'first_recovered_position': next(
+            (row['position'] for row in report['poses'] if row['recovered']), None
+        ),
+    }
+
+
+def _paired_recovery(pairs, n=None):
+    groups = {'both': [], 'baseline_only': [], 'candidate_only': [], 'neither': []}
+    for pair in pairs:
+        a, b = (
+            pair[arm]['first_recovered_position'] for arm in ('baseline', 'candidate')
+        )
+        baseline = a is not None and (n is None or a <= n)
+        candidate = b is not None and (n is None or b <= n)
+        if baseline:
+            key = 'both' if candidate else 'baseline_only'
+        else:
+            key = 'candidate_only' if candidate else 'neither'
+        groups[key].append(pair['case_id'])
+    return groups
+
+
+@smonitor.signal(tags=['api', 'analysis', 'redocking', 'comparison'])
+@arg_digest(config='bindingmt._argdigest')
+def compare_redocking(
+    baseline_evaluations: Mapping, candidate_evaluations: Mapping
+) -> dict:
+    """Compare matched saved redocking evaluations in baseline case order.
+
+    Supply two nonempty mappings of identical case IDs to schema 1.0
+    ``evaluate_redocking`` reports. All reports must share the positional
+    criterion, evaluator and ordered top-N requests. The reference snapshot
+    and measured atom population must agree within each pair. Known atom
+    keys in positional reports must also agree in order.
+
+    Protocol, backend and preparation may differ between arms. Within an
+    arm their declarations must be constant except for a positive top-level
+    protocol seed, which must match its partner and is recorded per case.
+    Use paired seeds throughout or leave randomization unknown throughout.
+
+    Return detached JSON listing case IDs recovered in both, one or neither
+    arm for each requested N and across all returned poses. Positions are
+    one-based in result order. Empty results count as misses. Missing and
+    failed evaluations are rejected. Preserve the original reports by hash.
+    No engine, reranking, symmetry metric or statistical inference is used.
+    Pairing, chemistry and a shared receptor frame remain caller declarations.
+    """
+    _case_ids(baseline_evaluations, 'baseline_evaluations')
+    _case_ids(candidate_evaluations, 'candidate_evaluations')
+    if (
+        not baseline_evaluations
+        or baseline_evaluations.keys() != candidate_evaluations.keys()
+    ):
+        raise ArgumentError(
+            arg_name='candidate_evaluations',
+            reason='Supply the same nonempty set of evaluated case IDs on both sides.',
+        )
+    common = None
+    methods = {}
+    pairs = []
+    for case_id, original in baseline_evaluations.items():
+        first, left = _validate_evaluation(original, case_id)
+        second, right = _validate_evaluation(candidate_evaluations[case_id], case_id)
+        reference = first['reference']['snapshot_sha256']
+        if reference != second['reference']['snapshot_sha256']:
+            _invalid(case_id, 'Use the same reference snapshot within a pair.')
+        _paired_population(first, second, case_id)
+        pair = {'case_id': case_id, 'reference_sha256': reference}
+        for arm, report, policy in (
+            ('baseline', first, left),
+            ('candidate', second, right),
+        ):
+            current, method, seed = _paired_policy(policy, case_id)
+            if common is None:
+                common = current
+            elif _digest(common) != _digest(current):
+                _invalid(
+                    case_id,
+                    'Match the criterion, evaluator, seed policy and ordered top-N requests.',
+                )
+            pair[arm] = _paired_observation(report)
+            if arm == 'baseline':
+                pair['seed'] = seed
+            elif seed != pair['seed']:
+                _invalid(case_id, 'Match the seed within each pair.')
+            if arm not in methods:
+                methods[arm] = method
+            elif _digest(methods[arm]) != _digest(method):
+                _invalid(
+                    case_id,
+                    f'Keep the {arm} method fixed across cases except for seed.',
+                )
+        pairs.append(pair)
+    from bindingmt._version import __version__
+
+    return {
+        'schema_version': '1.0',
+        'comparison_type': 'paired_redocking',
+        'policy': common,
+        'methods': methods,
+        'n_pairs': len(pairs),
+        'pairs': pairs,
+        'top_n': [
+            {'requested': n, **_paired_recovery(pairs, n)} for n in common['top_n']
+        ],
+        'any_returned': _paired_recovery(pairs),
+        'comparator': {'bindingmt_version': __version__},
+    }

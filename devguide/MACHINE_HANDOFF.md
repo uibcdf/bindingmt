@@ -32,8 +32,17 @@ For [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807),
 [repeat the consumer check](validation/data/water_probes_2026-12-28/README.md#repeat-the-provider-check)
 with `hydrated-reader-20261228/` and isolated MolSysMT `1e838a157`.
 The physical ligand projection matched the dry input. The separate
-91-test provider selection passed. Next verify the physical ligand
-map to 1UW6 NCT A/1208 before claiming native pose recovery.
+91-test provider selection passed.
+
+Use [the paired cookbook](../examples/binding_cases/paired_redocking.md)
+to reopen the 1UW6 evaluations directly from Git. The
+[NCT A/1208 check](validation/data/nct_2026-12-28/README.md#replay-on-ixtlilton)
+uses `nct-20261228/` for all raw poses, pm/fs reports and 752
+passing local tests. In both budgets the first pose missed 2 Å
+for every seed and preparation. All four recovered poses were second.
+Next compare the rankings on the same returned sets and pick an
+independent pocket before extending the solvent interpretation.
+Complete, installed and hosted validation remain open.
 
 For 7LA9 start with the [solvent cookbook](../examples/binding_cases/solvent.md).
 The two summaries are in Git. [Recalculate the 24 interfaces](validation/data/openplbind_7la9_solvent_2026-12-28/README.md#replay-offline)

@@ -576,3 +576,123 @@ def test_evaluator_identity_is_unambiguous_and_nonempty(evaluator):
     }
     with pytest.raises(ArgumentError, match='evaluator declarations'):
         bmt.summarize_redocking({'identity_adversary': report})
+
+
+def test_compare_redocking_pairs_by_id_and_separates_ranking_from_recovery(monkeypatch):
+    left = {
+        'lost': make_report((1,)),
+        'gained': make_report((6,)),
+        'late': make_report((4, 4, 1)),
+        'empty': make_report(()),
+    }
+    right = {
+        'empty': make_report((4,)),
+        'late': make_report((1,)),
+        'gained': make_report((5, 1)),
+        'lost': make_report(()),
+    }
+    for seed, key in enumerate(left, 1):
+        for arm in (left, right):
+            arm[key]['context']['protocol_info']['seed'] = seed
+        right[key]['context']['preparation']['mode'] = 'hydrated'
+    original = deepcopy((left, right))
+
+    def forbidden(*args, **kwargs):
+        pytest.fail('The comparison must not repeat the molecular calculation.')
+
+    monkeypatch.setattr(msm.structure, 'get_rmsd', forbidden)
+    with puw.context(standard_units=['pm', 'fs']):
+        comparison = bmt.compare_redocking(left, right)
+    assert original == (left, right)
+    assert comparison == json.loads(json.dumps(comparison, allow_nan=False))
+    assert comparison['n_pairs'] == 4
+    assert comparison['policy']['criterion'] == left['lost']['criterion']
+    assert comparison['policy']['paired_seeds']
+    assert comparison['methods']['candidate']['protocol_info'] == {'cpu': 1}
+    assert [row['case_id'] for row in comparison['pairs']] == list(left)
+    for seed, pair in enumerate(comparison['pairs'], 1):
+        assert pair['seed'] == seed
+        assert pair['baseline']['evaluation_sha256'] == digest(left[pair['case_id']])
+        assert pair['candidate']['evaluation_sha256'] == digest(right[pair['case_id']])
+    first, two, five = comparison['top_n']
+    assert first == dict(
+        requested=1,
+        both=[],
+        baseline_only=['lost'],
+        candidate_only=['late'],
+        neither=['gained', 'empty'],
+    )
+    assert two['candidate_only'] == ['gained', 'late']
+    assert comparison['any_returned'] == dict(
+        both=['late'],
+        baseline_only=['lost'],
+        candidate_only=['gained'],
+        neither=['empty'],
+    )
+    assert five == dict(requested=5, **comparison['any_returned'])
+    assert comparison['pairs'][2]['baseline']['first_recovered_position'] == 3
+    assert comparison['pairs'][3]['baseline']['closest_position'] is None
+    right['lost']['context']['preparation']['mode'] = 'changed'
+    assert comparison['methods']['candidate']['preparation']['mode'] == 'hydrated'
+    with pytest.raises(ArgumentError, match='method fixed'):
+        bmt.compare_redocking(left, right)
+    with pytest.raises(ArgumentError):
+        bmt.summarize_redocking(left)
+
+
+@pytest.mark.parametrize(
+    'bad',
+    [None, [], {}, {'a': None}, {'a': failure()}, {'b': None}, {'a': None, 'b': None}],
+)
+def test_pairs_require_all_evaluations(bad):
+    with pytest.raises(ArgumentError):
+        bmt.compare_redocking({'a': make_report()}, bad)
+
+
+@pytest.mark.parametrize('seed', [0, False, 42.0, 43, -1, None])
+def test_pairs_refuse_invalid_or_mismatched_seed(seed):
+    case = make_report()
+    other = deepcopy(case)
+    other['context']['protocol_info']['seed'] = seed
+    with pytest.raises(ArgumentError, match='seed'):
+        bmt.compare_redocking({'a': case}, {'a': other})
+
+
+def test_pairs_require_comparable_evidence_and_keep_unknown_seed():
+    case = make_report()
+    del case['context']['protocol_info']['seed']
+    pair = bmt.compare_redocking({'a': case}, {'a': case})
+    assert pair['pairs'][0]['seed'] is None
+    assert not pair['policy']['paired_seeds']
+    other = deepcopy(case)
+    other['reference']['declared_info'] = {'map': 'other atoms'}
+    other['reference']['snapshot_sha256'] = digest(
+        {
+            key: value
+            for key, value in other['reference'].items()
+            if key != 'snapshot_sha256'
+        }
+    )
+    with pytest.raises(ArgumentError, match='reference snapshot'):
+        bmt.compare_redocking({'a': case}, {'a': other})
+    for field, value in [
+        ('evaluator', {'molsysmt_version': 'changed'}),
+        ('criterion', {'cutoff': 2.5}),
+    ]:
+        other = deepcopy(case)
+        other[field].update(value)
+        with pytest.raises(ArgumentError, match='criterion'):
+            bmt.compare_redocking({'a': case}, {'a': other})
+    other = deepcopy(case)
+    other['top_n'].reverse()
+    with pytest.raises(ArgumentError, match='top-N'):
+        bmt.compare_redocking({'a': case}, {'a': other})
+    other = deepcopy(case)
+    other['top_n'][0]['recovered'] = True
+    with pytest.raises(ArgumentError, match='pose observations'):
+        bmt.compare_redocking({'a': case}, {'a': other})
+    mixed = {'a': case, 'b': make_report()}
+    with pytest.raises(ArgumentError, match='seed policy'):
+        bmt.compare_redocking(mixed, mixed)
+    with pytest.raises(ArgumentError):
+        bmt.compare_redocking({}, {})

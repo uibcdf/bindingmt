@@ -72,6 +72,50 @@ consistency: the operation cannot recompute geometry from pose hashes, authentic
 source chemistry or establish that a declared receptor frame is physically shared.
 Retain the original saved results, reports and input artifacts for deeper audits.
 
+## Paired recovery
+
+Use [`compare_redocking`](../../examples/binding_cases/paired_redocking.md)
+when comparing two protocols on the same set of cases. The
+[1UW6 example](data/nct_2026-12-28/README.md) uses two physical input
+models per seed and evaluates the same 12 heavy atoms throughout.
+In one comparison both arms recover one of three cases, on different
+seeds. A marginal count loses that distinction.
+
+Pass two nonempty mappings of complete schema 1.0 evaluations. The
+case IDs must match exactly. The operation uses the saved positional
+criterion and preserves baseline order. It reuses the single-report
+checks above and requires identical criteria, ordered top-N requests
+and evaluator identities throughout. It checks the exact reference
+snapshot per pair, including coordinates, selection and declarations.
+Use the same reference object or reopen both evaluations from the
+same production run. Even last-bit differences in a serialized
+coordinate change the snapshot.
+
+- For molecular or pose references the measured atom keys must match
+  as sets. A molecular selection can include additional H atoms.
+  Measuring different subsets of H invalidates the pair.
+- For positional references, keep the same atom order by construction.
+  If pose keys are present, supply them in the same order on all
+  measured poses in the pair. Missing keys leave order caller-declared.
+- Within each arm, backend, version, protocol and preparation are
+  fixed as in the collection policy. An explicit positive integer
+  `protocol_info.seed` can vary across cases if it matches across
+  each pair. This is the only varying method field. Keep all seeds
+  explicit or all unknown. `methods` retains the invariant declarations
+  and `pairs` records each seed. The two arms may use different
+  protocols. The caller chooses which changes isolate the question.
+
+The output groups IDs in `both`, `baseline_only`, `candidate_only`
+and `neither` for each requested position limit and `any_returned`.
+The first qualifying position and closest position are one-based.
+A missing position is `None`. An empty evaluated result is a miss.
+Incomplete pairs and failures cannot enter this comparison. Retain
+the complete submission ledger and report failures separately.
+The original evaluations contain the continuous RMSDs. Keep them
+with their hashes. Matching saved declarations cannot verify the
+molecular inputs, independence of observations or a causal effect.
+The single-cohort `summarize_redocking` still requires identical seeds.
+
 ## Counts and denominators
 
 Each successful evaluation counts once, regardless of its returned pose count.

@@ -1,0 +1,2121 @@
+{
+  "dry": {
+    "123": {
+      "schema_version": "1.0",
+      "evaluation_type": "redocking",
+      "criterion": {
+        "metric": "positional_rmsd",
+        "unit": "angstrom",
+        "cutoff": 2.0,
+        "comparison": "<=",
+        "alignment": "none",
+        "symmetry_correction": "none",
+        "coordinate_frame": "caller_declared_shared_receptor_frame",
+        "atom_scope": "retained_pose_atoms",
+        "atom_correspondence": "caller_declared_positional",
+        "top_n_basis": "result_order"
+      },
+      "reference": {
+        "kind": "coordinates",
+        "coordinates": {
+          "value": [
+            [
+              84.34799999999998,
+              69.212,
+              -10.639
+            ],
+            [
+              84.773,
+              70.488,
+              -11.317
+            ],
+            [
+              86.233,
+              70.625,
+              -11.235
+            ],
+            [
+              84.50199999999998,
+              70.486,
+              -12.756
+            ],
+            [
+              85.537,
+              68.745,
+              -9.801
+            ],
+            [
+              86.737,
+              69.434,
+              -10.424
+            ],
+            [
+              83.069,
+              69.256,
+              -9.857
+            ],
+            [
+              82.926,
+              69.909,
+              -8.615
+            ],
+            [
+              81.922,
+              68.611,
+              -10.371000000000002
+            ],
+            [
+              81.726,
+              69.981,
+              -7.943
+            ],
+            [
+              80.70499999999998,
+              68.617,
+              -9.641
+            ],
+            [
+              80.636,
+              69.345,
+              -8.441
+            ]
+          ],
+          "unit": "angstrom"
+        },
+        "atom_keys": null,
+        "selected_atom_indices": null,
+        "declared_info": {
+          "entry": "1UW6",
+          "chain": "A",
+          "residue": "NCT",
+          "group_id": "1208",
+          "pdb_sha256": "a7ebc8fa54b6d4f3a678d712d4e503be060cc80403983602a71f8e7d248ab1eb",
+          "sdf_sha256": "f9f9e492c8be271198ed27824c6e21aaa539c00b06612b204d3a275058fff862",
+          "prepared_sdf_sha256": "ff2126c208addc7b4e767d2950ec9d97299ea655ef1c6fb69cb702d1f471685d",
+          "receptor_sha256": "9b76ee48f4630d6ac70053f9c06876aee9772c8b2e67be715eb52cd5dad07208",
+          "crystal_anchors_sha256": "b651a61f9a91b974855501413f735e96ea57a98de96a3778910c17ea7c4bd5ba",
+          "physical_ligand_sha256": "e3c17ad52ce709a11cef464f699f7b5b6464c1ae7344f33aadf6917a1d7e5428",
+          "heavy_serials": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "query": "[#6]~[#7]1~[#6]~[#6]~[#6]~[#6]~1~[#6]1~[#6]~[#6]~[#6]~[#7]~[#6]~1",
+          "smiles_indices": [
+            6,
+            2,
+            3,
+            1,
+            5,
+            4,
+            7,
+            12,
+            8,
+            11,
+            9,
+            10
+          ],
+          "prepared_indices": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8,
+            4,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "reference_indices": [
+            7,
+            6,
+            10,
+            11,
+            8,
+            9,
+            2,
+            1,
+            3,
+            0,
+            4,
+            5
+          ],
+          "crystal_indices": [
+            33086,
+            33085,
+            33089,
+            33090,
+            33087,
+            33088,
+            33081,
+            33080,
+            33082,
+            33079,
+            33083,
+            33084
+          ],
+          "crystal_names": [
+            "C6",
+            "N2",
+            "C9",
+            "C10",
+            "C7",
+            "C8",
+            "C2",
+            "C1",
+            "C3",
+            "N1",
+            "C4",
+            "C5"
+          ],
+          "crystal_serials": [
+            33107,
+            33106,
+            33110,
+            33111,
+            33108,
+            33109,
+            33102,
+            33101,
+            33103,
+            33100,
+            33104,
+            33105
+          ],
+          "excluded_h_serial": 14,
+          "reference_formal_charge": 0,
+          "prepared_formal_charge": 1,
+          "common_carbon_cip": "S"
+        },
+        "snapshot_sha256": "eda381e3d4fd5f0bb84a2dcc08fdbcec109081e96f10f88b71860a39ae2e1380"
+      },
+      "poses": [
+        {
+          "position": 1,
+          "pose_id": "dry-123-1",
+          "rank": 1,
+          "partner_state_id": null,
+          "receptor_state_id": null,
+          "n_atoms": 12,
+          "atom_keys": null,
+          "coordinates_sha256": "f2e19bf31cc36d8aacea87e7df551f2174d21a43b28a34aa2308068e6d3a2a32",
+          "scores": {},
+          "score_definitions": {},
+          "rmsd": 2.167825638744959,
+          "recovered": false
+        },
+        {
+          "position": 2,
+          "pose_id": "dry-123-2",
+          "rank": 2,
+          "partner_state_id": null,
+          "receptor_state_id": null,
+          "n_atoms": 12,
+          "atom_keys": null,
+          "coordinates_sha256": "0c6d63cf24e7dc1bde033ebda007585f7c16c4927e3e9d20254c5ac458778b9a",
+          "scores": {},
+          "score_definitions": {},
+          "rmsd": 4.828595499728679,
+          "recovered": false
+        }
+      ],
+      "n_poses": 2,
+      "first_pose": {
+        "position": 1,
+        "pose_id": "dry-123-1",
+        "rank": 1,
+        "partner_state_id": null,
+        "receptor_state_id": null,
+        "n_atoms": 12,
+        "atom_keys": null,
+        "coordinates_sha256": "f2e19bf31cc36d8aacea87e7df551f2174d21a43b28a34aa2308068e6d3a2a32",
+        "scores": {},
+        "score_definitions": {},
+        "rmsd": 2.167825638744959,
+        "recovered": false
+      },
+      "closest_pose": {
+        "position": 1,
+        "pose_id": "dry-123-1",
+        "rank": 1,
+        "partner_state_id": null,
+        "receptor_state_id": null,
+        "n_atoms": 12,
+        "atom_keys": null,
+        "coordinates_sha256": "f2e19bf31cc36d8aacea87e7df551f2174d21a43b28a34aa2308068e6d3a2a32",
+        "scores": {},
+        "score_definitions": {},
+        "rmsd": 2.167825638744959,
+        "recovered": false
+      },
+      "top_n": [
+        {
+          "requested": 1,
+          "considered": 1,
+          "recovered": false
+        },
+        {
+          "requested": 2,
+          "considered": 2,
+          "recovered": false
+        }
+      ],
+      "context": {
+        "problem_info": {
+          "raw_sha256": "a05f39f44d438b5dd3ed890f8c62082c70d9050582f2f9a223ebaf7a017e96ab",
+          "model_ids": [
+            "1",
+            "2"
+          ],
+          "ligand_sha256": "e3c17ad52ce709a11cef464f699f7b5b6464c1ae7344f33aadf6917a1d7e5428",
+          "map_report_sha256": "e275d5a16969e00214a355e202036b88d9f89125e1f8ab8c2b74280d0e913770"
+        },
+        "protocol_info": {
+          "scoring": "ad4",
+          "cpu": 1,
+          "seed": 123,
+          "search": {
+            "exhaustiveness": 8,
+            "n_poses": 2
+          },
+          "energy_range": {
+            "manifest": {
+              "format": "qrec/0.3",
+              "field": "bindingmt.ad4.energy_range",
+              "unit": "kilocalorie / mole",
+              "si": {
+                "factor": 4184.0,
+                "offset": 0.0,
+                "exponents": {
+                  "kg": 1,
+                  "m": 2,
+                  "mol": -1,
+                  "s": -2
+                }
+              },
+              "dtype": "float64",
+              "shape": [],
+              "blocks": [
+                1
+              ]
+            },
+            "values": 3.0,
+            "block_digests": [
+              "blake2b-128:7680177f7cc17b8a86589f0b5edfa0b3"
+            ],
+            "digest": "blake2b-128:888910a1c090519a3e21976c5f7338fd"
+          }
+        },
+        "backend": "external_vina",
+        "backend_version": "1.2.7",
+        "preparation": {
+          "mode": "dry",
+          "map_types": [
+            "A",
+            "B",
+            "Br",
+            "C",
+            "Cl",
+            "F",
+            "HD",
+            "I",
+            "N",
+            "NA",
+            "OA",
+            "P",
+            "S",
+            "SA",
+            "Si",
+            "d",
+            "e"
+          ],
+          "scope": "physical_heavy_atoms"
+        },
+        "ranking_history": [],
+        "input_artifacts": {}
+      },
+      "evaluator": {
+        "bindingmt_version": "0.5.0+29.gbad67eb7",
+        "molsysmt_version": "0+unknown",
+        "rmsd_function": "molsysmt.structure.get_rmsd"
+      }
+    },
+    "124": {
+      "schema_version": "1.0",
+      "evaluation_type": "redocking",
+      "criterion": {
+        "metric": "positional_rmsd",
+        "unit": "angstrom",
+        "cutoff": 2.0,
+        "comparison": "<=",
+        "alignment": "none",
+        "symmetry_correction": "none",
+        "coordinate_frame": "caller_declared_shared_receptor_frame",
+        "atom_scope": "retained_pose_atoms",
+        "atom_correspondence": "caller_declared_positional",
+        "top_n_basis": "result_order"
+      },
+      "reference": {
+        "kind": "coordinates",
+        "coordinates": {
+          "value": [
+            [
+              84.34799999999998,
+              69.212,
+              -10.639
+            ],
+            [
+              84.773,
+              70.488,
+              -11.317
+            ],
+            [
+              86.233,
+              70.625,
+              -11.235
+            ],
+            [
+              84.50199999999998,
+              70.486,
+              -12.756
+            ],
+            [
+              85.537,
+              68.745,
+              -9.801
+            ],
+            [
+              86.737,
+              69.434,
+              -10.424
+            ],
+            [
+              83.069,
+              69.256,
+              -9.857
+            ],
+            [
+              82.926,
+              69.909,
+              -8.615
+            ],
+            [
+              81.922,
+              68.611,
+              -10.371000000000002
+            ],
+            [
+              81.726,
+              69.981,
+              -7.943
+            ],
+            [
+              80.70499999999998,
+              68.617,
+              -9.641
+            ],
+            [
+              80.636,
+              69.345,
+              -8.441
+            ]
+          ],
+          "unit": "angstrom"
+        },
+        "atom_keys": null,
+        "selected_atom_indices": null,
+        "declared_info": {
+          "entry": "1UW6",
+          "chain": "A",
+          "residue": "NCT",
+          "group_id": "1208",
+          "pdb_sha256": "a7ebc8fa54b6d4f3a678d712d4e503be060cc80403983602a71f8e7d248ab1eb",
+          "sdf_sha256": "f9f9e492c8be271198ed27824c6e21aaa539c00b06612b204d3a275058fff862",
+          "prepared_sdf_sha256": "ff2126c208addc7b4e767d2950ec9d97299ea655ef1c6fb69cb702d1f471685d",
+          "receptor_sha256": "9b76ee48f4630d6ac70053f9c06876aee9772c8b2e67be715eb52cd5dad07208",
+          "crystal_anchors_sha256": "b651a61f9a91b974855501413f735e96ea57a98de96a3778910c17ea7c4bd5ba",
+          "physical_ligand_sha256": "e3c17ad52ce709a11cef464f699f7b5b6464c1ae7344f33aadf6917a1d7e5428",
+          "heavy_serials": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "query": "[#6]~[#7]1~[#6]~[#6]~[#6]~[#6]~1~[#6]1~[#6]~[#6]~[#6]~[#7]~[#6]~1",
+          "smiles_indices": [
+            6,
+            2,
+            3,
+            1,
+            5,
+            4,
+            7,
+            12,
+            8,
+            11,
+            9,
+            10
+          ],
+          "prepared_indices": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8,
+            4,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "reference_indices": [
+            7,
+            6,
+            10,
+            11,
+            8,
+            9,
+            2,
+            1,
+            3,
+            0,
+            4,
+            5
+          ],
+          "crystal_indices": [
+            33086,
+            33085,
+            33089,
+            33090,
+            33087,
+            33088,
+            33081,
+            33080,
+            33082,
+            33079,
+            33083,
+            33084
+          ],
+          "crystal_names": [
+            "C6",
+            "N2",
+            "C9",
+            "C10",
+            "C7",
+            "C8",
+            "C2",
+            "C1",
+            "C3",
+            "N1",
+            "C4",
+            "C5"
+          ],
+          "crystal_serials": [
+            33107,
+            33106,
+            33110,
+            33111,
+            33108,
+            33109,
+            33102,
+            33101,
+            33103,
+            33100,
+            33104,
+            33105
+          ],
+          "excluded_h_serial": 14,
+          "reference_formal_charge": 0,
+          "prepared_formal_charge": 1,
+          "common_carbon_cip": "S"
+        },
+        "snapshot_sha256": "eda381e3d4fd5f0bb84a2dcc08fdbcec109081e96f10f88b71860a39ae2e1380"
+      },
+      "poses": [
+        {
+          "position": 1,
+          "pose_id": "dry-124-1",
+          "rank": 1,
+          "partner_state_id": null,
+          "receptor_state_id": null,
+          "n_atoms": 12,
+          "atom_keys": null,
+          "coordinates_sha256": "f68205f1a2cc98bc8f8f1846e263ca963310d3bd94d50bc3244b43ccd096c1cd",
+          "scores": {},
+          "score_definitions": {},
+          "rmsd": 2.1662462540840863,
+          "recovered": false
+        },
+        {
+          "position": 2,
+          "pose_id": "dry-124-2",
+          "rank": 2,
+          "partner_state_id": null,
+          "receptor_state_id": null,
+          "n_atoms": 12,
+          "atom_keys": null,
+          "coordinates_sha256": "1a8b6cb240039f998b23c3a167e26d6e23ba27a8d5f08bc19ea89588afa757dd",
+          "scores": {},
+          "score_definitions": {},
+          "rmsd": 1.511023466616804,
+          "recovered": true
+        }
+      ],
+      "n_poses": 2,
+      "first_pose": {
+        "position": 1,
+        "pose_id": "dry-124-1",
+        "rank": 1,
+        "partner_state_id": null,
+        "receptor_state_id": null,
+        "n_atoms": 12,
+        "atom_keys": null,
+        "coordinates_sha256": "f68205f1a2cc98bc8f8f1846e263ca963310d3bd94d50bc3244b43ccd096c1cd",
+        "scores": {},
+        "score_definitions": {},
+        "rmsd": 2.1662462540840863,
+        "recovered": false
+      },
+      "closest_pose": {
+        "position": 2,
+        "pose_id": "dry-124-2",
+        "rank": 2,
+        "partner_state_id": null,
+        "receptor_state_id": null,
+        "n_atoms": 12,
+        "atom_keys": null,
+        "coordinates_sha256": "1a8b6cb240039f998b23c3a167e26d6e23ba27a8d5f08bc19ea89588afa757dd",
+        "scores": {},
+        "score_definitions": {},
+        "rmsd": 1.511023466616804,
+        "recovered": true
+      },
+      "top_n": [
+        {
+          "requested": 1,
+          "considered": 1,
+          "recovered": false
+        },
+        {
+          "requested": 2,
+          "considered": 2,
+          "recovered": true
+        }
+      ],
+      "context": {
+        "problem_info": {
+          "raw_sha256": "3dead1ddb5ea7fea68f8242f1668824c6d778b710f0fec90b156e359b497b2a5",
+          "model_ids": [
+            "1",
+            "2"
+          ],
+          "ligand_sha256": "e3c17ad52ce709a11cef464f699f7b5b6464c1ae7344f33aadf6917a1d7e5428",
+          "map_report_sha256": "e275d5a16969e00214a355e202036b88d9f89125e1f8ab8c2b74280d0e913770"
+        },
+        "protocol_info": {
+          "scoring": "ad4",
+          "cpu": 1,
+          "seed": 124,
+          "search": {
+            "exhaustiveness": 8,
+            "n_poses": 2
+          },
+          "energy_range": {
+            "manifest": {
+              "format": "qrec/0.3",
+              "field": "bindingmt.ad4.energy_range",
+              "unit": "kilocalorie / mole",
+              "si": {
+                "factor": 4184.0,
+                "offset": 0.0,
+                "exponents": {
+                  "kg": 1,
+                  "m": 2,
+                  "mol": -1,
+                  "s": -2
+                }
+              },
+              "dtype": "float64",
+              "shape": [],
+              "blocks": [
+                1
+              ]
+            },
+            "values": 3.0,
+            "block_digests": [
+              "blake2b-128:7680177f7cc17b8a86589f0b5edfa0b3"
+            ],
+            "digest": "blake2b-128:888910a1c090519a3e21976c5f7338fd"
+          }
+        },
+        "backend": "external_vina",
+        "backend_version": "1.2.7",
+        "preparation": {
+          "mode": "dry",
+          "map_types": [
+            "A",
+            "B",
+            "Br",
+            "C",
+            "Cl",
+            "F",
+            "HD",
+            "I",
+            "N",
+            "NA",
+            "OA",
+            "P",
+            "S",
+            "SA",
+            "Si",
+            "d",
+            "e"
+          ],
+          "scope": "physical_heavy_atoms"
+        },
+        "ranking_history": [],
+        "input_artifacts": {}
+      },
+      "evaluator": {
+        "bindingmt_version": "0.5.0+29.gbad67eb7",
+        "molsysmt_version": "0+unknown",
+        "rmsd_function": "molsysmt.structure.get_rmsd"
+      }
+    },
+    "125": {
+      "schema_version": "1.0",
+      "evaluation_type": "redocking",
+      "criterion": {
+        "metric": "positional_rmsd",
+        "unit": "angstrom",
+        "cutoff": 2.0,
+        "comparison": "<=",
+        "alignment": "none",
+        "symmetry_correction": "none",
+        "coordinate_frame": "caller_declared_shared_receptor_frame",
+        "atom_scope": "retained_pose_atoms",
+        "atom_correspondence": "caller_declared_positional",
+        "top_n_basis": "result_order"
+      },
+      "reference": {
+        "kind": "coordinates",
+        "coordinates": {
+          "value": [
+            [
+              84.34799999999998,
+              69.212,
+              -10.639
+            ],
+            [
+              84.773,
+              70.488,
+              -11.317
+            ],
+            [
+              86.233,
+              70.625,
+              -11.235
+            ],
+            [
+              84.50199999999998,
+              70.486,
+              -12.756
+            ],
+            [
+              85.537,
+              68.745,
+              -9.801
+            ],
+            [
+              86.737,
+              69.434,
+              -10.424
+            ],
+            [
+              83.069,
+              69.256,
+              -9.857
+            ],
+            [
+              82.926,
+              69.909,
+              -8.615
+            ],
+            [
+              81.922,
+              68.611,
+              -10.371000000000002
+            ],
+            [
+              81.726,
+              69.981,
+              -7.943
+            ],
+            [
+              80.70499999999998,
+              68.617,
+              -9.641
+            ],
+            [
+              80.636,
+              69.345,
+              -8.441
+            ]
+          ],
+          "unit": "angstrom"
+        },
+        "atom_keys": null,
+        "selected_atom_indices": null,
+        "declared_info": {
+          "entry": "1UW6",
+          "chain": "A",
+          "residue": "NCT",
+          "group_id": "1208",
+          "pdb_sha256": "a7ebc8fa54b6d4f3a678d712d4e503be060cc80403983602a71f8e7d248ab1eb",
+          "sdf_sha256": "f9f9e492c8be271198ed27824c6e21aaa539c00b06612b204d3a275058fff862",
+          "prepared_sdf_sha256": "ff2126c208addc7b4e767d2950ec9d97299ea655ef1c6fb69cb702d1f471685d",
+          "receptor_sha256": "9b76ee48f4630d6ac70053f9c06876aee9772c8b2e67be715eb52cd5dad07208",
+          "crystal_anchors_sha256": "b651a61f9a91b974855501413f735e96ea57a98de96a3778910c17ea7c4bd5ba",
+          "physical_ligand_sha256": "e3c17ad52ce709a11cef464f699f7b5b6464c1ae7344f33aadf6917a1d7e5428",
+          "heavy_serials": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "query": "[#6]~[#7]1~[#6]~[#6]~[#6]~[#6]~1~[#6]1~[#6]~[#6]~[#6]~[#7]~[#6]~1",
+          "smiles_indices": [
+            6,
+            2,
+            3,
+            1,
+            5,
+            4,
+            7,
+            12,
+            8,
+            11,
+            9,
+            10
+          ],
+          "prepared_indices": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8,
+            4,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "reference_indices": [
+            7,
+            6,
+            10,
+            11,
+            8,
+            9,
+            2,
+            1,
+            3,
+            0,
+            4,
+            5
+          ],
+          "crystal_indices": [
+            33086,
+            33085,
+            33089,
+            33090,
+            33087,
+            33088,
+            33081,
+            33080,
+            33082,
+            33079,
+            33083,
+            33084
+          ],
+          "crystal_names": [
+            "C6",
+            "N2",
+            "C9",
+            "C10",
+            "C7",
+            "C8",
+            "C2",
+            "C1",
+            "C3",
+            "N1",
+            "C4",
+            "C5"
+          ],
+          "crystal_serials": [
+            33107,
+            33106,
+            33110,
+            33111,
+            33108,
+            33109,
+            33102,
+            33101,
+            33103,
+            33100,
+            33104,
+            33105
+          ],
+          "excluded_h_serial": 14,
+          "reference_formal_charge": 0,
+          "prepared_formal_charge": 1,
+          "common_carbon_cip": "S"
+        },
+        "snapshot_sha256": "eda381e3d4fd5f0bb84a2dcc08fdbcec109081e96f10f88b71860a39ae2e1380"
+      },
+      "poses": [
+        {
+          "position": 1,
+          "pose_id": "dry-125-1",
+          "rank": 1,
+          "partner_state_id": null,
+          "receptor_state_id": null,
+          "n_atoms": 12,
+          "atom_keys": null,
+          "coordinates_sha256": "203abfc383f97bd9c4217e4297aff51e302e915294adf1be27d4083da601d686",
+          "scores": {},
+          "score_definitions": {},
+          "rmsd": 2.1670345905561055,
+          "recovered": false
+        },
+        {
+          "position": 2,
+          "pose_id": "dry-125-2",
+          "rank": 2,
+          "partner_state_id": null,
+          "receptor_state_id": null,
+          "n_atoms": 12,
+          "atom_keys": null,
+          "coordinates_sha256": "bbfa04e595d360586c46ff473ce5467bba395b8a5b2d0528fa8f2873fbee9fa6",
+          "scores": {},
+          "score_definitions": {},
+          "rmsd": 4.832311386213989,
+          "recovered": false
+        }
+      ],
+      "n_poses": 2,
+      "first_pose": {
+        "position": 1,
+        "pose_id": "dry-125-1",
+        "rank": 1,
+        "partner_state_id": null,
+        "receptor_state_id": null,
+        "n_atoms": 12,
+        "atom_keys": null,
+        "coordinates_sha256": "203abfc383f97bd9c4217e4297aff51e302e915294adf1be27d4083da601d686",
+        "scores": {},
+        "score_definitions": {},
+        "rmsd": 2.1670345905561055,
+        "recovered": false
+      },
+      "closest_pose": {
+        "position": 1,
+        "pose_id": "dry-125-1",
+        "rank": 1,
+        "partner_state_id": null,
+        "receptor_state_id": null,
+        "n_atoms": 12,
+        "atom_keys": null,
+        "coordinates_sha256": "203abfc383f97bd9c4217e4297aff51e302e915294adf1be27d4083da601d686",
+        "scores": {},
+        "score_definitions": {},
+        "rmsd": 2.1670345905561055,
+        "recovered": false
+      },
+      "top_n": [
+        {
+          "requested": 1,
+          "considered": 1,
+          "recovered": false
+        },
+        {
+          "requested": 2,
+          "considered": 2,
+          "recovered": false
+        }
+      ],
+      "context": {
+        "problem_info": {
+          "raw_sha256": "a9a6cecca1923970572b05d7590f055dd7ea5139b8e3bf3a98a3c76bc241739a",
+          "model_ids": [
+            "1",
+            "2"
+          ],
+          "ligand_sha256": "e3c17ad52ce709a11cef464f699f7b5b6464c1ae7344f33aadf6917a1d7e5428",
+          "map_report_sha256": "e275d5a16969e00214a355e202036b88d9f89125e1f8ab8c2b74280d0e913770"
+        },
+        "protocol_info": {
+          "scoring": "ad4",
+          "cpu": 1,
+          "seed": 125,
+          "search": {
+            "exhaustiveness": 8,
+            "n_poses": 2
+          },
+          "energy_range": {
+            "manifest": {
+              "format": "qrec/0.3",
+              "field": "bindingmt.ad4.energy_range",
+              "unit": "kilocalorie / mole",
+              "si": {
+                "factor": 4184.0,
+                "offset": 0.0,
+                "exponents": {
+                  "kg": 1,
+                  "m": 2,
+                  "mol": -1,
+                  "s": -2
+                }
+              },
+              "dtype": "float64",
+              "shape": [],
+              "blocks": [
+                1
+              ]
+            },
+            "values": 3.0,
+            "block_digests": [
+              "blake2b-128:7680177f7cc17b8a86589f0b5edfa0b3"
+            ],
+            "digest": "blake2b-128:888910a1c090519a3e21976c5f7338fd"
+          }
+        },
+        "backend": "external_vina",
+        "backend_version": "1.2.7",
+        "preparation": {
+          "mode": "dry",
+          "map_types": [
+            "A",
+            "B",
+            "Br",
+            "C",
+            "Cl",
+            "F",
+            "HD",
+            "I",
+            "N",
+            "NA",
+            "OA",
+            "P",
+            "S",
+            "SA",
+            "Si",
+            "d",
+            "e"
+          ],
+          "scope": "physical_heavy_atoms"
+        },
+        "ranking_history": [],
+        "input_artifacts": {}
+      },
+      "evaluator": {
+        "bindingmt_version": "0.5.0+29.gbad67eb7",
+        "molsysmt_version": "0+unknown",
+        "rmsd_function": "molsysmt.structure.get_rmsd"
+      }
+    }
+  },
+  "hydrated": {
+    "123": {
+      "schema_version": "1.0",
+      "evaluation_type": "redocking",
+      "criterion": {
+        "metric": "positional_rmsd",
+        "unit": "angstrom",
+        "cutoff": 2.0,
+        "comparison": "<=",
+        "alignment": "none",
+        "symmetry_correction": "none",
+        "coordinate_frame": "caller_declared_shared_receptor_frame",
+        "atom_scope": "retained_pose_atoms",
+        "atom_correspondence": "caller_declared_positional",
+        "top_n_basis": "result_order"
+      },
+      "reference": {
+        "kind": "coordinates",
+        "coordinates": {
+          "value": [
+            [
+              84.34799999999998,
+              69.212,
+              -10.639
+            ],
+            [
+              84.773,
+              70.488,
+              -11.317
+            ],
+            [
+              86.233,
+              70.625,
+              -11.235
+            ],
+            [
+              84.50199999999998,
+              70.486,
+              -12.756
+            ],
+            [
+              85.537,
+              68.745,
+              -9.801
+            ],
+            [
+              86.737,
+              69.434,
+              -10.424
+            ],
+            [
+              83.069,
+              69.256,
+              -9.857
+            ],
+            [
+              82.926,
+              69.909,
+              -8.615
+            ],
+            [
+              81.922,
+              68.611,
+              -10.371000000000002
+            ],
+            [
+              81.726,
+              69.981,
+              -7.943
+            ],
+            [
+              80.70499999999998,
+              68.617,
+              -9.641
+            ],
+            [
+              80.636,
+              69.345,
+              -8.441
+            ]
+          ],
+          "unit": "angstrom"
+        },
+        "atom_keys": null,
+        "selected_atom_indices": null,
+        "declared_info": {
+          "entry": "1UW6",
+          "chain": "A",
+          "residue": "NCT",
+          "group_id": "1208",
+          "pdb_sha256": "a7ebc8fa54b6d4f3a678d712d4e503be060cc80403983602a71f8e7d248ab1eb",
+          "sdf_sha256": "f9f9e492c8be271198ed27824c6e21aaa539c00b06612b204d3a275058fff862",
+          "prepared_sdf_sha256": "ff2126c208addc7b4e767d2950ec9d97299ea655ef1c6fb69cb702d1f471685d",
+          "receptor_sha256": "9b76ee48f4630d6ac70053f9c06876aee9772c8b2e67be715eb52cd5dad07208",
+          "crystal_anchors_sha256": "b651a61f9a91b974855501413f735e96ea57a98de96a3778910c17ea7c4bd5ba",
+          "physical_ligand_sha256": "e3c17ad52ce709a11cef464f699f7b5b6464c1ae7344f33aadf6917a1d7e5428",
+          "heavy_serials": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "query": "[#6]~[#7]1~[#6]~[#6]~[#6]~[#6]~1~[#6]1~[#6]~[#6]~[#6]~[#7]~[#6]~1",
+          "smiles_indices": [
+            6,
+            2,
+            3,
+            1,
+            5,
+            4,
+            7,
+            12,
+            8,
+            11,
+            9,
+            10
+          ],
+          "prepared_indices": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8,
+            4,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "reference_indices": [
+            7,
+            6,
+            10,
+            11,
+            8,
+            9,
+            2,
+            1,
+            3,
+            0,
+            4,
+            5
+          ],
+          "crystal_indices": [
+            33086,
+            33085,
+            33089,
+            33090,
+            33087,
+            33088,
+            33081,
+            33080,
+            33082,
+            33079,
+            33083,
+            33084
+          ],
+          "crystal_names": [
+            "C6",
+            "N2",
+            "C9",
+            "C10",
+            "C7",
+            "C8",
+            "C2",
+            "C1",
+            "C3",
+            "N1",
+            "C4",
+            "C5"
+          ],
+          "crystal_serials": [
+            33107,
+            33106,
+            33110,
+            33111,
+            33108,
+            33109,
+            33102,
+            33101,
+            33103,
+            33100,
+            33104,
+            33105
+          ],
+          "excluded_h_serial": 14,
+          "reference_formal_charge": 0,
+          "prepared_formal_charge": 1,
+          "common_carbon_cip": "S"
+        },
+        "snapshot_sha256": "eda381e3d4fd5f0bb84a2dcc08fdbcec109081e96f10f88b71860a39ae2e1380"
+      },
+      "poses": [
+        {
+          "position": 1,
+          "pose_id": "hydrated-123-1",
+          "rank": 1,
+          "partner_state_id": null,
+          "receptor_state_id": null,
+          "n_atoms": 12,
+          "atom_keys": null,
+          "coordinates_sha256": "12a037818a2c10239d28ce9de3230b47a859df06ef7b27e8d7811bd582c9fd2e",
+          "scores": {},
+          "score_definitions": {},
+          "rmsd": 2.0924567896773043,
+          "recovered": false
+        },
+        {
+          "position": 2,
+          "pose_id": "hydrated-123-2",
+          "rank": 2,
+          "partner_state_id": null,
+          "receptor_state_id": null,
+          "n_atoms": 12,
+          "atom_keys": null,
+          "coordinates_sha256": "d8b6e152ceb755b22793a5f52a652702c2332f66a31ce299bd939cdf52f78586",
+          "scores": {},
+          "score_definitions": {},
+          "rmsd": 2.3800657378876466,
+          "recovered": false
+        }
+      ],
+      "n_poses": 2,
+      "first_pose": {
+        "position": 1,
+        "pose_id": "hydrated-123-1",
+        "rank": 1,
+        "partner_state_id": null,
+        "receptor_state_id": null,
+        "n_atoms": 12,
+        "atom_keys": null,
+        "coordinates_sha256": "12a037818a2c10239d28ce9de3230b47a859df06ef7b27e8d7811bd582c9fd2e",
+        "scores": {},
+        "score_definitions": {},
+        "rmsd": 2.0924567896773043,
+        "recovered": false
+      },
+      "closest_pose": {
+        "position": 1,
+        "pose_id": "hydrated-123-1",
+        "rank": 1,
+        "partner_state_id": null,
+        "receptor_state_id": null,
+        "n_atoms": 12,
+        "atom_keys": null,
+        "coordinates_sha256": "12a037818a2c10239d28ce9de3230b47a859df06ef7b27e8d7811bd582c9fd2e",
+        "scores": {},
+        "score_definitions": {},
+        "rmsd": 2.0924567896773043,
+        "recovered": false
+      },
+      "top_n": [
+        {
+          "requested": 1,
+          "considered": 1,
+          "recovered": false
+        },
+        {
+          "requested": 2,
+          "considered": 2,
+          "recovered": false
+        }
+      ],
+      "context": {
+        "problem_info": {
+          "raw_sha256": "39732d6d3b990488a71bae098a35c3e6dc6ccfee4f6be43ab8c575a2209f22c3",
+          "model_ids": [
+            "1",
+            "2"
+          ],
+          "ligand_sha256": "d4f80a938e3348c537d98770d7b65ec20908025275c55b24c61448e97565d5ac",
+          "map_report_sha256": "e275d5a16969e00214a355e202036b88d9f89125e1f8ab8c2b74280d0e913770"
+        },
+        "protocol_info": {
+          "scoring": "ad4",
+          "cpu": 1,
+          "seed": 123,
+          "search": {
+            "exhaustiveness": 8,
+            "n_poses": 2
+          },
+          "energy_range": {
+            "manifest": {
+              "format": "qrec/0.3",
+              "field": "bindingmt.ad4.energy_range",
+              "unit": "kilocalorie / mole",
+              "si": {
+                "factor": 4184.0,
+                "offset": 0.0,
+                "exponents": {
+                  "kg": 1,
+                  "m": 2,
+                  "mol": -1,
+                  "s": -2
+                }
+              },
+              "dtype": "float64",
+              "shape": [],
+              "blocks": [
+                1
+              ]
+            },
+            "values": 3.0,
+            "block_digests": [
+              "blake2b-128:7680177f7cc17b8a86589f0b5edfa0b3"
+            ],
+            "digest": "blake2b-128:888910a1c090519a3e21976c5f7338fd"
+          }
+        },
+        "backend": "external_vina",
+        "backend_version": "1.2.7",
+        "preparation": {
+          "mode": "hydrated",
+          "map_types": [
+            "A",
+            "B",
+            "Br",
+            "C",
+            "Cl",
+            "F",
+            "HD",
+            "I",
+            "N",
+            "NA",
+            "OA",
+            "P",
+            "S",
+            "SA",
+            "Si",
+            "W",
+            "d",
+            "e"
+          ],
+          "scope": "physical_heavy_atoms"
+        },
+        "ranking_history": [],
+        "input_artifacts": {}
+      },
+      "evaluator": {
+        "bindingmt_version": "0.5.0+29.gbad67eb7",
+        "molsysmt_version": "0+unknown",
+        "rmsd_function": "molsysmt.structure.get_rmsd"
+      }
+    },
+    "124": {
+      "schema_version": "1.0",
+      "evaluation_type": "redocking",
+      "criterion": {
+        "metric": "positional_rmsd",
+        "unit": "angstrom",
+        "cutoff": 2.0,
+        "comparison": "<=",
+        "alignment": "none",
+        "symmetry_correction": "none",
+        "coordinate_frame": "caller_declared_shared_receptor_frame",
+        "atom_scope": "retained_pose_atoms",
+        "atom_correspondence": "caller_declared_positional",
+        "top_n_basis": "result_order"
+      },
+      "reference": {
+        "kind": "coordinates",
+        "coordinates": {
+          "value": [
+            [
+              84.34799999999998,
+              69.212,
+              -10.639
+            ],
+            [
+              84.773,
+              70.488,
+              -11.317
+            ],
+            [
+              86.233,
+              70.625,
+              -11.235
+            ],
+            [
+              84.50199999999998,
+              70.486,
+              -12.756
+            ],
+            [
+              85.537,
+              68.745,
+              -9.801
+            ],
+            [
+              86.737,
+              69.434,
+              -10.424
+            ],
+            [
+              83.069,
+              69.256,
+              -9.857
+            ],
+            [
+              82.926,
+              69.909,
+              -8.615
+            ],
+            [
+              81.922,
+              68.611,
+              -10.371000000000002
+            ],
+            [
+              81.726,
+              69.981,
+              -7.943
+            ],
+            [
+              80.70499999999998,
+              68.617,
+              -9.641
+            ],
+            [
+              80.636,
+              69.345,
+              -8.441
+            ]
+          ],
+          "unit": "angstrom"
+        },
+        "atom_keys": null,
+        "selected_atom_indices": null,
+        "declared_info": {
+          "entry": "1UW6",
+          "chain": "A",
+          "residue": "NCT",
+          "group_id": "1208",
+          "pdb_sha256": "a7ebc8fa54b6d4f3a678d712d4e503be060cc80403983602a71f8e7d248ab1eb",
+          "sdf_sha256": "f9f9e492c8be271198ed27824c6e21aaa539c00b06612b204d3a275058fff862",
+          "prepared_sdf_sha256": "ff2126c208addc7b4e767d2950ec9d97299ea655ef1c6fb69cb702d1f471685d",
+          "receptor_sha256": "9b76ee48f4630d6ac70053f9c06876aee9772c8b2e67be715eb52cd5dad07208",
+          "crystal_anchors_sha256": "b651a61f9a91b974855501413f735e96ea57a98de96a3778910c17ea7c4bd5ba",
+          "physical_ligand_sha256": "e3c17ad52ce709a11cef464f699f7b5b6464c1ae7344f33aadf6917a1d7e5428",
+          "heavy_serials": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "query": "[#6]~[#7]1~[#6]~[#6]~[#6]~[#6]~1~[#6]1~[#6]~[#6]~[#6]~[#7]~[#6]~1",
+          "smiles_indices": [
+            6,
+            2,
+            3,
+            1,
+            5,
+            4,
+            7,
+            12,
+            8,
+            11,
+            9,
+            10
+          ],
+          "prepared_indices": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8,
+            4,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "reference_indices": [
+            7,
+            6,
+            10,
+            11,
+            8,
+            9,
+            2,
+            1,
+            3,
+            0,
+            4,
+            5
+          ],
+          "crystal_indices": [
+            33086,
+            33085,
+            33089,
+            33090,
+            33087,
+            33088,
+            33081,
+            33080,
+            33082,
+            33079,
+            33083,
+            33084
+          ],
+          "crystal_names": [
+            "C6",
+            "N2",
+            "C9",
+            "C10",
+            "C7",
+            "C8",
+            "C2",
+            "C1",
+            "C3",
+            "N1",
+            "C4",
+            "C5"
+          ],
+          "crystal_serials": [
+            33107,
+            33106,
+            33110,
+            33111,
+            33108,
+            33109,
+            33102,
+            33101,
+            33103,
+            33100,
+            33104,
+            33105
+          ],
+          "excluded_h_serial": 14,
+          "reference_formal_charge": 0,
+          "prepared_formal_charge": 1,
+          "common_carbon_cip": "S"
+        },
+        "snapshot_sha256": "eda381e3d4fd5f0bb84a2dcc08fdbcec109081e96f10f88b71860a39ae2e1380"
+      },
+      "poses": [
+        {
+          "position": 1,
+          "pose_id": "hydrated-124-1",
+          "rank": 1,
+          "partner_state_id": null,
+          "receptor_state_id": null,
+          "n_atoms": 12,
+          "atom_keys": null,
+          "coordinates_sha256": "602de37cad53eb54ecf001a80bcbcd3085001153256c9d093c454365273daf6d",
+          "scores": {},
+          "score_definitions": {},
+          "rmsd": 2.0891290250564536,
+          "recovered": false
+        },
+        {
+          "position": 2,
+          "pose_id": "hydrated-124-2",
+          "rank": 2,
+          "partner_state_id": null,
+          "receptor_state_id": null,
+          "n_atoms": 12,
+          "atom_keys": null,
+          "coordinates_sha256": "11ea27200e2a1a517cac5db5240cd224f70ef9a1bb88c4b23308014a69f60591",
+          "scores": {},
+          "score_definitions": {},
+          "rmsd": 0.3608627393714508,
+          "recovered": true
+        }
+      ],
+      "n_poses": 2,
+      "first_pose": {
+        "position": 1,
+        "pose_id": "hydrated-124-1",
+        "rank": 1,
+        "partner_state_id": null,
+        "receptor_state_id": null,
+        "n_atoms": 12,
+        "atom_keys": null,
+        "coordinates_sha256": "602de37cad53eb54ecf001a80bcbcd3085001153256c9d093c454365273daf6d",
+        "scores": {},
+        "score_definitions": {},
+        "rmsd": 2.0891290250564536,
+        "recovered": false
+      },
+      "closest_pose": {
+        "position": 2,
+        "pose_id": "hydrated-124-2",
+        "rank": 2,
+        "partner_state_id": null,
+        "receptor_state_id": null,
+        "n_atoms": 12,
+        "atom_keys": null,
+        "coordinates_sha256": "11ea27200e2a1a517cac5db5240cd224f70ef9a1bb88c4b23308014a69f60591",
+        "scores": {},
+        "score_definitions": {},
+        "rmsd": 0.3608627393714508,
+        "recovered": true
+      },
+      "top_n": [
+        {
+          "requested": 1,
+          "considered": 1,
+          "recovered": false
+        },
+        {
+          "requested": 2,
+          "considered": 2,
+          "recovered": true
+        }
+      ],
+      "context": {
+        "problem_info": {
+          "raw_sha256": "78ab3ab0980c242fbd62fdfecb606800538d42983ef52b3eaab3a7c2fc793be8",
+          "model_ids": [
+            "1",
+            "2"
+          ],
+          "ligand_sha256": "d4f80a938e3348c537d98770d7b65ec20908025275c55b24c61448e97565d5ac",
+          "map_report_sha256": "e275d5a16969e00214a355e202036b88d9f89125e1f8ab8c2b74280d0e913770"
+        },
+        "protocol_info": {
+          "scoring": "ad4",
+          "cpu": 1,
+          "seed": 124,
+          "search": {
+            "exhaustiveness": 8,
+            "n_poses": 2
+          },
+          "energy_range": {
+            "manifest": {
+              "format": "qrec/0.3",
+              "field": "bindingmt.ad4.energy_range",
+              "unit": "kilocalorie / mole",
+              "si": {
+                "factor": 4184.0,
+                "offset": 0.0,
+                "exponents": {
+                  "kg": 1,
+                  "m": 2,
+                  "mol": -1,
+                  "s": -2
+                }
+              },
+              "dtype": "float64",
+              "shape": [],
+              "blocks": [
+                1
+              ]
+            },
+            "values": 3.0,
+            "block_digests": [
+              "blake2b-128:7680177f7cc17b8a86589f0b5edfa0b3"
+            ],
+            "digest": "blake2b-128:888910a1c090519a3e21976c5f7338fd"
+          }
+        },
+        "backend": "external_vina",
+        "backend_version": "1.2.7",
+        "preparation": {
+          "mode": "hydrated",
+          "map_types": [
+            "A",
+            "B",
+            "Br",
+            "C",
+            "Cl",
+            "F",
+            "HD",
+            "I",
+            "N",
+            "NA",
+            "OA",
+            "P",
+            "S",
+            "SA",
+            "Si",
+            "W",
+            "d",
+            "e"
+          ],
+          "scope": "physical_heavy_atoms"
+        },
+        "ranking_history": [],
+        "input_artifacts": {}
+      },
+      "evaluator": {
+        "bindingmt_version": "0.5.0+29.gbad67eb7",
+        "molsysmt_version": "0+unknown",
+        "rmsd_function": "molsysmt.structure.get_rmsd"
+      }
+    },
+    "125": {
+      "schema_version": "1.0",
+      "evaluation_type": "redocking",
+      "criterion": {
+        "metric": "positional_rmsd",
+        "unit": "angstrom",
+        "cutoff": 2.0,
+        "comparison": "<=",
+        "alignment": "none",
+        "symmetry_correction": "none",
+        "coordinate_frame": "caller_declared_shared_receptor_frame",
+        "atom_scope": "retained_pose_atoms",
+        "atom_correspondence": "caller_declared_positional",
+        "top_n_basis": "result_order"
+      },
+      "reference": {
+        "kind": "coordinates",
+        "coordinates": {
+          "value": [
+            [
+              84.34799999999998,
+              69.212,
+              -10.639
+            ],
+            [
+              84.773,
+              70.488,
+              -11.317
+            ],
+            [
+              86.233,
+              70.625,
+              -11.235
+            ],
+            [
+              84.50199999999998,
+              70.486,
+              -12.756
+            ],
+            [
+              85.537,
+              68.745,
+              -9.801
+            ],
+            [
+              86.737,
+              69.434,
+              -10.424
+            ],
+            [
+              83.069,
+              69.256,
+              -9.857
+            ],
+            [
+              82.926,
+              69.909,
+              -8.615
+            ],
+            [
+              81.922,
+              68.611,
+              -10.371000000000002
+            ],
+            [
+              81.726,
+              69.981,
+              -7.943
+            ],
+            [
+              80.70499999999998,
+              68.617,
+              -9.641
+            ],
+            [
+              80.636,
+              69.345,
+              -8.441
+            ]
+          ],
+          "unit": "angstrom"
+        },
+        "atom_keys": null,
+        "selected_atom_indices": null,
+        "declared_info": {
+          "entry": "1UW6",
+          "chain": "A",
+          "residue": "NCT",
+          "group_id": "1208",
+          "pdb_sha256": "a7ebc8fa54b6d4f3a678d712d4e503be060cc80403983602a71f8e7d248ab1eb",
+          "sdf_sha256": "f9f9e492c8be271198ed27824c6e21aaa539c00b06612b204d3a275058fff862",
+          "prepared_sdf_sha256": "ff2126c208addc7b4e767d2950ec9d97299ea655ef1c6fb69cb702d1f471685d",
+          "receptor_sha256": "9b76ee48f4630d6ac70053f9c06876aee9772c8b2e67be715eb52cd5dad07208",
+          "crystal_anchors_sha256": "b651a61f9a91b974855501413f735e96ea57a98de96a3778910c17ea7c4bd5ba",
+          "physical_ligand_sha256": "e3c17ad52ce709a11cef464f699f7b5b6464c1ae7344f33aadf6917a1d7e5428",
+          "heavy_serials": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "query": "[#6]~[#7]1~[#6]~[#6]~[#6]~[#6]~1~[#6]1~[#6]~[#6]~[#6]~[#7]~[#6]~1",
+          "smiles_indices": [
+            6,
+            2,
+            3,
+            1,
+            5,
+            4,
+            7,
+            12,
+            8,
+            11,
+            9,
+            10
+          ],
+          "prepared_indices": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8,
+            4,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "reference_indices": [
+            7,
+            6,
+            10,
+            11,
+            8,
+            9,
+            2,
+            1,
+            3,
+            0,
+            4,
+            5
+          ],
+          "crystal_indices": [
+            33086,
+            33085,
+            33089,
+            33090,
+            33087,
+            33088,
+            33081,
+            33080,
+            33082,
+            33079,
+            33083,
+            33084
+          ],
+          "crystal_names": [
+            "C6",
+            "N2",
+            "C9",
+            "C10",
+            "C7",
+            "C8",
+            "C2",
+            "C1",
+            "C3",
+            "N1",
+            "C4",
+            "C5"
+          ],
+          "crystal_serials": [
+            33107,
+            33106,
+            33110,
+            33111,
+            33108,
+            33109,
+            33102,
+            33101,
+            33103,
+            33100,
+            33104,
+            33105
+          ],
+          "excluded_h_serial": 14,
+          "reference_formal_charge": 0,
+          "prepared_formal_charge": 1,
+          "common_carbon_cip": "S"
+        },
+        "snapshot_sha256": "eda381e3d4fd5f0bb84a2dcc08fdbcec109081e96f10f88b71860a39ae2e1380"
+      },
+      "poses": [
+        {
+          "position": 1,
+          "pose_id": "hydrated-125-1",
+          "rank": 1,
+          "partner_state_id": null,
+          "receptor_state_id": null,
+          "n_atoms": 12,
+          "atom_keys": null,
+          "coordinates_sha256": "3da5da96ac5fc3298780e361ec955d8a2762ba44792ce7ed5134c263a457496b",
+          "scores": {},
+          "score_definitions": {},
+          "rmsd": 2.0874860678177805,
+          "recovered": false
+        },
+        {
+          "position": 2,
+          "pose_id": "hydrated-125-2",
+          "rank": 2,
+          "partner_state_id": null,
+          "receptor_state_id": null,
+          "n_atoms": 12,
+          "atom_keys": null,
+          "coordinates_sha256": "bae2544e15c2d0bc991bfe7b3deebb217ab614fcfdc525ffc588bbbd54a35d57",
+          "scores": {},
+          "score_definitions": {},
+          "rmsd": 2.828110146369836,
+          "recovered": false
+        }
+      ],
+      "n_poses": 2,
+      "first_pose": {
+        "position": 1,
+        "pose_id": "hydrated-125-1",
+        "rank": 1,
+        "partner_state_id": null,
+        "receptor_state_id": null,
+        "n_atoms": 12,
+        "atom_keys": null,
+        "coordinates_sha256": "3da5da96ac5fc3298780e361ec955d8a2762ba44792ce7ed5134c263a457496b",
+        "scores": {},
+        "score_definitions": {},
+        "rmsd": 2.0874860678177805,
+        "recovered": false
+      },
+      "closest_pose": {
+        "position": 1,
+        "pose_id": "hydrated-125-1",
+        "rank": 1,
+        "partner_state_id": null,
+        "receptor_state_id": null,
+        "n_atoms": 12,
+        "atom_keys": null,
+        "coordinates_sha256": "3da5da96ac5fc3298780e361ec955d8a2762ba44792ce7ed5134c263a457496b",
+        "scores": {},
+        "score_definitions": {},
+        "rmsd": 2.0874860678177805,
+        "recovered": false
+      },
+      "top_n": [
+        {
+          "requested": 1,
+          "considered": 1,
+          "recovered": false
+        },
+        {
+          "requested": 2,
+          "considered": 2,
+          "recovered": false
+        }
+      ],
+      "context": {
+        "problem_info": {
+          "raw_sha256": "69678dafe21a461f201b60995407832fbc40146de29caaccdacb3605bbdd2177",
+          "model_ids": [
+            "1",
+            "2"
+          ],
+          "ligand_sha256": "d4f80a938e3348c537d98770d7b65ec20908025275c55b24c61448e97565d5ac",
+          "map_report_sha256": "e275d5a16969e00214a355e202036b88d9f89125e1f8ab8c2b74280d0e913770"
+        },
+        "protocol_info": {
+          "scoring": "ad4",
+          "cpu": 1,
+          "seed": 125,
+          "search": {
+            "exhaustiveness": 8,
+            "n_poses": 2
+          },
+          "energy_range": {
+            "manifest": {
+              "format": "qrec/0.3",
+              "field": "bindingmt.ad4.energy_range",
+              "unit": "kilocalorie / mole",
+              "si": {
+                "factor": 4184.0,
+                "offset": 0.0,
+                "exponents": {
+                  "kg": 1,
+                  "m": 2,
+                  "mol": -1,
+                  "s": -2
+                }
+              },
+              "dtype": "float64",
+              "shape": [],
+              "blocks": [
+                1
+              ]
+            },
+            "values": 3.0,
+            "block_digests": [
+              "blake2b-128:7680177f7cc17b8a86589f0b5edfa0b3"
+            ],
+            "digest": "blake2b-128:888910a1c090519a3e21976c5f7338fd"
+          }
+        },
+        "backend": "external_vina",
+        "backend_version": "1.2.7",
+        "preparation": {
+          "mode": "hydrated",
+          "map_types": [
+            "A",
+            "B",
+            "Br",
+            "C",
+            "Cl",
+            "F",
+            "HD",
+            "I",
+            "N",
+            "NA",
+            "OA",
+            "P",
+            "S",
+            "SA",
+            "Si",
+            "W",
+            "d",
+            "e"
+          ],
+          "scope": "physical_heavy_atoms"
+        },
+        "ranking_history": [],
+        "input_artifacts": {}
+      },
+      "evaluator": {
+        "bindingmt_version": "0.5.0+29.gbad67eb7",
+        "molsysmt_version": "0+unknown",
+        "rmsd_function": "molsysmt.structure.get_rmsd"
+      }
+    }
+  }
+}

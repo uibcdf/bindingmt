@@ -656,8 +656,14 @@ effort from the pose cap and test a fixed protocol on independent
 pockets. Keep automatic selection open. [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
 now supplies physical and generated W correspondence for raw poses.
 The [independent check](validation/data/water_probes_2026-12-28/README.md#receiving-the-hydrated-reader)
-found 0.161 Å between the two top heavy-atom poses. Next establish
-the correspondence to deposited nicotine before assessing accuracy.
+found 0.161 Å between the two top heavy-atom poses.
+The [nicotine map](validation/data/nct_2026-12-28/README.md) now
+links the 12 physical heavy atoms to NCT A/1208.
+[`compare_redocking`](../examples/binding_cases/paired_redocking.md)
+shows that the same recovery totals can conceal opposite outcomes
+by seed. All four hits in the two budgets were second poses.
+Next test a fixed protocol on an independent pocket and evaluate
+ranking on frozen poses separately from increasing search effort.
 [Compare methods](validation/water_docking.md#comparing-the-approaches)
 with separate measures of site recovery, ligand sampling and ranking.
 

@@ -153,8 +153,9 @@ models are rows and hydrated models are columns.
 | 2 | 2.179890 | 1.139360 | 2.168120 | 1.170756 |
 
 These values measure changes between two searches with one seed.
-The provider maps end at prepared rows. Establish the correspondence
-to deposited NCT before evaluating recovery. Blank-charge `dry.py`
+The provider maps end at prepared rows. The subsequent
+[nicotine study](../nct_2026-12-28/README.md) establishes the
+correspondence to deposited NCT and evaluates recovery. Blank-charge `dry.py`
 derivatives, water retention and integrated AD4 docking remain outside
 the reader check. No provider checkout or editable install was changed.
 

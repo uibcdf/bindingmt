@@ -89,10 +89,24 @@ for rotatable waters and pose-dependent placement.
 delivered `read_hydrated_poses`. [The independent check](../validation/data/water_probes_2026-12-28/README.md#receiving-the-hydrated-reader)
 with isolated provider `1e838a157` reproduced both AD4 outputs and
 separated W serials 13 and 15. The two top heavy-atom poses differ by
-0.161 Å. A separate 91-test selection passed. The next BindingMT task
-is a verified map to deposited nicotine followed by measured recovery.
+0.161 Å. A separate 91-test selection passed.
 Site decisions, native AD4 integration and full, installed and remote
 checks remain open.
+
+### Paired recovery against deposited nicotine on 28 December 2026
+
+[The 1UW6 map](../validation/data/nct_2026-12-28/README.md#which-atoms-count)
+uses MolSysMT to compare the 12 heavy atoms across two distinct
+protonation declarations. All 23 physical poses were measured against
+the same deposited axis. [`compare_redocking`](../../examples/binding_cases/paired_redocking.md)
+checks complete pairs, exact reference snapshots, measured populations
+and matched seeds. The single-cohort summary keeps its existing policy.
+At effort one, each protocol recovered a different seed. At effort
+eight, both recovered only seed 124. All four hits were second.
+The 752-test selection passed locally. BindingMT retains the
+[raw evidence](../validation/data/nct_2026-12-28/README.md#replay-on-ixtlilton).
+Next test ranking on unchanged poses and a fixed protocol on another
+pocket. The experiment cannot support automatic water selection.
 
 ## Installed public nine-atom evaluation delivered — 2026-11-03
 

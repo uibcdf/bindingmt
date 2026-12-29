@@ -93,6 +93,39 @@ def test_reordered_molecular_reference_uses_verified_identity(reference):
     ] == pytest.approx(0)
 
 
+def test_paired_recovery_checks_atom_population_even_with_one_reference(reference):
+    original = make_pose(reference, 1)
+    flipped = make_pose(reference, 1, order=[2, 0, 1])
+    left = bmt.DockingResult([original])
+    right = bmt.DockingResult([flipped])
+    for source in (reference, original):
+        paired = bmt.compare_redocking(
+            {'a': evaluate(left, source)}, {'a': evaluate(right, source)}
+        )
+        assert paired['any_returned']['both'] == ['a']
+
+    coordinates = msm.get(reference, coordinates=True)
+    with pytest.raises(ArgumentError, match='same measured atoms'):
+        bmt.compare_redocking(
+            {'a': evaluate(left, coordinates)}, {'a': evaluate(right, coordinates)}
+        )
+
+    keys = original.metadata['source_atom_keys']
+    heavy = [i for i, key in enumerate(keys) if key['element'] != 'H']
+    assert 0 < len(heavy) < original.n_atoms
+    subset = bmt.DockingPose(
+        original.coordinates[heavy],
+        metadata={
+            'source_atom_keys': [keys[i] for i in heavy],
+            'pose_atom_order': 'verified_native_order',
+        },
+    )
+    few = evaluate(bmt.DockingResult([subset]), reference)
+    assert bmt.compare_redocking({'a': few}, {'a': few})['n_pairs'] == 1
+    with pytest.raises(ArgumentError, match='same measured atoms'):
+        bmt.compare_redocking({'a': evaluate(left, reference)}, {'a': few})
+
+
 def test_current_positions_are_independent_of_declared_ranks(reference):
     result = bmt.DockingResult(
         [make_pose(reference, 5, rank=9), make_pose(reference, 0, rank=1)]

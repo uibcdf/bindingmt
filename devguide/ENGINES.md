@@ -118,6 +118,10 @@ For hydrated ligand inputs and raw output, use the [explicit MolSysMT
 reader](validation/data/water_probes_2026-12-28/README.md#receiving-the-hydrated-reader)
 on the reviewed provider revision. Its prepared-row maps exclude
 generated W sites from the ligand RMSD.
+For [nicotine redocking](validation/data/nct_2026-12-28/README.md),
+the SDF and PDB checks establish a common 12-atom axis. Use
+[`compare_redocking`](../examples/binding_cases/paired_redocking.md)
+on the saved evaluations to separate first-pose and returned-set recovery.
 
 
 ## Licensing and distribution

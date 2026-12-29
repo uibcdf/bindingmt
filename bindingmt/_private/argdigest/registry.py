@@ -946,6 +946,8 @@ ARGUMENT_DIGESTERS = {
     'charge_options': _optional_provider_options('charge_options'),
     'typing_options': _optional_provider_options('typing_options'),
     'evaluations': _mapping('evaluations'),
+    'baseline_evaluations': _mapping('baseline_evaluations'),
+    'candidate_evaluations': _mapping('candidate_evaluations'),
     'failures': digest_failures,
     'result': digest_result,
     'other_result': digest_other_result,

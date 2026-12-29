@@ -62,7 +62,7 @@ from .burial import calculate_interface_burial
 from .batch import dock_many
 from .score import score
 from .evaluation import evaluate_redocking
-from .aggregation import summarize_redocking
+from .aggregation import compare_redocking, summarize_redocking
 from .comparison import compare_scores
 from .water_docking import compare_fixed_water_docking
 from .water_probes import summarize_water_probes
@@ -115,6 +115,7 @@ __all__ = [
     'compare_fixed_water_docking',
     'summarize_water_probes',
     'summarize_redocking',
+    'compare_redocking',
     'evaluate_redocking',
     'dock_many',
     'DockingOutcome',

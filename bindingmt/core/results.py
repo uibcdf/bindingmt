@@ -229,6 +229,27 @@ def _atom_key(record: dict[str, str | None]) -> tuple[str | None, ...]:
     )
 
 
+def _valid_atom_keys(keys, count):
+    """Check the recorded source identities on one complete atom axis."""
+    return (
+        isinstance(keys, list)
+        and len(keys) == count
+        and all(
+            isinstance(record, dict)
+            and all(
+                isinstance(record.get(field), str) and record[field]
+                for field in ('atom_id', 'element')
+            )
+            and all(
+                record.get(field) is None or isinstance(record[field], str)
+                for field in ('atom_name', 'group_id', 'group_name')
+            )
+            for record in keys
+        )
+        and len({_atom_key(record) for record in keys}) == count
+    )
+
+
 def _molecular_atom_keys(
     molsys: Any, *, atom_indices: Any = None, structure_index: int = 0
 ) -> list[dict[str, str | None]]:
@@ -580,25 +601,10 @@ class DockingPose:
 
     def _verified_atom_keys(self) -> list[dict[str, str | None]]:
         keys = self.metadata.get('source_atom_keys')
-        if (
-            self.metadata.get('pose_atom_order')
-            not in ('verified_pdbqt_order', 'verified_native_order')
-            or not isinstance(keys, list)
-            or len(keys) != self.n_atoms
-            or any(not isinstance(record, dict) for record in keys)
-            or any(
-                any(
-                    not isinstance(record.get(field), str) or not record[field]
-                    for field in ('atom_id', 'element')
-                )
-                or any(
-                    record.get(field) is not None and not isinstance(record[field], str)
-                    for field in ('atom_name', 'group_id', 'group_name')
-                )
-                for record in keys
-            )
-            or len({_atom_key(record) for record in keys}) != len(keys)
-        ):
+        if self.metadata.get('pose_atom_order') not in (
+            'verified_pdbqt_order',
+            'verified_native_order',
+        ) or not _valid_atom_keys(keys, self.n_atoms):
             raise ArgumentError(
                 arg_name='pose',
                 reason='Molecular reconstruction and RMSD require a verified source atom map.',

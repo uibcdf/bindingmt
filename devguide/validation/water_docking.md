@@ -173,8 +173,10 @@ experiments can proceed without adding another docking engine.
    are present. A postprocessed hydrated pose cannot serve as its own
    baseline. The [external pair](data/water_probes_2026-12-28/README.md#external-ad4-control)
    preserves H serial 14 in the dry ligand and both dry poses.
-   The prepared-row mapping is now verified. The deposited ligand map
-   remains necessary for pose recovery.
+   The [deposited ligand map and two budgets](data/nct_2026-12-28/README.md)
+   now cover 23 poses with the same 12 measured atoms. All four
+   qualifying poses were second. Use the [paired recipe](../../examples/binding_cases/paired_redocking.md)
+   to see which searches changed outcome at each budget.
 
 Two further approaches answer questions that neither experiment settles.
 
