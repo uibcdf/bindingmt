@@ -26,9 +26,14 @@ using `water-probes-20261228/` with the two previous archives. The
 the original captures for its three cells. The 484-test selection and
 91-test replay overlap. Review site coverage and unmatched predictions
 before testing another pocket. Vary exhaustiveness and pose cap
-separately. Check
-[MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
-before mapping generated W sites. Preserve the physical atom axis.
+separately.
+
+For [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807),
+[repeat the consumer check](validation/data/water_probes_2026-12-28/README.md#repeat-the-provider-check)
+with `hydrated-reader-20261228/` and isolated MolSysMT `1e838a157`.
+The physical ligand projection matched the dry input. The separate
+91-test provider selection passed. Next verify the physical ligand
+map to 1UW6 NCT A/1208 before claiming native pose recovery.
 
 For 7LA9 start with the [solvent cookbook](../examples/binding_cases/solvent.md).
 The two summaries are in Git. [Recalculate the 24 interfaces](validation/data/openplbind_7la9_solvent_2026-12-28/README.md#replay-offline)

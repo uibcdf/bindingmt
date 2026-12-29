@@ -124,12 +124,39 @@ The existing adapter verifies the complete coordinate multiset per
 pose to three decimals in Å. MolSysMT supplies identities on the written
 axis. Do not assign written labels by numeric row position.
 
-There is no general W reader or new AD4 backend here. Keep
-[MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807) open
-for generated-site correspondence. BindingMT next needs that provider
-map and a verified physical ligand reference for pose recovery. Native
-score differences across these inputs cannot establish an advantage
-or a water displacement free energy.
+The original dry control remains a frozen independent input. Use the
+provider below to recover the physical projection in new checks.
+Native score differences across these inputs cannot establish an
+advantage or a water displacement free energy.
+
+## Receiving the hydrated reader
+
+BindingMT independently received [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
+from [`1e838a157`](https://git.uibcdf.org/MolI/molsysmt/commit/1e838a157f6e836517a00f7f5cd8987281cd4eb1).
+The [consumer check](receive.py) uses the file and text forms of
+`read_hydrated_poses` on the official prepared input and the raw output
+of a new Vina 1.2.7 run. The physical ligand matches the dry input
+byte for byte. Running AD4 on that projection and on the hydrated input
+reproduced both previous output hashes. The provider keeps physical
+serials 1–12 and 14 and returns sites 13 and 15 on branches 1→7 and 2→14.
+Reversing the selected models reverses both axes. Both Recorda receipts
+reopened with the expected source, projection hashes and model indices.
+
+The [result](receive.json) records the generated site coordinates and
+the RMSD in Å between each pair of ligand poses, measured by MolSysMT
+in the receptor frame without fitting or symmetry correction. Dry
+models are rows and hydrated models are columns.
+
+| Dry model | Hydrated 1, 12 heavy atoms | Hydrated 2, 12 heavy atoms | Hydrated 1, 13 physical atoms | Hydrated 2, 13 physical atoms |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 0.160849 | 1.615771 | 0.157927 | 1.567916 |
+| 2 | 2.179890 | 1.139360 | 2.168120 | 1.170756 |
+
+These values measure changes between two searches with one seed.
+The provider maps end at prepared rows. Establish the correspondence
+to deposited NCT before evaluating recovery. Blank-charge `dry.py`
+derivatives, water retention and integrated AD4 docking remain outside
+the reader check. No provider checkout or editable install was changed.
 
 ## Replay locally
 
@@ -211,3 +238,33 @@ single-site grouping and unit-sensitive box margins. Logs include the
 preliminary axis and boundary checks. Jobs ran serially on CPU 13 at nice
 10, one native worker, 12 GiB maximum, 16 GiB reserve and no GPU.
 Full-suite, installed and remote checks remain open.
+
+### Repeat the provider check
+
+Use the same verified data and scratch layout above. The provider
+check was a separate increment after [`4df6d539`](https://git.uibcdf.org/MolI/bindingmt/commit/4df6d5395e54cf1ab7d0cc4d1ef79bb794ef5546).
+It needs the specified Git object in the sibling MolSysMT checkout
+and the previously built local Rust extension. The staging script
+checks both identities, exports only the provider package and preserves
+the working tree. Its unstamped version string is `0+unknown`. The
+Recorda source revision was `90017534`. The 91 checks against this
+provider include the [physical-axis test](../../../../devtools/tests/test_hydrated_reception.py)
+and the Vina output tests. There was one attribute-drop warning from
+terminal atom addition. The nm/ps and pm/fs runs produced identical
+`receive.json`. The shared archive contains the receipts, scripts,
+logs and Pytest Receptor artifacts for review at AD4 integration.
+
+```bash
+reader="$data/hydrated-reader-20261228"
+(
+    cd "$reader"
+    echo 'f635fc55ec75e5bb9aae286631189ef185318a7949611f372e61ff0cc0e01c47  SHA256SUMS' | sha256sum -c -
+    sha256sum --quiet -c SHA256SUMS
+)
+cp "$reader"/*.sh "$scratch/"
+(
+    cd "$scratch"
+    bash provider.sh
+    bash check-receive.sh readback ../.. pm
+)
+```

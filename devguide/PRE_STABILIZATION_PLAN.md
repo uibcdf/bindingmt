@@ -21,7 +21,9 @@ positions shared between 1UW6 and 5BP0, with more unmatched sites.
 Separate the effects of the two sampling parameters and evaluate
 other pockets before recommending a water selection.
 [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
-tracks W correspondence. Automatic water choice, native hydrated
+delivered [the explicit W reader](validation/data/water_probes_2026-12-28/README.md#receiving-the-hydrated-reader).
+The projected ligand and both paired raw outputs matched the original
+hashes. Next verify the prepared-to-crystal nicotine map. Automatic water choice, native hydrated
 docking, full and remote validation remain open.
 
 The [private 0.5.0 source](releases/0.5.0.md) at `e4bba9a4` passed the

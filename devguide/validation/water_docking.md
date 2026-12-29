@@ -130,8 +130,10 @@ search, bind the reviewed files and the prepared ligand to that exact
 execution. Preserve raw poses, postprocessing version and per-pose site
 decisions. Reuse the existing water potential.
 
-[MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807) owns
-the requested representation of generated sites. On `942c8483c`,
+[MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
+delivered an explicit `read_hydrated_poses` operation in `1e838a157`.
+The [BindingMT check](data/water_probes_2026-12-28/README.md#receiving-the-hydrated-reader)
+reproduced the dry ligand and both raw poses per arm. On `942c8483c`,
 `msm.get(text, element="atom", atom_ff_type=True)` rejects the first
 `W` row in the official prepared ligand and the raw pose file. In the
 processed file a retained `W` has a blank charge field. Never treat
@@ -171,7 +173,8 @@ experiments can proceed without adding another docking engine.
    are present. A postprocessed hydrated pose cannot serve as its own
    baseline. The [external pair](data/water_probes_2026-12-28/README.md#external-ad4-control)
    preserves H serial 14 in the dry ligand and both dry poses.
-   Require the provider map before comparing hydrated pose recovery.
+   The prepared-row mapping is now verified. The deposited ligand map
+   remains necessary for pose recovery.
 
 Two further approaches answer questions that neither experiment settles.
 

@@ -654,8 +654,11 @@ found one and two shared oxygen positions at the two budgets. Expanded
 sampling also gave 15 unmatched sites in 1UW6. Next separate search
 effort from the pose cap and test a fixed protocol on independent
 pockets. Keep automatic selection open. [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
-tracks physical ligand and generated W correspondence for hydrated
-pose recovery. [Compare methods](validation/water_docking.md#comparing-the-approaches)
+now supplies physical and generated W correspondence for raw poses.
+The [independent check](validation/data/water_probes_2026-12-28/README.md#receiving-the-hydrated-reader)
+found 0.161 Å between the two top heavy-atom poses. Next establish
+the correspondence to deposited nicotine before assessing accuracy.
+[Compare methods](validation/water_docking.md#comparing-the-approaches)
 with separate measures of site recovery, ligand sampling and ranking.
 
 Under [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100),

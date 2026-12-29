@@ -114,6 +114,10 @@ In the [paired external AD4 control](validation/data/water_probes_2026-12-28/REA
 both dry poses had different ordering in the Vina numeric array and
 PDBQT. The adapter's multiset comparison verifies the numbers. Use
 MolSysMT's written identities for atom correspondence.
+For hydrated ligand inputs and raw output, use the [explicit MolSysMT
+reader](validation/data/water_probes_2026-12-28/README.md#receiving-the-hydrated-reader)
+on the reviewed provider revision. Its prepared-row maps exclude
+generated W sites from the ligand RMSD.
 
 
 ## Licensing and distribution

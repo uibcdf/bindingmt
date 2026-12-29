@@ -1,0 +1,180 @@
+{
+  "control_sha256": "1e9a7b661a0bd486720ec8484556f28a4267636015b87e78d41abd74dad92eaa",
+  "physical_ligand_sha256": "e3c17ad52ce709a11cef464f699f7b5b6464c1ae7344f33aadf6917a1d7e5428",
+  "physical_poses_sha256": "94dd08fbff845351e7b54f6a868e49877d21611bfc4d142479258ad3dcc23fda",
+  "physical_atom_serials": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14
+  ],
+  "input_row_to_physical_atom_index": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    null,
+    12,
+    null
+  ],
+  "model_ids": [
+    "1",
+    "2"
+  ],
+  "site_serials": [
+    13,
+    15
+  ],
+  "site_branches": [
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      14
+    ]
+  ],
+  "site_positions": {
+    "manifest": {
+      "format": "qrec/0.3",
+      "field": "bindingmt.ad4.site_positions",
+      "unit": "nanometer",
+      "si": {
+        "factor": 1e-09,
+        "offset": 0.0,
+        "exponents": {
+          "m": 1
+        }
+      },
+      "dtype": "float64",
+      "shape": [
+        2,
+        2,
+        3
+      ],
+      "blocks": [
+        12
+      ]
+    },
+    "values": [
+      [
+        [
+          8.1971,
+          7.2994,
+          -0.44989999999999997
+        ],
+        [
+          8.1526,
+          7.187,
+          -1.087
+        ]
+      ],
+      [
+        [
+          7.8384,
+          6.670999999999999,
+          -0.7872
+        ],
+        [
+          8.192,
+          7.172700000000001,
+          -1.1314
+        ]
+      ]
+    ],
+    "block_digests": [
+      "blake2b-128:9dfef2df597b40f981048385e414a4a0"
+    ],
+    "digest": "blake2b-128:1b19de00ff24ca5d2ecb0a88195b1eae"
+  },
+  "heavy": {
+    "manifest": {
+      "format": "qrec/0.3",
+      "field": "bindingmt.ad4.rmsd.heavy",
+      "unit": "angstrom",
+      "si": {
+        "factor": 1e-10,
+        "offset": 0.0,
+        "exponents": {
+          "m": 1
+        }
+      },
+      "dtype": "float64",
+      "shape": [
+        2,
+        2
+      ],
+      "blocks": [
+        4
+      ]
+    },
+    "values": [
+      [
+        0.160849,
+        1.615771
+      ],
+      [
+        2.17989,
+        1.13936
+      ]
+    ],
+    "block_digests": [
+      "blake2b-128:73b807fc4d4e6fcdf7eb0bafe31f7b50"
+    ],
+    "digest": "blake2b-128:5fe8343a088499de7bd8671887011e84"
+  },
+  "physical": {
+    "manifest": {
+      "format": "qrec/0.3",
+      "field": "bindingmt.ad4.rmsd.physical",
+      "unit": "angstrom",
+      "si": {
+        "factor": 1e-10,
+        "offset": 0.0,
+        "exponents": {
+          "m": 1
+        }
+      },
+      "dtype": "float64",
+      "shape": [
+        2,
+        2
+      ],
+      "blocks": [
+        4
+      ]
+    },
+    "values": [
+      [
+        0.157927,
+        1.567916
+      ],
+      [
+        2.16812,
+        1.170756
+      ]
+    ],
+    "block_digests": [
+      "blake2b-128:0ddb80c0853233ee9f5134aee47b755e"
+    ],
+    "digest": "blake2b-128:1b7d5ff49a57c0aef1430b15061f6f6d"
+  }
+}

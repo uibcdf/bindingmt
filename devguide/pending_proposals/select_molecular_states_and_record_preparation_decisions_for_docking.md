@@ -79,11 +79,20 @@ require the written atom order. MolSysMT supplies the physical tree.
 
 Next separate pose cap and search effort. Evaluate new pockets without
 tuning on their references. BindingMT owns the ligand recovery comparison
-once [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
-supplies the generated-site mapping.
+against deposited NCT in 1UW6.
 Use [the comparison plan](../validation/water_docking.md#comparing-the-approaches)
-for rotatable waters and pose-dependent placement. Provider correspondence
-and full, installed and remote checks remain open.
+for rotatable waters and pose-dependent placement.
+
+### Independent reception of raw hydrated poses on 28 December 2026
+
+[MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
+delivered `read_hydrated_poses`. [The independent check](../validation/data/water_probes_2026-12-28/README.md#receiving-the-hydrated-reader)
+with isolated provider `1e838a157` reproduced both AD4 outputs and
+separated W serials 13 and 15. The two top heavy-atom poses differ by
+0.161 Å. A separate 91-test selection passed. The next BindingMT task
+is a verified map to deposited nicotine followed by measured recovery.
+Site decisions, native AD4 integration and full, installed and remote
+checks remain open.
 
 ## Installed public nine-atom evaluation delivered — 2026-11-03
 
