@@ -177,6 +177,11 @@ experiments can proceed without adding another docking engine.
    now cover 23 poses with the same 12 measured atoms. All four
    qualifying poses were second. Use the [paired recipe](../../examples/binding_cases/paired_redocking.md)
    to see which searches changed outcome at each budget.
+   [Rerank the same physical poses](../../examples/binding_cases/reranking.md)
+   to isolate the order. The [two fixed interaction scores](data/nct_2026-12-28/ranking.md)
+   moved all four qualifying poses to first place. They also increased
+   the first RMSD in three dry searches. Both use the physical ligand
+   without W sites. Neither assigns retention or displacement.
 
 Two further approaches answer questions that neither experiment settles.
 

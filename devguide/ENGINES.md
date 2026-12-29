@@ -122,6 +122,12 @@ For [nicotine redocking](validation/data/nct_2026-12-28/README.md),
 the SDF and PDB checks establish a common 12-atom axis. Use
 [`compare_redocking`](../examples/binding_cases/paired_redocking.md)
 on the saved evaluations to separate first-pose and returned-set recovery.
+For [fixed scoring on those poses](validation/data/nct_2026-12-28/ranking.md),
+MolSysMT projects 13 physical rows onto the same prepared PDBQT template.
+BindingMT scores each conformation with Vina and Vinardo separately.
+[`evaluate_reranking`](../examples/binding_cases/reranking.md) compares
+each proposed order with the saved AD4 order offline. The existing
+prepared-input requirements for `compare_scores` remain in force.
 
 
 ## Licensing and distribution

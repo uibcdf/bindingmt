@@ -570,6 +570,12 @@ Inspect changes in the first pose separately from recovery anywhere
 in the returned set. The [paired comparison contract](devguide/validation/redocking_summary.md#paired-recovery)
 defines the checks for reference identity and paired seeds.
 
+Use [`bindingmt.evaluate_reranking(evaluations, orders, ranking_method=...)`](examples/binding_cases/reranking.md)
+to test a new order on the same returned poses. It checks pose IDs and
+coordinate hashes against the saved evaluations. Inspect top-N gains
+and losses alongside first-pose RMSD changes, including cases where
+both orders miss the cutoff.
+
 The [5X72 positional-sensitivity control](devguide/validation/5x72_displacement_workflow.md)
 provides a bounded scientific workflow with fixed inputs, public MolSysMT operations,
 all 112 retained evaluations and a saved-result notebook. Constructed-point score

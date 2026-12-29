@@ -1,5 +1,6 @@
 """Offline summaries of explicitly selected, compatible redocking reports."""
 
+import re
 from collections.abc import Mapping
 from math import isfinite
 
@@ -401,11 +402,11 @@ def summarize_redocking(
     )
 
 
-def _paired_population(first, second, case_id):
+def _validate_population(case_id, *reports):
     """The same molecular reference can cover different retained H subsets."""
     from bindingmt.core.results import _atom_key, _valid_atom_keys
 
-    reference = first['reference']
+    reference = reports[0]['reference']
     positional = reference['kind'] == 'coordinates'
     allowed = None
     if not positional:
@@ -426,7 +427,7 @@ def _paired_population(first, second, case_id):
         allowed = {_atom_key(keys[i]) for i in indices}
 
     populations = set()
-    for report in (first, second):
+    for report in reports:
         for row in report['poses']:
             keys = row.get('atom_keys')
             if positional and keys is None:
@@ -465,15 +466,14 @@ def _paired_policy(policy, case_id):
     return common, method, seed
 
 
-def _paired_observation(report):
+def _order_observation(rows):
     return {
-        'evaluation_sha256': _digest(report),
-        'n_poses': report['n_poses'],
-        'closest_position': report['closest_pose']['position']
-        if report['closest_pose']
-        else None,
+        'n_poses': len(rows),
+        'closest_position': min(
+            range(1, len(rows) + 1), key=lambda n: rows[n - 1]['rmsd'], default=None
+        ),
         'first_recovered_position': next(
-            (row['position'] for row in report['poses'] if row['recovered']), None
+            (i for i, row in enumerate(rows, 1) if row['recovered']), None
         ),
     }
 
@@ -492,6 +492,21 @@ def _paired_recovery(pairs, n=None):
             key = 'candidate_only' if candidate else 'neither'
         groups[key].append(pair['case_id'])
     return groups
+
+
+def _comparison_summary(pairs, policy):
+    from bindingmt._version import __version__
+
+    return {
+        'policy': policy,
+        'n_pairs': len(pairs),
+        'pairs': pairs,
+        'top_n': [
+            {'requested': n, **_paired_recovery(pairs, n)} for n in policy['top_n']
+        ],
+        'any_returned': _paired_recovery(pairs),
+        'comparator': {'bindingmt_version': __version__},
+    }
 
 
 @smonitor.signal(tags=['api', 'analysis', 'redocking', 'comparison'])
@@ -538,7 +553,7 @@ def compare_redocking(
         reference = first['reference']['snapshot_sha256']
         if reference != second['reference']['snapshot_sha256']:
             _invalid(case_id, 'Use the same reference snapshot within a pair.')
-        _paired_population(first, second, case_id)
+        _validate_population(case_id, first, second)
         pair = {'case_id': case_id, 'reference_sha256': reference}
         for arm, report, policy in (
             ('baseline', first, left),
@@ -552,7 +567,10 @@ def compare_redocking(
                     case_id,
                     'Match the criterion, evaluator, seed policy and ordered top-N requests.',
                 )
-            pair[arm] = _paired_observation(report)
+            pair[arm] = {
+                'evaluation_sha256': _digest(report),
+                **_order_observation(report['poses']),
+            }
             if arm == 'baseline':
                 pair['seed'] = seed
             elif seed != pair['seed']:
@@ -565,18 +583,116 @@ def compare_redocking(
                     f'Keep the {arm} method fixed across cases except for seed.',
                 )
         pairs.append(pair)
-    from bindingmt._version import __version__
-
     return {
         'schema_version': '1.0',
         'comparison_type': 'paired_redocking',
-        'policy': common,
         'methods': methods,
-        'n_pairs': len(pairs),
-        'pairs': pairs,
-        'top_n': [
-            {'requested': n, **_paired_recovery(pairs, n)} for n in common['top_n']
-        ],
-        'any_returned': _paired_recovery(pairs),
-        'comparator': {'bindingmt_version': __version__},
+        **_comparison_summary(pairs, common),
+    }
+
+
+def _permutation(rows, order, case_id):
+    by_id = {row['pose_id']: row for row in rows}
+    if None in by_id or len(by_id) != len(rows):
+        _invalid(case_id, 'Supply unique pose IDs for reranking.')
+    if not isinstance(order, list) or len(order) != len(rows):
+        _invalid(case_id, 'List every returned pose exactly once.', 'orders')
+    result = []
+    for entry in order:
+        if (
+            not isinstance(entry, Mapping)
+            or set(entry) != {'pose_id', 'coordinates_sha256'}
+            or not isinstance(entry['pose_id'], str)
+            or entry['pose_id'] not in by_id
+        ):
+            _invalid(
+                case_id,
+                'Supply each known pose ID once with its coordinate digest.',
+                'orders',
+            )
+        row = by_id.pop(entry['pose_id'])
+        digest = entry['coordinates_sha256']
+        if (
+            not isinstance(digest, str)
+            or not re.fullmatch('[0-9a-f]{64}', digest)
+            or digest != row.get('coordinates_sha256')
+        ):
+            _invalid(
+                case_id, 'Match the saved coordinate digest for each pose ID.', 'orders'
+            )
+        result.append(row)
+    return result
+
+
+@smonitor.signal(tags=['api', 'analysis', 'redocking', 'reranking'])
+@arg_digest(config='bindingmt._argdigest')
+def evaluate_reranking(
+    evaluations: Mapping, orders: Mapping, *, ranking_method: str
+) -> dict:
+    """Evaluate an externally proposed order on each fixed set of returned poses.
+
+    Supply a nonempty mapping of case IDs to saved `evaluate_redocking` reports.
+    Keep one search protocol and evaluation policy throughout. Only the positive
+    top-level seed may vary. For each case, `orders` lists exactly one mapping
+    per returned pose with its `pose_id` and `coordinates_sha256` in proposed
+    order. Use the measured atom axis and the saved coordinate encoding.
+    A completed empty case takes an empty list and counts as a miss.
+
+    Declare the ranking rule and tie policy in `ranking_method`. The caller
+    owns score comparability and independent choice of the order. This reader
+    checks identities against the saved reports, without authenticating scores,
+    repeating molecular calculations or changing ranks. Report positions are
+    one-based. Candidate-only recovery is a gain, baseline-only a loss.
+    Compare the first RMSDs in angstroms at their saved precision, including
+    changes that do not cross the cutoff. An empty case has no first RMSD.
+    """
+    _case_ids(evaluations, 'evaluations')
+    _case_ids(orders, 'orders')
+    if not evaluations or evaluations.keys() != orders.keys():
+        raise ArgumentError(
+            arg_name='orders',
+            reason='Supply orders for the same nonempty set of evaluated case IDs.',
+        )
+    pairs = []
+    changes = {'lower': [], 'higher': [], 'equal': [], 'empty': []}
+    common = method = None
+    for case_id, original in evaluations.items():
+        report, policy = _validate_evaluation(original, case_id)
+        _validate_population(case_id, report)
+        current, search, seed = _paired_policy(policy, case_id)
+        if common is None:
+            common, method = current, search
+        elif _digest([common, method]) != _digest([current, search]):
+            _invalid(
+                case_id, 'Keep one evaluation policy and search method except for seed.'
+            )
+        rows = report['poses']
+        proposed = _permutation(rows, orders[case_id], case_id)
+        pair = {
+            'case_id': case_id,
+            'seed': seed,
+            'reference_sha256': report['reference']['snapshot_sha256'],
+            'evaluation_sha256': _digest(report),
+        }
+        for arm, sequence in (('baseline', rows), ('candidate', proposed)):
+            pair[arm] = {
+                'pose_ids': [row['pose_id'] for row in sequence],
+                'first_rmsd': sequence[0]['rmsd'] if sequence else None,
+                **_order_observation(sequence),
+            }
+        change = 'empty'
+        if rows:
+            before, after = rows[0]['rmsd'], proposed[0]['rmsd']
+            change = (
+                'lower' if after < before else 'higher' if after > before else 'equal'
+            )
+        changes[change].append(case_id)
+        pairs.append(pair)
+    return {
+        'schema_version': '1.0',
+        'comparison_type': 'redocking_reranking',
+        'search_method': method,
+        'ranking_method': ranking_method,
+        'first_rmsd_change': changes,
+        **_comparison_summary(pairs, common),
     }

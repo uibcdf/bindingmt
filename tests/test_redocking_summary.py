@@ -696,3 +696,141 @@ def test_pairs_require_comparable_evidence_and_keep_unknown_seed():
         bmt.compare_redocking(mixed, mixed)
     with pytest.raises(ArgumentError):
         bmt.compare_redocking({}, {})
+
+
+def reversed_order(report):
+    return [
+        {key: row[key] for key in ('pose_id', 'coordinates_sha256')}
+        for row in reversed(report['poses'])
+    ]
+
+
+def test_reranking_keeps_all_poses_and_reports_both_directions(monkeypatch):
+    cases = {
+        'gain': make_report((3, 2)),
+        'loss': make_report((1, 4, 3)),
+        'worse': make_report((4, 5)),
+        'equal': make_report((2, 2)),
+        'short': make_report((1,)),
+        'empty': make_report(()),
+    }
+    for seed, case in enumerate(cases.values(), 1):
+        case['context']['protocol_info']['seed'] = seed
+    orders = {key: reversed_order(cases[key]) for key in reversed(cases)}
+    original = deepcopy((cases, orders))
+    monkeypatch.setattr(msm.structure, 'get_rmsd', lambda *a, **kw: pytest.fail())
+    monkeypatch.setitem(sys.modules, 'vina', None)
+    with puw.context(standard_units=['pm', 'fs']):
+        result = bmt.evaluate_reranking(cases, orders, ranking_method='reverse')
+    assert (cases, orders) == original
+    assert result == json.loads(json.dumps(result, allow_nan=False))
+    assert result['ranking_method'] == 'reverse'
+    assert result['policy']['criterion']['unit'] == 'angstrom'
+    assert result['n_pairs'] == 6
+    assert result['first_rmsd_change'] == {
+        'lower': ['gain'],
+        'higher': ['loss', 'worse'],
+        'equal': ['equal', 'short'],
+        'empty': ['empty'],
+    }
+    first, two, five = result['top_n']
+    assert first == {
+        'requested': 1,
+        'both': ['equal', 'short'],
+        'candidate_only': ['gain'],
+        'baseline_only': ['loss'],
+        'neither': ['worse', 'empty'],
+    }
+    assert two == {
+        'requested': 2,
+        'both': ['gain', 'equal', 'short'],
+        'candidate_only': [],
+        'baseline_only': ['loss'],
+        'neither': ['worse', 'empty'],
+    }
+    assert result['any_returned'] == dict(
+        both=['gain', 'loss', 'equal', 'short'],
+        baseline_only=[],
+        candidate_only=[],
+        neither=['worse', 'empty'],
+    )
+    assert five == dict(requested=5, **result['any_returned'])
+    for seed, (key, pair) in enumerate(zip(cases, result['pairs'], strict=True), 1):
+        assert pair['case_id'] == key and pair['seed'] == seed
+        assert pair['evaluation_sha256'] == digest(cases[key])
+        assert pair['candidate']['pose_ids'] == pair['baseline']['pose_ids'][::-1]
+    assert result['pairs'][1]['candidate'] == {
+        'pose_ids': ['pose_3', 'pose_2', 'pose_1'],
+        'n_poses': 3,
+        'closest_position': 3,
+        'first_recovered_position': 3,
+        'first_rmsd': pytest.approx(3),
+    }
+    assert result['pairs'][3]['candidate']['closest_position'] == 1
+    assert result['pairs'][-1]['candidate']['first_rmsd'] is None
+    orders['gain'][0]['pose_id'] = 'changed'
+    cases['gain']['criterion']['cutoff'] = 0
+    assert result['pairs'][0]['candidate']['pose_ids'][0] == 'pose_2'
+    assert result['policy']['criterion']['cutoff'] == 2
+
+
+def test_reranking_checks_case_population_and_coordinates():
+    case = make_report()
+    order = reversed_order(case)
+    for bad in (
+        None,
+        order,
+        {},
+        {'': order},
+        {'a': order, 'b': []},
+        {'a': order[:1]},
+        {'a': order * 2},
+        {'a': [order[0], order[0]]},
+        {'a': order[::-1][0]},
+        {'a': reversed_order(make_report((4, 2)))},
+        {'a': [order[0], None]},
+        {'a': [order[0], {'pose_id': 'pose_1'}]},
+        {'a': [order[0], dict(order[1], pose_id=['pose_1'])]},
+        {'a': [order[0], dict(order[1], pose_id='new')]},
+        {'a': [order[0], dict(order[1], score=1)]},
+    ):
+        with pytest.raises(ArgumentError):
+            bmt.evaluate_reranking({'a': case}, bad, ranking_method='reverse')
+    for method in (None, '', ' ', 1):
+        with pytest.raises(ArgumentError):
+            bmt.evaluate_reranking({'a': case}, {'a': order}, ranking_method=method)
+    with pytest.raises(ArgumentError):
+        bmt.evaluate_reranking({}, {}, ranking_method='reverse')
+    with pytest.raises(ArgumentError):
+        bmt.evaluate_reranking({'a': failure()}, {'a': []}, ranking_method='reverse')
+
+
+@pytest.mark.parametrize(
+    'field,value',
+    [
+        ('pose_id', None),
+        ('pose_id', 'pose_2'),
+        ('coordinates_sha256', None),
+        ('coordinates_sha256', 'x' * 64),
+    ],
+)
+def test_reranking_refuses_ambiguous_saved_identity(field, value):
+    case = make_report()
+    case['poses'][0][field] = value
+    case['first_pose'][field] = value
+    with pytest.raises(ArgumentError, match='pose IDs|coordinate digest'):
+        bmt.evaluate_reranking(
+            {'a': case}, {'a': reversed_order(case)}, ranking_method='reverse'
+        )
+
+
+@pytest.mark.parametrize('patch', [{'cpu': 3}, {'seed': None}, {'seed': True}])
+def test_reranking_refuses_changed_search_policy(patch):
+    cases = {'a': make_report(), 'b': make_report()}
+    cases['a']['context']['protocol_info'].update(patch)
+    with pytest.raises(ArgumentError, match='seed'):
+        bmt.evaluate_reranking(
+            cases,
+            {k: reversed_order(c) for k, c in cases.items()},
+            ranking_method='reverse',
+        )

@@ -40,8 +40,12 @@ to reopen the 1UW6 evaluations directly from Git. The
 uses `nct-20261228/` for all raw poses, pm/fs reports and 752
 passing local tests. In both budgets the first pose missed 2 Å
 for every seed and preparation. All four recovered poses were second.
-Next compare the rankings on the same returned sets and pick an
-independent pocket before extending the solvent interpretation.
+The [reranking recipe](../examples/binding_cases/reranking.md)
+reopens 46 scores without Vina. [Replay the captures](validation/data/nct_2026-12-28/ranking.md#replay-on-ixtlilton)
+from `ranking-20261228/`. Both orders put four qualifying poses first
+and worsened three first RMSDs. Follow the [progress breakdown](checkpoints/2026-12-28_progress.md)
+to define the next adapter test. Keep an independent pocket for
+testing transfer under a fixed protocol.
 Complete, installed and hosted validation remain open.
 
 For 7LA9 start with the [solvent cookbook](../examples/binding_cases/solvent.md).

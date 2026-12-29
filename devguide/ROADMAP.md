@@ -634,6 +634,8 @@ For 0.6.0 development, use the local editable checkouts in
 `MolI_dev@3.14` while the suite evolves. Investigate a dependency when
 it affects the workflow being studied. Keep the original source revisions
 and inputs attached to each recorded result.
+The [progress estimate](checkpoints/2026-12-28_progress.md)
+separates the overall local profile from the current water work.
 
 The immediate product work is [docking with water](pending_proposals/select_molecular_states_and_record_preparation_decisions_for_docking.md#fixed-waters-in-rigid-receptors)
 under [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2).
@@ -662,8 +664,13 @@ links the 12 physical heavy atoms to NCT A/1208.
 [`compare_redocking`](../examples/binding_cases/paired_redocking.md)
 shows that the same recovery totals can conceal opposite outcomes
 by seed. All four hits in the two budgets were second poses.
-Next test a fixed protocol on an independent pocket and evaluate
-ranking on frozen poses separately from increasing search effort.
+[`evaluate_reranking`](../examples/binding_cases/reranking.md)
+now checks complete orders against the same measured poses.
+The [Vina and Vinardo follow-up](validation/data/nct_2026-12-28/ranking.md)
+promoted all four hits and worsened three first RMSDs.
+Next define the adapter test for reproducing the dry and hydrated
+AD4 controls with verified maps. Freeze a protocol for an independent
+pocket before measuring transfer.
 [Compare methods](validation/water_docking.md#comparing-the-approaches)
 with separate measures of site recovery, ligand sampling and ranking.
 

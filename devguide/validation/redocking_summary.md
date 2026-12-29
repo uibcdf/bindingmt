@@ -116,6 +116,40 @@ with their hashes. Matching saved declarations cannot verify the
 molecular inputs, independence of observations or a causal effect.
 The single-cohort `summarize_redocking` still requires identical seeds.
 
+## Fixed-pose reranking
+
+Use [`evaluate_reranking`](../../examples/binding_cases/reranking.md)
+for an externally proposed order of the *same* returned poses. The two
+arguments are mappings keyed by the same nonempty set of case IDs.
+`evaluations` holds the original reports. Each `orders` value is a list
+of mappings with just `pose_id` and `coordinates_sha256`, one per
+returned pose, in proposed order. Within a case every ID must be unique
+and nonempty. The digest must be 64 lowercase hexadecimal characters
+matching the saved measured coordinates. Use the digest carried by
+the proposal's inputs. Looking it up in the reference evaluation by
+ID alone can hide accidental reuse across searches.
+
+The reader applies the report and atom checks above. Keep one evaluator,
+criterion, ordered top-N list, backend, protocol and preparation throughout.
+Only the positive top-level seed may vary. Missing cases, partial orders,
+insertions, repeated IDs and substituted coordinates raise `ArgumentError`.
+A complete empty result takes `[]`. Keep failures in the submission ledger.
+
+The required `ranking_method` names the caller's rule including ties.
+Store the score evidence alongside the proposal. The reader checks a
+permutation, leaving score comparability and independence from the
+reference to the caller. It does not change a result, rank, evaluation
+or history. Each pair records the original evaluation and reference
+digests, both ID sequences, first RMSDs in Å and the first recovered
+and closest positions in each sequence. Tied minima use the first
+occurrence in that sequence.
+
+Read `candidate_only` as a gain and `baseline_only` as a loss at each
+saved N. `any_returned` must agree by construction. `first_rmsd_change`
+groups cases as `lower`, `higher`, `equal` or `empty` at the stored
+precision, independently of the threshold. The [1UW6 observations](data/nct_2026-12-28/ranking.md)
+illustrate why both measures matter.
+
 ## Counts and denominators
 
 Each successful evaluation counts once, regardless of its returned pose count.

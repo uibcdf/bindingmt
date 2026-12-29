@@ -14,6 +14,7 @@ results and follow the links to the measurements without any local files.
 | Where might a water bind without the drug ligand? | [1UW6 · Water probe](water_probe.md) | Dock one water with Vina and group the oxygen positions by distance across seeds. |
 | Which sites recur across searches? | [Summarize water probes](water_probe_sites.md) | Reopen captured searches without Vina, inspect the seeds and change the clustering distances. |
 | Did adding water sites improve ligand recovery? | [Paired redocking](paired_redocking.md) | Compare saved dry and hydrated 1UW6 searches by seed against the same twelve atoms. |
+| Would a different order put a good pose first? | [Rerank fixed poses](reranking.md) | Test two scoring rules on the same poses and check gains, losses and changes in first-pose RMSD. |
 | Are there four sites or four ligand placements? | [7QC5 · AQI](#7qc5) | Build the tetramer and measure one orientation at a time. |
 | What would I miss by keeping only one chain? | [7LA9 · XR7](#7la9) | Measure both chains and project a single protein site. |
 | Which waters lie close to both partners? | [7LA9 · Tyr97 and XR7](solvent.md) | Inspect four cutoffs and three dimers using only the saved tables in Git. |

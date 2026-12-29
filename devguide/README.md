@@ -2,6 +2,8 @@
 
 For 0.6.0, follow the [current development plan](ROADMAP.md#current-operational-plan)
 using the local editable suite in `MolI_dev@3.14`.
+The [28 December progress estimate](checkpoints/2026-12-28_progress.md)
+shows the evidence and remaining work for each part of the plan.
 For docking, [choose waters to retain](../examples/binding_cases/fixed_waters.md)
 with `prepare_receptor(fixed_waters=...)` and trace them through Vina.
 [Compare the saved results](../examples/binding_cases/compare_fixed_waters.md)
@@ -15,6 +17,8 @@ and review [two search budgets, three crystal models and paired AD4 searches](va
 For the latter, [read the physical ligand and generated W sites separately](validation/data/water_probes_2026-12-28/README.md#receiving-the-hydrated-reader).
 Then [compare dry and hydrated recovery by seed](../examples/binding_cases/paired_redocking.md)
 against [deposited nicotine](validation/data/nct_2026-12-28/README.md).
+[Test a new order on those same poses](../examples/binding_cases/reranking.md)
+using the recorded Vina and Vinardo interaction scores.
 The [development checks](validation/data/fixed_waters_2026-12-28/README.md)
 cover dry, single-water and three-water export and the limits of raw observations.
 The [binding site cookbook](../examples/binding_cases/README.md)

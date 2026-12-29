@@ -270,6 +270,12 @@ def digest_score_name(score_name, caller=None):
     return score_name
 
 
+def digest_ranking_method(ranking_method, caller=None):
+    if not isinstance(ranking_method, str) or not ranking_method.strip():
+        raise _invalid('ranking_method', caller, 'Declare a nonempty ranking method.')
+    return ranking_method
+
+
 def digest_result(result, caller=None, native_view=None, native_constructor=None):
     from bindingmt.core.results import DockingResult
 
@@ -948,6 +954,8 @@ ARGUMENT_DIGESTERS = {
     'evaluations': _mapping('evaluations'),
     'baseline_evaluations': _mapping('baseline_evaluations'),
     'candidate_evaluations': _mapping('candidate_evaluations'),
+    'orders': _mapping('orders'),
+    'ranking_method': digest_ranking_method,
     'failures': digest_failures,
     'result': digest_result,
     'other_result': digest_other_result,

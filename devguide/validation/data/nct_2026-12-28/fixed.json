@@ -1,0 +1,401 @@
+{
+  "physical_template_sha256": "e3c17ad52ce709a11cef464f699f7b5b6464c1ae7344f33aadf6917a1d7e5428",
+  "methods": {
+    "vina": {
+      "schema_version": "1.0",
+      "method": "AutoDock Vina/vina",
+      "method_version": "1.2.7",
+      "component": "lig_inter",
+      "kind": "empirical",
+      "unit": "kilocalorie / mole",
+      "preferred_direction": null,
+      "context": {
+        "reference_energy_policy": "native_current_conformation",
+        "stage": "scoring",
+        "receptor_sha256": "9b76ee48f4630d6ac70053f9c06876aee9772c8b2e67be715eb52cd5dad07208",
+        "backend_box": {
+          "center": [
+            83.64,
+            69.684,
+            -10.124
+          ],
+          "size": [
+            15.0,
+            15.0,
+            15.0
+          ],
+          "unit": "angstrom"
+        },
+        "weights": [
+          -0.035579,
+          -0.005156,
+          0.840245,
+          -0.035069,
+          -0.587439,
+          50.0,
+          0.05846
+        ],
+        "grid_spacing": {
+          "value": 0.375,
+          "unit": "angstrom"
+        },
+        "preparation_assessment": {
+          "receptor": "unassessed",
+          "partner": "unassessed"
+        }
+      },
+      "producer": {
+        "backend": "vina",
+        "backend_version": "1.2.7",
+        "bindingmt_version": "0.5.0+30.gf76d21fc",
+        "molsysmt_version": "0+unknown",
+        "applied_parameters": {
+          "scoring": "vina",
+          "cpu": 1,
+          "seed": 123,
+          "allow_provisional_preparation": false,
+          "capture_backend_inputs": true,
+          "collect_timings": false
+        }
+      }
+    },
+    "vinardo": {
+      "schema_version": "1.0",
+      "method": "AutoDock Vina/vinardo",
+      "method_version": "1.2.7",
+      "component": "lig_inter",
+      "kind": "empirical",
+      "unit": "kilocalorie / mole",
+      "preferred_direction": null,
+      "context": {
+        "reference_energy_policy": "native_current_conformation",
+        "stage": "scoring",
+        "receptor_sha256": "9b76ee48f4630d6ac70053f9c06876aee9772c8b2e67be715eb52cd5dad07208",
+        "backend_box": {
+          "center": [
+            83.64,
+            69.684,
+            -10.124
+          ],
+          "size": [
+            15.0,
+            15.0,
+            15.0
+          ],
+          "unit": "angstrom"
+        },
+        "weights": [
+          -0.045,
+          0.8,
+          -0.035,
+          -0.6,
+          50.0,
+          0.05846
+        ],
+        "grid_spacing": {
+          "value": 0.375,
+          "unit": "angstrom"
+        },
+        "preparation_assessment": {
+          "receptor": "unassessed",
+          "partner": "unassessed"
+        }
+      },
+      "producer": {
+        "backend": "vina",
+        "backend_version": "1.2.7",
+        "bindingmt_version": "0.5.0+30.gf76d21fc",
+        "molsysmt_version": "0+unknown",
+        "applied_parameters": {
+          "scoring": "vinardo",
+          "cpu": 1,
+          "seed": 123,
+          "allow_provisional_preparation": false,
+          "capture_backend_inputs": true,
+          "collect_timings": false
+        }
+      }
+    }
+  },
+  "efforts": {
+    "1": {
+      "dry": {
+        "123": {
+          "raw_sha256": "e591ef0c419a54539b20ebac0d04c06d7d8f3296d233d3f8e52660925c85689d",
+          "poses": [
+            {
+              "pose_id": "dry-123-1",
+              "coordinates_sha256": "9d4f5b1c065841fca4576bd52b6972c0ea46c012ecff572571f9bcd2d4b68b00",
+              "partner_sha256": "836956b2d77ff1d6badbc83044ca601b51399b983b94475c9978e5f898a33273",
+              "lig_inter": {
+                "vina": -4.82,
+                "vinardo": -2.584
+              }
+            },
+            {
+              "pose_id": "dry-123-2",
+              "coordinates_sha256": "ae75352529b8498cf8c22d0188a284a01b4e2cf37cf64ba7dd52c51cce5c38fb",
+              "partner_sha256": "b452712455b3cc8058aa28b612c9e0cea5297f9ecb7e3d9f9709348e2181134d",
+              "lig_inter": {
+                "vina": -5.995,
+                "vinardo": -4.047
+              }
+            }
+          ]
+        },
+        "124": {
+          "raw_sha256": "4cd475e103f1e6e8fef611136366222983b6438f1cf196ba94e905ba7cda4602",
+          "poses": [
+            {
+              "pose_id": "dry-124-1",
+              "coordinates_sha256": "f68205f1a2cc98bc8f8f1846e263ca963310d3bd94d50bc3244b43ccd096c1cd",
+              "partner_sha256": "a4fe98e19ff7180bea7e8738830ad6063d6f30a833bf32f4a800839ce2b3f49d",
+              "lig_inter": {
+                "vina": -4.841,
+                "vinardo": -2.61
+              }
+            },
+            {
+              "pose_id": "dry-124-2",
+              "coordinates_sha256": "b5ea9eb3c5c9557747759ee13284d6b9b57e3bc77b347fb9263a90656f2cb6b6",
+              "partner_sha256": "0bb3a256f64507508de6691d613b761da414debf9db14211bc6ba997735a3dd8",
+              "lig_inter": {
+                "vina": -4.216,
+                "vinardo": -2.235
+              }
+            }
+          ]
+        },
+        "125": {
+          "raw_sha256": "6a0d334d3319da7a9f0591749385fe6432f40570bc805b976c02b40e5e2273d3",
+          "poses": [
+            {
+              "pose_id": "dry-125-1",
+              "coordinates_sha256": "16dec6aa199b7447e3d47d4ad93bf6ee075e51aacc3ddcfa14f7fa80c8e3ccc0",
+              "partner_sha256": "89b3f72dc7139c87ddf320200494f08241c21aee5fb4c93b84f4a8fd7f6b2d25",
+              "lig_inter": {
+                "vina": -4.812,
+                "vinardo": -2.564
+              }
+            },
+            {
+              "pose_id": "dry-125-2",
+              "coordinates_sha256": "bbfa04e595d360586c46ff473ce5467bba395b8a5b2d0528fa8f2873fbee9fa6",
+              "partner_sha256": "7efa5a309435dbc28d425d70f7c225fde7a78cf286cfdbef9510b873b5bc1d4d",
+              "lig_inter": {
+                "vina": -5.487,
+                "vinardo": -4.057
+              }
+            }
+          ]
+        }
+      },
+      "hydrated": {
+        "123": {
+          "raw_sha256": "dd6621344aaded47e8e8d9f77816077ac0b6325a5726cd4dd0b5d2cfb51648c5",
+          "poses": [
+            {
+              "pose_id": "hydrated-123-1",
+              "coordinates_sha256": "c79b2f1ab6e9eed70768cb74e6d5b56cf7ce6e0bc761265997266ee881894e6f",
+              "partner_sha256": "d133dc77500674abab51a849aad13d42aa325ab014a12640f03942463bfe2f9b",
+              "lig_inter": {
+                "vina": -5.136,
+                "vinardo": -3.031
+              }
+            },
+            {
+              "pose_id": "hydrated-123-2",
+              "coordinates_sha256": "3f5f2ff170f82d1086a3caa35c38daecce9a7c6999c29a7041344e5440a52c40",
+              "partner_sha256": "2ffb0182829ce834375dbc52b58ff98b8a7e71e65aa94f53b56dbb186d102ce4",
+              "lig_inter": {
+                "vina": -5.122,
+                "vinardo": -2.511
+              }
+            }
+          ]
+        },
+        "124": {
+          "raw_sha256": "49b6fddf5e01de4356509a420a57dc9ce48c781e855031b0158d1bd0204a7328",
+          "poses": [
+            {
+              "pose_id": "hydrated-124-1",
+              "coordinates_sha256": "602de37cad53eb54ecf001a80bcbcd3085001153256c9d093c454365273daf6d",
+              "partner_sha256": "966f65bee14d51be298bc0cf91de9194869e46eda1777b3f07beaba3a9854f92",
+              "lig_inter": {
+                "vina": -5.121,
+                "vinardo": -3.009
+              }
+            },
+            {
+              "pose_id": "hydrated-124-2",
+              "coordinates_sha256": "8694bd1209ca5ee1f3d37b91a2934f95d4aab2477f04d311f6dfafdcc1901c99",
+              "partner_sha256": "3d906bbc3226d7d1f310255da1ba68c1698778582d8c2ade699b317390dabc96",
+              "lig_inter": {
+                "vina": -5.982,
+                "vinardo": -4.877
+              }
+            }
+          ]
+        },
+        "125": {
+          "raw_sha256": "105817c6911e9dbd760a0fe3a848a68eac97dacbe499238adf4c23465f2d0dcf",
+          "poses": [
+            {
+              "pose_id": "hydrated-125-1",
+              "coordinates_sha256": "cddc58694fc8e213651e2006668edb39e68fdb7722e9bc426501dd5734247792",
+              "partner_sha256": "855a3fb47ab6b1cd784e27ecdfc0a06692fb5a36fe15623361f4eff5e748b789",
+              "lig_inter": {
+                "vina": -5.116,
+                "vinardo": -2.964
+              }
+            }
+          ]
+        }
+      }
+    },
+    "8": {
+      "dry": {
+        "123": {
+          "raw_sha256": "a05f39f44d438b5dd3ed890f8c62082c70d9050582f2f9a223ebaf7a017e96ab",
+          "poses": [
+            {
+              "pose_id": "dry-123-1",
+              "coordinates_sha256": "f2e19bf31cc36d8aacea87e7df551f2174d21a43b28a34aa2308068e6d3a2a32",
+              "partner_sha256": "eb18138b496aa3b55f56e84bf7d1b44efc8f522bb6ff657121ded9054b192082",
+              "lig_inter": {
+                "vina": -4.829,
+                "vinardo": -2.618
+              }
+            },
+            {
+              "pose_id": "dry-123-2",
+              "coordinates_sha256": "0c6d63cf24e7dc1bde033ebda007585f7c16c4927e3e9d20254c5ac458778b9a",
+              "partner_sha256": "fb3eafe9720b097bb54edb3e2c7fec2c428e0bb76abff468c7e7b714de2c25ef",
+              "lig_inter": {
+                "vina": -5.562,
+                "vinardo": -4.198
+              }
+            }
+          ]
+        },
+        "124": {
+          "raw_sha256": "3dead1ddb5ea7fea68f8242f1668824c6d778b710f0fec90b156e359b497b2a5",
+          "poses": [
+            {
+              "pose_id": "dry-124-1",
+              "coordinates_sha256": "f68205f1a2cc98bc8f8f1846e263ca963310d3bd94d50bc3244b43ccd096c1cd",
+              "partner_sha256": "a4fe98e19ff7180bea7e8738830ad6063d6f30a833bf32f4a800839ce2b3f49d",
+              "lig_inter": {
+                "vina": -4.841,
+                "vinardo": -2.61
+              }
+            },
+            {
+              "pose_id": "dry-124-2",
+              "coordinates_sha256": "1a8b6cb240039f998b23c3a167e26d6e23ba27a8d5f08bc19ea89588afa757dd",
+              "partner_sha256": "e666f2e6d8c17c7a5ea91306edbecb04c7b2f8d89bf72105087a5c511fe62989",
+              "lig_inter": {
+                "vina": -5.904,
+                "vinardo": -3.915
+              }
+            }
+          ]
+        },
+        "125": {
+          "raw_sha256": "a9a6cecca1923970572b05d7590f055dd7ea5139b8e3bf3a98a3c76bc241739a",
+          "poses": [
+            {
+              "pose_id": "dry-125-1",
+              "coordinates_sha256": "203abfc383f97bd9c4217e4297aff51e302e915294adf1be27d4083da601d686",
+              "partner_sha256": "395ee94ae734eecd7856ee756813dfe333ad09fc7c74a4859a9df1dcc7b94071",
+              "lig_inter": {
+                "vina": -4.826,
+                "vinardo": -2.581
+              }
+            },
+            {
+              "pose_id": "dry-125-2",
+              "coordinates_sha256": "bbfa04e595d360586c46ff473ce5467bba395b8a5b2d0528fa8f2873fbee9fa6",
+              "partner_sha256": "7efa5a309435dbc28d425d70f7c225fde7a78cf286cfdbef9510b873b5bc1d4d",
+              "lig_inter": {
+                "vina": -5.487,
+                "vinardo": -4.057
+              }
+            }
+          ]
+        }
+      },
+      "hydrated": {
+        "123": {
+          "raw_sha256": "39732d6d3b990488a71bae098a35c3e6dc6ccfee4f6be43ab8c575a2209f22c3",
+          "poses": [
+            {
+              "pose_id": "hydrated-123-1",
+              "coordinates_sha256": "12a037818a2c10239d28ce9de3230b47a859df06ef7b27e8d7811bd582c9fd2e",
+              "partner_sha256": "88c276b7bbce87456902db284bb040eb924bdc5e9381854e719d5e5764bbf1d0",
+              "lig_inter": {
+                "vina": -5.131,
+                "vinardo": -3.013
+              }
+            },
+            {
+              "pose_id": "hydrated-123-2",
+              "coordinates_sha256": "d8b6e152ceb755b22793a5f52a652702c2332f66a31ce299bd939cdf52f78586",
+              "partner_sha256": "9d2170d408257e15a149593bb6e421972959b4fa8a77347ff7b14355ff473c1f",
+              "lig_inter": {
+                "vina": -4.94,
+                "vinardo": -2.833
+              }
+            }
+          ]
+        },
+        "124": {
+          "raw_sha256": "78ab3ab0980c242fbd62fdfecb606800538d42983ef52b3eaab3a7c2fc793be8",
+          "poses": [
+            {
+              "pose_id": "hydrated-124-1",
+              "coordinates_sha256": "602de37cad53eb54ecf001a80bcbcd3085001153256c9d093c454365273daf6d",
+              "partner_sha256": "966f65bee14d51be298bc0cf91de9194869e46eda1777b3f07beaba3a9854f92",
+              "lig_inter": {
+                "vina": -5.121,
+                "vinardo": -3.009
+              }
+            },
+            {
+              "pose_id": "hydrated-124-2",
+              "coordinates_sha256": "11ea27200e2a1a517cac5db5240cd224f70ef9a1bb88c4b23308014a69f60591",
+              "partner_sha256": "7ff8c02dd5ac1f66e8bb02cc6a35062a580661996aab4e7db35e47dcdba43915",
+              "lig_inter": {
+                "vina": -5.896,
+                "vinardo": -4.481
+              }
+            }
+          ]
+        },
+        "125": {
+          "raw_sha256": "69678dafe21a461f201b60995407832fbc40146de29caaccdacb3605bbdd2177",
+          "poses": [
+            {
+              "pose_id": "hydrated-125-1",
+              "coordinates_sha256": "3da5da96ac5fc3298780e361ec955d8a2762ba44792ce7ed5134c263a457496b",
+              "partner_sha256": "04abc8049b42e10a2b250adc78d00171694b37e360b4ed028578975444c0668d",
+              "lig_inter": {
+                "vina": -5.148,
+                "vinardo": -3.05
+              }
+            },
+            {
+              "pose_id": "hydrated-125-2",
+              "coordinates_sha256": "bae2544e15c2d0bc991bfe7b3deebb217ab614fcfdc525ffc588bbbd54a35d57",
+              "partner_sha256": "a7d92b8f565d29f35ee8fbbca2aeb6441fed897457e03bea072d2119d65c9be8",
+              "lig_inter": {
+                "vina": -3.069,
+                "vinardo": -0.775
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

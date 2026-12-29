@@ -110,13 +110,13 @@ Include the W map only with the two generated sites. Validate every
 common map against [its digest](../autodock4_maps_2026-12-28/maps.json).
 The two effort-1 outputs for seed 123 match the previous hashes.
 The reader checks original engine output before any `dry.py` processing.
-BindingMT does not run hydrated AD4 through `dock`, select waters,
-compare the native scores across preparations or rescore these poses.
+This experiment used external AD4. Water selection and comparisons
+of native scores across preparations remain outside its scope.
 
-**BindingMT next** separate ranking from availability on an independent
-pocket. Keep the atom map, cutoff, primary effort, pose limit and seeds
-fixed before measuring recovery. A future ranking experiment should
-reopen these same poses and report losses as well as gains. Keep
+The [subsequent fixed scoring check](ranking.md) reopened these
+same poses and measured changes in ordering and first-pose RMSD.
+For an independent pocket, fix the atom map, cutoff, primary effort,
+pose limit, seeds and ordering policy before measuring recovery. Keep
 [rotatable waters and placement during search](../../water_docking.md#comparing-the-approaches)
 as separate mechanisms.
 
@@ -202,4 +202,5 @@ same environment and a fresh destination.
 For fresh pm/fs results, pass `--pm` to `check.py` with the
 appropriate `--effort` and the same input paths as `recheck.sh`.
 The original exports and producer scripts stay under BindingMT custody
-until the next independent pocket or the first AD4 ranking comparison.
+through the next independent pocket or adapter review. The
+[ranking follow-up](ranking.md) reused and verified the same raw inputs.

@@ -105,8 +105,29 @@ At effort one, each protocol recovered a different seed. At effort
 eight, both recovered only seed 124. All four hits were second.
 The 752-test selection passed locally. BindingMT retains the
 [raw evidence](../validation/data/nct_2026-12-28/README.md#replay-on-ixtlilton).
-Next test ranking on unchanged poses and a fixed protocol on another
-pocket. The experiment cannot support automatic water selection.
+The experiment cannot support automatic water selection.
+
+### Ranking on the same returned poses on 28 December 2026
+
+[`evaluate_reranking`](../../examples/binding_cases/reranking.md)
+accepts a complete alternative order for each original evaluation.
+It checks pose IDs and measured coordinate digests, then reports
+top-N gains and losses and changes in first-pose RMSD. BindingMT
+owns the ranking question. MolSysMT reads generated sites and
+projects the physical coordinates onto the prepared template.
+
+The [fixed scoring check](../validation/data/nct_2026-12-28/ranking.md)
+used BindingMT `f76d21fc`, MolSysMT `1e838a15` and Vina 1.2.7.
+Vina and Vinardo `lig_inter` independently gave the same seven
+reversals, four top-one gains and three worse misses. All 46
+captures passed the offline audit and 937 focused tests passed.
+No full-suite, installed or hosted validation for this change.
+
+**BindingMT next** specify the paired adapter test. Reuse the verified
+maps and two raw seed-123 controls, require physical/W identities
+and preserve the input hashes. Reject missing or inconsistent maps
+before search. Keep water decisions and an independently selected
+pocket open under the [working breakdown](../checkpoints/2026-12-28_progress.md#water-docking).
 
 ## Installed public nine-atom evaluation delivered — 2026-11-03
 
