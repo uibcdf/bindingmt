@@ -6,13 +6,21 @@ workflow under study directly. To inspect the original producers of
 11 panel receipts, [restore their incremental bundle](shared_development_data.md#recovering-the-040-panel-producers)
 in a disposable repository. The former local branch is unnecessary.
 
-Resume 7LA9 with the [solvent cookbook](../examples/binding_cases/solvent.md).
+Resume with the [fixed-water recipe](../examples/binding_cases/fixed_waters.md)
+and [replay](validation/data/fixed_waters_2026-12-28/README.md#replay).
+Run `tests/test_fixed_waters.py` with RDKit and Vina. The 320 focused
+tests passed locally. No full suite or hosted CI ran. Use
+`fixed-waters-20261228/` for H/556, the producer records and the
+synthetic `dock_many` exercise. Next test the [matched-pair checks](pending_proposals/select_molecular_states_and_record_preparation_decisions_for_docking.md#fixed-waters-in-rigid-receptors)
+under [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2).
+
+For 7LA9 start with the [solvent cookbook](../examples/binding_cases/solvent.md).
 The two summaries are in Git. [Recalculate the 24 interfaces](validation/data/openplbind_7la9_solvent_2026-12-28/README.md#replay-offline)
 from the original dimer inputs using MolSysMT `942c8483`. Compare
 with `openplbind-7la9-solvent-20261228/`. Tyr97 has one nearby
-water next to XR7 on each of six chains in one crystal. Next
-[compare their positions](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
-using equivalent protein atoms. Four example cells and 514 focused
+water next to XR7 on each of six chains in one crystal. The
+[position comparison](validation/data/fixed_waters_2026-12-28/README.md#limits-of-observed-oxygen-positions)
+keeps those waters outside the fit. Four earlier example cells and 514 focused
 tests passed locally. No full suite or hosted validation ran.
 
 For the separate receptor models, [reopen the Leu164 controls](validation/data/openplbind_7la9_leu164_2026-12-27/README.md#replay-offline)

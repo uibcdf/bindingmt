@@ -579,6 +579,23 @@ without shared inputs. All 24 interface calculations matched on
 readback and 514 focused tests passed locally. No full suite,
 remote validation or docking ran.
 
+### Fixed-water receptor checks on 28 December 2026
+
+[BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2) now
+accepts modeled waters in `prepare_receptor`. The [replay](../validation/data/fixed_waters_2026-12-28/README.md)
+matched the prior 7U2Z dry and three-water PDBQT bytes. Selecting
+only H/556 moved that molecule to serials 3409–3411. Vina read the
+result. No new reference search ran. All 320 focused tests passed.
+The [cookbook](../../examples/binding_cases/fixed_waters.md) demonstrates
+the reusable route.
+
+All six BRD4 chains supply the same 48 backbone atoms across the
+twelve shared contact residues. The [15 oxygen separations](../validation/data/fixed_waters_2026-12-28/positions.json)
+span 0.042–0.297 Å after fitting to C and 0.051–0.282 Å with Cα alone.
+The fits exclude Tyr97, waters and XR7. Raw 7LA9 fails the full-graph
+requirement. This within-crystal observation leaves the retention
+decision open.
+
 ## Acceptance and next action
 
 - For 7U2Z, preserve the prepared inputs and observed contact Site and
@@ -590,11 +607,8 @@ remote validation or docking ran.
   Use one orientation per site in a physical model. Retain the original
   observations and the separately confirmed provider revision.
 - Keep the 7LA9 observation, neutral XR7 hypothesis and receptor
-  models separate. Next compare the [six observed waters](../validation/data/openplbind_7la9_solvent_2026-12-28/tyr97.json)
-  after fitting equivalent BRD4 atoms through MolSysMT.
-  Check coverage of the [twelve shared contact residues](../validation/data/openplbind_7la9_2026-12-27/README.md#direct-contacts)
-  before choosing the fit. Exclude XR7, waters and Tyr97 from the
-  fit. Keep JA 312 and LA 302 paired for a later solvent control.
+  models separate. Keep JA 312 and LA 302 paired for a later solvent
+  control based on the [six observed waters](../validation/data/openplbind_7la9_solvent_2026-12-28/tyr97.json).
   Keep JA 301 separate. No hydrogen bonding or retention is inferred.
   BindingMT owns solvent and boundary choices. Recheck [capped
   chemistry](https://git.uibcdf.org/MolI/molsysmt/issues/655) before

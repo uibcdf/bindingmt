@@ -17,6 +17,35 @@ supersedes: []
 **Reported:** 2026-09-22, from the MolSysMT–BindingMT Vina preparation and conversion review.
 **Status:** Partial; BindingMT Core MVP work.
 
+## Fixed waters in rigid receptors
+
+28 December 2026 · [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2)
+· [Worked example](../../examples/binding_cases/fixed_waters.md)
+· [Checks and replay](../validation/data/fixed_waters_2026-12-28/README.md)
+
+`prepare_receptor(fixed_waters=...)` now accepts an explicit water
+selection on the same modeled structure as the receptor. MolSysMT
+recognizes the complete neutral molecules before extraction. BindingMT
+requires a separate base selection, retains each O and both H as rigid
+atoms, and checks the projected AutoDock types and correspondence.
+An omitted option preserves previous calls. See the [regression](../../tests/test_fixed_waters.py)
+for preassigned and explicitly requested preparation stages.
+
+Vina now copies both preparation metadata records. A caller edit after
+`dock` previously changed the live result. The regression checks
+that the live result, the saved result and the separate score of the
+input retain their own preparation evidence. The test uses synthetic
+molecules. [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100)
+supplies the real export and negative controls. The 320 focused tests
+passed locally. No full suite, installed or hosted qualification ran.
+
+BindingMT owns the next step. Check paired `dock_many` outcomes after
+reopening. Match the protein, ligand, box, protocol and seed and identify
+which complete waters changed, including runs with different PDBQT serials.
+Reject a changed protein or ligand before attributing pose differences
+to waters. Keep molecular comparison in MolSysMT. General cofactor,
+protonation and mobile-water treatment remain open.
+
 ## Installed public nine-atom evaluation delivered — 2026-11-03
 
 [The registered evaluation](../validation/installed_3ptb_evaluation.md) completes

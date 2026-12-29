@@ -635,6 +635,15 @@ For 0.6.0 development, use the local editable checkouts in
 it affects the workflow being studied. Keep the original source revisions
 and inputs attached to each recorded result.
 
+The immediate product work is [rigid receptor preparation](pending_proposals/select_molecular_states_and_record_preparation_decisions_for_docking.md#fixed-waters-in-rigid-receptors)
+under [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2).
+Use [`fixed_waters`](../examples/binding_cases/fixed_waters.md) to
+retain modeled waters. The [checks](validation/data/fixed_waters_2026-12-28/README.md)
+reproduce both earlier 7U2Z receptor inputs and isolate H/556.
+The 320 focused tests passed locally. Next verify that reopened paired
+`dock_many` results differ only in the requested water set before comparing
+poses. Include deliberately changed ligand and protein controls.
+
 Under [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100),
 the [7U2Z overlay](validation/data/openplbind_7u2z_review_2026-12-27/README.md#what-the-fixed-water-positions-show)
 found that all five dry poses overlap deposited waters H/556 and H/565.
@@ -673,8 +682,9 @@ The [solvent comparison](validation/data/openplbind_7la9_solvent_2026-12-28/READ
 found three waters at 3.5 Å near N or O atoms of both partners.
 One water per chain contacts both Tyr97 OH and an XR7 oxygen
 within 3 Å across all three dimers of the same crystal.
-Next [compare the six water positions](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
-after a protein-only fit.
+The [protein-only fits](validation/data/fixed_waters_2026-12-28/README.md#limits-of-observed-oxygen-positions)
+place the six oxygens within 0.2971 Å of each other. These observations
+have no indexed water hydrogens.
 Require [capped chemistry](https://git.uibcdf.org/MolI/molsysmt/issues/655)
 before considering these models for docking.
 The [cookbook](../examples/binding_cases/chemical_state.md) contrasts

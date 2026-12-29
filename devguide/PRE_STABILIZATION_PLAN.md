@@ -4,6 +4,14 @@ Continue [scientific work](ROADMAP.md#current-operational-plan) with local
 editable installations. The maintainer deferred installation qualification
 while the suite is in development.
 
+[BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2) now
+supports [explicit fixed-water receptors](../examples/binding_cases/fixed_waters.md)
+in development. The [320 focused tests and reference checks](validation/data/fixed_waters_2026-12-28/README.md)
+cover the rigid receptor and preparation record. Next check matched
+`dock_many` inputs across water selections, including rejection of a
+changed base receptor or ligand. Keep automatic water choice and
+displacement outside this profile. Full and remote validation remain open.
+
 The [private 0.5.0 source](releases/0.5.0.md) at `e4bba9a4` passed the
 Linux Python 3.14 suite with 4,559 tests and zero skips. The
 [installed checks](validation/data/source_0_5_0_2026-12-27/README.md)
@@ -62,9 +70,10 @@ kept the site fixed and replaced two observed E positions only on
 model copies. One additional geometry passed the 0.35 Å local
 screen. The [solvent study](validation/data/openplbind_7la9_solvent_2026-12-28/README.md)
 found a water near Tyr97 and XR7 on each of the six chains in the
-three author dimers. The site definition stays fixed. [Compare
-the water positions and review terminal chemistry](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
-before docking. The [cookbook](../examples/binding_cases/solvent.md)
+three author dimers. The site definition stays fixed. The [fit
+and preparation check](validation/data/fixed_waters_2026-12-28/README.md#limits-of-observed-oxygen-positions)
+leaves [terminal chemistry](pending_proposals/qualify_openplbind_references.md#acceptance-and-next-action)
+open. The earlier [cookbook](../examples/binding_cases/solvent.md)
 and 514 focused tests passed locally. No full suite or hosted workflow ran.
 
 The [1SUX pilot](archive/compare_reported_binding_sites.md)

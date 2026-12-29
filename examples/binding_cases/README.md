@@ -8,6 +8,7 @@ results and follow the links to the measurements without any local files.
 | --- | --- | --- |
 | Why do two residue lists disagree? | [1SUX · BTS](#1sux) | Measure contacts and one closest pair on a dimer. |
 | Did retaining waters change the result? | [7U2Z · L7C](#7u2z) | Read the saved contact counts for the first poses of four paired searches. |
+| How do I keep only selected waters during docking? | [Fixed waters](fixed_waters.md) | Prepare two receptors, check water identities and define a paired Vina run. |
 | Are there four sites or four ligand placements? | [7QC5 · AQI](#7qc5) | Build the tetramer and measure one orientation at a time. |
 | What would I miss by keeping only one chain? | [7LA9 · XR7](#7la9) | Measure both chains and project a single protein site. |
 | Which waters lie close to both partners? | [7LA9 · Tyr97 and XR7](solvent.md) | Inspect four cutoffs and three dimers using only the saved tables in Git. |
@@ -16,7 +17,8 @@ Use the [local development environment](../../devguide/MACHINE_HANDOFF.md).
 The code uses experimental source APIs. MolSysMT manages the molecules,
 assembly, correspondence and geometry. BindingMT records the participants,
 contact definition and interpretation of a site. Distances below are in
-ångströms (Å) in the deposited frame. No recipe starts a docking engine.
+ångströms (Å) in the deposited frame. The fixed-water recipe separates
+preparation from an optional call that starts two searches.
 
 Before using a ligand for preparation, try the [chemical reference
 recipe](chemical_state.md). It compares a successful L7C assignment

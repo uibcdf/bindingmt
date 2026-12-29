@@ -1,0 +1,238 @@
+{
+  "source": "859e94a303797cd166d2ddcd0cb7f3778ce1f0e958f0c0916f8191a1c0659954",
+  "observations": "93333fa67b8a4d5da1902080e2fe353d1715ed74cf6290372a497017df0f70e4",
+  "chains": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "reference": "C",
+  "residues": [
+    "81TRP",
+    "82PRO",
+    "83PHE",
+    "85GLN",
+    "86PRO",
+    "87VAL",
+    "88ASP",
+    "91LYS",
+    "92LEU",
+    "94LEU",
+    "140ASN",
+    "146ILE"
+  ],
+  "waters": {
+    "A": {
+      "source_index": 5570,
+      "chain": "HA",
+      "group": "303",
+      "name": "O"
+    },
+    "B": {
+      "source_index": 5641,
+      "chain": "IA",
+      "group": "316",
+      "name": "O"
+    },
+    "C": {
+      "source_index": 5690,
+      "chain": "JA",
+      "group": "312",
+      "name": "O"
+    },
+    "D": {
+      "source_index": 5726,
+      "chain": "KA",
+      "group": "305",
+      "name": "O"
+    },
+    "E": {
+      "source_index": 5779,
+      "chain": "LA",
+      "group": "302",
+      "name": "O"
+    },
+    "F": {
+      "source_index": 5808,
+      "chain": "MA",
+      "group": "301",
+      "name": "O"
+    }
+  },
+  "pairs": [
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "BC",
+    "BD",
+    "BE",
+    "BF",
+    "CD",
+    "CE",
+    "CF",
+    "DE",
+    "DF",
+    "EF"
+  ],
+  "backbone": {
+    "n_atoms": 48,
+    "rmsd": {
+      "manifest": {
+        "format": "qrec/0.3",
+        "field": "7LA9.fit_rmsd",
+        "unit": "angstrom",
+        "si": {
+          "factor": 1e-10,
+          "offset": 0.0,
+          "exponents": {
+            "m": 1
+          }
+        },
+        "dtype": "float64",
+        "shape": [
+          6
+        ],
+        "blocks": [
+          6
+        ]
+      },
+      "values": [
+        0.162214,
+        0.049992,
+        0.0,
+        0.180899,
+        0.249166,
+        0.260772
+      ],
+      "block_digests": [
+        "blake2b-128:ed02e36a883b0345245e91c12287a70a"
+      ],
+      "digest": "blake2b-128:641b1da9e3f586721ed72feacf7e0b0a"
+    },
+    "oxygen": {
+      "manifest": {
+        "format": "qrec/0.3",
+        "field": "7LA9.oxygen_separation",
+        "unit": "angstrom",
+        "si": {
+          "factor": 1e-10,
+          "offset": 0.0,
+          "exponents": {
+            "m": 1
+          }
+        },
+        "dtype": "float64",
+        "shape": [
+          15
+        ],
+        "blocks": [
+          15
+        ]
+      },
+      "values": [
+        0.21213,
+        0.2748,
+        0.041582,
+        0.228377,
+        0.297005,
+        0.132999,
+        0.185121,
+        0.103503,
+        0.1405,
+        0.238806,
+        0.125795,
+        0.171435,
+        0.190527,
+        0.262155,
+        0.080905
+      ],
+      "block_digests": [
+        "blake2b-128:f45637d071c7456818044a03d606a1a9"
+      ],
+      "digest": "blake2b-128:e14a3555837a16e00e18ce15f9c2ec6c"
+    }
+  },
+  "ca": {
+    "n_atoms": 12,
+    "rmsd": {
+      "manifest": {
+        "format": "qrec/0.3",
+        "field": "7LA9.fit_rmsd",
+        "unit": "angstrom",
+        "si": {
+          "factor": 1e-10,
+          "offset": 0.0,
+          "exponents": {
+            "m": 1
+          }
+        },
+        "dtype": "float64",
+        "shape": [
+          6
+        ],
+        "blocks": [
+          6
+        ]
+      },
+      "values": [
+        0.156727,
+        0.04257,
+        0.0,
+        0.161539,
+        0.20506,
+        0.237213
+      ],
+      "block_digests": [
+        "blake2b-128:7c1a4b027894fe96a21851fcf5552585"
+      ],
+      "digest": "blake2b-128:30168b6ac13b441a0b5593cfeb927625"
+    },
+    "oxygen": {
+      "manifest": {
+        "format": "qrec/0.3",
+        "field": "7LA9.oxygen_separation",
+        "unit": "angstrom",
+        "si": {
+          "factor": 1e-10,
+          "offset": 0.0,
+          "exponents": {
+            "m": 1
+          }
+        },
+        "dtype": "float64",
+        "shape": [
+          15
+        ],
+        "blocks": [
+          15
+        ]
+      },
+      "values": [
+        0.21708,
+        0.282119,
+        0.052116,
+        0.214206,
+        0.279916,
+        0.124518,
+        0.181527,
+        0.05131,
+        0.089671,
+        0.233612,
+        0.093981,
+        0.133915,
+        0.17379,
+        0.247293,
+        0.084521
+      ],
+      "block_digests": [
+        "blake2b-128:b41e7ecfc87112d13b9e028f2e372d06"
+      ],
+      "digest": "blake2b-128:bf6c5566ead114b5dd2577598ef881fe"
+    }
+  }
+}

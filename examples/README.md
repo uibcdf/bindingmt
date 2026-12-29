@@ -6,6 +6,11 @@ Use the [development checkout](../devguide/README.md) and the
 [shared data guide](../devguide/shared_development_data.md) for the private
 archives on Ixtlilton.
 
+[Keep selected waters in a rigid receptor](binding_cases/fixed_waters.md)
+with `prepare_receptor(fixed_waters=...)`. Follow a water from the
+modeled input to its three PDBQT rows, then set up a comparison with
+the same ligand, box and protocol using `dock_many`.
+
 The [binding site cookbook](binding_cases/README.md) covers four
 structures with worked examples. [Start with 1SUX](binding_cases/README.md#1sux)
 using the PDB included with MolSysMT. No network or shared archive is

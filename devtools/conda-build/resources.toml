@@ -92,6 +92,7 @@ required_paths = [
   "site-packages/bindingmt/interactions.py",
   "site-packages/bindingmt/preparation/__init__.py",
   "site-packages/bindingmt/preparation/_export.py",
+  "site-packages/bindingmt/preparation/_fixed_waters.py",
   "site-packages/bindingmt/preparation/_molsys.py",
   "site-packages/bindingmt/preparation/_stages.py",
   "site-packages/bindingmt/preparation/_temporary_torsions.py",

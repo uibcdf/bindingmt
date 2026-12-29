@@ -919,6 +919,7 @@ ARGUMENT_DIGESTERS = {
     'active_torsion_bonds': digest_active_torsion_bonds,
     'molecular_system': _required_provider_input('molecular_system'),
     'selection': digest_selection,
+    'fixed_waters': _provider_owned,
     'state_id': digest_state_id,
     'torsion_dof': digest_torsion_dof,
 }

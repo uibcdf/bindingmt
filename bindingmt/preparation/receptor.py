@@ -10,6 +10,10 @@ from smonitor.integrations import context_extra
 
 from bindingmt._private.smonitor import ArgumentError, signal
 from bindingmt.preparation._export import render_pdbqt
+from bindingmt.preparation._fixed_waters import (
+    project_fixed_waters,
+    select_with_fixed_waters,
+)
 from bindingmt.preparation._molsys import (
     _native_coordinates_match,
     atom_metadata,
@@ -156,9 +160,10 @@ class PreparedReceptor:
 @arg_digest(config='bindingmt._argdigest')
 def prepare_receptor(
     molecular_system: Any,
-    selection: str = "molecule_type=='protein'",
+    selection: Any = "molecule_type=='protein'",
     state_id: str | None = None,
     *,
+    fixed_waters: Any = None,
     charge_options: dict[str, Any] | None = None,
     typing_options: dict[str, Any] | None = None,
 ) -> PreparedReceptor:
@@ -175,10 +180,17 @@ def prepare_receptor(
     ----------
     molecular_system : Any
         Molecular system in any format supported by MolSysMT (PDB, MolSys, file, etc.).
-    selection : str, default "molecule_type=='protein'"
-        Selection query identifying receptor atoms.
+    selection : MolSysMT atom selection, default "molecule_type=='protein'"
+        Base receptor atoms. Exclude waters here when using fixed_waters.
     state_id : str | None, optional
         Unique identifier for the prepared state. If None, an automatic ID is assigned.
+    fixed_waters : MolSysMT atom selection or None, optional
+        Retain these waters as rigid receptor atoms. Select each oxygen alone
+        or all three atoms on the same input as selection. MolSysMT must
+        recognize each neutral water with two indexed hydrogens on the full
+        chemical graph (requires RDKit). A deposited oxygen alone is insufficient.
+        No water is placed, oriented or displaced. None keeps selection unchanged
+        and skips water recognition.
     charge_options : mapping or None, optional
         Opt-in public MolSysMT charge assignment with an explicit named method,
         before requested typing. Complete finite source charges or this explicit
@@ -196,13 +208,21 @@ def prepare_receptor(
     -------
     PreparedReceptor
         The prepared receptor state with preserved atom identities and PDBQT rendering.
+        When requested, metadata['fixed_waters']['sites'] traces each O, H, H
+        from the input through selection and preparation to PDBQT serials.
     """
     import molsysmt as msm
 
     _, charge_options, typing_options = stage_options(
         None, charge_options, typing_options
     )
-    extracted = select_one_structure(molecular_system, selection)
+    waters = None
+    if fixed_waters is None:
+        extracted = select_one_structure(molecular_system, selection)
+    else:
+        extracted, selection, waters = select_with_fixed_waters(
+            molecular_system, selection, fixed_waters
+        )
     extracted, workflow = run_stages(extracted, None, charge_options, typing_options)
     n_atoms = msm.get(extracted, element='system', n_atoms=True)
 
@@ -227,6 +247,8 @@ def prepare_receptor(
     retained_gnames = [str(group_names[i]) for i in retained_indices]
     retained_gids = [int(group_ids[i]) for i in retained_indices]
     retained_types = list(msm.get(reduced, element='atom', atom_ff_type=True))
+    if waters is not None:
+        project_fixed_waters(waters, projection, retained_types)
     retained_charges = source_partial_charges(reduced, len(retained_indices))
     retained_coords = msm.get(reduced, element='atom', coordinates=True)[0]
 
@@ -242,6 +264,7 @@ def prepare_receptor(
         charges=retained_charges,
         metadata={
             'selection': selection,
+            **({'fixed_waters': waters} if waters is not None else {}),
             'source_n_atoms': int(n_atoms),
             'retained_n_atoms': len(retained_names),
             'retained_atom_indices': retained_indices,

@@ -3,6 +3,7 @@
 import json
 from collections import Counter
 from copy import deepcopy
+from numbers import Integral
 from typing import Any
 
 import molsysmt as msm
@@ -32,8 +33,10 @@ def autodock_element(atom_type: str) -> str:
     )
 
 
-def select_one_structure(molecular_system: Any, selection: Any) -> Any:
-    """Prepare one chosen chemical state and structure from a molecular input."""
+def resolve_one_structure(
+    molecular_system: Any, selection: Any
+) -> tuple[Any, list[int]]:
+    """Resolve a preparation selection on the intact single-structure input."""
     molsys = msm.convert(molecular_system, to_form='molsysmt.MolSys')
     n_structures = msm.get(molsys, element='system', n_structures=True)
     if n_structures != 1:
@@ -41,15 +44,30 @@ def select_one_structure(molecular_system: Any, selection: Any) -> Any:
             arg_name='molecular_system',
             reason='Preparation requires exactly one selected structure.',
         )
+    return molsys, preparation_indices(molsys, selection, 'selection')
+
+
+def preparation_indices(molsys: Any, selection: Any, argument: str) -> list[int]:
+    """Require one flat atom selection in the chosen structure."""
     indices = msm.select(
         molsys, selection=selection, structure_indices=0, chemical_state='structure'
     )
     if not indices:
         raise ArgumentError(
-            arg_name='selection',
+            arg_name=argument,
             reason=f"Selection '{selection}' did not match any atoms.",
         )
-    return msm.extract(molsys, selection=sorted(int(index) for index in indices))
+    if not all(isinstance(i, Integral) for i in indices):
+        raise ArgumentError(
+            arg_name=argument, reason='Supply one flat MolSysMT atom selection.'
+        )
+    return sorted(int(index) for index in indices)
+
+
+def select_one_structure(molecular_system: Any, selection: Any) -> Any:
+    """Prepare one chosen chemical state and structure from a molecular input."""
+    molsys, indices = resolve_one_structure(molecular_system, selection)
+    return msm.extract(molsys, selection=indices)
 
 
 def atom_metadata(

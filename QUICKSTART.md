@@ -21,6 +21,13 @@ or other unprepared inputs, follow the
 [molecular preparation walkthrough](devguide/validation/installed_3ptb_preparation.md)
 to declare the state and place hydrogens before this step.
 
+The example below uses a receptor-only input. For a protein in a larger
+modeled system, use the default protein selection and
+[choose individual fixed waters](examples/binding_cases/fixed_waters.md)
+with `prepare_receptor(system, fixed_waters=..., **preparation)`.
+Each water needs two indexed hydrogens. Keep the ligand outside the
+receptor. This option is available in the current development source.
+
 For installation use the [current source composition and receiving route](devguide/releases/0.1.0_source_install.md).
 The source dossier links the exact candidate, qualification and availability;
 a public Conda package is a separate milestone. The [development guide](devguide/DEVELOPMENT.md) describes

@@ -7,6 +7,7 @@ import os
 import tempfile
 import time
 from collections import Counter
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
@@ -435,7 +436,7 @@ class VinaBackend(DockingBackend):
             'receptor': {
                 'mode': receptor_mode,
                 'state_id': getattr(receptor, 'state_id', None),
-                'metadata': getattr(receptor, 'metadata', None),
+                'metadata': deepcopy(getattr(receptor, 'metadata', None)),
                 'assessment': receptor_assessment['assessment'],
                 'provisional_reasons': receptor_reasons,
                 'assessment_report': receptor_assessment,
@@ -443,7 +444,7 @@ class VinaBackend(DockingBackend):
             'partner': {
                 'mode': partner_mode,
                 'state_id': getattr(partner, 'state_id', None),
-                'metadata': getattr(partner, 'metadata', None),
+                'metadata': deepcopy(getattr(partner, 'metadata', None)),
                 'assessment': partner_assessment['assessment'],
                 'provisional_reasons': partner_reasons,
                 'assessment_report': partner_assessment,

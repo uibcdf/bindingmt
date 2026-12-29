@@ -2,6 +2,10 @@
 
 For 0.6.0, follow the [current development plan](ROADMAP.md#current-operational-plan)
 using the local editable suite in `MolI_dev@3.14`.
+For docking, [choose waters to retain](../examples/binding_cases/fixed_waters.md)
+with `prepare_receptor(fixed_waters=...)` and trace them through Vina.
+The [development checks](validation/data/fixed_waters_2026-12-28/README.md)
+cover dry, single-water and three-water export and the limits of raw observations.
 The [binding site cookbook](../examples/binding_cases/README.md)
 connects 1SUX, 7U2Z, 7QC5 and 7LA9 to the measurements below.
 The [chemical reference recipe](../examples/binding_cases/chemical_state.md)

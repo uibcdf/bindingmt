@@ -54,7 +54,7 @@ See the [validation checkpoint](checkpoints/2026-11-23_footprint_site.md) for th
 | Associate and recover a saved regional hypothesis | `BindingSite.with_pharmacophore`, `pharmacophore_association`, `load_pharmacophore` | Exact historical region, recognition context, inventory and owner hypothesis. Core Site reading works independently of the optional owner and assets. [Regional association](binding_site_pharmacophore_association.md) |
 | Describe a physical region | `BoxRegion` | Quantity-aware box construction. `from_selection` additionally reads a molecular system through MolSysMT. |
 | Declare molecular inputs | `DockingProblem`, `DockingProblem.for_redocking` | Resolve supported inputs/selections/states through MolSysMT. This can read/convert molecular data. |
-| Make explicit preparations | `prepare_receptor`, `prepare_ligand` | Molecular preparation and export using provider tools; choices remain explicit and case-dependent. |
+| Make explicit preparations | `prepare_receptor`, `prepare_ligand` | Request named MolSysMT stages and optionally [retain fixed waters](../examples/binding_cases/fixed_waters.md) as rigid receptor atoms. |
 | Inspect preparation declarations/charges | `assess_preparation`, `audit_preparation_charges` | Inspect a prepared object; neither certifies general chemical validity. |
 | Declare engine parameters | `VinaProtocol` | Construct/validate parameters; construction itself does not run Vina. |
 | Search or evaluate a prepared pose | `dock`, `score`, `VinaBackend` | Invoke the selected engine; may prepare supported inputs, allocate maps and perform native work. Scoring is a distinct operation from search. |
@@ -469,6 +469,13 @@ Construction accepting a method name alone is not backend qualification.
 
 During automatic preparation, an empty `active_torsion_bonds` list keeps the
 ligand rigid; supplied prepared/PDBQT inputs retain their own torsion trees.
+For a fixed-water receptor, call `prepare_receptor` explicitly and pass
+its return value as `DockingProblem(receptor=..., ...)`. Keep waters out
+of the base `selection`. Use `fixed_waters` to select each modeled oxygen
+or whole neutral O,H,H molecule on the same input. MolSysMT checks the
+full graph before extraction. `None` skips this operation and keeps the
+existing selection behavior. See [admission and atom numbering](validation/data/fixed_waters_2026-12-28/README.md).
+
 Select molecular states, hydrogens, charges, waters/cofactors and active bonds
 deliberately. `assess_preparation(...)` declarations, charge audits and
 provisional admission have separate meanings, explained in the
@@ -580,7 +587,7 @@ Private implementation names and arbitrary provider attributes are outside it.
 | `__version__` | Generated version value; created by the build/version machinery. |
 | [__print_version__](../bindingmt/__init__.py) | `__print_version__()` |
 | [pyunitwizard](../bindingmt/_pyunitwizard.py) | Provider module; follow PyUnitWizard documentation. |
-| [prepare_receptor](../bindingmt/preparation/receptor.py) | `prepare_receptor(molecular_system: Any, selection: str="molecule_type=='protein'", state_id: str \| None=None, *, charge_options: dict[str, Any] \| None=None, typing_options: dict[str, Any] \| None=None) -> PreparedReceptor` |
+| [prepare_receptor](../bindingmt/preparation/receptor.py) | `prepare_receptor(molecular_system: Any, selection: Any="molecule_type=='protein'", state_id: str \| None=None, *, fixed_waters: Any=None, charge_options: dict[str, Any] \| None=None, typing_options: dict[str, Any] \| None=None) -> PreparedReceptor` |
 | [prepare_ligand](../bindingmt/preparation/ligand.py) | `prepare_ligand(molecular_system: Any, selection: str="molecule_type=='small molecule'", state_id: str \| None=None, torsion_dof: int \| None=None, active_torsion_bonds: list[tuple[int, int]] \| None=None, *, hydrogen_options: dict[str, Any] \| None=None, charge_options: dict[str, Any] \| None=None, typing_options: dict[str, Any] \| None=None) -> PreparedLigand` |
 | [dock](../bindingmt/dock.py) | `dock(problem: DockingProblem, protocol: DockingProtocol \| None=None, backend: DockingBackend \| str \| None=None) -> DockingResult` |
 | [score](../bindingmt/score.py) | `score(problem: DockingProblem, protocol: DockingProtocol \| None=None, backend: DockingBackend \| str \| None=None, pose: DockingPose \| None=None, score_name: str='score') -> DockingPose` |

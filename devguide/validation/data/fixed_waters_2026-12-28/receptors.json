@@ -1,0 +1,132 @@
+{
+  "dry": {
+    "n_atoms": 3408,
+    "sha256": "275b8920023a157430c7bafaa8465ad3973b4f66592bbec7203147370e65c7db"
+  },
+  "H556": {
+    "n_atoms": 3411,
+    "sha256": "1682e771a73593f8ab551de94df5f4cf48adabe4b405fad3a371abe6e85183fd",
+    "selection": "chain_id=='H' and group_id=='556' and atom_type=='O'",
+    "sites": [
+      {
+        "input_atom_indices": [
+          5601,
+          5602,
+          5603
+        ],
+        "selected_atom_indices": [
+          5598,
+          5599,
+          5600
+        ],
+        "oxygen_chain_id": "H",
+        "oxygen_group_id": "556",
+        "oxygen_group_index": 349,
+        "oxygen_atom_id": "8368",
+        "prepared_atom_indices": [
+          3408,
+          3409,
+          3410
+        ],
+        "pdbqt_serials": [
+          3409,
+          3410,
+          3411
+        ]
+      }
+    ],
+    "readback": {
+      "coordinates_angstrom": 0.0004992435720154731,
+      "charge_e": 0.0004997918694628067
+    }
+  },
+  "three": {
+    "n_atoms": 3417,
+    "sha256": "24328ca02d62b2ed25b05dd7bcf15fe5c33d8ebc3e0d0c3db3e3f363cf5aa448",
+    "selection": "group_type=='water'",
+    "sites": [
+      {
+        "input_atom_indices": [
+          5598,
+          5599,
+          5600
+        ],
+        "selected_atom_indices": [
+          5598,
+          5599,
+          5600
+        ],
+        "oxygen_chain_id": "H",
+        "oxygen_group_id": "501",
+        "oxygen_group_index": 348,
+        "oxygen_atom_id": "8365",
+        "prepared_atom_indices": [
+          3408,
+          3409,
+          3410
+        ],
+        "pdbqt_serials": [
+          3409,
+          3410,
+          3411
+        ]
+      },
+      {
+        "input_atom_indices": [
+          5601,
+          5602,
+          5603
+        ],
+        "selected_atom_indices": [
+          5601,
+          5602,
+          5603
+        ],
+        "oxygen_chain_id": "H",
+        "oxygen_group_id": "556",
+        "oxygen_group_index": 349,
+        "oxygen_atom_id": "8368",
+        "prepared_atom_indices": [
+          3411,
+          3412,
+          3413
+        ],
+        "pdbqt_serials": [
+          3412,
+          3413,
+          3414
+        ]
+      },
+      {
+        "input_atom_indices": [
+          5604,
+          5605,
+          5606
+        ],
+        "selected_atom_indices": [
+          5604,
+          5605,
+          5606
+        ],
+        "oxygen_chain_id": "H",
+        "oxygen_group_id": "565",
+        "oxygen_group_index": 350,
+        "oxygen_atom_id": "8371",
+        "prepared_atom_indices": [
+          3414,
+          3415,
+          3416
+        ],
+        "pdbqt_serials": [
+          3415,
+          3416,
+          3417
+        ]
+      }
+    ],
+    "readback": {
+      "coordinates_angstrom": 0.0004992435720154731,
+      "charge_e": 0.0004997918694628067
+    }
+  }
+}

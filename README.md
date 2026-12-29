@@ -70,6 +70,8 @@ It keeps the original observation and requires your claim and interpretation rea
 
 Use the [MolSys/H5MSM docking quickstart](QUICKSTART.md#dock-from-molsys-or-h5msm)
 to prepare molecular inputs, run Vina and save the result and a native pose.
+In the development checkout, [keep selected waters fixed](examples/binding_cases/fixed_waters.md)
+with the receptor and trace them in the saved result.
 The [PDBQT route](QUICKSTART.md#use-existing-vina-pdbqt-inputs) accepts existing
 Vina inputs. To exchange a receptor and a peptide declaration, follow the
 [binding request quickstart](QUICKSTART.md#export-a-binding-request).
