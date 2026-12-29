@@ -34,7 +34,9 @@ CPU count and a positive seed. Pass the two results to
 
 To explore possible water positions using a receptor PDBQT and a box,
 try the [single-water probe](examples/binding_cases/water_probe.md) with
-ordinary Vina scoring. For external AutoDock4 experiments,
+ordinary Vina scoring. With two or more captured searches using
+different seeds, [summarize the positions](examples/binding_cases/water_probe_sites.md)
+with `bmt.summarize_water_probes(results)`. For external AutoDock4 experiments,
 [check the supplied grids](examples/binding_cases/autodock4_maps.md)
 with `bmt.validate_autodock4_maps`. Running AD4 still requires the
 separate upstream workflow.

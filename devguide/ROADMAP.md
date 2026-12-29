@@ -648,11 +648,14 @@ in development. The external Vina AD4 example runs outside BindingMT.
 [`validate_autodock4_maps`](../examples/binding_cases/autodock4_maps.md)
 matched all 18 maps and the receptor. The [separate probe](../examples/binding_cases/water_probe.md)
 found two candidate positions in all three searches. [Replay both experiments](validation/data/autodock4_maps_2026-12-28/README.md).
-BindingMT next needs a matched unhydrated AD4 search with the reviewed
-files and a physical ligand map. [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
-tracks physical ligand and generated W correspondence. Independently,
-assess probe positions against other structures before using them to
-choose waters. [Compare methods](validation/water_docking.md#comparing-the-approaches)
+Use [`summarize_water_probes`](../examples/binding_cases/water_probe_sites.md)
+to inspect saved positions. The [crystal comparison and paired AD4 control](validation/data/water_probes_2026-12-28/README.md)
+found one and two shared oxygen positions at the two budgets. Expanded
+sampling also gave 15 unmatched sites in 1UW6. Next separate search
+effort from the pose cap and test a fixed protocol on independent
+pockets. Keep automatic selection open. [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
+tracks physical ligand and generated W correspondence for hydrated
+pose recovery. [Compare methods](validation/water_docking.md#comparing-the-approaches)
 with separate measures of site recovery, ligand sampling and ranking.
 
 Under [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100),

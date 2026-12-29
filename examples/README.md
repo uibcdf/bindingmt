@@ -15,8 +15,8 @@ after reopening them, or try the self-contained example with no downloads.
 
 For 1UW6, [check an external AutoDock4 map set](binding_cases/autodock4_maps.md)
 and recover the physical box. [Use a single water as a probe](binding_cases/water_probe.md)
-with that box or your own. Inspect how often each position recurs across
-three searches.
+with that box or your own. [Summarize the searches](binding_cases/water_probe_sites.md)
+and compare the resulting positions with [observed water oxygens](../devguide/validation/data/water_probes_2026-12-28/README.md#crystal-comparison).
 
 The [binding site cookbook](binding_cases/README.md) connects these
 recipes with structural examples. [Start with 1SUX](binding_cases/README.md#1sux)

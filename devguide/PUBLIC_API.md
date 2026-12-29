@@ -61,6 +61,7 @@ See the [validation checkpoint](checkpoints/2026-11-23_footprint_site.md) for th
 | Run a prepared collection | `dock_many` → `DockingOutcome` | Execute serially as the caller advances the iterator; no hidden preparation phase, global ranking or parallel executor. |
 | Compare two native docking results with different fixed waters | `compare_fixed_water_docking` | [Check the captured inputs](../examples/binding_cases/compare_fixed_waters.md), identify waters on the original axis and measure the change in top ligand pose. |
 | Validate an external AutoGrid4 map set | `validate_autodock4_maps` | [Check required types, grid and hashes](../examples/binding_cases/autodock4_maps.md) and recover the box without starting Vina. |
+| Summarize repeated single-water docking | `summarize_water_probes` | [Reopen the captured searches](../examples/binding_cases/water_probe_sites.md) and inspect candidate positions, seeds and pose membership. |
 | Compare existing fixed-score observations | `compare_scores` | Validate actual matching preparations/identity through MolSysMT; no new scoring/search. The accepted profile is Vina/Vinardo 1.2.7 `lig_inter`. |
 | Measure recovery against a reference | `evaluate_redocking` | Molecular correspondence/geometry through MolSysMT with explicit reference, cutoff and frame/symmetry policy; no new search. |
 | Combine compatible evaluation reports | `summarize_redocking` | Offline cohort/denominator checks; incompatible populations are refused. |
@@ -501,6 +502,25 @@ and PyUnitWizard records for center, size and spacing. With a trusted
 describe the supplied files only. See the [1UW6 replay](validation/data/autodock4_maps_2026-12-28/README.md)
 for file checks and the limits of the external workflow.
 
+`summarize_water_probes(probe_results, *, overlap_cutoff='0.5 angstrom',
+site_cutoff='1.6 angstrom')` groups all oxygen positions from at least
+two original Vina 1.2.7 results with different positive seeds. Prepare
+one neutral water as the only moving partner. Use ordinary Vina scoring,
+capture inputs and keep receptor, probe, state IDs, box, CPU count and
+remaining settings fixed. Label external receptor files in the problem
+metadata. A comparison requires matching native records. Limits include
+464 poses in total and nonnegative scalar lengths with the first cutoff
+at most the second. Invalid arguments or evidence raise `ArgumentError`.
+
+MolSysMT groups by single linkage twice in the common frame. Each first
+center has equal weight in the second pass. The report returns PyUnitWizard
+records `bindingmt.water_probe.centers` and `bindingmt.water_probe.cutoffs`
+in Å. Each zero-based site index identifies the corresponding center.
+`box_position` is `inside`, `boundary` or `outside` at the submitted
+box precision. All sites remain available. Each member is a seed and
+pose ID. [The measurements](validation/data/water_probes_2026-12-28/README.md)
+show why counting distinct seeds cannot establish occupancy.
+
 Select molecular states, hydrogens, charges, waters/cofactors and active bonds
 deliberately. `assess_preparation(...)` declarations, charge audits and
 provisional admission have separate meanings, explained in the
@@ -603,6 +623,7 @@ Private implementation names and arbitrary provider attributes are outside it.
 | [compare_scores](../bindingmt/comparison.py) | `compare_scores(result, score_name, *, problems, ascending)` |
 | [compare_fixed_water_docking](../bindingmt/water_docking.py) | `compare_fixed_water_docking(result: DockingResult, other_result: DockingResult) -> dict` |
 | [validate_autodock4_maps](../bindingmt/engines/autodock4_maps.py) | `validate_autodock4_maps(map_prefix: str \| Path, *, receptor_pdbqt: str \| Path, ligand_types: list[str] \| tuple[str, ...], hydrated: bool=False, expected_sha256=None) -> dict` |
+| [summarize_water_probes](../bindingmt/water_probes.py) | `summarize_water_probes(probe_results: list[DockingResult] \| tuple[DockingResult, ...], *, overlap_cutoff='0.5 angstrom', site_cutoff='1.6 angstrom') -> dict` |
 | [summarize_redocking](../bindingmt/aggregation.py) | `summarize_redocking(evaluations: Mapping, *, failures: Mapping \| None=None) -> dict` |
 | [evaluate_redocking](../bindingmt/evaluation.py) | `evaluate_redocking(result: DockingResult, reference: Any, *, rmsd_cutoff: Any, top_n: tuple[int, ...]=(1, 5), selection: Any='all', reference_info: Mapping \| None=None, symmetry_options: Mapping \| None=None) -> dict[str, Any]` |
 | [dock_many](../bindingmt/batch.py) | `dock_many(problems, protocol=None, backend=None, on_error='raise')` |

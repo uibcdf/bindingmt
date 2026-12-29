@@ -13,6 +13,9 @@ separates rigid receptor waters, predicted sites and ligand hydration.
 Use the [1UW6 replay](validation/data/autodock4_maps_2026-12-28/README.md)
 for [external map validation](../examples/binding_cases/autodock4_maps.md)
 and [oxygen positions from three searches](../examples/binding_cases/water_probe.md).
+The [probe summary](../examples/binding_cases/water_probe_sites.md)
+links recurring positions to seed and pose. See the [crystal matches](validation/data/water_probes_2026-12-28/README.md#crystal-comparison)
+and the [paired external AD4 control](validation/data/water_probes_2026-12-28/README.md#external-ad4-control).
 The [binding site cookbook](../examples/binding_cases/README.md) is the
 reader entry point for 1SUX, 7U2Z, 7QC5 and 7LA9. The [7LA9 record](validation/data/openplbind_7la9_2026-12-27/README.md)
 maps the two protein chains to the joint XR7 site and gives the water

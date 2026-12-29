@@ -290,6 +290,33 @@ def digest_other_result(other_result, caller=None):
     return other_result
 
 
+def digest_probe_results(probe_results, caller=None):
+    from bindingmt.core.results import DockingResult
+
+    if (
+        not isinstance(probe_results, (list, tuple))
+        or len(probe_results) < 2
+        or not all(
+            isinstance(result, DockingResult) and len(result)
+            for result in probe_results
+        )
+    ):
+        raise _invalid(
+            'probe_results',
+            caller,
+            'Supply two or more nonempty DockingResult objects.',
+        )
+    # Bound the distance matrix before allocation, using the MolSysMT scan budget.
+    count = sum(len(result) for result in probe_results)
+    if count**2 * (count - 1) > 100_000_000:
+        raise _invalid(
+            'probe_results',
+            caller,
+            'The combined poses exceed the MolSysMT clustering budget.',
+        )
+    return probe_results
+
+
 def digest_pose_interactions(pose_interactions, caller=None):
     from bindingmt.interactions import PoseInteractions
 
@@ -320,9 +347,13 @@ def digest_outcome_error(error, caller=None):
 
 
 def digest_rmsd_cutoff(rmsd_cutoff, caller=None):
+    return _length_cutoff(rmsd_cutoff, 'rmsd_cutoff', caller)
+
+
+def _length_cutoff(value, argument, caller):
     try:
         quantity = puw.ensure_quantity(
-            rmsd_cutoff,
+            value,
             dimensionality={'[L]': 1},
             to_unit='angstrom',
             standardized=False,
@@ -332,7 +363,7 @@ def digest_rmsd_cutoff(rmsd_cutoff, caller=None):
         raise
     except Exception as exc:
         raise _invalid(
-            'rmsd_cutoff', caller, 'Use a scalar length with explicit units.'
+            argument, caller, 'Use a scalar length with explicit units.'
         ) from exc
     values = np.asarray(puw.get_value(quantity))
     if (
@@ -342,10 +373,16 @@ def digest_rmsd_cutoff(rmsd_cutoff, caller=None):
         or not np.isfinite(values).all()
         or values < 0
     ):
-        raise _invalid(
-            'rmsd_cutoff', caller, 'Use a finite non-negative scalar length.'
-        )
+        raise _invalid(argument, caller, 'Use a finite non-negative scalar length.')
     return quantity
+
+
+def digest_overlap_cutoff(overlap_cutoff, caller=None):
+    return _length_cutoff(overlap_cutoff, 'overlap_cutoff', caller)
+
+
+def digest_site_cutoff(site_cutoff, caller=None):
+    return _length_cutoff(site_cutoff, 'site_cutoff', caller)
 
 
 def digest_top_n(top_n, caller=None):
@@ -912,6 +949,9 @@ ARGUMENT_DIGESTERS = {
     'failures': digest_failures,
     'result': digest_result,
     'other_result': digest_other_result,
+    'probe_results': digest_probe_results,
+    'overlap_cutoff': digest_overlap_cutoff,
+    'site_cutoff': digest_site_cutoff,
     'reference': _required_provider_input('reference'),
     'reference_info': digest_reference_info,
     'rmsd_cutoff': digest_rmsd_cutoff,

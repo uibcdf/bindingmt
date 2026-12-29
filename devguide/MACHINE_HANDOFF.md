@@ -14,13 +14,19 @@ and [local replay](validation/water_docking.md#replay-locally).
 at `147e5481`. The standalone Vina 1.2.7 AD4 run reproduced its water
 map and processed the reference output. No full suite or hosted CI ran.
 
-Use [the current replay](validation/data/autodock4_maps_2026-12-28/README.md#replay-locally)
+Use [the first replay](https://git.uibcdf.org/MolI/bindingmt/src/commit/7c1524d093338ae87605bf0ba48b1d208b5ea3b3/devguide/validation/data/autodock4_maps_2026-12-28/README.md#replay-locally)
 for `validate_autodock4_maps` and three single-water searches with
 MolSysMT `950998d1`. `ad4-maps-20261228/` contains the captures and
 453-test regression record. The upstream raw output and both summaries
-repeated exactly. Next bind the reviewed files to a matched unhydrated
-AD4 search and evaluate the two recurrent probe positions plus the
-four single-seed candidates against independent structures. Check
+repeated exactly.
+
+[Reopen six water searches and the paired AD4 control](validation/data/water_probes_2026-12-28/README.md#replay-locally)
+using `water-probes-20261228/` with the two previous archives. The
+[cookbook](../examples/binding_cases/water_probe_sites.md) needs only
+the original captures for its three cells. The 484-test selection and
+91-test replay overlap. Review site coverage and unmatched predictions
+before testing another pocket. Vary exhaustiveness and pose cap
+separately. Check
 [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
 before mapping generated W sites. Preserve the physical atom axis.
 

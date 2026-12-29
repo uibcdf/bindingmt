@@ -153,9 +153,11 @@ experiments can proceed without adding another docking engine.
    modeled water, ordinary Vina and MolSysMT distances, single linkage
    and centers. The [WaterDock study](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0032036)
    ran three searches at exhaustiveness 20, filtered predictions and
-   clustered twice at 0.5 and 1.6 Å. Our small run exercises the search
-   and grouping with a lower budget and all returned poses. Before
-   recommending sites, fix the probe representation, search budget,
+   clustered twice at 0.5 and 1.6 Å. The [summary tool](../../examples/binding_cases/water_probe_sites.md)
+   keeps all returned poses. [Two search budgets](data/water_probes_2026-12-28/README.md#crystal-comparison)
+   recovered one shared position at the lower budget and both at
+   the higher budget. Increasing the budget also increased the unmatched
+   predictions. Before recommending sites, fix the probe representation, search budget,
    score filter and region independently of the evaluation structures.
    Measure one-to-one oxygen matches, unmatched predictions and missed
    reference sites using a declared distance threshold. Start with a
@@ -167,8 +169,9 @@ experiments can proceed without adding another docking engine.
    and all common maps fixed. Vary only the generated sites and their
    required map. Check for double counting if modeled receptor waters
    are present. A postprocessed hydrated pose cannot serve as its own
-   baseline. The independent control needs a physical ligand map
-   including H serial 14.
+   baseline. The [external pair](data/water_probes_2026-12-28/README.md#external-ad4-control)
+   preserves H serial 14 in the dry ligand and both dry poses.
+   Require the provider map before comparing hydrated pose recovery.
 
 Two further approaches answer questions that neither experiment settles.
 

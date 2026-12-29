@@ -14,8 +14,12 @@ support using existing Vina AD4 tools in a separate workflow.
 The [map validator and probe replay](validation/data/autodock4_maps_2026-12-28/README.md)
 matched all 19 files, reproduced the upstream raw output and found
 six candidate oxygen positions with ordinary Vina scoring. The focused
-regression selection passed 453 tests. Next run an unhydrated control
-on matched AD4 inputs and test site recovery against independent data.
+regression selection passed 453 tests.
+The [probe summary and dry AD4 control](validation/data/water_probes_2026-12-28/README.md)
+now have 484 passing focused tests. The larger search recovered both
+positions shared between 1UW6 and 5BP0, with more unmatched sites.
+Separate the effects of the two sampling parameters and evaluate
+other pockets before recommending a water selection.
 [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
 tracks W correspondence. Automatic water choice, native hydrated
 docking, full and remote validation remain open.

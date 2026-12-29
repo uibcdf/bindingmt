@@ -12,6 +12,7 @@ results and follow the links to the measurements without any local files.
 | How much did the top pose move when I changed the water selection? | [Compare fixed waters](compare_fixed_waters.md) | Run a small example, reopen the results and check which waters and poses changed. |
 | Are my AutoDock4 maps consistent? | [1UW6 · External grids](autodock4_maps.md) | Validate the inventory, receptor name, samples and hashes, then recover the search box. |
 | Where might a water bind without the drug ligand? | [1UW6 · Water probe](water_probe.md) | Dock one water with Vina and group the oxygen positions by distance across seeds. |
+| Which sites recur across searches? | [Summarize water probes](water_probe_sites.md) | Reopen captured searches without Vina, inspect the seeds and change the clustering distances. |
 | Are there four sites or four ligand placements? | [7QC5 · AQI](#7qc5) | Build the tetramer and measure one orientation at a time. |
 | What would I miss by keeping only one chain? | [7LA9 · XR7](#7la9) | Measure both chains and project a single protein site. |
 | Which waters lie close to both partners? | [7LA9 · Tyr97 and XR7](solvent.md) | Inspect four cutoffs and three dimers using only the saved tables in Git. |

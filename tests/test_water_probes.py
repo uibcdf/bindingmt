@@ -1,0 +1,273 @@
+"""Water-probe search populations, atom axes, geometry and evidence."""
+
+import json
+import sys
+
+import molsysmt as msm
+import numpy as np
+import pytest
+import pyunitwizard as puw
+from molsysmt.native import Structures
+from pyunitwizard.record import QuantityRecord
+
+import bindingmt as bmt
+from bindingmt._private.smonitor import ArgumentError
+from bmt_test_support.ligand_stage_fixtures import CHARGE, HYDROGEN, methanol_source
+
+
+def reopen(result):
+    return bmt.DockingResult.from_dict(json.loads(json.dumps(result.to_dict())))
+
+
+def read(report, name):
+    return QuantityRecord.from_dict(report[name]).to_quantity(
+        field='bindingmt.water_probe.' + name, unit='angstrom'
+    )
+
+
+@pytest.fixture(scope='module')
+def searches():
+    def prepare(graph):
+        modeled = msm.build.add_missing_hydrogens(
+            graph, **HYDROGEN, return_report=True
+        )['molecular_system']
+        ids = [str(i + 1) for i in range(msm.get(modeled, n_atoms=True))]
+        msm.set(modeled, element='atom', atom_id=ids)
+        return modeled
+
+    native = msm.convert(
+        msm.convert('smiles:O', to_form='rdkit.Mol'), to_form='molsysmt.MolSys'
+    )
+    origin = Structures(coordinates=puw.quantity([[[0, 0, 0]]], 'angstrom'))
+    water = prepare(msm.convert([native, origin], to_form='molsysmt.MolSys'))
+    (site,) = msm.physchem.get_water_sites(water)['water_atom_indices']
+    assert site.tolist() == [0, 1, 2]
+    source = prepare(methanol_source())
+    options = dict(
+        selection='all',
+        charge_options=CHARGE,
+        typing_options=dict(typing_scheme='autodock4', method='chemical_environment'),
+    )
+    probe = bmt.prepare_ligand(water, state_id='probe', **options)
+    receptor = bmt.prepare_receptor(source, state_id='rigid', **options)
+
+    def run(seed, rec=receptor, lig=probe):
+        box = bmt.BoxRegion(
+            puw.quantity([0, 0, 0], 'angstrom'), puw.quantity([10, 10, 10], 'angstrom')
+        )
+        return bmt.dock(
+            bmt.DockingProblem(receptor=rec, partner=lig, search_domain=box),
+            bmt.VinaProtocol(
+                seed=seed,
+                cpu=1,
+                exhaustiveness=1,
+                n_poses=5,
+                capture_backend_inputs=True,
+            ),
+        )
+
+    changed = bmt.prepare_receptor(water, state_id='rigid', **options)
+    other = bmt.prepare_ligand(source, state_id='probe', **options)
+    return run(11), run(12), run(12, rec=changed), run(12, lig=other)
+
+
+def test_reopen_offline_and_group_all_positions(searches, monkeypatch):
+    monkeypatch.setitem(sys.modules, 'vina', None)
+    a, b = searches[:2]
+    before = a.to_dict()
+    result = bmt.summarize_water_probes([reopen(b), reopen(a)])
+    assert (
+        result
+        == bmt.summarize_water_probes((a, b))
+        == json.loads(json.dumps(result, allow_nan=False))
+    )
+    assert result['seeds'] == [11, 12] and result['poses_per_search'] == [
+        len(a),
+        len(b),
+    ]
+    conditions = result['conditions']
+    assert 'seed' not in conditions['protocol']['parameters']
+    assert (
+        conditions['receptor_sha256']
+        == before['provenance']['backend_artifacts']['receptor']['sha256']
+    )
+    expected = {(r.provenance['seed'], pose.pose_id) for r in (a, b) for pose in r}
+    keys = [
+        (item['seed'], item['pose_id'])
+        for site in result['sites']
+        for item in site['members']
+    ]
+    assert len(keys) == len(set(keys)) and set(keys) == expected
+    assert all(s['site_index'] == i for i, s in enumerate(result['sites']))
+    assert all(
+        s['box_position'] in {'inside', 'boundary', 'outside'} for s in result['sites']
+    )
+    assert read(result, 'centers').shape == (len(result['sites']), 3)
+    result['conditions']['protocol'].clear()
+    assert a.to_dict() == before
+
+
+def test_singleton_second_pass_and_units(searches):
+    a, b = searches[:2]
+    with puw.context(standard_units=['pm', 'fs']):
+        result = bmt.summarize_water_probes(
+            [reopen(b), reopen(a)],
+            overlap_cutoff='2 nm',
+            site_cutoff=puw.quantity(2000, 'pm'),
+        )
+    assert result['n_overlap_clusters'] == len(result['sites']) == 1
+    site = result['sites'][0]
+    assert site['seeds'] == [11, 12] and site['n_seeds'] == 2
+    assert site['n_poses'] == len(a) + len(b) > 2
+    np.testing.assert_allclose(
+        puw.get_value(read(result, 'cutoffs'), to_unit='angstrom'), [20, 20]
+    )
+    oxygen = [
+        puw.get_value(pose.coordinates, to_unit='angstrom')[0]
+        for r in (a, b)
+        for pose in r
+    ]
+    np.testing.assert_allclose(
+        puw.get_value(read(result, 'centers'), to_unit='angstrom')[0],
+        np.mean(oxygen, axis=0),
+    )
+
+
+def test_equal_weight_for_first_centers():
+    from bindingmt.water_probes import _group
+
+    points = puw.quantity([[[0.0, 0, 0], [0.2, 0, 0], [1.5, 0, 0]]], 'angstrom')
+    first, members = _group(points, '0.5 angstrom', [[1], [2], [3]])
+    centers, sites = _group(first, '1.6 angstrom', members)
+    assert members == [[1, 2], [3]] and sites == [[1, 2, 3]]
+    np.testing.assert_allclose(
+        puw.get_value(centers, to_unit='angstrom'), [[[0.8, 0, 0]]]
+    )
+
+
+@pytest.mark.parametrize('unit', ['nm', 'pm'])
+def test_submitted_box_faces_after_unit_conversion(unit):
+    from bindingmt.water_probes import _box_position
+
+    box = dict(
+        center=[83.64, 69.684, -10.124],
+        size=[15.0, 15.0, 15.0],
+        unit='angstrom',
+        rounding_decimals=6,
+    )
+    for x, z, expected in [
+        (87.73666666666665, -17.624000000000002, 'boundary'),
+        (91.14000000000001, -7.874666666666666, 'boundary'),
+        (76.14, -7.405, 'boundary'),
+        (76.139999, -7.405, 'outside'),
+        (76.140001, -7.405, 'inside'),
+    ]:
+        pt = puw.convert(puw.quantity([x, 70.0, z], 'angstrom'), to_unit=unit)
+        assert _box_position(pt, box) == expected
+    box['rounding_decimals'] = 2
+    with pytest.raises(ArgumentError, match='submission precision'):
+        _box_position(pt, box)
+
+
+def test_mixed_runs_are_rejected(searches):
+    a, b, changed, other = searches
+    for pair, pattern in [
+        ([a, reopen(a)], 'distinct seeds'),
+        ([a, changed], 'Keep the receptor'),
+        ([a, other], 'one prepared rigid'),
+        ([a, b.rank_by('vina')], 'backend order'),
+        ([a], 'two or more'),
+        ([a, b.to_dict()], 'DockingResult'),
+        ([a] * 465, 'clustering budget'),
+    ]:
+        with pytest.raises(ArgumentError, match=pattern):
+            bmt.summarize_water_probes(pair)
+
+
+@pytest.mark.parametrize(
+    'field,value',
+    [
+        ('overlap_cutoff', -1),
+        ('overlap_cutoff', '-0.1 nm'),
+        ('overlap_cutoff', 0.5),
+        ('site_cutoff', '1 ps'),
+        ('site_cutoff', '0.1 angstrom'),
+        ('site_cutoff', puw.quantity([1, 2], 'nm')),
+        ('site_cutoff', puw.quantity(float('inf'), 'nm')),
+    ],
+)
+def test_require_ordered_physical_lengths(searches, field, value):
+    with pytest.raises(ArgumentError, match=field):
+        bmt.summarize_water_probes(searches[:2], **{field: value})
+
+
+@pytest.mark.parametrize(
+    'change,reason',
+    [
+        ('missing', 'capture_backend_inputs'),
+        ('bytes', 'capture_backend_inputs'),
+        ('order', 'ligand order'),
+        ('charge', 'neutral'),
+        ('keys', 'neutral'),
+        ('cpu', 'Keep the receptor'),
+        ('box', 'Vina settings'),
+        ('grid', 'Vina settings'),
+        ('types', 'readback'),
+        ('poses', 'pose count'),
+        ('copied', 'readback'),
+        ('model_order', 'readback'),
+        ('atom_map', 'readback'),
+        ('export', 'readback'),
+        ('payload', 'readback'),
+        ('trim', 'probe evidence'),
+        ('labels', 'verified probe atom order'),
+        ('energy', 'original rank'),
+    ],
+)
+def test_require_consistent_evidence_for_all_poses(searches, change, reason):
+    b = reopen(max(searches[:2], key=len))
+    assert len(b) > 1
+    a = next(r for r in searches[:2] if r.provenance['seed'] != b.provenance['seed'])
+    p = b.provenance
+    ligand = b.problem_info['partner']['value']
+    read = p['backend_output']['pose_reading']['report']
+    engine = p['backend_output']['engine_info']
+    if change == 'missing':
+        del p['backend_artifacts']['receptor']['content_base64']
+    elif change == 'bytes':
+        p['backend_artifacts']['partner']['content_base64'] = 'YQ=='
+    elif change == 'order':
+        b.top_pose.metadata['prepared_atom_indices'].reverse()
+    elif change == 'charge':
+        ligand['charges'][0] += 0.0001
+    elif change == 'keys':
+        b.top_pose.metadata['source_atom_keys'][0]['element'] = 'N'
+    elif change == 'cpu':
+        for protocol in [p['protocol'], b.protocol_info]:
+            protocol['parameters']['cpu'] = 2
+    elif change == 'box':
+        engine['box_center'][1] += 0.1
+    elif change == 'grid':
+        engine['box_spacing'] = 0.5
+    elif change == 'types':
+        read['atom_ff_type'][0] = 'C'
+    elif change == 'poses':
+        read['n_input_structures'] -= 1
+    elif change == 'copied':
+        read['source_coordinates_reused'] = True
+    elif change == 'model_order':
+        read['input_structure_indices'].reverse()
+    elif change == 'atom_map':
+        read['pdbqt_to_output_atom_indices'].reverse()
+    elif change == 'export':
+        read['export_map']['output_to_source_atom_indices'].reverse()
+    elif change == 'payload':
+        read['export_map']['payload_sha256'] = '0' * 64
+    elif change == 'trim':
+        del read['n_output_atoms']
+    elif change == 'labels':
+        b[-1].metadata['source_atom_keys'][0]['atom_id'] = '7'
+    elif change == 'energy':
+        p['backend_output']['energies'][-1][0] += 1
+    with pytest.raises(ArgumentError, match=reason):
+        bmt.summarize_water_probes([a, b])

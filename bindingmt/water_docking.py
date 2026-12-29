@@ -159,7 +159,7 @@ def _match_atoms(first, second, indices, other_indices, label):
     _require(float(puw.get_value(rmsd[0], to_unit='angstrom')) == 0.0, reason)
 
 
-def _conditions(record):
+def _vina_conditions(record, *, allow_external_receptor=False):
     """Check the requested settings against the adapter's resolved Vina calls."""
     provenance = record['provenance']
     problem = record['problem_info']
@@ -223,6 +223,20 @@ def _conditions(record):
     )
     for role in ('partner', 'receptor'):
         prep = provenance['preparation'][role]
+        if (
+            role == 'receptor'
+            and allow_external_receptor
+            and problem[role]['type'] == 'string'
+        ):
+            _require(
+                prep['mode'] == 'provided'
+                and prep['metadata'] is None
+                and prep['state_id'] is None
+                and problem['metadata']['receptor_state_id']
+                == top['receptor_state_id'],
+                'Give the external receptor a matching receptor_state_id.',
+            )
+            continue
         _require(
             prep['mode'] == 'provided'
             and problem[role]['type'] == 'object'
@@ -243,7 +257,6 @@ def _conditions(record):
         and len(top['coordinates']['value']) == ligand['n_atoms'],
         'Use the verified prepared ligand order.',
     )
-    metadata = problem['receptor']['value']['metadata']
     return {
         'versions': {
             k: provenance[k]
@@ -259,6 +272,14 @@ def _conditions(record):
         'preparation_assessment': context['preparation_assessment'],
         'partner_sha256': context['partner_sha256'],
         'partner_state_id': ligand['state_id'],
+    }
+
+
+def _conditions(record):
+    settings = _vina_conditions(record)
+    metadata = record['problem_info']['receptor']['value']['metadata']
+    return {
+        **settings,
         'base_selection': metadata['selection'],
         'hydrogen_policy': metadata['hydrogen_policy'],
         'charge_policy': _assignment_policy(metadata['partial_charge_assignment']),

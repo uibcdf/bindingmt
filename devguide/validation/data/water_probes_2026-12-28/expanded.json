@@ -1,0 +1,809 @@
+{
+  "schema_version": "1.0",
+  "scope": "water_probe_sites",
+  "conditions": {
+    "versions": {
+      "backend_version": "1.2.7",
+      "bindingmt_version": "0.4.0+106.gdca11bff",
+      "molsysmt_version": "0.23.0+1045.gbe9aadc06"
+    },
+    "protocol": {
+      "schema_version": "1.0",
+      "protocol_type": "VinaProtocol",
+      "parameters": {
+        "exhaustiveness": 20,
+        "n_poses": 20,
+        "energy_range": {
+          "value": 3.0,
+          "unit": "kilocalorie / mole"
+        },
+        "scoring": "vina",
+        "cpu": 1,
+        "allow_provisional_preparation": false,
+        "capture_backend_inputs": true,
+        "active_torsion_bonds": [],
+        "collect_timings": false
+      }
+    },
+    "search_domain": {
+      "schema_version": "1.0",
+      "type": "BoxRegion",
+      "name": null,
+      "center": {
+        "value": [
+          8.364,
+          6.9684,
+          -1.0124
+        ],
+        "unit": "nanometer"
+      },
+      "lengths": {
+        "value": [
+          1.5,
+          1.5,
+          1.5
+        ],
+        "unit": "nanometer"
+      }
+    },
+    "backend_box": {
+      "center": [
+        83.64,
+        69.684,
+        -10.124
+      ],
+      "size": [
+        15.0,
+        15.0,
+        15.0
+      ],
+      "unit": "angstrom",
+      "rounding_decimals": 6
+    },
+    "resolved_calls": {
+      "compute_vina_maps": {
+        "center": [
+          83.64,
+          69.684,
+          -10.124
+        ],
+        "box_size": [
+          15.0,
+          15.0,
+          15.0
+        ],
+        "spacing": 0.375,
+        "force_even_voxels": false
+      },
+      "dock": {
+        "exhaustiveness": 20,
+        "n_poses": 20,
+        "min_rmsd": 1.0,
+        "max_evals": 0
+      },
+      "energies": {
+        "n_poses": 20,
+        "energy_range": 3.0
+      }
+    },
+    "no_refine": false,
+    "box_even_elements": true,
+    "weights": [
+      -0.035579,
+      -0.005156,
+      0.840245,
+      -0.035069,
+      -0.587439,
+      50.0,
+      0.05846
+    ],
+    "preparation_assessment": {
+      "receptor": "unassessed",
+      "partner": "unassessed"
+    },
+    "partner_sha256": "6e20278b84f03f81287522bf59f82be7ab92b958b57cbca2907dbb32c3124d52",
+    "partner_state_id": "water-probe",
+    "receptor_state_id": "1uw6_receptor",
+    "receptor_sha256": "9b76ee48f4630d6ac70053f9c06876aee9772c8b2e67be715eb52cd5dad07208"
+  },
+  "seeds": [
+    123,
+    124,
+    125
+  ],
+  "poses_per_search": [
+    20,
+    20,
+    20
+  ],
+  "method": "two_pass_single_linkage",
+  "cutoffs": {
+    "manifest": {
+      "format": "qrec/0.3",
+      "field": "bindingmt.water_probe.cutoffs",
+      "unit": "angstrom",
+      "si": {
+        "factor": 1e-10,
+        "offset": 0.0,
+        "exponents": {
+          "m": 1
+        }
+      },
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "blocks": [
+        2
+      ]
+    },
+    "values": [
+      0.5,
+      1.6
+    ],
+    "block_digests": [
+      "blake2b-128:872058f3a306152719a96410a3f3033b"
+    ],
+    "digest": "blake2b-128:9ea73f6c9aeba1aac49b4aecf5bb9d91"
+  },
+  "centers": {
+    "manifest": {
+      "format": "qrec/0.3",
+      "field": "bindingmt.water_probe.centers",
+      "unit": "angstrom",
+      "si": {
+        "factor": 1e-10,
+        "offset": 0.0,
+        "exponents": {
+          "m": 1
+        }
+      },
+      "dtype": "float64",
+      "shape": [
+        22,
+        3
+      ],
+      "blocks": [
+        66
+      ]
+    },
+    "values": [
+      [
+        83.07766666666667,
+        73.72400000000002,
+        -17.247333333333334
+      ],
+      [
+        85.239,
+        73.63699999999999,
+        -16.215
+      ],
+      [
+        87.73666666666665,
+        71.935,
+        -17.624000000000002
+      ],
+      [
+        82.99,
+        75.247,
+        -3.11
+      ],
+      [
+        77.747,
+        66.95899999999999,
+        -13.346
+      ],
+      [
+        84.356,
+        64.85600000000001,
+        -15.248
+      ],
+      [
+        78.065,
+        68.96766666666667,
+        -14.103666666666665
+      ],
+      [
+        80.167,
+        69.6,
+        -6.7245
+      ],
+      [
+        81.89866666666667,
+        71.75666666666667,
+        -5.6610000000000005
+      ],
+      [
+        91.14000000000001,
+        74.55833333333334,
+        -7.874666666666666
+      ],
+      [
+        84.507,
+        71.26933333333334,
+        -13.166
+      ],
+      [
+        79.555,
+        68.88299999999998,
+        -11.295
+      ],
+      [
+        85.415,
+        71.315,
+        -11.772
+      ],
+      [
+        82.97200000000001,
+        74.026,
+        -4.743000000000001
+      ],
+      [
+        88.181,
+        64.29166666666667,
+        -10.299
+      ],
+      [
+        83.66900000000001,
+        70.27466666666666,
+        -8.970666666666668
+      ],
+      [
+        81.46366666666665,
+        69.296,
+        -11.140333333333334
+      ],
+      [
+        91.134,
+        77.18233333333333,
+        -6.998000000000001
+      ],
+      [
+        77.37449999999998,
+        65.006,
+        -14.454500000000001
+      ],
+      [
+        84.059,
+        69.697,
+        -12.427
+      ],
+      [
+        76.14,
+        64.228,
+        -7.405
+      ],
+      [
+        90.54549999999999,
+        62.417,
+        -15.5335
+      ]
+    ],
+    "block_digests": [
+      "blake2b-128:765968dedf7a904ba8714c774d679edb"
+    ],
+    "digest": "blake2b-128:39e9486f11f127f885528f6c3a145b40"
+  },
+  "n_overlap_clusters": 23,
+  "sites": [
+    {
+      "site_index": 0,
+      "box_position": "inside",
+      "seeds": [
+        123,
+        124,
+        125
+      ],
+      "n_seeds": 3,
+      "n_poses": 3,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_1"
+        },
+        {
+          "seed": 124,
+          "pose_id": "pose_1"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_1"
+        }
+      ]
+    },
+    {
+      "site_index": 1,
+      "box_position": "inside",
+      "seeds": [
+        123,
+        124,
+        125
+      ],
+      "n_seeds": 3,
+      "n_poses": 3,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_2"
+        },
+        {
+          "seed": 124,
+          "pose_id": "pose_2"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_2"
+        }
+      ]
+    },
+    {
+      "site_index": 2,
+      "box_position": "boundary",
+      "seeds": [
+        123,
+        124,
+        125
+      ],
+      "n_seeds": 3,
+      "n_poses": 3,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_3"
+        },
+        {
+          "seed": 124,
+          "pose_id": "pose_4"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_3"
+        }
+      ]
+    },
+    {
+      "site_index": 3,
+      "box_position": "inside",
+      "seeds": [
+        123,
+        124,
+        125
+      ],
+      "n_seeds": 3,
+      "n_poses": 3,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_4"
+        },
+        {
+          "seed": 124,
+          "pose_id": "pose_3"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_4"
+        }
+      ]
+    },
+    {
+      "site_index": 4,
+      "box_position": "inside",
+      "seeds": [
+        123,
+        124,
+        125
+      ],
+      "n_seeds": 3,
+      "n_poses": 3,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_5"
+        },
+        {
+          "seed": 124,
+          "pose_id": "pose_5"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_5"
+        }
+      ]
+    },
+    {
+      "site_index": 5,
+      "box_position": "inside",
+      "seeds": [
+        123,
+        124,
+        125
+      ],
+      "n_seeds": 3,
+      "n_poses": 3,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_6"
+        },
+        {
+          "seed": 124,
+          "pose_id": "pose_6"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_6"
+        }
+      ]
+    },
+    {
+      "site_index": 6,
+      "box_position": "inside",
+      "seeds": [
+        123,
+        124,
+        125
+      ],
+      "n_seeds": 3,
+      "n_poses": 3,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_7"
+        },
+        {
+          "seed": 124,
+          "pose_id": "pose_7"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_7"
+        }
+      ]
+    },
+    {
+      "site_index": 7,
+      "box_position": "inside",
+      "seeds": [
+        123,
+        124,
+        125
+      ],
+      "n_seeds": 3,
+      "n_poses": 4,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_8"
+        },
+        {
+          "seed": 124,
+          "pose_id": "pose_8"
+        },
+        {
+          "seed": 124,
+          "pose_id": "pose_12"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_8"
+        }
+      ]
+    },
+    {
+      "site_index": 8,
+      "box_position": "inside",
+      "seeds": [
+        123,
+        124,
+        125
+      ],
+      "n_seeds": 3,
+      "n_poses": 3,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_9"
+        },
+        {
+          "seed": 124,
+          "pose_id": "pose_9"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_9"
+        }
+      ]
+    },
+    {
+      "site_index": 9,
+      "box_position": "boundary",
+      "seeds": [
+        123,
+        124,
+        125
+      ],
+      "n_seeds": 3,
+      "n_poses": 3,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_10"
+        },
+        {
+          "seed": 124,
+          "pose_id": "pose_10"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_10"
+        }
+      ]
+    },
+    {
+      "site_index": 10,
+      "box_position": "inside",
+      "seeds": [
+        123,
+        124,
+        125
+      ],
+      "n_seeds": 3,
+      "n_poses": 3,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_11"
+        },
+        {
+          "seed": 124,
+          "pose_id": "pose_11"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_11"
+        }
+      ]
+    },
+    {
+      "site_index": 11,
+      "box_position": "inside",
+      "seeds": [
+        123,
+        124,
+        125
+      ],
+      "n_seeds": 3,
+      "n_poses": 3,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_12"
+        },
+        {
+          "seed": 124,
+          "pose_id": "pose_13"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_12"
+        }
+      ]
+    },
+    {
+      "site_index": 12,
+      "box_position": "inside",
+      "seeds": [
+        123,
+        125
+      ],
+      "n_seeds": 2,
+      "n_poses": 2,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_13"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_13"
+        }
+      ]
+    },
+    {
+      "site_index": 13,
+      "box_position": "inside",
+      "seeds": [
+        123,
+        124,
+        125
+      ],
+      "n_seeds": 3,
+      "n_poses": 3,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_14"
+        },
+        {
+          "seed": 124,
+          "pose_id": "pose_14"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_14"
+        }
+      ]
+    },
+    {
+      "site_index": 14,
+      "box_position": "inside",
+      "seeds": [
+        123,
+        124,
+        125
+      ],
+      "n_seeds": 3,
+      "n_poses": 3,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_15"
+        },
+        {
+          "seed": 124,
+          "pose_id": "pose_15"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_15"
+        }
+      ]
+    },
+    {
+      "site_index": 15,
+      "box_position": "inside",
+      "seeds": [
+        123,
+        124,
+        125
+      ],
+      "n_seeds": 3,
+      "n_poses": 3,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_16"
+        },
+        {
+          "seed": 124,
+          "pose_id": "pose_16"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_16"
+        }
+      ]
+    },
+    {
+      "site_index": 16,
+      "box_position": "inside",
+      "seeds": [
+        123,
+        124,
+        125
+      ],
+      "n_seeds": 3,
+      "n_poses": 3,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_17"
+        },
+        {
+          "seed": 124,
+          "pose_id": "pose_18"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_17"
+        }
+      ]
+    },
+    {
+      "site_index": 17,
+      "box_position": "inside",
+      "seeds": [
+        123,
+        124,
+        125
+      ],
+      "n_seeds": 3,
+      "n_poses": 3,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_18"
+        },
+        {
+          "seed": 124,
+          "pose_id": "pose_19"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_18"
+        }
+      ]
+    },
+    {
+      "site_index": 18,
+      "box_position": "inside",
+      "seeds": [
+        123,
+        125
+      ],
+      "n_seeds": 2,
+      "n_poses": 2,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_19"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_19"
+        }
+      ]
+    },
+    {
+      "site_index": 19,
+      "box_position": "inside",
+      "seeds": [
+        123
+      ],
+      "n_seeds": 1,
+      "n_poses": 1,
+      "members": [
+        {
+          "seed": 123,
+          "pose_id": "pose_20"
+        }
+      ]
+    },
+    {
+      "site_index": 20,
+      "box_position": "boundary",
+      "seeds": [
+        124
+      ],
+      "n_seeds": 1,
+      "n_poses": 1,
+      "members": [
+        {
+          "seed": 124,
+          "pose_id": "pose_17"
+        }
+      ]
+    },
+    {
+      "site_index": 21,
+      "box_position": "inside",
+      "seeds": [
+        124,
+        125
+      ],
+      "n_seeds": 2,
+      "n_poses": 2,
+      "members": [
+        {
+          "seed": 124,
+          "pose_id": "pose_20"
+        },
+        {
+          "seed": 125,
+          "pose_id": "pose_20"
+        }
+      ]
+    }
+  ]
+}

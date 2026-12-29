@@ -10,6 +10,8 @@ For 1UW6, [validate external AD4 maps](../examples/binding_cases/autodock4_maps.
 or [dock a water probe](../examples/binding_cases/water_probe.md).
 The [two checks](validation/data/autodock4_maps_2026-12-28/README.md)
 share a receptor and box and use separate scoring functions.
+[Summarize saved probes](../examples/binding_cases/water_probe_sites.md)
+and review [two search budgets, three crystal models and paired AD4 searches](validation/data/water_probes_2026-12-28/README.md).
 The [development checks](validation/data/fixed_waters_2026-12-28/README.md)
 cover dry, single-water and three-water export and the limits of raw observations.
 The [binding site cookbook](../examples/binding_cases/README.md)

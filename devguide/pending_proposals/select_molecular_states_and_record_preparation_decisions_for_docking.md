@@ -65,9 +65,22 @@ with ordinary Vina returned 11 poses. MolSysMT grouped their oxygens
 into six centers. Two appeared with every seed. The regression selection
 passed 453 tests. No site selection or AD4 search was added to `dock`.
 
-BindingMT owns a matched unhydrated AD4 control next. Check the physical
-ligand including H serial 14 and bind the files to the recorded execution.
-Independently, evaluate all probe candidates against structural evidence.
+### Reopening probes and checking the dry control on 28 December 2026
+
+[`summarize_water_probes`](../../examples/binding_cases/water_probe_sites.md)
+checks native captures, settings, identities and the MolSysMT export
+and pose maps. It keeps every member and counts seeds separately.
+The [two populations](../validation/data/water_probes_2026-12-28/README.md)
+have six and 22 centers. Three expanded sites are on the submitted box
+faces. Both budgets were compared with and without the boundary.
+The 484-test regression selection and the overlapping 91-test replay
+passed. The external dry control retains H serial 14. Its two poses
+require the written atom order. MolSysMT supplies the physical tree.
+
+Next separate pose cap and search effort. Evaluate new pockets without
+tuning on their references. BindingMT owns the ligand recovery comparison
+once [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
+supplies the generated-site mapping.
 Use [the comparison plan](../validation/water_docking.md#comparing-the-approaches)
 for rotatable waters and pose-dependent placement. Provider correspondence
 and full, installed and remote checks remain open.

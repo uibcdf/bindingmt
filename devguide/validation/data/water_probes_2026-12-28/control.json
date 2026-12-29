@@ -1,0 +1,220 @@
+{
+  "map_report_sha256": "e275d5a16969e00214a355e202036b88d9f89125e1f8ab8c2b74280d0e913770",
+  "vina": "1.2.7",
+  "scoring": "ad4",
+  "seed": 123,
+  "cpu": 1,
+  "search": {
+    "exhaustiveness": 1,
+    "n_poses": 2
+  },
+  "energy_range": {
+    "manifest": {
+      "format": "qrec/0.3",
+      "field": "bindingmt.ad4.energy_range",
+      "unit": "kilocalorie / mole",
+      "si": {
+        "factor": 4184.0,
+        "offset": 0.0,
+        "exponents": {
+          "kg": 1,
+          "m": 2,
+          "mol": -1,
+          "s": -2
+        }
+      },
+      "dtype": "float64",
+      "shape": [],
+      "blocks": [
+        1
+      ]
+    },
+    "values": 3.0,
+    "block_digests": [
+      "blake2b-128:7680177f7cc17b8a86589f0b5edfa0b3"
+    ],
+    "digest": "blake2b-128:888910a1c090519a3e21976c5f7338fd"
+  },
+  "physical_ligand": {
+    "atom_ids": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "14"
+    ],
+    "branches": [
+      [
+        "1",
+        "7"
+      ],
+      [
+        "2",
+        "14"
+      ]
+    ],
+    "torsdof": 2,
+    "types": [
+      "C",
+      "N",
+      "C",
+      "C",
+      "C",
+      "C",
+      "A",
+      "A",
+      "A",
+      "NA",
+      "A",
+      "A",
+      "HD"
+    ]
+  },
+  "dry_numeric_order_matches_text": [
+    false,
+    false
+  ],
+  "dry": {
+    "ligand_sha256": "e3c17ad52ce709a11cef464f699f7b5b6464c1ae7344f33aadf6917a1d7e5428",
+    "map_types": [
+      "A",
+      "B",
+      "Br",
+      "C",
+      "Cl",
+      "F",
+      "HD",
+      "I",
+      "N",
+      "NA",
+      "OA",
+      "P",
+      "S",
+      "SA",
+      "Si",
+      "d",
+      "e"
+    ],
+    "raw_sha256": "e591ef0c419a54539b20ebac0d04c06d7d8f3296d233d3f8e52660925c85689d",
+    "weights": [
+      0.1662,
+      0.1209,
+      0.1406,
+      0.1322,
+      50
+    ],
+    "shape": [
+      2,
+      13,
+      3
+    ],
+    "totals": {
+      "manifest": {
+        "format": "qrec/0.3",
+        "field": "bindingmt.ad4.dry.totals",
+        "unit": "kilocalorie / mole",
+        "si": {
+          "factor": 4184.0,
+          "offset": 0.0,
+          "exponents": {
+            "kg": 1,
+            "m": 2,
+            "mol": -1,
+            "s": -2
+          }
+        },
+        "dtype": "float64",
+        "shape": [
+          2
+        ],
+        "blocks": [
+          2
+        ]
+      },
+      "values": [
+        -7.533,
+        -6.65
+      ],
+      "block_digests": [
+        "blake2b-128:e9e19138acf84ad2fb9d071045a6112f"
+      ],
+      "digest": "blake2b-128:9c353539a30a602a7ee9200bffa0ddcb"
+    }
+  },
+  "hydrated": {
+    "ligand_sha256": "d4f80a938e3348c537d98770d7b65ec20908025275c55b24c61448e97565d5ac",
+    "map_types": [
+      "A",
+      "B",
+      "Br",
+      "C",
+      "Cl",
+      "F",
+      "HD",
+      "I",
+      "N",
+      "NA",
+      "OA",
+      "P",
+      "S",
+      "SA",
+      "Si",
+      "W",
+      "d",
+      "e"
+    ],
+    "raw_sha256": "dd6621344aaded47e8e8d9f77816077ac0b6325a5726cd4dd0b5d2cfb51648c5",
+    "weights": [
+      0.1662,
+      0.1209,
+      0.1406,
+      0.1322,
+      50
+    ],
+    "shape": [
+      2,
+      15,
+      3
+    ],
+    "totals": {
+      "manifest": {
+        "format": "qrec/0.3",
+        "field": "bindingmt.ad4.hydrated.totals",
+        "unit": "kilocalorie / mole",
+        "si": {
+          "factor": 4184.0,
+          "offset": 0.0,
+          "exponents": {
+            "kg": 1,
+            "m": 2,
+            "mol": -1,
+            "s": -2
+          }
+        },
+        "dtype": "float64",
+        "shape": [
+          2
+        ],
+        "blocks": [
+          2
+        ]
+      },
+      "values": [
+        -8.261,
+        -7.255
+      ],
+      "block_digests": [
+        "blake2b-128:9de9ce07553e7506737ca379e7348681"
+      ],
+      "digest": "blake2b-128:7d309459b230a12c78efcd4b903a83e3"
+    }
+  }
+}

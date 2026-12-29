@@ -65,6 +65,7 @@ from .evaluation import evaluate_redocking
 from .aggregation import summarize_redocking
 from .comparison import compare_scores
 from .water_docking import compare_fixed_water_docking
+from .water_probes import summarize_water_probes
 from .interactions import PoseInteractions, bind_interactions
 from .engines import DockingBackend, VinaBackend, validate_autodock4_maps
 from .preparation import (
@@ -112,6 +113,7 @@ __all__ = [
     'bind_interactions',
     'compare_scores',
     'compare_fixed_water_docking',
+    'summarize_water_probes',
     'summarize_redocking',
     'evaluate_redocking',
     'dock_many',

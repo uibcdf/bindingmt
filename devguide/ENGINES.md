@@ -107,6 +107,13 @@ map inventory and returns box dimensions and hashes. It cannot establish
 ligand correspondence or supply maps to `dock`. The [external AD4 replay](validation/data/autodock4_maps_2026-12-28/README.md)
 uses the upstream Python API. The [single-water probe](../examples/binding_cases/water_probe.md)
 uses the existing `vina` scoring path.
+[`summarize_water_probes`](../examples/binding_cases/water_probe_sites.md)
+accepts saved results without importing Vina. It reports the location of
+each site relative to the submitted box at six decimals in Å.
+In the [paired external AD4 control](validation/data/water_probes_2026-12-28/README.md#external-ad4-control),
+both dry poses had different ordering in the Vina numeric array and
+PDBQT. The adapter's multiset comparison verifies the numbers. Use
+MolSysMT's written identities for atom correspondence.
 
 
 ## Licensing and distribution
