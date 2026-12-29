@@ -4,12 +4,15 @@ For 0.6.0, follow the [current development plan](ROADMAP.md#current-operational-
 using the local editable suite in `MolI_dev@3.14`.
 The [28 December progress estimate](checkpoints/2026-12-28_progress.md)
 shows the evidence and remaining work for each part of the plan.
+The [29 December update](validation/data/ad4_adapter_2026-12-29/README.md)
+brings the water work to six of eight demonstrated objectives.
 For docking, [choose waters to retain](../examples/binding_cases/fixed_waters.md)
 with `prepare_receptor(fixed_waters=...)` and trace them through Vina.
 [Compare the saved results](../examples/binding_cases/compare_fixed_waters.md)
 or read [how published docking methods handle water](validation/water_docking.md).
 For 1UW6, [validate external AD4 maps](../examples/binding_cases/autodock4_maps.md)
-or [dock a water probe](../examples/binding_cases/water_probe.md).
+and [dock paired ligands through BindingMT](../examples/binding_cases/ad4_docking.md).
+You can also [dock a water probe](../examples/binding_cases/water_probe.md).
 The [two checks](validation/data/autodock4_maps_2026-12-28/README.md)
 share a receptor and box and use separate scoring functions.
 [Summarize saved probes](../examples/binding_cases/water_probe_sites.md)

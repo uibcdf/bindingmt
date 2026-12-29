@@ -123,11 +123,23 @@ reversals, four top-one gains and three worse misses. All 46
 captures passed the offline audit and 937 focused tests passed.
 No full-suite, installed or hosted validation for this change.
 
-**BindingMT next** specify the paired adapter test. Reuse the verified
-maps and two raw seed-123 controls, require physical/W identities
-and preserve the input hashes. Reject missing or inconsistent maps
-before search. Keep water decisions and an independently selected
-pocket open under the [working breakdown](../checkpoints/2026-12-28_progress.md#water-docking).
+### AD4 searches through the Vina adapter on 29 December 2026
+
+[`VinaBackend.from_autodock4_maps`](../../examples/binding_cases/ad4_docking.md)
+enables docking with verified external grids, an explicit box and
+prepared PDBQT. It preserves physical and generated W axes using
+MolSysMT. The default backend continues to reject unconfigured AD4.
+The [exact tree, captures and replay](../validation/data/ad4_adapter_2026-12-29/README.md)
+match the two independent seed-123 outputs byte for byte. All 1,037
+focused tests passed with two existing attribute warnings. The older
+editable provider lacks the W reader. Full, installed and remote checks
+remain pending.
+
+**BindingMT next** trace each generated site to a retained, displaced
+or unresolved result with the versioned upstream postprocessor.
+Keep per-pose identities and physical rows unchanged. General molecular
+reading remains in MolSysMT. Reserve an independent pocket for the
+last objective in the [working breakdown](../checkpoints/2026-12-28_progress.md#water-docking).
 
 ## Installed public nine-atom evaluation delivered — 2026-11-03
 

@@ -4,9 +4,9 @@ Continue [scientific work](ROADMAP.md#current-operational-plan) with local
 editable installations. The maintainer deferred installation qualification
 while the suite is in development.
 The [28 December estimate](checkpoints/2026-12-28_progress.md) assigns
-12 of 15 points for local functional coverage and counts five of eight
-practical water objectives demonstrated. It lists the open work and
-the assumptions behind both figures.
+12 of 15 points for local functional coverage. The [29 December adapter
+check](validation/data/ad4_adapter_2026-12-29/README.md) brings the water
+estimate from five to **six of eight** practical objectives demonstrated.
 
 [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2) now
 supports [explicit fixed-water receptors](../examples/binding_cases/fixed_waters.md)
@@ -32,10 +32,11 @@ evaluated 23 poses in the common receptor frame. The
 [paired comparison](../examples/binding_cases/paired_redocking.md)
 retains which seeds changed outcome. The [fixed-pose comparison](validation/data/nct_2026-12-28/ranking.md)
 found four gains at 2 Å and three increases in first-pose RMSD under
-both candidate rules. Next specify how the adapter must reproduce the
-verified external control. Freeze the evaluation protocol before
-choosing another pocket. Automatic water choice, native
-hydrated docking, full and remote validation remain open.
+both candidate rules. The [configured Vina backend](../examples/binding_cases/ad4_docking.md)
+reproduced both external seed-123 controls with AD4 scoring. Next
+compare site classification on the original raw poses. Freeze the
+evaluation protocol before choosing another pocket. Automatic water
+choice, full and remote validation remain open.
 
 The [private 0.5.0 source](releases/0.5.0.md) at `e4bba9a4` passed the
 Linux Python 3.14 suite with 4,559 tests and zero skips. The

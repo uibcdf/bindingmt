@@ -645,7 +645,8 @@ reproduce both earlier 7U2Z receptor inputs and isolate H/556.
 Use [`compare_fixed_water_docking`](../examples/binding_cases/compare_fixed_waters.md)
 on captured pairs. The [674 focused tests and external 1UW6 check](validation/water_docking.md)
 cover different scopes. Reopened Vina/Vinardo comparisons are available
-in development. The external Vina AD4 example runs outside BindingMT.
+in development. The original external Vina AD4 example provides
+the reference for the BindingMT adapter.
 
 [`validate_autodock4_maps`](../examples/binding_cases/autodock4_maps.md)
 matched all 18 maps and the receptor. The [separate probe](../examples/binding_cases/water_probe.md)
@@ -668,8 +669,12 @@ by seed. All four hits in the two budgets were second poses.
 now checks complete orders against the same measured poses.
 The [Vina and Vinardo follow-up](validation/data/nct_2026-12-28/ranking.md)
 promoted all four hits and worsened three first RMSDs.
-Next define the adapter test for reproducing the dry and hydrated
-AD4 controls with verified maps. Freeze a protocol for an independent
+The [new AD4 backend configuration](../examples/binding_cases/ad4_docking.md)
+now runs both searches with verified maps through `bmt.dock`. The
+[29 December replay](validation/data/ad4_adapter_2026-12-29/README.md)
+matches both raw controls byte for byte. All 1,037 focused tests passed.
+Next check per-site retention, displacement and unresolved cases against
+versioned upstream processing. Freeze a protocol for an independent
 pocket before measuring transfer.
 [Compare methods](validation/water_docking.md#comparing-the-approaches)
 with separate measures of site recovery, ligand sampling and ranking.

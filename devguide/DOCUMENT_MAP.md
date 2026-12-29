@@ -20,6 +20,9 @@ links recurring positions to seed and pose. See the [crystal matches](validation
 and the [paired external AD4 control](validation/data/water_probes_2026-12-28/README.md#external-ad4-control).
 The [hydrated reader check](validation/data/water_probes_2026-12-28/README.md#receiving-the-hydrated-reader)
 compares paired ligand poses with and without the polar H.
+The [AD4 docking recipe](../examples/binding_cases/ad4_docking.md)
+uses the configured Vina backend. See the [1UW6 results and replay](validation/data/ad4_adapter_2026-12-29/README.md)
+for the checks on W identity and the saved coordinate axis.
 The [1UW6 reference map](validation/data/nct_2026-12-28/README.md#which-atoms-count)
 defines the physical comparison. [Compare saved evaluations](../examples/binding_cases/paired_redocking.md)
 using the [paired recovery policy](validation/redocking_summary.md#paired-recovery).

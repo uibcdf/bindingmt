@@ -2,6 +2,10 @@
 
 FIXED_REFERENCE_POLICY = 'native_current_conformation'
 
+# The AD4 Python output carries the value printed as REMARK UNBOUND,
+# including its original sign. It is not the Vina best-pose reference.
+AD4_ENERGY_COLUMNS = ('total', 'inter', 'intra', 'torsions', 'unbound')
+
 SCORING_COMPONENTS = (
     'total',
     'lig_inter',

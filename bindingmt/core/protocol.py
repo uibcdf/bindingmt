@@ -91,9 +91,8 @@ class VinaProtocol(DockingProtocol):
     seed : int | None, default None
         Random seed for reproducibility. If None, the engine selects an arbitrary seed.
     scoring : str, default 'vina'
-        Recognized scoring function ('vina', 'vinardo', or 'ad4'). The current
-        VinaBackend executes 'vina' and 'vinardo'. AD4 intent can be serialized,
-        but execution requires external affinity-map support absent from the adapter.
+        Recognized scoring function ('vina', 'vinardo', or 'ad4'). AD4 docking
+        requires a backend configured with `VinaBackend.from_autodock4_maps`.
     cpu : int, default 0
         Number of CPU threads to utilize. 0 detects and uses all available cores.
     allow_provisional_preparation : bool, default False

@@ -95,16 +95,22 @@ A backend must declare what it can actually do. Unsupported requests should:
 
 BindingMT should never silently imply scientific equivalence across engines.
 
-The current `VinaBackend` implements `vina` and `vinardo` scoring. Although
-upstream Vina also recognizes AD4, this adapter does not accept external affinity
-maps and rejects `scoring_ad4` before preparation or execution. AD4 intent remains
-representable in the protocol. See [issue #23](https://github.com/uibcdf/bindingmt/issues/23)
-and the [local evidence](archive/vina_adapter_advertises_unsupported_ad4_scoring.md).
+The default `VinaBackend` implements `vina` and `vinardo` scoring and retains
+the [early refusal for AD4 without maps](archive/vina_adapter_advertises_unsupported_ad4_scoring.md).
+Only [`VinaBackend.from_autodock4_maps`](../examples/binding_cases/ad4_docking.md)
+advertises `scoring_ad4`. This explicit configuration is docking-only.
+It uses the existing DepDigest-guarded Python Vina 1.2.7 route with external
+AutoGrid4 files, a prepared receptor PDBQT file and a prepared ligand.
+No external executable, generation of maps or fallback engine is involved.
+The [measured profile](validation/data/ad4_adapter_2026-12-29/README.md)
+records provider versions, the physical coordinate axis, original scores,
+staged files, failure controls and separate offline receiving.
 
 [`validate_autodock4_maps`](../examples/binding_cases/autodock4_maps.md)
 checks files independently of the backend. It validates the declared
-map inventory and returns box dimensions and hashes. It cannot establish
-ligand correspondence or supply maps to `dock`. The [external AD4 replay](validation/data/autodock4_maps_2026-12-28/README.md)
+map inventory and returns box dimensions and hashes. The configured
+backend repeats the check with the actual ligand types and verifies
+each staged map before loading. The [external AD4 replay](validation/data/autodock4_maps_2026-12-28/README.md)
 uses the upstream Python API. The [single-water probe](../examples/binding_cases/water_probe.md)
 uses the existing `vina` scoring path.
 [`summarize_water_probes`](../examples/binding_cases/water_probe_sites.md)

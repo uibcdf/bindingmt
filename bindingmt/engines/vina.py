@@ -18,8 +18,9 @@ import pyunitwizard as puw
 from argdigest import arg_digest
 from depdigest import dep_digest
 
+from bindingmt._private.interface_records import _digest, _require
 from bindingmt._private.smonitor import ArgumentError, TemporaryFileCleanupWarning, warn
-from bindingmt._private.vina_records import score_components
+from bindingmt._private.vina_records import AD4_ENERGY_COLUMNS, score_components
 from bindingmt._version import __version__ as bindingmt_version
 from bindingmt.core._scores import make_ranking_record
 from bindingmt.core.problem import DockingProblem
@@ -71,7 +72,7 @@ def _cleanup_staged_files(temp_files, *, primary_error=None):
 
 
 def _vina_score_definitions(
-    scoring, version, artifacts, center, size, info, preparation
+    scoring, version, artifacts, center, size, info, preparation, *, maps=None
 ):
     """Describe the four currently retained columns of Vina.energies()."""
     context = {
@@ -85,6 +86,8 @@ def _vina_score_definitions(
             role: preparation[role]['assessment'] for role in ('receptor', 'partner')
         },
     }
+    if maps is not None:
+        context['ad4_maps_sha256'] = _digest(maps)
     return {
         name: {
             'schema_version': '1.0',
@@ -222,6 +225,15 @@ def _verify_pose_coordinates(written, coordinates):
 
 def _read_staged_poses(staged, poses_pdbqt, coordinates):
     """Read against the actual staged export; provider failures never fall back."""
+    if 'autodock4' in staged:
+        from ._vina_ad4 import read_poses
+
+        physical, full = read_poses(staged, poses_pdbqt)
+        _verify_pose_coordinates(full, coordinates)
+        return physical, {
+            'method': 'molsysmt_physical_pdbqt',
+            'generated_sites': 'separate',
+        }
     if staged['pose_reading_mode'] == 'molsysmt_known_source':
         exported = staged['partner_export']
         if (
@@ -276,6 +288,7 @@ class VinaBackend(DockingBackend):
 
     def __init__(self) -> None:
         self._name = 'vina'
+        self._ad4 = None
         self._capabilities = {
             'pose_scoring',
             'rigid_receptor',
@@ -285,6 +298,36 @@ class VinaBackend(DockingBackend):
             'scoring_vina',
             'scoring_vinardo',
         }
+
+    @classmethod
+    @arg_digest(config='bindingmt._argdigest')
+    def from_autodock4_maps(
+        cls, map_prefix: str | Path, *, expected_sha256: dict, hydrated: bool = False
+    ) -> VinaBackend:
+        """Configure AD4 docking with a reviewed external AutoGrid4 inventory.
+
+        Supply the file prefix and a trusted SHA-256 mapping by basename for
+        every map and the receptor PDBQT. Use a matching box and prepared
+        ligand in the problem. Each search checks the physical ligand types,
+        grid and hashes before submitting private copies to Vina 1.2.7.
+
+        Request `hydrated=True` for explicit generated W rows and a W map.
+        The dry search omits that map even when present in the inventory.
+        Returned poses contain physical atoms only. Provenance retains the
+        raw poses, generated sites and row correspondence. No water occupancy
+        or displacement decision is made. This backend supports docking only.
+        """
+        from ._vina_ad4 import ExternalMaps
+
+        backend = cls()
+        backend._ad4 = ExternalMaps(map_prefix, dict(expected_sha256 or {}), hydrated)
+        backend._capabilities = {
+            'rigid_receptor',
+            'small_molecule',
+            'box_search',
+            'scoring_ad4',
+        }
+        return backend
 
     @property
     def name(self) -> str:
@@ -342,6 +385,16 @@ class VinaBackend(DockingBackend):
 
         # Extract search box parameters in Angstroms
         center, box_size = _vina_box(problem.search_domain, problem=problem)
+        energy_range_val = float(
+            puw.get_value(puw.convert(protocol.energy_range, to_unit='kcal/mol'))
+        )
+        if self._ad4 is not None:
+            _require(
+                energy_range_val > 0,
+                'protocol.energy_range',
+                'Vina 1.2.7 needs a positive energy window to retrieve AD4 poses.',
+            )
+            self._ad4.validate_problem(problem)
         if timings is not None:
             timings.end_phase('search_domain_projection')
 
@@ -520,6 +573,13 @@ class VinaBackend(DockingBackend):
                         arg_name='problem.partner',
                         reason='Prepared ligand names or elements do not match its molecular source.',
                     )
+            if self._ad4 is not None:
+                _require(
+                    getattr(vina, '__version__', None) == '1.2.7',
+                    'backend',
+                    'External AD4 docking requires the verified Vina 1.2.7 interface.',
+                )
+                spacing = self._ad4.prepare(problem, staged, center, box_size)
             if timings is not None:
                 timings.end_phase('input_projection')
 
@@ -531,22 +591,30 @@ class VinaBackend(DockingBackend):
                 verbosity=0,
             )
 
-            v.set_receptor(rigid_pdbqt_filename=receptor_file)
-
-            if partner_file is not None:
-                v.set_ligand_from_file(partner_file)
-            elif partner_string is not None:
-                v.set_ligand_from_string(partner_string)
-            else:
-                raise ArgumentError(
-                    arg_name='problem.partner',
-                    reason='Could not resolve partner representation to a file or PDBQT string.',
-                )
+            if self._ad4 is None:
+                v.set_receptor(rigid_pdbqt_filename=receptor_file)
+                if partner_file is not None:
+                    v.set_ligand_from_file(partner_file)
+                elif partner_string is not None:
+                    v.set_ligand_from_string(partner_string)
+                else:
+                    raise ArgumentError(
+                        arg_name='problem.partner',
+                        reason='Could not resolve partner representation to a file or PDBQT string.',
+                    )
 
             # Compute affinity maps
             if timings is not None:
                 timings.end_phase('engine_setup')
-            v.compute_vina_maps(center=center, box_size=box_size)
+            if self._ad4 is None:
+                v.compute_vina_maps(center=center, box_size=box_size)
+                map_call = {
+                    'compute_vina_maps': _resolved_native_call(
+                        v.compute_vina_maps, center=center, box_size=box_size
+                    )
+                }
+            else:
+                map_call = self._ad4.load(v, staged)
             if timings is not None:
                 timings.end_phase('affinity_maps')
 
@@ -561,9 +629,6 @@ class VinaBackend(DockingBackend):
                 timings.end_phase('native_docking')
 
             # Retrieve poses and scores
-            energy_range_val = float(
-                puw.get_value(puw.convert(protocol.energy_range, to_unit='kcal/mol'))
-            )
             coords_arr = v.poses(
                 n_poses=protocol.n_poses,
                 energy_range=energy_range_val,
@@ -576,19 +641,13 @@ class VinaBackend(DockingBackend):
             backend_output = {
                 'format': 'vina_python_docking@1',
                 'energies': np.asarray(energies_arr).tolist(),
-                'energy_columns': [
-                    'total',
-                    'inter',
-                    'intra',
-                    'torsions',
-                    'intra_best_pose',
-                ],
+                'energy_columns': list(AD4_ENERGY_COLUMNS)
+                if self._ad4 is not None
+                else ['total', 'inter', 'intra', 'torsions', 'intra_best_pose'],
                 'energy_unit': 'kcal/mol',
                 'engine_info': v.info(),
                 'resolved_calls': {
-                    'compute_vina_maps': _resolved_native_call(
-                        v.compute_vina_maps, center=center, box_size=box_size
-                    ),
+                    **map_call,
                     'dock': _resolved_native_call(
                         v.dock,
                         exhaustiveness=protocol.exhaustiveness,
@@ -603,14 +662,32 @@ class VinaBackend(DockingBackend):
             }
 
             poses: list[DockingPose] = []
+            info = backend_output['engine_info']
+            if self._ad4 is not None:
+                energies = np.asarray(energies_arr)
+                count = 0 if coords_arr is None else len(coords_arr)
+                _require(
+                    count <= protocol.n_poses
+                    and (
+                        energies.shape == (count, 5)
+                        or count == 0
+                        and energies.shape == (0,)
+                    )
+                    and np.isfinite(energies).all(),
+                    'backend',
+                    'AD4 requires one finite five-column energy row per pose.',
+                )
+                # load_maps leaves the Python wrapper's spacing unset.
+                info = {**info, 'box_spacing': spacing}
             score_definitions = _vina_score_definitions(
                 protocol.scoring,
                 getattr(vina, '__version__', 'unknown'),
                 backend_artifacts,
                 center,
                 box_size,
-                v.info(),
+                info,
                 preparation,
+                maps=staged['autodock4']['maps'] if self._ad4 is not None else None,
             )
             if coords_arr is not None and len(coords_arr) > 0:
                 coords_np = np.asarray(coords_arr)
@@ -676,6 +753,10 @@ class VinaBackend(DockingBackend):
                     )
                     poses.append(pose)
 
+            if self._ad4 is not None:
+                evidence = staged['autodock4']
+                evidence['content_sha256'] = _digest(evidence)
+                backend_output['autodock4'] = evidence
             provenance: dict[str, Any] = {
                 'backend': self.name,
                 'backend_version': getattr(vina, '__version__', 'unknown'),
@@ -738,6 +819,8 @@ class VinaBackend(DockingBackend):
         score_name: str = 'score',
     ) -> DockingPose:
         """Evaluate a prepared fixed pose through Vina.score()."""
+        if self._ad4 is not None:
+            return super().score(problem, protocol, pose, score_name)
         from bindingmt.engines._vina_scoring import score_prepared
 
         return score_prepared(self, problem, protocol, pose, score_name)

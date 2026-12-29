@@ -78,7 +78,8 @@ To explore a pocket without the drug ligand, [dock a water probe](examples/bindi
 and [summarize recurring sites](examples/binding_cases/water_probe_sites.md)
 from the saved results with `summarize_water_probes`. For a separate hydrated Vina experiment,
 [validate external AutoDock4 maps](examples/binding_cases/autodock4_maps.md)
-with `validate_autodock4_maps` before running the engine.
+with `validate_autodock4_maps` and [dock with or without generated W sites](examples/binding_cases/ad4_docking.md)
+using the same physical ligand.
 The [PDBQT route](QUICKSTART.md#use-existing-vina-pdbqt-inputs) accepts existing
 Vina inputs. To exchange a receptor and a peptide declaration, follow the
 [binding request quickstart](QUICKSTART.md#export-a-binding-request).
@@ -337,11 +338,14 @@ resolves to 3 kcal/mol. Cutoffs must be finite, nonnegative scalars.
 reject unknown argument names through ArgDigest. Molecular forms and selections
 are interpreted by MolSysMT.
 
-The current `VinaBackend` executes `vina` and `vinardo` scoring. A protocol can
-record `scoring='ad4'`, but this adapter rejects its execution with a capability
-error before preparation. It does not yet accept the external affinity maps
-needed by AD4; [Vina's implementation](https://github.com/ccsb-scripps/AutoDock-Vina/blob/v1.2.7/src/lib/vina.cpp#L292-L299)
-rejects computing Vina maps with that scoring function.
+The default `VinaBackend` executes `vina` and `vinardo` scoring. For
+[external AD4 docking](examples/binding_cases/ad4_docking.md) use
+`VinaBackend.from_autodock4_maps(prefix, expected_sha256=inventory, hydrated=True)`
+as the backend with `VinaProtocol(scoring='ad4')`. Supply a reviewed map
+inventory, matching box, receptor PDBQT file and hydrated ligand PDBQT.
+Use `hydrated=False` for a ligand without generated sites. The default
+backend rejects AD4 without this configuration. This development profile
+uses Vina 1.2.7 and [MolSysMT's hydrated reader](devguide/validation/data/ad4_adapter_2026-12-29/README.md).
 
 The current Vina adapter also requires empty `problem.constraints` and
 `problem.search_guidance` lists or dictionaries, as supplied by default. A

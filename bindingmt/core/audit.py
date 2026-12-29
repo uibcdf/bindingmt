@@ -1,5 +1,6 @@
 """Offline checks of evidence in the existing saved-result format."""
 
+import hashlib
 from collections.abc import Mapping
 
 import numpy as np
@@ -7,9 +8,10 @@ import pyunitwizard as puw
 from argdigest import arg_digest
 
 from bindingmt._private.artifacts import inspect_artifact
+from bindingmt._private.interface_records import _digest
 from bindingmt._private.serialization import validate_schema_version
 from bindingmt._private.smonitor import ArgumentError
-from bindingmt._private.vina_records import score_components
+from bindingmt._private.vina_records import AD4_ENERGY_COLUMNS, score_components
 from bindingmt.core._scores import normalize_definitions, ranking_history
 from bindingmt.core.results import (
     _coordinate_record_values,
@@ -120,6 +122,44 @@ def _box_values(box):
     }
 
 
+def _check_ad4_evidence(provenance):
+    """Check the saved inventory and projection bindings without reopening maps."""
+    output = provenance['backend_output']
+    evidence = output['autodock4']
+    if not isinstance(evidence, dict) or evidence['content_sha256'] != _digest(
+        evidence
+    ):
+        raise ValueError('invalid_ad4_receipt')
+    maps = evidence['maps']
+    captured = provenance['backend_artifacts']
+    raw = evidence['raw_pdbqt']
+    if (
+        not isinstance(raw, str)
+        or hashlib.sha256(raw.encode()).hexdigest() != evidence['raw_sha256']
+        or provenance['backend_version'] != '1.2.7'
+        or output['energy_columns'] != list(AD4_ENERGY_COLUMNS)
+        or output['engine_info']['scoring_function'] != 'ad4'
+        or output['energy_unit'] != 'kcal/mol'
+        or maps['sha256_status'] != 'matched'
+        or maps['sha256'][maps['receptor_pdbqt']] != captured['receptor']['sha256']
+        or evidence['staged_map_types']
+        != [label for label in maps['map_types'] if maps['hydrated'] or label != 'W']
+        or not set(maps['required_map_types']) <= set(evidence['staged_map_types'])
+    ):
+        raise ValueError('invalid_ad4_maps_or_poses')
+    incoming = evidence['input_projection']
+    returned = evidence['output_projection']
+    if maps['hydrated']:
+        if (
+            incoming['source_sha256'] != captured['partner']['sha256']
+            or (raw and returned['source_sha256'] != evidence['raw_sha256'])
+            or 'W' not in evidence['staged_map_types']
+        ):
+            raise ValueError('invalid_hydrated_projection')
+    elif incoming is not None or returned is not None:
+        raise ValueError('unexpected_hydrated_projection')
+
+
 def _audit_vina(
     report, definition, name, provenance, path, *, stage='docking', components=None
 ):
@@ -157,7 +197,7 @@ def _audit_vina(
         report.add(
             'score_version_evidence', path, 'incomplete', 'method_version_unknown'
         )
-    if scoring in ('vina', 'vinardo'):
+    if scoring in ('vina', 'vinardo') or (scoring == 'ad4' and stage == 'docking'):
         report.compare(
             'score_component',
             path,
@@ -198,6 +238,17 @@ def _audit_vina(
             'native_scoring_unavailable',
         )
     context = definition['context']
+    if scoring == 'ad4' and stage == 'docking':
+
+        def check_maps():
+            maps = provenance['backend_output']['autodock4']['maps']
+            if (
+                not isinstance(maps, dict)
+                or _digest(maps) != context['ad4_maps_sha256']
+            ):
+                raise ValueError('invalid_ad4_map_binding')
+
+        report.validate('score_ad4_maps', path, check_maps)
     report.compare('score_stage', path, context.get('stage'), stage)
     if 'grid_spacing' not in context:
         report.add('score_grid_units', path, 'incomplete', 'grid_spacing_missing')
@@ -486,9 +537,15 @@ def audit_result(record):
     protocol = provenance.get('protocol', {})
     parameters = protocol.get('parameters', {}) if isinstance(protocol, Mapping) else {}
     scoring = parameters.get('scoring') if isinstance(parameters, Mapping) else None
+    if scoring == 'ad4' and provenance.get('backend') == 'vina':
+        report.validate(
+            'autodock4',
+            '/provenance/backend_output/autodock4',
+            lambda: _check_ad4_evidence(provenance),
+        )
     docking_names = (
         score_components(scoring)
-        if provenance.get('backend') == 'vina' and scoring in ('vina', 'vinardo')
+        if provenance.get('backend') == 'vina' and scoring in ('vina', 'vinardo', 'ad4')
         else {}
     )
     definitions = []

@@ -43,9 +43,15 @@ for every seed and preparation. All four recovered poses were second.
 The [reranking recipe](../examples/binding_cases/reranking.md)
 reopens 46 scores without Vina. [Replay the captures](validation/data/nct_2026-12-28/ranking.md#replay-on-ixtlilton)
 from `ranking-20261228/`. Both orders put four qualifying poses first
-and worsened three first RMSDs. Follow the [progress breakdown](checkpoints/2026-12-28_progress.md)
-to define the next adapter test. Keep an independent pocket for
-testing transfer under a fixed protocol.
+and worsened three first RMSDs.
+
+Use the [AD4 recipe](../examples/binding_cases/ad4_docking.md)
+and [adapter replay](validation/data/ad4_adapter_2026-12-29/README.md#replay-on-ixtlilton)
+with `ad4-adapter-20261229/`. The MolSysMT export at `1e838a157`
+has the W reader missing in the local `950998d1` checkout. Both
+BindingMT runs matched the original outputs. The 1,037 focused
+tests passed. Next trace the two W sites in each hydrated pose through
+upstream processing. Keep an independent pocket for testing transfer.
 Complete, installed and hosted validation remain open.
 
 For 7LA9 start with the [solvent cookbook](../examples/binding_cases/solvent.md).

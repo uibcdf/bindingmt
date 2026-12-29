@@ -3,9 +3,9 @@
 28 December 2026 · [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2)
 · [Run a paired comparison](../../examples/binding_cases/compare_fixed_waters.md)
 
-**Use the existing AutoDock4 implementation in Vina for a future
-displaceable-water experiment.** A different question already has an
-executable BindingMT workflow. If a user can specify which modeled
+**Use [external AD4 docking](../../examples/binding_cases/ad4_docking.md)
+to run paired searches with and without generated W sites.** If a
+user can specify which modeled
 waters to retain, the [fixed-water API](../../examples/binding_cases/fixed_waters.md)
 can test the sensitivity of the ligand pose to that choice.
 
@@ -49,10 +49,11 @@ uses nicotine and acetylcholine-binding protein. Its stages are separable.
    an independent search. The tutorial cautions that scores across
    different ligands need normalization. Do not pool them for screening.
 
-The [BindingMT adapter](../../bindingmt/engines/vina.py) currently
-computes maps internally for Vina and Vinardo. Recognition of `ad4` by
-`VinaProtocol` does not enable an external-map search. No new scoring
-term, runtime dependency or automatic water selection is introduced.
+The [BindingMT adapter](../../bindingmt/engines/vina.py) computes
+maps internally for Vina and Vinardo. For AD4, configure a separate
+`VinaBackend.from_autodock4_maps` instance. The [two 1UW6 searches](data/ad4_adapter_2026-12-29/README.md)
+use the original maps. The output retains generated sites for later
+classification. Automatic water selection remains open.
 
 ## What the comparison checks
 
@@ -125,10 +126,10 @@ classifications. The two local runs repeat one seed.
 checks the receptor name, required map types, geometry, sample counts
 and optional producer hashes. The [1UW6 replay](data/autodock4_maps_2026-12-28/README.md)
 first validates an isolated copy, then runs the standalone AD4 driver.
-This is separate from the normal Vina adapter. Before integrating the
-search, bind the reviewed files and the prepared ligand to that exact
-execution. Preserve raw poses, postprocessing version and per-pose site
-decisions. Reuse the existing water potential.
+The [29 December adapter replay](data/ad4_adapter_2026-12-29/README.md)
+checks the actual ligand and copied files at execution and keeps the raw
+poses. Next identify the postprocessing version and preserve decisions
+for each site in every pose.
 
 [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807)
 delivered an explicit `read_hydrated_poses` operation in `1e838a157`.
@@ -141,8 +142,9 @@ either form as ordinary water or substitute a chemical element. Serial
 14 is a physical H between the two generated rows. Preserve all 13
 physical ligand rows for mapping. A fixed suffix removal would corrupt
 that correspondence. Keep [native preparation ownership](meeko_native_capability_review.md)
-and require explicit provider maps before exposing hydrated poses as
-`DockingResult` objects.
+and use the explicit provider maps when exposing hydrated poses as
+`DockingResult` objects. Both paired searches now yield 13 physical
+rows per pose. Only the hydrated search has a separate W projection.
 
 ## Comparing the approaches
 
