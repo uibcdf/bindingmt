@@ -1,0 +1,2405 @@
+{
+  "source": "44b295ff8915f9b89f3464017fb16a0decc2917b59be01cdd155db21a3bf50b2",
+  "control": {
+    "equal": {
+      "positions": [
+        1,
+        4
+      ],
+      "best": -5.0,
+      "aggregate": -5.693147180559945
+    },
+    "weak": {
+      "positions": [
+        1,
+        4
+      ],
+      "best": -5.0,
+      "aggregate": -5.000911466453775
+    },
+    "cap_sensitive_competitor": -5.1
+  },
+  "transitions": {
+    "1/0.5": {
+      "tie -> tie": [
+        "0-229",
+        "0-197",
+        "3-53"
+      ],
+      "p-xylene -> p-xylene": [
+        "1-17",
+        "0-17",
+        "0-79",
+        "2-53",
+        "0-137",
+        "0-53",
+        "2-17",
+        "3-17"
+      ],
+      "benzene -> benzene": [
+        "1-53",
+        "0-163",
+        "0-101"
+      ]
+    },
+    "1/1.0": {
+      "tie -> tie": [
+        "0-229",
+        "0-197",
+        "3-53"
+      ],
+      "p-xylene -> p-xylene": [
+        "1-17",
+        "0-17",
+        "0-79",
+        "2-53",
+        "0-137",
+        "0-53",
+        "2-17",
+        "3-17"
+      ],
+      "benzene -> benzene": [
+        "1-53",
+        "0-163",
+        "0-101"
+      ]
+    },
+    "1/2.0": {
+      "tie -> tie": [
+        "0-229",
+        "0-197",
+        "3-53"
+      ],
+      "p-xylene -> p-xylene": [
+        "1-17",
+        "0-17",
+        "0-79",
+        "2-53",
+        "0-137",
+        "0-53",
+        "2-17",
+        "3-17"
+      ],
+      "benzene -> benzene": [
+        "1-53",
+        "0-163",
+        "0-101"
+      ]
+    },
+    "2/0.5": {
+      "tie -> p-xylene": [
+        "0-229",
+        "0-197"
+      ],
+      "p-xylene -> p-xylene": [
+        "1-17",
+        "2-53",
+        "0-137",
+        "2-17",
+        "3-17"
+      ],
+      "benzene -> benzene": [
+        "1-53",
+        "0-163",
+        "0-101"
+      ],
+      "p-xylene -> benzene": [
+        "0-17",
+        "0-79",
+        "0-53"
+      ],
+      "tie -> tie": [
+        "3-53"
+      ]
+    },
+    "2/1.0": {
+      "tie -> p-xylene": [
+        "0-229",
+        "0-197"
+      ],
+      "p-xylene -> p-xylene": [
+        "1-17",
+        "0-79",
+        "2-53",
+        "0-137",
+        "0-53",
+        "2-17",
+        "3-17"
+      ],
+      "benzene -> benzene": [
+        "1-53",
+        "0-163",
+        "0-101"
+      ],
+      "p-xylene -> benzene": [
+        "0-17"
+      ],
+      "tie -> tie": [
+        "3-53"
+      ]
+    },
+    "2/2.0": {
+      "tie -> benzene": [
+        "0-229"
+      ],
+      "p-xylene -> benzene": [
+        "1-17"
+      ],
+      "benzene -> benzene": [
+        "1-53",
+        "0-163",
+        "0-101"
+      ],
+      "tie -> tie": [
+        "0-197",
+        "3-53"
+      ],
+      "p-xylene -> p-xylene": [
+        "0-17",
+        "0-79",
+        "2-53",
+        "0-137",
+        "0-53",
+        "2-17",
+        "3-17"
+      ]
+    },
+    "5/0.5": {
+      "tie -> p-xylene": [
+        "0-229",
+        "0-197"
+      ],
+      "p-xylene -> p-xylene": [
+        "1-17",
+        "0-79",
+        "2-53",
+        "0-137",
+        "0-53",
+        "2-17",
+        "3-17"
+      ],
+      "benzene -> p-xylene": [
+        "1-53"
+      ],
+      "p-xylene -> benzene": [
+        "0-17"
+      ],
+      "benzene -> benzene": [
+        "0-163",
+        "0-101"
+      ],
+      "tie -> tie": [
+        "3-53"
+      ]
+    },
+    "5/1.0": {
+      "tie -> p-xylene": [
+        "0-229",
+        "0-197"
+      ],
+      "p-xylene -> p-xylene": [
+        "1-17",
+        "0-79",
+        "2-53",
+        "0-137",
+        "0-53",
+        "2-17",
+        "3-17"
+      ],
+      "benzene -> p-xylene": [
+        "1-53"
+      ],
+      "p-xylene -> benzene": [
+        "0-17"
+      ],
+      "benzene -> benzene": [
+        "0-163",
+        "0-101"
+      ],
+      "tie -> tie": [
+        "3-53"
+      ]
+    },
+    "5/2.0": {
+      "tie -> p-xylene": [
+        "0-229",
+        "0-197"
+      ],
+      "p-xylene -> p-xylene": [
+        "1-17",
+        "0-17",
+        "0-79",
+        "2-53",
+        "0-137",
+        "0-53",
+        "2-17",
+        "3-17"
+      ],
+      "benzene -> benzene": [
+        "1-53",
+        "0-163",
+        "0-101"
+      ],
+      "tie -> tie": [
+        "3-53"
+      ]
+    }
+  },
+  "short": 28,
+  "pairs": {
+    "0-229": {
+      "benzene": {
+        "id": "benzene-r0-s229",
+        "scores": [
+          -5.491,
+          -2.857,
+          -2.845
+        ],
+        "retained": 3,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.491,
+            "aggregate": -5.491
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.491,
+            "aggregate": -5.491
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.491,
+            "aggregate": -5.491
+          },
+          "2/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.491,
+            "aggregate": -5.560330823674155
+          },
+          "2/1.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.491,
+            "aggregate": -5.560330823674155
+          },
+          "2/2.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.491,
+            "aggregate": -5.560330823674155
+          },
+          "5/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.491,
+            "aggregate": -5.560330823674155
+          },
+          "5/1.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.491,
+            "aggregate": -5.560330823674155
+          },
+          "5/2.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.491,
+            "aggregate": -5.560330823674155
+          }
+        }
+      },
+      "p-xylene": {
+        "id": "p-xylene-r0-s229",
+        "scores": [
+          -5.491,
+          -5.334,
+          -3.184
+        ],
+        "retained": 3,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.491,
+            "aggregate": -5.491
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.491,
+            "aggregate": -5.491
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.491,
+            "aggregate": -5.491
+          },
+          "2/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.491,
+            "aggregate": -6.108725146306506
+          },
+          "2/1.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.491,
+            "aggregate": -6.108725146306506
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.491,
+            "aggregate": -5.491
+          },
+          "5/0.5": {
+            "positions": [
+              1,
+              2,
+              3
+            ],
+            "best": -5.491,
+            "aggregate": -6.161013417225499
+          },
+          "5/1.0": {
+            "positions": [
+              1,
+              2,
+              3
+            ],
+            "best": -5.491,
+            "aggregate": -6.161013417225499
+          },
+          "5/2.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.491,
+            "aggregate": -6.108725146306506
+          }
+        }
+      }
+    },
+    "1-17": {
+      "p-xylene": {
+        "id": "p-xylene-r1-s17",
+        "scores": [
+          -5.489,
+          -5.449,
+          -5.421,
+          -5.158
+        ],
+        "retained": 4,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.489,
+            "aggregate": -5.489
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.489,
+            "aggregate": -5.489
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.489,
+            "aggregate": -5.489
+          },
+          "2/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.489,
+            "aggregate": -6.162347167228034
+          },
+          "2/1.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.489,
+            "aggregate": -6.162347167228034
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.489,
+            "aggregate": -5.489
+          },
+          "5/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.489,
+            "aggregate": -6.162347167228034
+          },
+          "5/1.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.489,
+            "aggregate": -6.162347167228034
+          },
+          "5/2.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.489,
+            "aggregate": -6.162347167228034
+          }
+        }
+      },
+      "benzene": {
+        "id": "benzene-r1-s17",
+        "scores": [
+          -5.474,
+          -3.202
+        ],
+        "retained": 2,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.474,
+            "aggregate": -5.474
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.474,
+            "aggregate": -5.474
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.474,
+            "aggregate": -5.474
+          },
+          "2/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.474,
+            "aggregate": -5.572129621630733
+          },
+          "2/1.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.474,
+            "aggregate": -5.572129621630733
+          },
+          "2/2.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.474,
+            "aggregate": -5.572129621630733
+          },
+          "5/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.474,
+            "aggregate": -5.572129621630733
+          },
+          "5/1.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.474,
+            "aggregate": -5.572129621630733
+          },
+          "5/2.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.474,
+            "aggregate": -5.572129621630733
+          }
+        }
+      }
+    },
+    "1-53": {
+      "p-xylene": {
+        "id": "p-xylene-r1-s53",
+        "scores": [
+          -5.474,
+          -5.469,
+          -5.417,
+          -5.372
+        ],
+        "retained": 4,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.474,
+            "aggregate": -5.474
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.474,
+            "aggregate": -5.474
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.474,
+            "aggregate": -5.474
+          },
+          "2/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.474,
+            "aggregate": -5.474
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.474,
+            "aggregate": -5.474
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.474,
+            "aggregate": -5.474
+          },
+          "5/0.5": {
+            "positions": [
+              1,
+              3
+            ],
+            "best": -5.474,
+            "aggregate": -6.139053250592679
+          },
+          "5/1.0": {
+            "positions": [
+              1,
+              3
+            ],
+            "best": -5.474,
+            "aggregate": -6.139053250592679
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.474,
+            "aggregate": -5.474
+          }
+        }
+      },
+      "benzene": {
+        "id": "benzene-r1-s53",
+        "scores": [
+          -5.483,
+          -5.463
+        ],
+        "retained": 2,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.483,
+            "aggregate": -5.483
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.483,
+            "aggregate": -5.483
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.483,
+            "aggregate": -5.483
+          },
+          "2/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.483,
+            "aggregate": -5.483
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.483,
+            "aggregate": -5.483
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.483,
+            "aggregate": -5.483
+          },
+          "5/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.483,
+            "aggregate": -5.483
+          },
+          "5/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.483,
+            "aggregate": -5.483
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.483,
+            "aggregate": -5.483
+          }
+        }
+      }
+    },
+    "0-197": {
+      "p-xylene": {
+        "id": "p-xylene-r0-s197",
+        "scores": [
+          -5.49,
+          -5.398,
+          -3.287
+        ],
+        "retained": 3,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.49,
+            "aggregate": -5.49
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.49,
+            "aggregate": -5.49
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.49,
+            "aggregate": -5.49
+          },
+          "2/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.49,
+            "aggregate": -6.138204807649017
+          },
+          "2/1.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.49,
+            "aggregate": -6.138204807649017
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.49,
+            "aggregate": -5.49
+          },
+          "5/0.5": {
+            "positions": [
+              1,
+              2,
+              3
+            ],
+            "best": -5.49,
+            "aggregate": -6.194372142561372
+          },
+          "5/1.0": {
+            "positions": [
+              1,
+              2,
+              3
+            ],
+            "best": -5.49,
+            "aggregate": -6.194372142561372
+          },
+          "5/2.0": {
+            "positions": [
+              1,
+              3
+            ],
+            "best": -5.49,
+            "aggregate": -5.594784472079475
+          }
+        }
+      },
+      "benzene": {
+        "id": "benzene-r0-s197",
+        "scores": [
+          -5.49,
+          -5.481
+        ],
+        "retained": 2,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.49,
+            "aggregate": -5.49
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.49,
+            "aggregate": -5.49
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.49,
+            "aggregate": -5.49
+          },
+          "2/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.49,
+            "aggregate": -5.49
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.49,
+            "aggregate": -5.49
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.49,
+            "aggregate": -5.49
+          },
+          "5/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.49,
+            "aggregate": -5.49
+          },
+          "5/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.49,
+            "aggregate": -5.49
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.49,
+            "aggregate": -5.49
+          }
+        }
+      }
+    },
+    "0-17": {
+      "p-xylene": {
+        "id": "p-xylene-r0-s17",
+        "scores": [
+          -5.494,
+          -4.065,
+          -4.036
+        ],
+        "retained": 3,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.494,
+            "aggregate": -5.494
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.494,
+            "aggregate": -5.494
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.494,
+            "aggregate": -5.494
+          },
+          "2/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.494,
+            "aggregate": -5.708747080090797
+          },
+          "2/1.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.494,
+            "aggregate": -5.708747080090797
+          },
+          "2/2.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.494,
+            "aggregate": -5.708747080090797
+          },
+          "5/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.494,
+            "aggregate": -5.708747080090797
+          },
+          "5/1.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.494,
+            "aggregate": -5.708747080090797
+          },
+          "5/2.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.494,
+            "aggregate": -5.708747080090797
+          }
+        }
+      },
+      "benzene": {
+        "id": "benzene-r0-s17",
+        "scores": [
+          -5.482,
+          -5.015
+        ],
+        "retained": 2,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.482,
+            "aggregate": -5.482
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.482,
+            "aggregate": -5.482
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.482,
+            "aggregate": -5.482
+          },
+          "2/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.482,
+            "aggregate": -5.968664125712932
+          },
+          "2/1.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.482,
+            "aggregate": -5.968664125712932
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.482,
+            "aggregate": -5.482
+          },
+          "5/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.482,
+            "aggregate": -5.968664125712932
+          },
+          "5/1.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.482,
+            "aggregate": -5.968664125712932
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.482,
+            "aggregate": -5.482
+          }
+        }
+      }
+    },
+    "0-79": {
+      "benzene": {
+        "id": "benzene-r0-s79",
+        "scores": [
+          -5.469,
+          -5.382
+        ],
+        "retained": 2,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.469,
+            "aggregate": -5.469
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.469,
+            "aggregate": -5.469
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.469,
+            "aggregate": -5.469
+          },
+          "2/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.469,
+            "aggregate": -6.119593007326252
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.469,
+            "aggregate": -5.469
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.469,
+            "aggregate": -5.469
+          },
+          "5/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.469,
+            "aggregate": -6.119593007326252
+          },
+          "5/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.469,
+            "aggregate": -5.469
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.469,
+            "aggregate": -5.469
+          }
+        }
+      },
+      "p-xylene": {
+        "id": "p-xylene-r0-s79",
+        "scores": [
+          -5.489,
+          -5.456,
+          -5.399
+        ],
+        "retained": 3,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.489,
+            "aggregate": -5.489
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.489,
+            "aggregate": -5.489
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.489,
+            "aggregate": -5.489
+          },
+          "2/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.489,
+            "aggregate": -5.489
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.489,
+            "aggregate": -5.489
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.489,
+            "aggregate": -5.489
+          },
+          "5/0.5": {
+            "positions": [
+              1,
+              3
+            ],
+            "best": -5.489,
+            "aggregate": -6.13815933902561
+          },
+          "5/1.0": {
+            "positions": [
+              1,
+              3
+            ],
+            "best": -5.489,
+            "aggregate": -6.13815933902561
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.489,
+            "aggregate": -5.489
+          }
+        }
+      }
+    },
+    "0-163": {
+      "p-xylene": {
+        "id": "p-xylene-r0-s163",
+        "scores": [
+          -4.078,
+          -4.072,
+          -2.7
+        ],
+        "retained": 3,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -4.078,
+            "aggregate": -4.078
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -4.078,
+            "aggregate": -4.078
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -4.078,
+            "aggregate": -4.078
+          },
+          "2/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -4.078,
+            "aggregate": -4.078
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -4.078,
+            "aggregate": -4.078
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -4.078,
+            "aggregate": -4.078
+          },
+          "5/0.5": {
+            "positions": [
+              1,
+              3
+            ],
+            "best": -4.078,
+            "aggregate": -4.30280793638349
+          },
+          "5/1.0": {
+            "positions": [
+              1,
+              3
+            ],
+            "best": -4.078,
+            "aggregate": -4.30280793638349
+          },
+          "5/2.0": {
+            "positions": [
+              1,
+              3
+            ],
+            "best": -4.078,
+            "aggregate": -4.30280793638349
+          }
+        }
+      },
+      "benzene": {
+        "id": "benzene-r0-s163",
+        "scores": [
+          -5.451,
+          -5.046
+        ],
+        "retained": 2,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.451,
+            "aggregate": -5.451
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.451,
+            "aggregate": -5.451
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.451,
+            "aggregate": -5.451
+          },
+          "2/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.451,
+            "aggregate": -5.962011692969128
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.451,
+            "aggregate": -5.451
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.451,
+            "aggregate": -5.451
+          },
+          "5/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.451,
+            "aggregate": -5.962011692969128
+          },
+          "5/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.451,
+            "aggregate": -5.451
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.451,
+            "aggregate": -5.451
+          }
+        }
+      }
+    },
+    "0-101": {
+      "p-xylene": {
+        "id": "p-xylene-r0-s101",
+        "scores": [
+          -3.31,
+          -3.257,
+          -2.945
+        ],
+        "retained": 3,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -3.31,
+            "aggregate": -3.31
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -3.31,
+            "aggregate": -3.31
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -3.31,
+            "aggregate": -3.31
+          },
+          "2/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -3.31,
+            "aggregate": -3.31
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -3.31,
+            "aggregate": -3.31
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -3.31,
+            "aggregate": -3.31
+          },
+          "5/0.5": {
+            "positions": [
+              1,
+              3
+            ],
+            "best": -3.31,
+            "aggregate": -3.8372086761971507
+          },
+          "5/1.0": {
+            "positions": [
+              1,
+              3
+            ],
+            "best": -3.31,
+            "aggregate": -3.8372086761971507
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -3.31,
+            "aggregate": -3.31
+          }
+        }
+      },
+      "benzene": {
+        "id": "benzene-r0-s101",
+        "scores": [
+          -5.487,
+          -5.478
+        ],
+        "retained": 2,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.487,
+            "aggregate": -5.487
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.487,
+            "aggregate": -5.487
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.487,
+            "aggregate": -5.487
+          },
+          "2/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.487,
+            "aggregate": -5.487
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.487,
+            "aggregate": -5.487
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.487,
+            "aggregate": -5.487
+          },
+          "5/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.487,
+            "aggregate": -5.487
+          },
+          "5/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.487,
+            "aggregate": -5.487
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.487,
+            "aggregate": -5.487
+          }
+        }
+      }
+    },
+    "2-53": {
+      "p-xylene": {
+        "id": "p-xylene-r2-s53",
+        "scores": [
+          -5.56,
+          -5.527,
+          -5.32
+        ],
+        "retained": 3,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.56,
+            "aggregate": -5.56
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.56,
+            "aggregate": -5.56
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.56,
+            "aggregate": -5.56
+          },
+          "2/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.56,
+            "aggregate": -5.56
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.56,
+            "aggregate": -5.56
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.56,
+            "aggregate": -5.56
+          },
+          "5/0.5": {
+            "positions": [
+              1,
+              3
+            ],
+            "best": -5.56,
+            "aggregate": -6.1403299666264255
+          },
+          "5/1.0": {
+            "positions": [
+              1,
+              3
+            ],
+            "best": -5.56,
+            "aggregate": -6.1403299666264255
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.56,
+            "aggregate": -5.56
+          }
+        }
+      },
+      "benzene": {
+        "id": "benzene-r2-s53",
+        "scores": [
+          -5.509,
+          -5.495
+        ],
+        "retained": 2,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.509,
+            "aggregate": -5.509
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.509,
+            "aggregate": -5.509
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.509,
+            "aggregate": -5.509
+          },
+          "2/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.509,
+            "aggregate": -5.509
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.509,
+            "aggregate": -5.509
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.509,
+            "aggregate": -5.509
+          },
+          "5/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.509,
+            "aggregate": -5.509
+          },
+          "5/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.509,
+            "aggregate": -5.509
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.509,
+            "aggregate": -5.509
+          }
+        }
+      }
+    },
+    "0-137": {
+      "p-xylene": {
+        "id": "p-xylene-r0-s137",
+        "scores": [
+          -5.487,
+          -5.396,
+          -5.379
+        ],
+        "retained": 3,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.487,
+            "aggregate": -5.487
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.487,
+            "aggregate": -5.487
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.487,
+            "aggregate": -5.487
+          },
+          "2/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.487,
+            "aggregate": -6.135681948595743
+          },
+          "2/1.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.487,
+            "aggregate": -6.135681948595743
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.487,
+            "aggregate": -5.487
+          },
+          "5/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.487,
+            "aggregate": -6.135681948595743
+          },
+          "5/1.0": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.487,
+            "aggregate": -6.135681948595743
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.487,
+            "aggregate": -5.487
+          }
+        }
+      },
+      "benzene": {
+        "id": "benzene-r0-s137",
+        "scores": [
+          -5.464,
+          -5.244
+        ],
+        "retained": 2,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.464,
+            "aggregate": -5.464
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.464,
+            "aggregate": -5.464
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.464,
+            "aggregate": -5.464
+          },
+          "2/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.464,
+            "aggregate": -6.053185018950592
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.464,
+            "aggregate": -5.464
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.464,
+            "aggregate": -5.464
+          },
+          "5/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.464,
+            "aggregate": -6.053185018950592
+          },
+          "5/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.464,
+            "aggregate": -5.464
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.464,
+            "aggregate": -5.464
+          }
+        }
+      }
+    },
+    "0-53": {
+      "benzene": {
+        "id": "benzene-r0-s53",
+        "scores": [
+          -5.47,
+          -5.007
+        ],
+        "retained": 2,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.47,
+            "aggregate": -5.47
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.47,
+            "aggregate": -5.47
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.47,
+            "aggregate": -5.47
+          },
+          "2/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.47,
+            "aggregate": -5.958207327286147
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.47,
+            "aggregate": -5.47
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.47,
+            "aggregate": -5.47
+          },
+          "5/0.5": {
+            "positions": [
+              1,
+              2
+            ],
+            "best": -5.47,
+            "aggregate": -5.958207327286147
+          },
+          "5/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.47,
+            "aggregate": -5.47
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.47,
+            "aggregate": -5.47
+          }
+        }
+      },
+      "p-xylene": {
+        "id": "p-xylene-r0-s53",
+        "scores": [
+          -5.501,
+          -5.486,
+          -5.405
+        ],
+        "retained": 3,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.501,
+            "aggregate": -5.501
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.501,
+            "aggregate": -5.501
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.501,
+            "aggregate": -5.501
+          },
+          "2/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.501,
+            "aggregate": -5.501
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.501,
+            "aggregate": -5.501
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.501,
+            "aggregate": -5.501
+          },
+          "5/0.5": {
+            "positions": [
+              1,
+              3
+            ],
+            "best": -5.501,
+            "aggregate": -6.1472987384635465
+          },
+          "5/1.0": {
+            "positions": [
+              1,
+              3
+            ],
+            "best": -5.501,
+            "aggregate": -6.1472987384635465
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.501,
+            "aggregate": -5.501
+          }
+        }
+      }
+    },
+    "2-17": {
+      "p-xylene": {
+        "id": "p-xylene-r2-s17",
+        "scores": [
+          -5.519,
+          -5.484,
+          -5.397
+        ],
+        "retained": 3,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.519,
+            "aggregate": -5.519
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.519,
+            "aggregate": -5.519
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.519,
+            "aggregate": -5.519
+          },
+          "2/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.519,
+            "aggregate": -5.519
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.519,
+            "aggregate": -5.519
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.519,
+            "aggregate": -5.519
+          },
+          "5/0.5": {
+            "positions": [
+              1,
+              3
+            ],
+            "best": -5.519,
+            "aggregate": -6.153006527883468
+          },
+          "5/1.0": {
+            "positions": [
+              1,
+              3
+            ],
+            "best": -5.519,
+            "aggregate": -6.153006527883468
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.519,
+            "aggregate": -5.519
+          }
+        }
+      },
+      "benzene": {
+        "id": "benzene-r2-s17",
+        "scores": [
+          -3.25,
+          -3.195
+        ],
+        "retained": 2,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -3.25,
+            "aggregate": -3.25
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -3.25,
+            "aggregate": -3.25
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -3.25,
+            "aggregate": -3.25
+          },
+          "2/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -3.25,
+            "aggregate": -3.25
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -3.25,
+            "aggregate": -3.25
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -3.25,
+            "aggregate": -3.25
+          },
+          "5/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -3.25,
+            "aggregate": -3.25
+          },
+          "5/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -3.25,
+            "aggregate": -3.25
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -3.25,
+            "aggregate": -3.25
+          }
+        }
+      }
+    },
+    "3-53": {
+      "benzene": {
+        "id": "benzene-r3-s53",
+        "scores": [
+          -5.495,
+          -5.48,
+          -5.465
+        ],
+        "retained": 3,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.495,
+            "aggregate": -5.495
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.495,
+            "aggregate": -5.495
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.495,
+            "aggregate": -5.495
+          },
+          "2/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.495,
+            "aggregate": -5.495
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.495,
+            "aggregate": -5.495
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.495,
+            "aggregate": -5.495
+          },
+          "5/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.495,
+            "aggregate": -5.495
+          },
+          "5/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.495,
+            "aggregate": -5.495
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.495,
+            "aggregate": -5.495
+          }
+        }
+      },
+      "p-xylene": {
+        "id": "p-xylene-r3-s53",
+        "scores": [
+          -5.495,
+          -5.489
+        ],
+        "retained": 2,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.495,
+            "aggregate": -5.495
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.495,
+            "aggregate": -5.495
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.495,
+            "aggregate": -5.495
+          },
+          "2/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.495,
+            "aggregate": -5.495
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.495,
+            "aggregate": -5.495
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.495,
+            "aggregate": -5.495
+          },
+          "5/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.495,
+            "aggregate": -5.495
+          },
+          "5/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.495,
+            "aggregate": -5.495
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.495,
+            "aggregate": -5.495
+          }
+        }
+      }
+    },
+    "3-17": {
+      "p-xylene": {
+        "id": "p-xylene-r3-s17",
+        "scores": [
+          -5.503
+        ],
+        "retained": 1,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.503,
+            "aggregate": -5.503
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.503,
+            "aggregate": -5.503
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.503,
+            "aggregate": -5.503
+          },
+          "2/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.503,
+            "aggregate": -5.503
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.503,
+            "aggregate": -5.503
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.503,
+            "aggregate": -5.503
+          },
+          "5/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.503,
+            "aggregate": -5.503
+          },
+          "5/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.503,
+            "aggregate": -5.503
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.503,
+            "aggregate": -5.503
+          }
+        }
+      },
+      "benzene": {
+        "id": "benzene-r3-s17",
+        "scores": [
+          -5.471
+        ],
+        "retained": 1,
+        "reports": {
+          "1/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.471,
+            "aggregate": -5.471
+          },
+          "1/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.471,
+            "aggregate": -5.471
+          },
+          "1/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.471,
+            "aggregate": -5.471
+          },
+          "2/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.471,
+            "aggregate": -5.471
+          },
+          "2/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.471,
+            "aggregate": -5.471
+          },
+          "2/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.471,
+            "aggregate": -5.471
+          },
+          "5/0.5": {
+            "positions": [
+              1
+            ],
+            "best": -5.471,
+            "aggregate": -5.471
+          },
+          "5/1.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.471,
+            "aggregate": -5.471
+          },
+          "5/2.0": {
+            "positions": [
+              1
+            ],
+            "best": -5.471,
+            "aggregate": -5.471
+          }
+        }
+      }
+    }
+  }
+}

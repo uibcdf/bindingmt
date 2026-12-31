@@ -14,6 +14,17 @@ supersedes: []
 
 # Structured interaction analysis for docking poses
 
+## 31 December 2026 camera review
+
+For [BindingMT #76](https://git.uibcdf.org/MolI/bindingmt/issues/76),
+[the fresh 3PTB run](../validation/data/docking_workflows_2026-12-31/README.md#camera-and-filter) received the
+[MolSysViewer correction](https://git.uibcdf.org/MolI/molsysviewer/issues/414)
+in Python and JavaScript at `35c35439`. Both camera snapshots matched
+the requested orthographic view. Filtering hid two hydrophobic contacts
+while preserving the stored analyses and three drawn hydrogen bonds.
+The current evidence covers a single source composition. Retain the
+broader saved-scene checks and installation evidence separately.
+
 ## Integrated viewer on 26 December 2026
 
 With `8e7f336a`, the first run stopped the interaction check on a

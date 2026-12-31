@@ -2,6 +2,10 @@
 
 For 0.6.0, follow the [current development plan](ROADMAP.md#current-operational-plan)
 using the local editable suite in `MolI_dev@3.14`.
+The [31 December checkpoint](validation/data/docking_workflows_2026-12-31/README.md) covers the water comparator,
+mapped scaffolds, analogue controls, viewer, provenance and admission of
+the next panel. [Compare saved searches](../examples/binding_cases/compare_water_docking.md)
+or [measure a supplied scaffold](../examples/binding_cases/core_motion.md).
 The [28 December progress estimate](checkpoints/2026-12-28_progress.md)
 shows the evidence and remaining work for each part of the plan.
 The [1IEP transfer check](validation/data/iep_transfer_2026-12-29/README.md)

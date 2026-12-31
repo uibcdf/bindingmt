@@ -1,0 +1,110 @@
+{
+  "kernel": {
+    "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+    "bindingmt": "0.5.0+33.g69d88cc5.dirty",
+    "molsysmt": "0.25.0+238.ga76597dd3",
+    "molsysviewer": "0.26.0+315.g35c35439",
+    "versions": {
+      "ipykernel": "7.4.0",
+      "jupyterlab": "4.6.6",
+      "ipywidgets": "8.1.9",
+      "jupyterlab_widgets": "3.0.17",
+      "anywidget": "0.11.0"
+    },
+    "inputs": {
+      "3ptb-retained.h5bdm": "c4045ce5e9abf51f1dda70307ed76b46efd6b93f62069b3109e7d58bb8d7ac16",
+      "3ptb-reordered.h5bdm": "586897f24800862e6a6cfc42b8f9713d25b493b13d0b2b937596be0c8eed257c",
+      "181l-comparison.h5bdm": "44b295ff8915f9b89f3464017fb16a0decc2917b59be01cdd155db21a3bf50b2"
+    }
+  },
+  "3ptb-reordered": {
+    "position": 4,
+    "frame": 0,
+    "pose": "pose_1",
+    "drawn": {
+      "hbonds": 3,
+      "hydrophobic": 2
+    },
+    "stored": {
+      "hbonds": 3,
+      "hydrophobic": 2
+    },
+    "layers": 2,
+    "domain_visible": true,
+    "blocked_calls": 0
+  },
+  "camera-all-families": {
+    "mode": "orthographic",
+    "target": [
+      -1.9156923076923071,
+      14.133076923076922,
+      16.40930769230769
+    ],
+    "position": [
+      -1.9156923076923071,
+      14.133076923076922,
+      70.40930769230769
+    ],
+    "up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "radius": 14.0,
+    "radiusMax": 80.0,
+    "fog": 65.0,
+    "clipFar": true,
+    "minNear": 0.1,
+    "minFar": 0.0
+  },
+  "filter": {
+    "position": 4,
+    "frame": 0,
+    "pose": "pose_1",
+    "drawn": {
+      "hbonds": 3,
+      "hydrophobic": 0
+    },
+    "stored": {
+      "hbonds": 3,
+      "hydrophobic": 2
+    },
+    "layers": 2,
+    "domain_visible": true,
+    "blocked_calls": 0
+  },
+  "camera-hydrophobic-filtered": {
+    "mode": "orthographic",
+    "target": [
+      -1.9156923076923071,
+      14.133076923076922,
+      16.40930769230769
+    ],
+    "position": [
+      -1.9156923076923071,
+      14.133076923076922,
+      70.40930769230769
+    ],
+    "up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "radius": 14.0,
+    "radiusMax": 80.0,
+    "fog": 65.0,
+    "clipFar": true,
+    "minNear": 0.1,
+    "minFar": 0.0
+  },
+  "browser": {
+    "phase": "complete",
+    "renderer": "ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 22.1.2 256 bits) (0x00000000)), llvmpipe)",
+    "node": "v24.22.3",
+    "browser": "159.0.8154.58",
+    "playwright": "1.57.0",
+    "errors": [],
+    "failures": [],
+    "automatic": true
+  }
+}

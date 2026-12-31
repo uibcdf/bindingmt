@@ -61,6 +61,7 @@ from .template_complex import model_complex_from_template
 from .burial import calculate_interface_burial
 from .batch import dock_many
 from .score import score
+from .core_motion import evaluate_core_motion
 from .evaluation import evaluate_redocking
 from .aggregation import compare_redocking, evaluate_reranking, summarize_redocking
 from .comparison import compare_scores
@@ -69,6 +70,7 @@ from .water_probes import summarize_water_probes
 from .water_sites import classify_water_sites
 from .water_evaluation import evaluate_water_sites
 from .water_screening import screen_water_sites
+from .water_comparison import compare_water_docking
 from .interactions import PoseInteractions, bind_interactions
 from .engines import DockingBackend, VinaBackend, validate_autodock4_maps
 from .preparation import (
@@ -120,10 +122,12 @@ __all__ = [
     'classify_water_sites',
     'evaluate_water_sites',
     'screen_water_sites',
+    'compare_water_docking',
     'summarize_redocking',
     'compare_redocking',
     'evaluate_reranking',
     'evaluate_redocking',
+    'evaluate_core_motion',
     'dock_many',
     'DockingOutcome',
     'audit_pose',

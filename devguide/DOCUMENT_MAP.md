@@ -35,6 +35,10 @@ The [geometry recipe](../examples/binding_cases/screen_water_sites.md)
 explains how to inspect each retained site against both partners.
 [Seven saved poses](validation/data/water_screen_2026-12-31/README.md)
 show where geometric checks and reference matches differ.
+[Compare across runs](../examples/binding_cases/compare_water_docking.md)
+or [measure mapped cores](../examples/binding_cases/core_motion.md).
+The [worked studies](validation/data/docking_workflows_2026-12-31/README.md) also cover cap assignment, the Jupyter
+camera, crossed probe settings, the S1 panel and mode sensitivity.
 The [1UW6 reference map](validation/data/nct_2026-12-28/README.md#which-atoms-count)
 defines the physical comparison. [Compare saved evaluations](../examples/binding_cases/paired_redocking.md)
 using the [paired recovery policy](validation/redocking_summary.md#paired-recovery).

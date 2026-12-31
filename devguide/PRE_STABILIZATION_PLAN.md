@@ -41,11 +41,16 @@ six paired-arm searches under the [registered rules](validation/water_docking.md
 The [geometry check](validation/data/water_screen_2026-12-31/README.md)
 found eight geometric candidates among 36 retained rows across both
 pockets. The three recurring oxygen matches fall outside that set.
-Next compare saved reports across seeds, keeping missing references
-explicit. Keep [core-constrained analogues](pending_proposals/compare_core_constrained_water_poses.md)
-separate from generated AD4 sites.
-Automatic water choice, [native Recorda coverage](pending_proposals/recorda_review.md),
-full and remote validation remain open.
+[The comparison and source checks](validation/data/docking_workflows_2026-12-31/README.md)
+join decisions by seed and pose, preserving missing references. The
+[classifier](pending_proposals/recorda_review.md) has optional native
+Recorda capture. [Core motion](pending_proposals/compare_core_constrained_water_poses.md)
+uses supplied axes and an external relaxation study. Reopen the 24
+endpoints and eight free repeats in PharmacophoreMT. Review convergence and chemistry
+before interpreting contacts. Complete the six-target preparation
+before testing water policies. The [first versus later pose protocol](pending_proposals/independent_redocking_panel.md)
+reserves the 18 dry slots. Keep the reference ledger separate.
+Full and remote validation remain open.
 
 The [private 0.5.0 source](releases/0.5.0.md) at `e4bba9a4` passed the
 Linux Python 3.14 suite with 4,559 tests and zero skips. The

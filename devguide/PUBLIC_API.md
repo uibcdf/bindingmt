@@ -64,6 +64,8 @@ See the [validation checkpoint](checkpoints/2026-11-23_footprint_site.md) for th
 | Run a dry or hydrated AD4 search | `VinaBackend.from_autodock4_maps`, `dock` | [Use external maps](../examples/binding_cases/ad4_docking.md) and retain the physical ligand and generated sites separately. |
 | Classify generated water sites | `classify_water_sites` | [Process captured poses](../examples/binding_cases/water_sites.md) with a verified local AutoDock script and original W map. |
 | Compare retained sites with observed oxygens | `evaluate_water_sites` | [Check matches and misses per pose](../examples/binding_cases/evaluate_water_sites.md) with the saved classification and one explicit reference selection. |
+| Join decisions, geometry and optional recoveries | `compare_water_docking` | [Compare by seed and pose](../examples/binding_cases/compare_water_docking.md) |
+| Measure ordered scaffold motion without a fit | `evaluate_core_motion` | [Supply both axes](../examples/binding_cases/core_motion.md) |
 | Check retained sites against both partners | `screen_water_sites` | [Inspect conflicts and nearby N or O atoms](../examples/binding_cases/screen_water_sites.md) using a captured hydrated result and its saved classification. |
 | Summarize repeated single-water docking | `summarize_water_probes` | [Reopen the captured searches](../examples/binding_cases/water_probe_sites.md) and inspect candidate positions, seeds and pose membership. |
 | Compare existing fixed-score observations | `compare_scores` | Validate actual matching preparations/identity through MolSysMT; no new scoring/search. The accepted profile is Vina/Vinardo 1.2.7 `lig_inter`. |
@@ -506,7 +508,7 @@ and PyUnitWizard records for center, size and spacing. With a trusted
 describe the supplied files only. See the [1UW6 replay](validation/data/autodock4_maps_2026-12-28/README.md)
 for file checks and the limits of the external workflow.
 
-`classify_water_sites(result, *, dry_script, water_map, timeout_seconds=60)`
+`classify_water_sites(result, *, dry_script, water_map, timeout_seconds=60, return_recorda=False)`
 accepts a live or reopened [hydrated AD4 result](../examples/binding_cases/ad4_docking.md)
 with `capture_backend_inputs=True`. It checks the supplied paths against
 the reviewed script digest and original map inventory, rejects named
@@ -517,6 +519,35 @@ rank, site serial, branch, row index, position in nm, label, status,
 reason and sampled map affinity where available. Missing map samples
 and overlap removals remain unresolved. See the [protocol and limitations](validation/data/water_sites_2026-12-29/README.md#protocol),
 especially the WAT name rule. Results do not measure water occupancy.
+
+Only this classifier currently offers a native [Recorda view](pending_proposals/recorda_review.md).
+Pass the boolean `return_recorda=True` for `(report, operation_record)`.
+A caller session controls payloads and exclusions. Otherwise the explicit
+request creates a private journal. An unsupported explicit request fails
+before classification. The ordinary return stays a dictionary.
+
+`compare_water_docking(water_runs, *, overlap_cutoff='2.03 angstrom',
+contact_cutoff='3.5 angstrom')` accepts a nonempty name-to-run mapping.
+Each run contains `result` and `classification`. Optional `screen`,
+`evaluation` and `ligand_evaluation` supply saved geometry, oxygen matches
+and positional redocking against a coordinate reference. The latter can
+declare an ordered physical ligand subset via `context.problem_info.physical_indices`.
+BindingMT checks each row against the capture, recomputes geometry,
+oxygen matches and positional RMSD, and refuses duplicate seeded captures.
+Distances allow rounding at 1e-12 absolute and relative tolerance in Å.
+Each row keeps decisions, geometry and recovery separate. Unknown matches
+remain null. Repeated sites count as occurrences. Inputs still require
+trusted provenance and a common physical frame.
+
+`evaluate_core_motion(pose, reference, *, pose_atom_indices,
+reference_atom_indices, reference_id, core_treatment, reference_info=None)`
+accepts one named pose and one coordinate quantity. Supply two ordered,
+nonempty, unique zero-based axes of equal length. The caller declares
+chemical equivalence and the applied treatment (`fixed`, `restrained`,
+`free`). MolSysMT measures the ordered pairs without fitting or wrapping.
+The report includes angstrom quantity records, first maximum position,
+source digests and any caller-declared reference information.
+This operation neither samples a pose nor verifies a claimed restraint.
 
 `evaluate_water_sites(result, classification, reference, *, selection,
 site_cutoff='1.5 angstrom', reference_info=None)` accepts the same

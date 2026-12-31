@@ -27,8 +27,8 @@ once on both paths with MolSysViewer `8e7f336a`. All 26 cases passed on
 source and wheel in [separate runs with the pinned inputs](validation/data/candidate_2026-12-27/README.md#previously-skipped-tests).
 Keep the [27 December review](releases/0.5.0_private_review.md) at that
 source. MolSysViewer closed the [camera observation](https://git.uibcdf.org/MolI/molsysviewer/issues/414).
-BindingMT owns the [3PTB retest](https://git.uibcdf.org/MolI/bindingmt/issues/76)
-using the [paired Python and viewer.js revision](https://git.uibcdf.org/MolI/molsysviewer/commit/35c354399989ea1beee020cdcd6685f80da937fd).
+BindingMT [retested the 3PTB filter](validation/data/docking_workflows_2026-12-31/README.md#camera-and-filter)
+with the [paired Python and viewer.js revision](https://git.uibcdf.org/MolI/molsysviewer/commit/35c354399989ea1beee020cdcd6685f80da937fd).
 
 In the [saved panel](validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel)
 all seven misses lacked a qualifying saved pose. The [independent 7U2Z control](validation/data/openplbind_7u2z_2026-12-26/README.md)
@@ -686,21 +686,26 @@ separately. Only one of the 15 observed positions matched, in each first
 pose. The [independent screen](validation/data/water_screen_2026-12-31/README.md)
 found overlaps for 18 of the 36 retained rows across 1UW6 and 1IEP.
 None of the three W21 matches passed the two-sided N/O criterion.
-Next join saved classifications, geometry and optional reference
-matches by result, pose and serial. Test the same comparison on
-both pockets with no hard-coded targets or ligand indices.
+[Join the seven models](../examples/binding_cases/compare_water_docking.md)
+with `compare_water_docking`. The [31 December checkpoint](validation/data/docking_workflows_2026-12-31/README.md)
+separates crossed probe budgets, mode sensitivity, the paired analogue
+study and six registered structures. Next qualify the source chemistry
+for that panel and have PharmacophoreMT test the atom maps and roles.
+For [BindingMT #130](https://git.uibcdf.org/MolI/bindingmt/issues/130),
+preserve the [18 dry searches](pending_proposals/independent_redocking_panel.md)
+and keep outcomes separate until choices are frozen.
 [Compare methods](validation/water_docking.md#comparing-the-approaches)
 with separate measures of site recovery, ligand sampling and ranking.
 
 [BindingMT #127](https://git.uibcdf.org/MolI/bindingmt/issues/127)
 tracks the [Recorda review](pending_proposals/recorda_review.md). In
 this workflow the two provider reads can succeed before BindingMT
-rejects a mismatched map. Native decision capture remains pending.
+rejects a mismatched map. The classifier now records that decision on request.
 
 [BindingMT #129](https://git.uibcdf.org/MolI/bindingmt/issues/129)
 now supplies a [mapped analogue control](pending_proposals/compare_core_constrained_water_poses.md)
-from PharmacophoreMT. First measure motion of the supplied core and
-preserve named source waters. Vina currently refuses core constraints.
+from PharmacophoreMT. [Measure core motion](../examples/binding_cases/core_motion.md)
+on the paired local refinements. Vina currently refuses core constraints.
 Use [PyUnitWizard 0.29.7 or later](pending_proposals/review_python_ecosystem_policy_adoption.md#pyunitwizard-minimum-on-29-december-2026)
 in a verified source environment for these checks.
 
@@ -746,8 +751,8 @@ The [protein-only fits](validation/data/fixed_waters_2026-12-28/README.md#limits
 place the six oxygens within 0.2971 Å of each other. These observations
 have no indexed water hydrogens.
 For [capped chemistry](https://git.uibcdf.org/MolI/molsysmt/issues/655),
-BindingMT should independently replay the provider's [partial delivery](https://git.uibcdf.org/MolI/molsysmt/commit/a2ed8803ef96691e185228e938305158efbb9255)
-on 7LA9 copies. Global connectivity remains partial. Keep receptor
+BindingMT independently replayed the provider's [partial delivery](https://git.uibcdf.org/MolI/molsysmt/commit/a2ed8803ef96691e185228e938305158efbb9255)
+on four 7LA9 copies. Global connectivity remains partial. Keep receptor
 admission separate from verifying the four cap assignments.
 The [cookbook](../examples/binding_cases/chemical_state.md) contrasts
 XR7 with the verified L7C route. MolSysMT reproduced all 39 saved

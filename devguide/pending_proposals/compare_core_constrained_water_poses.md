@@ -1,12 +1,12 @@
 ---
 summary: Compare mapped analogue poses across fixed, restrained and free cores with named source waters.
 issue: https://git.uibcdf.org/MolI/bindingmt/issues/129
-status: open
+status: partial
 opened: 2026-12-29
 closed:
-verification: inspected
+verification: measured
 area: [docking, scientific-validation, interoperability]
-guard:
+guard: tests/test_core_motion.py
 normative:
 blocked_by: []
 supersedes: []
@@ -73,6 +73,25 @@ The [1IEP transfer check](../validation/data/iep_transfer_2026-12-29/README.md)
 measures a different question. Keep the existing refusal until a provider
 can honor a declared constraint. Do not infer displacement benefit from
 scores across different receptor water inventories.
+
+## Measured receiver on 31 December 2026
+
+[The paired receiver](../validation/data/docking_workflows_2026-12-31/README.md#galectin) reproduces the 47 to 497
+distance, checks the protein and the three complete water axes and
+measures mapped motion with [the public operation](../../examples/binding_cases/core_motion.md).
+The external study keeps protein and included waters immobile. It uses
+RDKit MMFF94s and SciPy L-BFGS-B with separate fixed, position-restrained
+and free core choices. A 500-iteration stop keeps its coordinates and
+failure status. No constraint was sent to Vina.
+
+PharmacophoreMT can now check the 46 acceptor and the two paths in
+each saved endpoint. BindingMT retains the convergence review and
+the decision on a broader refinement route. [Repeating all eight free arms](../validation/data/docking_workflows_2026-12-31/extended.json)
+from the original geometries under the registered 1,500-iteration
+budget reproduced every earlier checkpoint exactly. Seven converged.
+Isobutyl with all three waters reached the new limit with 4.159 Å
+core RMS displacement. Keep this pair flagged. Inspect its trajectory
+before considering another budget or a different field.
 
 ## Acceptance criteria
 

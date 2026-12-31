@@ -1,0 +1,105 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/bindingmt/issues/130",
+  "status": "registered_before_preparation",
+  "protocol": {
+    "engine": "vina",
+    "scoring": "vina",
+    "receptor_water": "dry",
+    "cpu": 1,
+    "exhaustiveness": 8,
+    "n_poses": 2,
+    "energy_range_kcal_per_mol": 3
+  },
+  "slots": [
+    {
+      "search_id": "3MQD-A-3MQ-dry-vina-123",
+      "key": "3MQD/A/3MQ",
+      "seed": 123
+    },
+    {
+      "search_id": "3MQD-A-3MQ-dry-vina-124",
+      "key": "3MQD/A/3MQ",
+      "seed": 124
+    },
+    {
+      "search_id": "3MQD-A-3MQ-dry-vina-125",
+      "key": "3MQD/A/3MQ",
+      "seed": 125
+    },
+    {
+      "search_id": "2Y71-A-CB6-dry-vina-123",
+      "key": "2Y71/A/CB6",
+      "seed": 123
+    },
+    {
+      "search_id": "2Y71-A-CB6-dry-vina-124",
+      "key": "2Y71/A/CB6",
+      "seed": 124
+    },
+    {
+      "search_id": "2Y71-A-CB6-dry-vina-125",
+      "key": "2Y71/A/CB6",
+      "seed": 125
+    },
+    {
+      "search_id": "4B78-A-KGG-dry-vina-123",
+      "key": "4B78/A/KGG",
+      "seed": 123
+    },
+    {
+      "search_id": "4B78-A-KGG-dry-vina-124",
+      "key": "4B78/A/KGG",
+      "seed": 124
+    },
+    {
+      "search_id": "4B78-A-KGG-dry-vina-125",
+      "key": "4B78/A/KGG",
+      "seed": 125
+    },
+    {
+      "search_id": "4B35-A-4ME-dry-vina-123",
+      "key": "4B35/A/4ME",
+      "seed": 123
+    },
+    {
+      "search_id": "4B35-A-4ME-dry-vina-124",
+      "key": "4B35/A/4ME",
+      "seed": 124
+    },
+    {
+      "search_id": "4B35-A-4ME-dry-vina-125",
+      "key": "4B35/A/4ME",
+      "seed": 125
+    },
+    {
+      "search_id": "5HKO-A-62W-dry-vina-123",
+      "key": "5HKO/A/62W",
+      "seed": 123
+    },
+    {
+      "search_id": "5HKO-A-62W-dry-vina-124",
+      "key": "5HKO/A/62W",
+      "seed": 124
+    },
+    {
+      "search_id": "5HKO-A-62W-dry-vina-125",
+      "key": "5HKO/A/62W",
+      "seed": 125
+    },
+    {
+      "search_id": "3SSJ-A-FNU-dry-vina-123",
+      "key": "3SSJ/A/FNU",
+      "seed": 123
+    },
+    {
+      "search_id": "3SSJ-A-FNU-dry-vina-124",
+      "key": "3SSJ/A/FNU",
+      "seed": 124
+    },
+    {
+      "search_id": "3SSJ-A-FNU-dry-vina-125",
+      "key": "3SSJ/A/FNU",
+      "seed": 125
+    }
+  ]
+}

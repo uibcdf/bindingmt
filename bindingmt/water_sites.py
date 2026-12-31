@@ -14,11 +14,18 @@ import molsysmt as msm
 import numpy as np
 import pyunitwizard as puw
 from argdigest import arg_digest
+from depdigest import dep_digest
 from pyunitwizard.record import QuantityRecord
 
 from bindingmt._private.interface_records import _digest, _require
 from bindingmt._private.serialization import json_copy
-from bindingmt._private.smonitor import ArgumentError, WaterSiteOutputError, signal
+from bindingmt._private.smonitor import (
+    ArgumentError,
+    LibraryNotFoundError,
+    WaterSiteOutputError,
+    signal,
+)
+from bindingmt._version import __version__
 from bindingmt.core.audit import audit_result
 from bindingmt.core.results import DockingResult
 from bindingmt.engines._vina_ad4 import _identity, _physical_ligand, _sha256, read_poses
@@ -241,6 +248,47 @@ def _run(folder, block, model, timeout_seconds):
     return sites, output, completed
 
 
+@dep_digest('recorda')
+def _recording_provider():
+    import recorda
+
+    return recorda
+
+
+def _source_pins(result):
+    """Only declared digests. The classifier verifies these during execution."""
+    pins = dict(expected_script_sha256=_DRY_SHA256)
+    try:
+        ad4 = result.provenance['backend_output']['autodock4']
+        maps = ad4['maps']
+        for name, value in [
+            ('capture', ad4['content_sha256']),
+            ('raw', ad4['raw_sha256']),
+            ('map', maps['sha256'][maps['map_prefix'] + '.W.map']),
+        ]:
+            if isinstance(value, str) and re.fullmatch('[0-9a-f]{64}', value):
+                pins['declared_' + name + '_sha256'] = value
+    except (AttributeError, KeyError, TypeError):
+        pass  # Native validation owns malformed inputs.
+    return pins
+
+
+def _decision(report):
+    return dict(
+        models=len(report['poses']),
+        sites=sum(report['counts'].values()),
+        counts=report['counts'],
+        reasons=dict(
+            Counter(s['reason'] for pose in report['poses'] for s in pose['sites'])
+        ),
+        site_axis='raw_model_and_serial',
+        length_unit=report['coordinate_unit'],
+        evidence_verified=True,
+        report_sha256=_digest(report),
+        omitted=['poses', 'coordinates', 'files', 'streams'],
+    )
+
+
 @signal(tags=['api', 'analysis', 'docking'])
 @arg_digest(config='bindingmt._argdigest')
 def classify_water_sites(
@@ -249,7 +297,8 @@ def classify_water_sites(
     dry_script: str | Path,
     water_map: str | Path,
     timeout_seconds: int = 60,
-) -> dict:
+    return_recorda: bool = False,
+) -> dict | tuple:
     """Run the reviewed AutoDock dry.py on each captured hydrated AD4 pose.
 
     Supply a live or reopened DockingResult with captured PDBQT inputs, the
@@ -268,7 +317,53 @@ def classify_water_sites(
     Invalid inputs raise ArgumentError. File, provider and subprocess
     failures propagate. Missing or contradictory successful output raises
     WaterSiteOutputError. The source result, coordinates and scores are unchanged.
+
+    With return_recorda=True, return (report, operation_record) from the
+    optional Recorda provider. An existing session owns capture policy and
+    finalization. Otherwise the explicit request creates a private journal.
+    The binding decision records bounded counts and a digest, omitting poses.
     """
+    provider = _recording_provider() if return_recorda else sys.modules.get('recorda')
+    boundary = getattr(provider, 'call', None)
+    if not callable(boundary):
+        if return_recorda:
+            raise LibraryNotFoundError(
+                library='recorda',
+                message='Water classification requires recorda.call for an explicit record.',
+            )
+        return _classify(result, dry_script, water_map, timeout_seconds)
+    with boundary(
+        'bindingmt.classify_water_sites',
+        profile='water_site_classification',
+        return_recorda=return_recorda,
+        inputs=_source_pins(result),
+        parameters=dict(
+            method='AutoDock dry.py',
+            timeout_seconds_per_pose=timeout_seconds,
+            receptor_water_policy='reject_molsysmt_water_names',
+        ),
+        implementation=dict(package='bindingmt', version=__version__),
+    ) as call:
+        try:
+            report = _classify(result, dry_script, water_map, timeout_seconds)
+        except Exception as exc:
+            if call.captures_outputs:
+                try:
+                    rejection = dict(error_type=type(exc).__name__)
+                    if isinstance(exc, ArgumentError):
+                        rejection['argument'] = exc.extra.get('arg_name')
+                    call.output('rejection', rejection, structured=True)
+                except Exception:
+                    exc.add_note(
+                        'Recorda could not store the classification rejection.'
+                    )
+            raise
+        if call.captures_outputs:
+            call.output('decision', _decision(report), structured=True)
+    return call.result(report)
+
+
+def _classify(result, dry_script, water_map, timeout_seconds):
     ad4, receptor, xyz, _ = _checked_inputs(result)
     try:
         models = list(_models(result, ad4, xyz))

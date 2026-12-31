@@ -1,12 +1,12 @@
 ---
 summary: Evaluate reproducible ligand-level ranking across distinct docking modes against a best-pose baseline.
 issue: https://git.uibcdf.org/MolI/bindingmt/issues/104
-status: open
+status: partial
 opened: 2026-11-26
 closed:
-verification: inspected
+verification: measured
 area: [scientific-validation, ranking, binding-free-energy]
-guard:
+guard: devguide/validation/data/docking_workflows_2026-12-31/modes.py
 normative:
 blocked_by: []
 supersedes: []
@@ -56,6 +56,17 @@ multi-mode rescoring already establishes the scientific precedent.
   validated basin free energies or converged equilibrium populations,
   declared standard state and conditions, symmetry/coverage treatment and
   uncertainty. Empirical ranking operates on a different data contract.
+
+## 181L development check on 31 December 2026
+
+[The mode study](../validation/data/docking_workflows_2026-12-31/README.md#mode-sensitivity) covers all 70 saved
+poses in 14 seed and receptor pairs. The single, repeated, symmetry,
+weak and distinct controls passed. At the full cap, the 1 Å rule
+reversed two strict preferences. The 2 Å rule reversed none. Both
+rules broke two native ties. This is a stability result. Keep the
+native best-score baseline. BindingMT still needs held-out affinity
+series or actives and negatives with independent endpoint provenance
+before testing a predictive gain.
 
 ## Acceptance criteria
 

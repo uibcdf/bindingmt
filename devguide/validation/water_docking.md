@@ -1,5 +1,13 @@
 # Water in small-molecule docking
 
+[The 31 December studies](data/docking_workflows_2026-12-31/README.md)
+join AD4 results and oxygen references, cross probe settings and
+inspect the original PlaceWaters supplement. [Compare a new set of
+searches](../../examples/binding_cases/compare_water_docking.md) or
+[inspect supplied analogue cores](../../examples/binding_cases/core_motion.md).
+The six registered panel entries have deposits and declared targets.
+Admission still needs explicit chemical models and matched inputs.
+
 28 December 2026 · [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2)
 · [Run a paired comparison](../../examples/binding_cases/compare_fixed_waters.md)
 

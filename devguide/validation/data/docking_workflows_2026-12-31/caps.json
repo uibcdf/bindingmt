@@ -1,0 +1,254 @@
+{
+  "tp-phi-60": {
+    "sha256": "dc5334c054bfb8cb809c95231c829e12e37f319a17b0fa6cdb7f438046e6ff34",
+    "atoms": 1955,
+    "caps": [
+      {
+        "chain": "C",
+        "cap": "ACE",
+        "link": [
+          0,
+          6
+        ],
+        "assignments": 54
+      },
+      {
+        "chain": "C",
+        "cap": "NME",
+        "link": [
+          889,
+          895
+        ],
+        "assignments": 54
+      },
+      {
+        "chain": "E",
+        "cap": "ACE",
+        "link": [
+          901,
+          907
+        ],
+        "assignments": 54
+      },
+      {
+        "chain": "E",
+        "cap": "NME",
+        "link": [
+          1790,
+          1796
+        ],
+        "assignments": 54
+      }
+    ],
+    "connectivity": "partial",
+    "readiness": {
+      "atom_type": "unsupported",
+      "atom_id": "present",
+      "isotope": "missing",
+      "formal_charge": "partial",
+      "atom_is_aromatic": "partial",
+      "n_unpaired_electrons": "partial",
+      "n_implicit_hydrogens": "partial",
+      "n_explicit_hydrogens": "partial",
+      "allows_implicit_hydrogens": "partial",
+      "atom_stereochemistry": "missing",
+      "bond_id": "missing",
+      "bond_type": "present",
+      "bond_order": "partial",
+      "bond_is_aromatic": "partial",
+      "bond_stereochemistry": "missing",
+      "covalent_multiplicity": "partial",
+      "coordinates": "present"
+    },
+    "admitted": false
+  },
+  "tp-phi-120": {
+    "sha256": "826041a5535cb7beb2e03f4ba19739480abcb54d3b44e6447ab272d75216377f",
+    "atoms": 1955,
+    "caps": [
+      {
+        "chain": "C",
+        "cap": "ACE",
+        "link": [
+          0,
+          6
+        ],
+        "assignments": 54
+      },
+      {
+        "chain": "C",
+        "cap": "NME",
+        "link": [
+          889,
+          895
+        ],
+        "assignments": 54
+      },
+      {
+        "chain": "E",
+        "cap": "ACE",
+        "link": [
+          901,
+          907
+        ],
+        "assignments": 54
+      },
+      {
+        "chain": "E",
+        "cap": "NME",
+        "link": [
+          1790,
+          1796
+        ],
+        "assignments": 54
+      }
+    ],
+    "connectivity": "partial",
+    "readiness": {
+      "atom_type": "unsupported",
+      "atom_id": "present",
+      "isotope": "missing",
+      "formal_charge": "partial",
+      "atom_is_aromatic": "partial",
+      "n_unpaired_electrons": "partial",
+      "n_implicit_hydrogens": "partial",
+      "n_explicit_hydrogens": "partial",
+      "allows_implicit_hydrogens": "partial",
+      "atom_stereochemistry": "missing",
+      "bond_id": "missing",
+      "bond_type": "present",
+      "bond_order": "partial",
+      "bond_is_aromatic": "partial",
+      "bond_stereochemistry": "missing",
+      "covalent_multiplicity": "partial",
+      "coordinates": "present"
+    },
+    "admitted": false
+  },
+  "tp-caps": {
+    "sha256": "024e9f7bbc230a5c04debf7815c701612b04a3a68f68984a68911c4bddc78f1a",
+    "atoms": 1955,
+    "caps": [
+      {
+        "chain": "C",
+        "cap": "ACE",
+        "link": [
+          0,
+          6
+        ],
+        "assignments": 54
+      },
+      {
+        "chain": "C",
+        "cap": "NME",
+        "link": [
+          889,
+          895
+        ],
+        "assignments": 54
+      },
+      {
+        "chain": "E",
+        "cap": "ACE",
+        "link": [
+          901,
+          907
+        ],
+        "assignments": 54
+      },
+      {
+        "chain": "E",
+        "cap": "NME",
+        "link": [
+          1790,
+          1796
+        ],
+        "assignments": 54
+      }
+    ],
+    "connectivity": "partial",
+    "readiness": {
+      "atom_type": "unsupported",
+      "atom_id": "present",
+      "isotope": "missing",
+      "formal_charge": "partial",
+      "atom_is_aromatic": "partial",
+      "n_unpaired_electrons": "partial",
+      "n_implicit_hydrogens": "partial",
+      "n_explicit_hydrogens": "partial",
+      "allows_implicit_hydrogens": "partial",
+      "atom_stereochemistry": "missing",
+      "bond_id": "missing",
+      "bond_type": "present",
+      "bond_order": "partial",
+      "bond_is_aromatic": "partial",
+      "bond_stereochemistry": "missing",
+      "covalent_multiplicity": "partial",
+      "coordinates": "present"
+    },
+    "admitted": false
+  },
+  "initial-caps": {
+    "sha256": "295ad07e7f5826b03bf225d240a432983660edfa45d72098198dba36d45a6db1",
+    "atoms": 1955,
+    "caps": [
+      {
+        "chain": "C",
+        "cap": "ACE",
+        "link": [
+          0,
+          6
+        ],
+        "assignments": 54
+      },
+      {
+        "chain": "C",
+        "cap": "NME",
+        "link": [
+          889,
+          895
+        ],
+        "assignments": 54
+      },
+      {
+        "chain": "E",
+        "cap": "ACE",
+        "link": [
+          901,
+          907
+        ],
+        "assignments": 54
+      },
+      {
+        "chain": "E",
+        "cap": "NME",
+        "link": [
+          1790,
+          1796
+        ],
+        "assignments": 54
+      }
+    ],
+    "connectivity": "partial",
+    "readiness": {
+      "atom_type": "unsupported",
+      "atom_id": "present",
+      "isotope": "missing",
+      "formal_charge": "partial",
+      "atom_is_aromatic": "partial",
+      "n_unpaired_electrons": "partial",
+      "n_implicit_hydrogens": "partial",
+      "n_explicit_hydrogens": "partial",
+      "allows_implicit_hydrogens": "partial",
+      "atom_stereochemistry": "missing",
+      "bond_id": "missing",
+      "bond_type": "present",
+      "bond_order": "partial",
+      "bond_is_aromatic": "partial",
+      "bond_stereochemistry": "missing",
+      "covalent_multiplicity": "partial",
+      "coordinates": "present"
+    },
+    "admitted": false
+  }
+}

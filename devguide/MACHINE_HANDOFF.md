@@ -25,8 +25,8 @@ using `water-probes-20261228/` with the two previous archives. The
 [cookbook](../examples/binding_cases/water_probe_sites.md) needs only
 the original captures for its three cells. The 484-test selection and
 91-test replay overlap. Review site coverage and unmatched predictions
-before testing another pocket. Vary exhaustiveness and pose cap
-separately.
+before testing another pocket. The [crossed grid](validation/data/docking_workflows_2026-12-31/README.md#probe-sampling)
+separates exhaustiveness from the pose cap.
 
 For [MolSysMT #807](https://git.uibcdf.org/MolI/molsysmt/issues/807),
 [repeat the consumer check](validation/data/water_probes_2026-12-28/README.md#repeat-the-provider-check)
@@ -60,15 +60,26 @@ The [site comparison](../examples/binding_cases/evaluate_water_sites.md)
 uses a captured hydrated result, its saved classification and a common
 reference frame. [Replay the independent WAT checks](validation/data/water_screen_2026-12-31/README.md#replay-on-ixtlilton)
 from `water-screen-20261231/` with the same verified providers. All
-seven models kept the original labels and ranks. Next combine the
-per-pose observations in a reusable comparison of saved searches,
-including an explicit missing-reference case.
+seven models kept the original labels and ranks.
+[Replay the combined workflow](validation/data/docking_workflows_2026-12-31/README.md) from `docking-workflows-20261231/`.
+Use `results/gal-amide/poses.json` and the matching `reference_nm.npy`
+for the first PharmacophoreMT readback. In `results/extended/` the eight
+free repeats have the same layout. Seven converged. Keep the three-water
+isobutyl endpoint flagged alongside all original status 1 endpoints.
+Prioritize independent pose and role checks, then explicit chemistry on
+the six frozen candidates. Preserve the [18 dry slots and the separate
+reference ledger](pending_proposals/independent_redocking_panel.md).
+Check the validation queue before a full run.
 Complete, installed and hosted validation remain open.
 
 For [BindingMT #127](https://git.uibcdf.org/MolI/bindingmt/issues/127)
-see the [provider-only Recorda check](pending_proposals/recorda_review.md).
+see the [native classifier and provider Recorda checks](pending_proposals/recorda_review.md).
 [PR 128](https://git.uibcdf.org/MolI/bindingmt/pulls/128) supplies the
 canonical guide separately. Keep the full-suite check for its integration.
+
+The [7LA9 cap replay](validation/data/docking_workflows_2026-12-31/README.md#cap-assignment)
+reopened the four derived copies. Preserve the copies separately from
+the source models while reviewing remaining charges and stereochemistry.
 
 For 7LA9 start with the [solvent cookbook](../examples/binding_cases/solvent.md).
 The two summaries are in Git. [Recalculate the 24 interfaces](validation/data/openplbind_7la9_solvent_2026-12-28/README.md#replay-offline)

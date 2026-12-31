@@ -690,20 +690,26 @@ def digest_pose_rank(pose_rank, caller=None, native_view=None):
 
 
 def digest_pose_atom_indices(pose_atom_indices, caller=None):
+    return _atom_indices(pose_atom_indices, 'pose_atom_indices', caller)
+
+
+def digest_reference_atom_indices(reference_atom_indices, caller=None):
+    return _atom_indices(reference_atom_indices, 'reference_atom_indices', caller)
+
+
+def _atom_indices(pose_atom_indices, argument, caller):
     if isinstance(pose_atom_indices, (str, bytes, Mapping, Set)) or not isinstance(
         pose_atom_indices, Iterable
     ):
-        raise _invalid(
-            'pose_atom_indices', caller, 'Supply an ordered sequence of atom indices.'
-        )
+        raise _invalid(argument, caller, 'Supply an ordered sequence of atom indices.')
     indices = tuple(pose_atom_indices)
     if not indices or any(
         isinstance(index, bool) or not isinstance(index, Integral) or index < 0
         for index in indices
     ):
-        raise _invalid('pose_atom_indices', caller, 'Use non-negative integer indices.')
+        raise _invalid(argument, caller, 'Use non-negative integer indices.')
     if len(set(indices)) != len(indices):
-        raise _invalid('pose_atom_indices', caller, 'Atom indices must be unique.')
+        raise _invalid(argument, caller, 'Atom indices must be unique.')
     return tuple(int(index) for index in indices)
 
 
@@ -746,6 +752,7 @@ ARGUMENT_DIGESTERS = {
     'anchor_policy': _optional_string('anchor_policy'),
     'hypothesis_id': _optional_string('hypothesis_id'),
     'return_report': _boolean('return_report'),
+    'return_recorda': _boolean('return_recorda'),
     'frame': _mapping('frame'),
     'axes': _declaration_value,
     'atom_indices': _declaration_value,
@@ -913,6 +920,8 @@ ARGUMENT_DIGESTERS = {
     'pose_rank': digest_pose_rank,
     'pose_index': _integer('pose_index', minimum=0),
     'pose_atom_indices': digest_pose_atom_indices,
+    'reference_atom_indices': digest_reference_atom_indices,
+    'core_treatment': _optional_string('core_treatment'),
     'coordinate_tolerance': digest_coordinate_tolerance,
     'assume_aligned': _boolean('assume_aligned'),
     'atom_names': _prepared_sequence('atom_names'),
@@ -970,6 +979,7 @@ ARGUMENT_DIGESTERS = {
     'contact_cutoff': digest_contact_cutoff,
     'site_cutoff': digest_site_cutoff,
     'classification': _mapping('classification'),
+    'water_runs': _mapping('water_runs'),
     'reference': _required_provider_input('reference'),
     'reference_info': digest_reference_info,
     'rmsd_cutoff': digest_rmsd_cutoff,

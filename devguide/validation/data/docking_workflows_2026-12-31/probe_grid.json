@@ -1,0 +1,163 @@
+[
+  {
+    "exhaustiveness": 1,
+    "cap": 5,
+    "seeds": [
+      123,
+      124,
+      125
+    ],
+    "returned": [
+      2,
+      5,
+      4
+    ],
+    "sites": 6,
+    "all_seeds": 2,
+    "matches": {
+      "1UW6": {
+        "oxygens": [
+          33398,
+          33408,
+          33440
+        ],
+        "unmatched": 3,
+        "missed": 5
+      },
+      "1UV6": {
+        "oxygens": null,
+        "unmatched": null,
+        "missed": null
+      },
+      "5BP0": {
+        "oxygens": [
+          30012
+        ],
+        "unmatched": 5,
+        "missed": 1
+      }
+    }
+  },
+  {
+    "exhaustiveness": 1,
+    "cap": 20,
+    "seeds": [
+      123,
+      124,
+      125
+    ],
+    "returned": [
+      9,
+      10,
+      11
+    ],
+    "sites": 21,
+    "all_seeds": 3,
+    "matches": {
+      "1UW6": {
+        "oxygens": [
+          33399,
+          33408,
+          33440
+        ],
+        "unmatched": 18,
+        "missed": 5
+      },
+      "1UV6": {
+        "oxygens": null,
+        "unmatched": null,
+        "missed": null
+      },
+      "5BP0": {
+        "oxygens": [
+          30012
+        ],
+        "unmatched": 20,
+        "missed": 1
+      }
+    }
+  },
+  {
+    "exhaustiveness": 20,
+    "cap": 5,
+    "seeds": [
+      123,
+      124,
+      125
+    ],
+    "returned": [
+      5,
+      5,
+      5
+    ],
+    "sites": 5,
+    "all_seeds": 5,
+    "matches": {
+      "1UW6": {
+        "oxygens": [
+          33360,
+          33396,
+          33398
+        ],
+        "unmatched": 2,
+        "missed": 5
+      },
+      "1UV6": {
+        "oxygens": null,
+        "unmatched": null,
+        "missed": null
+      },
+      "5BP0": {
+        "oxygens": [
+          29976
+        ],
+        "unmatched": 4,
+        "missed": 1
+      }
+    }
+  },
+  {
+    "exhaustiveness": 20,
+    "cap": 20,
+    "seeds": [
+      123,
+      124,
+      125
+    ],
+    "returned": [
+      20,
+      20,
+      20
+    ],
+    "sites": 22,
+    "all_seeds": 17,
+    "matches": {
+      "1UW6": {
+        "oxygens": [
+          33360,
+          33396,
+          33398,
+          33408,
+          33453,
+          33397,
+          33440
+        ],
+        "unmatched": 15,
+        "missed": 1
+      },
+      "1UV6": {
+        "oxygens": null,
+        "unmatched": null,
+        "missed": null
+      },
+      "5BP0": {
+        "oxygens": [
+          29976,
+          30012
+        ],
+        "unmatched": 20,
+        "missed": 0
+      }
+    }
+  }
+]

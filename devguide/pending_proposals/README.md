@@ -9,12 +9,14 @@ Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 - [`binding_interface_public_contract.md`](binding_interface_public_contract.md) — [#112](https://github.com/uibcdf/bindingmt/issues/112) — Local footprint-to-Site 0.5 qualification complete in the Forgejo workspace; independent owner and consumer receiving pending. *(active, reproduced)*
 - [`binding_site_public_contract.md`](binding_site_public_contract.md) — [#111](https://github.com/uibcdf/bindingmt/issues/111) — Local footprint-to-Site 0.5 qualification complete in the Forgejo workspace; independent owner and consumer receiving pending. *(active, reproduced)*
 
-### Partial (22)
+### Partial (24)
 
 - [`adopt_python_distribution_controls.md`](adopt_python_distribution_controls.md) — [#47](https://github.com/uibcdf/bindingmt/issues/47) — Adopt distribution controls and the agreed first noarch Conda route. *(partial, measured)*
 - [`adopt_required_python_314.md`](adopt_required_python_314.md) — [#30](https://github.com/uibcdf/bindingmt/issues/30) — Adopt the mandatory four-minor contract and qualify normal installed delivery *(partial, inspected)*
+- [`compare_core_constrained_water_poses.md`](compare_core_constrained_water_poses.md) — [#129](https://git.uibcdf.org/MolI/bindingmt/issues/129) — Compare mapped analogue poses across fixed, restrained and free cores with named source waters. *(partial, measured)*
 - [`consolidate_versioned_milestones.md`](consolidate_versioned_milestones.md) — [#73](https://github.com/uibcdf/bindingmt/issues/73) — Consolidate meaningful intermediate source and package releases toward 1.0.0. *(partial, inspected)*
 - [`define_ligand_torsion_policy_across_rdkit_and_vina_references.md`](define_ligand_torsion_policy_across_rdkit_and_vina_references.md) — [#17](https://github.com/uibcdf/bindingmt/issues/17) — Define ligand torsion policy across RDKit and Vina reference differences *(partial, measured)*
+- [`evaluate_multiple_docking_modes.md`](evaluate_multiple_docking_modes.md) — [#104](https://git.uibcdf.org/MolI/bindingmt/issues/104) — Evaluate reproducible ligand-level ranking across distinct docking modes against a best-pose baseline. *(partial, measured)*
 - [`export_binding_site_ensembles.md`](export_binding_site_ensembles.md) — [#103](https://git.uibcdf.org/MolI/bindingmt/issues/103) — Export prepared and mapped occurrences of one binding site for receptor pharmacophore screening. *(partial, measured)*
 - [`interface_contact_areas.md`](interface_contact_areas.md) — [#117](https://git.uibcdf.org/MolI/bindingmt/issues/117) — Test mapped residue-pair area comparison independently of binary contacts and surface burial. *(partial, measured)*
 - [`interface_mechanical_response.md`](interface_mechanical_response.md) — [#102](https://git.uibcdf.org/MolI/bindingmt/issues/102) — Test interface motion and mechanical response on 1TCD, S100A6 and MalK with explicit signed coordinates. *(partial, measured)*
@@ -34,10 +36,9 @@ Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 - [`select_molecular_states_and_record_preparation_decisions_for_docking.md`](select_molecular_states_and_record_preparation_decisions_for_docking.md) — [#4](https://github.com/uibcdf/bindingmt/issues/4) — Select molecular states and record preparation decisions for docking *(partial, measured)*
 - [`validate_native_molsysmt_formats.md`](validate_native_molsysmt_formats.md) — [#33](https://github.com/uibcdf/bindingmt/issues/33) — Validate native MolSysMT SDF/PDBQT inputs and define the supported preparation profile *(partial, measured)*
 
-### Open (3)
+### Open (2)
 
-- [`compare_core_constrained_water_poses.md`](compare_core_constrained_water_poses.md) — [#129](https://git.uibcdf.org/MolI/bindingmt/issues/129) — Compare mapped analogue poses across fixed, restrained and free cores with named source waters. *(open, inspected)*
-- [`evaluate_multiple_docking_modes.md`](evaluate_multiple_docking_modes.md) — [#104](https://git.uibcdf.org/MolI/bindingmt/issues/104) — Evaluate reproducible ligand-level ranking across distinct docking modes against a best-pose baseline. *(open, inspected)*
+- [`independent_redocking_panel.md`](independent_redocking_panel.md) — [#130](https://git.uibcdf.org/MolI/bindingmt/issues/130) — Keep search order and reference measurements separate for an independent first and later pose comparison. *(open, asserted)*
 - [`support_selected_flexible_receptor_residues_in_the_vina_adapter.md`](support_selected_flexible_receptor_residues_in_the_vina_adapter.md) — [#7](https://github.com/uibcdf/bindingmt/issues/7) — Support selected flexible receptor residues in the Vina adapter *(open, inspected)*
 
 <!-- /generated -->

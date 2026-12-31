@@ -1,0 +1,55 @@
+{
+  "recorda": "0.3.3",
+  "implementation": {
+    "package": "bindingmt",
+    "version": "0.5.0+33.g69d88cc5.dirty"
+  },
+  "method": {
+    "method": "AutoDock dry.py",
+    "timeout_seconds_per_pose": 60,
+    "receptor_water_policy": "reject_molsysmt_water_names"
+  },
+  "pins": {
+    "expected_script_sha256": "ed6b77ab827aacbe7b8424f26ff1adfc5cd7b6a4dec1ad700827ec9e6b2e5a7c",
+    "declared_capture_sha256": "10f20a511b2e9ae144bb43bbb4044c98233af4710dbdb3ae750439c2110488a7",
+    "declared_raw_sha256": "dd6621344aaded47e8e8d9f77816077ac0b6325a5726cd4dd0b5d2cfb51648c5",
+    "declared_map_sha256": "8f875bb5f74eff214d7a47cd5d51896d2b931d318d67c920fea89e2948242d20"
+  },
+  "decision": {
+    "models": 2,
+    "sites": 4,
+    "counts": {
+      "retained": 3,
+      "displaced": 1,
+      "unresolved": 0
+    },
+    "reasons": {
+      "water_map": 4
+    },
+    "site_axis": "raw_model_and_serial",
+    "length_unit": "nm",
+    "evidence_verified": true,
+    "report_sha256": "b307ca2fda24f30c8a27fb511fe7471cd576a3a0ed432766741f646479c1400d",
+    "omitted": [
+      "poses",
+      "coordinates",
+      "files",
+      "streams"
+    ]
+  },
+  "provider_operations": [
+    "molsysmt.convert",
+    "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+    "molsysmt.convert",
+    "molsysmt.convert",
+    "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+    "molsysmt.convert",
+    "molsysmt.convert"
+  ],
+  "rejection": {
+    "rejection": {
+      "error_type": "ArgumentError",
+      "argument": "water_map"
+    }
+  }
+}

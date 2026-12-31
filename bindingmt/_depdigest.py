@@ -41,6 +41,12 @@ LIBRARIES = {
         'conda': 'ackredit',
         'channel': 'uibcdf',
     },
+    'recorda': {
+        'type': 'soft',
+        'pypi': None,
+        'conda': 'recorda',
+        'channel': 'uibcdf',
+    },
     'pharmacophoremt': {
         'type': 'soft',
         'pypi': None,

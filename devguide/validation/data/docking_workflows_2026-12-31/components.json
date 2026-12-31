@@ -1,0 +1,3614 @@
+{
+  "3MQD/A/3MQ": {
+    "tables": {
+      "ccd_sha256": "4bc4a63dd95e82c25f7d19f73cb2b567c129e3f36c31bace17768a4c6d65a4ff",
+      "source_status": "unassessed",
+      "source_issues": [
+        {
+          "reason": "radical_and_conjugation_not_declared_by_ccd_tables",
+          "axis": null,
+          "index": null,
+          "field": null,
+          "status": "unassessed"
+        },
+        {
+          "reason": "stereo_flags_not_independently_interpreted",
+          "axis": null,
+          "index": null,
+          "field": null,
+          "status": "unassessed"
+        }
+      ],
+      "template_to_deposit": [
+        [
+          0,
+          3015
+        ],
+        [
+          1,
+          3016
+        ],
+        [
+          2,
+          3017
+        ],
+        [
+          3,
+          3018
+        ],
+        [
+          4,
+          3019
+        ],
+        [
+          5,
+          3020
+        ],
+        [
+          6,
+          3021
+        ],
+        [
+          7,
+          3022
+        ],
+        [
+          8,
+          3023
+        ],
+        [
+          9,
+          3024
+        ],
+        [
+          10,
+          3025
+        ],
+        [
+          11,
+          3026
+        ]
+      ],
+      "status": "unassessed",
+      "coverage": {
+        "graph": "same_stored_relationships",
+        "boundary": "no_stored_external_relationships",
+        "atom_map": "exhaustive_bijection"
+      },
+      "issues": [
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 0,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 1,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 2,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 3,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 4,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 5,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 6,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 7,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 8,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 9,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 10,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 11,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        }
+      ],
+      "n_assignments": 62
+    },
+    "CACTVS": {
+      "ccd_sha256": "4bc4a63dd95e82c25f7d19f73cb2b567c129e3f36c31bace17768a4c6d65a4ff",
+      "source_status": "constructed",
+      "source_issues": [],
+      "descriptor": {
+        "n_graph_matches": 1,
+        "n_compatible_matches": 1,
+        "search_complete": true,
+        "assignment_consensus_complete": true,
+        "stereo_disagreements": []
+      },
+      "template_to_deposit": [
+        [
+          0,
+          3015
+        ],
+        [
+          1,
+          3016
+        ],
+        [
+          2,
+          3017
+        ],
+        [
+          3,
+          3018
+        ],
+        [
+          4,
+          3019
+        ],
+        [
+          5,
+          3020
+        ],
+        [
+          6,
+          3021
+        ],
+        [
+          7,
+          3022
+        ],
+        [
+          8,
+          3023
+        ],
+        [
+          9,
+          3024
+        ],
+        [
+          10,
+          3025
+        ],
+        [
+          11,
+          3026
+        ]
+      ],
+      "status": "compatible",
+      "coverage": {
+        "graph": "same_stored_relationships",
+        "boundary": "no_stored_external_relationships",
+        "atom_map": "exhaustive_bijection"
+      },
+      "issues": [],
+      "n_assignments": 99,
+      "copied_fields": {
+        "atom_type": "present",
+        "atom_id": "present",
+        "isotope": "missing",
+        "formal_charge": "present",
+        "atom_is_aromatic": "present",
+        "n_unpaired_electrons": "present",
+        "n_implicit_hydrogens": "present",
+        "n_explicit_hydrogens": "present",
+        "allows_implicit_hydrogens": "present",
+        "atom_stereochemistry": "present",
+        "bond_id": "missing",
+        "bond_type": "present",
+        "bond_order": "present",
+        "bond_is_aromatic": "present",
+        "bond_stereochemistry": "missing",
+        "covalent_multiplicity": "present",
+        "coordinates": "present"
+      }
+    },
+    "OpenEye OEToolkits": {
+      "ccd_sha256": "4bc4a63dd95e82c25f7d19f73cb2b567c129e3f36c31bace17768a4c6d65a4ff",
+      "source_status": "constructed",
+      "source_issues": [],
+      "descriptor": {
+        "n_graph_matches": 1,
+        "n_compatible_matches": 1,
+        "search_complete": true,
+        "assignment_consensus_complete": true,
+        "stereo_disagreements": []
+      },
+      "template_to_deposit": [
+        [
+          0,
+          3015
+        ],
+        [
+          1,
+          3016
+        ],
+        [
+          2,
+          3017
+        ],
+        [
+          3,
+          3018
+        ],
+        [
+          4,
+          3019
+        ],
+        [
+          5,
+          3020
+        ],
+        [
+          6,
+          3021
+        ],
+        [
+          7,
+          3022
+        ],
+        [
+          8,
+          3023
+        ],
+        [
+          9,
+          3024
+        ],
+        [
+          10,
+          3025
+        ],
+        [
+          11,
+          3026
+        ]
+      ],
+      "status": "compatible",
+      "coverage": {
+        "graph": "same_stored_relationships",
+        "boundary": "no_stored_external_relationships",
+        "atom_map": "exhaustive_bijection"
+      },
+      "issues": [],
+      "n_assignments": 99,
+      "copied_fields": {
+        "atom_type": "present",
+        "atom_id": "present",
+        "isotope": "missing",
+        "formal_charge": "present",
+        "atom_is_aromatic": "present",
+        "n_unpaired_electrons": "present",
+        "n_implicit_hydrogens": "present",
+        "n_explicit_hydrogens": "present",
+        "allows_implicit_hydrogens": "present",
+        "atom_stereochemistry": "present",
+        "bond_id": "missing",
+        "bond_type": "present",
+        "bond_order": "present",
+        "bond_is_aromatic": "present",
+        "bond_stereochemistry": "missing",
+        "covalent_multiplicity": "present",
+        "coordinates": "present"
+      }
+    }
+  },
+  "2Y71/A/CB6": {
+    "tables": {
+      "ccd_sha256": "df3de7a800173813cc7d6032827437032cc8e2a1398204587a7a19a472ef56b6",
+      "source_status": "unassessed",
+      "source_issues": [
+        {
+          "reason": "radical_and_conjugation_not_declared_by_ccd_tables",
+          "axis": null,
+          "index": null,
+          "field": null,
+          "status": "unassessed"
+        },
+        {
+          "reason": "stereo_flags_not_independently_interpreted",
+          "axis": null,
+          "index": null,
+          "field": null,
+          "status": "unassessed"
+        }
+      ],
+      "template_to_deposit": [
+        [
+          0,
+          1040
+        ],
+        [
+          1,
+          1041
+        ],
+        [
+          2,
+          1042
+        ],
+        [
+          3,
+          1043
+        ],
+        [
+          4,
+          1044
+        ],
+        [
+          5,
+          1045
+        ],
+        [
+          6,
+          1046
+        ],
+        [
+          7,
+          1047
+        ],
+        [
+          8,
+          1048
+        ],
+        [
+          9,
+          1049
+        ],
+        [
+          10,
+          1050
+        ],
+        [
+          11,
+          1051
+        ],
+        [
+          12,
+          1052
+        ],
+        [
+          13,
+          1053
+        ],
+        [
+          14,
+          1054
+        ],
+        [
+          15,
+          1055
+        ],
+        [
+          16,
+          1056
+        ],
+        [
+          17,
+          1057
+        ],
+        [
+          18,
+          1058
+        ],
+        [
+          19,
+          1059
+        ],
+        [
+          20,
+          1060
+        ],
+        [
+          21,
+          1061
+        ],
+        [
+          22,
+          1062
+        ],
+        [
+          23,
+          1063
+        ]
+      ],
+      "status": "unassessed",
+      "coverage": {
+        "graph": "same_stored_relationships",
+        "boundary": "no_stored_external_relationships",
+        "atom_map": "exhaustive_bijection"
+      },
+      "issues": [
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 0,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 1,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 2,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 3,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 4,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 5,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 6,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 7,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 8,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 9,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 10,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 11,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 12,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 13,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 14,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 15,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 16,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 17,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 18,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 19,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 20,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 21,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 22,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 23,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        }
+      ],
+      "n_assignments": 139
+    },
+    "CACTVS": {
+      "ccd_sha256": "df3de7a800173813cc7d6032827437032cc8e2a1398204587a7a19a472ef56b6",
+      "source_status": "constructed",
+      "source_issues": [],
+      "descriptor": {
+        "n_graph_matches": 1,
+        "n_compatible_matches": 1,
+        "search_complete": true,
+        "assignment_consensus_complete": true,
+        "stereo_disagreements": []
+      },
+      "template_to_deposit": [
+        [
+          0,
+          1040
+        ],
+        [
+          1,
+          1041
+        ],
+        [
+          2,
+          1042
+        ],
+        [
+          3,
+          1043
+        ],
+        [
+          4,
+          1044
+        ],
+        [
+          5,
+          1045
+        ],
+        [
+          6,
+          1046
+        ],
+        [
+          7,
+          1047
+        ],
+        [
+          8,
+          1048
+        ],
+        [
+          9,
+          1049
+        ],
+        [
+          10,
+          1050
+        ],
+        [
+          11,
+          1051
+        ],
+        [
+          12,
+          1052
+        ],
+        [
+          13,
+          1053
+        ],
+        [
+          14,
+          1054
+        ],
+        [
+          15,
+          1055
+        ],
+        [
+          16,
+          1056
+        ],
+        [
+          17,
+          1057
+        ],
+        [
+          18,
+          1058
+        ],
+        [
+          19,
+          1059
+        ],
+        [
+          20,
+          1060
+        ],
+        [
+          21,
+          1061
+        ],
+        [
+          22,
+          1062
+        ],
+        [
+          23,
+          1063
+        ]
+      ],
+      "status": "compatible",
+      "coverage": {
+        "graph": "same_stored_relationships",
+        "boundary": "no_stored_external_relationships",
+        "atom_map": "exhaustive_bijection"
+      },
+      "issues": [],
+      "n_assignments": 210,
+      "copied_fields": {
+        "atom_type": "present",
+        "atom_id": "present",
+        "isotope": "missing",
+        "formal_charge": "present",
+        "atom_is_aromatic": "present",
+        "n_unpaired_electrons": "present",
+        "n_implicit_hydrogens": "present",
+        "n_explicit_hydrogens": "present",
+        "allows_implicit_hydrogens": "present",
+        "atom_stereochemistry": "present",
+        "bond_id": "missing",
+        "bond_type": "present",
+        "bond_order": "present",
+        "bond_is_aromatic": "present",
+        "bond_stereochemistry": "missing",
+        "covalent_multiplicity": "present",
+        "coordinates": "present"
+      }
+    },
+    "OpenEye OEToolkits": {
+      "ccd_sha256": "df3de7a800173813cc7d6032827437032cc8e2a1398204587a7a19a472ef56b6",
+      "source_status": "constructed",
+      "source_issues": [],
+      "descriptor": {
+        "n_graph_matches": 1,
+        "n_compatible_matches": 1,
+        "search_complete": true,
+        "assignment_consensus_complete": true,
+        "stereo_disagreements": []
+      },
+      "template_to_deposit": [
+        [
+          0,
+          1040
+        ],
+        [
+          1,
+          1041
+        ],
+        [
+          2,
+          1042
+        ],
+        [
+          3,
+          1043
+        ],
+        [
+          4,
+          1044
+        ],
+        [
+          5,
+          1045
+        ],
+        [
+          6,
+          1046
+        ],
+        [
+          7,
+          1047
+        ],
+        [
+          8,
+          1048
+        ],
+        [
+          9,
+          1049
+        ],
+        [
+          10,
+          1050
+        ],
+        [
+          11,
+          1051
+        ],
+        [
+          12,
+          1052
+        ],
+        [
+          13,
+          1053
+        ],
+        [
+          14,
+          1054
+        ],
+        [
+          15,
+          1055
+        ],
+        [
+          16,
+          1056
+        ],
+        [
+          17,
+          1057
+        ],
+        [
+          18,
+          1058
+        ],
+        [
+          19,
+          1059
+        ],
+        [
+          20,
+          1060
+        ],
+        [
+          21,
+          1061
+        ],
+        [
+          22,
+          1062
+        ],
+        [
+          23,
+          1063
+        ]
+      ],
+      "status": "compatible",
+      "coverage": {
+        "graph": "same_stored_relationships",
+        "boundary": "no_stored_external_relationships",
+        "atom_map": "exhaustive_bijection"
+      },
+      "issues": [],
+      "n_assignments": 210,
+      "copied_fields": {
+        "atom_type": "present",
+        "atom_id": "present",
+        "isotope": "missing",
+        "formal_charge": "present",
+        "atom_is_aromatic": "present",
+        "n_unpaired_electrons": "present",
+        "n_implicit_hydrogens": "present",
+        "n_explicit_hydrogens": "present",
+        "allows_implicit_hydrogens": "present",
+        "atom_stereochemistry": "present",
+        "bond_id": "missing",
+        "bond_type": "present",
+        "bond_order": "present",
+        "bond_is_aromatic": "present",
+        "bond_stereochemistry": "missing",
+        "covalent_multiplicity": "present",
+        "coordinates": "present"
+      }
+    }
+  },
+  "4B78/A/KGG": {
+    "tables": {
+      "ccd_sha256": "b3811dc8317a9aefa7ea4f98877b270e0df50cda63f1e3a280198572b270534b",
+      "source_status": "unassessed",
+      "source_issues": [
+        {
+          "reason": "radical_and_conjugation_not_declared_by_ccd_tables",
+          "axis": null,
+          "index": null,
+          "field": null,
+          "status": "unassessed"
+        },
+        {
+          "reason": "stereo_flags_not_independently_interpreted",
+          "axis": null,
+          "index": null,
+          "field": null,
+          "status": "unassessed"
+        }
+      ],
+      "template_to_deposit": [
+        [
+          0,
+          2928
+        ],
+        [
+          1,
+          2929
+        ],
+        [
+          2,
+          2930
+        ],
+        [
+          3,
+          2931
+        ],
+        [
+          4,
+          2932
+        ],
+        [
+          5,
+          2933
+        ],
+        [
+          6,
+          2934
+        ],
+        [
+          7,
+          2935
+        ],
+        [
+          8,
+          2936
+        ],
+        [
+          9,
+          2937
+        ],
+        [
+          10,
+          2938
+        ],
+        [
+          11,
+          2939
+        ],
+        [
+          12,
+          2940
+        ],
+        [
+          13,
+          2941
+        ],
+        [
+          14,
+          2942
+        ],
+        [
+          15,
+          2943
+        ],
+        [
+          16,
+          2944
+        ],
+        [
+          17,
+          2945
+        ],
+        [
+          18,
+          2946
+        ],
+        [
+          19,
+          2947
+        ],
+        [
+          20,
+          2948
+        ],
+        [
+          21,
+          2949
+        ],
+        [
+          22,
+          2950
+        ],
+        [
+          23,
+          2951
+        ],
+        [
+          24,
+          2952
+        ],
+        [
+          25,
+          2953
+        ],
+        [
+          26,
+          2954
+        ],
+        [
+          27,
+          2955
+        ]
+      ],
+      "status": "unassessed",
+      "coverage": {
+        "graph": "same_stored_relationships",
+        "boundary": "no_stored_external_relationships",
+        "atom_map": "exhaustive_bijection"
+      },
+      "issues": [
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 0,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 1,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 2,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 3,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 4,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 5,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 6,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 7,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 8,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 9,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 10,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 11,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 12,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 13,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 14,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 15,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 16,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 17,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 18,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 19,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 20,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 21,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 22,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 23,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 24,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 25,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 26,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 27,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        }
+      ],
+      "n_assignments": 155
+    },
+    "CACTVS": {
+      "ccd_sha256": "b3811dc8317a9aefa7ea4f98877b270e0df50cda63f1e3a280198572b270534b",
+      "source_status": "constructed",
+      "source_issues": [],
+      "descriptor": {
+        "n_graph_matches": 2,
+        "n_compatible_matches": 2,
+        "search_complete": true,
+        "assignment_consensus_complete": true,
+        "stereo_disagreements": []
+      },
+      "template_to_deposit": [
+        [
+          0,
+          2928
+        ],
+        [
+          1,
+          2929
+        ],
+        [
+          2,
+          2930
+        ],
+        [
+          3,
+          2931
+        ],
+        [
+          4,
+          2932
+        ],
+        [
+          5,
+          2933
+        ],
+        [
+          6,
+          2934
+        ],
+        [
+          7,
+          2935
+        ],
+        [
+          8,
+          2936
+        ],
+        [
+          9,
+          2937
+        ],
+        [
+          10,
+          2938
+        ],
+        [
+          11,
+          2939
+        ],
+        [
+          12,
+          2940
+        ],
+        [
+          13,
+          2941
+        ],
+        [
+          14,
+          2942
+        ],
+        [
+          15,
+          2943
+        ],
+        [
+          16,
+          2944
+        ],
+        [
+          17,
+          2945
+        ],
+        [
+          18,
+          2946
+        ],
+        [
+          19,
+          2947
+        ],
+        [
+          20,
+          2948
+        ],
+        [
+          21,
+          2949
+        ],
+        [
+          22,
+          2950
+        ],
+        [
+          23,
+          2951
+        ],
+        [
+          24,
+          2952
+        ],
+        [
+          25,
+          2953
+        ],
+        [
+          26,
+          2954
+        ],
+        [
+          27,
+          2955
+        ]
+      ],
+      "status": "compatible",
+      "coverage": {
+        "graph": "same_stored_relationships",
+        "boundary": "no_stored_external_relationships",
+        "atom_map": "exhaustive_bijection"
+      },
+      "issues": [],
+      "n_assignments": 240,
+      "copied_fields": {
+        "atom_type": "present",
+        "atom_id": "present",
+        "isotope": "missing",
+        "formal_charge": "present",
+        "atom_is_aromatic": "present",
+        "n_unpaired_electrons": "present",
+        "n_implicit_hydrogens": "present",
+        "n_explicit_hydrogens": "present",
+        "allows_implicit_hydrogens": "present",
+        "atom_stereochemistry": "present",
+        "bond_id": "missing",
+        "bond_type": "present",
+        "bond_order": "present",
+        "bond_is_aromatic": "present",
+        "bond_stereochemistry": "missing",
+        "covalent_multiplicity": "present",
+        "coordinates": "present"
+      }
+    },
+    "OpenEye OEToolkits": {
+      "ccd_sha256": "b3811dc8317a9aefa7ea4f98877b270e0df50cda63f1e3a280198572b270534b",
+      "source_status": "constructed",
+      "source_issues": [],
+      "descriptor": {
+        "n_graph_matches": 2,
+        "n_compatible_matches": 2,
+        "search_complete": true,
+        "assignment_consensus_complete": true,
+        "stereo_disagreements": []
+      },
+      "template_to_deposit": [
+        [
+          0,
+          2928
+        ],
+        [
+          1,
+          2929
+        ],
+        [
+          2,
+          2930
+        ],
+        [
+          3,
+          2931
+        ],
+        [
+          4,
+          2932
+        ],
+        [
+          5,
+          2933
+        ],
+        [
+          6,
+          2934
+        ],
+        [
+          7,
+          2935
+        ],
+        [
+          8,
+          2936
+        ],
+        [
+          9,
+          2937
+        ],
+        [
+          10,
+          2938
+        ],
+        [
+          11,
+          2939
+        ],
+        [
+          12,
+          2940
+        ],
+        [
+          13,
+          2941
+        ],
+        [
+          14,
+          2942
+        ],
+        [
+          15,
+          2943
+        ],
+        [
+          16,
+          2944
+        ],
+        [
+          17,
+          2945
+        ],
+        [
+          18,
+          2946
+        ],
+        [
+          19,
+          2947
+        ],
+        [
+          20,
+          2948
+        ],
+        [
+          21,
+          2949
+        ],
+        [
+          22,
+          2950
+        ],
+        [
+          23,
+          2951
+        ],
+        [
+          24,
+          2952
+        ],
+        [
+          25,
+          2953
+        ],
+        [
+          26,
+          2954
+        ],
+        [
+          27,
+          2955
+        ]
+      ],
+      "status": "compatible",
+      "coverage": {
+        "graph": "same_stored_relationships",
+        "boundary": "no_stored_external_relationships",
+        "atom_map": "exhaustive_bijection"
+      },
+      "issues": [],
+      "n_assignments": 240,
+      "copied_fields": {
+        "atom_type": "present",
+        "atom_id": "present",
+        "isotope": "missing",
+        "formal_charge": "present",
+        "atom_is_aromatic": "present",
+        "n_unpaired_electrons": "present",
+        "n_implicit_hydrogens": "present",
+        "n_explicit_hydrogens": "present",
+        "allows_implicit_hydrogens": "present",
+        "atom_stereochemistry": "present",
+        "bond_id": "missing",
+        "bond_type": "present",
+        "bond_order": "present",
+        "bond_is_aromatic": "present",
+        "bond_stereochemistry": "missing",
+        "covalent_multiplicity": "present",
+        "coordinates": "present"
+      }
+    }
+  },
+  "4B35/A/4ME": {
+    "tables": {
+      "ccd_sha256": "692f6c03b01aaa56089d8f38695cd376bc18b0cf2e3195229996fedf517ee0d8",
+      "source_status": "unassessed",
+      "source_issues": [
+        {
+          "reason": "radical_and_conjugation_not_declared_by_ccd_tables",
+          "axis": null,
+          "index": null,
+          "field": null,
+          "status": "unassessed"
+        },
+        {
+          "reason": "stereo_flags_not_independently_interpreted",
+          "axis": null,
+          "index": null,
+          "field": null,
+          "status": "unassessed"
+        }
+      ],
+      "template_to_deposit": [
+        [
+          0,
+          1719
+        ],
+        [
+          1,
+          1720
+        ],
+        [
+          2,
+          1721
+        ],
+        [
+          3,
+          1722
+        ],
+        [
+          4,
+          1723
+        ],
+        [
+          5,
+          1724
+        ],
+        [
+          6,
+          1725
+        ],
+        [
+          7,
+          1726
+        ],
+        [
+          8,
+          1727
+        ],
+        [
+          9,
+          1728
+        ],
+        [
+          10,
+          1729
+        ],
+        [
+          11,
+          1730
+        ],
+        [
+          12,
+          1731
+        ]
+      ],
+      "status": "unassessed",
+      "coverage": {
+        "graph": "same_stored_relationships",
+        "boundary": "no_stored_external_relationships",
+        "atom_map": "exhaustive_bijection"
+      },
+      "issues": [
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 0,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 1,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 2,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 3,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 4,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 5,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 6,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 7,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 8,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 9,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 10,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 11,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 12,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        }
+      ],
+      "n_assignments": 69
+    },
+    "CACTVS": {
+      "ccd_sha256": "692f6c03b01aaa56089d8f38695cd376bc18b0cf2e3195229996fedf517ee0d8",
+      "source_status": "constructed",
+      "source_issues": [],
+      "descriptor": {
+        "n_graph_matches": 1,
+        "n_compatible_matches": 1,
+        "search_complete": true,
+        "assignment_consensus_complete": true,
+        "stereo_disagreements": []
+      },
+      "template_to_deposit": [
+        [
+          0,
+          1719
+        ],
+        [
+          1,
+          1720
+        ],
+        [
+          2,
+          1721
+        ],
+        [
+          3,
+          1722
+        ],
+        [
+          4,
+          1723
+        ],
+        [
+          5,
+          1724
+        ],
+        [
+          6,
+          1725
+        ],
+        [
+          7,
+          1726
+        ],
+        [
+          8,
+          1727
+        ],
+        [
+          9,
+          1728
+        ],
+        [
+          10,
+          1729
+        ],
+        [
+          11,
+          1730
+        ],
+        [
+          12,
+          1731
+        ]
+      ],
+      "status": "compatible",
+      "coverage": {
+        "graph": "same_stored_relationships",
+        "boundary": "no_stored_external_relationships",
+        "atom_map": "exhaustive_bijection"
+      },
+      "issues": [],
+      "n_assignments": 109,
+      "copied_fields": {
+        "atom_type": "present",
+        "atom_id": "present",
+        "isotope": "missing",
+        "formal_charge": "present",
+        "atom_is_aromatic": "present",
+        "n_unpaired_electrons": "present",
+        "n_implicit_hydrogens": "present",
+        "n_explicit_hydrogens": "present",
+        "allows_implicit_hydrogens": "present",
+        "atom_stereochemistry": "present",
+        "bond_id": "missing",
+        "bond_type": "present",
+        "bond_order": "present",
+        "bond_is_aromatic": "present",
+        "bond_stereochemistry": "missing",
+        "covalent_multiplicity": "present",
+        "coordinates": "present"
+      }
+    },
+    "OpenEye OEToolkits": {
+      "ccd_sha256": "692f6c03b01aaa56089d8f38695cd376bc18b0cf2e3195229996fedf517ee0d8",
+      "source_status": "constructed",
+      "source_issues": [],
+      "descriptor": {
+        "n_graph_matches": 1,
+        "n_compatible_matches": 1,
+        "search_complete": true,
+        "assignment_consensus_complete": true,
+        "stereo_disagreements": []
+      },
+      "template_to_deposit": [
+        [
+          0,
+          1719
+        ],
+        [
+          1,
+          1720
+        ],
+        [
+          2,
+          1721
+        ],
+        [
+          3,
+          1722
+        ],
+        [
+          4,
+          1723
+        ],
+        [
+          5,
+          1724
+        ],
+        [
+          6,
+          1725
+        ],
+        [
+          7,
+          1726
+        ],
+        [
+          8,
+          1727
+        ],
+        [
+          9,
+          1728
+        ],
+        [
+          10,
+          1729
+        ],
+        [
+          11,
+          1730
+        ],
+        [
+          12,
+          1731
+        ]
+      ],
+      "status": "compatible",
+      "coverage": {
+        "graph": "same_stored_relationships",
+        "boundary": "no_stored_external_relationships",
+        "atom_map": "exhaustive_bijection"
+      },
+      "issues": [],
+      "n_assignments": 109,
+      "copied_fields": {
+        "atom_type": "present",
+        "atom_id": "present",
+        "isotope": "missing",
+        "formal_charge": "present",
+        "atom_is_aromatic": "present",
+        "n_unpaired_electrons": "present",
+        "n_implicit_hydrogens": "present",
+        "n_explicit_hydrogens": "present",
+        "allows_implicit_hydrogens": "present",
+        "atom_stereochemistry": "present",
+        "bond_id": "missing",
+        "bond_type": "present",
+        "bond_order": "present",
+        "bond_is_aromatic": "present",
+        "bond_stereochemistry": "missing",
+        "covalent_multiplicity": "present",
+        "coordinates": "present"
+      }
+    }
+  },
+  "5HKO/A/62W": {
+    "tables": {
+      "ccd_sha256": "6163f402921f959169290c03d2cf7d852e65894657316fa3a7e810c70ecb47cd",
+      "source_status": "unassessed",
+      "source_issues": [
+        {
+          "reason": "radical_and_conjugation_not_declared_by_ccd_tables",
+          "axis": null,
+          "index": null,
+          "field": null,
+          "status": "unassessed"
+        },
+        {
+          "reason": "stereo_flags_not_independently_interpreted",
+          "axis": null,
+          "index": null,
+          "field": null,
+          "status": "unassessed"
+        }
+      ],
+      "template_to_deposit": [
+        [
+          0,
+          2332
+        ],
+        [
+          1,
+          2333
+        ],
+        [
+          2,
+          2334
+        ],
+        [
+          3,
+          2335
+        ],
+        [
+          4,
+          2336
+        ],
+        [
+          5,
+          2337
+        ],
+        [
+          6,
+          2338
+        ],
+        [
+          7,
+          2339
+        ],
+        [
+          8,
+          2340
+        ],
+        [
+          9,
+          2341
+        ],
+        [
+          10,
+          2342
+        ],
+        [
+          11,
+          2343
+        ]
+      ],
+      "status": "unassessed",
+      "coverage": {
+        "graph": "same_stored_relationships",
+        "boundary": "no_stored_external_relationships",
+        "atom_map": "exhaustive_bijection"
+      },
+      "issues": [
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 0,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 1,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 2,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 3,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 4,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 5,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 6,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 7,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 8,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 9,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 10,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 11,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        }
+      ],
+      "n_assignments": 75
+    },
+    "CACTVS": {
+      "ccd_sha256": "6163f402921f959169290c03d2cf7d852e65894657316fa3a7e810c70ecb47cd",
+      "source_status": "conflict",
+      "source_issues": [
+        {
+          "reason": "descriptor_assignment_ambiguous",
+          "axis": null,
+          "index": null,
+          "field": null,
+          "status": "conflict"
+        }
+      ],
+      "descriptor": {
+        "n_graph_matches": 2,
+        "n_compatible_matches": 2,
+        "search_complete": true,
+        "assignment_consensus_complete": false,
+        "stereo_disagreements": []
+      },
+      "template_to_deposit": [
+        [
+          0,
+          2332
+        ],
+        [
+          1,
+          2333
+        ],
+        [
+          2,
+          2334
+        ],
+        [
+          3,
+          2335
+        ],
+        [
+          4,
+          2336
+        ],
+        [
+          5,
+          2337
+        ],
+        [
+          6,
+          2338
+        ],
+        [
+          7,
+          2339
+        ],
+        [
+          8,
+          2340
+        ],
+        [
+          9,
+          2341
+        ],
+        [
+          10,
+          2342
+        ],
+        [
+          11,
+          2343
+        ]
+      ],
+      "status": "unassessed",
+      "coverage": {
+        "graph": "same_stored_relationships",
+        "boundary": "no_stored_external_relationships",
+        "atom_map": "exhaustive_bijection"
+      },
+      "issues": [
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 0,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 1,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 2,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 3,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 4,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 5,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 6,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 7,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 8,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 9,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 10,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 11,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        }
+      ],
+      "n_assignments": 75
+    },
+    "OpenEye OEToolkits": {
+      "ccd_sha256": "6163f402921f959169290c03d2cf7d852e65894657316fa3a7e810c70ecb47cd",
+      "source_status": "conflict",
+      "source_issues": [
+        {
+          "reason": "descriptor_assignment_ambiguous",
+          "axis": null,
+          "index": null,
+          "field": null,
+          "status": "conflict"
+        }
+      ],
+      "descriptor": {
+        "n_graph_matches": 2,
+        "n_compatible_matches": 2,
+        "search_complete": true,
+        "assignment_consensus_complete": false,
+        "stereo_disagreements": []
+      },
+      "template_to_deposit": [
+        [
+          0,
+          2332
+        ],
+        [
+          1,
+          2333
+        ],
+        [
+          2,
+          2334
+        ],
+        [
+          3,
+          2335
+        ],
+        [
+          4,
+          2336
+        ],
+        [
+          5,
+          2337
+        ],
+        [
+          6,
+          2338
+        ],
+        [
+          7,
+          2339
+        ],
+        [
+          8,
+          2340
+        ],
+        [
+          9,
+          2341
+        ],
+        [
+          10,
+          2342
+        ],
+        [
+          11,
+          2343
+        ]
+      ],
+      "status": "unassessed",
+      "coverage": {
+        "graph": "same_stored_relationships",
+        "boundary": "no_stored_external_relationships",
+        "atom_map": "exhaustive_bijection"
+      },
+      "issues": [
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 0,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 1,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 2,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 3,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 4,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 5,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 6,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 7,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 8,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 9,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 10,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 11,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        }
+      ],
+      "n_assignments": 75
+    }
+  },
+  "3SSJ/A/FNU": {
+    "tables": {
+      "ccd_sha256": "96ab92a0eed705870e768e587364940808847edf5c64d92ae89e5d39ef1aa3a8",
+      "source_status": "unassessed",
+      "source_issues": [
+        {
+          "reason": "radical_and_conjugation_not_declared_by_ccd_tables",
+          "axis": null,
+          "index": null,
+          "field": null,
+          "status": "unassessed"
+        },
+        {
+          "reason": "stereo_flags_not_independently_interpreted",
+          "axis": null,
+          "index": null,
+          "field": null,
+          "status": "unassessed"
+        }
+      ],
+      "template_to_deposit": [
+        [
+          0,
+          1622
+        ],
+        [
+          1,
+          1623
+        ],
+        [
+          2,
+          1624
+        ],
+        [
+          3,
+          1625
+        ],
+        [
+          4,
+          1626
+        ],
+        [
+          5,
+          1627
+        ],
+        [
+          6,
+          1628
+        ],
+        [
+          7,
+          1629
+        ],
+        [
+          8,
+          1630
+        ],
+        [
+          9,
+          1631
+        ],
+        [
+          10,
+          1632
+        ],
+        [
+          11,
+          1633
+        ],
+        [
+          12,
+          1634
+        ],
+        [
+          13,
+          1635
+        ],
+        [
+          14,
+          1636
+        ],
+        [
+          15,
+          1637
+        ],
+        [
+          16,
+          1638
+        ],
+        [
+          17,
+          1639
+        ],
+        [
+          18,
+          1640
+        ],
+        [
+          19,
+          1641
+        ],
+        [
+          20,
+          1642
+        ],
+        [
+          21,
+          1643
+        ],
+        [
+          22,
+          1644
+        ]
+      ],
+      "status": "unassessed",
+      "coverage": {
+        "graph": "same_stored_relationships",
+        "boundary": "no_stored_external_relationships",
+        "atom_map": "exhaustive_bijection"
+      },
+      "issues": [
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 0,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 1,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 2,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 3,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 4,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 5,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 6,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 7,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 8,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 9,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 10,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 11,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 12,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 13,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 14,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 15,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 16,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 17,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 18,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 19,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 20,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 21,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 22,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        }
+      ],
+      "n_assignments": 143
+    },
+    "CACTVS": {
+      "ccd_sha256": "96ab92a0eed705870e768e587364940808847edf5c64d92ae89e5d39ef1aa3a8",
+      "source_status": "conflict",
+      "source_issues": [
+        {
+          "reason": "descriptor_chemistry_conflict",
+          "axis": null,
+          "index": null,
+          "field": null,
+          "status": "conflict"
+        }
+      ],
+      "descriptor": {
+        "n_graph_matches": 2,
+        "n_compatible_matches": 0,
+        "search_complete": true,
+        "assignment_consensus_complete": false,
+        "chemistry_conflicts": {
+          "reason": "incompatible_assignments",
+          "matches_by_field": {
+            "atom_is_aromatic": 2
+          },
+          "witnesses": [
+            {
+              "axis": "atom",
+              "source_index": 1,
+              "field": "atom_is_aromatic",
+              "n_matches": 2,
+              "source_atom_id": "N1",
+              "source_value": false,
+              "source_origin": "ccd_table",
+              "sanitized_ccd_value": true,
+              "descriptor_value": true,
+              "example_descriptor_index": 9
+            },
+            {
+              "axis": "atom",
+              "source_index": 2,
+              "field": "atom_is_aromatic",
+              "n_matches": 2,
+              "source_atom_id": "C2",
+              "source_value": false,
+              "source_origin": "ccd_table",
+              "sanitized_ccd_value": true,
+              "descriptor_value": true,
+              "example_descriptor_index": 7
+            },
+            {
+              "axis": "atom",
+              "source_index": 3,
+              "field": "atom_is_aromatic",
+              "n_matches": 2,
+              "source_atom_id": "N2",
+              "source_value": false,
+              "source_origin": "ccd_table",
+              "sanitized_ccd_value": true,
+              "descriptor_value": true,
+              "example_descriptor_index": 6
+            },
+            {
+              "axis": "atom",
+              "source_index": 6,
+              "field": "atom_is_aromatic",
+              "n_matches": 2,
+              "source_atom_id": "C4",
+              "source_value": false,
+              "source_origin": "ccd_table",
+              "sanitized_ccd_value": true,
+              "descriptor_value": true,
+              "example_descriptor_index": 4
+            },
+            {
+              "axis": "atom",
+              "source_index": 8,
+              "field": "atom_is_aromatic",
+              "n_matches": 2,
+              "source_atom_id": "C5",
+              "source_value": false,
+              "source_origin": "ccd_table",
+              "sanitized_ccd_value": true,
+              "descriptor_value": true,
+              "example_descriptor_index": 2
+            },
+            {
+              "axis": "atom",
+              "source_index": 9,
+              "field": "atom_is_aromatic",
+              "n_matches": 2,
+              "source_atom_id": "C6",
+              "source_value": false,
+              "source_origin": "ccd_table",
+              "sanitized_ccd_value": true,
+              "descriptor_value": true,
+              "example_descriptor_index": 1
+            }
+          ],
+          "witnesses_truncated": false
+        },
+        "stereo_disagreements": []
+      },
+      "template_to_deposit": [
+        [
+          0,
+          1622
+        ],
+        [
+          1,
+          1623
+        ],
+        [
+          2,
+          1624
+        ],
+        [
+          3,
+          1625
+        ],
+        [
+          4,
+          1626
+        ],
+        [
+          5,
+          1627
+        ],
+        [
+          6,
+          1628
+        ],
+        [
+          7,
+          1629
+        ],
+        [
+          8,
+          1630
+        ],
+        [
+          9,
+          1631
+        ],
+        [
+          10,
+          1632
+        ],
+        [
+          11,
+          1633
+        ],
+        [
+          12,
+          1634
+        ],
+        [
+          13,
+          1635
+        ],
+        [
+          14,
+          1636
+        ],
+        [
+          15,
+          1637
+        ],
+        [
+          16,
+          1638
+        ],
+        [
+          17,
+          1639
+        ],
+        [
+          18,
+          1640
+        ],
+        [
+          19,
+          1641
+        ],
+        [
+          20,
+          1642
+        ],
+        [
+          21,
+          1643
+        ],
+        [
+          22,
+          1644
+        ]
+      ],
+      "status": "unassessed",
+      "coverage": {
+        "graph": "same_stored_relationships",
+        "boundary": "no_stored_external_relationships",
+        "atom_map": "exhaustive_bijection"
+      },
+      "issues": [
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 0,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 1,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 2,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 3,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 4,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 5,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 6,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 7,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 8,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 9,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 10,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 11,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 12,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 13,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 14,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 15,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 16,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 17,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 18,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 19,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 20,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 21,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 22,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        }
+      ],
+      "n_assignments": 143
+    },
+    "OpenEye OEToolkits": {
+      "ccd_sha256": "96ab92a0eed705870e768e587364940808847edf5c64d92ae89e5d39ef1aa3a8",
+      "source_status": "conflict",
+      "source_issues": [
+        {
+          "reason": "descriptor_chemistry_conflict",
+          "axis": null,
+          "index": null,
+          "field": null,
+          "status": "conflict"
+        }
+      ],
+      "descriptor": {
+        "n_graph_matches": 2,
+        "n_compatible_matches": 0,
+        "search_complete": true,
+        "assignment_consensus_complete": false,
+        "chemistry_conflicts": {
+          "reason": "incompatible_assignments",
+          "matches_by_field": {
+            "atom_is_aromatic": 2
+          },
+          "witnesses": [
+            {
+              "axis": "atom",
+              "source_index": 1,
+              "field": "atom_is_aromatic",
+              "n_matches": 2,
+              "source_atom_id": "N1",
+              "source_value": false,
+              "source_origin": "ccd_table",
+              "sanitized_ccd_value": true,
+              "descriptor_value": true,
+              "example_descriptor_index": 6
+            },
+            {
+              "axis": "atom",
+              "source_index": 2,
+              "field": "atom_is_aromatic",
+              "n_matches": 2,
+              "source_atom_id": "C2",
+              "source_value": false,
+              "source_origin": "ccd_table",
+              "sanitized_ccd_value": true,
+              "descriptor_value": true,
+              "example_descriptor_index": 12
+            },
+            {
+              "axis": "atom",
+              "source_index": 3,
+              "field": "atom_is_aromatic",
+              "n_matches": 2,
+              "source_atom_id": "N2",
+              "source_value": false,
+              "source_origin": "ccd_table",
+              "sanitized_ccd_value": true,
+              "descriptor_value": true,
+              "example_descriptor_index": 11
+            },
+            {
+              "axis": "atom",
+              "source_index": 6,
+              "field": "atom_is_aromatic",
+              "n_matches": 2,
+              "source_atom_id": "C4",
+              "source_value": false,
+              "source_origin": "ccd_table",
+              "sanitized_ccd_value": true,
+              "descriptor_value": true,
+              "example_descriptor_index": 9
+            },
+            {
+              "axis": "atom",
+              "source_index": 8,
+              "field": "atom_is_aromatic",
+              "n_matches": 2,
+              "source_atom_id": "C5",
+              "source_value": false,
+              "source_origin": "ccd_table",
+              "sanitized_ccd_value": true,
+              "descriptor_value": true,
+              "example_descriptor_index": 8
+            },
+            {
+              "axis": "atom",
+              "source_index": 9,
+              "field": "atom_is_aromatic",
+              "n_matches": 2,
+              "source_atom_id": "C6",
+              "source_value": false,
+              "source_origin": "ccd_table",
+              "sanitized_ccd_value": true,
+              "descriptor_value": true,
+              "example_descriptor_index": 7
+            }
+          ],
+          "witnesses_truncated": false
+        },
+        "stereo_disagreements": []
+      },
+      "template_to_deposit": [
+        [
+          0,
+          1622
+        ],
+        [
+          1,
+          1623
+        ],
+        [
+          2,
+          1624
+        ],
+        [
+          3,
+          1625
+        ],
+        [
+          4,
+          1626
+        ],
+        [
+          5,
+          1627
+        ],
+        [
+          6,
+          1628
+        ],
+        [
+          7,
+          1629
+        ],
+        [
+          8,
+          1630
+        ],
+        [
+          9,
+          1631
+        ],
+        [
+          10,
+          1632
+        ],
+        [
+          11,
+          1633
+        ],
+        [
+          12,
+          1634
+        ],
+        [
+          13,
+          1635
+        ],
+        [
+          14,
+          1636
+        ],
+        [
+          15,
+          1637
+        ],
+        [
+          16,
+          1638
+        ],
+        [
+          17,
+          1639
+        ],
+        [
+          18,
+          1640
+        ],
+        [
+          19,
+          1641
+        ],
+        [
+          20,
+          1642
+        ],
+        [
+          21,
+          1643
+        ],
+        [
+          22,
+          1644
+        ]
+      ],
+      "status": "unassessed",
+      "coverage": {
+        "graph": "same_stored_relationships",
+        "boundary": "no_stored_external_relationships",
+        "atom_map": "exhaustive_bijection"
+      },
+      "issues": [
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 0,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 1,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 2,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 3,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 4,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 5,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 6,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 7,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 8,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 9,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 10,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 11,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 12,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 13,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 14,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 15,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 16,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 17,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 18,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 19,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 20,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 21,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        },
+        {
+          "status": "unassessed",
+          "reason_code": "template_field_not_declared",
+          "side": "template",
+          "field": "n_unpaired_electrons",
+          "index": 22,
+          "diagnostic_code": "MSM-ERR-STRUCT-003"
+        }
+      ],
+      "n_assignments": 143
+    }
+  }
+}

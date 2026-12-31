@@ -1,0 +1,338 @@
+{
+  "archive_sha256": "5494932d4944c392cbd345c3ae1fe887987c6e5c6f49cb69d5cc3a4cf5e7f6ef",
+  "members": {
+    "provided_protocol/dock_with_placewaters.xml": "48fe47ca17a74961a397fe5a57617870fa57f96f786d9d5d2412cb67ec3fa696",
+    "provided_protocol/dock_with_placewaters.flags": "43a5870280484bb6303d5a3926bb1268c3ecaec77125073c538b707548fd8ced",
+    "docking_tests/rl_pw/scripts/placewaters.xml": "251dc2a2d27bdbc1fab58ed729273c20169bf3032e2d59cd65ddf6eb8e871f97",
+    "docking_tests/rl_pw/scripts/placewaters.flags": "43a5870280484bb6303d5a3926bb1268c3ecaec77125073c538b707548fd8ced",
+    "docking_tests/rl_pw/scripts/hires.xml": "9a5df7af501931b405eaccec20d65b54aeb917c9cfebdcdecb9eb3c1159049ce",
+    "docking_tests/rl/scripts/rl.xml": "526f3dfff44ed0e2a0efbba32b81ba03b9ab05c1afd24af40b5107556132d498",
+    "provided_protocol/3K97_A.pdb": "a04b263e8cf1a1caf76ecc245160b71de1312c0497623753082eedfb65048d4d",
+    "provided_protocol/3K97_A_4CD.native.pdb": "e38f42eb7b20f0234f906879e59ec69c407cee45a3a3d8073b2a561e7d7c98ce",
+    "provided_protocol/3K97_A_localwaters.pdb": "9af25ca1b5fc1635abfde387a4cbf908301d39d07c8c22ea3fe5c1a489a4a8f5",
+    "provided_protocol/3K97_A_bridgingwaters.pdb": "875d2b89cda876dbd9491c5c7ef3698910d3cd388c588e873d900a8a850bb61a"
+  },
+  "flags": {
+    "res": "0.15",
+    "cutoff": "1.5",
+    "group": "3.75",
+    "merge": "3.0",
+    "nho": "5.0",
+    "nhi": "1.5"
+  },
+  "rows": 219,
+  "pdb_ids": 218,
+  "bridge_counts": {
+    "0": 26,
+    "1": 60,
+    "2": 46,
+    "3": 38,
+    "4": 28,
+    "5": 21
+  },
+  "selection": {
+    "3MQD/A/3MQ": {
+      "order_sha256": "026a81aca0f03c6907b34334ad24d0468ca85735dd10ed388ccdd418b5f083ff",
+      "local": 2,
+      "bridges": 0
+    },
+    "2Y71/A/CB6": {
+      "order_sha256": "0c122f391bfb5fe07b21834b87ff1c62d7022e1fc56e1abd9b80e1c6baf87962",
+      "local": 3,
+      "bridges": 0
+    },
+    "4B78/A/KGG": {
+      "order_sha256": "000ece0d15339303af4d24a3923ecf173629f60f9b75d72b8500b4e603a6af81",
+      "local": 15,
+      "bridges": 1
+    },
+    "4B35/A/4ME": {
+      "order_sha256": "00a5f1f6e4fd66cb6545971142af43cff77befabf88c6eb950fc2d62918938d4",
+      "local": 5,
+      "bridges": 1
+    },
+    "5HKO/A/62W": {
+      "order_sha256": "004b4dcb0083e27d728f9b890173fa9c894c326b33e5e353769099894f177039",
+      "local": 9,
+      "bridges": 4
+    },
+    "3SSJ/A/FNU": {
+      "order_sha256": "01848eb96f22522c6ee6975cbdf35f940f49558ae45561d8a92baf3f5770e89d",
+      "local": 7,
+      "bridges": 5
+    }
+  },
+  "3K97": {
+    "atoms": [
+      1653,
+      23,
+      11,
+      2
+    ],
+    "local": [
+      237,
+      238,
+      249,
+      273,
+      288,
+      296,
+      321,
+      360,
+      363,
+      364,
+      365
+    ],
+    "bridging": [
+      237,
+      238
+    ],
+    "nearest_polar_angstrom": [
+      {
+        "group": 237,
+        "protein": 2.8266598663440283,
+        "ligand": 2.6361113405924232
+      },
+      {
+        "group": 238,
+        "protein": 2.690891487964539,
+        "ligand": 2.989419508867901
+      },
+      {
+        "group": 249,
+        "protein": 2.980469929390324,
+        "ligand": 4.109924330203665
+      },
+      {
+        "group": 273,
+        "protein": 2.955858420154796,
+        "ligand": 6.5747037195603
+      },
+      {
+        "group": 288,
+        "protein": 2.892982198355187,
+        "ligand": 6.087935857086533
+      },
+      {
+        "group": 296,
+        "protein": 2.7137135073548246,
+        "ligand": 7.751332917634242
+      },
+      {
+        "group": 321,
+        "protein": 2.9711157836745414,
+        "ligand": 7.117782309118473
+      },
+      {
+        "group": 360,
+        "protein": 4.096838415168456,
+        "ligand": 8.071626230196737
+      },
+      {
+        "group": 363,
+        "protein": 3.6149253104317385,
+        "ligand": 8.099193540100147
+      },
+      {
+        "group": 364,
+        "protein": 3.101027894102213,
+        "ligand": 7.1286167662457505
+      },
+      {
+        "group": 365,
+        "protein": 5.11310688329511,
+        "ligand": 7.24449887845943
+      }
+    ],
+    "near_both": [
+      237,
+      238
+    ]
+  },
+  "development": {
+    "1UW6": {
+      "input_sha256": "11cb0e8b046b37c3aa4c01a0c3551502a94761a27446659094d0fe22b17e221b",
+      "cap": 2,
+      "rows": [
+        {
+          "seed": 123,
+          "arm": "dry",
+          "returned": 2,
+          "short": false,
+          "first": 2.167825638744959,
+          "best": 2.167825638744959
+        },
+        {
+          "seed": 123,
+          "arm": "hydrated",
+          "returned": 2,
+          "short": false,
+          "first": 2.0924567896773043,
+          "best": 2.0924567896773043
+        },
+        {
+          "seed": 124,
+          "arm": "dry",
+          "returned": 2,
+          "short": false,
+          "first": 2.1662462540840863,
+          "best": 1.511023466616804
+        },
+        {
+          "seed": 124,
+          "arm": "hydrated",
+          "returned": 2,
+          "short": false,
+          "first": 2.0891290250564536,
+          "best": 0.3608627393714508
+        },
+        {
+          "seed": 125,
+          "arm": "dry",
+          "returned": 2,
+          "short": false,
+          "first": 2.1670345905561055,
+          "best": 2.1670345905561055
+        },
+        {
+          "seed": 125,
+          "arm": "hydrated",
+          "returned": 2,
+          "short": false,
+          "first": 2.0874860678177805,
+          "best": 2.0874860678177805
+        }
+      ]
+    },
+    "1IEP": {
+      "input_sha256": "40ffc89ceb754566a4fa6606a47d5b3a806997e090012e359680d743b1d05592",
+      "cap": 2,
+      "rows": [
+        {
+          "seed": 123,
+          "arm": "dry",
+          "returned": 1,
+          "short": true,
+          "first": 0.3235533290769185,
+          "best": 0.3235533290769185
+        },
+        {
+          "seed": 123,
+          "arm": "hydrated",
+          "returned": 2,
+          "short": false,
+          "first": 0.9324543029162489,
+          "best": 0.9324543029162489
+        },
+        {
+          "seed": 124,
+          "arm": "dry",
+          "returned": 1,
+          "short": true,
+          "first": 0.28368620845022496,
+          "best": 0.28368620845022496
+        },
+        {
+          "seed": 124,
+          "arm": "hydrated",
+          "returned": 1,
+          "short": true,
+          "first": 0.9290783430731595,
+          "best": 0.9290783430731595
+        },
+        {
+          "seed": 125,
+          "arm": "dry",
+          "returned": 1,
+          "short": true,
+          "first": 0.2794942826858079,
+          "best": 0.2794942826858079
+        },
+        {
+          "seed": 125,
+          "arm": "hydrated",
+          "returned": 2,
+          "short": false,
+          "first": 0.9265358469458564,
+          "best": 0.9265358469458564
+        }
+      ]
+    },
+    "7U2Z": {
+      "input_sha256": "4fee4c4eeb680dd5dc6e2a56a7e61b9940215acf65a57f531ee127d52425ef85",
+      "cap": 5,
+      "rows": [
+        {
+          "seed": 7127,
+          "arm": "dry",
+          "returned": 5,
+          "short": false,
+          "first": 2.200427513007414,
+          "best": 2.200427513007414
+        },
+        {
+          "seed": 7127,
+          "arm": "wet",
+          "returned": 4,
+          "short": true,
+          "first": 0.41254531872268196,
+          "best": 0.41254531872268196
+        },
+        {
+          "seed": 7128,
+          "arm": "dry",
+          "returned": 5,
+          "short": false,
+          "first": 2.20585902541391,
+          "best": 2.20585902541391
+        },
+        {
+          "seed": 7128,
+          "arm": "wet",
+          "returned": 5,
+          "short": false,
+          "first": 0.4082133755770374,
+          "best": 0.4082133755770374
+        },
+        {
+          "seed": 7129,
+          "arm": "dry",
+          "returned": 3,
+          "short": true,
+          "first": 2.222459295465273,
+          "best": 2.222459295465273
+        },
+        {
+          "seed": 7129,
+          "arm": "wet",
+          "returned": 3,
+          "short": true,
+          "first": 0.4064600841411123,
+          "best": 0.4064600841411123
+        },
+        {
+          "seed": 7130,
+          "arm": "dry",
+          "returned": 5,
+          "short": false,
+          "first": 2.213226025511176,
+          "best": 2.213226025511176
+        },
+        {
+          "seed": 7130,
+          "arm": "wet",
+          "returned": 4,
+          "short": true,
+          "first": 0.41291393776427826,
+          "best": 0.41291393776427826
+        }
+      ]
+    }
+  },
+  "available": {
+    "gold_auto": false,
+    "rosetta_scripts": false,
+    "rosetta_scripts.default.linuxgccrelease": false,
+    "ccdc": false,
+    "pyrosetta": false
+  }
+}

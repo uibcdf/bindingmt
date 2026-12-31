@@ -620,3 +620,189 @@ def test_processing_failure_is_not_displacement(setup, water_case, monkeypatch, 
     ):
         bmt.classify_water_sites(result, **water_case)
     assert len(paths) == 1 and not paths[0].exists()
+
+
+def test_water_comparison(classified, crystal):
+    record, result, report = classified
+    case = dict(result=result, classification=report)
+    groups = {'wet': case}
+
+    def compare():
+        out = bmt.compare_water_docking(groups)
+        assert json.loads(json.dumps(out, allow_nan=False)) == out
+        return out['runs']['wet']
+
+    row = compare()
+    assert row['counts']['matches'] is None and row['evaluation_sha256'] is None
+    case['screen'] = bmt.screen_water_sites(result, report)
+    case['evaluation'] = bmt.evaluate_water_sites(
+        result, report, crystal, selection='atom_name=="missing"'
+    )
+    assert compare()['poses'][0]['reference_status'] == 'no_reference'
+    case['evaluation'] = bmt.evaluate_water_sites(
+        result, report, crystal, selection=[2, 1], site_cutoff='0.1 angstrom'
+    )
+    assert compare()['poses'][0]['sites'][0]['matched'] is False
+    case['evaluation'] = bmt.evaluate_water_sites(
+        result, report, crystal, selection=[2, 1], site_cutoff='60 pm'
+    )
+    with puw.context(standard_units=['pm', 'fs']):
+        row = compare()
+    assert row['counts']['matches'] == 1 and row['counts']['overlapping'] == 1
+    pose = row['poses'][0]
+    assert pose['sites'][0]['oxygen_index'] == 1 and pose['missed_oxygen_indices'] == [
+        2
+    ]
+    assert pose['ligand'] is None
+    pose['sites'].clear()
+    assert result.to_dict() == record and compare()['poses'][0]['sites']
+
+
+@pytest.mark.parametrize(
+    'fault', ['empty', 'duplicate', 'screen', 'matches', 'axis', 'ligand', 'unknown']
+)
+def test_mixed_water_comparison(classified, crystal, fault):
+    _, result, report = classified
+    case = dict(
+        result=result,
+        classification=report,
+        screen=bmt.screen_water_sites(result, report),
+        evaluation=bmt.evaluate_water_sites(result, report, crystal, selection=[2, 1]),
+    )
+    groups = {'wet': case}
+    if fault == 'empty':
+        groups.clear()
+    elif fault == 'duplicate':
+        groups['again'] = case
+    elif fault == 'screen':
+        case['screen']['poses'][0]['sites'][0]['overlaps'] = []
+    elif fault == 'matches':
+        case['evaluation']['poses'][0]['matches'] = []
+    elif fault == 'axis':
+        case['evaluation']['oxygen_indices'] = [1, 1]
+    elif fault == 'ligand':
+        case['ligand_evaluation'] = report
+    else:
+        case['weights'] = 1
+    with pytest.raises(ArgumentError):
+        bmt.compare_water_docking(groups)
+
+
+def test_classification_requires_boolean_before_work(
+    classified, water_case, monkeypatch
+):
+    from bindingmt import water_sites
+    from bindingmt._private.smonitor import LibraryNotFoundError
+
+    _, result, report = classified
+    monkeypatch.setitem(sys.modules, 'recorda', None)
+    assert bmt.classify_water_sites(result, **water_case) == report
+    monkeypatch.setattr(
+        water_sites, '_classify', lambda *a: pytest.fail('Unexpected work')
+    )
+    for invalid in (1, None, 'yes'):
+        with pytest.raises(ArgumentError):
+            bmt.classify_water_sites(result, **water_case, return_recorda=invalid)
+    monkeypatch.setattr(water_sites, '_recording_provider', lambda: object())
+    with pytest.raises(LibraryNotFoundError):
+        bmt.classify_water_sites(result, **water_case, return_recorda=True)
+
+
+def test_record_water_decision(classified, water_case, monkeypatch, tmp_path):
+    rec = pytest.importorskip('recorda')
+    from bindingmt import water_sites
+
+    _, result, report = classified
+    native = water_sites._run
+    calls = []
+
+    def count(*args):
+        calls.append(1)
+        return native(*args)
+
+    monkeypatch.setattr(water_sites, '_run', count)
+    monkeypatch.setenv('RECORDA_JOURNAL_DIR', str(tmp_path / 'own'))
+
+    def invoke(**kwargs):
+        return bmt.classify_water_sites(result, **water_case, **kwargs)
+
+    assert invoke() == report and not (tmp_path / 'own').exists()
+    value, view = invoke(return_recorda=True)
+    assert value == report and view.status == 'succeeded' and len(calls) == 2
+    assert rec.inspect_operation(view.journal_path, view.operation_id) == view
+    root = view.operations[0]
+    assert root['name'] == 'bindingmt.classify_water_sites'
+    assert root['outputs']['decision']['counts'] == report['counts']
+    assert root['parameters']['timeout_seconds_per_pose'] == 9
+    assert root['inputs']['declared_raw_sha256'] == report['raw_sha256']
+    assert str(water_case['water_map']) not in view.journal_path.read_text()
+    path = tmp_path / 'shared.jsonl'
+    with rec.session('shared', path=path):
+        with rec.call('before'):
+            pass
+        assert invoke(return_recorda=False) == report
+        value, view = invoke(return_recorda=True)
+        with rec.call('after'):
+            pass
+    assert value == report and len(calls) == 4
+    assert rec.inspect_operation(path, view.operation_id) == view
+    assert all(
+        op['name'].startswith(('bindingmt.', 'molsysmt.')) for op in view.operations
+    )
+    assert (
+        len(
+            [
+                op
+                for op in rec.inspect(path).operations
+                if op['name'] == 'bindingmt.classify_water_sites'
+            ]
+        )
+        == 2
+    )
+    with rec.session(
+        'excluded',
+        path=tmp_path / 'excluded',
+        capture_policy=rec.CapturePolicy(profiles=['other']),
+    ):
+        value, view = invoke(return_recorda=True)
+    assert (
+        value == report
+        and view.operation_id is None
+        and view.operations == []
+        and view.status == 'excluded_by_policy'
+    )
+    with rec.session(
+        'limited',
+        path=tmp_path / 'limited',
+        capture_policy=rec.CapturePolicy(inputs=False, parameters=False, outputs=False),
+    ):
+        value, view = invoke(return_recorda=True)
+    assert value == report and all(
+        view.operations[0][key] == {} for key in ('inputs', 'parameters', 'outputs')
+    )
+    assert len(calls) == 6
+    with rec.session('refused', path=tmp_path / 'refused'):
+        with pytest.raises(ArgumentError) as error:
+            bmt.classify_water_sites(
+                result,
+                **dict(water_case, water_map=water_case['dry_script']),
+                return_recorda=True,
+            )
+    assert error.value.extra['arg_name'] == 'water_map' and len(calls) == 6
+    root = rec.inspect(tmp_path / 'refused').operations[0]
+    assert root['outputs']['rejection']['error_type'] == 'ArgumentError'
+
+
+def test_comparison_ligand_is_bound_to_coordinates(classified):
+    _, result, report = classified
+    ligand = bmt.evaluate_redocking(
+        result, result[0].coordinates, rmsd_cutoff='2 angstrom'
+    )
+    group = dict(result=result, classification=report, ligand_evaluation=ligand)
+    saved = bmt.compare_water_docking({'control': group})['runs']['control']
+    assert saved['poses'][0]['ligand']['rmsd_angstrom'] == pytest.approx(0)
+    assert saved['ligand_reference_sha256'] == ligand['reference']['snapshot_sha256']
+    for row in (ligand['poses'][0], ligand['first_pose'], ligand['closest_pose']):
+        row['rmsd'] = 0.4
+    with pytest.raises(ArgumentError):
+        bmt.compare_water_docking({'altered': group})

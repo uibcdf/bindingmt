@@ -14,6 +14,8 @@ results and follow the links to the measurements without any local files.
 | How do I dock with generated water sites? | [1UW6 · AD4 docking](ad4_docking.md) | Run dry and hydrated AD4 searches through `bmt.dock` and reopen physical poses and W sites separately. |
 | Which sites did AutoDock retain or displace? | [1UW6 · water decisions](water_sites.md) | Run the reviewed postprocessor per pose and keep overlap removals and missing samples separate. |
 | Which predicted sites match observed water oxygens? | [1IEP · compare water sites](evaluate_water_sites.md) | Reopen a classified result and inspect one-to-one matches, unmatched predictions and missed oxygens per pose. |
+| Which W decisions agree with geometry and oxygen matches across seeds? | [1IEP · compare captured searches](compare_water_docking.md) |
+| How far did a mapped ligand scaffold move? | [Galectin · compare core displacement](core_motion.md) |
 | Could the retained sites fit between the partners? | [1IEP · screen water sites](screen_water_sites.md) | Inspect nearest atoms, conflicts and possible bridges per pose, even for WAT names. |
 | Where might a water bind without the drug ligand? | [1UW6 · Water probe](water_probe.md) | Dock one water with Vina and group the oxygen positions by distance across seeds. |
 | Which sites recur across searches? | [Summarize water probes](water_probe_sites.md) | Reopen captured searches without Vina, inspect the seeds and change the clustering distances. |

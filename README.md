@@ -91,6 +91,10 @@ using the same physical ligand. Then [classify each generated site](examples/bin
 with `classify_water_sites` on the live or saved hydrated result.
 Check [overlaps and possible bridges](examples/binding_cases/screen_water_sites.md)
 with `screen_water_sites` using only that result and its classification.
+[Join water decisions by seed and pose](examples/binding_cases/compare_water_docking.md)
+with `compare_water_docking`. For a supplied analogue in the same receptor
+frame, [measure how far the scaffold moved](examples/binding_cases/core_motion.md)
+with `evaluate_core_motion`.
 Use `evaluate_water_sites` to [compare retained positions with observed water oxygens](examples/binding_cases/evaluate_water_sites.md)
 in the same receptor frame.
 The [PDBQT route](QUICKSTART.md#use-existing-vina-pdbqt-inputs) accepts existing

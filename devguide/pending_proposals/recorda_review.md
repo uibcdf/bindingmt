@@ -6,7 +6,7 @@ opened: 2026-12-29
 closed:
 verification: measured
 area: [provenance, interoperability]
-guard: devguide/validation/data/water_sites_2026-12-29/check.py
+guard: devguide/validation/data/docking_workflows_2026-12-31/recording.py
 normative:
 blocked_by: []
 supersedes: []
@@ -20,7 +20,7 @@ supersedes: []
 
 ## What
 
-**Native BindingMT capture remains pending.** The current BindingMT
+**The water classifier now offers native capture.** The current BindingMT
 result and its audit carry scientific evidence. A Recorda view of
 an individual MolSysMT operation covers that provider's decision.
 For example, the [solvent check](../validation/data/free_energy_solvent_2026-12-26/README.md)
@@ -41,8 +41,29 @@ of an empty reference. MolSysMT supplies the two projections, atom
 selection and minimum distances. The existing Recorda exercise below
 covers the classifier. Native recording of the comparison is still open.
 
-## How
+## Native water decision on 31 December 2026
 
+[The native replay](../validation/data/docking_workflows_2026-12-31/README.md#recorda) inspected the successful
+`bindingmt.classify_water_sites` parent, its two actual hydrated-reader
+children and a second parent rejecting the wrong map. Recorda 0.3.3
+at `90017534` owns journaling. A default call does not require Recorda.
+The profile `water_site_classification` records declared hashes,
+effective method and policy, a verified report digest, counts and reason
+frequencies or the rejection type and argument. Coordinates, paths and
+streams stay outside the parent. Excluded operations have no invented ID.
+
+[The tests](../../tests/test_vina_ad4.py) exercise private and borrowed
+sessions, excluded profiles, suppressed detail, unavailable or old
+providers and single execution. Keep the caller's journal private.
+The cross-run comparison owns acceptance of combined evidence and
+`evaluate_core_motion` owns the declared ordered axes. Both use
+MolSysMT geometry. Neither yet offers a native parent. Review the
+comparison next, especially missing references and rejected mixed inputs.
+
+## Historical provider-only control on 29 December
+
+Use [the original producer](https://git.uibcdf.org/MolI/bindingmt/commit/69d88cc557c39a9027f72260fbaf8d3111451a2e)
+for this older assertion about children.
 Run the [water-site replay](../validation/data/water_sites_2026-12-29/README.md#replay-on-ixtlilton)
 with `bash study.sh repeated ../.. "$saved/results"`. The [review code](../validation/data/water_sites_2026-12-29/check.py)
 uses the same source tree, fixture and environment as the classifier.
@@ -94,7 +115,7 @@ PR integration and its requested full suite remain separate.
 
 On changes to a public decision family, provider or recording capability,
 update the relevant row and repeat the applicable procedure. BindingMT
-should next review native capture at the public classification decision
+should next review native capture at the public comparison decision
 with the optional provider and dependency rules. Test single execution,
 ordinary and explicit calls, a borrowed session, disabled detail,
 exclusion, rejection and bounded output. Reopen the native parent by ID,

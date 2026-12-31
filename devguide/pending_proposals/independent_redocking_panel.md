@@ -1,0 +1,72 @@
+---
+summary: Keep search order and reference measurements separate for an independent first and later pose comparison.
+issue: https://git.uibcdf.org/MolI/bindingmt/issues/130
+status: open
+opened: 2026-12-31
+closed:
+verification: asserted
+area: [docking, scientific-validation, interoperability]
+guard: devtools/tests/test_docking_workflows.py
+normative:
+blocked_by: []
+supersedes: []
+---
+
+# Which searches permit a different pose choice?
+
+## What
+
+[PharmacophoreMT #214](https://git.uibcdf.org/MolI/pharmacophoremt/issues/214)
+needs native search results before choosing a pose. BindingMT owns
+the saved searches, correspondence, control and reference ledger.
+PharmacophoreMT owns the query, its center-only control, ties and
+abstention policy. Freeze these before disclosing outcomes.
+
+## How
+
+Use only the [18 registered dry Vina searches](../validation/data/docking_workflows_2026-12-31/slots.json)
+in the [six-entry panel](../validation/data/docking_workflows_2026-12-31/README.md#independent-panel).
+This registration predates receptor preparation and pose generation.
+Each entry contributes three seeds and at most two returned poses per
+seed. Keep IDs stable across ledgers, including failed preparations
+and empty returns. Preserve short returns and every original rank.
+
+1. Freeze the input states, heavy-atom correspondence to the deposit,
+   receptor frame, search box and full search inputs before launching.
+   Inspect target relatedness and possible overlap with query development.
+2. Supply the search IDs, status, native pose IDs, ranks, ligand and
+   receptor maps, coordinates, units and protocol. Exclude reference
+   ligand positions, bridge labels and recovery measurements from the
+   search handoff. Ask the receiver to commit the frozen choices by ID.
+3. Retain a separate ledger of reference positions and IDs, ordered map,
+   per-pose positional heavy-atom RMSD at most 2 Å for recovery, no
+   fitting or symmetry permutation. Record a failed admission separately
+   from an evaluated search with no qualifying pose. Release this ledger
+   for comparison after the receiver freezes its choices.
+
+## Why
+
+Report the opportunities to gain and lose separately. Count first-pose
+successes with and without a failing alternative, later-only successes,
+no recovery, abstentions, and missing outcomes over all 18 slots. Preserve
+per-target rows. Repeated searches are correlated.
+
+## What was refuted
+
+The [older 24 searches](../validation/data/panel_diagnostics_2026-12-26/README.md)
+have 17 first-pose recoveries and seven misses. No saved later pose can
+rescue one of those misses. The [ligand ranking study](evaluate_multiple_docking_modes.md)
+compares compounds and answers a different question.
+
+## Scope and exclusions
+
+Keep water-policy comparisons, 181L and previously inspected outcomes
+outside this estimate. Never replace a failed entry or add poses on
+observing an empty category. No new scoring method is needed.
+
+## Acceptance criteria
+
+Reopen both ledgers and reconcile each slot and pose with the frozen
+inputs and choices. Preserve empty categories and report losses as well
+as gains. Current evidence covers registration only. The next action
+is to review the six receptor and ligand states under [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2).

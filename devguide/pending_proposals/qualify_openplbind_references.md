@@ -618,8 +618,8 @@ decision open.
   control based on the [six observed waters](../validation/data/openplbind_7la9_solvent_2026-12-28/tyr97.json).
   Keep JA 301 separate. No hydrogen bonding or retention is inferred.
   BindingMT owns solvent and boundary choices. The [partial delivery](https://git.uibcdf.org/MolI/molsysmt/issues/655)
-  now covers explicit ACE/NME assignments. BindingMT should reproduce
-  the four cap maps and unchanged 1,955 positions on derived copies
+  now covers explicit ACE/NME assignments. [BindingMT reproduced](../validation/data/docking_workflows_2026-12-31/README.md#cap-assignment)
+  the four cap maps and unchanged 1,955 positions on four derived copies
   using [the provider replay](https://git.uibcdf.org/MolI/molsysmt/src/commit/a2ed8803ef96691e185228e938305158efbb9255/devtools/scripts/replay_7la9_cap_assignments.py).
   Global connectivity and the separate synthetic stereochemistry
   question remain open. Preparation and search remain open for both
