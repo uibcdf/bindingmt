@@ -45,6 +45,39 @@ had no identifier match after decompression. This is an identifier
 screen. Sequence or pocket independence and the receiver's full history
 remain unverified. Record exposure before any interpretation.
 
+### Historical overlap check
+
+The [recipient audit](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/3b18b8c1ae51b11fc691f64aa1d8370bb759c83a/docs/content/validation/blind_admission.md)
+examined the two synthetic controls and asked about protein overlap,
+series and empty returns. After the searches and before disclosure,
+[the additional check](overlap.py) used only structure files. It never
+accesses any pose or score. This review has no effect on admission.
+The [30 chain pairs](overlap.json) compare the six observed chains
+with 1HSG A and B, 1STP A, 181L A and 5X72 A.
+Use MolSysMT `topology.get_sequence_identity` with Biopython 1.88,
+BLOSUM62 and penalized ends. MolSysMT warns that the Biopython
+sequence form has best-effort support. Normalize by the query length
+and repeat in the reverse direction.
+
+| Population | Highest identity with panel chain as query | Highest identity with older chain as query |
+| --- | ---: | ---: |
+| Six registered targets | 26.09% | 39.39% |
+| Three admitted targets | 20.56% | 35.54% |
+
+No chain pair is identical. None of the six ligand heavy-element counts
+matches a whole inventory of MK1, BTN, BNZ, P59 or P69. Different
+element counts do not rule out common scaffolds or chemical series.
+Global identity alone cannot rule out shared pockets. No independence
+threshold was used. The receiver still owns review of its training
+history. There are zero empty searches, zero preparation or engine
+failures, nine returns and nine unavailable searches in this real table.
+Keep those categories separate when comparing the artificial controls.
+
+To reproduce from the source tree, run `overlap.py` with the verified
+`docking-workflows-20261231/results` directory and a fresh output path.
+Compare the output with `overlap.json`. The receipt includes paths and
+SHA-256 values for the four historical inputs.
+
 ### What the ligand model asserts
 
 The [original CCD conflicts](../docking_workflows_2026-12-31/components.json)
@@ -258,7 +291,17 @@ and related selections passed 209 and 63 cases with 229 distinct node IDs.
 The four cookbook examples executed 13 cells. `run.json` and the two
 event streams preserve those selections and counts. A subsequent check
 of the reports, export resources and panel receipts passed 11 tests,
-adding seven distinct cases for a total of 236. The previous full [4,822-test
+adding seven distinct cases. The 71-test repeat with the historical
+overlap guard added one further case for **237 distinct passing tests**
+across the four selections. The previous full [4,822-test
 qualification](../docking_followup_2026-12-31/README.md#source-qualification)
-predates these changes. No new full suite, wheel, remote CI or release
-qualification is claimed.
+predates these changes. The clean export of
+[11ecbf5b](https://git.uibcdf.org/MolI/bindingmt/commit/11ecbf5b8f204f56993afe9ae1d961aac7f6027d)
+passed the published suite policy, Ruff, indexes, 128 resource paths
+and 719 installed-test inputs. Regenerating the version file in
+scratch gave `0.5.0+41.g11ecbf5b`. The exported receiver reproduced
+the assembly review, projected search file and summary byte for byte.
+The three evaluation decisions and the comparison matched after
+separating their recorded implementation versions. The later overlap
+review adds no search or reference measurement. No new full suite,
+wheel, remote CI or release qualification is claimed.

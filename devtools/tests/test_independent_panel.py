@@ -76,6 +76,32 @@ def test_state_review_covers_the_exact_assemblies():
                 assert copy['nearest_cap'] > 10
 
 
+def test_overlap_inventory_covers_both_normalizations_without_pose_labels():
+    screen = read(PANEL / 'overlap.json')
+    for control in screen['controls'].values():
+        raw = (DATA.parents[2] / control['path']).read_bytes()
+        assert sha256(raw).hexdigest() == control['sha256']
+    states = read(PANEL / 'states.json')
+    assert screen['comparisons'].keys() == states.keys()
+    assert len(screen['control_ligands']) == 5
+    for key, row in screen['comparisons'].items():
+        assert (
+            sum(row['heavy_elements'].values()) == states[key]['ligand']['heavy_atoms']
+        )
+        assert row['identical_inventories'] == []
+        assert row['heavy_elements'] not in screen['control_ligands'].values()
+        assert set(row['identity']) == {
+            '1HSG/A',
+            '1HSG/B',
+            '1STP/A',
+            '181L/A',
+            '5X72/A',
+        }
+        for comparison in row['identity'].values():
+            assert set(comparison) == {'candidate_percent', 'control_percent'}
+            assert all(0 <= value < 100 for value in comparison.values())
+
+
 def test_water_replay_agrees_with_saved_cross_run_counts():
     trace = read(PANEL / 'trace.json')
     summary = trace.pop('comparison')

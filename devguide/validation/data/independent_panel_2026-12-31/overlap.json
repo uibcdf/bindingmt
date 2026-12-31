@@ -1,0 +1,232 @@
+{
+  "controls": {
+    "1HSG": {
+      "path": "devguide/validation/data/panel_references_editable_2026-11-08/attempts/templates-normal/1HSG.pdb.gz",
+      "sha256": "f8ebc16eb9ed8b8ef4ac364036428f861bb56c2665348ce0b376ab68c61a7331"
+    },
+    "1STP": {
+      "path": "devguide/validation/data/panel_references_editable_2026-11-08/attempts/templates-normal/1STP.pdb.gz",
+      "sha256": "36751ba37b9fa042ce9a9d0652f9d3ba821eb996188d16ee6dfa3a5ad72bbab2"
+    },
+    "181L": {
+      "path": "devguide/validation/data/installed_results_2026-11-09/attempts/pilot-normal-01/inputs/provider/181l.pdb.gz",
+      "sha256": "a128e317d2e348d58eb9cbe886f521a4ebd761a3a329d7046eedb4f6b0bd21bf"
+    },
+    "5X72": {
+      "path": "tests/data/vina_torsions/5x72.pdb",
+      "sha256": "3694cbd211e444f0a56150be2fe8ca7f7ed584a7ca448c40d45699ac80490e77"
+    }
+  },
+  "control_ligands": {
+    "1HSG/MK1": {
+      "C": 36,
+      "N": 5,
+      "O": 4
+    },
+    "1STP/BTN": {
+      "C": 10,
+      "N": 2,
+      "O": 3,
+      "S": 1
+    },
+    "181L/BNZ": {
+      "C": 6
+    },
+    "5X72/P59": {
+      "C": 20,
+      "F": 1,
+      "N": 2,
+      "O": 1
+    },
+    "5X72/P69": {
+      "C": 20,
+      "F": 1,
+      "N": 2,
+      "O": 1
+    }
+  },
+  "comparisons": {
+    "3MQD/A/3MQ": {
+      "heavy_elements": {
+        "C": 8,
+        "N": 1,
+        "O": 2,
+        "S": 1
+      },
+      "identical_inventories": [],
+      "identity": {
+        "1HSG/A": {
+          "candidate_percent": 8.353808353808354,
+          "control_percent": 34.343434343434346
+        },
+        "1HSG/B": {
+          "candidate_percent": 8.353808353808354,
+          "control_percent": 34.343434343434346
+        },
+        "1STP/A": {
+          "candidate_percent": 10.565110565110565,
+          "control_percent": 35.53719008264463
+        },
+        "181L/A": {
+          "candidate_percent": 11.547911547911548,
+          "control_percent": 29.012345679012345
+        },
+        "5X72/A": {
+          "candidate_percent": 10.565110565110565,
+          "control_percent": 28.859060402684563
+        }
+      }
+    },
+    "2Y71/A/CB6": {
+      "heavy_elements": {
+        "C": 17,
+        "O": 6,
+        "S": 1
+      },
+      "identical_inventories": [],
+      "identity": {
+        "1HSG/A": {
+          "candidate_percent": 13.768115942028986,
+          "control_percent": 19.19191919191919
+        },
+        "1HSG/B": {
+          "candidate_percent": 13.768115942028986,
+          "control_percent": 19.19191919191919
+        },
+        "1STP/A": {
+          "candidate_percent": 15.942028985507246,
+          "control_percent": 18.181818181818183
+        },
+        "181L/A": {
+          "candidate_percent": 19.565217391304348,
+          "control_percent": 16.666666666666668
+        },
+        "5X72/A": {
+          "candidate_percent": 26.08695652173913,
+          "control_percent": 24.161073825503355
+        }
+      }
+    },
+    "4B78/A/KGG": {
+      "heavy_elements": {
+        "C": 23,
+        "N": 3,
+        "O": 2
+      },
+      "identical_inventories": [],
+      "identity": {
+        "1HSG/A": {
+          "candidate_percent": 10.483870967741936,
+          "control_percent": 39.39393939393939
+        },
+        "1HSG/B": {
+          "candidate_percent": 10.483870967741936,
+          "control_percent": 39.39393939393939
+        },
+        "1STP/A": {
+          "candidate_percent": 10.21505376344086,
+          "control_percent": 31.40495867768595
+        },
+        "181L/A": {
+          "candidate_percent": 13.978494623655914,
+          "control_percent": 32.098765432098766
+        },
+        "5X72/A": {
+          "candidate_percent": 11.290322580645162,
+          "control_percent": 28.187919463087248
+        }
+      }
+    },
+    "4B35/A/4ME": {
+      "heavy_elements": {
+        "C": 10,
+        "N": 1,
+        "O": 2
+      },
+      "identical_inventories": [],
+      "identity": {
+        "1HSG/A": {
+          "candidate_percent": 12.727272727272727,
+          "control_percent": 28.282828282828284
+        },
+        "1HSG/B": {
+          "candidate_percent": 12.727272727272727,
+          "control_percent": 28.282828282828284
+        },
+        "1STP/A": {
+          "candidate_percent": 12.272727272727273,
+          "control_percent": 22.31404958677686
+        },
+        "181L/A": {
+          "candidate_percent": 19.545454545454547,
+          "control_percent": 26.54320987654321
+        },
+        "5X72/A": {
+          "candidate_percent": 12.727272727272727,
+          "control_percent": 18.79194630872483
+        }
+      }
+    },
+    "5HKO/A/62W": {
+      "heavy_elements": {
+        "C": 6,
+        "O": 6
+      },
+      "identical_inventories": [],
+      "identity": {
+        "1HSG/A": {
+          "candidate_percent": 9.554140127388536,
+          "control_percent": 30.303030303030305
+        },
+        "1HSG/B": {
+          "candidate_percent": 9.554140127388536,
+          "control_percent": 30.303030303030305
+        },
+        "1STP/A": {
+          "candidate_percent": 11.146496815286625,
+          "control_percent": 29.75206611570248
+        },
+        "181L/A": {
+          "candidate_percent": 14.331210191082803,
+          "control_percent": 27.77777777777778
+        },
+        "5X72/A": {
+          "candidate_percent": 13.375796178343949,
+          "control_percent": 28.187919463087248
+        }
+      }
+    },
+    "3SSJ/A/FNU": {
+      "heavy_elements": {
+        "C": 9,
+        "F": 1,
+        "N": 3,
+        "O": 9,
+        "P": 1
+      },
+      "identical_inventories": [],
+      "identity": {
+        "1HSG/A": {
+          "candidate_percent": 14.953271028037383,
+          "control_percent": 32.323232323232325
+        },
+        "1HSG/B": {
+          "candidate_percent": 14.953271028037383,
+          "control_percent": 32.323232323232325
+        },
+        "1STP/A": {
+          "candidate_percent": 11.214953271028037,
+          "control_percent": 19.834710743801654
+        },
+        "181L/A": {
+          "candidate_percent": 20.560747663551403,
+          "control_percent": 27.160493827160494
+        },
+        "5X72/A": {
+          "candidate_percent": 17.757009345794394,
+          "control_percent": 25.503355704697988
+        }
+      }
+    }
+  }
+}

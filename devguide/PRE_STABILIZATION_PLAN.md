@@ -53,7 +53,9 @@ before testing water policies. The [first versus later pose protocol](pending_pr
 reserves the 18 dry slots. The [two-table exercise](validation/data/docking_followup_2026-12-31/README.md#blind-exchange-control)
 passes on artificial coordinates. [The real receiver input](validation/data/independent_panel_2026-12-31/README.md)
 has nine returns and nine unavailable slots. Require an independently
-committed choice checksum before reference evaluation. Preserve the
+committed choice checksum before reference evaluation. Review ligand series
+and pocket overlap after the [chain check](validation/data/independent_panel_2026-12-31/README.md#historical-overlap-check).
+Preserve the
 paired start alongside the original convergence failure.
 The [source repeat](validation/data/docking_followup_2026-12-31/README.md#source-qualification)
 passed 4,822 tests without skips. Hosted evidence remains open.

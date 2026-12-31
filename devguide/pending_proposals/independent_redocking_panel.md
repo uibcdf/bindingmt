@@ -96,6 +96,13 @@ has nine returns, including two singletons. All 16 poses retain their
 native ranks. The producer checks the actual ordered maps against the
 pre-search receipt and across seeds.
 
+[The additional overlap check](../validation/data/independent_panel_2026-12-31/README.md#historical-overlap-check)
+finds no identical chain in 30 comparisons and no matching whole ligand
+element inventory. Common substructures and binding-site similarity
+remain open. Preserve the distinction between zero empty returns and
+nine unavailable searches requested in the
+[recipient audit](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/3b18b8c1ae51b11fc691f64aa1d8370bb759c83a/docs/content/validation/blind_admission.md).
+
 [PharmacophoreMT #214](https://git.uibcdf.org/MolI/pharmacophoremt/issues/214)
 owns independent overlap confirmation and the choice commitment.
 Withhold the producer archive. BindingMT should check that separate

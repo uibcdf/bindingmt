@@ -10,7 +10,8 @@ The [artificial example](validation/data/docking_followup_2026-12-31/README.md#b
 tests both processes. The [independent panel](validation/data/independent_panel_2026-12-31/README.md)
 now includes nine real searches. Supply only the verified search file
 to PharmacophoreMT. Wait for its overlap confirmation and committed
-choice digest before releasing any measurements. The same checkpoint
+choice digest before releasing any measurements. [The overlap screen](validation/data/independent_panel_2026-12-31/README.md#historical-overlap-check)
+requires only the pinned source structures. The same checkpoint
 includes the paired isobutyl repeat and three Recorda evaluation receipts.
 
 Use Forgejo `main` and the local editable suite in `MolI_dev@3.14` for

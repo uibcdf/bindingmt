@@ -700,7 +700,9 @@ for review. The [integrated guide](https://git.uibcdf.org/MolI/bindingmt/commit/
 and source passed all 4,822 tests. [The receiving contract](pending_proposals/independent_redocking_panel.md#registered-receiver)
 keeps heavy-atom searches separate from outcomes. [The real search table](validation/data/independent_panel_2026-12-31/README.md#blind-handoff)
 keeps both high-bridge entries and all nine unavailable searches.
-PharmacophoreMT next confirms its overlap review and commits choices
+[Thirty sequence comparisons](validation/data/independent_panel_2026-12-31/README.md#historical-overlap-check)
+exclude identical control chains. PharmacophoreMT next reviews remaining
+overlap and commits choices
 before BindingMT measures outcomes. Four operations offer optional
 Recorda views. Review the remaining individual geometry screen under
 [BindingMT #127](https://git.uibcdf.org/MolI/bindingmt/issues/127).
