@@ -63,3 +63,84 @@ def test_core_contract(key, value):
     case[key] = value
     with pytest.raises(ArgumentError):
         bmt.evaluate_core_motion(**case)
+
+
+def test_core_capture_is_private_and_runs_once(tmp_path, monkeypatch):
+    rec = pytest.importorskip('recorda')
+    from bindingmt import core_motion
+
+    monkeypatch.setenv('RECORDA_JOURNAL_DIR', str(tmp_path / 'private'))
+    case = inputs()
+    case['reference_info'] = {'note': 'private-source'}
+    native = bmt.evaluate_core_motion(**case)
+    assert not (tmp_path / 'private').exists()
+    calls = []
+    compute = core_motion._measure
+
+    def count(*args):
+        calls.append(1)
+        return compute(*args)
+
+    monkeypatch.setattr(core_motion, '_measure', count)
+    report, view = bmt.evaluate_core_motion(**case, return_recorda=True)
+    assert native == report and len(calls) == 1
+    assert rec.inspect_operation(view.journal_path, view.operation_id) == view
+    root = view.operations[0]
+    assert root['name'] == 'bindingmt.evaluate_core_motion'
+    assert root['parameters']['core_treatment'] == 'fixed'
+    summary = root['outputs']['decision']
+    assert summary['pairs'] == 2 and summary['maximum'] == native['maximum']
+    assert 'displacements' not in summary
+    assert 'private-source' not in json.dumps(root)
+    with rec.session('owner', path=tmp_path / 'shared'):
+        with rec.call('before'):
+            pass
+        assert bmt.evaluate_core_motion(**case) == native
+        report, view = bmt.evaluate_core_motion(**case, return_recorda=True)
+        with rec.call('after'):
+            pass
+    assert report == native and len(calls) == 3
+    assert rec.inspect_operation(view.journal_path, view.operation_id) == view
+    assert not {'before', 'after'}.intersection(op['name'] for op in view.operations)
+    with rec.session(
+        'private',
+        path=tmp_path / 'suppressed',
+        capture_policy=rec.CapturePolicy(outputs=False),
+    ):
+        _, view = bmt.evaluate_core_motion(**case, return_recorda=True)
+        assert not view.operations[0]['outputs']
+    with rec.session(
+        'other',
+        path=tmp_path / 'excluded',
+        capture_policy=rec.CapturePolicy(profiles=['different']),
+    ):
+        _, view = bmt.evaluate_core_motion(**case, return_recorda=True)
+        assert view.status == 'excluded_by_policy' and view.operation_id is None
+    expected = ValueError('sentinel')
+
+    def fail(*args):
+        raise expected
+
+    monkeypatch.setattr(core_motion, '_measure', fail)
+    with rec.session('rejected', path=tmp_path / 'refused'):
+        with pytest.raises(ValueError) as caught:
+            bmt.evaluate_core_motion(**case, return_recorda=True)
+    assert caught.value is expected
+    assert rec.inspect(tmp_path / 'refused').operations[0]['outputs']['rejection'] == {
+        'error_type': 'ValueError'
+    }
+
+
+def test_new_operations_refuse_recording_before_work(monkeypatch):
+    from bindingmt._private import recording
+    from bindingmt._private.smonitor import LibraryNotFoundError
+
+    monkeypatch.setattr(recording, '_recording_provider', lambda: object())
+    for operation, kwargs in (
+        (bmt.evaluate_core_motion, inputs()),
+        (bmt.compare_water_docking, dict(water_runs={})),
+    ):
+        with pytest.raises(ArgumentError):
+            operation(**kwargs, return_recorda=1)
+        with pytest.raises(LibraryNotFoundError):
+            operation(**kwargs, return_recorda=True)

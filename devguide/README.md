@@ -2,6 +2,8 @@
 
 For 0.6.0, follow the [current development plan](ROADMAP.md#current-operational-plan)
 using the local editable suite in `MolI_dev@3.14`.
+[Continue with pose choices and reference custody](../examples/binding_cases/pose_choices.md)
+or [review the follow-up](validation/data/docking_followup_2026-12-31/README.md).
 The [31 December checkpoint](validation/data/docking_workflows_2026-12-31/README.md) covers the water comparator,
 mapped scaffolds, analogue controls, viewer, provenance and admission of
 the next panel. [Compare saved searches](../examples/binding_cases/compare_water_docking.md)
@@ -12,7 +14,7 @@ The [1IEP transfer check](validation/data/iep_transfer_2026-12-29/README.md)
 demonstrates the eighth water objective. [Compare retained sites with
 observed oxygens](../examples/binding_cases/evaluate_water_sites.md)
 and [check clashes and possible bridges](../examples/binding_cases/screen_water_sites.md)
-before interpreting a map label. Use the [verified PyUnitWizard source](pending_proposals/review_python_ecosystem_policy_adoption.md#pyunitwizard-minimum-on-29-december-2026)
+before interpreting a map label. Use the [verified PyUnitWizard source](pending_proposals/review_python_ecosystem_policy_adoption.md#pyunitwizard-minimum-on-31-december-2026)
 for development. The [Recorda review](pending_proposals/recorda_review.md) describes
 which decisions currently have independent records.
 For docking, [choose waters to retain](../examples/binding_cases/fixed_waters.md)

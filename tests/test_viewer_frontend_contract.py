@@ -114,6 +114,13 @@ def test_dom_examples_match_python_panel_states(name):
     path = Path(__file__).resolve().parents[1] / 'devtools/frontend/panel_states.json'
     examples = json.loads(path.read_text())
     actual = json.loads(json.dumps(example_states(), allow_nan=False))
+    if name == 'domain_supplied':
+        # A length round trip through the active standard unit can change the
+        # last few bits. Keep keys, units and every non-geometric field exact.
+        for field in ('center', 'lengths', 'volume'):
+            assert actual[name].pop(field) == pytest.approx(
+                examples[name].pop(field), rel=1e-14, abs=0
+            )
     assert actual[name] == examples[name]
 
 

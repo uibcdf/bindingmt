@@ -692,6 +692,7 @@ def test_classification_requires_boolean_before_work(
     classified, water_case, monkeypatch
 ):
     from bindingmt import water_sites
+    from bindingmt._private import recording
     from bindingmt._private.smonitor import LibraryNotFoundError
 
     _, result, report = classified
@@ -703,7 +704,7 @@ def test_classification_requires_boolean_before_work(
     for invalid in (1, None, 'yes'):
         with pytest.raises(ArgumentError):
             bmt.classify_water_sites(result, **water_case, return_recorda=invalid)
-    monkeypatch.setattr(water_sites, '_recording_provider', lambda: object())
+    monkeypatch.setattr(recording, '_recording_provider', lambda: object())
     with pytest.raises(LibraryNotFoundError):
         bmt.classify_water_sites(result, **water_case, return_recorda=True)
 
@@ -806,3 +807,73 @@ def test_comparison_ligand_is_bound_to_coordinates(classified):
         row['rmsd'] = 0.4
     with pytest.raises(ArgumentError):
         bmt.compare_water_docking({'altered': group})
+
+
+def test_comparison_capture_keeps_missing_distinct(
+    classified, crystal, tmp_path, monkeypatch
+):
+    rec = pytest.importorskip('recorda')
+    from bindingmt import water_comparison
+
+    _, result, report = classified
+    run = dict(result=result, classification=report)
+    runs = {'private-name': run}
+    monkeypatch.setenv('RECORDA_JOURNAL_DIR', str(tmp_path / 'private'))
+    expected = bmt.compare_water_docking(runs)
+    assert not (tmp_path / 'private').exists()
+    screen = water_comparison.screen_water_sites
+    calls = []
+
+    def count(*args, **kwargs):
+        calls.append(1)
+        return screen(*args, **kwargs)
+
+    monkeypatch.setattr(water_comparison, 'screen_water_sites', count)
+    out, view = bmt.compare_water_docking(runs, return_recorda=True)
+    assert expected == out and len(calls) == 1
+    assert rec.inspect_operation(view.journal_path, view.operation_id) == view
+    root = view.operations[0]
+    assert root['name'] == 'bindingmt.compare_water_docking'
+    assert 'private-name' not in json.dumps(root)
+    summary = root['outputs']['decision']
+    assert summary['reference_status'] == {'not_supplied': 1}
+    assert summary['site_occurrences']['matches'] is None
+    run['evaluation'] = bmt.evaluate_water_sites(
+        result, report, crystal, selection=[2, 1], site_cutoff='0.1 angstrom'
+    )
+    with rec.session('caller', path=tmp_path / 'shared'):
+        with rec.call('before'):
+            pass
+        ordinary = bmt.compare_water_docking(runs)
+        out, view = bmt.compare_water_docking(runs, return_recorda=True)
+        with rec.call('after'):
+            pass
+    assert ordinary == out and len(calls) == 3
+    assert rec.inspect_operation(view.journal_path, view.operation_id) == view
+    assert not {'before', 'after'}.intersection(op['name'] for op in view.operations)
+    summary = view.operations[0]['outputs']['decision']
+    assert summary['reference_status'] == {'compared': 1}
+    assert summary['site_occurrences']['matches'] == 0
+    with rec.session(
+        'ignored',
+        path=tmp_path / 'ignored',
+        capture_policy=rec.CapturePolicy(profiles=['different']),
+    ):
+        out, view = bmt.compare_water_docking(runs, return_recorda=True)
+        assert out == ordinary and view.status == 'excluded_by_policy'
+    with rec.session(
+        'limited',
+        path=tmp_path / 'limited',
+        capture_policy=rec.CapturePolicy(outputs=False),
+    ):
+        out, view = bmt.compare_water_docking(runs, return_recorda=True)
+        assert out == ordinary and not view.operations[0]['outputs']
+    with rec.session('failed', path=tmp_path / 'rejected'):
+        with pytest.raises(ArgumentError):
+            bmt.compare_water_docking({}, return_recorda=True)
+    assert (
+        rec.inspect(tmp_path / 'rejected').operations[0]['outputs']['rejection'][
+            'argument'
+        ]
+        == 'water_runs'
+    )

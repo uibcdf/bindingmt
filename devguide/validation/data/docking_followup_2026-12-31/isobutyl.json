@@ -1,0 +1,166 @@
+{
+  "3": {
+    "status": 1,
+    "trace": [
+      {
+        "iteration": 0,
+        "rmsd_angstrom": 4.634315008996325e-08,
+        "max_angstrom": 7.326148689413364e-08,
+        "max_source": 2262,
+        "gradient_atom": 49,
+        "gradient_component": 2,
+        "gradient": -382276.76255470107,
+        "finite_difference": -382276.7636258504,
+        "energy_change_kcal_per_mol": 0.0
+      },
+      {
+        "iteration": 100,
+        "rmsd_angstrom": 2.2108916269425634,
+        "max_angstrom": 3.6114887453220144,
+        "max_source": 2264,
+        "gradient_atom": 37,
+        "gradient_component": 1,
+        "gradient": 6.494194170553952,
+        "finite_difference": 6.494194190054258,
+        "energy_change_kcal_per_mol": -41279.16747110101
+      },
+      {
+        "iteration": 250,
+        "rmsd_angstrom": 2.3474860524738688,
+        "max_angstrom": 5.052863831076828,
+        "max_source": 2270,
+        "gradient_atom": 21,
+        "gradient_component": 1,
+        "gradient": -1.1676879660180188,
+        "finite_difference": -1.1676879921651562,
+        "energy_change_kcal_per_mol": -41301.84176290868
+      },
+      {
+        "iteration": 500,
+        "rmsd_angstrom": 2.5302653327610463,
+        "max_angstrom": 5.6372326091570315,
+        "max_source": 2270,
+        "gradient_atom": 30,
+        "gradient_component": 1,
+        "gradient": -0.07371337096677233,
+        "finite_difference": -0.0737132950234809,
+        "energy_change_kcal_per_mol": -41303.47820219354
+      },
+      {
+        "iteration": 750,
+        "rmsd_angstrom": 2.1251017789492836,
+        "max_angstrom": 4.828778316732612,
+        "max_source": 2270,
+        "gradient_atom": 13,
+        "gradient_component": 2,
+        "gradient": 0.4794467361087644,
+        "finite_difference": 0.4794467031388194,
+        "energy_change_kcal_per_mol": -41305.66763978874
+      },
+      {
+        "iteration": 1000,
+        "rmsd_angstrom": 4.148017695263629,
+        "max_angstrom": 8.148090296527853,
+        "max_source": 2270,
+        "gradient_atom": 28,
+        "gradient_component": 2,
+        "gradient": 1.384120734770266,
+        "finite_difference": 1.3841207419318378,
+        "energy_change_kcal_per_mol": -41308.88206666958
+      },
+      {
+        "iteration": 1250,
+        "rmsd_angstrom": 4.477648774480755,
+        "max_angstrom": 8.770739626223499,
+        "max_source": 2270,
+        "gradient_atom": 54,
+        "gradient_component": 0,
+        "gradient": -2.065506119635681,
+        "finite_difference": -2.0655061916841078,
+        "energy_change_kcal_per_mol": -41312.240287886394
+      },
+      {
+        "iteration": 1500,
+        "rmsd_angstrom": 4.158956665365802,
+        "max_angstrom": 8.259929951850378,
+        "max_source": 2270,
+        "gradient_atom": 29,
+        "gradient_component": 1,
+        "gradient": -0.14169262907976773,
+        "finite_difference": -0.1416927034370019,
+        "energy_change_kcal_per_mol": -41313.984908188424
+      }
+    ]
+  },
+  "2": {
+    "status": 0,
+    "trace": [
+      {
+        "iteration": 0,
+        "rmsd_angstrom": 4.634315008996325e-08,
+        "max_angstrom": 7.326148689413364e-08,
+        "max_source": 2262,
+        "gradient_atom": 49,
+        "gradient_component": 2,
+        "gradient": -382276.86817725486,
+        "finite_difference": -382276.86925056326,
+        "energy_change_kcal_per_mol": 0.0
+      },
+      {
+        "iteration": 100,
+        "rmsd_angstrom": 1.3258228094319242,
+        "max_angstrom": 2.5066173010757247,
+        "max_source": 2270,
+        "gradient_atom": 30,
+        "gradient_component": 1,
+        "gradient": 7.505201998247204,
+        "finite_difference": 7.505202052016101,
+        "energy_change_kcal_per_mol": -32698.055000850647
+      },
+      {
+        "iteration": 250,
+        "rmsd_angstrom": 1.8840917756244202,
+        "max_angstrom": 4.333841380644245,
+        "max_source": 2270,
+        "gradient_atom": 13,
+        "gradient_component": 1,
+        "gradient": -0.36376564272854084,
+        "finite_difference": -0.36376573007146357,
+        "energy_change_kcal_per_mol": -32705.917039466913
+      },
+      {
+        "iteration": 500,
+        "rmsd_angstrom": 2.011478148460961,
+        "max_angstrom": 4.618215559809141,
+        "max_source": 2270,
+        "gradient_atom": 34,
+        "gradient_component": 0,
+        "gradient": 0.010059839439138407,
+        "finite_difference": 0.01005987542157527,
+        "energy_change_kcal_per_mol": -32706.019191781063
+      },
+      {
+        "iteration": 750,
+        "rmsd_angstrom": 2.0175743301687157,
+        "max_angstrom": 4.630717330986832,
+        "max_source": 2270,
+        "gradient_atom": 34,
+        "gradient_component": 0,
+        "gradient": -0.00021906654293346595,
+        "finite_difference": -0.00021905179892200974,
+        "energy_change_kcal_per_mol": -32706.019361961382
+      },
+      {
+        "iteration": 763,
+        "rmsd_angstrom": 2.017578858728414,
+        "max_angstrom": 4.630714545908547,
+        "max_source": 2270,
+        "gradient_atom": 17,
+        "gradient_component": 0,
+        "gradient": 0.00041179135579788584,
+        "finite_difference": 0.00041179646359523753,
+        "energy_change_kcal_per_mol": -32706.019361977444
+      }
+    ]
+  }
+}

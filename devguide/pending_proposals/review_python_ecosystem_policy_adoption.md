@@ -14,11 +14,23 @@ supersedes: []
 
 # Review Python ecosystem policy adoption
 
+## PyUnitWizard minimum on 31 December 2026
+
+[PR 126](https://git.uibcdf.org/MolI/bindingmt/pulls/126) matched
+ArgDigest and DepDigest. The [current PyUnitWizard guide](../../PYUNITWIZARD_GUIDE.md)
+requires 0.29.8, one release beyond that branch. The three copies come
+from the owners via the suite synchronizer. Through 0.29.7 a numeric
+string with a native unit could square the unit, including
+`puw.quantity("2", pq.nm)`. Check any affected measurements against
+original values and units. Development validation uses the
+[0.29.8 source](https://git.uibcdf.org/MolI/pyunitwizard/commit/45f60c0c8ff266c5e0a7ba22fdc10198f849275e)
+in task scratch. Public delivery remains a separate dependency review.
+
 ## PyUnitWizard minimum on 29 December 2026
 
 The [owner notice](https://git.uibcdf.org/MolI/bindingmt/pulls/126#issuecomment-21991)
 applies to every path using units. The [suite rule](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/61fd428d878baf0cffcaebd429b8ec3db7fef7f0/devguide/quantity_boundaries.md#minimum-pyunitwizard-version)
-requires PyUnitWizard 0.29.7 or later. Check the actual import in the
+then required PyUnitWizard 0.29.7 or later. Check the actual import in the
 client process. For older `form="quantities"` measurements constructed
 from separate values and units, check original input magnitudes and
 units before reuse. An upgrade cannot restore a lost scale.

@@ -520,14 +520,18 @@ reason and sampled map affinity where available. Missing map samples
 and overlap removals remain unresolved. See the [protocol and limitations](validation/data/water_sites_2026-12-29/README.md#protocol),
 especially the WAT name rule. Results do not measure water occupancy.
 
-Only this classifier currently offers a native [Recorda view](pending_proposals/recorda_review.md).
+This classifier, `compare_water_docking` and `evaluate_core_motion`
+offer a native [Recorda view](pending_proposals/recorda_review.md).
 Pass the boolean `return_recorda=True` for `(report, operation_record)`.
 A caller session controls payloads and exclusions. Otherwise the explicit
 request creates a private journal. An unsupported explicit request fails
-before classification. The ordinary return stays a dictionary.
+before the calculation. The ordinary return stays a dictionary. The
+comparison records unavailable references separately from zero matches.
+The core record summarizes the paired axes and measured displacement.
 
 `compare_water_docking(water_runs, *, overlap_cutoff='2.03 angstrom',
-contact_cutoff='3.5 angstrom')` accepts a nonempty name-to-run mapping.
+contact_cutoff='3.5 angstrom', return_recorda=False)` accepts a nonempty
+name-to-run mapping.
 Each run contains `result` and `classification`. Optional `screen`,
 `evaluation` and `ligand_evaluation` supply saved geometry, oxygen matches
 and positional redocking against a coordinate reference. The latter can
@@ -540,7 +544,8 @@ remain null. Repeated sites count as occurrences. Inputs still require
 trusted provenance and a common physical frame.
 
 `evaluate_core_motion(pose, reference, *, pose_atom_indices,
-reference_atom_indices, reference_id, core_treatment, reference_info=None)`
+reference_atom_indices, reference_id, core_treatment, reference_info=None,
+return_recorda=False)`
 accepts one named pose and one coordinate quantity. Supply two ordered,
 nonempty, unique zero-based axes of equal length. The caller declares
 chemical equivalence and the applied treatment (`fixed`, `restrained`,

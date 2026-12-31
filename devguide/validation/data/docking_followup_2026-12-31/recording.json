@@ -1,0 +1,172 @@
+[
+  {
+    "name": "bindingmt.evaluate_core_motion",
+    "implementation": {
+      "package": "bindingmt",
+      "version": "0.5.0+33.g69d88cc5.dirty"
+    },
+    "parameters": {
+      "provider": "molsysmt.structure",
+      "method": "paired_positional_displacements",
+      "core_treatment": "free",
+      "alignment": "none",
+      "pbc": false
+    },
+    "inputs": {
+      "axes": "ordered_pose_and_reference",
+      "correspondence": "caller_declared"
+    },
+    "summary": {
+      "pairs": 44,
+      "ordered_map_sha256": "b7a8934607d09aa74d9a3d06b249691e221c1c09335a0fbcc46de8350a0eb9b3",
+      "rmsd": {
+        "manifest": {
+          "format": "qrec/0.3",
+          "field": "bindingmt.core_motion.rmsd",
+          "unit": "angstrom",
+          "si": {
+            "factor": 1e-10,
+            "offset": 0.0,
+            "exponents": {
+              "m": 1
+            }
+          },
+          "dtype": "float64",
+          "shape": [],
+          "blocks": [
+            1
+          ]
+        },
+        "values": 0.8237469288781896,
+        "block_digests": [
+          "blake2b-128:a0f2ebaa3627b44c42130d55af696ce0"
+        ],
+        "digest": "blake2b-128:c4240b5e4f69979a90d2e990a5b0f0fa"
+      },
+      "maximum": {
+        "manifest": {
+          "format": "qrec/0.3",
+          "field": "bindingmt.core_motion.maximum",
+          "unit": "angstrom",
+          "si": {
+            "factor": 1e-10,
+            "offset": 0.0,
+            "exponents": {
+              "m": 1
+            }
+          },
+          "dtype": "float64",
+          "shape": [],
+          "blocks": [
+            1
+          ]
+        },
+        "values": 2.569675164406307,
+        "block_digests": [
+          "blake2b-128:bd0348a630b4b77abd83f069f970a5da"
+        ],
+        "digest": "blake2b-128:b86caadcaec5b8982957e22b148c70f6"
+      },
+      "maximum_position": 40,
+      "report_sha256": "b9368f081ec6575df0ea2606d36c5007e37d2830e4d5f43a172c29814ee77dde",
+      "omitted": [
+        "coordinates",
+        "displacements",
+        "atom_indices",
+        "reference_info"
+      ]
+    },
+    "children": [
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert"
+    ]
+  },
+  {
+    "name": "bindingmt.compare_water_docking",
+    "implementation": {
+      "package": "bindingmt",
+      "version": "0.5.0+33.g69d88cc5.dirty"
+    },
+    "parameters": {
+      "method": "screen_and_reconcile",
+      "geometry_provider": "molsysmt.structure",
+      "axes": "run_seed_pose_model_serial",
+      "overlap_cutoff": {
+        "kind": "omitted",
+        "reason": "unsupported_type"
+      },
+      "contact_cutoff": {
+        "kind": "omitted",
+        "reason": "unsupported_type"
+      }
+    },
+    "inputs": {
+      "supplied_runs": 4
+    },
+    "summary": {
+      "runs": 4,
+      "poses": 7,
+      "reference_status": {
+        "not_supplied": 2,
+        "compared": 5
+      },
+      "ligand_poses": 5,
+      "site_occurrences": {
+        "retained": 36,
+        "displaced": 12,
+        "unresolved": 1,
+        "overlapping": 18,
+        "candidates": 8,
+        "matches": 3
+      },
+      "report_sha256": "4f4aea4d4ef4a388301c1eada0070dcefd01aa979d870c74c92c06a8815c1af5",
+      "omitted": [
+        "run_names",
+        "pose_ids",
+        "coordinates",
+        "reference_info",
+        "site_rows"
+      ]
+    },
+    "children": [
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert"
+    ]
+  }
+]

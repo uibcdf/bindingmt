@@ -43,8 +43,9 @@ found eight geometric candidates among 36 retained rows across both
 pockets. The three recurring oxygen matches fall outside that set.
 [The comparison and source checks](validation/data/docking_workflows_2026-12-31/README.md)
 join decisions by seed and pose, preserving missing references. The
-[classifier](pending_proposals/recorda_review.md) has optional native
-Recorda capture. [Core motion](pending_proposals/compare_core_constrained_water_poses.md)
+[classifier, comparison and core measurement](pending_proposals/recorda_review.md)
+offer optional native Recorda capture. [The next checks](validation/data/docking_followup_2026-12-31/README.md)
+cover ligand motion and pose handoff. [Core motion](pending_proposals/compare_core_constrained_water_poses.md)
 uses supplied axes and an external relaxation study. Reopen the 24
 endpoints and eight free repeats in PharmacophoreMT. Review convergence and chemistry
 before interpreting contacts. Complete the six-target preparation

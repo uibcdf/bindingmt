@@ -693,7 +693,11 @@ study and six registered structures. Next qualify the source chemistry
 for that panel and have PharmacophoreMT test the atom maps and roles.
 For [BindingMT #130](https://git.uibcdf.org/MolI/bindingmt/issues/130),
 preserve the [18 dry searches](pending_proposals/independent_redocking_panel.md)
-and keep outcomes separate until choices are frozen.
+and keep outcomes separate until choices are frozen. Use the
+[pose handoff](../examples/binding_cases/pose_choices.md) and the
+[follow-up measurements](validation/data/docking_followup_2026-12-31/README.md)
+for review. Three operations have optional Recorda views. Continue
+with the individual water evaluator under [BindingMT #127](https://git.uibcdf.org/MolI/bindingmt/issues/127).
 [Compare methods](validation/water_docking.md#comparing-the-approaches)
 with separate measures of site recovery, ligand sampling and ranking.
 
@@ -706,7 +710,7 @@ rejects a mismatched map. The classifier now records that decision on request.
 now supplies a [mapped analogue control](pending_proposals/compare_core_constrained_water_poses.md)
 from PharmacophoreMT. [Measure core motion](../examples/binding_cases/core_motion.md)
 on the paired local refinements. Vina currently refuses core constraints.
-Use [PyUnitWizard 0.29.7 or later](pending_proposals/review_python_ecosystem_policy_adoption.md#pyunitwizard-minimum-on-29-december-2026)
+Use [PyUnitWizard 0.29.8 or later](pending_proposals/review_python_ecosystem_policy_adoption.md#pyunitwizard-minimum-on-31-december-2026)
 in a verified source environment for these checks.
 
 Under [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100),

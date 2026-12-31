@@ -1,0 +1,108 @@
+# Can another pose improve the first choice?
+
+Use a development checkout for this recipe. `devtools.pose_choices` is
+a source tool for an evaluation with separate participants. The person
+choosing poses sees only the approved inputs, the pose coordinates and
+their original order. The person evaluating choices keeps the native
+ligand positions and the correspondence. Use a separate directory and
+access controls for each participant.
+
+## First inspect a completed control
+
+From the repository root, use the public summary of an already inspected
+panel. This step needs only the standard library.
+
+```python
+import json
+from pathlib import Path
+
+folder = Path("devguide/validation/data/docking_followup_2026-12-31")
+control = json.loads((folder / "replay.json").read_bytes())
+print(control["submitted"], sum(len(r["poses"]) for r in control["rows"]))
+print(control["opportunity"])
+```
+
+Across 24 searches and 91 poses the first pose recovered the reference
+17 times. In 12 of those searches at least one alternative would lose
+that recovery. In five, every returned pose recovered it, including
+single returns. None of the seven misses had a successful alternative.
+A new selector could only tie or lose on this control. Use an independent
+panel to estimate its benefit.
+
+## Prepare a search ledger
+
+The following example runs on the six registered targets. All 18 slots
+currently await chemistry review. Run from the root with the local
+suite available.
+
+```python
+from devtools.pose_choices import search_ledger, freeze_choices, evaluate_choices
+
+base = folder.parent / "docking_workflows_2026-12-31"
+plan = json.loads((base / "slots.json").read_bytes())
+states = json.loads((folder / "admission.json").read_bytes())
+assert all(not r["admitted"] for r in states.values())
+slots = plan["slots"]
+sources = {s["search_id"]: "not_admitted" for s in slots}
+panel = search_ledger(slots, sources, protocol=plan["protocol"])
+```
+
+For a new Vina study, register the seed and settings, original frame,
+atom correspondence, water policy, search box and target eligibility
+before looking at the poses. After reviewing chemistry, extend each
+admitted slot with `input_sha256`, a dictionary with the digests of
+the prepared `receptor` and `partner` PDBQT files. Verify the water
+policy and box against the frozen inputs yourself. The tool checks
+the files' digests, seed, search settings, writer maps and native
+order. It cannot infer the chemistry from a digest.
+
+Replace each admitted entry in `sources` with the captured
+`result.to_dict()`, using `capture_backend_inputs=True` in the
+protocol. Supply `"failed"` for a failed run. Keep an actual empty
+result and every short return. Send the serialized `panel` and approved
+reference-free molecular inputs to the chooser. Review identifiers,
+maps and input contents for information leaks first. Keep the source
+captures, native positions, recovery labels and analysis private.
+
+## Freeze the policy and choices
+
+This example reproduces the native first-pose control. For a real
+comparison, save the rule, tie handling and abstention policy before
+the chooser sees any outcomes. Choose by pose ID within each search.
+Use `None` for abstention and for rows without poses.
+
+```python
+choices = {
+    r["search_id"]: r["poses"][0]["pose_id"] if r["poses"] else None
+    for r in panel["searches"]
+}
+frozen = freeze_choices(panel, choices, "native-first")
+```
+
+Return `frozen` to the evaluator and commit the exact bytes privately
+before disclosure. The digest detects a changed search ledger. It cannot
+prove blinding or prevent a later edit to an uncommitted choice.
+
+## Evaluate privately
+
+Use one entry per search that returned poses. Each entry contains
+`pose_indices` into the written coordinates, `reference_indices` into
+the observed structure and `coordinates` with `value` and `unit` for
+the selected reference atoms in that order. Use two equally long
+zero-based heavy-atom maps. The evaluator owns chemical equivalence.
+BindingMT uses positional RMSD in the receptor frame without fitting
+or symmetry permutations. Recovery includes exactly 2 Å.
+
+```python
+references = {}  # This example has no returned poses.
+outcome = evaluate_choices(panel, frozen, references)
+assert outcome["opportunity"]["unavailable"] == 18
+assert outcome["opportunity"]["no_recovery"] == 0
+```
+
+Keep gains and losses separate. Abstention on a returned search leaves
+the opportunity observable. Failure to prepare a target leaves that
+opportunity unknown. The [executable controls](../../devtools/tests/test_pose_choices.py)
+include a gain, a loss, a short return, an empty search and an
+abstention. [Replay the historical files](../../devguide/validation/data/docking_followup_2026-12-31/README.md)
+to inspect the two ledgers and verify all 91 original measurements.

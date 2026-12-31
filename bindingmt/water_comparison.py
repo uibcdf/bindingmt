@@ -1,5 +1,6 @@
 """Reconcile per-pose AD4 decisions, geometry and optional reference outcomes."""
 
+from collections import Counter
 from collections.abc import Mapping
 from math import isfinite
 
@@ -9,6 +10,7 @@ from argdigest import arg_digest
 from pyunitwizard.record import QuantityRecord, RecordError
 
 from bindingmt._private.interface_records import _digest, _require
+from bindingmt._private.recording import record_decision
 from bindingmt._private.serialization import json_copy
 from bindingmt._private.smonitor import ArgumentError, signal
 from bindingmt.aggregation import _validate_evaluation
@@ -258,11 +260,40 @@ def _run(name, run, overlap, contact):
     )
 
 
+def _decision(report):
+    runs = report['runs']
+    references = Counter()
+    counts = Counter()
+    ligand_poses = 0
+    for run in runs.values():
+        for key, value in run['counts'].items():
+            if value is not None:
+                counts[key] += value
+        for pose in run['poses']:
+            references[pose['reference_status']] += 1
+            ligand_poses += pose['ligand'] is not None
+    if not references['compared']:
+        counts['matches'] = None
+    return dict(
+        runs=len(runs),
+        poses=sum(references.values()),
+        reference_status=dict(references),
+        ligand_poses=ligand_poses,
+        site_occurrences=dict(counts),
+        report_sha256=_digest(report),
+        omitted=['run_names', 'pose_ids', 'coordinates', 'reference_info', 'site_rows'],
+    )
+
+
 @signal(tags=['api', 'analysis', 'docking'])
 @arg_digest(config='bindingmt._argdigest')
 def compare_water_docking(
-    water_runs, *, overlap_cutoff='2.03 angstrom', contact_cutoff='3.5 angstrom'
-) -> dict:
+    water_runs,
+    *,
+    overlap_cutoff='2.03 angstrom',
+    contact_cutoff='3.5 angstrom',
+    return_recorda: bool = False,
+) -> dict | tuple:
     """Compare captured hydrated AD4 searches by name, seed, model and W serial.
 
     Map each nonempty run name to a reopened result and classification.
@@ -276,7 +307,28 @@ def compare_water_docking(
     An observed miss is false. Counts refer to occurrences within each run.
     No Vina, upstream processor, reranking or averaging across targets occurs.
     Input authenticity and scientific comparability remain caller decisions.
+
+    With return_recorda=True, return (report, operation_record). The
+    optional summary counts occurrences and missing references separately.
     """
+    return record_decision(
+        'compare_water_docking',
+        'autodock4_water_docking_comparison',
+        return_recorda,
+        lambda: _compare_runs(water_runs, overlap_cutoff, contact_cutoff),
+        _decision,
+        inputs=lambda: dict(supplied_runs=len(water_runs)),
+        parameters=dict(
+            method='screen_and_reconcile',
+            geometry_provider='molsysmt.structure',
+            axes='run_seed_pose_model_serial',
+            overlap_cutoff=_length(overlap_cutoff, 'overlap_cutoff'),
+            contact_cutoff=_length(contact_cutoff, 'contact_cutoff'),
+        ),
+    )
+
+
+def _compare_runs(water_runs, overlap_cutoff, contact_cutoff):
     _check(water_runs, 'Supply at least one run.')
     rows = {}
     seen = set()

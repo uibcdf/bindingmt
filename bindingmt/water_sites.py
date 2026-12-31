@@ -14,18 +14,16 @@ import molsysmt as msm
 import numpy as np
 import pyunitwizard as puw
 from argdigest import arg_digest
-from depdigest import dep_digest
 from pyunitwizard.record import QuantityRecord
 
 from bindingmt._private.interface_records import _digest, _require
+from bindingmt._private.recording import record_decision
 from bindingmt._private.serialization import json_copy
 from bindingmt._private.smonitor import (
     ArgumentError,
-    LibraryNotFoundError,
     WaterSiteOutputError,
     signal,
 )
-from bindingmt._version import __version__
 from bindingmt.core.audit import audit_result
 from bindingmt.core.results import DockingResult
 from bindingmt.engines._vina_ad4 import _identity, _physical_ligand, _sha256, read_poses
@@ -248,13 +246,6 @@ def _run(folder, block, model, timeout_seconds):
     return sites, output, completed
 
 
-@dep_digest('recorda')
-def _recording_provider():
-    import recorda
-
-    return recorda
-
-
 def _source_pins(result):
     """Only declared digests. The classifier verifies these during execution."""
     pins = dict(expected_script_sha256=_DRY_SHA256)
@@ -323,44 +314,19 @@ def classify_water_sites(
     finalization. Otherwise the explicit request creates a private journal.
     The binding decision records bounded counts and a digest, omitting poses.
     """
-    provider = _recording_provider() if return_recorda else sys.modules.get('recorda')
-    boundary = getattr(provider, 'call', None)
-    if not callable(boundary):
-        if return_recorda:
-            raise LibraryNotFoundError(
-                library='recorda',
-                message='Water classification requires recorda.call for an explicit record.',
-            )
-        return _classify(result, dry_script, water_map, timeout_seconds)
-    with boundary(
-        'bindingmt.classify_water_sites',
-        profile='water_site_classification',
-        return_recorda=return_recorda,
-        inputs=_source_pins(result),
+    return record_decision(
+        'classify_water_sites',
+        'water_site_classification',
+        return_recorda,
+        lambda: _classify(result, dry_script, water_map, timeout_seconds),
+        _decision,
+        inputs=lambda: _source_pins(result),
         parameters=dict(
             method='AutoDock dry.py',
             timeout_seconds_per_pose=timeout_seconds,
             receptor_water_policy='reject_molsysmt_water_names',
         ),
-        implementation=dict(package='bindingmt', version=__version__),
-    ) as call:
-        try:
-            report = _classify(result, dry_script, water_map, timeout_seconds)
-        except Exception as exc:
-            if call.captures_outputs:
-                try:
-                    rejection = dict(error_type=type(exc).__name__)
-                    if isinstance(exc, ArgumentError):
-                        rejection['argument'] = exc.extra.get('arg_name')
-                    call.output('rejection', rejection, structured=True)
-                except Exception:
-                    exc.add_note(
-                        'Recorda could not store the classification rejection.'
-                    )
-            raise
-        if call.captures_outputs:
-            call.output('decision', _decision(report), structured=True)
-    return call.result(report)
+    )
 
 
 def _classify(result, dry_script, water_map, timeout_seconds):

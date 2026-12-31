@@ -1,0 +1,848 @@
+{
+  "parent-3": [
+    {
+      "model": "start",
+      "status": null,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": [
+        true,
+        true,
+        true
+      ],
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 33,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.6580513145814122
+      }
+    },
+    {
+      "model": "original-fixed",
+      "status": 0,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": [
+        true,
+        true,
+        true
+      ],
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 33,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.658051314581411
+      }
+    },
+    {
+      "model": "original-free",
+      "status": 1,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": [
+        true,
+        true,
+        true
+      ],
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 28,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.5872570880547725
+      }
+    },
+    {
+      "model": "original-restrained",
+      "status": 0,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": [
+        true,
+        true,
+        true
+      ],
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 33,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.664212693911113
+      }
+    },
+    {
+      "model": "longer-free",
+      "status": 0,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": [
+        true,
+        true,
+        true
+      ],
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 28,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.587255039346522
+      }
+    }
+  ],
+  "parent-2": [
+    {
+      "model": "start",
+      "status": null,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 33,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.6580513145814122
+      }
+    },
+    {
+      "model": "original-fixed",
+      "status": 0,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 33,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.658051314581411
+      }
+    },
+    {
+      "model": "original-free",
+      "status": 1,
+      "trp": [
+        false,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 28,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.5737189631370432
+      }
+    },
+    {
+      "model": "original-restrained",
+      "status": 0,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 33,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.664231059438772
+      }
+    },
+    {
+      "model": "longer-free",
+      "status": 0,
+      "trp": [
+        false,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 28,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.5737155549649064
+      }
+    }
+  ],
+  "methyl-3": [
+    {
+      "model": "start",
+      "status": null,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": [
+        true,
+        true,
+        true
+      ],
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 46,
+        "ligand_element": "H",
+        "environment_source": 8927,
+        "environment_element": "H",
+        "angstrom": 1.4387376623806711
+      }
+    },
+    {
+      "model": "original-fixed",
+      "status": 0,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": [
+        true,
+        true,
+        true
+      ],
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 33,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.6580512780483514
+      }
+    },
+    {
+      "model": "original-free",
+      "status": 1,
+      "trp": [
+        false,
+        true,
+        true
+      ],
+      "arg_water": [
+        true,
+        true,
+        true
+      ],
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 28,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.5869074646841042
+      }
+    },
+    {
+      "model": "original-restrained",
+      "status": 0,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": [
+        true,
+        true,
+        true
+      ],
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 33,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.6641816423128806
+      }
+    },
+    {
+      "model": "longer-free",
+      "status": 0,
+      "trp": [
+        false,
+        true,
+        true
+      ],
+      "arg_water": [
+        true,
+        true,
+        true
+      ],
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 28,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.5869752073123617
+      }
+    }
+  ],
+  "methyl-2": [
+    {
+      "model": "start",
+      "status": null,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 46,
+        "ligand_element": "H",
+        "environment_source": 8927,
+        "environment_element": "H",
+        "angstrom": 1.4387376623806711
+      }
+    },
+    {
+      "model": "original-fixed",
+      "status": 0,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 33,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.6580512780483514
+      }
+    },
+    {
+      "model": "original-free",
+      "status": 1,
+      "trp": [
+        false,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 28,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.5565532642819615
+      }
+    },
+    {
+      "model": "original-restrained",
+      "status": 0,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 33,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.6641961638977996
+      }
+    },
+    {
+      "model": "longer-free",
+      "status": 0,
+      "trp": [
+        false,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 28,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.5565538367146223
+      }
+    }
+  ],
+  "amide-3": [
+    {
+      "model": "start",
+      "status": null,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": [
+        true,
+        true,
+        true
+      ],
+      "amide_direct": [
+        true,
+        true
+      ],
+      "closest": {
+        "ligand_index": 49,
+        "ligand_element": "H",
+        "environment_source": 19262,
+        "environment_element": "H",
+        "angstrom": 0.8248286016202468
+      }
+    },
+    {
+      "model": "original-fixed",
+      "status": 0,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": [
+        true,
+        true,
+        true
+      ],
+      "amide_direct": [
+        false,
+        false
+      ],
+      "closest": {
+        "ligand_index": 33,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.6580512780483514
+      }
+    },
+    {
+      "model": "original-free",
+      "status": 0,
+      "trp": [
+        false,
+        true,
+        true
+      ],
+      "arg_water": [
+        false,
+        true,
+        true
+      ],
+      "amide_direct": [
+        false,
+        false
+      ],
+      "closest": {
+        "ligand_index": 33,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.575428271231785
+      }
+    },
+    {
+      "model": "original-restrained",
+      "status": 0,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": [
+        true,
+        true,
+        true
+      ],
+      "amide_direct": [
+        false,
+        false
+      ],
+      "closest": {
+        "ligand_index": 33,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.6657569862509476
+      }
+    },
+    {
+      "model": "longer-free",
+      "status": 0,
+      "trp": [
+        false,
+        true,
+        true
+      ],
+      "arg_water": [
+        false,
+        true,
+        true
+      ],
+      "amide_direct": [
+        false,
+        false
+      ],
+      "closest": {
+        "ligand_index": 33,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.575428271231785
+      }
+    }
+  ],
+  "amide-2": [
+    {
+      "model": "start",
+      "status": null,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": [
+        true,
+        true
+      ],
+      "closest": {
+        "ligand_index": 47,
+        "ligand_element": "N",
+        "environment_source": 509,
+        "environment_element": "H",
+        "angstrom": 1.0321597826627222
+      }
+    },
+    {
+      "model": "original-fixed",
+      "status": 0,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": [
+        false,
+        true
+      ],
+      "closest": {
+        "ligand_index": 33,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.6580512780483514
+      }
+    },
+    {
+      "model": "original-free",
+      "status": 1,
+      "trp": [
+        false,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": [
+        true,
+        true
+      ],
+      "closest": {
+        "ligand_index": 28,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.565103925701372
+      }
+    },
+    {
+      "model": "original-restrained",
+      "status": 0,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": [
+        false,
+        true
+      ],
+      "closest": {
+        "ligand_index": 33,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.6641505274725643
+      }
+    },
+    {
+      "model": "longer-free",
+      "status": 0,
+      "trp": [
+        false,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": [
+        true,
+        true
+      ],
+      "closest": {
+        "ligand_index": 28,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.5647026376027733
+      }
+    }
+  ],
+  "isobutyl-3": [
+    {
+      "model": "start",
+      "status": null,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": [
+        true,
+        true,
+        true
+      ],
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 49,
+        "ligand_element": "H",
+        "environment_source": 8927,
+        "environment_element": "H",
+        "angstrom": 0.3241895951026886
+      }
+    },
+    {
+      "model": "original-fixed",
+      "status": 0,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": [
+        true,
+        true,
+        true
+      ],
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 49,
+        "ligand_element": "H",
+        "environment_source": 8927,
+        "environment_element": "H",
+        "angstrom": 1.4996747358334503
+      }
+    },
+    {
+      "model": "original-free",
+      "status": 1,
+      "trp": [
+        false,
+        true,
+        true
+      ],
+      "arg_water": [
+        true,
+        true,
+        true
+      ],
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 28,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.5516146686756436
+      }
+    },
+    {
+      "model": "original-restrained",
+      "status": 0,
+      "trp": [
+        false,
+        true,
+        true
+      ],
+      "arg_water": [
+        true,
+        true,
+        true
+      ],
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 49,
+        "ligand_element": "H",
+        "environment_source": 8927,
+        "environment_element": "H",
+        "angstrom": 1.470131647770755
+      }
+    },
+    {
+      "model": "longer-free",
+      "status": 1,
+      "trp": [
+        false,
+        true,
+        true
+      ],
+      "arg_water": [
+        false,
+        true,
+        true
+      ],
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 43,
+        "ligand_element": "H",
+        "environment_source": 1158,
+        "environment_element": "O",
+        "angstrom": 1.606821821279349
+      }
+    }
+  ],
+  "isobutyl-2": [
+    {
+      "model": "start",
+      "status": null,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 49,
+        "ligand_element": "H",
+        "environment_source": 8927,
+        "environment_element": "H",
+        "angstrom": 0.3241895951026886
+      }
+    },
+    {
+      "model": "original-fixed",
+      "status": 0,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 49,
+        "ligand_element": "H",
+        "environment_source": 509,
+        "environment_element": "H",
+        "angstrom": 1.6151749699262983
+      }
+    },
+    {
+      "model": "original-free",
+      "status": 1,
+      "trp": [
+        false,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 28,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.5763475235157596
+      }
+    },
+    {
+      "model": "original-restrained",
+      "status": 0,
+      "trp": [
+        true,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 49,
+        "ligand_element": "H",
+        "environment_source": 509,
+        "environment_element": "H",
+        "angstrom": 1.6539349203209663
+      }
+    },
+    {
+      "model": "longer-free",
+      "status": 0,
+      "trp": [
+        false,
+        true,
+        true
+      ],
+      "arg_water": null,
+      "amide_direct": null,
+      "closest": {
+        "ligand_index": 28,
+        "ligand_element": "H",
+        "environment_source": 1159,
+        "environment_element": "O",
+        "angstrom": 1.5758946524222595
+      }
+    }
+  ]
+}

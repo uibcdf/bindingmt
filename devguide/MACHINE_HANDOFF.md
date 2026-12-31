@@ -1,5 +1,11 @@
 # New-machine development handoff
 
+For the [follow-up](validation/data/docking_followup_2026-12-31/README.md)
+use verified PyUnitWizard 0.29.8 and ensure a child Python in isolated
+mode can import the same Vina, units and source as its parent. Check
+the [choice protocol](pending_proposals/independent_redocking_panel.md)
+before providing any reference data to a receiver.
+
 Use Forgejo `main` and the local editable suite in `MolI_dev@3.14` for
 [current development](ROADMAP.md#current-operational-plan). Resume the
 workflow under study directly. To inspect the original producers of
@@ -55,7 +61,8 @@ and [replay](validation/data/water_sites_2026-12-29/README.md#replay-on-ixtlilto
 using `water-sites-20261229/`. The scored bytes matched the control,
 with three retained rows and one displacement. All 1,065 focused tests
 passed. [Reopen the 1IEP transfer test](validation/data/iep_transfer_2026-12-29/README.md#replay-on-ixtlilton)
-from `iep-transfer-20261229/` with isolated PyUnitWizard 0.29.7.
+from `iep-transfer-20261229/`. The original producer used 0.29.7. Use
+0.29.8 or later for new work.
 The [site comparison](../examples/binding_cases/evaluate_water_sites.md)
 uses a captured hydrated result, its saved classification and a common
 reference frame. [Replay the independent WAT checks](validation/data/water_screen_2026-12-31/README.md#replay-on-ixtlilton)

@@ -7,6 +7,7 @@ from argdigest import arg_digest
 from pyunitwizard.record import QuantityRecord
 
 from bindingmt._private.interface_records import _digest, _require
+from bindingmt._private.recording import record_decision
 from bindingmt._private.serialization import json_copy
 from bindingmt._private.smonitor import signal
 from bindingmt.core.results import DockingPose
@@ -17,6 +18,20 @@ def _length(value, name):
     return QuantityRecord.from_quantity(
         puw.convert(value, to_unit='angstrom'), field='bindingmt.core_motion.' + name
     ).to_dict()
+
+
+def _decision(report):
+    return dict(
+        pairs=len(report['pose_atom_indices']),
+        ordered_map_sha256=_digest(
+            {k: report[k] for k in ('pose_atom_indices', 'reference_atom_indices')}
+        ),
+        rmsd=report['rmsd'],
+        maximum=report['maximum'],
+        maximum_position=report['maximum_position'],
+        report_sha256=_digest(report),
+        omitted=['coordinates', 'displacements', 'atom_indices', 'reference_info'],
+    )
 
 
 @signal(tags=['api', 'analysis', 'docking'])
@@ -30,7 +45,8 @@ def evaluate_core_motion(
     reference_id,
     core_treatment,
     reference_info=None,
-) -> dict:
+    return_recorda: bool = False,
+) -> dict | tuple:
     """Measure positional RMS and maximum motion of a declared docking core.
 
     Supply one named pose and one length quantity of shape (N,3) or (1,N,3)
@@ -42,7 +58,48 @@ def evaluate_core_motion(
     The detached report records coordinates by digest, ordered distances,
     RMS and the first maximum on the supplied axis in angstroms. No fit,
     imaging, symmetry permutation or accept/reject threshold is applied.
+
+    With return_recorda=True, return (report, operation_record). The
+    optional summary omits the individual displacements and coordinates.
     """
+    return record_decision(
+        'evaluate_core_motion',
+        'docking_core_motion',
+        return_recorda,
+        lambda: _measure(
+            pose,
+            reference,
+            pose_atom_indices,
+            reference_atom_indices,
+            reference_id,
+            core_treatment,
+            reference_info,
+        ),
+        _decision,
+        inputs=lambda: dict(
+            axes='ordered_pose_and_reference', correspondence='caller_declared'
+        ),
+        parameters=dict(
+            provider='molsysmt.structure',
+            method='paired_positional_displacements',
+            core_treatment=core_treatment
+            if core_treatment in ('fixed', 'restrained', 'free')
+            else None,
+            alignment='none',
+            pbc=False,
+        ),
+    )
+
+
+def _measure(
+    pose,
+    reference,
+    pose_atom_indices,
+    reference_atom_indices,
+    reference_id,
+    core_treatment,
+    reference_info,
+):
     _require(
         isinstance(pose, DockingPose)
         and isinstance(pose.pose_id, str)

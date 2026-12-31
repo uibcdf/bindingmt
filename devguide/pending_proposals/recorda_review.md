@@ -20,7 +20,7 @@ supersedes: []
 
 ## What
 
-**The water classifier now offers native capture.** The current BindingMT
+**Water classification, comparison and core motion offer native capture.** The current BindingMT
 result and its audit carry scientific evidence. A Recorda view of
 an individual MolSysMT operation covers that provider's decision.
 For example, the [solvent check](../validation/data/free_energy_solvent_2026-12-26/README.md)
@@ -39,7 +39,8 @@ adds a public comparison decision to the saved-result family. BindingMT
 chooses the retained population, mutual matching rule and interpretation
 of an empty reference. MolSysMT supplies the two projections, atom
 selection and minimum distances. The existing Recorda exercise below
-covers the classifier. Native recording of the comparison is still open.
+covers the classifier. The single-run `evaluate_water_sites` is still outside
+native recording.
 
 ## Native water decision on 31 December 2026
 
@@ -57,8 +58,12 @@ sessions, excluded profiles, suppressed detail, unavailable or old
 providers and single execution. Keep the caller's journal private.
 The cross-run comparison owns acceptance of combined evidence and
 `evaluate_core_motion` owns the declared ordered axes. Both use
-MolSysMT geometry. Neither yet offers a native parent. Review the
-comparison next, especially missing references and rejected mixed inputs.
+MolSysMT geometry. [The follow-up](../validation/data/docking_followup_2026-12-31/README.md)
+adds the profiles `autodock4_water_docking_comparison` and
+`docking_core_motion`. The former counts occurrences with explicit
+coverage and preserves missing matches. The latter records paired
+measurements and their identity. Both use the same optional call
+boundary as the classifier.
 
 ## Historical provider-only control on 29 December
 
@@ -115,7 +120,7 @@ PR integration and its requested full suite remain separate.
 
 On changes to a public decision family, provider or recording capability,
 update the relevant row and repeat the applicable procedure. BindingMT
-should next review native capture at the public comparison decision
+should next review native capture at the single-run water evaluation decision
 with the optional provider and dependency rules. Test single execution,
 ordinary and explicit calls, a borrowed session, disabled detail,
 exclusion, rejection and bounded output. Reopen the native parent by ID,

@@ -1,0 +1,30 @@
+{
+  "reader_sha256": "12e6bdcb0fa4641696e41334b1f4bc9d9d09e2caddf383d2c78b16be2650f026",
+  "entries": {
+    "3K97_A.pdb": {
+      "sha256": "a04b263e8cf1a1caf76ecc245160b71de1312c0497623753082eedfb65048d4d",
+      "atoms": 1653,
+      "bonds": 1679
+    },
+    "3K97_A_4CD.native.pdb": {
+      "sha256": "e38f42eb7b20f0234f906879e59ec69c407cee45a3a3d8073b2a561e7d7c98ce",
+      "atoms": 23,
+      "bonds": 25,
+      "literal_bonds": 25,
+      "last_pair": [
+        1694,
+        1700
+      ]
+    },
+    "3K97_A_localwaters.pdb": {
+      "sha256": "9af25ca1b5fc1635abfde387a4cbf908301d39d07c8c22ea3fe5c1a489a4a8f5",
+      "atoms": 11,
+      "bonds": 0
+    },
+    "3K97_A_bridgingwaters.pdb": {
+      "sha256": "875d2b89cda876dbd9491c5c7ef3698910d3cd388c588e873d900a8a850bb61a",
+      "atoms": 2,
+      "bonds": 0
+    }
+  }
+}

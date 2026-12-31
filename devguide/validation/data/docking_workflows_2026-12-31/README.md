@@ -7,6 +7,21 @@ or [measuring a mapped core](../../../../examples/binding_cases/core_motion.md).
 The operations take the caller's evidence. None chooses a water policy,
 fits a ligand onto its reference or changes a docking score.
 
+## What can be used now?
+
+| Work | Evidence available | Next decision and owner |
+| --- | --- | --- |
+| 1. [Hydrated search comparison](#seven-hydrated-models) | Public API and two pockets | BindingMT can apply the same comparison to new captures. |
+| 2. [Mapped core motion](#galectin) | Public API and 32 readbacks | PharmacophoreMT can check the acceptor and water paths. |
+| 3. [7LA9 caps](#cap-assignment) | Four derived protein copies | BindingMT still needs whole-model chemistry. |
+| 4. [3PTB display](#camera-and-filter) | Fresh-kernel regression passed | Repeat after viewer changes. |
+| 5. [Fixed, restrained and free relaxation](#galectin) | A local protocol with paired controls | BindingMT must review the unconverged three-water isobutyl arm. |
+| 6. [Probe effort and pose cap](#probe-sampling) | Twelve searches in a crossed design | BindingMT needs other targets before choosing a setting. |
+| 7. [GOLD and PlaceWaters](#alternative-engines) | Protocols and 3K97 reference intake | Engine comparisons require executable providers. |
+| 8. [Independent panel](#independent-panel) | Six deposited complexes and 18 registered dry slots | BindingMT owns preparation, missing chemistry and search generation. |
+| 9. [Ligand ranking](#mode-sensitivity) | Fourteen paired orderings | Keep the native baseline until a held-out assessment. |
+| 10. [Source checks](#local-checks-and-limits) | [Native classification receipt](#recorda), focused tests and resource checks | Keep release and hosted evidence separate. |
+
 ## Seven hydrated models
 
 [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2) · [Replay](comparison.py) · [Report](comparison.json)
@@ -214,10 +229,37 @@ In the separate 3K97 example MolSysMT read 1,653 receptor atoms,
 23 ligand atoms and 11 local waters. Only 237 and 238 were within
 3.5 Å of an N or O on each partner. These are both published bridge
 IDs. They check a reference reader, with no predicted water positions.
-[MolSysMT #831](https://git.uibcdf.org/MolI/molsysmt/issues/831)
-tracks the original terminal CONECT failure. Disposable read copies
-append END to unterminated fragments. Keep original bytes and retry
-them directly on a corrected reader.
+In the first receiver, [MolSysMT #831](https://git.uibcdf.org/MolI/molsysmt/issues/831)
+prevented reading the last CONECT at end of file. Only disposable
+copies received a terminal END. The archived [panel script](panel.py)
+retains that behavior for the original source.
+
+### Original PDB fragments
+
+The [independent repeat](raw_fragments.py) with the
+[corrected reader](https://git.uibcdf.org/MolI/molsysmt/commit/45447cd43890284332a67683d625b7b35d02f3b5)
+read all four unmodified PDBs directly. [The results](raw_fragments.json)
+show 1,653/23/11/2 atoms and 1,679/25/0/0 bonds. Ordered atom IDs,
+coordinates and bond sets matched the terminated controls. The final
+1694–1700 pair survived the ordinary 4CD read and the explicit
+`get_missing_bonds=False` read.
+
+For a controlled repeat export MolSysMT `a76597dd3` to scratch, verify
+the previous reader is identical to the parent of `45447cd43`, then
+use only that commit's `molsysmt/native/pdb_file_handler.py` on the
+export. Its SHA-256 is `12e6bdcb0fa4641696e41334b1f4bc9d9d09e2caddf383d2c78b16be2650f026`.
+Keep the original native extension SHA-256
+`baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce`.
+Prepend this private source and the pinned unit package to the import
+path. Use the archive variables below and run
+`python -B "$v/raw_fragments.py" "$a/inputs/placewaters.tar.gz" raw_fragments.json`.
+This isolates the reader correction. A separate repeat on the
+[MolSysMT source](https://git.uibcdf.org/MolI/molsysmt/commit/261ab493da0f809e68ba1f96a488272ee55a767e)
+produced the same bytes. Use `git archive` to export that revision's
+`molsysmt` directory and put it first on `PYTHONPATH` with the
+0.29.8 unit source next. The direct PDB read worked without an extra
+native module on that export. The follow-up leaves the shared editable
+unchanged.
 
 ## Independent panel
 
@@ -318,7 +360,8 @@ thermodynamic weights.
 
 BindingMT owns `docking-workflows-20261231/` in the [shared data area](../../../shared_development_data.md).
 Recheck provider revisions and manifest before reuse or on protocol
-changes. The working tree was based on `f93bba08f11ef0244d8eccf603804a219445211c`.
+changes. The [committed source](https://git.uibcdf.org/MolI/bindingmt/commit/a07a9c513d9c9c2fdd30699ceabc3f59a131d547)
+was based on `f93bba08f11ef0244d8eccf603804a219445211c`.
 The local editable version string still pointed at `69d88cc5` with a
 dirty suffix. Keep that string in the original observations. Use the
 file hashes in `run.json` for the final source and report identities.

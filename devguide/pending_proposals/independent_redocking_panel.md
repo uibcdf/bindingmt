@@ -1,12 +1,12 @@
 ---
 summary: Keep search order and reference measurements separate for an independent first and later pose comparison.
 issue: https://git.uibcdf.org/MolI/bindingmt/issues/130
-status: open
+status: partial
 opened: 2026-12-31
 closed:
-verification: asserted
+verification: measured
 area: [docking, scientific-validation, interoperability]
-guard: devtools/tests/test_docking_workflows.py
+guard: devtools/tests/test_pose_choices.py
 normative:
 blocked_by: []
 supersedes: []
@@ -68,5 +68,10 @@ observing an empty category. No new scoring method is needed.
 
 Reopen both ledgers and reconcile each slot and pose with the frozen
 inputs and choices. Preserve empty categories and report losses as well
-as gains. Current evidence covers registration only. The next action
-is to review the six receptor and ligand states under [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2).
+as gains. [The source tool](../../examples/binding_cases/pose_choices.md)
+reproduces every measurement of the [historical control](../validation/data/docking_followup_2026-12-31/README.md#search-handoff).
+All 18 registered slots remain unadmitted. The next action is to
+resolve the [six receptor and ligand states](../validation/data/docking_followup_2026-12-31/README.md#admission)
+under [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2).
+Review the prepared hashes and ordered maps before supplying an
+independent panel. No new choices or recoveries have been measured.

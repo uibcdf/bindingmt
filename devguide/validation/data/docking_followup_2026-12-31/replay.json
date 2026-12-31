@@ -1,0 +1,816 @@
+{
+  "panel_sha256": "9ebde53122ec46968dafa166a8e2670c691717b4a856d2ed57519a20a8e4bb36",
+  "choices_sha256": "340551b76712ca143df0e0af376515e614cb0b0c2fea94e74703960428913487",
+  "policy_id": "native-first",
+  "submitted": 24,
+  "criterion": {
+    "unit": "angstrom",
+    "cutoff": 2,
+    "comparison": "<=",
+    "alignment": "none",
+    "symmetry": "none"
+  },
+  "opportunity": {
+    "first_safe": 5,
+    "first_at_risk": 12,
+    "later_only": 0,
+    "no_recovery": 7,
+    "unavailable": 0
+  },
+  "change": {
+    "gain": 0,
+    "loss": 0,
+    "kept_success": 17,
+    "kept_miss": 7,
+    "abstained": 0,
+    "unavailable": 0
+  },
+  "rows": [
+    {
+      "search_id": "000",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "no_recovery",
+      "change": "kept_miss",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 10.649651396485552,
+          "recovered": false
+        }
+      ],
+      "reference_sha256": "48477dc23a2286e922fd4fb854d220d882eab2fd2b89d895e68f326a413fb7bd"
+    },
+    {
+      "search_id": "001",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "first_at_risk",
+      "change": "kept_success",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 0.17134766477026245,
+          "recovered": true
+        },
+        {
+          "pose_id": "pose_2",
+          "rank": 2,
+          "rmsd": 10.999686224817708,
+          "recovered": false
+        }
+      ],
+      "reference_sha256": "48477dc23a2286e922fd4fb854d220d882eab2fd2b89d895e68f326a413fb7bd"
+    },
+    {
+      "search_id": "002",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "no_recovery",
+      "change": "kept_miss",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 10.646258848377991,
+          "recovered": false
+        }
+      ],
+      "reference_sha256": "48477dc23a2286e922fd4fb854d220d882eab2fd2b89d895e68f326a413fb7bd"
+    },
+    {
+      "search_id": "003",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "first_at_risk",
+      "change": "kept_success",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 0.20731377185319838,
+          "recovered": true
+        },
+        {
+          "pose_id": "pose_2",
+          "rank": 2,
+          "rmsd": 11.000191244802167,
+          "recovered": false
+        }
+      ],
+      "reference_sha256": "48477dc23a2286e922fd4fb854d220d882eab2fd2b89d895e68f326a413fb7bd"
+    },
+    {
+      "search_id": "004",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "first_safe",
+      "change": "kept_success",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 0.20071881935793787,
+          "recovered": true
+        }
+      ],
+      "reference_sha256": "48477dc23a2286e922fd4fb854d220d882eab2fd2b89d895e68f326a413fb7bd"
+    },
+    {
+      "search_id": "005",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "first_at_risk",
+      "change": "kept_success",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 0.2065303313747828,
+          "recovered": true
+        },
+        {
+          "pose_id": "pose_2",
+          "rank": 2,
+          "rmsd": 10.99937094160894,
+          "recovered": false
+        }
+      ],
+      "reference_sha256": "48477dc23a2286e922fd4fb854d220d882eab2fd2b89d895e68f326a413fb7bd"
+    },
+    {
+      "search_id": "006",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "no_recovery",
+      "change": "kept_miss",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 10.323900351449867,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_2",
+          "rank": 2,
+          "rmsd": 10.923081311302838,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_3",
+          "rank": 3,
+          "rmsd": 10.80545967555291,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_4",
+          "rank": 4,
+          "rmsd": 8.37198599165362,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_5",
+          "rank": 5,
+          "rmsd": 11.008737115986051,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_6",
+          "rank": 6,
+          "rmsd": 11.659408171563046,
+          "recovered": false
+        }
+      ],
+      "reference_sha256": "1e07798ecd885e477b23b108fd74629e6febd6d26ad581d2ea270df3ff732758"
+    },
+    {
+      "search_id": "007",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "first_at_risk",
+      "change": "kept_success",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 0.452847435677845,
+          "recovered": true
+        },
+        {
+          "pose_id": "pose_2",
+          "rank": 2,
+          "rmsd": 4.249207795447158,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_3",
+          "rank": 3,
+          "rmsd": 10.323900351449867,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_4",
+          "rank": 4,
+          "rmsd": 10.828631582778849,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_5",
+          "rank": 5,
+          "rmsd": 3.2793105339046162,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_6",
+          "rank": 6,
+          "rmsd": 10.80545967555291,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_7",
+          "rank": 7,
+          "rmsd": 10.894596004951776,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_8",
+          "rank": 8,
+          "rmsd": 11.74687740068256,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_9",
+          "rank": 9,
+          "rmsd": 8.37198599165362,
+          "recovered": false
+        }
+      ],
+      "reference_sha256": "1e07798ecd885e477b23b108fd74629e6febd6d26ad581d2ea270df3ff732758"
+    },
+    {
+      "search_id": "008",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "first_at_risk",
+      "change": "kept_success",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 0.7799522350047395,
+          "recovered": true
+        },
+        {
+          "pose_id": "pose_2",
+          "rank": 2,
+          "rmsd": 4.260513724892809,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_3",
+          "rank": 3,
+          "rmsd": 4.732936544401725,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_4",
+          "rank": 4,
+          "rmsd": 8.05665779340292,
+          "recovered": false
+        }
+      ],
+      "reference_sha256": "1e07798ecd885e477b23b108fd74629e6febd6d26ad581d2ea270df3ff732758"
+    },
+    {
+      "search_id": "009",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "first_at_risk",
+      "change": "kept_success",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 0.4140225168326529,
+          "recovered": true
+        },
+        {
+          "pose_id": "pose_2",
+          "rank": 2,
+          "rmsd": 4.3310746164587535,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_3",
+          "rank": 3,
+          "rmsd": 10.41460132058192,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_4",
+          "rank": 4,
+          "rmsd": 10.917049009080554,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_5",
+          "rank": 5,
+          "rmsd": 10.863852491430263,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_6",
+          "rank": 6,
+          "rmsd": 10.812604674380935,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_7",
+          "rank": 7,
+          "rmsd": 4.260513724892809,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_8",
+          "rank": 8,
+          "rmsd": 11.008923727796667,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_9",
+          "rank": 9,
+          "rmsd": 4.732936544401725,
+          "recovered": false
+        }
+      ],
+      "reference_sha256": "1e07798ecd885e477b23b108fd74629e6febd6d26ad581d2ea270df3ff732758"
+    },
+    {
+      "search_id": "010",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "no_recovery",
+      "change": "kept_miss",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 4.755310995788463,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_2",
+          "rank": 2,
+          "rmsd": 4.844209026135111,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_3",
+          "rank": 3,
+          "rmsd": 5.975304419953106,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_4",
+          "rank": 4,
+          "rmsd": 7.046939122768126,
+          "recovered": false
+        }
+      ],
+      "reference_sha256": "1e07798ecd885e477b23b108fd74629e6febd6d26ad581d2ea270df3ff732758"
+    },
+    {
+      "search_id": "011",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "first_at_risk",
+      "change": "kept_success",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 0.4203702336433126,
+          "recovered": true
+        },
+        {
+          "pose_id": "pose_2",
+          "rank": 2,
+          "rmsd": 10.33210641210741,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_3",
+          "rank": 3,
+          "rmsd": 2.5220067627013036,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_4",
+          "rank": 4,
+          "rmsd": 11.422848732061349,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_5",
+          "rank": 5,
+          "rmsd": 4.251851384985134,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_6",
+          "rank": 6,
+          "rmsd": 10.27633929741304,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_7",
+          "rank": 7,
+          "rmsd": 4.755310995788463,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_8",
+          "rank": 8,
+          "rmsd": 10.766225724716882,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_9",
+          "rank": 9,
+          "rmsd": 4.844209026135111,
+          "recovered": false
+        }
+      ],
+      "reference_sha256": "1e07798ecd885e477b23b108fd74629e6febd6d26ad581d2ea270df3ff732758"
+    },
+    {
+      "search_id": "012",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "first_safe",
+      "change": "kept_success",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 0.14706758650362067,
+          "recovered": true
+        }
+      ],
+      "reference_sha256": "464097399e6f54f5731e739d6b3cf58f574ed45d91c5733320ac027c97cf2720"
+    },
+    {
+      "search_id": "013",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "first_safe",
+      "change": "kept_success",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 0.22001306779371071,
+          "recovered": true
+        }
+      ],
+      "reference_sha256": "464097399e6f54f5731e739d6b3cf58f574ed45d91c5733320ac027c97cf2720"
+    },
+    {
+      "search_id": "014",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "no_recovery",
+      "change": "kept_miss",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 8.404488034675284,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_2",
+          "rank": 2,
+          "rmsd": 9.71971756919922,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_3",
+          "rank": 3,
+          "rmsd": 10.006305215337976,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_4",
+          "rank": 4,
+          "rmsd": 11.095619132680248,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_5",
+          "rank": 5,
+          "rmsd": 11.933863650343923,
+          "recovered": false
+        }
+      ],
+      "reference_sha256": "464097399e6f54f5731e739d6b3cf58f574ed45d91c5733320ac027c97cf2720"
+    },
+    {
+      "search_id": "015",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "first_safe",
+      "change": "kept_success",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 0.16147852024340573,
+          "recovered": true
+        }
+      ],
+      "reference_sha256": "464097399e6f54f5731e739d6b3cf58f574ed45d91c5733320ac027c97cf2720"
+    },
+    {
+      "search_id": "016",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "no_recovery",
+      "change": "kept_miss",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 8.394546388132,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_2",
+          "rank": 2,
+          "rmsd": 9.259870892053517,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_3",
+          "rank": 3,
+          "rmsd": 8.792164686526295,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_4",
+          "rank": 4,
+          "rmsd": 10.618705300082492,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_5",
+          "rank": 5,
+          "rmsd": 8.332759863184586,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_6",
+          "rank": 6,
+          "rmsd": 8.749815026616277,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_7",
+          "rank": 7,
+          "rmsd": 9.141295036125898,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_8",
+          "rank": 8,
+          "rmsd": 8.862632975024972,
+          "recovered": false
+        }
+      ],
+      "reference_sha256": "464097399e6f54f5731e739d6b3cf58f574ed45d91c5733320ac027c97cf2720"
+    },
+    {
+      "search_id": "017",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "first_safe",
+      "change": "kept_success",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 0.15449635918040291,
+          "recovered": true
+        }
+      ],
+      "reference_sha256": "464097399e6f54f5731e739d6b3cf58f574ed45d91c5733320ac027c97cf2720"
+    },
+    {
+      "search_id": "018",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "first_at_risk",
+      "change": "kept_success",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 1.0191238884453644,
+          "recovered": true
+        },
+        {
+          "pose_id": "pose_2",
+          "rank": 2,
+          "rmsd": 2.626800049489874,
+          "recovered": false
+        }
+      ],
+      "reference_sha256": "3b356ecbd3a6b058d1eecf0700a7b6a28cd058d0ea72c6487a932a7fcce631f0"
+    },
+    {
+      "search_id": "019",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "first_at_risk",
+      "change": "kept_success",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 1.0450311897259332,
+          "recovered": true
+        },
+        {
+          "pose_id": "pose_2",
+          "rank": 2,
+          "rmsd": 7.964146380027177,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_3",
+          "rank": 3,
+          "rmsd": 8.0648547297828,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_4",
+          "rank": 4,
+          "rmsd": 7.609104296006199,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_5",
+          "rank": 5,
+          "rmsd": 2.626800049489874,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_6",
+          "rank": 6,
+          "rmsd": 8.75373523845678,
+          "recovered": false
+        }
+      ],
+      "reference_sha256": "3b356ecbd3a6b058d1eecf0700a7b6a28cd058d0ea72c6487a932a7fcce631f0"
+    },
+    {
+      "search_id": "020",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "no_recovery",
+      "change": "kept_miss",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 8.046452036456813,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_2",
+          "rank": 2,
+          "rmsd": 7.7802312345135345,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_3",
+          "rank": 3,
+          "rmsd": 8.91362381764566,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_4",
+          "rank": 4,
+          "rmsd": 8.43032565355574,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_5",
+          "rank": 5,
+          "rmsd": 9.58391284262331,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_6",
+          "rank": 6,
+          "rmsd": 9.249595741166205,
+          "recovered": false
+        }
+      ],
+      "reference_sha256": "3b356ecbd3a6b058d1eecf0700a7b6a28cd058d0ea72c6487a932a7fcce631f0"
+    },
+    {
+      "search_id": "021",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "first_at_risk",
+      "change": "kept_success",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 1.0443078748625807,
+          "recovered": true
+        },
+        {
+          "pose_id": "pose_2",
+          "rank": 2,
+          "rmsd": 8.110373754488753,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_3",
+          "rank": 3,
+          "rmsd": 8.19893973709406,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_4",
+          "rank": 4,
+          "rmsd": 2.6858965449175436,
+          "recovered": false
+        }
+      ],
+      "reference_sha256": "3b356ecbd3a6b058d1eecf0700a7b6a28cd058d0ea72c6487a932a7fcce631f0"
+    },
+    {
+      "search_id": "022",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "first_at_risk",
+      "change": "kept_success",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 1.0353277258916613,
+          "recovered": true
+        },
+        {
+          "pose_id": "pose_2",
+          "rank": 2,
+          "rmsd": 8.165691550628152,
+          "recovered": false
+        }
+      ],
+      "reference_sha256": "3b356ecbd3a6b058d1eecf0700a7b6a28cd058d0ea72c6487a932a7fcce631f0"
+    },
+    {
+      "search_id": "023",
+      "status": "returned",
+      "chosen": "pose_1",
+      "opportunity": "first_at_risk",
+      "change": "kept_success",
+      "poses": [
+        {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 1.0353277258916613,
+          "recovered": true
+        },
+        {
+          "pose_id": "pose_2",
+          "rank": 2,
+          "rmsd": 8.01410777161126,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_3",
+          "rank": 3,
+          "rmsd": 8.009715701883557,
+          "recovered": false
+        },
+        {
+          "pose_id": "pose_4",
+          "rank": 4,
+          "rmsd": 7.807981777482578,
+          "recovered": false
+        }
+      ],
+      "reference_sha256": "3b356ecbd3a6b058d1eecf0700a7b6a28cd058d0ea72c6487a932a7fcce631f0"
+    }
+  ]
+}
