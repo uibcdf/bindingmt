@@ -689,8 +689,8 @@ None of the three W21 matches passed the two-sided N/O criterion.
 [Join the seven models](../examples/binding_cases/compare_water_docking.md)
 with `compare_water_docking`. The [31 December checkpoint](validation/data/docking_workflows_2026-12-31/README.md)
 separates crossed probe budgets, mode sensitivity, the paired analogue
-study and six registered structures. Next qualify the source chemistry
-for that panel and have PharmacophoreMT test the atom maps and roles.
+study and six registered structures. [Independent ligand checks](validation/data/independent_panel_2026-12-31/README.md#states)
+now cover all six. PharmacophoreMT still owns its independent review.
 For [BindingMT #130](https://git.uibcdf.org/MolI/bindingmt/issues/130),
 preserve the [18 dry searches](pending_proposals/independent_redocking_panel.md)
 and keep outcomes separate until choices are frozen. Use the
@@ -698,11 +698,12 @@ and keep outcomes separate until choices are frozen. Use the
 [follow-up measurements](validation/data/docking_followup_2026-12-31/README.md)
 for review. The [integrated guide](https://git.uibcdf.org/MolI/bindingmt/commit/a2b84ecdaa4e8c35e5d7544d56c534be4c51d226)
 and source passed all 4,822 tests. [The receiving contract](pending_proposals/independent_redocking_panel.md#registered-receiver)
-keeps heavy-atom searches separate from outcomes. The next scientific
-decision belongs to BindingMT. Review the states of 62W and FNU while
-retaining both high-bridge entries. Three operations have optional
-Recorda views. Continue
-with the individual water evaluator under [BindingMT #127](https://git.uibcdf.org/MolI/bindingmt/issues/127).
+keeps heavy-atom searches separate from outcomes. [The real search table](validation/data/independent_panel_2026-12-31/README.md#blind-handoff)
+keeps both high-bridge entries and all nine unavailable searches.
+PharmacophoreMT next confirms its overlap review and commits choices
+before BindingMT measures outcomes. Four operations offer optional
+Recorda views. Review the remaining individual geometry screen under
+[BindingMT #127](https://git.uibcdf.org/MolI/bindingmt/issues/127).
 [Compare methods](validation/water_docking.md#comparing-the-approaches)
 with separate measures of site recovery, ligand sampling and ranking.
 

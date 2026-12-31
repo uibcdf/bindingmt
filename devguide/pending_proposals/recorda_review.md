@@ -20,7 +20,7 @@ supersedes: []
 
 ## What
 
-**Water classification, comparison and core motion offer native capture.** The current BindingMT
+**Water classification, evaluation, comparison and core motion offer native capture.** The current BindingMT
 result and its audit carry scientific evidence. A Recorda view of
 an individual MolSysMT operation covers that provider's decision.
 For example, the [solvent check](../validation/data/free_energy_solvent_2026-12-26/README.md)
@@ -38,9 +38,14 @@ The [1IEP evaluator](../../examples/binding_cases/evaluate_water_sites.md)
 adds a public comparison decision to the saved-result family. BindingMT
 chooses the retained population, mutual matching rule and interpretation
 of an empty reference. MolSysMT supplies the two projections, atom
-selection and minimum distances. The existing Recorda exercise below
-covers the classifier. The single-run `evaluate_water_sites` is still outside
-native recording.
+selection and minimum distances. The [evaluation replay](../validation/data/independent_panel_2026-12-31/README.md#water-evaluation)
+reopens each of the three evaluation parents, with eight child operations
+per call. Recorda omits structured values in ordinary scalar parameters.
+Both evaluation and comparison now record the numeric thresholds in Å
+in explicitly named scalar fields. Retain the earlier omission as evidence.
+An empty reference yields null comparison counts. Keep all reference
+metadata, coordinates, axes and individual site observations outside the
+parent summary.
 
 ## Native water decision on 31 December 2026
 
@@ -124,8 +129,8 @@ passed all 4,822 tests. The native decision review remains open.
 
 On changes to a public decision family, provider or recording capability,
 update the relevant row and repeat the applicable procedure. BindingMT
-should next review native capture at the single-run water evaluation decision
-with the optional provider and dependency rules. Test single execution,
+should next review `screen_water_sites` as the remaining individual
+geometry decision under the optional provider and dependency rules. Test single execution,
 ordinary and explicit calls, a borrowed session, disabled detail,
 exclusion, rejection and bounded output. Reopen the native parent by ID,
 verify its method, inputs, policy and result against child IDs and check

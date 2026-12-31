@@ -7,7 +7,11 @@ the [choice protocol](pending_proposals/independent_redocking_panel.md)
 before providing any reference data to a receiver. Reopen
 `docking-followup-20261231/run.json` after [verifying the manifest](validation/data/docking_followup_2026-12-31/README.md#local-evidence-and-review).
 The [artificial example](validation/data/docking_followup_2026-12-31/README.md#blind-exchange-control)
-tests both processes. Real exchange awaits state and overlap review.
+tests both processes. The [independent panel](validation/data/independent_panel_2026-12-31/README.md)
+now includes nine real searches. Supply only the verified search file
+to PharmacophoreMT. Wait for its overlap confirmation and committed
+choice digest before releasing any measurements. The same checkpoint
+includes the paired isobutyl repeat and three Recorda evaluation receipts.
 
 Use Forgejo `main` and the local editable suite in `MolI_dev@3.14` for
 [current development](ROADMAP.md#current-operational-plan). Resume the
@@ -76,8 +80,8 @@ Use `results/gal-amide/poses.json` and the matching `reference_nm.npy`
 for the first PharmacophoreMT readback. In `results/extended/` the eight
 free repeats have the same layout. Seven converged. Keep the three-water
 isobutyl endpoint flagged alongside all original status 1 endpoints.
-Prioritize independent pose and role checks, then explicit chemistry on
-the six frozen candidates. Preserve the [18 dry slots and the separate
+Prioritize independent pose and role checks. Revisit the three interrupted
+backbones separately for any future water comparison. Preserve the [18 dry slots and the separate
 reference ledger](pending_proposals/independent_redocking_panel.md).
 The [source repeat](validation/data/docking_followup_2026-12-31/README.md#source-qualification)
 passed all 4,822 tests with the integrated guide. Check the queue

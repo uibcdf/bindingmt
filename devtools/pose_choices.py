@@ -128,6 +128,7 @@ def _search(slot, source, registered):
             isinstance(key, str)
             and key.strip()
             and key not in seen
+            and type(p['rank']) is int
             and p['rank'] == rank
             and p['metadata']['pose_atom_order'] == 'verified_pdbqt_order',
             'Require distinct named poses in native PDBQT order.',

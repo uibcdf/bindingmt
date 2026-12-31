@@ -1,0 +1,91 @@
+{
+  "frame": "galectin-3/thiolactose/29",
+  "trace_sha256": "fbedab66f9c47ed4d8aa80e88028c60911ea3eb7b38c9e574e2c8df02ba81195",
+  "excluded": 129,
+  "selected": 364,
+  "selection_waters": [
+    [
+      8926,
+      8927,
+      8928
+    ],
+    [
+      8929,
+      8930,
+      8931
+    ],
+    [
+      19261,
+      19262,
+      19263
+    ]
+  ],
+  "n_candidates": 431,
+  "h49_h8927_angstrom": {
+    "129": 0.3241895951026886,
+    "364": 3.4266727635923
+  },
+  "selected_minimum_angstrom": 1.926015498296464,
+  "original_minimum_angstrom": 0.3241895951026886,
+  "registration_sha256": "01098021a27f448e1af58a51173f7f0e00d7118daf3b06eb2da17fb14ee67d5e",
+  "paired_sha256": "de2cb0f334d92a74fd35241eeb37b08c547ec570e93519956ea2224cb15b089a",
+  "observations": [
+    {
+      "id": "isobutyl-364-3-free",
+      "waters": [
+        [
+          8926,
+          8927,
+          8928
+        ],
+        [
+          8929,
+          8930,
+          8931
+        ],
+        [
+          19261,
+          19262,
+          19263
+        ]
+      ],
+      "status": {
+        "code": 0,
+        "reason": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "iterations": 1038,
+        "evaluations": 1069,
+        "gradient": 0.0008094540865099531,
+        "energy_decreased": true
+      },
+      "rmsd_angstrom": 4.732914111332397,
+      "max_angstrom": 9.202836861391875,
+      "max_source": 2270
+    },
+    {
+      "id": "isobutyl-364-2-free",
+      "waters": [
+        [
+          8926,
+          8927,
+          8928
+        ],
+        [
+          8929,
+          8930,
+          8931
+        ]
+      ],
+      "status": {
+        "code": 0,
+        "reason": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "iterations": 1131,
+        "evaluations": 1164,
+        "gradient": 0.000836953253512629,
+        "energy_decreased": true
+      },
+      "rmsd_angstrom": 4.48367229880135,
+      "max_angstrom": 8.826651361774557,
+      "max_source": 2270
+    }
+  ]
+}

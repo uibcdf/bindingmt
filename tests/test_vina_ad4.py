@@ -470,6 +470,108 @@ def test_refuse_water_screen_cutoffs(classified, options):
         bmt.screen_water_sites(result, report, **options)
 
 
+def test_evaluation_recording_is_optional(classified, crystal, monkeypatch):
+    from bindingmt import water_evaluation
+    from bindingmt._private import recording
+    from bindingmt._private.smonitor import LibraryNotFoundError
+
+    _, result, report = classified
+    monkeypatch.setitem(sys.modules, 'recorda', None)
+    args = (result, report, crystal)
+    expected = bmt.evaluate_water_sites(*args, selection=[1])
+    assert expected['poses'][0]['matches']
+    monkeypatch.setattr(
+        water_evaluation, '_evaluate', lambda *a: pytest.fail('Unexpected work')
+    )
+    for invalid in (1, None, 'yes'):
+        with pytest.raises(ArgumentError):
+            bmt.evaluate_water_sites(*args, selection=[1], return_recorda=invalid)
+    monkeypatch.setattr(recording, '_recording_provider', lambda: object())
+    with pytest.raises(LibraryNotFoundError):
+        bmt.evaluate_water_sites(*args, selection=[1], return_recorda=True)
+
+
+def test_record_water_evaluation(classified, crystal, monkeypatch, tmp_path):
+    rec = pytest.importorskip('recorda')
+    from bindingmt import water_evaluation
+
+    _, result, report = classified
+    native = water_evaluation._evaluate
+    calls = []
+
+    def count(*args):
+        calls.append(1)
+        return native(*args)
+
+    monkeypatch.setattr(water_evaluation, '_evaluate', count)
+    monkeypatch.setenv('RECORDA_JOURNAL_DIR', str(tmp_path / 'own'))
+
+    def invoke(selection, cutoff='60 pm', **options):
+        return bmt.evaluate_water_sites(
+            result,
+            report,
+            crystal,
+            selection=selection,
+            site_cutoff=cutoff,
+            reference_info={'frame': 'private-frame-id'},
+            **options,
+        )
+
+    with puw.context(standard_units=['pm', 'fs']):
+        expected = invoke([2, 1])
+        assert not (tmp_path / 'own').exists()
+        actual, view = invoke([2, 1], return_recorda=True)
+    assert expected == actual and len(calls) == 2
+    assert rec.inspect_operation(view.journal_path, view.operation_id) == view
+    root = view.operations[0]
+    assert root['name'] == 'bindingmt.evaluate_water_sites'
+    assert root['parameters']['site_cutoff_angstrom'] == pytest.approx(0.6)
+    summary = root['outputs']['decision']
+    assert summary['site_occurrences'] == dict(
+        retained=1, matches=1, unmatched=0, missed=1
+    )
+    assert summary['reference_oxygens'] == 2
+    assert summary['classification_sha256'] == expected['classification_sha256']
+    assert 'private-frame-id' not in view.journal_path.read_text()
+    with rec.session('caller', path=tmp_path / 'borrowed'):
+        with rec.call('before'):
+            pass
+        empty, absent = invoke('atom_name=="missing"', return_recorda=True)
+        _, miss = invoke([1], '0.1 angstrom', return_recorda=True)
+        with rec.call('after'):
+            pass
+    assert not {'before', 'after'}.intersection(op['name'] for op in absent.operations)
+    assert empty['poses'][0]['status'] == 'no_reference'
+    summary = absent.operations[0]['outputs']['decision']
+    assert summary['reference_status'] == {'no_reference': 1}
+    assert summary['site_occurrences'] == dict(
+        retained=1, matches=None, unmatched=None, missed=None
+    )
+    assert miss.operations[0]['outputs']['decision']['site_occurrences'] == dict(
+        retained=1, matches=0, unmatched=1, missed=1
+    )
+    with rec.session(
+        'ignored',
+        path=tmp_path / 'ignored',
+        capture_policy=rec.CapturePolicy(profiles=['other']),
+    ):
+        _, view = invoke([1], return_recorda=True)
+        assert view.status == 'excluded_by_policy'
+    with rec.session(
+        'limited',
+        path=tmp_path / 'limited',
+        capture_policy=rec.CapturePolicy(outputs=False),
+    ):
+        _, view = invoke([1], return_recorda=True)
+        assert not view.operations[0]['outputs']
+    with rec.session('failed', path=tmp_path / 'rejection'):
+        with pytest.raises(ArgumentError):
+            invoke([0], return_recorda=True)
+    failed = rec.inspect(tmp_path / 'rejection').operations[0]
+    assert failed['outputs']['rejection']['argument'] == 'selection'
+    assert len(calls) == 7
+
+
 def test_evaluate_saved_water_sites(classified, crystal):
     record, result, report = classified
     original = deepcopy(report)
@@ -830,6 +932,12 @@ def test_comparison_capture_keeps_missing_distinct(
 
     monkeypatch.setattr(water_comparison, 'screen_water_sites', count)
     out, view = bmt.compare_water_docking(runs, return_recorda=True)
+    assert view.operations[0]['parameters']['overlap_cutoff_angstrom'] == pytest.approx(
+        2.03
+    )
+    assert view.operations[0]['parameters']['contact_cutoff_angstrom'] == pytest.approx(
+        3.5
+    )
     assert expected == out and len(calls) == 1
     assert rec.inspect_operation(view.journal_path, view.operation_id) == view
     root = view.operations[0]

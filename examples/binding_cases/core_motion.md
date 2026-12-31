@@ -107,3 +107,21 @@ illustrates why the treatment matters. With two waters the amide has
 one direct Arg144 contact under restraint and two after free relaxation,
 when the Trp181 path is incomplete. Inspect the starting clashes and
 optimizer status before interpreting these changes.
+
+## Check sensitivity to the starting pose
+
+Repeat each water inventory with the same new conformer and the same
+iteration budget. Preserve the original pair, including the iteration stop.
+
+| Isobutyl start | Waters | Iterations | Optimizer status | Core RMS displacement (Å) |
+| --- | ---: | ---: | --- | ---: |
+| 129 | 3 | 1,500 | limit | 4.159 |
+| 129 | 2 | 763 | converged | 2.018 |
+| 364 | 3 | 1,038 | converged | 4.733 |
+| 364 | 2 | 1,131 | converged | 4.484 |
+
+[How we chose the new start](../../devguide/validation/data/independent_panel_2026-12-31/README.md#paired-start)
+matters here. We used the largest minimum separation of the added arm from
+the protein and all three waters. Both minimizations then converged, with
+a large change in core position. Using only this pair to decide which water
+to keep would favor the conditions used to choose the start.

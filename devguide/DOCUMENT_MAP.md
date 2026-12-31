@@ -39,6 +39,8 @@ show where geometric checks and reference matches differ.
 or [measure mapped cores](../examples/binding_cases/core_motion.md).
 [Freeze pose choices](../examples/binding_cases/pose_choices.md) and
 [check the follow-up](validation/data/docking_followup_2026-12-31/README.md).
+For the registered real searches, receipt hashes, paired start and
+evaluation replay, [start here](validation/data/independent_panel_2026-12-31/README.md).
 The [worked studies](validation/data/docking_workflows_2026-12-31/README.md) also cover cap assignment, the Jupyter
 camera, crossed probe settings, the S1 panel and mode sensitivity.
 The [1UW6 reference map](validation/data/nct_2026-12-28/README.md#which-atoms-count)

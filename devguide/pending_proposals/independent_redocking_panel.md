@@ -85,8 +85,21 @@ Reopen both ledgers and reconcile each slot and pose with the frozen
 inputs and choices. Preserve empty categories and report losses as well
 as gains. [The source tool](../../examples/binding_cases/pose_choices.md)
 reproduces every measurement of the [historical control](../validation/data/docking_followup_2026-12-31/README.md#search-handoff).
-All 18 registered slots remain unadmitted. The next action is to
-resolve the [six receptor and ligand states](../validation/data/docking_followup_2026-12-31/README.md#admission)
-under [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2).
-Review the prepared hashes and ordered maps before supplying an
-independent panel. No new choices or recoveries have been measured.
+
+## Real panel on 31 December 2026
+
+[The state review](../validation/data/independent_panel_2026-12-31/README.md#states)
+admits 3MQD, 5HKO and 3SSJ under the registered dry protein and rigid
+ligand hypotheses. Observed peptide gaps keep all nine slots of the
+other three targets unavailable. [The search table](../validation/data/independent_panel_2026-12-31/README.md#blind-handoff)
+has nine returns, including two singletons. All 16 poses retain their
+native ranks. The producer checks the actual ordered maps against the
+pre-search receipt and across seeds.
+
+[PharmacophoreMT #214](https://git.uibcdf.org/MolI/pharmacophoremt/issues/214)
+owns independent overlap confirmation and the choice commitment.
+Withhold the producer archive. BindingMT should check that separate
+commitment before calculating any reference outcome. No conclusion
+about choice quality follows from the return counts. A new receptor
+policy for the three incomplete chains would require a separate study.
+Keep the current denominator.

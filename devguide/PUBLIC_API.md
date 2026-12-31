@@ -555,7 +555,7 @@ source digests and any caller-declared reference information.
 This operation neither samples a pose nor verifies a claimed restraint.
 
 `evaluate_water_sites(result, classification, reference, *, selection,
-site_cutoff='1.5 angstrom', reference_info=None)` accepts the same
+site_cutoff='1.5 angstrom', reference_info=None, return_recorda=False)` accepts the same
 captured result and its `classify_water_sites` report. It checks the
 input and output projections, model identities, ranks, coordinates,
 site decisions and totals. No engine or processor runs. The caller
@@ -576,6 +576,16 @@ records under `bindingmt.water_sites.` hold `site_cutoff`,
 empty. An empty reference yields `status="no_reference"` and null
 unmatched populations. With reference oxygens and no retained sites,
 all selected oxygens are missed. See the [1IEP transfer check](validation/data/iep_transfer_2026-12-29/README.md).
+
+With `return_recorda=True`, receive the same report together with the
+operation view. The `autodock4_water_site_evaluation` profile records
+the cutoff in Å, method, tie policy, reference population, counts by status,
+per-pose occurrence totals and digests of classification and evaluation.
+Match, unmatched and missed totals remain null in the absence of compared
+poses. A [replay with Recorda](validation/data/independent_panel_2026-12-31/README.md#water-evaluation)
+checks the scalar parameters `site_cutoff_angstrom` for this operation and
+`overlap_cutoff_angstrom` and `contact_cutoff_angstrom` for the comparator.
+Scientific reports continue to use PyUnitWizard quantity records.
 
 `screen_water_sites(result, classification, *, overlap_cutoff='2.03 angstrom',
 contact_cutoff='3.5 angstrom')` checks the same hydrated result and

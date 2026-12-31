@@ -3,7 +3,10 @@
 For 0.6.0, follow the [current development plan](ROADMAP.md#current-operational-plan)
 using the local editable suite in `MolI_dev@3.14`.
 [Continue with pose choices and reference custody](../examples/binding_cases/pose_choices.md)
-or [review the follow-up](validation/data/docking_followup_2026-12-31/README.md).
+or [reopen the independent panel](validation/data/independent_panel_2026-12-31/README.md).
+Nine dry searches returned 16 poses. The receiver owns the next blind
+choice. See the [earlier controls](validation/data/docking_followup_2026-12-31/README.md)
+for the artificial exchange and 24-search historical replay.
 The [31 December checkpoint](validation/data/docking_workflows_2026-12-31/README.md) covers the water comparator,
 mapped scaffolds, analogue controls, viewer, provenance and admission of
 the next panel. [Compare saved searches](../examples/binding_cases/compare_water_docking.md)

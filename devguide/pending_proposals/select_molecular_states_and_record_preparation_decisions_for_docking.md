@@ -17,6 +17,19 @@ supersedes: []
 **Reported:** 2026-09-22, from the MolSysMT–BindingMT Vina preparation and conversion review.
 **Status:** Partial; BindingMT Core MVP work.
 
+## Independent dry states on 31 December 2026
+
+[BindingMT #130](https://git.uibcdf.org/MolI/bindingmt/issues/130)
+uses [six checked ligand hypotheses and three dry receptors](../validation/data/independent_panel_2026-12-31/README.md#states).
+The source conflicts for 62W and FNU remain on the deposited pathway.
+Independent models retain named heavy-atom correspondence and pass both
+canonical descriptors, stereo, fixed H and writer checks. Two assembly
+partners enter the pocket. The next preparation decision under
+[BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2)
+is how to address the three interrupted chains and the retained-water
+inventories for a separate paired comparison. Preserve the dry
+registration, all refusals and the original CCD evidence.
+
 ## Fixed waters in rigid receptors
 
 28 December 2026 · [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2)

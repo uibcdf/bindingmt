@@ -43,7 +43,7 @@ found eight geometric candidates among 36 retained rows across both
 pockets. The three recurring oxygen matches fall outside that set.
 [The comparison and source checks](validation/data/docking_workflows_2026-12-31/README.md)
 join decisions by seed and pose, preserving missing references. The
-[classifier, comparison and core measurement](pending_proposals/recorda_review.md)
+[classifier, evaluator, comparison and core measurement](pending_proposals/recorda_review.md)
 offer optional native Recorda capture. [The next checks](validation/data/docking_followup_2026-12-31/README.md)
 cover ligand motion and pose handoff. [Core motion](pending_proposals/compare_core_constrained_water_poses.md)
 uses supplied axes and an external relaxation study. Reopen the 24
@@ -51,7 +51,10 @@ endpoints and eight free repeats in PharmacophoreMT. Review convergence and chem
 before interpreting contacts. Complete the six-target preparation
 before testing water policies. The [first versus later pose protocol](pending_proposals/independent_redocking_panel.md)
 reserves the 18 dry slots. The [two-table exercise](validation/data/docking_followup_2026-12-31/README.md#blind-exchange-control)
-passes on artificial coordinates. Keep the reference ledger separate.
+passes on artificial coordinates. [The real receiver input](validation/data/independent_panel_2026-12-31/README.md)
+has nine returns and nine unavailable slots. Require an independently
+committed choice checksum before reference evaluation. Preserve the
+paired start alongside the original convergence failure.
 The [source repeat](validation/data/docking_followup_2026-12-31/README.md#source-qualification)
 passed 4,822 tests without skips. Hosted evidence remains open.
 

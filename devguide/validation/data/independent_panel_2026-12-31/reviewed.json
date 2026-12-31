@@ -1,0 +1,51 @@
+{
+  "frozen_sha256": "9480f900e65efccca6e8fb426f4056b08902affc575ca49b7ac8ab40661d1e05",
+  "distances_angstrom": {
+    "3MQD/A/3MQ": [
+      {
+        "copy": 0,
+        "nearest_heavy": 3.1585561574871504,
+        "nearest_repaired": [
+          17.232792315814642,
+          23.369963906690145,
+          20.56468645518331,
+          29.04992566255549
+        ],
+        "nearest_cap": null
+      },
+      {
+        "copy": 1,
+        "nearest_heavy": 2.4829153317563892,
+        "nearest_repaired": [
+          25.70570936154339,
+          22.795013541489926,
+          31.472861043038833,
+          42.41782984271457
+        ],
+        "nearest_cap": null
+      }
+    ],
+    "5HKO/A/62W": [
+      {
+        "copy": 0,
+        "nearest_heavy": 2.5720835911766162,
+        "nearest_repaired": [],
+        "nearest_cap": 21.65346734406856
+      }
+    ],
+    "3SSJ/A/FNU": [
+      {
+        "copy": 0,
+        "nearest_heavy": 2.5748553357421837,
+        "nearest_repaired": [],
+        "nearest_cap": 20.151264961470297
+      },
+      {
+        "copy": 1,
+        "nearest_heavy": 2.6359472680613316,
+        "nearest_repaired": [],
+        "nearest_cap": 44.5323901724982
+      }
+    ]
+  }
+}

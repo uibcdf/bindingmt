@@ -82,6 +82,9 @@ with TemporaryDirectory() as tmp:
         checked, view = bmt.compare_water_docking(runs, return_recorda=True)
     assert checked == report
     reopened = recorda.inspect_operation(journal, view.operation_id)
+    parameters = reopened.operations[0]["parameters"]
+    assert parameters["overlap_cutoff_angstrom"] == 2.03
+    assert parameters["contact_cutoff_angstrom"] == 3.5
     counts = reopened.operations[0]["outputs"]["decision"]
     assert counts["reference_status"] == {"compared": 5}
     assert counts["site_occurrences"]["matches"] == 3

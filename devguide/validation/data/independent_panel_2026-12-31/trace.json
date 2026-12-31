@@ -1,0 +1,232 @@
+{
+  "1IEP-123": {
+    "name": "bindingmt.evaluate_water_sites",
+    "implementation": {
+      "package": "bindingmt",
+      "version": "0.5.0+33.g69d88cc5.dirty"
+    },
+    "parameters": {
+      "method": "mutual_nearest",
+      "tie_policy": "first_local_position",
+      "provider": "molsysmt.structure",
+      "pbc": false,
+      "site_cutoff_angstrom": 1.5
+    },
+    "inputs": {
+      "reference": "selected_water_oxygens",
+      "sites": "retained"
+    },
+    "summary": {
+      "poses": 2,
+      "reference_oxygens": 15,
+      "reference_status": {
+        "compared": 2
+      },
+      "site_occurrences": {
+        "retained": 13,
+        "matches": 1,
+        "unmatched": 12,
+        "missed": 29
+      },
+      "classification_sha256": "a7b5ccf60e44785df6fe3b8a3d95fb0f51f1775b26f66f9aff8b195360d1bba8",
+      "report_sha256": "7e3e48e1ac5ee57a87b438e32053365172b9961d42f0fb661e935ea1bb4ef68d",
+      "omitted": [
+        "coordinates",
+        "selection",
+        "reference_info",
+        "pose_ids",
+        "site_rows"
+      ]
+    },
+    "children": [
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert"
+    ]
+  },
+  "1IEP-124": {
+    "name": "bindingmt.evaluate_water_sites",
+    "implementation": {
+      "package": "bindingmt",
+      "version": "0.5.0+33.g69d88cc5.dirty"
+    },
+    "parameters": {
+      "method": "mutual_nearest",
+      "tie_policy": "first_local_position",
+      "provider": "molsysmt.structure",
+      "pbc": false,
+      "site_cutoff_angstrom": 1.5
+    },
+    "inputs": {
+      "reference": "selected_water_oxygens",
+      "sites": "retained"
+    },
+    "summary": {
+      "poses": 1,
+      "reference_oxygens": 15,
+      "reference_status": {
+        "compared": 1
+      },
+      "site_occurrences": {
+        "retained": 6,
+        "matches": 1,
+        "unmatched": 5,
+        "missed": 14
+      },
+      "classification_sha256": "b695ef577b23649553e04f0ecb2ef0b9236c24cb943032e700ad0517cc9bf6fe",
+      "report_sha256": "800b06ae20add3038016d002b90d04facb9b09a30596dae97b0bd1709129834e",
+      "omitted": [
+        "coordinates",
+        "selection",
+        "reference_info",
+        "pose_ids",
+        "site_rows"
+      ]
+    },
+    "children": [
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert"
+    ]
+  },
+  "1IEP-125": {
+    "name": "bindingmt.evaluate_water_sites",
+    "implementation": {
+      "package": "bindingmt",
+      "version": "0.5.0+33.g69d88cc5.dirty"
+    },
+    "parameters": {
+      "method": "mutual_nearest",
+      "tie_policy": "first_local_position",
+      "provider": "molsysmt.structure",
+      "pbc": false,
+      "site_cutoff_angstrom": 1.5
+    },
+    "inputs": {
+      "reference": "selected_water_oxygens",
+      "sites": "retained"
+    },
+    "summary": {
+      "poses": 2,
+      "reference_oxygens": 15,
+      "reference_status": {
+        "compared": 2
+      },
+      "site_occurrences": {
+        "retained": 14,
+        "matches": 1,
+        "unmatched": 13,
+        "missed": 29
+      },
+      "classification_sha256": "b7d005bdacf776aa743311750317e7579956e6b37bd70853f559f997b466a168",
+      "report_sha256": "58b88e87fe11f007552329db7bd57244792b072a3b0a0f0942e0b48f17603f58",
+      "omitted": [
+        "coordinates",
+        "selection",
+        "reference_info",
+        "pose_ids",
+        "site_rows"
+      ]
+    },
+    "children": [
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert"
+    ]
+  },
+  "comparison": {
+    "name": "bindingmt.compare_water_docking",
+    "implementation": {
+      "package": "bindingmt",
+      "version": "0.5.0+33.g69d88cc5.dirty"
+    },
+    "parameters": {
+      "method": "screen_and_reconcile",
+      "geometry_provider": "molsysmt.structure",
+      "axes": "run_seed_pose_model_serial",
+      "overlap_cutoff_angstrom": 2.03,
+      "contact_cutoff_angstrom": 3.5
+    },
+    "inputs": {
+      "supplied_runs": 4
+    },
+    "summary": {
+      "runs": 4,
+      "poses": 7,
+      "reference_status": {
+        "not_supplied": 2,
+        "compared": 5
+      },
+      "ligand_poses": 5,
+      "site_occurrences": {
+        "retained": 36,
+        "displaced": 12,
+        "unresolved": 1,
+        "overlapping": 18,
+        "candidates": 8,
+        "matches": 3
+      },
+      "report_sha256": "4f4aea4d4ef4a388301c1eada0070dcefd01aa979d870c74c92c06a8815c1af5",
+      "omitted": [
+        "run_names",
+        "pose_ids",
+        "coordinates",
+        "reference_info",
+        "site_rows"
+      ]
+    },
+    "children": [
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.form.string_pdbqt_text.read_hydrated_poses",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert",
+      "molsysmt.convert"
+    ]
+  }
+}

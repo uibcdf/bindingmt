@@ -8,6 +8,7 @@ all source captures, inventories, references and digests on the producer side.
 import json
 from hashlib import sha256
 
+import molsysmt as msm
 import numpy as np
 import pyunitwizard as puw
 
@@ -54,25 +55,44 @@ def _donors(inventory, receptor, unit):
     _require(isinstance(inventory, list), 'Supply donor pairs, an empty list or None.')
     rows = []
     seen = set()
+    parents = {}
+    written = set(receptor)
     for pair in inventory:
         d, h = pair['heavy_index'], pair['hydrogen_index']
         _require(
-            all(type(i) is int and i in receptor for i in (d, h))
+            all(type(i) is int and i in written for i in (d, h))
             and d != h
             and h not in seen
+            and h not in parents
+            and d not in seen
             and pair['element'] in ('O', 'N'),
             'Check donor identities against the written receptor.',
         )
         seen.add(h)
         xyz = _xyz(pair['coordinates'], 2)
+        values = puw.get_value(xyz, to_unit=unit).tolist()
+        identity = (pair['element'], values[0])
+        _require(
+            parents.setdefault(d, identity) == identity, 'Inconsistent donor parent.'
+        )
         rows.append(
             dict(
                 heavy_id=f'R{d}',
                 hydrogen_id=f'R{h}',
                 element=pair['element'],
-                xyz=puw.get_value(xyz, to_unit=unit).tolist(),
+                xyz=values,
             )
         )
+    if rows:
+        pairs = puw.quantity([[r['xyz'] for r in rows]], unit)
+        lengths = msm.structure.get_distances(
+            pairs[:, :, 0, :],
+            molecular_system_2=pairs[:, :, 1, :],
+            pairs=True,
+            pbc=False,
+        )
+        nm = puw.get_value(lengths, to_unit='nm')
+        _require(np.all((nm > 0.07) & (nm < 0.14)), 'Invalid donor bond length.')
     return rows
 
 
@@ -143,12 +163,20 @@ def _project(registration, sources, reviewed, unit):
     panel = search_ledger(slots, inputs, protocol=plan['protocol'])
     searches = []
     axes = {}
+    observed = {}
     for slot, row in zip(slots, panel['searches'], strict=True):
         key = row['search_id']
         source = sources[key]
         status = _DISPOSITION[source] if isinstance(source, str) else row['status']
         item = dict(search_id=key, status=status)
         if not isinstance(source, str):
+            target = slot['key']
+            actual = row['input_indices']
+            pinned = reviewed[target].get('input_indices', actual)
+            _require(
+                actual == pinned == observed.setdefault(target, actual),
+                'Changed writer map for a registered target.',
+            )
             record, axis = _projection(
                 row, source['provenance']['backend_box'], reviewed[slot['key']], unit
             )
@@ -167,6 +195,9 @@ def write_searches(registration, sources, reviewed, destination, *, unit='angstr
     Inventory keys are input_sha256, backend_box, partner_elements keyed
     by stringified input index, and donors (None, [] or reviewed pairs).
     Donor pairs supply heavy_index, hydrogen_index, element and coordinates.
+    Include input_indices with the complete ordered receptor and partner
+    axes to check every capture against the pre-search writer maps.
+    Older inventories can only check consistency across seeds.
     Use input indices for all identities and the native receptor frame.
     """
     searches, _, _ = _project(registration, sources, reviewed, unit)
@@ -194,8 +225,11 @@ def _check_choices(table, searches, choices, digest):
                 and set(selected) == {'first', 'center', 'directional'}
                 and selected['first'] == 1
                 and all(
-                    (rank is None and rule == 'directional' and query['donors'] is None)
-                    or (type(rank) is int and 0 <= rank <= len(query['poses']))
+                    (
+                        rank is None
+                        if rule == 'directional' and query['donors'] is None
+                        else type(rank) is int and 0 <= rank <= len(query['poses'])
+                    )
                     for rule, rank in selected.items()
                 ),
                 'Missing or invalid committed choices.',
@@ -207,6 +241,7 @@ def _check_choices(table, searches, choices, digest):
                 query.get(k) == answer.get(k)
                 for k in ('search_id', 'status', 'heavy_ids')
             )
+            and all(type(p['rank']) is int for p in answer['poses'])
             and [(p['pose_id'], p['rank']) for p in query.get('poses', [])]
             == [(p['pose_id'], p['rank']) for p in answer['poses']],
             'Mismatch between choices and returned poses.',
@@ -231,10 +266,19 @@ def write_outcomes(
     the independently recorded choice digest. Supply the references path
     separately. Each returned search needs its private pose and reference
     axes with ordered coordinates, or explicit null for unavailable data.
+    Alternatively supply a dictionary of registration target keys to paths
+    for targets with returns. Read each target reference once after checking
+    the commitment and use that same reference across its seeds.
     """
     table, panel, axes = _project(registration, sources, reviewed, unit)
     _check_choices(table, searches, choices, digest)
-    refs = _load(references.read_bytes())
+    if isinstance(references, dict):
+        targets = {target for target, _ in axes.values()}
+        _require(set(references) == targets, 'Expected one file per returned target.')
+        by_target = {key: _load(path.read_bytes()) for key, path in references.items()}
+        refs = {name: by_target[target] for name, (target, _) in axes.items()}
+    else:
+        refs = _load(references.read_bytes())
     _require(set(refs) == set(axes), 'Account for each returned search privately.')
     per_target = {}
     for key, (target, axis) in axes.items():

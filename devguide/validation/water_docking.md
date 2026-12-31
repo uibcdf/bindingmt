@@ -5,8 +5,12 @@ join AD4 results and oxygen references, cross probe settings and
 inspect the original PlaceWaters supplement. [Compare a new set of
 searches](../../examples/binding_cases/compare_water_docking.md) or
 [inspect supplied analogue cores](../../examples/binding_cases/core_motion.md).
-The six registered panel entries have deposits and declared targets.
-Admission still needs explicit chemical models and matched inputs.
+[The first dry panel](data/independent_panel_2026-12-31/README.md)
+preserves all six entries. Three admitted targets returned 16 poses in
+nine searches. Three interrupted backbones remain unavailable. These
+fixed-state positional controls do not compare water treatments.
+Use matched receptor states, boxes and ligand maps when registering
+the water arms. Keep native reference positions away from the chooser.
 
 28 December 2026 · [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2)
 · [Run a paired comparison](../../examples/binding_cases/compare_fixed_waters.md)

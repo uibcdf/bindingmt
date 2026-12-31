@@ -96,3 +96,23 @@ was excluded from the comparison. Inspect [all three seeds](../../devguide/valid
 without access to the local archive.
 Next [inspect W21 against both physical partners](screen_water_sites.md)
 to see why a positional match alone cannot establish a water bridge.
+
+## Keep a decision record
+
+With Recorda installed, add `return_recorda=True` to the call above and
+unpack `evaluation, view`. Reopen the decision with
+`recorda.inspect_operation(view.journal_path, view.operation_id)`.
+The first operation describes the matching rule and reports
+`parameters["site_cutoff_angstrom"]`. Read
+`outputs["decision"]["site_occurrences"]` on that operation.
+
+For seed 123 the two poses contribute 13 retained occurrences. One
+matches, 12 remain unmatched and 29 oxygen occurrences are missed.
+The same 15 observed oxygens enter **each** pose comparison. Zero
+matches means that a comparison failed to find a pair. A null count
+means there was no comparison. The summary omits the reference
+coordinates and individual site rows. Keep the full journal private
+because child operations have their own capture policies.
+
+[Reproduce all three evaluations](../../devguide/validation/data/independent_panel_2026-12-31/README.md#water-evaluation)
+or [compare the searches](compare_water_docking.md).

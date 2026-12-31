@@ -31,9 +31,10 @@ panel to estimate its benefit.
 
 ## Prepare a search ledger
 
-The following example runs on the six registered targets. All 18 slots
-currently await chemistry review. Run from the root with the local
-suite available.
+Run this coverage control from the root with the local suite available.
+It replays the initial snapshot in which all six entries were waiting
+for review. The [subsequent search inventory](../../devguide/validation/data/independent_panel_2026-12-31/summary.json)
+uses the same 18 identifiers.
 
 ```python
 from devtools.pose_choices import search_ledger, freeze_choices, evaluate_choices
@@ -120,7 +121,10 @@ Keep the general ledger above on the BindingMT side.
    each written ligand element by its input atom index. Map each eligible
    receptor donor and attached hydrogen in the same frame. Use an empty
    list for an inspected inventory with no eligible pair and `None` for
-   unavailable evidence.
+   unavailable evidence. Include `input_indices` with ordered `receptor`
+   and `partner` lists from the frozen writer maps. Matching input bytes
+   alone cannot detect a changed correspondence. Older inventories without
+   these lists only check consistency across seeds.
 2. Call `write_searches`. Send just its search file. It carries only
    eligible geometry, IDs and native ranks for the returned poses.
    Check the frame and confirm the recipient has no reference data.
@@ -130,8 +134,19 @@ Keep the general ledger above on the BindingMT side.
    reference file. The producer checks the commitment before opening
    the reference path. Its outcome file contains positional RMSDs,
    matching keys and statuses. Keep the private maps and observed
-   coordinates with BindingMT.
+   coordinates with BindingMT. When all seeds of a target share one
+   reference, pass a dictionary mapping each returned target key to
+   its private file path. Each file contains a single reference object.
+   Files stay unopened until the commitment passes.
 4. Use the [artificial exercise](../../devguide/validation/data/docking_followup_2026-12-31/blind_example.py)
    for a complete example. It uses the registered labels for format
    checks only. The artificial coordinates have no relationship to
    the six deposited complexes.
+
+The [real search inventory](../../devguide/validation/data/independent_panel_2026-12-31/summary.json)
+records every registered slot. Nine searches returned 16 poses. Two of
+those searches have no second pose to choose. Nine slots remain unavailable
+because the observed receptor backbones have gaps. Keep the unavailable
+slots when reporting coverage. A short return is still an executed search.
+See the [handoff procedure](../../devguide/validation/data/independent_panel_2026-12-31/README.md#blind-handoff)
+before using these inputs.

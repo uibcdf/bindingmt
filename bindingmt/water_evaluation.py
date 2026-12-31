@@ -11,6 +11,7 @@ from pyunitwizard.record import QuantityRecord, RecordError
 
 from bindingmt import water_sites as _sites
 from bindingmt._private.interface_records import _digest, _require
+from bindingmt._private.recording import record_decision
 from bindingmt._private.serialization import json_copy
 from bindingmt._private.smonitor import ArgumentError, signal
 from bindingmt.core.results import DockingResult
@@ -223,6 +224,31 @@ def _compare(pose, ids, reference, cutoff):
     )
 
 
+def _decision(report):
+    poses = report['poses']
+    compared = [p for p in poses if p['status'] == 'compared']
+
+    def occurrences(field):
+        if not compared:
+            return None
+        return sum(len(p[field]) for p in compared)
+
+    return dict(
+        poses=len(poses),
+        reference_oxygens=len(report['oxygen_indices']),
+        reference_status=dict(Counter(p['status'] for p in poses)),
+        site_occurrences=dict(
+            retained=sum(len(p['retained_serials']) for p in poses),
+            matches=occurrences('matches'),
+            unmatched=occurrences('unmatched_serials'),
+            missed=occurrences('missed_oxygen_indices'),
+        ),
+        classification_sha256=report['classification_sha256'],
+        report_sha256=_digest(report),
+        omitted=['coordinates', 'selection', 'reference_info', 'pose_ids', 'site_rows'],
+    )
+
+
 @signal(tags=['api', 'analysis', 'docking'])
 @arg_digest(config='bindingmt._argdigest')
 def evaluate_water_sites(
@@ -233,7 +259,8 @@ def evaluate_water_sites(
     selection,
     site_cutoff='1.5 angstrom',
     reference_info=None,
-) -> dict:
+    return_recorda: bool = False,
+) -> dict | tuple:
     """Compare retained W sites with observed water oxygens for each raw pose.
 
     Use the captured hydrated AD4 result, its classify_water_sites report
@@ -251,7 +278,34 @@ def evaluate_water_sites(
     and optional caller declaration reference_info. The caller owns frame
     correspondence and input authenticity. Inconsistent evidence raises
     ArgumentError. Provider errors propagate.
+
+    With return_recorda=True, return (report, operation_record). The
+    decision counts occurrences across poses. Match, unmatched and missed
+    totals are null if no pose was compared. The summary omits coordinates,
+    selection, reference metadata and individual sites.
     """
+    return record_decision(
+        'evaluate_water_sites',
+        'autodock4_water_site_evaluation',
+        return_recorda,
+        lambda: _evaluate(
+            result, classification, reference, selection, site_cutoff, reference_info
+        ),
+        _decision,
+        inputs=lambda: dict(reference='selected_water_oxygens', sites='retained'),
+        parameters=dict(
+            method='mutual_nearest',
+            tie_policy='first_local_position',
+            provider='molsysmt.structure',
+            pbc=False,
+            site_cutoff_angstrom=float(puw.get_value(site_cutoff, to_unit='angstrom')),
+        ),
+    )
+
+
+def _evaluate(
+    result, classification, reference, selection, site_cutoff, reference_info
+):
     report, _, _ = _validated_classification(result, classification)
     info = json_copy(reference_info, 'reference_info')
     ids, coords = _reference(reference, selection)

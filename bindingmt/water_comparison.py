@@ -322,8 +322,12 @@ def compare_water_docking(
             method='screen_and_reconcile',
             geometry_provider='molsysmt.structure',
             axes='run_seed_pose_model_serial',
-            overlap_cutoff=_length(overlap_cutoff, 'overlap_cutoff'),
-            contact_cutoff=_length(contact_cutoff, 'contact_cutoff'),
+            overlap_cutoff_angstrom=float(
+                puw.get_value(overlap_cutoff, to_unit='angstrom')
+            ),
+            contact_cutoff_angstrom=float(
+                puw.get_value(contact_cutoff, to_unit='angstrom')
+            ),
         ),
     )
 

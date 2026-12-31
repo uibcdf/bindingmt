@@ -92,9 +92,11 @@ budget reproduced every earlier checkpoint exactly. Seven converged.
 Isobutyl with all three waters reached the new limit with 4.159 Å
 core RMS displacement. Keep this pair flagged. [The trajectory and contacts](../validation/data/docking_followup_2026-12-31/README.md#galectin)
 show a 0.324 Å initial separation between H49 and H8927 in both
-inventories and persistent drift only in the three-water run. BindingMT
-should next register a paired start with that contact resolved before
-changing any stopping rule. PharmacophoreMT owns the independent role
+inventories and persistent drift only in the three-water run. [The registered paired start](../validation/data/independent_panel_2026-12-31/README.md#paired-start)
+uses index 364. Both arms converged under the original 1,500 limit.
+Their 4.733 and 4.484 Å core movements show sensitivity to the initial
+arm. BindingMT should next define a start panel independent of water
+selection before interpreting any inventory effect. PharmacophoreMT owns the independent role
 and direction checks for the amide. Retain both original inventories.
 
 ## Acceptance criteria

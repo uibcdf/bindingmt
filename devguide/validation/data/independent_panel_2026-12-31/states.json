@@ -1,0 +1,303 @@
+{
+  "3MQD/A/3MQ": {
+    "uniprot": "Q2YQQ9",
+    "crystal_sha256": "fdfb6d745859baf12ddc11de1264c13a2affc640ef0583cd29cab99fefccf98a",
+    "ccd_sha256": "4bc4a63dd95e82c25f7d19f73cb2b567c129e3f36c31bace17768a4c6d65a4ff",
+    "ligand": {
+      "heavy_atoms": 12,
+      "n_hydrogens": 7,
+      "formal_charge": 0,
+      "stereocenters": 0,
+      "aromaticity_changes": [],
+      "complete_matches": {
+        "CACTVS": 1,
+        "OpenEye OEToolkits": 1
+      }
+    },
+    "residues": 407,
+    "gaps": [],
+    "missing_side_chains": [
+      {
+        "group_id": "45",
+        "atoms": [
+          "CD",
+          "CG",
+          "CZ",
+          "NE",
+          "NH1",
+          "NH2"
+        ],
+        "nearest_ligand": 17.232792315814642
+      },
+      {
+        "group_id": "57",
+        "atoms": [
+          "CD",
+          "CG",
+          "OE1",
+          "OE2"
+        ],
+        "nearest_ligand": 23.369963906690145
+      },
+      {
+        "group_id": "208",
+        "atoms": [
+          "CD",
+          "CE",
+          "CG",
+          "NZ"
+        ],
+        "nearest_ligand": 20.56468645518331
+      },
+      {
+        "group_id": "376",
+        "atoms": [
+          "CD",
+          "CE",
+          "CG",
+          "NZ"
+        ],
+        "nearest_ligand": 29.04992566255549
+      }
+    ],
+    "extra_components": {
+      "CL": {
+        "n_atoms": 1,
+        "nearest_ligand": 14.523843327439197
+      },
+      "NA": {
+        "n_atoms": 2,
+        "nearest_ligand": 14.16316811310238
+      }
+    },
+    "assembly_copies": 2,
+    "status": "admitted",
+    "input_sha256": {
+      "receptor": "938ae832bcf0fdb5dafa3f7e853e42296b972dc8539794373546ae8aa4ad7cd8",
+      "partner": "5519a6746233c2e8da54e54213b68ce876401c4ca3256299508d00ab9a3a0a82"
+    },
+    "terminal": "carboxylate",
+    "nearest_by_copy": [
+      3.1585561574871504,
+      2.4829153317563892
+    ],
+    "n_donors": 1360,
+    "n_receptor": 7434,
+    "n_partner": 13,
+    "size_angstrom": [
+      18.716,
+      21.194,
+      22.415
+    ]
+  },
+  "2Y71/A/CB6": {
+    "uniprot": "P0A4Z6",
+    "crystal_sha256": "d60891154e72a25948f8e2e9785e9a9b68de6c2ef8c964f0ec47367dc941b711",
+    "ccd_sha256": "df3de7a800173813cc7d6032827437032cc8e2a1398204587a7a19a472ef56b6",
+    "ligand": {
+      "heavy_atoms": 24,
+      "n_hydrogens": 18,
+      "formal_charge": 0,
+      "stereocenters": 3,
+      "aromaticity_changes": [],
+      "complete_matches": {
+        "CACTVS": 1,
+        "OpenEye OEToolkits": 1
+      }
+    },
+    "residues": 138,
+    "gaps": [
+      {
+        "after": "17",
+        "before": "21",
+        "distance": 4.837956076691896,
+        "nearest_ligand": 5.376729210216935
+      }
+    ],
+    "missing_side_chains": [],
+    "extra_components": {
+      "NA": {
+        "n_atoms": 2,
+        "nearest_ligand": 11.230296345154922
+      },
+      "SO4": {
+        "n_atoms": 25,
+        "nearest_ligand": 15.145186099880055
+      }
+    },
+    "assembly_copies": 3,
+    "status": "not_admitted",
+    "reason": "discontinuous_peptide"
+  },
+  "4B78/A/KGG": {
+    "uniprot": "P56817",
+    "crystal_sha256": "be4c9bed261abe4e2ba0b70a05bc4f6bf6bf28e8b5f3dd946adda34dd4d11aee",
+    "ccd_sha256": "b3811dc8317a9aefa7ea4f98877b270e0df50cda63f1e3a280198572b270534b",
+    "ligand": {
+      "heavy_atoms": 28,
+      "n_hydrogens": 23,
+      "formal_charge": 0,
+      "stereocenters": 2,
+      "aromaticity_changes": [],
+      "complete_matches": {
+        "CACTVS": 2,
+        "OpenEye OEToolkits": 2
+      }
+    },
+    "residues": 372,
+    "gaps": [
+      {
+        "after": "157",
+        "before": "170",
+        "distance": 6.840805361943872,
+        "nearest_ligand": 10.375608174945697
+      }
+    ],
+    "missing_side_chains": [],
+    "extra_components": {},
+    "assembly_copies": 1,
+    "status": "not_admitted",
+    "reason": "discontinuous_peptide"
+  },
+  "4B35/A/4ME": {
+    "uniprot": "O74036",
+    "crystal_sha256": "29c9f0e00e152db9b42b3071e53f0724da579b8ca322a2d8db6dfe740b93b224",
+    "ccd_sha256": "692f6c03b01aaa56089d8f38695cd376bc18b0cf2e3195229996fedf517ee0d8",
+    "ligand": {
+      "heavy_atoms": 13,
+      "n_hydrogens": 9,
+      "formal_charge": 0,
+      "stereocenters": 0,
+      "aromaticity_changes": [],
+      "complete_matches": {
+        "CACTVS": 1,
+        "OpenEye OEToolkits": 1
+      }
+    },
+    "residues": 220,
+    "gaps": [
+      {
+        "after": "285",
+        "before": "308",
+        "distance": 17.66316350487647,
+        "nearest_ligand": 23.263421266013303
+      }
+    ],
+    "missing_side_chains": [],
+    "extra_components": {
+      "PO4": {
+        "n_atoms": 5,
+        "nearest_ligand": 19.735662061354823
+      }
+    },
+    "assembly_copies": 1,
+    "status": "not_admitted",
+    "reason": "discontinuous_peptide"
+  },
+  "5HKO/A/62W": {
+    "uniprot": "A0QYB3",
+    "crystal_sha256": "5133f594cdff85eda74cb6ed5ca69efc1ab2d3e0bc43d914e84663469bf1da1e",
+    "ccd_sha256": "6163f402921f959169290c03d2cf7d852e65894657316fa3a7e810c70ecb47cd",
+    "ligand": {
+      "heavy_atoms": 12,
+      "n_hydrogens": 14,
+      "formal_charge": 0,
+      "stereocenters": 4,
+      "aromaticity_changes": [],
+      "complete_matches": {
+        "CACTVS": 1,
+        "OpenEye OEToolkits": 1
+      }
+    },
+    "residues": 314,
+    "gaps": [],
+    "missing_side_chains": [],
+    "extra_components": {
+      "ACT": {
+        "n_atoms": 12,
+        "nearest_ligand": 18.05712241748391
+      },
+      "CL": {
+        "n_atoms": 9,
+        "nearest_ligand": 10.074064174899819
+      },
+      "IMD": {
+        "n_atoms": 25,
+        "nearest_ligand": 9.318807756360252
+      },
+      "ZN": {
+        "n_atoms": 15,
+        "nearest_ligand": 10.267476515678036
+      }
+    },
+    "assembly_copies": 1,
+    "status": "admitted",
+    "input_sha256": {
+      "receptor": "6b9f3c835a3b1c288b9d732b49b760b00707c323480a770bf8dc45cf851b301a",
+      "partner": "9724ba3b123278e460f76e739a2e94c1a05f15c365d8ab6ae804665c9c0fd834"
+    },
+    "terminal": "NME",
+    "nearest_by_copy": [
+      2.5720835911766162
+    ],
+    "n_donors": 507,
+    "n_receptor": 2817,
+    "n_partner": 18,
+    "size_angstrom": [
+      19.838,
+      19.895,
+      21.732
+    ]
+  },
+  "3SSJ/A/FNU": {
+    "uniprot": "O26232",
+    "crystal_sha256": "7c5ee64e126546fbf6c341d533dfd5ea2f42cd4e9b0da16db9ee3550c43701fe",
+    "ccd_sha256": "96ab92a0eed705870e768e587364940808847edf5c64d92ae89e5d39ef1aa3a8",
+    "ligand": {
+      "heavy_atoms": 23,
+      "n_hydrogens": 13,
+      "formal_charge": 0,
+      "stereocenters": 4,
+      "aromaticity_changes": [
+        "N1",
+        "C2",
+        "N2",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "complete_matches": {
+        "CACTVS": 2,
+        "OpenEye OEToolkits": 2
+      }
+    },
+    "residues": 214,
+    "gaps": [],
+    "missing_side_chains": [],
+    "extra_components": {
+      "GOL": {
+        "n_atoms": 6,
+        "nearest_ligand": 11.539588770835813
+      }
+    },
+    "assembly_copies": 2,
+    "status": "admitted",
+    "input_sha256": {
+      "receptor": "96508ddde3a23d4dfbbd927a63bf7c2b01f274a7ff07b915acd90e996436022d",
+      "partner": "b5760a1c0989e8d4633abaf9ff2e530b6b4676a82fd32e76abdcae037150b042"
+    },
+    "terminal": "NME",
+    "nearest_by_copy": [
+      2.5748553357421837,
+      2.6359472680613316
+    ],
+    "n_donors": 708,
+    "n_receptor": 3962,
+    "n_partner": 30,
+    "size_angstrom": [
+      24.23,
+      24.645,
+      21.743
+    ]
+  }
+}

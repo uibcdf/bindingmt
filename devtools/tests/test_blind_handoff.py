@@ -122,10 +122,85 @@ def test_check_maps_and_protocol_before_writing(tmp_path, fault):
     assert not output.exists()
 
 
+def test_per_target_reference_files_wait_for_verified_choices(tmp_path):
+    sources, reviewed, refs = CONTROL['example']()
+    public, selected, private, single, split = [
+        tmp_path / name for name in ('table', 'choices', 'private', 'single', 'split')
+    ]
+    write_searches(PLAN, sources, reviewed, public)
+    digest = _save(selected, _choices(public))
+    files = {key: tmp_path / key.split('/')[0] for key in reviewed}
+    args = PLAN, sources, reviewed, public, selected
+    with pytest.raises(ValueError, match='digest'):
+        write_outcomes(*args, 'unverified', files, split)
+    with pytest.raises(ValueError, match='one file'):
+        write_outcomes(*args, digest, {}, split)
+    for slot in json.loads(PLAN.read_bytes())['slots']:
+        search = slot['search_id']
+        if search in refs:
+            path = files[slot['key']]
+            if not path.exists():
+                _save(path, refs[search])
+            refs[search] = json.loads(path.read_bytes())
+    _save(private, refs)
+    assert write_outcomes(*args, digest, private, single) == write_outcomes(
+        *args, digest, files, split
+    )
+    assert single.read_bytes() == split.read_bytes()
+
+
+@pytest.mark.parametrize('role', ['receptor', 'partner'])
+@pytest.mark.parametrize('changed', ['replay', 'preflight'])
+def test_reject_map_drift_even_with_identical_files(tmp_path, role, changed):
+    sources, reviewed, _ = CONTROL['example']()
+    target = next(iter(reviewed))
+    first, second, *_ = sources.values()
+    if changed == 'replay':
+        second['provenance']['preparation'][role]['metadata']['preparation_workflow'][
+            'pdbqt_to_input_atom_indices'
+        ].reverse()
+    else:
+        maps = {
+            k: list(
+                v['metadata']['preparation_workflow']['pdbqt_to_input_atom_indices']
+            )
+            for k, v in first['provenance']['preparation'].items()
+        }
+        maps[role].reverse()
+        reviewed[target]['input_indices'] = maps
+    with pytest.raises(ValueError, match='writer map'):
+        write_searches(PLAN, sources, reviewed, tmp_path / 'table')
+    assert not (tmp_path / 'table').exists()
+
+
+@pytest.mark.parametrize('fault', ['length', 'mixed_roles', 'parent', 'bool_rank'])
+def test_check_donor_geometry_and_rank_types(tmp_path, fault):
+    sources, reviewed, _ = CONTROL['example']()
+    donors = next(iter(reviewed.values()))['donors']
+    if fault == 'length':
+        donors[0]['coordinates']['unit'] = 'angstrom'
+    elif fault == 'mixed_roles':
+        donors.append(dict(donors[0], heavy_index=4, hydrogen_index=9))
+    elif fault == 'parent':
+        for item in sources.values():
+            if isinstance(item, dict):
+                item['provenance']['preparation']['receptor']['metadata'][
+                    'preparation_workflow'
+                ]['pdbqt_to_input_atom_indices'].append(11)
+        donors.append(dict(donors[0], hydrogen_index=11, element='O'))
+    else:
+        next(iter(sources.values()))['poses'][0]['rank'] = True
+    with pytest.raises(ValueError):
+        write_searches(PLAN, sources, reviewed, tmp_path / 'table')
+    assert not (tmp_path / 'table').exists()
+
+
 @pytest.mark.parametrize(
     'fault',
     [
         'digest',
+        'bool_rank',
+        'no_donors',
         'order',
         'rank',
         'signature',
@@ -147,6 +222,10 @@ def test_verify_commitment_before_opening_private_ledger(tmp_path, fault):
         reply['slots'].reverse()
     if fault == 'rank':
         reply['slots'][0]['poses'][0]['rank'] = 2
+    if fault == 'bool_rank':
+        reply['slots'][0]['poses'][0]['rank'] = True
+    if fault == 'no_donors':
+        reply['slots'][6]['choices']['directional'] = 0
     if fault == 'signature':
         reply['registration'] = 'invalid'
     if fault == 'empty':
