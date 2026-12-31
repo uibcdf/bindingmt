@@ -343,7 +343,8 @@ def water_case(setup, tmp_path, monkeypatch):
     return dict(dry_script=script, water_map=grid, timeout_seconds=9)
 
 
-def test_classify_reopened_sites_without_vina(setup, water_case, monkeypatch):
+@pytest.fixture
+def classified(setup, water_case, monkeypatch):
     import subprocess
 
     record = bmt.dock(**request_case(setup, wet=True)).to_dict()
@@ -392,6 +393,11 @@ def test_classify_reopened_sites_without_vina(setup, water_case, monkeypatch):
     with puw.context(standard_units=['pm', 'fs']):
         report = bmt.classify_water_sites(result, **water_case)
     assert len(paths) == 1 and not paths[0].exists()
+    return record, result, report
+
+
+def test_classify_reopened_sites_without_vina(classified):
+    record, result, report = classified
     assert json.loads(json.dumps(report, allow_nan=False)) == report
     assert report['counts'] == {'retained': 1, 'displaced': 0, 'unresolved': 0}
     assert report['coordinate_unit'] == 'nm'
@@ -403,6 +409,95 @@ def test_classify_reopened_sites_without_vina(setup, water_case, monkeypatch):
     assert site['provider_label'] == 'WEAK' and not site['overlap_name_eligible']
     site['coordinates_nm'][0] = 999
     assert result.to_dict() == record
+
+
+@pytest.fixture
+def crystal(tmp_path):
+    path = tmp_path / 'crystal.pdb'
+    path.write_text(
+        'ATOM      1  O   ALA A   1       2.000   0.000  -2.000  1.00 10.00           O  \n'
+        'HETATM    2  O   HOH A   2       2.500   0.000  -2.000  1.00 10.00           O  \n'
+        'HETATM    3  O   HOH A   3       2.000   4.000  -2.000  1.00 10.00           O  \n'
+        'END\n'
+    )
+    return msm.convert(str(path), to_form='molsysmt.MolSys')
+
+
+def test_evaluate_saved_water_sites(classified, crystal):
+    record, result, report = classified
+    original = deepcopy(report)
+    with puw.context(standard_units=['pm', 'fs']):
+        comparison = bmt.evaluate_water_sites(
+            result,
+            report,
+            crystal,
+            selection=[2, 1],
+            site_cutoff='60 pm',
+            reference_info={'frame': 'deposited'},
+        )
+    assert json.loads(json.dumps(comparison, allow_nan=False)) == comparison
+    assert comparison['ad4_sha256'] == report['ad4_sha256']
+    assert comparison['oxygen_indices'] == [2, 1]
+    assert comparison['reference_info'] == {'frame': 'deposited'}
+    assert comparison['site_cutoff']['values'] == pytest.approx(0.6)
+    np.testing.assert_allclose(
+        comparison['oxygen_coordinates']['values'], [[2, 4, -2], [2.5, 0, -2]]
+    )
+    (pose,) = comparison['poses']
+    assert pose['status'] == 'compared'
+    assert pose['pose_id'] == 'pose_1' and pose['rank'] == 1
+    assert pose['matches'] == [{'serial': 7, 'oxygen_index': 1}]
+    assert pose['retained_serials'] == [7]
+    assert pose['nearest_distances']['values'] == pytest.approx([0.5])
+    assert pose['nearest_oxygen_indices'] == [1]
+    assert pose['unmatched_serials'] == [] and pose['missed_oxygen_indices'] == [2]
+    assert result.to_dict() == record and report == original
+    empty = bmt.evaluate_water_sites(
+        result, report, crystal, selection='atom_name=="missing"'
+    )
+    assert empty['oxygen_indices'] == [] and empty['oxygen_coordinates'] is None
+    (unknown,) = empty['poses']
+    assert unknown['status'] == 'no_reference'
+    assert unknown['unmatched_serials'] is unknown['missed_oxygen_indices'] is None
+
+
+@pytest.mark.parametrize(
+    'fault',
+    [
+        'serial',
+        'coordinates_nm',
+        'status',
+        'provider_label',
+        'map_affinity',
+        'overlap_name_eligible',
+        'ad4_sha256',
+        'counts',
+        'rank',
+        'input_sha256',
+        'protein',
+        'duplicate',
+        'time',
+    ],
+)
+def test_refuse_water_evaluation_mismatch(classified, crystal, fault):
+    _, result, report = classified
+    pose = report['poses'][0]
+    site = pose['sites'][0]
+    if fault in site:
+        site[fault] = 'changed'
+    elif fault in pose:
+        pose[fault] = 'changed'
+    elif fault in report:
+        report[fault] = 'changed'
+    selection = {'protein': [0], 'duplicate': [1, 1]}.get(fault, [1])
+    with pytest.raises(ArgumentError):
+        bmt.evaluate_water_sites(
+            result,
+            report,
+            crystal,
+            selection=selection,
+            site_cutoff='1 ps' if fault == 'time' else '1 angstrom',
+        )
 
 
 @pytest.mark.parametrize(

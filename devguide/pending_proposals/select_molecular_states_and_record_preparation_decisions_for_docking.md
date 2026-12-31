@@ -146,11 +146,22 @@ checks skip WAT. The original scored bytes matched. All 1,065 focused
 tests passed with two existing warnings. The [provider records](recorda_review.md)
 cover the two projections independently of the final interpretation.
 
-**BindingMT next** register the independent target, evidence and controls
-under the [transfer protocol](../validation/water_docking.md#independent-pocket-protocol)
-before running the last [water objective](../checkpoints/2026-12-28_progress.md#water-docking).
-Keep general molecular queries in MolSysMT. Full, installed and hosted
-validation remain pending.
+### Independent 1IEP comparison on 31 December 2026
+
+The [transfer protocol](../validation/water_docking.md#independent-pocket-protocol)
+was registered before the six searches on 29 December. The
+[1IEP report](../validation/data/iep_transfer_2026-12-29/README.md)
+and [saved evaluation recipe](../../examples/binding_cases/evaluate_water_sites.md)
+complete the eighth [practical water objective](../checkpoints/2026-12-28_progress.md#water-docking).
+Both arms recovered all three first poses at 2 Å. The hydrated searches
+took 2.27 times the dry elapsed time and W21 matched HOH A/75 in each
+first pose. There were 30 unmatched retained sites across five poses.
+All 1,141 focused tests passed with two existing attribute warnings.
+
+**BindingMT next** check nearest heavy atoms, neighboring retained
+sites and N/O proximity for WAT even when AutoDock skips its overlap
+filter. MolSysMT owns the geometry. Preserve the 1IEP and 1UW6 labels.
+Full, installed and hosted validation remain pending.
 
 ## Installed public nine-atom evaluation delivered — 2026-11-03
 

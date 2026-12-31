@@ -114,6 +114,10 @@ The adapter uses the existing NumPy and MolSysMT dependencies. It neither
 imports Vina for analysis nor needs a new engine installer. Saved-result
 loading alone never launches the script. No independent engine release
 or general compatibility claim follows from this source check.
+The [comparison with observed water positions](../examples/binding_cases/evaluate_water_sites.md)
+uses the saved classification and matching result. It invokes MolSysMT
+for both projections, the oxygen selection and nearest distances.
+It needs neither the upstream script nor map files at evaluation time.
 
 [`validate_autodock4_maps`](../examples/binding_cases/autodock4_maps.md)
 checks files independently of the backend. It validates the declared

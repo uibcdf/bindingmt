@@ -964,6 +964,7 @@ ARGUMENT_DIGESTERS = {
     'probe_results': digest_probe_results,
     'overlap_cutoff': digest_overlap_cutoff,
     'site_cutoff': digest_site_cutoff,
+    'classification': _mapping('classification'),
     'reference': _required_provider_input('reference'),
     'reference_info': digest_reference_info,
     'rmsd_cutoff': digest_rmsd_cutoff,

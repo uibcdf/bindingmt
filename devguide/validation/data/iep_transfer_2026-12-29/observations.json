@@ -1,0 +1,498 @@
+{
+  "protocol_sha256": "7f5120a49b95f3f4c272a8657c58a8f215d36dcb86a59ac9829d3f8fb2db3cdc",
+  "searches": [
+    {
+      "seed": 123,
+      "arm": "dry",
+      "exit_status": 0,
+      "sha256": "924d302773f766c58a4d383086175ece840a5243a4ef4c48eaea9e1016b1cb70",
+      "raw_sha256": "af8a0595a5271126ff4bbd3c0ab821cca25ad1c503009594d337c0b3fecbeed9",
+      "seconds": 485.019194160006,
+      "returned": 1,
+      "rmsd_angstrom": [
+        0.3235533290769185
+      ]
+    },
+    {
+      "seed": 123,
+      "arm": "hydrated",
+      "exit_status": 0,
+      "sha256": "4ed0d3009a50403cb4afe7e85e842f799d250a3a98e07064bc560a8f69ec014a",
+      "raw_sha256": "2961df8ea3f1b3985320fd95f53732845891212976b18baf1866263a496fb689",
+      "seconds": 1116.2999692779995,
+      "returned": 2,
+      "rmsd_angstrom": [
+        0.9324543029162489,
+        1.7898049116095374
+      ],
+      "water": {
+        "counts": {
+          "retained": 13,
+          "displaced": 4,
+          "unresolved": 1
+        },
+        "poses": [
+          {
+            "pose_id": "pose_1",
+            "nearest_angstrom": [
+              5.3990096314046285,
+              3.8209748756043904,
+              7.7741912762679055,
+              1.1660686086161438,
+              7.314656177839119,
+              5.435432089539892
+            ],
+            "overlap_eligible": [],
+            "labels": [
+              "WEAK",
+              "WEAK",
+              "STRONG",
+              "WEAK",
+              "DISPLC",
+              "WEAK",
+              "DISPLC",
+              "WEAK",
+              "DISPLC"
+            ],
+            "unresolved": [],
+            "retained_serials": [
+              4,
+              5,
+              19,
+              21,
+              30,
+              43
+            ],
+            "nearest_oxygen_indices": [
+              4632,
+              4582,
+              4582,
+              4582,
+              4582,
+              4630
+            ],
+            "matches": [
+              {
+                "serial": 21,
+                "oxygen_index": 4582
+              }
+            ],
+            "unmatched_serials": [
+              4,
+              5,
+              19,
+              30,
+              43
+            ],
+            "missed_oxygen_indices": [
+              4544,
+              4545,
+              4560,
+              4563,
+              4583,
+              4585,
+              4592,
+              4608,
+              4615,
+              4617,
+              4621,
+              4623,
+              4630,
+              4632
+            ]
+          },
+          {
+            "pose_id": "pose_2",
+            "nearest_angstrom": [
+              5.3281610336024965,
+              3.6364511546286433,
+              5.295661337359107,
+              5.3208947555838755,
+              11.580839736392175,
+              3.271526554989288,
+              3.7320833324029574
+            ],
+            "overlap_eligible": [],
+            "labels": [
+              "WEAK",
+              "WEAK",
+              "WEAK",
+              "WEAK",
+              "WEAK",
+              "WEAK",
+              "WEAK",
+              "DISPLC",
+              "DISPLC"
+            ],
+            "unresolved": [
+              {
+                "serial": 43,
+                "reason": "no_grid_sample"
+              }
+            ],
+            "retained_serials": [
+              4,
+              5,
+              19,
+              21,
+              28,
+              30,
+              32
+            ],
+            "nearest_oxygen_indices": [
+              4632,
+              4582,
+              4582,
+              4582,
+              4583,
+              4582,
+              4544
+            ],
+            "matches": [],
+            "unmatched_serials": [
+              4,
+              5,
+              19,
+              21,
+              28,
+              30,
+              32
+            ],
+            "missed_oxygen_indices": [
+              4544,
+              4545,
+              4560,
+              4563,
+              4582,
+              4583,
+              4585,
+              4592,
+              4608,
+              4615,
+              4617,
+              4621,
+              4623,
+              4630,
+              4632
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "seed": 124,
+      "arm": "dry",
+      "exit_status": 0,
+      "sha256": "a553813fb4d0c0f33821d00af24f357160cf24d2a3ceefaaca4fcba0b010c839",
+      "raw_sha256": "7832b2afa93130a7417d6ed44c46b1648bfbc2b0c9f196a638ed7a0fa6241eb0",
+      "seconds": 488.52559882400965,
+      "returned": 1,
+      "rmsd_angstrom": [
+        0.28368620845022496
+      ]
+    },
+    {
+      "seed": 124,
+      "arm": "hydrated",
+      "exit_status": 0,
+      "sha256": "24081f43db7064a692c986008b71176d13e8d306f43878591cc81a5517d77f45",
+      "raw_sha256": "e0e08a97484ae3a3a712fce7f2ac11b8f095d2effcb9208c2f1d241e33c90464",
+      "seconds": 1132.8597589739948,
+      "returned": 1,
+      "rmsd_angstrom": [
+        0.9290783430731595
+      ],
+      "water": {
+        "counts": {
+          "retained": 6,
+          "displaced": 3,
+          "unresolved": 0
+        },
+        "poses": [
+          {
+            "pose_id": "pose_1",
+            "nearest_angstrom": [
+              5.397053548001907,
+              3.8185303455648993,
+              7.761609304776944,
+              1.1498512947333646,
+              7.310320991584432,
+              5.461119665416609
+            ],
+            "overlap_eligible": [],
+            "labels": [
+              "WEAK",
+              "WEAK",
+              "STRONG",
+              "WEAK",
+              "DISPLC",
+              "WEAK",
+              "DISPLC",
+              "WEAK",
+              "DISPLC"
+            ],
+            "unresolved": [],
+            "retained_serials": [
+              4,
+              5,
+              19,
+              21,
+              30,
+              43
+            ],
+            "nearest_oxygen_indices": [
+              4632,
+              4582,
+              4582,
+              4582,
+              4582,
+              4630
+            ],
+            "matches": [
+              {
+                "serial": 21,
+                "oxygen_index": 4582
+              }
+            ],
+            "unmatched_serials": [
+              4,
+              5,
+              19,
+              30,
+              43
+            ],
+            "missed_oxygen_indices": [
+              4544,
+              4545,
+              4560,
+              4563,
+              4583,
+              4585,
+              4592,
+              4608,
+              4615,
+              4617,
+              4621,
+              4623,
+              4630,
+              4632
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "seed": 125,
+      "arm": "dry",
+      "exit_status": 0,
+      "sha256": "486355c5fdc57f8a9293428c71e1c80f5f2361f0a4bb7bba2c7019bb73c37c7d",
+      "raw_sha256": "dd34e415203285ef6bbbf46a02005f5f79451e4ab2a02bb1ea662df609827374",
+      "seconds": 506.61422987999686,
+      "returned": 1,
+      "rmsd_angstrom": [
+        0.2794942826858079
+      ]
+    },
+    {
+      "seed": 125,
+      "arm": "hydrated",
+      "exit_status": 0,
+      "sha256": "ddb5c6e0135e2017bb6c038347971280d22e52a50ea4807021fc47bbdbc04fa7",
+      "raw_sha256": "2e0b79052b0798b95052fe8d513c446628d82d6eea0f119d24973a0b6074350f",
+      "seconds": 1112.2402396980033,
+      "returned": 2,
+      "rmsd_angstrom": [
+        0.9265358469458564,
+        1.7895276517048344
+      ],
+      "water": {
+        "counts": {
+          "retained": 14,
+          "displaced": 4,
+          "unresolved": 0
+        },
+        "poses": [
+          {
+            "pose_id": "pose_1",
+            "nearest_angstrom": [
+              5.384138371178805,
+              3.8346589157316178,
+              7.772950147788162,
+              1.13017211078667,
+              7.315317696450373,
+              5.437709628143088
+            ],
+            "overlap_eligible": [],
+            "labels": [
+              "WEAK",
+              "WEAK",
+              "STRONG",
+              "WEAK",
+              "DISPLC",
+              "WEAK",
+              "DISPLC",
+              "WEAK",
+              "DISPLC"
+            ],
+            "unresolved": [],
+            "retained_serials": [
+              4,
+              5,
+              19,
+              21,
+              30,
+              43
+            ],
+            "nearest_oxygen_indices": [
+              4632,
+              4582,
+              4582,
+              4582,
+              4582,
+              4630
+            ],
+            "matches": [
+              {
+                "serial": 21,
+                "oxygen_index": 4582
+              }
+            ],
+            "unmatched_serials": [
+              4,
+              5,
+              19,
+              30,
+              43
+            ],
+            "missed_oxygen_indices": [
+              4544,
+              4545,
+              4560,
+              4563,
+              4583,
+              4585,
+              4592,
+              4608,
+              4615,
+              4617,
+              4621,
+              4623,
+              4630,
+              4632
+            ]
+          },
+          {
+            "pose_id": "pose_2",
+            "nearest_angstrom": [
+              5.219184035843143,
+              3.728323215602423,
+              5.288916807816138,
+              5.3210595749342975,
+              11.577256799432238,
+              3.270718575481546,
+              7.078091338772059,
+              3.9614102286938166
+            ],
+            "overlap_eligible": [],
+            "labels": [
+              "WEAK",
+              "WEAK",
+              "WEAK",
+              "WEAK",
+              "WEAK",
+              "WEAK",
+              "DISPLC",
+              "STRONG",
+              "WEAK"
+            ],
+            "unresolved": [],
+            "retained_serials": [
+              4,
+              5,
+              19,
+              21,
+              28,
+              30,
+              43,
+              49
+            ],
+            "nearest_oxygen_indices": [
+              4632,
+              4582,
+              4582,
+              4582,
+              4583,
+              4582,
+              4615,
+              4615
+            ],
+            "matches": [],
+            "unmatched_serials": [
+              4,
+              5,
+              19,
+              21,
+              28,
+              30,
+              43,
+              49
+            ],
+            "missed_oxygen_indices": [
+              4544,
+              4545,
+              4560,
+              4563,
+              4582,
+              4583,
+              4585,
+              4592,
+              4608,
+              4615,
+              4617,
+              4621,
+              4623,
+              4630,
+              4632
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "incomplete_seeds": [],
+  "n_pairs": 3,
+  "top_n": [
+    {
+      "requested": 1,
+      "both": [
+        "123",
+        "124",
+        "125"
+      ],
+      "baseline_only": [],
+      "candidate_only": [],
+      "neither": []
+    },
+    {
+      "requested": 2,
+      "both": [
+        "123",
+        "124",
+        "125"
+      ],
+      "baseline_only": [],
+      "candidate_only": [],
+      "neither": []
+    }
+  ],
+  "any_returned": {
+    "both": [
+      "123",
+      "124",
+      "125"
+    ],
+    "baseline_only": [],
+    "candidate_only": [],
+    "neither": []
+  }
+}

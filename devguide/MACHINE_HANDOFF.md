@@ -54,8 +54,11 @@ tests passed. Run the [site recipe](../examples/binding_cases/water_sites.md)
 and [replay](validation/data/water_sites_2026-12-29/README.md#replay-on-ixtlilton)
 using `water-sites-20261229/`. The scored bytes matched the control,
 with three retained rows and one displacement. All 1,065 focused tests
-passed. Use the [transfer protocol](validation/water_docking.md#independent-pocket-protocol)
-to choose and register the next pocket before measuring it.
+passed. [Reopen the 1IEP transfer test](validation/data/iep_transfer_2026-12-29/README.md#replay-on-ixtlilton)
+from `iep-transfer-20261229/` with isolated PyUnitWizard 0.29.7.
+The [site comparison](../examples/binding_cases/evaluate_water_sites.md)
+uses a captured hydrated result, its saved classification and a common
+reference frame. Check WAT geometry independently next.
 Complete, installed and hosted validation remain open.
 
 For [BindingMT #127](https://git.uibcdf.org/MolI/bindingmt/issues/127)

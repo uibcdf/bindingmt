@@ -208,7 +208,9 @@ nor Rosetta was run or added as a BindingMT dependency.
 ## Independent pocket protocol
 
 29 December 2026 · Objective eight under [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2)
-is prospective. No second target has been selected or measured.
+was registered before the 1IEP searches. The [31 December analysis](data/iep_transfer_2026-12-29/README.md)
+and [worked comparison](../../examples/binding_cases/evaluate_water_sites.md)
+apply the following rules unchanged.
 These rules extend the [nicotine comparison](data/nct_2026-12-28/README.md)
 and the [oxygen matching rule](data/water_probes_2026-12-28/README.md#crystal-comparison).
 

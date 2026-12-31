@@ -63,6 +63,7 @@ See the [validation checkpoint](checkpoints/2026-11-23_footprint_site.md) for th
 | Validate an external AutoGrid4 map set | `validate_autodock4_maps` | [Check required types, grid and hashes](../examples/binding_cases/autodock4_maps.md) and recover the box without starting Vina. |
 | Run a dry or hydrated AD4 search | `VinaBackend.from_autodock4_maps`, `dock` | [Use external maps](../examples/binding_cases/ad4_docking.md) and retain the physical ligand and generated sites separately. |
 | Classify generated water sites | `classify_water_sites` | [Process captured poses](../examples/binding_cases/water_sites.md) with a verified local AutoDock script and original W map. |
+| Compare retained sites with observed oxygens | `evaluate_water_sites` | [Check matches and misses per pose](../examples/binding_cases/evaluate_water_sites.md) with the saved classification and one explicit reference selection. |
 | Summarize repeated single-water docking | `summarize_water_probes` | [Reopen the captured searches](../examples/binding_cases/water_probe_sites.md) and inspect candidate positions, seeds and pose membership. |
 | Compare existing fixed-score observations | `compare_scores` | Validate actual matching preparations/identity through MolSysMT; no new scoring/search. The accepted profile is Vina/Vinardo 1.2.7 `lig_inter`. |
 | Measure recovery against a reference | `evaluate_redocking` | Molecular correspondence/geometry through MolSysMT with explicit reference, cutoff and frame/symmetry policy; no new search. |
@@ -515,6 +516,29 @@ rank, site serial, branch, row index, position in nm, label, status,
 reason and sampled map affinity where available. Missing map samples
 and overlap removals remain unresolved. See the [protocol and limitations](validation/data/water_sites_2026-12-29/README.md#protocol),
 especially the WAT name rule. Results do not measure water occupancy.
+
+`evaluate_water_sites(result, classification, reference, *, selection,
+site_cutoff='1.5 angstrom', reference_info=None)` accepts the same
+captured result and its `classify_water_sites` report. It checks the
+input and output projections, model identities, ranks, coordinates,
+site decisions and totals. No engine or processor runs. The caller
+is responsible for authentic input files and a shared receptor frame.
+Use one structure and a MolSysMT selection of distinct oxygen atoms in
+recognized water groups. Record extra declarations as a finite JSON
+mapping in `reference_info`.
+
+For each model a retained site and an observed oxygen match when each
+is the other's nearest neighbor within the inclusive, nonnegative
+length cutoff. MolSysMT resolves ties by first position on each local
+axis. There is no fit, periodic wrapping or reassignment of second
+choices. The returned JSON records the resolved zero-based oxygen
+indices, W serials and unmatched members on both sides. PyUnitWizard
+records under `bindingmt.water_sites.` hold `site_cutoff`,
+`oxygen_coordinates` and `nearest_distances` in Å. The latter follows
+`retained_serials` and is absent as a measurement when either axis is
+empty. An empty reference yields `status="no_reference"` and null
+unmatched populations. With reference oxygens and no retained sites,
+all selected oxygens are missed. See the [1IEP transfer check](validation/data/iep_transfer_2026-12-29/README.md).
 
 `summarize_water_probes(probe_results, *, overlap_cutoff='0.5 angstrom',
 site_cutoff='1.6 angstrom')` groups all oxygen positions from at least

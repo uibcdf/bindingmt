@@ -14,6 +14,33 @@ supersedes: []
 
 # Review Python ecosystem policy adoption
 
+## PyUnitWizard minimum on 29 December 2026
+
+The [owner notice](https://git.uibcdf.org/MolI/bindingmt/pulls/126#issuecomment-21991)
+applies to every path using units. The [suite rule](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/61fd428d878baf0cffcaebd429b8ec3db7fef7f0/devguide/quantity_boundaries.md#minimum-pyunitwizard-version)
+requires PyUnitWizard 0.29.7 or later. Check the actual import in the
+client process. For older `form="quantities"` measurements constructed
+from separate values and units, check original input magnitudes and
+units before reuse. An upgrade cannot restore a lost scale.
+
+On Ixtlilton the default `MolI_dev@3.14` import from the sibling
+checkout and distribution metadata both reported `0.29.5+5.g4b68ca4`.
+The tracked package matched the [0.29.7 source](https://git.uibcdf.org/MolI/pyunitwizard/commit/9438a918b25ea453e5ccfd63a9b161aa2bf9f1c7).
+That shared environment remains unqualified. We stopped the first
+1IEP attempt and kept the original files. In task scratch a clean
+tag checkout, versioningit and fresh distribution metadata produced
+the same import and distribution version `0.29.7`. The client verified
+the isolated source path and the equivalence of 2 nm, 20 Å and 2000 pm
+under the shared Pint policy. [The registration](../validation/data/iep_transfer_2026-12-29/protocol.json)
+repeated byte for byte. See [the replay](../validation/data/iep_transfer_2026-12-29/README.md#replay-on-ixtlilton).
+
+The [suite delivery check](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/61fd428d878baf0cffcaebd429b8ec3db7fef7f0/devguide/rollouts/pyunitwizard_minimum_160_20261229.md)
+found no qualifying build on the public `uibcdf` main label. The current
+manifest, recipe and test environments still permit 0.29.3. They cannot
+verify the minimum. Update those together with the distribution tests
+when a supported installation route supplies it. Keep earlier producer
+records intact. No shared installation was changed.
+
 ## Current private installed API receiving — 2026-11-09
 
 [The new genuine private wheel](../validation/record_wheel_editable_2026-11-09.md)

@@ -26,8 +26,9 @@ passed 4,467 tests with the same 26 skips. Its wheel mounted the panel
 once on both paths with MolSysViewer `8e7f336a`. All 26 cases passed on
 source and wheel in [separate runs with the pinned inputs](validation/data/candidate_2026-12-27/README.md#previously-skipped-tests).
 Keep the [27 December review](releases/0.5.0_private_review.md) at that
-source. The [camera observation](https://git.uibcdf.org/MolI/molsysviewer/issues/414)
-remains with MolSysViewer.
+source. MolSysViewer closed the [camera observation](https://git.uibcdf.org/MolI/molsysviewer/issues/414).
+BindingMT owns the [3PTB retest](https://git.uibcdf.org/MolI/bindingmt/issues/76)
+using the [paired Python and viewer.js revision](https://git.uibcdf.org/MolI/molsysviewer/commit/35c354399989ea1beee020cdcd6685f80da937fd).
 
 In the [saved panel](validation/data/panel_diagnostics_2026-12-26/README.md#results-on-the-frozen-panel)
 all seven misses lacked a qualifying saved pose. The [independent 7U2Z control](validation/data/openplbind_7u2z_2026-12-26/README.md)
@@ -677,8 +678,12 @@ The [postprocessing recipe](../examples/binding_cases/water_sites.md)
 now classifies each generated site on reopened results. The [1UW6
 check](validation/data/water_sites_2026-12-29/README.md) reproduced
 the original scored bytes and identified the WAT overlap limitation.
-All 1,065 focused tests passed. Next register an eligible target
-under the [independent pocket protocol](validation/water_docking.md#independent-pocket-protocol).
+All 1,065 focused tests passed. Under the [independent pocket protocol](validation/water_docking.md#independent-pocket-protocol),
+[1IEP](validation/data/iep_transfer_2026-12-29/README.md) recovered
+three of three first poses with each preparation. Hydration increased
+first RMSD and elapsed time for every seed. [Evaluate retained sites](../examples/binding_cases/evaluate_water_sites.md)
+separately. Only one of the 15 observed positions matched, in each first
+pose. BindingMT next checks for overlaps independent of WAT names.
 [Compare methods](validation/water_docking.md#comparing-the-approaches)
 with separate measures of site recovery, ligand sampling and ranking.
 
@@ -686,6 +691,13 @@ with separate measures of site recovery, ligand sampling and ranking.
 tracks the [Recorda review](pending_proposals/recorda_review.md). In
 this workflow the two provider reads can succeed before BindingMT
 rejects a mismatched map. Native decision capture remains pending.
+
+[BindingMT #129](https://git.uibcdf.org/MolI/bindingmt/issues/129)
+now supplies a [mapped analogue control](pending_proposals/compare_core_constrained_water_poses.md)
+from PharmacophoreMT. First measure motion of the supplied core and
+preserve named source waters. Vina currently refuses core constraints.
+Use [PyUnitWizard 0.29.7 or later](pending_proposals/review_python_ecosystem_policy_adoption.md#pyunitwizard-minimum-on-29-december-2026)
+in a verified source environment for these checks.
 
 Under [BindingMT #100](https://git.uibcdf.org/MolI/bindingmt/issues/100),
 the [7U2Z overlay](validation/data/openplbind_7u2z_review_2026-12-27/README.md#what-the-fixed-water-positions-show)
@@ -728,8 +740,10 @@ within 3 Å across all three dimers of the same crystal.
 The [protein-only fits](validation/data/fixed_waters_2026-12-28/README.md#limits-of-observed-oxygen-positions)
 place the six oxygens within 0.2971 Å of each other. These observations
 have no indexed water hydrogens.
-Require [capped chemistry](https://git.uibcdf.org/MolI/molsysmt/issues/655)
-before considering these models for docking.
+For [capped chemistry](https://git.uibcdf.org/MolI/molsysmt/issues/655),
+BindingMT should independently replay the provider's [partial delivery](https://git.uibcdf.org/MolI/molsysmt/commit/a2ed8803ef96691e185228e938305158efbb9255)
+on 7LA9 copies. Global connectivity remains partial. Keep receptor
+admission separate from verifying the four cap assignments.
 The [cookbook](../examples/binding_cases/chemical_state.md) contrasts
 XR7 with the verified L7C route. MolSysMT reproduced all 39 saved
 7U2Z RMSDs without an intermediate conversion. All 514 focused tests

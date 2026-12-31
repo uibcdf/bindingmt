@@ -4,10 +4,11 @@ For 0.6.0, follow the [current development plan](ROADMAP.md#current-operational-
 using the local editable suite in `MolI_dev@3.14`.
 The [28 December progress estimate](checkpoints/2026-12-28_progress.md)
 shows the evidence and remaining work for each part of the plan.
-The [29 December site analysis](validation/data/water_sites_2026-12-29/README.md)
-brings the water work to seven of eight demonstrated objectives.
-Use the [independent pocket protocol](validation/water_docking.md#independent-pocket-protocol)
-next. The [Recorda review](pending_proposals/recorda_review.md) describes
+The [1IEP transfer check](validation/data/iep_transfer_2026-12-29/README.md)
+demonstrates the eighth water objective. [Compare retained sites with
+observed oxygens](../examples/binding_cases/evaluate_water_sites.md)
+before interpreting a map label. Use the [verified PyUnitWizard source](pending_proposals/review_python_ecosystem_policy_adoption.md#pyunitwizard-minimum-on-29-december-2026)
+for development. The [Recorda review](pending_proposals/recorda_review.md) describes
 which decisions currently have independent records.
 For docking, [choose waters to retain](../examples/binding_cases/fixed_waters.md)
 with `prepare_receptor(fixed_waters=...)` and trace them through Vina.

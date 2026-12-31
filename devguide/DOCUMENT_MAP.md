@@ -27,6 +27,10 @@ The [site analysis](../examples/binding_cases/water_sites.md) and
 [replay](validation/data/water_sites_2026-12-29/README.md) account for
 every W decision. See the [Recorda review](pending_proposals/recorda_review.md)
 for the distinction between a provider call and a BindingMT decision.
+Use [the 1IEP recipe](../examples/binding_cases/evaluate_water_sites.md)
+to match retained predictions to observed oxygens in individual poses.
+The [transfer report](validation/data/iep_transfer_2026-12-29/README.md)
+keeps those measurements separate from ligand recovery across paired seeds.
 The [1UW6 reference map](validation/data/nct_2026-12-28/README.md#which-atoms-count)
 defines the physical comparison. [Compare saved evaluations](../examples/binding_cases/paired_redocking.md)
 using the [paired recovery policy](validation/redocking_summary.md#paired-recovery).

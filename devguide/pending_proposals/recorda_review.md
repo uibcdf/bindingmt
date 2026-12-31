@@ -34,6 +34,13 @@ reopens the MolSysMT operation that performed the relaxation.
 | Selection, interfaces and free-energy workflows | Binding scope, participant axes, selection, interpretation and partial outcomes | Review the actual child operations when each family or provider changes. No package-wide qualification follows from the present check. |
 | Passive accessors and presentation of existing values | No separate scientific choice in a plain lookup | Outside while forwarding only. Revisit if a filter, aggregation, selection or other independent decision is added. |
 
+The [1IEP evaluator](../../examples/binding_cases/evaluate_water_sites.md)
+adds a public comparison decision to the saved-result family. BindingMT
+chooses the retained population, mutual matching rule and interpretation
+of an empty reference. MolSysMT supplies the two projections, atom
+selection and minimum distances. The existing Recorda exercise below
+covers the classifier. Native recording of the comparison is still open.
+
 ## How
 
 Run the [water-site replay](../validation/data/water_sites_2026-12-29/README.md#replay-on-ixtlilton)

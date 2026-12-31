@@ -66,6 +66,7 @@ required_paths = [
   "site-packages/bindingmt/site_ensemble.py",
   "site-packages/bindingmt/comparison.py",
   "site-packages/bindingmt/water_docking.py",
+  "site-packages/bindingmt/water_evaluation.py",
   "site-packages/bindingmt/water_probes.py",
   "site-packages/bindingmt/water_sites.py",
   "site-packages/bindingmt/core/__init__.py",

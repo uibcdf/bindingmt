@@ -35,6 +35,14 @@ Development uses the editable source checkout. Current examples use qualified
 development dependencies. Public delivery through `uibcdf` Conda has its
 [own qualification and publication record](https://git.uibcdf.org/MolI/bindingmt/issues/66).
 
+**Use PyUnitWizard 0.29.7 or later.** Check `pyunitwizard.__version__`
+and `pyunitwizard.__file__` in the interpreter running BindingMT. A
+development checkout can have stale version metadata. Older uses of
+`form="quantities"` with separate values and units could change the
+physical scale. Verify measurements from that path against the original
+inputs before reuse. See the [suite notice](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/61fd428d878baf0cffcaebd429b8ec3db7fef7f0/devguide/quantity_boundaries.md#minimum-pyunitwizard-version)
+and [local verification](devguide/pending_proposals/review_python_ecosystem_policy_adoption.md#pyunitwizard-minimum-on-29-december-2026).
+
 ## Start here
 
 Use the [worked cases](examples/README.md) to choose a runnable example,
@@ -81,6 +89,8 @@ from the saved results with `summarize_water_probes`. For a separate hydrated Vi
 with `validate_autodock4_maps` and [dock with or without generated W sites](examples/binding_cases/ad4_docking.md)
 using the same physical ligand. Then [classify each generated site](examples/binding_cases/water_sites.md)
 with `classify_water_sites` on the live or saved hydrated result.
+Use `evaluate_water_sites` to [compare retained positions with observed water oxygens](examples/binding_cases/evaluate_water_sites.md)
+in the same receptor frame.
 The [PDBQT route](QUICKSTART.md#use-existing-vina-pdbqt-inputs) accepts existing
 Vina inputs. To exchange a receptor and a peptide declaration, follow the
 [binding request quickstart](QUICKSTART.md#export-a-binding-request).

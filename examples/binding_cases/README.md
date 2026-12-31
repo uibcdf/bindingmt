@@ -13,6 +13,7 @@ results and follow the links to the measurements without any local files.
 | Are my AutoDock4 maps consistent? | [1UW6 · External grids](autodock4_maps.md) | Validate the inventory, receptor name, samples and hashes, then recover the search box. |
 | How do I dock with generated water sites? | [1UW6 · AD4 docking](ad4_docking.md) | Run dry and hydrated AD4 searches through `bmt.dock` and reopen physical poses and W sites separately. |
 | Which sites did AutoDock retain or displace? | [1UW6 · water decisions](water_sites.md) | Run the reviewed postprocessor per pose and keep overlap removals and missing samples separate. |
+| Which predicted sites match observed water oxygens? | [1IEP · compare water sites](evaluate_water_sites.md) | Reopen a classified result and inspect one-to-one matches, unmatched predictions and missed oxygens per pose. |
 | Where might a water bind without the drug ligand? | [1UW6 · Water probe](water_probe.md) | Dock one water with Vina and group the oxygen positions by distance across seeds. |
 | Which sites recur across searches? | [Summarize water probes](water_probe_sites.md) | Reopen captured searches without Vina, inspect the seeds and change the clustering distances. |
 | Did adding water sites improve ligand recovery? | [Paired redocking](paired_redocking.md) | Compare saved dry and hydrated 1UW6 searches by seed against the same twelve atoms. |

@@ -4,10 +4,9 @@ Continue [scientific work](ROADMAP.md#current-operational-plan) with local
 editable installations. The maintainer deferred installation qualification
 while the suite is in development.
 The [28 December estimate](checkpoints/2026-12-28_progress.md) assigns
-12 of 15 points for local functional coverage. The [29 December adapter
-check](validation/data/ad4_adapter_2026-12-29/README.md) and
-[per-site analysis](validation/data/water_sites_2026-12-29/README.md)
-bring the water estimate to **seven of eight** practical objectives.
+12 of 15 points for local functional coverage. All **eight practical
+water objectives** have a local demonstration after the [1IEP comparison](validation/data/iep_transfer_2026-12-29/README.md).
+Independent scientific qualification across pockets remains open.
 
 [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2) now
 supports [explicit fixed-water receptors](../examples/binding_cases/fixed_waters.md)
@@ -37,7 +36,11 @@ both candidate rules. The [configured Vina backend](../examples/binding_cases/ad
 reproduced both external seed-123 controls with AD4 scoring. The
 [site classifier](../examples/binding_cases/water_sites.md) recovered
 three retained rows and one displacement. Its 1,065 focused tests
-passed. Next select the first eligible [independent pocket](validation/water_docking.md#independent-pocket-protocol).
+passed. [1IEP](validation/data/iep_transfer_2026-12-29/README.md) added
+six paired-arm searches under the [registered rules](validation/water_docking.md#independent-pocket-protocol).
+Check retained WAT geometry before interpreting the single recurring
+oxygen match. Keep [core-constrained analogues](pending_proposals/compare_core_constrained_water_poses.md)
+separate from generated AD4 sites.
 Automatic water choice, [native Recorda coverage](pending_proposals/recorda_review.md),
 full and remote validation remain open.
 

@@ -165,6 +165,12 @@ def _grid_decision(line):
     return label, status, 'water_map', affinity
 
 
+def _overlap_eligible(site):
+    # This dry.py uses the alphabetic atom NAME for overlaps but the
+    # final AutoDock TYPE for scoring. WAT misses the former.
+    return ''.join(c for c in site['atom_name'] if c.isalpha()) == 'W'
+
+
 def _decisions(folder, stdout, sites):
     rows = {s['pdbqt_line']: s for s in sites}
     _check(len(rows) == len(sites), 'Repeated water row within a pose.')
@@ -180,11 +186,9 @@ def _decisions(folder, stdout, sites):
     retained = {'STRONG': [], 'WEAK': []}
     result = []
     for line, site in rows.items():
-        # This dry.py checks the alphabetic atom NAME for overlaps but
-        # the final AutoDock TYPE for scoring. WAT misses the former.
-        name = ''.join(c for c in site['atom_name'] if c.isalpha())
+        eligible = _overlap_eligible(site)
         if line in removed:
-            _check(name == 'W', 'Unexpected overlap for a skipped atom name.')
+            _check(eligible, 'Unexpected overlap for a skipped atom name.')
             label, status, reason, affinity = None, 'unresolved', removed[line], None
         else:
             label, status, reason, affinity = next(decisions)
@@ -193,7 +197,7 @@ def _decisions(folder, stdout, sites):
         result.append(
             {
                 **site,
-                'overlap_name_eligible': name == 'W',
+                'overlap_name_eligible': eligible,
                 'status': status,
                 'reason': reason,
                 'provider_label': label,
