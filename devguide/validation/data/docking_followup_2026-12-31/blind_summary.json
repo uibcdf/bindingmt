@@ -1,0 +1,76 @@
+{
+  "nm": {
+    "searches": "70f012adf8ab4907222385dbcdd1b8470a9030086bc1ce3235ae509e3302153e",
+    "choices": "41ec36399058fbd87ff74a702ef0d1221be2ede9716d5a01fb43418ab453360b",
+    "outcomes": "c8347ca433aacc9b2aaa4c704c75b64076be39366a47140d73ef4b6cb3b76c02",
+    "comparison": "f33443c53da877ba458b4ba26dadb8d32b5780b8df2c65e6dafce3e4183a6d5f",
+    "opportunities": {
+      "first_at_risk": 2,
+      "first_safe": 4,
+      "later_only": 1,
+      "none": 2,
+      "unavailable": 9
+    },
+    "rules": {
+      "center": {
+        "abstain": 1,
+        "abstain_loss": 1,
+        "gain": 1,
+        "loss": 1,
+        "retained": 4,
+        "unavailable": 9,
+        "wrong": 1
+      },
+      "directional": {
+        "abstain_loss": 2,
+        "gain": 1,
+        "loss": 1,
+        "retained": 2,
+        "unavailable": 11,
+        "wrong": 1
+      },
+      "first": {
+        "retained": 6,
+        "unavailable": 9,
+        "wrong": 3
+      }
+    }
+  },
+  "angstrom": {
+    "searches": "2996e9c2bfd4f67290743819127657a0b3f727fd9ade3a94a18a6c46132d781d",
+    "choices": "ce9b52bab13241d2e782e3aea50e0ad71c972cb8660d3e24c93f67abdac6cad0",
+    "outcomes": "c8347ca433aacc9b2aaa4c704c75b64076be39366a47140d73ef4b6cb3b76c02",
+    "comparison": "f33443c53da877ba458b4ba26dadb8d32b5780b8df2c65e6dafce3e4183a6d5f",
+    "opportunities": {
+      "first_at_risk": 2,
+      "first_safe": 4,
+      "later_only": 1,
+      "none": 2,
+      "unavailable": 9
+    },
+    "rules": {
+      "center": {
+        "abstain": 1,
+        "abstain_loss": 1,
+        "gain": 1,
+        "loss": 1,
+        "retained": 4,
+        "unavailable": 9,
+        "wrong": 1
+      },
+      "directional": {
+        "abstain_loss": 2,
+        "gain": 1,
+        "loss": 1,
+        "retained": 2,
+        "unavailable": 11,
+        "wrong": 1
+      },
+      "first": {
+        "retained": 6,
+        "unavailable": 9,
+        "wrong": 3
+      }
+    }
+  }
+}

@@ -106,15 +106,19 @@ BindingMT report and exception supply those facts in this check.
 
 ## Scope and exclusions
 
-The installed, distributed and full-package profiles remain untested.
-[PR 128](https://git.uibcdf.org/MolI/bindingmt/pulls/128) separately
-delivers the common guide. Its sole file matches the published guide
+The installed, distributed and package-wide recording profiles remain
+untested. [PR 128](https://git.uibcdf.org/MolI/bindingmt/pulls/128)
+delivered the common guide. Its sole file matches the published guide
 at SHA-256 `af0e1766239bb8bc41174e04e232df51064492ef72bf5b4e482d28af0bce39f4`.
 The [live checker](https://git.uibcdf.org/MolI/MolSysSuite/commit/f43f53e642d847a9c7b67de5307cc38126ba1588)
 with `--published-policy` (policy-v1.6.0) found only `GUIDE_DRIFT`.
 The same check passed on a temporary copy with the guide from
 [990c726f](https://git.uibcdf.org/MolI/bindingmt/commit/990c726ff95fc0614330b9165c3a0c9fc0d24e5c).
-PR integration and its requested full suite remain separate.
+[Integration](https://git.uibcdf.org/MolI/bindingmt/commit/a2b84ecdaa4e8c35e5d7544d56c534be4c51d226)
+added only that guide to the [tested source](https://git.uibcdf.org/MolI/bindingmt/commit/e81d8d44091058ec03117056382b7038e51d5aae).
+The [full source repeat](../validation/data/docking_followup_2026-12-31/README.md#source-qualification)
+passed all 4,822 tests. The native decision review remains open.
+[Local instructions](../../AGENTS.md) link this procedure.
 
 ## Acceptance criteria
 

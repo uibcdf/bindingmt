@@ -112,10 +112,10 @@ def benchmark(files):
         systems = []
         for suffix, data in files.items():
             p = Path(tmp) / ('source' + suffix + '.pdb')
-            # The protocol exports include unterminated TER and CONECT fragments.
-            # Complete only the PDB file boundary on the disposable read copy.
-            p.write_bytes(data if data.rstrip().endswith(b'END') else data + b'END\n')
+            # MolSysMT #831 reads terminal CONECT records without an added END.
+            p.write_bytes(data)
             systems.append(msm.convert(str(p), to_form='molsysmt.MolSys'))
+            assert p.read_bytes() == data
     rec, lig, local, bridge = systems
     sizes = [msm.get(s, n_atoms=True) for s in systems]
     assert sizes == [1653, 23, 11, 2]

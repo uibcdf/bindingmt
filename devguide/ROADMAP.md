@@ -696,7 +696,12 @@ preserve the [18 dry searches](pending_proposals/independent_redocking_panel.md)
 and keep outcomes separate until choices are frozen. Use the
 [pose handoff](../examples/binding_cases/pose_choices.md) and the
 [follow-up measurements](validation/data/docking_followup_2026-12-31/README.md)
-for review. Three operations have optional Recorda views. Continue
+for review. The [integrated guide](https://git.uibcdf.org/MolI/bindingmt/commit/a2b84ecdaa4e8c35e5d7544d56c534be4c51d226)
+and source passed all 4,822 tests. [The receiving contract](pending_proposals/independent_redocking_panel.md#registered-receiver)
+keeps heavy-atom searches separate from outcomes. The next scientific
+decision belongs to BindingMT. Review the states of 62W and FNU while
+retaining both high-bridge entries. Three operations have optional
+Recorda views. Continue
 with the individual water evaluator under [BindingMT #127](https://git.uibcdf.org/MolI/bindingmt/issues/127).
 [Compare methods](validation/water_docking.md#comparing-the-approaches)
 with separate measures of site recovery, ligand sampling and ranking.

@@ -16,7 +16,8 @@ supersedes: []
 
 ## PyUnitWizard minimum on 31 December 2026
 
-[PR 126](https://git.uibcdf.org/MolI/bindingmt/pulls/126) matched
+[PR 126](https://git.uibcdf.org/MolI/bindingmt/pulls/126) was closed as
+superseded by [the synchronized copies](https://git.uibcdf.org/MolI/bindingmt/commit/e81d8d44091058ec03117056382b7038e51d5aae). It matched
 ArgDigest and DepDigest. The [current PyUnitWizard guide](../../PYUNITWIZARD_GUIDE.md)
 requires 0.29.8, one release beyond that branch. The three copies come
 from the owners via the suite synchronizer. Through 0.29.7 a numeric

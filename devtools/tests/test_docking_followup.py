@@ -49,6 +49,33 @@ def test_admission_keeps_all_slots_unmeasured():
     assert outcome['opportunity']['no_recovery'] == 0
 
 
+def test_ligand_conflicts_distinguish_mappings_from_atoms():
+    rows = read('components', BASE)
+    for program in ('CACTVS', 'OpenEye OEToolkits'):
+        ambiguous = rows['5HKO/A/62W'][program]['descriptor']
+        assert ambiguous['n_compatible_matches'] == 2
+        assert not ambiguous['assignment_consensus_complete']
+        fnu = rows['3SSJ/A/FNU'][program]['descriptor']
+        assert fnu['n_graph_matches'] == 2 and fnu['n_compatible_matches'] == 0
+        witnesses = fnu['chemistry_conflicts']['witnesses']
+        assert {w['source_atom_id'] for w in witnesses} == {
+            'N1',
+            'C2',
+            'N2',
+            'C4',
+            'C5',
+            'C6',
+        }
+        assert all(
+            w['field'] == 'atom_is_aromatic'
+            and w['n_matches'] == 2
+            and w['source_value'] is False
+            and w['sanitized_ccd_value'] is True
+            and w['descriptor_value'] is True
+            for w in witnesses
+        )
+
+
 def test_first_policy_matches_each_historical_opportunity():
     report = read('replay')
     assert len(report['rows']) == report['submitted'] == 24

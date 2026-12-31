@@ -106,3 +106,32 @@ opportunity unknown. The [executable controls](../../devtools/tests/test_pose_ch
 include a gain, a loss, a short return, an empty search and an
 abstention. [Replay the historical files](../../devguide/validation/data/docking_followup_2026-12-31/README.md)
 to inspect the two ledgers and verify all 91 original measurements.
+
+## Exchange the two tables with PharmacophoreMT
+
+The [registered comparison](../../devguide/pending_proposals/independent_redocking_panel.md)
+has a narrower [receiving format](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/e156e877fa3050bd6ddf00227170c34c9ec89213/devguide/pending_proposals/fixed_pose_panel.md#blind-receiving-contract--2026-12-31).
+Use [the producer](../../devtools/blind_handoff.py) for this study.
+Keep the general ledger above on the BindingMT side.
+
+1. Supply the original registration file, the 18 source dispositions and
+   a reviewed inventory for each admitted complex. Use one backend
+   box and pair of prepared hashes for all seeds of a complex. Record
+   each written ligand element by its input atom index. Map each eligible
+   receptor donor and attached hydrogen in the same frame. Use an empty
+   list for an inspected inventory with no eligible pair and `None` for
+   unavailable evidence.
+2. Call `write_searches`. Send just its search file. It carries only
+   eligible geometry, IDs and native ranks for the returned poses.
+   Check the frame and confirm the recipient has no reference data.
+3. Let the receiver commit its file of choices and independently record
+   the returned SHA-256. Use `write_outcomes` with the original inputs,
+   exact search and choice files, recorded digest and a private
+   reference file. The producer checks the commitment before opening
+   the reference path. Its outcome file contains positional RMSDs,
+   matching keys and statuses. Keep the private maps and observed
+   coordinates with BindingMT.
+4. Use the [artificial exercise](../../devguide/validation/data/docking_followup_2026-12-31/blind_example.py)
+   for a complete example. It uses the registered labels for format
+   checks only. The artificial coordinates have no relationship to
+   the six deposited complexes.

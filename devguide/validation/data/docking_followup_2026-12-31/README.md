@@ -36,6 +36,55 @@ performance of a new query. Keep it apart from the
 A hash binds the chosen IDs to the ledger. Access restrictions and
 a separate pre-disclosure commit remain necessary for blind use.
 
+## Blind exchange control
+
+[BindingMT #130](https://git.uibcdf.org/MolI/bindingmt/issues/130)
+· [PharmacophoreMT #214](https://git.uibcdf.org/MolI/pharmacophoremt/issues/214)
+· [Producer](../../../../devtools/blind_handoff.py)
+· [Test driver](blind_example.py) · [Digests and counts](blind_summary.json)
+
+The [receiver](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/e156e877fa3050bd6ddf00227170c34c9ec89213/devtools/blind_redocking.py)
+pins the exact 18 identifiers. The round trip uses only those identifiers
+and the registration settings. All coordinates, input strings, choices
+and outcomes in this exercise are artificial. None is a new measurement
+on a registered target. No actual choice or outcome table was sent.
+
+BindingMT checks both prepared input hashes and the effective backend
+box against the per-target inventory, projects only written heavy
+atoms and uses reviewed N–H or O–H coordinates. It keeps a missing
+inventory distinct from an empty one. After a separate receiver process
+freezes choices, verify the digest, registration, search file, statuses
+and ordered pose identities before opening the reference file. Reject
+changes of reference or correspondence across seeds. The outcome
+projection uses ordered heavy-atom RMSD in the original receptor frame.
+The recipient checks its own rules against the original search file.
+
+Both nm and Å exports produced identical outcome and comparison bytes.
+The synthetic data exercise four searches with all poses successful,
+two with a success at risk, one later-only opportunity, two misses and
+nine unavailable outcomes. Both alternative rules had one gain and
+one loss. The script also covers short returns, an empty search,
+refusals, unavailable data and a missing private measurement. These
+counts test the exchange. They provide no ranking estimate.
+
+From the repository root, point `phrepo` to the private PharmacophoreMT
+checkout, `scratch` to task scratch and use an interpreter where
+`-I` can import PharmacophoreMT and the verified units. Stage the
+reader under its original filename. The driver checks the exact file
+digest and uses fresh output paths.
+
+```bash
+v=devguide/validation/data/docking_followup_2026-12-31
+git -C "$phrepo" show e156e877fa3050bd6ddf00227170c34c9ec89213:devtools/blind_redocking.py > "$scratch/blind_redocking.py"
+PYTHONPATH="$PWD:${PYTHONPATH:-}" python -B "$v/blind_example.py" "$scratch/blind_redocking.py" "$scratch/artificial"
+```
+
+For real work, keep the review and private reference files outside
+the exchange. Verify a trusted receiver commitment independently.
+Before any scientific use, review target overlap, chemical states,
+donors and ordered maps. [The recipe](../../../../examples/binding_cases/pose_choices.md#exchange-the-two-tables-with-pharmacophoremt)
+describes the two roles.
+
 ## Admission
 
 [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2)
@@ -57,13 +106,18 @@ in each protein selection.
 | 4B78/A/KGG | 2,928 | Constructed with both deposited descriptors |
 | 4B35/A/4ME | 1,714 | Constructed with both deposited descriptors |
 | 5HKO/A/62W | 2,308 | Two compatible mappings with conflicting assignments |
-| 3SSJ/A/FNU | 1,622 | Two-atom aromaticity conflict |
+| 3SSJ/A/FNU | 1,622 | Two graph matches disagree at six aromaticity flags |
 
 Construction does not establish the state in the binding site. Resolve
 receptor termini, incomplete sites, protonation, hydrogens, charges and
-ligand states through reviewed MolSysMT operations. Resolve the two
-[provider conflicts](https://git.uibcdf.org/MolI/molsysmt/issues/802)
-before preparing those inputs. Freeze maps, boxes and prepared digests
+ligand states through reviewed MolSysMT operations. [MolSysMT #802](https://git.uibcdf.org/MolI/molsysmt/issues/802)
+delivered the diagnostic on XR7. BindingMT owns the state review for
+these two new ligands. For FNU, the two matches are alternative graph
+mappings. For both CACTVS and OpenEye, the same six atoms (N1, C2,
+N2, C4, C5 and C6) have nonaromatic flags in the CCD table but aromatic
+flags in the sanitized table and descriptor. For 62W both mappings
+pass, but their assignments differ. Keep both entries in the denominator
+when reporting coverage of the high-bridge stratum. Freeze maps, boxes and prepared digests
 for each admitted entry. All 18 slots currently have `not_admitted`.
 There are no new searches, choices, or evaluated misses.
 
@@ -197,4 +251,61 @@ supplied center, lengths and volume. No viewer output changed.
 The 119-test selection passed. A 124-test run during the proposal
 update detected its stale generated index. After regeneration all 124 tests passed
 with zero skips. The four cookbook cells also reproduced the saved
-18-slot ledger. Full confirmation of this revision remains pending. No installed qualification, release or hosted CI.
+18-slot ledger.
+
+A full [clean source export](https://git.uibcdf.org/MolI/bindingmt/commit/e81d8d44091058ec03117056382b7038e51d5aae)
+with the exact PR 128 guide and a generated version file passed all
+4,822 tests in 1,388.5 seconds, with zero skips, errors or retries.
+[The merge](https://git.uibcdf.org/MolI/bindingmt/commit/a2b84ecdaa4e8c35e5d7544d56c534be4c51d226)
+changed only the same guide. Pytest Receptor and JUnit counts agree.
+All event files were complete with zero dropped records. Both full
+runs reported 43 warnings. The repeat had 22 structural attribute
+drops, eight unused mechanical parameter warnings, seven pandas
+warnings, four deprecations and two PDB bond inference warnings.
+
+Linux Python 3.14.10 in `MolI_dev@3.14`, isolated Pint nm/ps policy,
+Vina 1.2.7 and PyUnitWizard 0.29.8. The Python process and its isolated
+child imported the exported BindingMT `0.5.0+37.ge81d8d44`. MolSysMT
+was `a76597dd3`, MolSysViewer `8407a860` and Recorda `90017534`.
+This is a development environment with live siblings including a
+modified TopoMT checkout. Check the per-run environment files before
+drawing conclusions about a particular provider revision. The local
+tests carry no wheel, hosted CI, public delivery or cross-platform claim.
+
+The confirmed heavy-work turn ended at 14:03 CDMX. The two full runs
+used one logical CPU, no GPU, a 12 GiB memory ceiling and a 16 GiB
+reserve. The lowest sampled available memory was 37.92 GiB. Sampled
+peaks were 1,681.54 and 1,685.45 MiB. Neither run was interrupted.
+The later interchange checks cover development tools and examples
+outside the default `tests/` discovery scope.
+
+## Local evidence and review
+
+The [shared evidence](../../../shared_development_data.md) is
+`docking-followup-20261231/`. BindingMT retains it until the next
+provider or protocol review and independent readback. Verify both
+the manifest and every file before using a receipt.
+
+```bash
+cd /fast_data_2/MolI/bindingmt/local_data/docking-followup-20261231
+echo 'c94ab50df9fc0ee21c8e58dbc3169c2221c9e274532fdbc82649a50ab82e6023  SHA256SUMS' | sha256sum -c -
+sha256sum --quiet -c SHA256SUMS
+```
+
+`run.json` records source and file identities, conditions, counts
+and resource samples. Compare `evidence/full` with `evidence/full8`
+(JSONL, XML, log, memory trace and environment). The original
+`replay8` stopped on list conversion during admission. The corrected
+`admit8` completed all six entries. The first interchange harness
+`interop8` stopped on a scratch path collision. The complete
+`interop9` repeated the stamped recording control, verified the
+whole 3K97 report without a terminal END workaround, passed 50
+focused tests, ran ten cookbook cells and completed the synthetic
+two-process exchange in both units. A warning about missing optional
+`beartype` during the exercise limits runtime type-check coverage.
+
+`follow/handoff/` is a historical replay plus the separate unavailable
+registration. `follow/interop9/blind/` is the artificial exercise.
+Both are retained for internal review only. Keep the historical
+reference data with the producer. The exact source of each reader is
+identified in this report. No full Recorda journals are shared.

@@ -4,7 +4,10 @@ For the [follow-up](validation/data/docking_followup_2026-12-31/README.md)
 use verified PyUnitWizard 0.29.8 and ensure a child Python in isolated
 mode can import the same Vina, units and source as its parent. Check
 the [choice protocol](pending_proposals/independent_redocking_panel.md)
-before providing any reference data to a receiver.
+before providing any reference data to a receiver. Reopen
+`docking-followup-20261231/run.json` after [verifying the manifest](validation/data/docking_followup_2026-12-31/README.md#local-evidence-and-review).
+The [artificial example](validation/data/docking_followup_2026-12-31/README.md#blind-exchange-control)
+tests both processes. Real exchange awaits state and overlap review.
 
 Use Forgejo `main` and the local editable suite in `MolI_dev@3.14` for
 [current development](ROADMAP.md#current-operational-plan). Resume the
@@ -76,13 +79,14 @@ isobutyl endpoint flagged alongside all original status 1 endpoints.
 Prioritize independent pose and role checks, then explicit chemistry on
 the six frozen candidates. Preserve the [18 dry slots and the separate
 reference ledger](pending_proposals/independent_redocking_panel.md).
-Check the validation queue before a full run.
-Complete, installed and hosted validation remain open.
+The [source repeat](validation/data/docking_followup_2026-12-31/README.md#source-qualification)
+passed all 4,822 tests with the integrated guide. Check the queue
+before another full run. Installed and hosted validation remain separate.
 
 For [BindingMT #127](https://git.uibcdf.org/MolI/bindingmt/issues/127)
-see the [native classifier and provider Recorda checks](pending_proposals/recorda_review.md).
-[PR 128](https://git.uibcdf.org/MolI/bindingmt/pulls/128) supplies the
-canonical guide separately. Keep the full-suite check for its integration.
+see the [three public decisions and provider Recorda checks](pending_proposals/recorda_review.md).
+[PR 128](https://git.uibcdf.org/MolI/bindingmt/pulls/128) delivered the
+canonical guide after the repeat. Continue with `evaluate_water_sites`.
 
 The [7LA9 cap replay](validation/data/docking_workflows_2026-12-31/README.md#cap-assignment)
 reopened the four derived copies. Preserve the copies separately from

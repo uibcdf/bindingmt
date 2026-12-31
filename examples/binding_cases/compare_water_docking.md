@@ -65,3 +65,29 @@ matching serials alone across ligands cannot demonstrate recurrence.
 Keep original RMSD cutoffs and source indices with each run. The
 [worked comparison](../../devguide/validation/data/docking_workflows_2026-12-31/README.md)
 also includes a search with no reference.
+
+## Check what the comparison measured
+
+When Recorda is available, this optional check records one parent
+for the entire comparison. A temporary caller-owned journal keeps the
+example separate from your other work.
+
+```python
+import recorda
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as tmp:
+    journal = Path(tmp) / "comparison.jsonl"
+    with recorda.session("water", path=journal):
+        checked, view = bmt.compare_water_docking(runs, return_recorda=True)
+    assert checked == report
+    reopened = recorda.inspect_operation(journal, view.operation_id)
+    counts = reopened.operations[0]["outputs"]["decision"]
+    assert counts["reference_status"] == {"compared": 5}
+    assert counts["site_occurrences"]["matches"] == 3
+```
+
+[Adding two models without references](../../devguide/validation/data/docking_followup_2026-12-31/README.md#native-decisions)
+increases the pose count to seven and leaves five compared. Without
+any eligible comparisons, the match count is missing. An observed
+zero requires at least one comparison.

@@ -34,6 +34,30 @@ The RMS displacement is 2.121 Å. The largest displacement is 3 Å at
 pair position 1. Distances are stored as PyUnitWizard quantity records.
 A rigid translation counts in full. There is no superposition.
 
+## Record the correspondence check
+
+With Recorda available, request a view of that decision. The view
+records a digest of the ordered map and the maximum position. Keep the
+original report to identify the actual atoms. This example uses a
+temporary caller-owned journal.
+
+```python
+import recorda
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as tmp:
+    with recorda.session("core", path=Path(tmp) / "example.jsonl"):
+        measured, view = bmt.evaluate_core_motion(
+            pose, reference,
+            pose_atom_indices=[1, 2], reference_atom_indices=[2, 0],
+            reference_id="parent", core_treatment="free", return_recorda=True,
+        )
+    assert motion == measured
+    summary = view.operations[0]["outputs"]["decision"]
+    assert summary["pairs"] == 2 and summary["maximum_position"] == 1
+```
+
 ## Inspect a paired relaxation
 
 Set `DOCKING_ARCHIVE` to `docking-workflows-20261231` in the
@@ -78,5 +102,8 @@ original frame. Each retained molecule includes both hydrogens.
 
 The [study](../../devguide/validation/data/docking_workflows_2026-12-31/README.md)
 uses local MMFF94s relaxation on a frozen environment. Vina still
-rejects core constraints. Test the proposed hydrogen bonds and clashes
-separately before drawing a design conclusion.
+rejects core constraints. [The contact check](../../devguide/validation/data/docking_followup_2026-12-31/README.md#galectin)
+illustrates why the treatment matters. With two waters the amide has
+one direct Arg144 contact under restraint and two after free relaxation,
+when the Trp181 path is incomplete. Inspect the starting clashes and
+optimizer status before interpreting these changes.

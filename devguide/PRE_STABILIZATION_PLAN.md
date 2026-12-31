@@ -50,8 +50,10 @@ uses supplied axes and an external relaxation study. Reopen the 24
 endpoints and eight free repeats in PharmacophoreMT. Review convergence and chemistry
 before interpreting contacts. Complete the six-target preparation
 before testing water policies. The [first versus later pose protocol](pending_proposals/independent_redocking_panel.md)
-reserves the 18 dry slots. Keep the reference ledger separate.
-Full and remote validation remain open.
+reserves the 18 dry slots. The [two-table exercise](validation/data/docking_followup_2026-12-31/README.md#blind-exchange-control)
+passes on artificial coordinates. Keep the reference ledger separate.
+The [source repeat](validation/data/docking_followup_2026-12-31/README.md#source-qualification)
+passed 4,822 tests without skips. Hosted evidence remains open.
 
 The [private 0.5.0 source](releases/0.5.0.md) at `e4bba9a4` passed the
 Linux Python 3.14 suite with 4,559 tests and zero skips. The

@@ -231,8 +231,10 @@ In the separate 3K97 example MolSysMT read 1,653 receptor atoms,
 IDs. They check a reference reader, with no predicted water positions.
 In the first receiver, [MolSysMT #831](https://git.uibcdf.org/MolI/molsysmt/issues/831)
 prevented reading the last CONECT at end of file. Only disposable
-copies received a terminal END. The archived [panel script](panel.py)
-retains that behavior for the original source.
+copies received a terminal END. The [original producer](https://git.uibcdf.org/MolI/bindingmt/src/commit/a07a9c513d9c9c2fdd30699ceabc3f59a131d547/devguide/validation/data/docking_workflows_2026-12-31/panel.py)
+retains that step for historical replay. The [current panel](panel.py)
+passes the four original files to MolSysMT. Use the corrected provider
+below for this step.
 
 ### Original PDB fragments
 
@@ -393,7 +395,8 @@ python -B "$v/read_poses.py" "$r" extended.json --extended
 python -B "$v/caps.py" "$d/openplbind-xr7-model-20261227" copies
 receptor="$d/water-docking-20261228/reference/example/hydrated_docking/solution/1uw6_receptor.pdbqt"
 python -B "$v/probe_grid.py" "$receptor" "$d/water-probes-20261228/pdb" "$r/probe-grid" probe_grid.json
-python -B "$v/panel.py" "$a/inputs/placewaters.tar.gz" "$d" panel.json
+# Set msm_pdb to the corrected source export described under Original PDB fragments.
+PYTHONPATH="$msm_pdb:$PYTHONPATH" python -B "$v/panel.py" "$a/inputs/placewaters.tar.gz" "$d" panel.json
 python -B "$v/intake.py" "$r/crystals" intake.json
 python -B "$v/components.py" "$r" components.json
 python -B "$v/modes.py" "$d/validation-data-2026-12-04/saved-results/181l-comparison.h5bdm" modes.json

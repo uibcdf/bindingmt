@@ -44,6 +44,21 @@ and empty returns. Preserve short returns and every original rank.
    from an evaluated search with no qualifying pose. Release this ledger
    for comparison after the receiver freezes its choices.
 
+## Registered receiver
+
+[PharmacophoreMT #214](https://git.uibcdf.org/MolI/pharmacophoremt/issues/214)
+froze the [three choices](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/cd425d1a59e4a2e0778d28e85bd6bc2d7b422b4c/devguide/fkbp_transfer_sequence.md#application-controls)
+and published its [two-table reader](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/e156e877fa3050bd6ddf00227170c34c9ec89213/devtools/blind_redocking.py).
+The [BindingMT adapter](../../devtools/blind_handoff.py) projects only
+the registered fields. [The artificial round trip](../validation/data/docking_followup_2026-12-31/README.md#blind-exchange-control)
+reproduced identical RMSD and comparison files in nm and Å. Keep the
+larger provider ledger private. Send
+the search table after review, require the receiver's independent
+choice commitment and then release the RMSD table. An empty engine
+return remains explicit and is unavailable in the receiver's comparison.
+The provider inventory counts an executed empty search as no recovery.
+Keep these denominator definitions separate.
+
 ## Why
 
 Report the opportunities to gain and lose separately. Count first-pose
