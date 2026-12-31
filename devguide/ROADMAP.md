@@ -683,7 +683,12 @@ All 1,065 focused tests passed. Under the [independent pocket protocol](validati
 three of three first poses with each preparation. Hydration increased
 first RMSD and elapsed time for every seed. [Evaluate retained sites](../examples/binding_cases/evaluate_water_sites.md)
 separately. Only one of the 15 observed positions matched, in each first
-pose. BindingMT next checks for overlaps independent of WAT names.
+pose. The [independent screen](validation/data/water_screen_2026-12-31/README.md)
+found overlaps for 18 of the 36 retained rows across 1UW6 and 1IEP.
+None of the three W21 matches passed the two-sided N/O criterion.
+Next join saved classifications, geometry and optional reference
+matches by result, pose and serial. Test the same comparison on
+both pockets with no hard-coded targets or ligand indices.
 [Compare methods](validation/water_docking.md#comparing-the-approaches)
 with separate measures of site recovery, ligand sampling and ranking.
 

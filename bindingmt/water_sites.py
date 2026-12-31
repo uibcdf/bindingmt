@@ -80,7 +80,7 @@ def _checked_inputs(result):
         'result',
         'Generated sites disagree with the captured raw poses.',
     )
-    return ad4, receptor, xyz
+    return ad4, receptor, xyz, physical
 
 
 def _models(result, ad4, xyz):
@@ -269,7 +269,7 @@ def classify_water_sites(
     failures propagate. Missing or contradictory successful output raises
     WaterSiteOutputError. The source result, coordinates and scores are unchanged.
     """
-    ad4, receptor, xyz = _checked_inputs(result)
+    ad4, receptor, xyz, _ = _checked_inputs(result)
     try:
         models = list(_models(result, ad4, xyz))
         maps = ad4['maps']

@@ -38,8 +38,11 @@ reproduced both external seed-123 controls with AD4 scoring. The
 three retained rows and one displacement. Its 1,065 focused tests
 passed. [1IEP](validation/data/iep_transfer_2026-12-29/README.md) added
 six paired-arm searches under the [registered rules](validation/water_docking.md#independent-pocket-protocol).
-Check retained WAT geometry before interpreting the single recurring
-oxygen match. Keep [core-constrained analogues](pending_proposals/compare_core_constrained_water_poses.md)
+The [geometry check](validation/data/water_screen_2026-12-31/README.md)
+found eight geometric candidates among 36 retained rows across both
+pockets. The three recurring oxygen matches fall outside that set.
+Next compare saved reports across seeds, keeping missing references
+explicit. Keep [core-constrained analogues](pending_proposals/compare_core_constrained_water_poses.md)
 separate from generated AD4 sites.
 Automatic water choice, [native Recorda coverage](pending_proposals/recorda_review.md),
 full and remote validation remain open.

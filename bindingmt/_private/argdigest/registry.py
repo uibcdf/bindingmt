@@ -387,6 +387,10 @@ def digest_overlap_cutoff(overlap_cutoff, caller=None):
     return _length_cutoff(overlap_cutoff, 'overlap_cutoff', caller)
 
 
+def digest_contact_cutoff(contact_cutoff, caller=None):
+    return _length_cutoff(contact_cutoff, 'contact_cutoff', caller)
+
+
 def digest_site_cutoff(site_cutoff, caller=None):
     return _length_cutoff(site_cutoff, 'site_cutoff', caller)
 
@@ -963,6 +967,7 @@ ARGUMENT_DIGESTERS = {
     'other_result': digest_other_result,
     'probe_results': digest_probe_results,
     'overlap_cutoff': digest_overlap_cutoff,
+    'contact_cutoff': digest_contact_cutoff,
     'site_cutoff': digest_site_cutoff,
     'classification': _mapping('classification'),
     'reference': _required_provider_input('reference'),

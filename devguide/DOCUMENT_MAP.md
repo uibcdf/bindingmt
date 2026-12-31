@@ -31,6 +31,10 @@ Use [the 1IEP recipe](../examples/binding_cases/evaluate_water_sites.md)
 to match retained predictions to observed oxygens in individual poses.
 The [transfer report](validation/data/iep_transfer_2026-12-29/README.md)
 keeps those measurements separate from ligand recovery across paired seeds.
+The [geometry recipe](../examples/binding_cases/screen_water_sites.md)
+explains how to inspect each retained site against both partners.
+[Seven saved poses](validation/data/water_screen_2026-12-31/README.md)
+show where geometric checks and reference matches differ.
 The [1UW6 reference map](validation/data/nct_2026-12-28/README.md#which-atoms-count)
 defines the physical comparison. [Compare saved evaluations](../examples/binding_cases/paired_redocking.md)
 using the [paired recovery policy](validation/redocking_summary.md#paired-recovery).

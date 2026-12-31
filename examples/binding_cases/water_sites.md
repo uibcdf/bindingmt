@@ -86,3 +86,6 @@ fixed when you rerank the result. The report includes each current rank.
 but skips its name-based overlap checks for `WAT`. A retained site
 is a grid prediction. Neither occupancy, a verified bridge nor a
 change in the ligand's docking score follows from this table.
+Use [the independent geometry check](screen_water_sites.md) to find
+overlaps in the saved poses. In the first model W15 sits only 1.223 Å
+from receptor oxygen 1385.

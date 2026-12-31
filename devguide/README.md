@@ -7,6 +7,7 @@ shows the evidence and remaining work for each part of the plan.
 The [1IEP transfer check](validation/data/iep_transfer_2026-12-29/README.md)
 demonstrates the eighth water objective. [Compare retained sites with
 observed oxygens](../examples/binding_cases/evaluate_water_sites.md)
+and [check clashes and possible bridges](../examples/binding_cases/screen_water_sites.md)
 before interpreting a map label. Use the [verified PyUnitWizard source](pending_proposals/review_python_ecosystem_policy_adoption.md#pyunitwizard-minimum-on-29-december-2026)
 for development. The [Recorda review](pending_proposals/recorda_review.md) describes
 which decisions currently have independent records.

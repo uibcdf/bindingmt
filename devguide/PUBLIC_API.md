@@ -64,6 +64,7 @@ See the [validation checkpoint](checkpoints/2026-11-23_footprint_site.md) for th
 | Run a dry or hydrated AD4 search | `VinaBackend.from_autodock4_maps`, `dock` | [Use external maps](../examples/binding_cases/ad4_docking.md) and retain the physical ligand and generated sites separately. |
 | Classify generated water sites | `classify_water_sites` | [Process captured poses](../examples/binding_cases/water_sites.md) with a verified local AutoDock script and original W map. |
 | Compare retained sites with observed oxygens | `evaluate_water_sites` | [Check matches and misses per pose](../examples/binding_cases/evaluate_water_sites.md) with the saved classification and one explicit reference selection. |
+| Check retained sites against both partners | `screen_water_sites` | [Inspect conflicts and nearby N or O atoms](../examples/binding_cases/screen_water_sites.md) using a captured hydrated result and its saved classification. |
 | Summarize repeated single-water docking | `summarize_water_probes` | [Reopen the captured searches](../examples/binding_cases/water_probe_sites.md) and inspect candidate positions, seeds and pose membership. |
 | Compare existing fixed-score observations | `compare_scores` | Validate actual matching preparations/identity through MolSysMT; no new scoring/search. The accepted profile is Vina/Vinardo 1.2.7 `lig_inter`. |
 | Measure recovery against a reference | `evaluate_redocking` | Molecular correspondence/geometry through MolSysMT with explicit reference, cutoff and frame/symmetry policy; no new search. |
@@ -539,6 +540,33 @@ records under `bindingmt.water_sites.` hold `site_cutoff`,
 empty. An empty reference yields `status="no_reference"` and null
 unmatched populations. With reference oxygens and no retained sites,
 all selected oxygens are missed. See the [1IEP transfer check](validation/data/iep_transfer_2026-12-29/README.md).
+
+`screen_water_sites(result, classification, *, overlap_cutoff='2.03 angstrom',
+contact_cutoff='3.5 angstrom')` checks the same hydrated result and
+classification without a reference or another call to Vina or AutoDock.
+Supply finite, nonnegative scalar lengths with the contact limit at
+least as large as the overlap limit. As with `evaluate_water_sites`,
+the caller owns the original evidence. The detached report records
+the AD4 and classification digests, both limits and the current pose
+identities and ranks in raw model order. A pose with no retained sites
+has an empty `sites` list.
+
+For each retained serial, including WAT, MolSysMT measures nearest
+heavy atoms and nearest N or O atoms in the captured receptor and the
+moving physical ligand without periodic wrapping. Ties use the first
+local row. Each neighbor records zero-based `atom_index`, PDBQT
+`atom_id`, `atom_type` and a PyUnitWizard `distance` in Å. A missing
+N/O population gives a null neighbor. The length fields use the
+`bindingmt.water_sites.` prefix.
+
+`overlaps` lists ligand distances below the overlap limit, receptor
+distances at or below it and other retained sites within the inclusive
+limit in that model. `overlapping_serials` identifies the latter.
+`near_both` requires N or O within the inclusive contact limit on
+each partner. `bridge_candidate` also requires no overlaps. This
+[geometry screen](validation/data/water_screen_2026-12-31/README.md)
+leaves all original decisions and coordinates intact. It cannot
+establish hydrogen bonds, occupancy, affinity or site recovery.
 
 `summarize_water_probes(probe_results, *, overlap_cutoff='0.5 angstrom',
 site_cutoff='1.6 angstrom')` groups all oxygen positions from at least

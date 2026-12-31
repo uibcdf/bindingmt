@@ -94,3 +94,5 @@ are missed. The second pose has seven unmatched sites and all 15
 oxygens are missed. W43 in that second pose had no grid sample. It
 was excluded from the comparison. Inspect [all three seeds](../../devguide/validation/data/iep_transfer_2026-12-29/observations.json)
 without access to the local archive.
+Next [inspect W21 against both physical partners](screen_water_sites.md)
+to see why a positional match alone cannot establish a water bridge.

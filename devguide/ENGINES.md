@@ -118,6 +118,10 @@ The [comparison with observed water positions](../examples/binding_cases/evaluat
 uses the saved classification and matching result. It invokes MolSysMT
 for both projections, the oxygen selection and nearest distances.
 It needs neither the upstream script nor map files at evaluation time.
+The [independent geometry screen](../examples/binding_cases/screen_water_sites.md)
+uses those same captures. MolSysMT selects atoms on a temporary
+projection and measures distances in the original pose frame. The
+audited torsion tree and the processor decisions remain intact.
 
 [`validate_autodock4_maps`](../examples/binding_cases/autodock4_maps.md)
 checks files independently of the backend. It validates the declared

@@ -58,7 +58,11 @@ passed. [Reopen the 1IEP transfer test](validation/data/iep_transfer_2026-12-29/
 from `iep-transfer-20261229/` with isolated PyUnitWizard 0.29.7.
 The [site comparison](../examples/binding_cases/evaluate_water_sites.md)
 uses a captured hydrated result, its saved classification and a common
-reference frame. Check WAT geometry independently next.
+reference frame. [Replay the independent WAT checks](validation/data/water_screen_2026-12-31/README.md#replay-on-ixtlilton)
+from `water-screen-20261231/` with the same verified providers. All
+seven models kept the original labels and ranks. Next combine the
+per-pose observations in a reusable comparison of saved searches,
+including an explicit missing-reference case.
 Complete, installed and hosted validation remain open.
 
 For [BindingMT #127](https://git.uibcdf.org/MolI/bindingmt/issues/127)

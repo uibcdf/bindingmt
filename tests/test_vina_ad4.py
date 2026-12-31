@@ -423,6 +423,53 @@ def crystal(tmp_path):
     return msm.convert(str(path), to_form='molsysmt.MolSys')
 
 
+def test_screen_saved_water_sites(classified):
+    record, result, report = classified
+    original = deepcopy(report)
+    with puw.context(standard_units=['pm', 'fs']):
+        screen = bmt.screen_water_sites(
+            result, report, overlap_cutoff='203 pm', contact_cutoff='0.35 nm'
+        )
+    assert json.loads(json.dumps(screen, allow_nan=False)) == screen
+    assert screen['ad4_sha256'] == report['ad4_sha256']
+    assert screen['overlap_cutoff']['values'] == pytest.approx(2.03)
+    assert screen['contact_cutoff']['values'] == pytest.approx(3.5)
+    (pose,) = screen['poses']
+    assert (pose['pose_id'], pose['rank'], pose['model_id']) == ('pose_1', 1, '1')
+    (site,) = pose['sites']
+    assert site['serial'] == 7 and site['provider_label'] == 'WEAK'
+    assert not site['overlap_name_eligible'] and site['overlaps'] == ['ligand']
+    assert not site['near_both'] and not site['bridge_candidate']
+    assert site['nearest_receptor_n_or_o'] is None
+    assert site['nearest_receptor']['atom_type'] == 'C'
+    close = site['nearest_ligand']
+    assert close == site['nearest_ligand_n_or_o']
+    assert (close['atom_index'], close['atom_id'], close['atom_type']) == (1, '8', 'O')
+    assert close['distance']['values'] == pytest.approx(3.875**0.5)
+    close['distance']['values'] = 0
+    assert result.to_dict() == record and report == original
+    report['poses'][0]['sites'][0]['coordinates_nm'][0] = 999
+    with pytest.raises(ArgumentError):
+        bmt.screen_water_sites(result, report)
+
+
+@pytest.mark.parametrize(
+    'options',
+    [
+        dict(contact_cutoff='3 ps'),
+        dict(contact_cutoff='-1 nm'),
+        dict(contact_cutoff=3.5),
+        dict(contact_cutoff='1 angstrom', overlap_cutoff='2 angstrom'),
+        dict(overlap_cutoff=puw.quantity([2, 3], 'angstrom')),
+        dict(overlap_cutoff='nan angstrom'),
+    ],
+)
+def test_refuse_water_screen_cutoffs(classified, options):
+    _, result, report = classified
+    with pytest.raises(ArgumentError):
+        bmt.screen_water_sites(result, report, **options)
+
+
 def test_evaluate_saved_water_sites(classified, crystal):
     record, result, report = classified
     original = deepcopy(report)

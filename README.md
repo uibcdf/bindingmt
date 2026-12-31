@@ -89,6 +89,8 @@ from the saved results with `summarize_water_probes`. For a separate hydrated Vi
 with `validate_autodock4_maps` and [dock with or without generated W sites](examples/binding_cases/ad4_docking.md)
 using the same physical ligand. Then [classify each generated site](examples/binding_cases/water_sites.md)
 with `classify_water_sites` on the live or saved hydrated result.
+Check [overlaps and possible bridges](examples/binding_cases/screen_water_sites.md)
+with `screen_water_sites` using only that result and its classification.
 Use `evaluate_water_sites` to [compare retained positions with observed water oxygens](examples/binding_cases/evaluate_water_sites.md)
 in the same receptor frame.
 The [PDBQT route](QUICKSTART.md#use-existing-vina-pdbqt-inputs) accepts existing

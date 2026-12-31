@@ -1,0 +1,342 @@
+[
+  {
+    "entry": "1UW6",
+    "seed": 123,
+    "counts": {
+      "retained": 3,
+      "displaced": 1,
+      "unresolved": 0
+    },
+    "poses": [
+      {
+        "pose_id": "pose_1",
+        "rank": 1,
+        "retained": [
+          13,
+          15
+        ],
+        "overlaps": [
+          {
+            "serial": 15,
+            "with_partners": [
+              "receptor"
+            ],
+            "other_serials": []
+          }
+        ],
+        "near_both": [
+          13,
+          15
+        ],
+        "candidates": [
+          13
+        ],
+        "oxygen_matches": null
+      },
+      {
+        "pose_id": "pose_2",
+        "rank": 2,
+        "retained": [
+          13
+        ],
+        "overlaps": [],
+        "near_both": [
+          13
+        ],
+        "candidates": [
+          13
+        ],
+        "oxygen_matches": null
+      }
+    ]
+  },
+  {
+    "entry": "1IEP",
+    "seed": 123,
+    "counts": {
+      "retained": 13,
+      "displaced": 4,
+      "unresolved": 1
+    },
+    "poses": [
+      {
+        "pose_id": "pose_1",
+        "rank": 1,
+        "retained": [
+          4,
+          5,
+          19,
+          21,
+          30,
+          43
+        ],
+        "overlaps": [
+          {
+            "serial": 4,
+            "with_partners": [
+              "receptor"
+            ],
+            "other_serials": []
+          },
+          {
+            "serial": 5,
+            "with_partners": [
+              "ligand"
+            ],
+            "other_serials": []
+          },
+          {
+            "serial": 30,
+            "with_partners": [
+              "receptor"
+            ],
+            "other_serials": []
+          }
+        ],
+        "near_both": [
+          4,
+          19,
+          30
+        ],
+        "candidates": [
+          19
+        ],
+        "oxygen_matches": [
+          {
+            "serial": 21,
+            "oxygen_index": 4582
+          }
+        ]
+      },
+      {
+        "pose_id": "pose_2",
+        "rank": 2,
+        "retained": [
+          4,
+          5,
+          19,
+          21,
+          28,
+          30,
+          32
+        ],
+        "overlaps": [
+          {
+            "serial": 4,
+            "with_partners": [
+              "receptor"
+            ],
+            "other_serials": []
+          },
+          {
+            "serial": 5,
+            "with_partners": [
+              "ligand"
+            ],
+            "other_serials": []
+          },
+          {
+            "serial": 28,
+            "with_partners": [
+              "receptor"
+            ],
+            "other_serials": []
+          },
+          {
+            "serial": 32,
+            "with_partners": [
+              "receptor"
+            ],
+            "other_serials": []
+          }
+        ],
+        "near_both": [
+          4,
+          21,
+          28,
+          32
+        ],
+        "candidates": [
+          21
+        ],
+        "oxygen_matches": []
+      }
+    ]
+  },
+  {
+    "entry": "1IEP",
+    "seed": 124,
+    "counts": {
+      "retained": 6,
+      "displaced": 3,
+      "unresolved": 0
+    },
+    "poses": [
+      {
+        "pose_id": "pose_1",
+        "rank": 1,
+        "retained": [
+          4,
+          5,
+          19,
+          21,
+          30,
+          43
+        ],
+        "overlaps": [
+          {
+            "serial": 4,
+            "with_partners": [
+              "receptor"
+            ],
+            "other_serials": []
+          },
+          {
+            "serial": 5,
+            "with_partners": [
+              "ligand"
+            ],
+            "other_serials": []
+          },
+          {
+            "serial": 30,
+            "with_partners": [
+              "receptor"
+            ],
+            "other_serials": []
+          }
+        ],
+        "near_both": [
+          4,
+          19,
+          30
+        ],
+        "candidates": [
+          19
+        ],
+        "oxygen_matches": [
+          {
+            "serial": 21,
+            "oxygen_index": 4582
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "entry": "1IEP",
+    "seed": 125,
+    "counts": {
+      "retained": 14,
+      "displaced": 4,
+      "unresolved": 0
+    },
+    "poses": [
+      {
+        "pose_id": "pose_1",
+        "rank": 1,
+        "retained": [
+          4,
+          5,
+          19,
+          21,
+          30,
+          43
+        ],
+        "overlaps": [
+          {
+            "serial": 4,
+            "with_partners": [
+              "receptor"
+            ],
+            "other_serials": []
+          },
+          {
+            "serial": 5,
+            "with_partners": [
+              "ligand"
+            ],
+            "other_serials": []
+          },
+          {
+            "serial": 30,
+            "with_partners": [
+              "receptor"
+            ],
+            "other_serials": []
+          }
+        ],
+        "near_both": [
+          4,
+          19,
+          30
+        ],
+        "candidates": [
+          19
+        ],
+        "oxygen_matches": [
+          {
+            "serial": 21,
+            "oxygen_index": 4582
+          }
+        ]
+      },
+      {
+        "pose_id": "pose_2",
+        "rank": 2,
+        "retained": [
+          4,
+          5,
+          19,
+          21,
+          28,
+          30,
+          43,
+          49
+        ],
+        "overlaps": [
+          {
+            "serial": 4,
+            "with_partners": [
+              "receptor"
+            ],
+            "other_serials": []
+          },
+          {
+            "serial": 5,
+            "with_partners": [
+              "ligand"
+            ],
+            "other_serials": []
+          },
+          {
+            "serial": 28,
+            "with_partners": [
+              "receptor"
+            ],
+            "other_serials": []
+          },
+          {
+            "serial": 49,
+            "with_partners": [
+              "receptor"
+            ],
+            "other_serials": []
+          }
+        ],
+        "near_both": [
+          4,
+          21,
+          28,
+          43,
+          49
+        ],
+        "candidates": [
+          21,
+          43
+        ],
+        "oxygen_matches": []
+      }
+    ]
+  }
+]

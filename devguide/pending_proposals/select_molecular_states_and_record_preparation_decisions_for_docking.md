@@ -158,9 +158,19 @@ took 2.27 times the dry elapsed time and W21 matched HOH A/75 in each
 first pose. There were 30 unmatched retained sites across five poses.
 All 1,141 focused tests passed with two existing attribute warnings.
 
-**BindingMT next** check nearest heavy atoms, neighboring retained
-sites and N/O proximity for WAT even when AutoDock skips its overlap
-filter. MolSysMT owns the geometry. Preserve the 1IEP and 1UW6 labels.
+### Independent geometry check on 31 December 2026
+
+The [geometry screen](../../examples/binding_cases/screen_water_sites.md)
+uses MolSysMT selections, distances and contacts without changing
+the audited result or classification. Across [seven saved models](../validation/data/water_screen_2026-12-31/README.md)
+from 1UW6 and 1IEP it flagged 13 receptor overlaps and five ligand
+overlaps. Eight unconflicted rows met the two-sided N/O criterion.
+None of the three W21 matches did. All 703 focused tests passed.
+
+**BindingMT next** compare saved classifications, geometry and optional
+reference matches across seeds with consistent result and site identity.
+Start with the two pockets, one without observed matches assessed.
+Report ligand recovery separately. Automatic water selection remains open.
 Full, installed and hosted validation remain pending.
 
 ## Installed public nine-atom evaluation delivered — 2026-11-03

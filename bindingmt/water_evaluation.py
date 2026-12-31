@@ -18,7 +18,7 @@ from bindingmt.core.results import DockingResult
 
 def _checked_classification(result, report):
     """Check the stored projection and decisions without rerunning a processor."""
-    evidence, _, coordinates = _sites._checked_inputs(result)
+    evidence, receptor, coordinates, physical = _sites._checked_inputs(result)
     maps = evidence['maps']
     projection = evidence['output_projection']
     _require(
@@ -98,6 +98,26 @@ def _checked_classification(result, report):
         'classification',
         'Water decision counts disagree with the rows.',
     )
+    return receptor, physical
+
+
+def _validated_classification(result, classification):
+    """Bind a detached report to its captured receptor, ligand and raw poses."""
+    report = json_copy(classification, 'classification')
+    try:
+        receptor, physical = _checked_classification(result, report)
+    except (
+        KeyError,
+        IndexError,
+        AttributeError,
+        TypeError,
+        ValueError,
+        RecordError,
+    ) as exc:
+        raise ArgumentError(
+            arg_name='classification', reason='Incomplete AD4 site evidence.'
+        ) from exc
+    return report, receptor, physical
 
 
 def _length(quantity, name):
@@ -232,21 +252,8 @@ def evaluate_water_sites(
     correspondence and input authenticity. Inconsistent evidence raises
     ArgumentError. Provider errors propagate.
     """
-    report = json_copy(classification, 'classification')
+    report, _, _ = _validated_classification(result, classification)
     info = json_copy(reference_info, 'reference_info')
-    try:
-        _checked_classification(result, report)
-    except (
-        KeyError,
-        IndexError,
-        AttributeError,
-        TypeError,
-        ValueError,
-        RecordError,
-    ) as exc:
-        raise ArgumentError(
-            arg_name='classification', reason='Incomplete AD4 site evidence.'
-        ) from exc
     ids, coords = _reference(reference, selection)
     limit = float(puw.get_value(site_cutoff, to_unit='angstrom'))
     return json_copy(

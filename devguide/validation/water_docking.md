@@ -56,8 +56,13 @@ maps internally for Vina and Vinardo. For AD4, configure a separate
 `VinaBackend.from_autodock4_maps` instance. The [two 1UW6 searches](data/ad4_adapter_2026-12-29/README.md)
 use the original maps. [The site replay](data/water_sites_2026-12-29/README.md)
 matched the earlier scored bytes. It also showed that the upstream
-name-based overlap filter skips the WAT rows used here. Automatic
-water selection remains open.
+name-based overlap filter skips the WAT rows used here.
+Run [the independent geometry screen](../../examples/binding_cases/screen_water_sites.md)
+on each retained population, including those names. Across [two
+pockets](data/water_screen_2026-12-31/README.md) 18 of 36 retained
+rows had an overlap by the stated distances. Keep map retention,
+steric checks, positional matches and ligand recovery separate.
+Automatic water selection remains open.
 
 ## What the comparison checks
 
