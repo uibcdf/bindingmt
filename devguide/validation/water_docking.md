@@ -1,5 +1,15 @@
 # Water in small-molecule docking
 
+[Choose and test one water](../../examples/binding_cases/water_recovery.md)
+with `select_water_probe_site` and `compare_water_recovery`.
+[Matched measurements](data/water_methods_2026-12-31/README.md)
+separate positional recovery of the proposed oxygen from ligand recovery.
+In 7U2Z a repeated probe was near H/533, over 11 Å from the ligand.
+The H/556 control altered all three ligand outcomes. Keep the original
+selection fixed. The next protocol needs a prospectively chosen receptor
+region and a further pocket. Preserve the dry control for each method
+and all missing returns.
+
 [The 31 December studies](data/docking_workflows_2026-12-31/README.md)
 join AD4 results and oxygen references, cross probe settings and
 inspect the original PlaceWaters supplement. [Compare a new set of

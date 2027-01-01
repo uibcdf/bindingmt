@@ -44,7 +44,7 @@ _COMMAND = (
 )
 
 
-def _checked_inputs(result):
+def _checked_inputs(result, *, hydrated=True):
     record = result.to_dict()
     _require(
         audit_result(record)['status'] == 'consistent',
@@ -54,9 +54,11 @@ def _checked_inputs(result):
     provenance = record['provenance']
     ad4 = provenance.get('backend_output', {}).get('autodock4')
     _require(
-        ad4 and ad4['maps']['hydrated'] is True and ad4['raw_pdbqt'],
+        ad4 and ad4['maps']['hydrated'] is hydrated and ad4['raw_pdbqt'],
         'result',
-        'Use a hydrated AD4 docking result.',
+        'Use a hydrated AD4 docking result.'
+        if hydrated
+        else 'Use a dry AD4 docking result.',
     )
     artifacts = provenance['backend_artifacts']
     receptor = base64.b64decode(artifacts['receptor']['content_base64'])
@@ -72,7 +74,7 @@ def _checked_inputs(result):
     # Repeat the adapter checks against the captured ligand, including the
     # complete row and branch maps. A receipt digest alone cannot check them.
     ligand = base64.b64decode(artifacts['partner']['content_base64'])
-    physical, incoming = _physical_ligand(ligand, True)
+    physical, incoming = _physical_ligand(ligand, hydrated)
     fresh = {'input_projection': incoming}
     xyz, _ = read_poses(
         {'physical_identity': _identity(physical), 'autodock4': fresh},

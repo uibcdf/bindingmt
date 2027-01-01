@@ -110,7 +110,7 @@ to inspect the two ledgers and verify all 91 original measurements.
 
 ## Exchange the two tables with PharmacophoreMT
 
-The [registered comparison](../../devguide/pending_proposals/independent_redocking_panel.md)
+The [registered comparison](../../devguide/archive/independent_redocking_panel.md)
 has a narrower [receiving format](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/e156e877fa3050bd6ddf00227170c34c9ec89213/devguide/pending_proposals/fixed_pose_panel.md#blind-receiving-contract--2026-12-31).
 Use [the producer](../../devtools/blind_handoff.py) for this study.
 Keep the general ledger above on the BindingMT side.
@@ -150,3 +150,31 @@ because the observed receptor backbones have gaps. Keep the unavailable
 slots when reporting coverage. A short return is still an executed search.
 See the [handoff procedure](../../devguide/validation/data/independent_panel_2026-12-31/README.md#blind-handoff)
 before using these inputs.
+
+## Check whether the choices differ
+
+From a development checkout, use `devtools.blind_handoff.inspect_choices`
+with the registration, the search export, the committed choices file and
+its independently verified digest. It accepts no reference input.
+See the [18-slot example](../../devguide/validation/data/panel_outcomes_2026-12-31/README.md).
+
+```python
+from devtools.blind_handoff import inspect_choices
+
+def check_choices(registration, searches, choices, digest):
+    receipt = inspect_choices(registration, searches, choices, digest)
+    print(receipt["singletons"], receipt["two_poses"])
+    print(receipt["comparable"], receipt["rank_disagreements"])
+    print(receipt["comparable_masks"], receipt["mask_disagreements"])
+    print(receipt["comparable_poses"], receipt["changed_poses"])
+    print(receipt["targets"])
+    print(receipt["switches"], receipt["abstentions"])
+    return receipt["slots"]
+```
+
+Inspect `separation_angstrom` for the positional heavy-atom RMSD
+between ranks 1 and 2 in the search frame. Two different positions
+can still produce identical choices. A missing directional decision
+is excluded from agreement. Two abstentions agree. Retain all slots
+regardless of that review. Only after commitment use the separate
+outcome file to ask whether any choice recovered the ligand.

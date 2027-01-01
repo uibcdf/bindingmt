@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "scope": "water_docking_recovery",
+  "water_method": "hydrated",
+  "conditions": {
+    "grid_inventory_sha256": "e6f01f9a72f50dcfba7265af649584fd4c88d0a274eaab7fe9050704c5746f2b",
+    "receptor_sha256": "9b76ee48f4630d6ac70053f9c06876aee9772c8b2e67be715eb52cd5dad07208",
+    "receptor_state_id": "1uw6",
+    "physical_sha256": "e3c17ad52ce709a11cef464f699f7b5b6464c1ae7344f33aadf6917a1d7e5428",
+    "settings": {
+      "exhaustiveness": 1,
+      "n_poses": 2,
+      "energy_range": {
+        "value": 3.0,
+        "unit": "kilocalorie / mole"
+      },
+      "scoring": "ad4",
+      "cpu": 1,
+      "allow_provisional_preparation": false,
+      "capture_backend_inputs": true,
+      "active_torsion_bonds": [],
+      "collect_timings": false
+    },
+    "versions": {
+      "backend_version": "1.2.7",
+      "bindingmt_version": "0.5.0+31.g3a961c04.dirty",
+      "molsysmt_version": "0+unknown"
+    },
+    "backend_box": {
+      "center": [
+        83.64,
+        69.684,
+        -10.124
+      ],
+      "size": [
+        15.0,
+        15.0,
+        15.0
+      ],
+      "unit": "angstrom",
+      "rounding_decimals": 6
+    },
+    "domain_sha256": "b4f3e57cd92329d0d7284487436bc880cdf1d65b9134af2df88968447cde04b5",
+    "dock": {
+      "exhaustiveness": 1,
+      "n_poses": 2,
+      "min_rmsd": 1.0,
+      "max_evals": 0
+    },
+    "energies": {
+      "n_poses": 2,
+      "energy_range": 3.0
+    },
+    "computed_maps": null,
+    "weights": [
+      0.1662,
+      0.1209,
+      0.1406,
+      0.1322,
+      50
+    ],
+    "no_refine": false,
+    "box_even_elements": true,
+    "partner_state_id": "prepared-nct",
+    "atom_keys_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+  },
+  "inputs": {
+    "dry": {
+      "receptor_sha256": "9b76ee48f4630d6ac70053f9c06876aee9772c8b2e67be715eb52cd5dad07208",
+      "partner_sha256": "e3c17ad52ce709a11cef464f699f7b5b6464c1ae7344f33aadf6917a1d7e5428",
+      "receptor_state_id": "1uw6",
+      "receptor_declaration_sha256": null
+    },
+    "water": {
+      "receptor_sha256": "9b76ee48f4630d6ac70053f9c06876aee9772c8b2e67be715eb52cd5dad07208",
+      "partner_sha256": "d4f80a938e3348c537d98770d7b65ec20908025275c55b24c61448e97565d5ac",
+      "receptor_state_id": "1uw6",
+      "receptor_declaration_sha256": null
+    }
+  },
+  "water_oxygen_indices": null,
+  "probe_selection_sha256": null,
+  "probe_status": null,
+  "criterion": {
+    "metric": "positional_rmsd",
+    "unit": "angstrom",
+    "alignment": "none",
+    "symmetry_correction": "none",
+    "comparison": "<=",
+    "cutoff": 2.0,
+    "pose_atom_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "reference_sha256": "a331f0c0e0350559845a62e871eafab7ed974b40cfb5239c6ecb0a3a8e6db4f6"
+  },
+  "counts": {
+    "planned": 1,
+    "paired": 1,
+    "unpaired": 0,
+    "dry": {
+      "status": {
+        "evaluated": 1
+      },
+      "short": 0
+    },
+    "water": {
+      "status": {
+        "evaluated": 1
+      },
+      "short": 0
+    },
+    "first": {
+      "both": 0,
+      "dry_only": 0,
+      "water_only": 0,
+      "neither": 1
+    },
+    "best": {
+      "both": 0,
+      "dry_only": 1,
+      "water_only": 0,
+      "neither": 0
+    }
+  },
+  "seeds": [
+    {
+      "seed": 123,
+      "dry": {
+        "status": "evaluated",
+        "n_poses": 2,
+        "short": false,
+        "first": {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 2.1652598381410653,
+          "recovered": false,
+          "coordinates_sha256": "9d4f5b1c065841fca4576bd52b6972c0ea46c012ecff572571f9bcd2d4b68b00"
+        },
+        "best": {
+          "pose_id": "pose_2",
+          "rank": 2,
+          "rmsd": 1.5090723695922146,
+          "recovered": true,
+          "coordinates_sha256": "ae75352529b8498cf8c22d0188a284a01b4e2cf37cf64ba7dd52c51cce5c38fb"
+        },
+        "result_sha256": "df3d1150cc6aa321319ac4eb26b137a80927f26df0b9c1188dc1fe34990680c8"
+      },
+      "water": {
+        "status": "evaluated",
+        "n_poses": 2,
+        "short": false,
+        "first": {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 2.0879980244243526,
+          "recovered": false,
+          "coordinates_sha256": "c79b2f1ab6e9eed70768cb74e6d5b56cf7ce6e0bc761265997266ee881894e6f"
+        },
+        "best": {
+          "pose_id": "pose_2",
+          "rank": 2,
+          "rmsd": 2.024276228680265,
+          "recovered": false,
+          "coordinates_sha256": "3f5f2ff170f82d1086a3caa35c38daecce9a7c6999c29a7041344e5440a52c40"
+        },
+        "result_sha256": "5965223f109a8cbf68c557b2576cea5163c7aea989ea475342929ad46b6a8c24"
+      },
+      "paired": true
+    }
+  ]
+}

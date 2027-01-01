@@ -6,12 +6,14 @@ all source captures, inventories, references and digests on the producer side.
 """
 
 import json
+from collections import Counter
 from hashlib import sha256
 
 import molsysmt as msm
 import numpy as np
 import pyunitwizard as puw
 
+import bindingmt as bmt
 from devtools.pose_choices import (
     _require,
     _xyz,
@@ -246,6 +248,132 @@ def _check_choices(table, searches, choices, digest):
             == [(p['pose_id'], p['rank']) for p in answer['poses']],
             'Mismatch between choices and returned poses.',
         )
+    return frozen
+
+
+def _mask_changes(answer):
+    """Count eligibility changes even when the earliest eligible rank agrees."""
+    poses = answer['poses']
+    if not any('center' in p or 'directional' in p for p in poses):
+        return None
+    selected = answer['choices']
+    for rule in ('center', 'directional'):
+        _require(all(rule in pose for pose in poses), 'Incomplete eligibility mask.')
+        flags = [p[rule] for p in poses]
+        if selected[rule] is None:
+            _require(all(f is None for f in flags), 'Unexpected eligibility mask.')
+            return None
+        _require(
+            all(type(f) is bool for f in flags)
+            and next((i for i, ok in enumerate(flags, 1) if ok), 0) == selected[rule],
+            'Eligibility and the chosen rank disagree.',
+        )
+    return sum(p['center'] != p['directional'] for p in poses)
+
+
+def _choice_counts(rows):
+    comparable = [r for r in rows if r['agreement'] is not None]
+    masks = [r for r in rows if r['changed_poses'] is not None]
+    return dict(
+        status=dict(Counter(r['status'] for r in rows)),
+        returned=sum(r['returned'] > 0 for r in rows),
+        singletons=sum(r['returned'] == 1 for r in rows),
+        two_poses=sum(r['returned'] == 2 for r in rows),
+        comparable=len(comparable),
+        agree=sum(r['agreement'] for r in comparable),
+        rank_disagreements=sum(not r['agreement'] for r in comparable),
+        comparable_masks=len(masks),
+        comparable_poses=sum(r['returned'] for r in masks),
+        mask_disagreements=sum(r['changed_poses'] > 0 for r in masks),
+        changed_poses=sum(r['changed_poses'] for r in masks),
+        switches={
+            name: sum((r['choices'][name] or 0) > 1 for r in rows if r['choices'])
+            for name in ('center', 'directional')
+        },
+        abstentions={
+            name: sum(r['choices'][name] == 0 for r in rows if r['choices'])
+            for name in ('center', 'directional')
+        },
+    )
+
+
+def inspect_choices(registration, searches, choices, digest):
+    """Describe opportunities to switch pose without access to a reference.
+
+    Use only the registered two-pose exchange, the search export and the
+    committed choices. Retain every slot. A zero is an abstention, whereas
+    a missing directional decision cannot count as agreement. Distances
+    compare the two returned heavy-atom rows in their original frame.
+    Full eligibility masks and selected ranks have separate denominators.
+    A missing mask has no observable eligibility changes.
+    """
+    raw = registration.read_bytes()
+    _require(sha256(raw).hexdigest() == _REGISTRATION, 'Wrong panel registration.')
+    slots = _load(raw)['slots']
+    table = _load(searches.read_bytes())
+    frozen = _check_choices(table, searches, choices, digest)
+    rows = []
+    for slot, query, answer in zip(slots, table['slots'], frozen['slots'], strict=True):
+        key = slot['search_id']
+        status = query['status']
+        _require(key == query['search_id'], 'Changed slot order.')
+        poses = query.get('poses', [])
+        row = dict(
+            search_id=key,
+            target=slot['key'],
+            status=status,
+            returned=len(poses),
+            separation_angstrom=None,
+            choices=None,
+            agreement=None,
+            changed_poses=None,
+        )
+        rows.append(row)
+        if status != 'returned':
+            _require(
+                status in {*_DISPOSITION.values(), 'empty'} and not poses,
+                'Invalid slot without returns.',
+            )
+            continue
+        axis = query['heavy_ids']
+        unit = query['unit']
+        _require(
+            unit in ('nm', 'angstrom')
+            and 1 <= len(poses) <= 2
+            and len(set(axis)) == len(axis) == len(query['elements']) > 0
+            and all(e in _HEAVY for e in query['elements'])
+            and len({p['pose_id'] for p in poses}) == len(poses)
+            and all(
+                type(p['rank']) is int
+                and p['rank'] == i
+                and isinstance(p['pose_id'], str)
+                and p['pose_id']
+                for i, p in enumerate(poses, 1)
+            ),
+            'Invalid heavy axis or pose order.',
+        )
+        xyz = [_xyz(dict(value=p['xyz'], unit=unit), len(axis)) for p in poses]
+        if len(poses) == 2:
+            distance = bmt.DockingPose(xyz[0]).get_rmsd(xyz[1])
+            row['separation_angstrom'] = float(
+                puw.get_value(distance, to_unit='angstrom')
+            )
+        selected = answer['choices']
+        row['choices'] = selected
+        row['changed_poses'] = _mask_changes(answer)
+        if selected['directional'] is not None:
+            row['agreement'] = selected['center'] == selected['directional']
+    return dict(
+        registration=_REGISTRATION,
+        search_sha256=frozen['search_sha256'],
+        choices_sha256=digest,
+        slots=rows,
+        targets={
+            target: _choice_counts([r for r in rows if r['target'] == target])
+            for target in sorted({r['target'] for r in rows})
+        },
+        **_choice_counts(rows),
+    )
 
 
 def write_outcomes(

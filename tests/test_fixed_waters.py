@@ -417,3 +417,99 @@ def test_real_changes_in_captured_geometry_are_refused(source, searches, index, 
     assert bmt.audit_result(changed.to_dict())['status'] == 'consistent'
     with pytest.raises(ArgumentError, match=reason):
         bmt.compare_fixed_water_docking(reopen(one), reopen(changed))
+
+
+def test_recovery_across_registered_fixed_water_slots(searches, monkeypatch):
+    import sys
+
+    monkeypatch.setitem(sys.modules, 'vina', None)
+    dry, wet = searches[:2]
+    reference = dry.top_pose.coordinates[[1, 0], :]
+    failure = bmt.DockingOutcome(
+        4, error=dict(type='RuntimeError', message='failed search', code=None)
+    )
+    pairs = {
+        125: dict(dry=bmt.DockingResult([]), water=failure),
+        123: dict(dry=bmt.DockingOutcome(0, result=reopen(dry)), water=reopen(wet)),
+        124: dict(dry=None, water=None),
+    }
+    result = bmt.compare_water_recovery(
+        pairs,
+        reference,
+        pose_atom_indices=[1, 0],
+        water_method='fixed',
+        rmsd_cutoff='0.01 pm',
+    )
+    assert result == json.loads(json.dumps(result, allow_nan=False))
+    counts = result['counts']
+    assert counts['paired'] == 1 and counts['unpaired'] == 2
+    assert counts['dry']['status'] == dict(evaluated=1, unavailable=1, empty=1)
+    assert counts['water']['status'] == dict(evaluated=1, unavailable=1, failed=1)
+    assert result['water_oxygen_indices']['added'] == [12]
+    assert counts['first']['dry_only'] == counts['best']['dry_only'] == 1
+    good, missing, failed = result['seeds']
+    assert good['dry']['first']['rmsd'] == pytest.approx(0)
+    assert missing['seed'] == 124 and not missing['paired']
+    assert failed['water']['error'] == failure.error
+
+
+def test_recovery_requires_one_matched_intervention(searches):
+    dry, wet, two, _, other = searches
+    target = dry.top_pose.coordinates[[0], :]
+
+    def compare(left=dry, right=wet, **opts):
+        kwargs = dict(
+            pose_atom_indices=[0], rmsd_cutoff='2 angstrom', water_method='fixed'
+        )
+        return bmt.compare_water_recovery(
+            {123: dict(dry=left, water=right)}, target, **(kwargs | opts)
+        )
+
+    for a, b in [(wet, two), (wet, dry), (dry, dry), (dry, other)]:
+        with pytest.raises(ArgumentError):
+            compare(a, b)
+    for options in [
+        dict(water_method='other'),
+        dict(water_method='predicted'),
+        dict(water_method='hydrated'),
+        dict(probe_options={}),
+        dict(pose_atom_indices=[999]),
+        dict(pose_atom_indices=[0, 0]),
+    ]:
+        with pytest.raises(ArgumentError):
+            compare(**options)
+    with pytest.raises(ArgumentError):
+        compare(
+            right=bmt.DockingOutcome(
+                1,
+                protocol_info={'parameters': {'seed': 4}},
+                error=dict(type='Exception', message='failed', code=None),
+            )
+        )
+
+
+def test_recovery_counts_and_missing_reference(searches):
+    target = searches[0].top_pose.coordinates[[0], :]
+    kwargs = dict(water_method='fixed', pose_atom_indices=[0], rmsd_cutoff='2 angstrom')
+    pair = dict(dry=None, water=None)
+    report = bmt.compare_water_recovery({1: pair}, target, **kwargs)
+    assert report['conditions'] is None and report['counts']['paired'] == 0
+    assert not any(report['counts']['first'].values())
+    for pairs in [
+        {},
+        {False: pair},
+        {1: {}},
+        {1: {**pair, 'extra': None}},
+        {1: {'water': None}},
+        {123: dict(dry='file', water=None)},
+        {1: dict(dry=searches[0], water=None)},
+    ]:
+        with pytest.raises(ArgumentError):
+            bmt.compare_water_recovery(pairs, target, **kwargs)
+    for ref in (
+        puw.quantity([[0, 0, 0]], 'ps'),
+        [0, 0, 0],
+        searches[0].top_pose.coordinates,
+    ):
+        with pytest.raises(ArgumentError):
+            bmt.compare_water_recovery({1: pair}, ref, **kwargs)

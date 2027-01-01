@@ -1,12 +1,12 @@
 ---
 summary: Keep search order and reference measurements separate for an independent first and later pose comparison.
 issue: https://git.uibcdf.org/MolI/bindingmt/issues/130
-status: partial
+status: resolved
 opened: 2026-12-31
-closed:
+closed: 2026-12-31
 verification: measured
 area: [docking, scientific-validation, interoperability]
-guard: devtools/tests/test_pose_choices.py
+guard: devtools/tests/test_blind_handoff.py
 normative:
 blocked_by: []
 supersedes: []
@@ -70,7 +70,7 @@ per-target rows. Repeated searches are correlated.
 
 The [older 24 searches](../validation/data/panel_diagnostics_2026-12-26/README.md)
 have 17 first-pose recoveries and seven misses. No saved later pose can
-rescue one of those misses. The [ligand ranking study](evaluate_multiple_docking_modes.md)
+rescue one of those misses. The [ligand ranking study](../pending_proposals/evaluate_multiple_docking_modes.md)
 compares compounds and answers a different question.
 
 ## Scope and exclusions
@@ -104,9 +104,17 @@ nine unavailable searches requested in the
 [recipient audit](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/3b18b8c1ae51b11fc691f64aa1d8370bb759c83a/docs/content/validation/blind_admission.md).
 
 [PharmacophoreMT #214](https://git.uibcdf.org/MolI/pharmacophoremt/issues/214)
-owns independent overlap confirmation and the choice commitment.
-Withhold the producer archive. BindingMT should check that separate
-commitment before calculating any reference outcome. No conclusion
-about choice quality follows from the return counts. A new receptor
-policy for the three incomplete chains would require a separate study.
-Keep the current denominator.
+confirmed its independent review and committed choices. BindingMT
+reproduced the choices before opening references. The [final exchange](../validation/data/panel_outcomes_2026-12-31/README.md)
+and [receiver confirmation](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/161e942022657ec3bdaeea93b554e34d73a6b3ee/devguide/evidence/blind_outcomes_20261231.json)
+reconcile all 18 searches and 16 poses. Seven searches had two options,
+two had one. The two filters agreed on all 16 eligibility values and
+all nine decisions. Both abstained on all three 3MQD searches. Five
+first poses were hits, three had a failing alternative and no later
+pose rescued a miss. Zero gains and losses. The new `inspect_choices`
+checks eligibility and rank differences by target without a reference.
+
+This resolves the producer request. PharmacophoreMT owns comparisons
+beyond this panel. Keep the original producer archive restricted and
+preserve this denominator. A different receptor policy for incomplete
+chains would need its own study.

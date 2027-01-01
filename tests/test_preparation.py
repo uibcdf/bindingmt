@@ -14,6 +14,26 @@ from bmt_test_support.molecular_fixtures import named_181l_pair
 from bmt_test_support.qualify_named_types import TYPING
 
 
+@pytest.mark.parametrize('missing', [None, ''])
+def test_partial_group_ids_do_not_become_fixed_water_residues(monkeypatch, missing):
+    from bindingmt.preparation._molsys import atom_metadata
+
+    source = msm.convert(
+        'pdbqt_text:ATOM      1  O   HOH H 900       1.000   2.000   3.000  1.00  0.00    -0.412 OA\n',
+        to_form='molsysmt.MolSys',
+    )
+    get = msm.get
+
+    def incomplete(system, **kwargs):
+        if system is source and kwargs.get('group_id'):
+            return [missing]
+        return get(system, **kwargs)
+
+    monkeypatch.setattr(msm, 'get', incomplete)
+    with pytest.raises(ArgumentError, match='integer group IDs'):
+        atom_metadata(source, 'REC')
+
+
 @pytest.mark.parametrize('name', ['', 'H1291'])
 def test_receptor_pdbqt_rejects_overwide_names(name):
     receptor = PreparedReceptor(

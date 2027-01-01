@@ -315,7 +315,7 @@ on these six inputs.
 
 [BindingMT #130](https://git.uibcdf.org/MolI/bindingmt/issues/130)
 reserves the same [18 dry Vina slots](slots.json) for a separate
-[first versus later pose comparison](../../../pending_proposals/independent_redocking_panel.md).
+[first versus later pose comparison](../../../archive/independent_redocking_panel.md).
 Keep the reference ledger separate until PharmacophoreMT freezes its
 choices. Include non-admissions, failures, short returns and abstentions.
 

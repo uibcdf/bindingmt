@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (107)
+### Resolved (108)
 
 - [`add_displaced_search_domain_control_to_1iep_validation.md`](add_displaced_search_domain_control_to_1iep_validation.md) — [#15](https://github.com/uibcdf/bindingmt/issues/15) — Add displaced-search-domain control to 1IEP validation *(resolved, measured)*
 - [`amber_evidence_integrity.md`](amber_evidence_integrity.md) — [#112](https://git.uibcdf.org/MolI/bindingmt/issues/112) — Verify evaluated AMBER result maps offline and reimport original models on explicit input verification. *(resolved, measured)*
@@ -39,6 +39,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`fixed_pose_scoring.md`](fixed_pose_scoring.md) — [#34](https://github.com/uibcdf/bindingmt/issues/34) — Score prepared fixed conformations independently of docking and preserve prior evaluations. *(resolved, measured)*
 - [`flexible_ligand_vina_coordinate_arrays_differ_in_order_from_pdbqt_pose_records.md`](flexible_ligand_vina_coordinate_arrays_differ_in_order_from_pdbqt_pose_records.md) — [#12](https://github.com/uibcdf/bindingmt/issues/12) — Flexible-ligand Vina coordinate arrays differ in order from PDBQT pose records *(resolved, measured)*
 - [`incremental_prepared_docking.md`](incremental_prepared_docking.md) — [#36](https://github.com/uibcdf/bindingmt/issues/36) — Execute prepared docking problems one at a time with explicit failure handling. *(resolved, measured)*
+- [`independent_redocking_panel.md`](independent_redocking_panel.md) — [#130](https://git.uibcdf.org/MolI/bindingmt/issues/130) — Keep search order and reference measurements separate for an independent first and later pose comparison. *(resolved, measured)*
 - [`input_normalization_masks_resource_failures.md`](input_normalization_masks_resource_failures.md) — [#92](https://github.com/uibcdf/bindingmt/issues/92) — Public input normalization masks native memory failures as invalid arguments. *(resolved, reproduced)*
 - [`inspect_saved_scoring_collections.md`](inspect_saved_scoring_collections.md) — [#77](https://github.com/uibcdf/bindingmt/issues/77) — Inspect saved scoring collections through an explicit ordinary-installed example mode. *(resolved, measured)*
 - [`installed_collection_helper_imports.md`](installed_collection_helper_imports.md) — [#102](https://github.com/uibcdf/bindingmt/issues/102) — Remaining sibling-test imports prevent isolated installed collection. *(resolved, reproduced)*

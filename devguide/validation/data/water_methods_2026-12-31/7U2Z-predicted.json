@@ -1,0 +1,303 @@
+{
+  "schema_version": "1.0",
+  "scope": "water_docking_recovery",
+  "water_method": "predicted",
+  "conditions": {
+    "physical_sha256": "a56332e4368a059a418f84723a6e4297a0dd8b9e520ad03d8840778bcafac411",
+    "partner_declaration_sha256": "d55fcfe8070e84d13b96bccf76206388c315e8dacaf02e53854bbcf5a8d3e591",
+    "preparation_sha256": "1c20e68659cf719d6e6059427f538dd6d4325fd424be21df9094499f8b35d817",
+    "settings": {
+      "exhaustiveness": 8,
+      "n_poses": 2,
+      "energy_range": {
+        "value": 3.0,
+        "unit": "kilocalorie / mole"
+      },
+      "scoring": "vina",
+      "cpu": 1,
+      "allow_provisional_preparation": false,
+      "capture_backend_inputs": true,
+      "active_torsion_bonds": [],
+      "collect_timings": false
+    },
+    "versions": {
+      "backend_version": "1.2.7",
+      "bindingmt_version": "0.5.0+33.g69d88cc5.dirty",
+      "molsysmt_version": "0.25.0+238.ga76597dd3"
+    },
+    "backend_box": {
+      "center": [
+        -81.397,
+        -4.8755,
+        33.086
+      ],
+      "size": [
+        20.356,
+        24.993,
+        26.144
+      ],
+      "unit": "angstrom",
+      "rounding_decimals": 6
+    },
+    "domain_sha256": "e7db640939d3900c3293f490a6cb1019bda51a42ff35278d047d0592b3aad342",
+    "dock": {
+      "exhaustiveness": 8,
+      "n_poses": 2,
+      "min_rmsd": 1.0,
+      "max_evals": 0
+    },
+    "energies": {
+      "n_poses": 2,
+      "energy_range": 3.0
+    },
+    "computed_maps": {
+      "center": [
+        -81.397,
+        -4.8755,
+        33.086
+      ],
+      "box_size": [
+        20.356,
+        24.993,
+        26.144
+      ],
+      "spacing": 0.375,
+      "force_even_voxels": false
+    },
+    "weights": [
+      -0.035579,
+      -0.005156,
+      0.840245,
+      -0.035069,
+      -0.587439,
+      50,
+      0.05846
+    ],
+    "no_refine": false,
+    "box_even_elements": true,
+    "partner_state_id": "7U2Z-dry-ligand",
+    "atom_keys_sha256": "7bbb16ca5f9b80f26634a5b0a0e55bd9151dbdc5cfa117de3f46fb558b3630b1"
+  },
+  "inputs": {
+    "dry": {
+      "receptor_sha256": "dae134f15c922b4d247d37dfc52c436a356dbd60258e12e42592991748833efe",
+      "partner_sha256": "a56332e4368a059a418f84723a6e4297a0dd8b9e520ad03d8840778bcafac411",
+      "receptor_state_id": "dry",
+      "receptor_declaration_sha256": "fd0892024466a228def6dabc33ee67eaf89d57613da00adc9320d12ebdd4bcbc"
+    },
+    "water": {
+      "receptor_sha256": "4ee0dd7a8a0c51a07b82c80fd3e551089fd50bd7a8acb8b2878e42a085192564",
+      "partner_sha256": "a56332e4368a059a418f84723a6e4297a0dd8b9e520ad03d8840778bcafac411",
+      "receptor_state_id": "predicted",
+      "receptor_declaration_sha256": "022e61fc2d701df5112b8848e31e2b1800ae788243c43ac86f9db1eb1a22e1b5"
+    }
+  },
+  "water_oxygen_indices": {
+    "added": [
+      5607
+    ],
+    "removed": [],
+    "shared": []
+  },
+  "probe_selection_sha256": "b34b0a7a7de661a4cfc667a1f136c0a334cfae9581a2740535cff2ec43a6140a",
+  "probe_status": "selected",
+  "criterion": {
+    "metric": "positional_rmsd",
+    "unit": "angstrom",
+    "alignment": "none",
+    "symmetry_correction": "none",
+    "comparison": "<=",
+    "cutoff": 2.0,
+    "pose_atom_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "reference_sha256": "405d5c8a805ae271e8f8c0e4152fcac017f7ae0716688665ffafb22051ded9d0"
+  },
+  "counts": {
+    "planned": 3,
+    "paired": 3,
+    "unpaired": 0,
+    "dry": {
+      "status": {
+        "evaluated": 3
+      },
+      "short": 0
+    },
+    "water": {
+      "status": {
+        "evaluated": 3
+      },
+      "short": 0
+    },
+    "first": {
+      "both": 0,
+      "dry_only": 0,
+      "water_only": 0,
+      "neither": 3
+    },
+    "best": {
+      "both": 0,
+      "dry_only": 0,
+      "water_only": 0,
+      "neither": 3
+    }
+  },
+  "seeds": [
+    {
+      "seed": 123,
+      "dry": {
+        "status": "evaluated",
+        "n_poses": 2,
+        "short": false,
+        "first": {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 2.182555639611507,
+          "recovered": false,
+          "coordinates_sha256": "7c02b1dc969490951b9f31c04051b3507963d9f5bbb9b8882bfd332813bc5861"
+        },
+        "best": {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 2.182555639611507,
+          "recovered": false,
+          "coordinates_sha256": "7c02b1dc969490951b9f31c04051b3507963d9f5bbb9b8882bfd332813bc5861"
+        },
+        "result_sha256": "6a40275abad4d38f6ee80fe2871fc402dfba27c02df8de7b4478047956e2e7a2"
+      },
+      "water": {
+        "status": "evaluated",
+        "n_poses": 2,
+        "short": false,
+        "first": {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 2.2189857863447426,
+          "recovered": false,
+          "coordinates_sha256": "1cc6b48b5afd9ff14cfc9542a060c739499b42f72892ab187bb315af763cf88c"
+        },
+        "best": {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 2.2189857863447426,
+          "recovered": false,
+          "coordinates_sha256": "1cc6b48b5afd9ff14cfc9542a060c739499b42f72892ab187bb315af763cf88c"
+        },
+        "result_sha256": "5189fd44927ca5f6984f64cee63f7fbe7e6943d846ad45d28ce005cc8a387295"
+      },
+      "paired": true
+    },
+    {
+      "seed": 124,
+      "dry": {
+        "status": "evaluated",
+        "n_poses": 2,
+        "short": false,
+        "first": {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 2.210188661630493,
+          "recovered": false,
+          "coordinates_sha256": "0ae582b34071d48677c50c6a087a9f494633a2675dbaa320e92064eba8a72451"
+        },
+        "best": {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 2.210188661630493,
+          "recovered": false,
+          "coordinates_sha256": "0ae582b34071d48677c50c6a087a9f494633a2675dbaa320e92064eba8a72451"
+        },
+        "result_sha256": "b3bff77e7c038936879c3c515fa8268b956e33391be4e3383c22896d4e933f64"
+      },
+      "water": {
+        "status": "evaluated",
+        "n_poses": 2,
+        "short": false,
+        "first": {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 2.2264179661510086,
+          "recovered": false,
+          "coordinates_sha256": "9d1bf5a9456e38f5c22a2f6c23fdd7d77fef62511e63c50950b26d5325773154"
+        },
+        "best": {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 2.2264179661510086,
+          "recovered": false,
+          "coordinates_sha256": "9d1bf5a9456e38f5c22a2f6c23fdd7d77fef62511e63c50950b26d5325773154"
+        },
+        "result_sha256": "60758a6cb9ee0015ba46e6b6c5d49056d5f0c2428cfe36ddebb3d2e6e8a3c2f1"
+      },
+      "paired": true
+    },
+    {
+      "seed": 125,
+      "dry": {
+        "status": "evaluated",
+        "n_poses": 2,
+        "short": false,
+        "first": {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 2.2007796800225137,
+          "recovered": false,
+          "coordinates_sha256": "f376238122edd59f942e56e744f2d333d52c85efe1f5e1bcc96a49fff4ad1688"
+        },
+        "best": {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 2.2007796800225137,
+          "recovered": false,
+          "coordinates_sha256": "f376238122edd59f942e56e744f2d333d52c85efe1f5e1bcc96a49fff4ad1688"
+        },
+        "result_sha256": "93afea03118e8d742ee057ab78f61ccc9db474b76536a39d6e929d6e3956306c"
+      },
+      "water": {
+        "status": "evaluated",
+        "n_poses": 2,
+        "short": false,
+        "first": {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 2.22049272009615,
+          "recovered": false,
+          "coordinates_sha256": "0b5c49d5eb912182269e7b8c023bca788ec90e7489fc77c04ee5aa3759a7bf80"
+        },
+        "best": {
+          "pose_id": "pose_1",
+          "rank": 1,
+          "rmsd": 2.22049272009615,
+          "recovered": false,
+          "coordinates_sha256": "0b5c49d5eb912182269e7b8c023bca788ec90e7489fc77c04ee5aa3759a7bf80"
+        },
+        "result_sha256": "935f584b0cfcebb2b618184609c8fef789b2f55128d6ee0a90a2761504474eef"
+      },
+      "paired": true
+    }
+  ]
+}

@@ -942,6 +942,9 @@ def test_comparison_capture_keeps_missing_distinct(
     assert rec.inspect_operation(view.journal_path, view.operation_id) == view
     root = view.operations[0]
     assert root['name'] == 'bindingmt.compare_water_docking'
+    assert (
+        sum(o['name'] == 'bindingmt.screen_water_sites' for o in view.operations) == 1
+    )
     assert 'private-name' not in json.dumps(root)
     summary = root['outputs']['decision']
     assert summary['reference_status'] == {'not_supplied': 1}
@@ -985,3 +988,157 @@ def test_comparison_capture_keeps_missing_distinct(
         ]
         == 'water_runs'
     )
+
+
+def test_record_water_screen(classified, monkeypatch, tmp_path):
+    rec = pytest.importorskip('recorda')
+    from bindingmt import water_screening
+
+    _, result, report = classified
+    monkeypatch.setenv('RECORDA_JOURNAL_DIR', str(tmp_path / 'private'))
+    native = water_screening._geometry
+    calls = []
+
+    def count(*args):
+        calls.append(1)
+        return native(*args)
+
+    monkeypatch.setattr(water_screening, '_geometry', count)
+    with puw.context(standard_units=['pm', 'fs']):
+        kwargs = dict(overlap_cutoff='203 pm', contact_cutoff='0.35 nm')
+        expected = bmt.screen_water_sites(result, report, **kwargs)
+        assert not (tmp_path / 'private').exists()
+        actual, view = bmt.screen_water_sites(
+            result, report, return_recorda=True, **kwargs
+        )
+    assert expected == actual and len(calls) == 2
+    assert rec.inspect_operation(view.journal_path, view.operation_id) == view
+    root = view.operations[0]
+    assert root['name'] == 'bindingmt.screen_water_sites'
+    assert root['parameters']['overlap_cutoff_angstrom'] == pytest.approx(2.03)
+    assert root['parameters']['contact_cutoff_angstrom'] == pytest.approx(3.5)
+    summary = root['outputs']['decision']
+    assert summary['classification_sha256'] == expected['classification_sha256']
+    assert summary['site_occurrences']['retained'] == 1
+    assert 'nearest_ligand' not in json.dumps(root)
+    with rec.session('parent', path=tmp_path / 'shared'):
+        with rec.call('before'):
+            pass
+        _, borrowed = bmt.screen_water_sites(result, report, return_recorda=True)
+    assert 'before' not in [op['name'] for op in borrowed.operations]
+    with rec.session('failure', path=tmp_path / 'rejection'):
+        with pytest.raises(ArgumentError):
+            bmt.screen_water_sites(
+                result, report, contact_cutoff='1 angstrom', return_recorda=True
+            )
+    assert (
+        rec.inspect(tmp_path / 'rejection').operations[0]['outputs']['rejection'][
+            'argument'
+        ]
+        == 'contact_cutoff'
+    )
+
+
+@pytest.fixture
+def recovery_pair(setup, monkeypatch):
+    if not hasattr(msm.form.string_pdbqt_text, 'read_hydrated_poses'):
+        pytest.skip('Requires the MolSysMT hydrated reader')
+    dry = bmt.dock(**request_case(setup, wet=False))
+    wet = bmt.dock(**request_case(setup, wet=True))
+    monkeypatch.setitem(sys.modules, 'vina', None)
+    return dict(
+        water_pairs={123: dict(dry=dry, water=wet)},
+        water_method='hydrated',
+        reference=puw.quantity([[100, 200, 300]], 'pm'),
+        pose_atom_indices=[0],
+        rmsd_cutoff='1 pm',
+    )
+
+
+def test_compare_hydrated_physical_ligand(recovery_pair):
+    with puw.context(standard_units=['pm', 'fs']):
+        result = bmt.compare_water_recovery(**recovery_pair)
+    assert result['counts']['first'] == dict(
+        both=1, dry_only=0, water_only=0, neither=0
+    )
+    assert result['counts']['best'] == result['counts']['first']
+    assert result['counts']['dry']['short'] == result['counts']['water']['short'] == 1
+    assert (
+        result['conditions']['physical_sha256']
+        == result['inputs']['dry']['partner_sha256']
+    )
+    assert result['seeds'][0]['dry']['first']['rmsd'] == pytest.approx(0)
+    assert 'energy' not in result['seeds'][0]['water']
+    assert result == json.loads(json.dumps(result, allow_nan=False))
+
+
+def test_record_hydrated_recovery(recovery_pair, monkeypatch, tmp_path):
+    rec = pytest.importorskip('recorda')
+    monkeypatch.setenv('RECORDA_JOURNAL_DIR', str(tmp_path / 'private'))
+    kwargs = dict(recovery_pair, return_recorda=True)
+    result, view = bmt.compare_water_recovery(**kwargs)
+    assert rec.inspect_operation(view.journal_path, view.operation_id) == view
+    root = view.operations[0]
+    assert root['outputs']['decision']['counts'] == result['counts']
+    assert 'partner_sha256' not in json.dumps(root)
+    with rec.session(
+        'limited',
+        path=tmp_path / 'limited',
+        capture_policy=rec.CapturePolicy(outputs=False),
+    ):
+        native, view = bmt.compare_water_recovery(**kwargs)
+        assert native == result and not view.operations[0]['outputs']
+
+
+@pytest.mark.parametrize(
+    'fault', ['grid', 'seed', 'raw', 'pose', 'rank', 'swapped', 'protocol']
+)
+def test_reject_ad4_pair_mismatches(recovery_pair, fault):
+    pair = recovery_pair['water_pairs'][123]
+    wet = pair['water']
+    out = wet.provenance['backend_output']
+    if fault == 'grid':
+        out['autodock4']['maps']['grid']['spacing'] = None
+    elif fault == 'seed':
+        out['engine_info']['seed'] = 321
+    elif fault == 'raw':
+        out['autodock4']['raw_pdbqt'] += ' '
+    elif fault == 'pose':
+        wet.top_pose.coordinates[0, 0] += puw.quantity(1, 'angstrom')
+    elif fault == 'rank':
+        wet.top_pose.rank = 2
+    elif fault == 'swapped':
+        pair['water'], pair['dry'] = pair['dry'], pair['water']
+    else:
+        wet.protocol_info['parameters']['exhaustiveness'] = 2
+    with pytest.raises(ArgumentError):
+        bmt.compare_water_recovery(**recovery_pair)
+
+
+def test_screen_recording_is_optional_and_respects_policy(
+    classified, monkeypatch, tmp_path
+):
+    rec = pytest.importorskip('recorda')
+    from bindingmt._private import recording
+    from bindingmt._private.smonitor import LibraryNotFoundError
+
+    _, result, report = classified
+    expected = bmt.screen_water_sites(result, report)
+    for label, policy in [
+        ('ignored', rec.CapturePolicy(profiles=['other'])),
+        ('limited', rec.CapturePolicy(outputs=False)),
+    ]:
+        with rec.session('owner', path=tmp_path / label, capture_policy=policy):
+            out, view = bmt.screen_water_sites(result, report, return_recorda=True)
+            assert out == expected
+            if label == 'ignored':
+                assert view.status == 'excluded_by_policy'
+            else:
+                assert not view.operations[0]['outputs']
+    monkeypatch.setitem(sys.modules, 'recorda', None)
+    assert bmt.screen_water_sites(result, report) == expected
+    monkeypatch.setattr(recording, '_recording_provider', lambda: object())
+    with pytest.raises(LibraryNotFoundError):
+        bmt.screen_water_sites(result, report, return_recorda=True)
+    with pytest.raises(ArgumentError):
+        bmt.screen_water_sites(result, report, return_recorda=1)

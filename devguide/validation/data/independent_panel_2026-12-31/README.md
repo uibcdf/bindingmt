@@ -3,9 +3,10 @@
 **Nine registered searches returned 16 poses. Nine slots remain unavailable.**
 The [search inventory](summary.json) counts returned poses only.
 [PharmacophoreMT #214](https://git.uibcdf.org/MolI/pharmacophoremt/issues/214)
-owns independent review and choice of poses. BindingMT has withheld every
-reference measurement. Keep the [registration](../docking_workflows_2026-12-31/slots.json)
-and the [decision sequence](../../../pending_proposals/independent_redocking_panel.md).
+owned independent review and choice of poses. BindingMT withheld every
+reference measurement at this stage. [The later reconciliation](../panel_outcomes_2026-12-31/README.md)
+records the receiver commitment and release of the RMSD ledger. Keep the [registration](../docking_workflows_2026-12-31/slots.json)
+and the [decision sequence](../../../archive/independent_redocking_panel.md).
 
 ## States
 

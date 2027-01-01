@@ -690,21 +690,31 @@ None of the three W21 matches passed the two-sided N/O criterion.
 with `compare_water_docking`. The [31 December checkpoint](validation/data/docking_workflows_2026-12-31/README.md)
 separates crossed probe budgets, mode sensitivity, the paired analogue
 study and six registered structures. [Independent ligand checks](validation/data/independent_panel_2026-12-31/README.md#states)
-now cover all six. PharmacophoreMT still owns its independent review.
+now cover all six. PharmacophoreMT reviewed the source exposure and
+committed all 18 choices.
 For [BindingMT #130](https://git.uibcdf.org/MolI/bindingmt/issues/130),
-preserve the [18 dry searches](pending_proposals/independent_redocking_panel.md)
+preserve the [18 dry searches](archive/independent_redocking_panel.md)
 and keep outcomes separate until choices are frozen. Use the
 [pose handoff](../examples/binding_cases/pose_choices.md) and the
 [follow-up measurements](validation/data/docking_followup_2026-12-31/README.md)
 for review. The [integrated guide](https://git.uibcdf.org/MolI/bindingmt/commit/a2b84ecdaa4e8c35e5d7544d56c534be4c51d226)
-and source passed all 4,822 tests. [The receiving contract](pending_proposals/independent_redocking_panel.md#registered-receiver)
+and source passed all 4,822 tests. [The receiving contract](archive/independent_redocking_panel.md#registered-receiver)
 keeps heavy-atom searches separate from outcomes. [The real search table](validation/data/independent_panel_2026-12-31/README.md#blind-handoff)
 keeps both high-bridge entries and all nine unavailable searches.
 [Thirty sequence comparisons](validation/data/independent_panel_2026-12-31/README.md#historical-overlap-check)
-exclude identical control chains. PharmacophoreMT next reviews remaining
-overlap and commits choices
-before BindingMT measures outcomes. Four operations offer optional
-Recorda views. Review the remaining individual geometry screen under
+exclude identical control chains. [The independent comparison](validation/data/panel_outcomes_2026-12-31/README.md)
+recovered five first poses in nine returns with no later-only recovery.
+Keep the other nine slots unavailable. Review agreement and diversity
+before disclosing any future outcomes.
+
+[The matched water protocol](validation/data/water_methods_2026-12-31/README.md)
+now selects one rigid probe pose and checks paired first and best
+recovery against the same physical ligand. On 7U2Z a recurring probe
+found H/533 away from L7C. H/556 recovered the ligand three times.
+BindingMT should next register a pocket restriction independent of the
+native ligand pose and repeat the control on additional admitted targets.
+Keep the original rule and any abstentions visible. Seven decisions
+offer optional Recorda views under
 [BindingMT #127](https://git.uibcdf.org/MolI/bindingmt/issues/127).
 [Compare methods](validation/water_docking.md#comparing-the-approaches)
 with separate measures of site recovery, ligand sampling and ranking.

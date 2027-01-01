@@ -3,14 +3,17 @@
 For the [follow-up](validation/data/docking_followup_2026-12-31/README.md)
 use verified PyUnitWizard 0.29.8 and ensure a child Python in isolated
 mode can import the same Vina, units and source as its parent. Check
-the [choice protocol](pending_proposals/independent_redocking_panel.md)
+the [choice protocol](archive/independent_redocking_panel.md)
 before providing any reference data to a receiver. Reopen
 `docking-followup-20261231/run.json` after [verifying the manifest](validation/data/docking_followup_2026-12-31/README.md#local-evidence-and-review).
 The [artificial example](validation/data/docking_followup_2026-12-31/README.md#blind-exchange-control)
 tests both processes. The [independent panel](validation/data/independent_panel_2026-12-31/README.md)
-now includes nine real searches. Supply only the verified search file
-to PharmacophoreMT. Wait for its overlap confirmation and committed
-choice digest before releasing any measurements. [The overlap screen](validation/data/independent_panel_2026-12-31/README.md#historical-overlap-check)
+now includes nine real searches. The receiver committed its choices.
+[Both ledger checks](validation/data/panel_outcomes_2026-12-31/README.md#receipt-and-replay)
+reproduced the handoff. Retain producer custody of the original inputs.
+[Repeat the matched water study](validation/data/water_methods_2026-12-31/README.md#local-replay)
+with its own control archive and `replay.py`. The next experiment
+needs a prospective definition of the region for probe selection. [The overlap screen](validation/data/independent_panel_2026-12-31/README.md#historical-overlap-check)
 requires only the pinned source structures. The same checkpoint
 includes the paired isobutyl repeat and three Recorda evaluation receipts.
 
@@ -83,7 +86,7 @@ free repeats have the same layout. Seven converged. Keep the three-water
 isobutyl endpoint flagged alongside all original status 1 endpoints.
 Prioritize independent pose and role checks. Revisit the three interrupted
 backbones separately for any future water comparison. Preserve the [18 dry slots and the separate
-reference ledger](pending_proposals/independent_redocking_panel.md).
+reference ledger](archive/independent_redocking_panel.md).
 The [source repeat](validation/data/docking_followup_2026-12-31/README.md#source-qualification)
 passed all 4,822 tests with the integrated guide. Check the queue
 before another full run. Installed and hosted validation remain separate.

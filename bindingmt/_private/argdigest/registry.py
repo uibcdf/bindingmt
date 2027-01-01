@@ -296,6 +296,16 @@ def digest_other_result(other_result, caller=None):
     return other_result
 
 
+def digest_water_method(water_method, caller=None):
+    if not isinstance(water_method, str) or water_method not in (
+        'fixed',
+        'predicted',
+        'hydrated',
+    ):
+        raise _invalid('water_method', caller, 'Choose fixed, predicted or hydrated.')
+    return water_method
+
+
 def digest_probe_results(probe_results, caller=None):
     from bindingmt.core.results import DockingResult
 
@@ -975,11 +985,15 @@ ARGUMENT_DIGESTERS = {
     'result': digest_result,
     'other_result': digest_other_result,
     'probe_results': digest_probe_results,
+    'min_seeds': _integer('min_seeds', minimum=2),
     'overlap_cutoff': digest_overlap_cutoff,
     'contact_cutoff': digest_contact_cutoff,
     'site_cutoff': digest_site_cutoff,
     'classification': _mapping('classification'),
     'water_runs': _mapping('water_runs'),
+    'water_pairs': _mapping('water_pairs'),
+    'water_method': digest_water_method,
+    'probe_options': _optional_mapping('probe_options'),
     'reference': _required_provider_input('reference'),
     'reference_info': digest_reference_info,
     'rmsd_cutoff': digest_rmsd_cutoff,

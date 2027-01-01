@@ -17,6 +17,18 @@ supersedes: []
 **Reported:** 2026-09-22, from the MolSysMT–BindingMT Vina preparation and conversion review.
 **Status:** Partial; BindingMT Core MVP work.
 
+## Single-water controls on 31 December 2026
+
+[BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2)
+owns the [paired protocol](../validation/data/water_methods_2026-12-31/README.md)
+and [worked example](../../examples/binding_cases/water_recovery.md).
+The same 7U2Z dry searches were paired with one explicitly modeled
+observed oxygen or one complete Vina probe pose. The probe matched
+H/533 far from the ligand. H/556 recovered L7C in all three searches.
+Mixed residue hierarchies with missing group IDs now give a preparation
+argument error. The next decision is how to restrict a probe prospectively
+using receptor information. Preserve this unrestricted control.
+
 ## Independent dry states on 31 December 2026
 
 [BindingMT #130](https://git.uibcdf.org/MolI/bindingmt/issues/130)

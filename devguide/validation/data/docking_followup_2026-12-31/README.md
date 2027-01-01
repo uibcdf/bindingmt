@@ -32,7 +32,7 @@ The first control kept 17 successes and seven misses. Only the
 [synthetic tests](../../../../devtools/tests/test_pose_choices.py)
 exercise a gain and a loss. This historical control cannot estimate the
 performance of a new query. Keep it apart from the
-[registered study](../../../pending_proposals/independent_redocking_panel.md).
+[registered study](../../../archive/independent_redocking_panel.md).
 A hash binds the chosen IDs to the ledger. Access restrictions and
 a separate pre-disclosure commit remain necessary for blind use.
 

@@ -20,7 +20,10 @@ supersedes: []
 
 ## What
 
-**Water classification, evaluation, comparison and core motion offer native capture.** The current BindingMT
+**Seven decisions offer native capture.** The classifier, oxygen
+evaluation, individual geometry screen, combined water-site comparison,
+probe selection, paired recovery and core motion now have their own
+operation records. The current BindingMT
 result and its audit carry scientific evidence. A Recorda view of
 an individual MolSysMT operation covers that provider's decision.
 For example, the [solvent check](../validation/data/free_energy_solvent_2026-12-26/README.md)
@@ -46,6 +49,18 @@ in explicitly named scalar fields. Retain the earlier omission as evidence.
 An empty reference yields null comparison counts. Keep all reference
 metadata, coordinates, axes and individual site observations outside the
 parent summary.
+
+## Additional screens and choices on 31 December 2026
+
+[Reopened records](../validation/data/water_methods_2026-12-31/screens.json)
+match the four saved screens and the combined report. The latter
+includes four screen calls among 40 descendants. The screen stores
+thresholds in Å, site counts and digests. Overlapping sites count once
+per observation. Tests cover policy exclusion, missing provider,
+caller session, disabled output, rejection and exact single execution.
+The new probe and recovery summaries retain selection status or paired
+counts and digests. The [control](../validation/data/water_methods_2026-12-31/README.md)
+reports the measured limits and separate populations.
 
 ## Native water decision on 31 December 2026
 
@@ -129,8 +144,8 @@ passed all 4,822 tests. The native decision review remains open.
 
 On changes to a public decision family, provider or recording capability,
 update the relevant row and repeat the applicable procedure. BindingMT
-should next review `screen_water_sites` as the remaining individual
-geometry decision under the optional provider and dependency rules. Test single execution,
+should next review the grouping decision in `summarize_water_probes`
+and record its links to selection under the optional provider rules. Test single execution,
 ordinary and explicit calls, a borrowed session, disabled detail,
 exclusion, rejection and bounded output. Reopen the native parent by ID,
 verify its method, inputs, policy and result against child IDs and check

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from devtools.blind_handoff import write_outcomes, write_searches
+from devtools.blind_handoff import inspect_choices, write_outcomes, write_searches
 
 SCRIPT = (
     Path(__file__).resolve().parents[2]
@@ -77,6 +77,16 @@ def test_only_send_written_heavy_positions_and_approved_donors(tmp_path, unit, s
     ]
     assert all(set(r) == {'search_id', 'status'} for r in query[10:])
     digest = _save(selected, _choices(public))
+    review = inspect_choices(PLAN, public, selected, digest)
+    assert len(review['slots']) == 18
+    assert review['slots'][0]['separation_angstrom'] == pytest.approx(5)
+    assert review['slots'][0]['agreement'] is True
+    assert review['slots'][6]['agreement'] is None
+    assert review['slots'][10]['status'] == 'empty'
+    assert review['slots'][11]['choices'] is None
+    assert review['comparable'] == review['agree']
+    assert review['switches'] == dict(center=0, directional=0)
+    assert 'xyz' not in json.dumps(review)
     _save(private, refs)
     assert write_outcomes(
         PLAN, sources, reviewed, public, selected, digest, private, outcomes, unit=unit
@@ -249,3 +259,48 @@ def test_verify_commitment_before_opening_private_ledger(tmp_path, fault):
             PLAN, sources, reviewed, public, selected, digest, private, outcomes
         )
     assert not outcomes.exists()
+
+
+def test_blind_inspection_detects_changes_without_references(tmp_path):
+    sources, reviewed, _ = CONTROL['example']()
+    public, selected = tmp_path / 'table', tmp_path / 'choices'
+    write_searches(PLAN, sources, reviewed, public)
+    choice = _choices(public)
+    choice['slots'][0]['choices']['directional'] = 2
+    digest = _save(selected, choice)
+    review = inspect_choices(PLAN, public, selected, digest)
+    assert review['switches'] == {'center': 0, 'directional': 1}
+    assert review['comparable'] == review['agree'] + 1
+    assert review['slots'][0]['agreement'] is False
+    for file in (selected, public):
+        old = file.read_bytes()
+        file.write_bytes(old + b' ')
+        with pytest.raises(ValueError):
+            inspect_choices(PLAN, public, selected, digest)
+        file.write_bytes(old)
+    with pytest.raises(ValueError):
+        inspect_choices(public, public, selected, digest)
+
+
+def test_blind_masks_can_differ_without_switching_rank(tmp_path):
+    sources, reviewed, _ = CONTROL['example']()
+    public, selected = tmp_path / 'table', tmp_path / 'choices'
+    write_searches(PLAN, sources, reviewed, public)
+    choice = _choices(public)
+    query = choice['slots'][0]
+    query['choices'].update(center=1, directional=1)
+    first, second = query['poses']
+    first.update(center=True, directional=True)
+    second.update(center=True, directional=False)
+    report = inspect_choices(PLAN, public, selected, _save(selected, choice))
+    assert report['mask_disagreements'] == report['changed_poses'] == 1
+    assert report['comparable_masks'] == 1 and report['comparable_poses'] == 2
+    assert report['rank_disagreements'] == 0
+    assert len(report['targets']) == 6
+    assert report['targets'][report['slots'][0]['target']]['changed_poses'] == 1
+    first['center'] = False
+    with pytest.raises(ValueError, match='Eligibility'):
+        inspect_choices(PLAN, public, selected, _save(selected, choice))
+    del second['center']
+    with pytest.raises(ValueError, match='Incomplete'):
+        inspect_choices(PLAN, public, selected, _save(selected, choice))

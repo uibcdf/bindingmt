@@ -14,6 +14,7 @@ results and follow the links to the measurements without any local files.
 | How do I dock with generated water sites? | [1UW6 · AD4 docking](ad4_docking.md) | Run dry and hydrated AD4 searches through `bmt.dock` and reopen physical poses and W sites separately. |
 | Which sites did AutoDock retain or displace? | [1UW6 · water decisions](water_sites.md) | Run the reviewed postprocessor per pose and keep overlap removals and missing samples separate. |
 | Which predicted sites match observed water oxygens? | [1IEP · compare water sites](evaluate_water_sites.md) | Reopen a classified result and inspect one-to-one matches, unmatched predictions and missed oxygens per pose. |
+| Does one water change positional ligand recovery? | [7U2Z and 1IEP · paired recovery](water_recovery.md) | Select one complete probe pose and compare first and best returns with the dry control. |
 | Which W decisions agree with geometry and oxygen matches across seeds? | [1IEP · compare captured searches](compare_water_docking.md) | Reconcile classifications, oxygen matches, ligand recovery and missing evidence. |
 | How far did a mapped ligand scaffold move? | [Galectin · compare core displacement](core_motion.md) | Check an ordered map and measure displacement without fitting. |
 | Could choosing another pose help? | [Separate choices and references](pose_choices.md) | Freeze choices before evaluating recoveries, losses and abstentions. |

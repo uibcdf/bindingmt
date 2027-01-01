@@ -6,6 +6,8 @@ Use the [development checkout](../devguide/README.md) and the
 [shared data guide](../devguide/shared_development_data.md) for the private
 archives on Ixtlilton.
 
+[Test dry, observed, probe-selected and hydrated docking](binding_cases/water_recovery.md)
+with one matched recovery table per method.
 [Keep selected waters in a rigid receptor](binding_cases/fixed_waters.md)
 with `prepare_receptor(fixed_waters=...)`. Follow a water from the
 modeled input to its three PDBQT rows, then set up a comparison with

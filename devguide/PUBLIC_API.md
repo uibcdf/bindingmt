@@ -67,6 +67,8 @@ See the [validation checkpoint](checkpoints/2026-11-23_footprint_site.md) for th
 | Join decisions, geometry and optional recoveries | `compare_water_docking` | [Compare by seed and pose](../examples/binding_cases/compare_water_docking.md) |
 | Measure ordered scaffold motion without a fit | `evaluate_core_motion` | [Supply both axes](../examples/binding_cases/core_motion.md) |
 | Check retained sites against both partners | `screen_water_sites` | [Inspect conflicts and nearby N or O atoms](../examples/binding_cases/screen_water_sites.md) using a captured hydrated result and its saved classification. |
+| Select one rigid water from repeated probes | `select_water_probe_site` | [Trace the complete pose](../examples/binding_cases/water_recovery.md#choose-one-complete-water-pose) or keep an abstention. |
+| Compare dry and water-assisted ligand recovery | `compare_water_recovery` | [Measure first and best poses](../examples/binding_cases/water_recovery.md#compare-first-and-best-recovery) per case, intervention and seed. |
 | Summarize repeated single-water docking | `summarize_water_probes` | [Reopen the captured searches](../examples/binding_cases/water_probe_sites.md) and inspect candidate positions, seeds and pose membership. |
 | Compare existing fixed-score observations | `compare_scores` | Validate actual matching preparations/identity through MolSysMT; no new scoring/search. The accepted profile is Vina/Vinardo 1.2.7 `lig_inter`. |
 | Measure recovery against a reference | `evaluate_redocking` | Molecular correspondence/geometry through MolSysMT with explicit reference, cutoff and frame/symmetry policy; no new search. |
@@ -520,7 +522,9 @@ reason and sampled map affinity where available. Missing map samples
 and overlap removals remain unresolved. See the [protocol and limitations](validation/data/water_sites_2026-12-29/README.md#protocol),
 especially the WAT name rule. Results do not measure water occupancy.
 
-This classifier, `compare_water_docking` and `evaluate_core_motion`
+This classifier, `compare_water_docking`, `evaluate_water_sites`,
+`screen_water_sites`, `select_water_probe_site`,
+`compare_water_recovery` and `evaluate_core_motion`
 offer a native [Recorda view](pending_proposals/recorda_review.md).
 Pass the boolean `return_recorda=True` for `(report, operation_record)`.
 A caller session controls payloads and exclusions. Otherwise the explicit
@@ -588,7 +592,7 @@ checks the scalar parameters `site_cutoff_angstrom` for this operation and
 Scientific reports continue to use PyUnitWizard quantity records.
 
 `screen_water_sites(result, classification, *, overlap_cutoff='2.03 angstrom',
-contact_cutoff='3.5 angstrom')` checks the same hydrated result and
+contact_cutoff='3.5 angstrom', return_recorda=False)` checks the same hydrated result and
 classification without a reference or another call to Vina or AutoDock.
 Supply finite, nonnegative scalar lengths with the contact limit at
 least as large as the overlap limit. As with `evaluate_water_sites`,
@@ -632,6 +636,32 @@ in Å. Each zero-based site index identifies the corresponding center.
 box precision. All sites remain available. Each member is a seed and
 pose ID. [The measurements](validation/data/water_probes_2026-12-28/README.md)
 show why counting distinct seeds cannot establish occupancy.
+
+`select_water_probe_site` repeats the validated grouping. Require
+`min_seeds` distinct seeds (integer ≥ 2). Both the site center and
+candidate oxygen must be strictly inside the box. Prefer greater
+support, then lower rank, seed and site index. `selected` holds the
+member identity, original pose indices and `bindingmt.water_probe.coordinates`
+in O,H,H order. Abstention gives `selected=None` and keeps the site
+inventory. [Prepare an explicit rigid water](../examples/binding_cases/water_recovery.md)
+with topology and compatible residue IDs supplied through MolSysMT.
+
+`compare_water_recovery` accepts one case as a mapping of positive
+integer seeds to `dry` and `water` arms. Supply captured results, outcomes
+or `None`. Use `water_method='fixed'` for explicit waters or `'predicted'`
+for a single rigid probe pose. The latter replays `probe_options` and
+checks dry receptor identity, box and the actual submitted triple.
+For `'hydrated'` supply native AD4 results from one reviewed inventory
+including W. The physical ligand bytes after W removal must match
+the dry ligand. Keep scoring, settings and preparation consistent.
+
+The caller declares the reference coordinate quantity and ordered
+physical `pose_atom_indices` in the same frame. Recovery uses positional
+RMSD ≤ `rmsd_cutoff` without fitting or symmetry. Each complete pair
+contributes to one of four cells for native first and minimum RMSD.
+Check the per-arm short, failed, empty and unavailable counts separately.
+Incomplete pairs never enter these cells. Returned input and result
+hashes allow rechecking the [saved evidence](validation/data/water_methods_2026-12-31/README.md).
 
 Select molecular states, hydrogens, charges, waters/cofactors and active bonds
 deliberately. `assess_preparation(...)` declarations, charge audits and
@@ -735,6 +765,8 @@ Private implementation names and arbitrary provider attributes are outside it.
 | [compare_scores](../bindingmt/comparison.py) | `compare_scores(result, score_name, *, problems, ascending)` |
 | [compare_fixed_water_docking](../bindingmt/water_docking.py) | `compare_fixed_water_docking(result: DockingResult, other_result: DockingResult) -> dict` |
 | [validate_autodock4_maps](../bindingmt/engines/autodock4_maps.py) | `validate_autodock4_maps(map_prefix: str \| Path, *, receptor_pdbqt: str \| Path, ligand_types: list[str] \| tuple[str, ...], hydrated: bool=False, expected_sha256=None) -> dict` |
+| [compare_water_recovery](../bindingmt/water_recovery.py) | `compare_water_recovery(water_pairs, reference, *, water_method, pose_atom_indices, rmsd_cutoff, probe_options=None, return_recorda=False)` |
+| [select_water_probe_site](../bindingmt/water_probes.py) | `select_water_probe_site(probe_results, *, min_seeds=2, overlap_cutoff='0.5 angstrom', site_cutoff='1.6 angstrom', return_recorda=False)` |
 | [summarize_water_probes](../bindingmt/water_probes.py) | `summarize_water_probes(probe_results: list[DockingResult] \| tuple[DockingResult, ...], *, overlap_cutoff='0.5 angstrom', site_cutoff='1.6 angstrom') -> dict` |
 | [summarize_redocking](../bindingmt/aggregation.py) | `summarize_redocking(evaluations: Mapping, *, failures: Mapping \| None=None) -> dict` |
 | [evaluate_redocking](../bindingmt/evaluation.py) | `evaluate_redocking(result: DockingResult, reference: Any, *, rmsd_cutoff: Any, top_n: tuple[int, ...]=(1, 5), selection: Any='all', reference_info: Mapping \| None=None, symmetry_options: Mapping \| None=None) -> dict[str, Any]` |

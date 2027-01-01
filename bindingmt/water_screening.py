@@ -6,6 +6,7 @@ import pyunitwizard as puw
 from argdigest import arg_digest
 
 from bindingmt._private.interface_records import _digest, _require
+from bindingmt._private.recording import record_decision
 from bindingmt._private.serialization import json_copy
 from bindingmt._private.smonitor import signal
 from bindingmt.core.results import DockingResult
@@ -116,6 +117,22 @@ def _screen(pose, receptor, ligand, overlap_cutoff, contact_cutoff):
     return summary
 
 
+def _decision(report):
+    sites = [site for pose in report['poses'] for site in pose['sites']]
+    return dict(
+        poses=len(report['poses']),
+        site_occurrences=dict(
+            retained=len(sites),
+            overlapping=sum(bool(site['overlaps']) for site in sites),
+            near_both=sum(site['near_both'] for site in sites),
+            bridge_candidates=sum(site['bridge_candidate'] for site in sites),
+        ),
+        classification_sha256=report['classification_sha256'],
+        report_sha256=_digest(report),
+        omitted=['coordinates', 'atom_ids', 'pose_ids', 'site_rows'],
+    )
+
+
 @signal(tags=['api', 'analysis', 'docking'])
 @arg_digest(config='bindingmt._argdigest')
 def screen_water_sites(
@@ -124,7 +141,8 @@ def screen_water_sites(
     *,
     overlap_cutoff='2.03 angstrom',
     contact_cutoff='3.5 angstrom',
-) -> dict:
+    return_recorda: bool = False,
+) -> dict | tuple:
     """Inspect retained AD4 site geometry in each captured Vina model.
 
     Use a live or reopened result and its original classify_water_sites
@@ -143,7 +161,33 @@ def screen_water_sites(
     Both cutoffs require finite nonnegative scalar lengths with the
     contact cutoff at least the overlap cutoff. Invalid evidence raises
     ArgumentError. No engine, original map or processor is needed.
+
+    With return_recorda=True also return an operation record with the
+    cutoffs, report digests and occurrence counts across poses. A site
+    with several clashes counts once in the overlapping total.
     """
+    return record_decision(
+        'screen_water_sites',
+        'autodock4_water_site_geometry',
+        return_recorda,
+        lambda: _geometry(result, classification, overlap_cutoff, contact_cutoff),
+        _decision,
+        inputs=lambda: dict(sites='retained', partners='captured_physical'),
+        parameters=dict(
+            provider='molsysmt.structure',
+            pbc=False,
+            tie_policy='first_local_position',
+            overlap_cutoff_angstrom=float(
+                puw.get_value(overlap_cutoff, to_unit='angstrom')
+            ),
+            contact_cutoff_angstrom=float(
+                puw.get_value(contact_cutoff, to_unit='angstrom')
+            ),
+        ),
+    )
+
+
+def _geometry(result, classification, overlap_cutoff, contact_cutoff):
     _require(
         puw.get_value(contact_cutoff, to_unit='angstrom')
         >= puw.get_value(overlap_cutoff, to_unit='angstrom'),

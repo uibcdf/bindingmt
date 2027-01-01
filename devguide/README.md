@@ -2,10 +2,13 @@
 
 For 0.6.0, follow the [current development plan](ROADMAP.md#current-operational-plan)
 using the local editable suite in `MolI_dev@3.14`.
-[Continue with pose choices and reference custody](../examples/binding_cases/pose_choices.md)
-or [reopen the independent panel](validation/data/independent_panel_2026-12-31/README.md).
-Nine dry searches returned 16 poses. The receiver owns the next blind
-choice. See the [earlier controls](validation/data/docking_followup_2026-12-31/README.md)
+[Compare paired water interventions](../examples/binding_cases/water_recovery.md)
+or [reopen the evidence](validation/data/water_methods_2026-12-31/README.md). In 7U2Z the
+probe recovered a distant deposited oxygen. Only the observed H/556
+control recovered L7C within 2 Å. [The separate dry panel](validation/data/panel_outcomes_2026-12-31/README.md)
+reconciles all 18 slots with the committed choices, including nine
+unavailable searches and zero later-only recoveries.
+See the [earlier controls](validation/data/docking_followup_2026-12-31/README.md)
 for the artificial exchange and 24-search historical replay.
 The [31 December checkpoint](validation/data/docking_workflows_2026-12-31/README.md) covers the water comparator,
 mapped scaffolds, analogue controls, viewer, provenance and admission of

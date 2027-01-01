@@ -114,6 +114,7 @@ map if you need to return to deposited atom identities.
 This workflow holds all selected waters fixed. It does not estimate
 occupancy, exchange, preferred orientations or displacement energies.
 The [earlier 7U2Z searches](README.md#7u2z) compared three waters as a
-group against the dry model. H/556 alone is an export example. The
+group against the dry model. The [matched single-water study](water_recovery.md)
+uses H/556 alone and a separately selected probe pose. The
 [7LA9 observations](solvent.md) illustrate why a recurring oxygen
 position still needs a chemical model.

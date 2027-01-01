@@ -159,8 +159,8 @@ def _match_atoms(first, second, indices, other_indices, label):
     _require(float(puw.get_value(rmsd[0], to_unit='angstrom')) == 0.0, reason)
 
 
-def _vina_conditions(record, *, allow_external_receptor=False):
-    """Check the requested settings against the adapter's resolved Vina calls."""
+def _native_protocol(record, allowed_scoring):
+    """Check settings common to computed and external Vina grids."""
     provenance = record['provenance']
     problem = record['problem_info']
     protocol = VinaProtocol.from_dict(record['protocol_info'])
@@ -174,7 +174,7 @@ def _vina_conditions(record, *, allow_external_receptor=False):
         provenance['backend'] == 'vina'
         and provenance['backend_version'] == '1.2.7'
         and output['format'] == 'vina_python_docking@1'
-        and scoring in ('vina', 'vinardo')
+        and scoring in allowed_scoring
         and scoring == engine['scoring_function']
         and protocol.capture_backend_inputs
         and _same(protocol.to_dict(), provenance['protocol'])
@@ -186,7 +186,7 @@ def _vina_conditions(record, *, allow_external_receptor=False):
         and top['scores'][scoring] == output['energies'][0][0]
         and output['energy_unit'] == 'kcal/mol'
         and output['energy_columns'][0] == 'total',
-        'Supply the original Vina or Vinardo 1.2.7 docking results in backend order.',
+        'Supply original Vina 1.2.7 results in backend order with the expected scoring.',
     )
     _require(
         protocol.seed is not None
@@ -205,21 +205,41 @@ def _vina_conditions(record, *, allow_external_receptor=False):
     )
     center, size = _vina_box(BoxRegion.from_dict(domain))
     box = provenance['backend_box']
-    maps = calls['compute_vina_maps']
     context = top['metadata']['score_definitions'][scoring]['context']
     _require(
         box['unit'] == 'angstrom'
-        and center == box['center'] == maps['center'] == engine['box_center']
-        and size == box['size'] == maps['box_size'] == engine['box_size']
-        and engine['flex_receptor'] is None
+        and center == box['center']
+        and size == box['size']
         and context['weights'] == list(engine['weights'])
-        and context['grid_spacing'] == {'value': maps['spacing'], 'unit': 'angstrom'}
-        and maps['spacing'] == engine['box_spacing']
         and calls['dock']['exhaustiveness'] == protocol.exhaustiveness
         and calls['dock']['n_poses'] == calls['energies']['n_poses'] == protocol.n_poses
         and calls['energies']['energy_range']
         == float(puw.get_value(protocol.energy_range, to_unit='kcal/mol')),
         'The recorded Vina settings disagree with the protocol, box or score.',
+    )
+    return protocol
+
+
+def _vina_conditions(record, *, allow_external_receptor=False):
+    """Check computed maps and supplied preparations."""
+    scoring = _native_protocol(record, ('vina', 'vinardo')).scoring
+    provenance = record['provenance']
+    problem = record['problem_info']
+    domain = problem['search_domain']
+    box = provenance['backend_box']
+    output = provenance['backend_output']
+    engine = output['engine_info']
+    calls = output['resolved_calls']
+    maps = calls['compute_vina_maps']
+    top = record['poses'][0]
+    context = top['metadata']['score_definitions'][scoring]['context']
+    _require(
+        box['center'] == maps['center'] == engine['box_center']
+        and box['size'] == maps['box_size'] == engine['box_size']
+        and engine['flex_receptor'] is None
+        and context['grid_spacing'] == {'value': maps['spacing'], 'unit': 'angstrom'}
+        and maps['spacing'] == engine['box_spacing'],
+        'The recorded Vina settings disagree with the computed grid.',
     )
     for role in ('partner', 'receptor'):
         prep = provenance['preparation'][role]

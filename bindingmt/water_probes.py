@@ -9,12 +9,14 @@ import pyunitwizard as puw
 from argdigest import arg_digest
 from pyunitwizard.record import QuantityRecord
 
+from bindingmt._private.recording import record_decision
 from bindingmt._private.serialization import json_copy
 from bindingmt._private.smonitor import ArgumentError, signal
 from bindingmt.comparison import _same
 from bindingmt.core.audit import audit_result
 from bindingmt.core.results import DockingResult
 from bindingmt.engines.vina import VINA_BOX_DECIMALS
+from bindingmt.evaluation import _digest
 from bindingmt.preparation.charges import _values_digest
 from bindingmt.water_docking import _vina_conditions
 
@@ -262,6 +264,118 @@ def summarize_water_probes(
             centers=_lengths(centers[0], 'centers'),
             n_overlap_clusters=len(groups),
             sites=sites,
+        ),
+        'probe_results',
+    )
+
+
+@signal(tags=['api', 'docking', 'analysis'])
+@arg_digest(config='bindingmt._argdigest')
+def select_water_probe_site(
+    probe_results: list[DockingResult] | tuple[DockingResult, ...],
+    *,
+    min_seeds: int = 2,
+    overlap_cutoff='0.5 angstrom',
+    site_cutoff='1.6 angstrom',
+    return_recorda: bool = False,
+) -> dict | tuple:
+    """Select one complete rigid probe pose for a fixed-water control.
+
+    Recheck the searches with summarize_water_probes. Require at least
+    min_seeds distinct searches in a site and both its center and a member
+    oxygen strictly inside the submitted box. Order eligible members by
+    decreasing site support, then ascending native rank, seed and site index.
+    The returned angstrom quantity record follows O,H,H order, retaining H
+    order from the pose. No coordinates are averaged to create a molecule.
+
+    A null selection means abstention. This recurrence rule establishes
+    neither occupancy nor hydrogen orientation accuracy. The caller supplies
+    matching water chemistry and a shared frame for receptor preparation.
+    With return_recorda=True also return the compact operation record.
+    """
+    return record_decision(
+        'select_water_probe_site',
+        'water_probe_selection',
+        return_recorda,
+        lambda: _select(probe_results, min_seeds, overlap_cutoff, site_cutoff),
+        lambda report: dict(
+            status=report['status'],
+            sites=len(report['sites']),
+            eligible_sites=sum(bool(s['eligible_members']) for s in report['sites']),
+            report_sha256=_digest(report),
+        ),
+        inputs=lambda: dict(searches=len(probe_results)),
+        parameters=dict(
+            min_seeds=min_seeds,
+            overlap_cutoff_angstrom=float(
+                puw.get_value(overlap_cutoff, to_unit='angstrom')
+            ),
+            site_cutoff_angstrom=float(puw.get_value(site_cutoff, to_unit='angstrom')),
+        ),
+    )
+
+
+def _select(results, minimum, overlap, cutoff):
+    summary = summarize_water_probes(
+        results, overlap_cutoff=overlap, site_cutoff=cutoff
+    )
+    conditions = summary['conditions']
+    members = {}
+    for result in results:
+        seed = result.provenance['seed']
+        probe = result.problem_info['partner']['value']
+        order = probe['pdbqt_atom_indices']
+        rows = sorted(range(3), key=lambda i: probe['atom_types'][order[i]] != 'OA')
+        for pose in result:
+            members[seed, pose.pose_id] = pose, rows
+    sites = []
+    candidates = []
+    for site in summary['sites']:
+        index = site['site_index']
+        support = site['n_seeds']
+        count = 0
+        if site['box_position'] == 'inside' and support >= minimum:
+            for member in site['members']:
+                seed = member['seed']
+                pose, rows = members[seed, member['pose_id']]
+                oxygen = pose.coordinates[rows[0]]
+                if _box_position(oxygen, conditions['backend_box']) == 'inside':
+                    count += 1
+                    candidates.append((-support, pose.rank, seed, index))
+        sites.append(
+            dict(
+                site_index=index,
+                n_seeds=support,
+                box_position=site['box_position'],
+                eligible_members=count,
+            )
+        )
+    selected = None
+    if candidates:
+        negative, rank, seed, index = min(candidates)
+        pose, rows = members[seed, f'pose_{rank}']
+        selected = dict(
+            site_index=index,
+            n_seeds=-negative,
+            seed=seed,
+            pose_id=pose.pose_id,
+            rank=rank,
+            pose_atom_indices=rows,
+            coordinates=_lengths(pose.coordinates[rows, :], 'coordinates'),
+        )
+    return json_copy(
+        dict(
+            schema_version='1.0',
+            scope='water_probe_selection',
+            status='selected' if selected else 'abstained',
+            selected=selected,
+            rule='most_seeds_then_rank_seed_site',
+            min_seeds=minimum,
+            summary_sha256=_digest(summary),
+            seeds=summary['seeds'],
+            sites=sites,
+            conditions=conditions,
+            cutoffs=summary['cutoffs'],
         ),
         'probe_results',
     )

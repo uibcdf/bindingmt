@@ -103,7 +103,14 @@ def atom_metadata(
     else:
         group_names = [fallback_group] * n_atoms
     if msm.has_attribute(molsys, 'group_id'):
-        group_ids = [int(x) for x in msm.get(molsys, element='atom', group_id=True)]
+        ids = msm.get(molsys, element='atom', group_id=True)
+        try:
+            group_ids = [int(x) for x in ids]
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ArgumentError(
+                arg_name='molecular_system',
+                reason='Provide integer group IDs for every atom, including fixed waters, when using residue groups.',
+            ) from exc
     else:
         group_ids = [1] * n_atoms
     return names, group_names, group_ids, elements

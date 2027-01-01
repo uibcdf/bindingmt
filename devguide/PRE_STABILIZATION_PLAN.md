@@ -49,12 +49,16 @@ cover ligand motion and pose handoff. [Core motion](pending_proposals/compare_co
 uses supplied axes and an external relaxation study. Reopen the 24
 endpoints and eight free repeats in PharmacophoreMT. Review convergence and chemistry
 before interpreting contacts. Complete the six-target preparation
-before testing water policies. The [first versus later pose protocol](pending_proposals/independent_redocking_panel.md)
+before testing water policies. The [first versus later pose protocol](archive/independent_redocking_panel.md)
 reserves the 18 dry slots. The [two-table exercise](validation/data/docking_followup_2026-12-31/README.md#blind-exchange-control)
 passes on artificial coordinates. [The real receiver input](validation/data/independent_panel_2026-12-31/README.md)
-has nine returns and nine unavailable slots. Require an independently
-committed choice checksum before reference evaluation. Review ligand series
-and pocket overlap after the [chain check](validation/data/independent_panel_2026-12-31/README.md#historical-overlap-check).
+has nine returns and nine unavailable slots. [The committed comparison](validation/data/panel_outcomes_2026-12-31/README.md)
+reproduced all decisions and found no later-only recovery. Pocket and
+series independence remain uncertain. [The separate water comparison](validation/data/water_methods_2026-12-31/README.md)
+checks explicit H/556, a repeated probe site and two AD4 controls.
+Freeze the pocket region independently of recovery before another
+probe selection study. The screen, selector and recovery comparison
+now have optional native Recorda capture.
 Preserve the
 paired start alongside the original convergence failure.
 The [source repeat](validation/data/docking_followup_2026-12-31/README.md#source-qualification)

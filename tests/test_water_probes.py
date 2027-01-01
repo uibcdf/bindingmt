@@ -271,3 +271,56 @@ def test_require_consistent_evidence_for_all_poses(searches, change, reason):
         p['backend_output']['energies'][-1][0] += 1
     with pytest.raises(ArgumentError, match=reason):
         bmt.summarize_water_probes([a, b])
+
+
+def test_select_probe_site_preserves_entire_member(searches, monkeypatch):
+    monkeypatch.setitem(sys.modules, 'vina', None)
+    a, b = searches[:2]
+    options = dict(site_cutoff='24 angstrom')
+    expected = bmt.select_water_probe_site([a, b], **options)
+    assert expected == json.loads(json.dumps(expected, allow_nan=False))
+    assert expected == bmt.select_water_probe_site([reopen(b), reopen(a)], **options)
+    selected = expected['selected']
+    assert selected['seed'] == 11 and selected['rank'] == 1 and selected['n_seeds'] == 2
+    assert selected['pose_id'] == a.top_pose.pose_id
+    coords = read(selected, 'coordinates')
+    np.testing.assert_allclose(
+        puw.get_value(coords, to_unit='angstrom'),
+        puw.get_value(
+            a.top_pose.coordinates[selected['pose_atom_indices'], :], to_unit='angstrom'
+        ),
+    )
+    assert len(selected['pose_atom_indices']) == 3
+    with puw.context(standard_units=['pm', 'fs']):
+        actual = bmt.select_water_probe_site([a, b], site_cutoff='2.4 nm')
+        assert actual['selected']['pose_id'] == selected['pose_id']
+        absent = bmt.select_water_probe_site([a, b], min_seeds=3, **options)
+    assert absent['status'] == 'abstained' and absent['selected'] is None
+    assert all(not site['eligible_members'] for site in absent['sites'])
+
+
+def test_probe_selection_checks_support_and_evidence(searches):
+    a, b, c = searches[:3]
+    for minimum in (0, 1, 2.0, True):
+        with pytest.raises(ArgumentError):
+            bmt.select_water_probe_site([a, b], min_seeds=minimum)
+    for other in (a, c):
+        with pytest.raises(ArgumentError):
+            bmt.select_water_probe_site([a, other])
+
+
+def test_record_selected_probe(searches, monkeypatch, tmp_path):
+    rec = pytest.importorskip('recorda')
+    monkeypatch.setenv('RECORDA_JOURNAL_DIR', str(tmp_path / 'owner'))
+    options = dict(probe_results=searches[:2], min_seeds=3)
+    native = bmt.select_water_probe_site(**options)
+    assert not (tmp_path / 'owner').exists()
+    actual, view = bmt.select_water_probe_site(**options, return_recorda=True)
+    assert (
+        native == actual
+        and rec.inspect_operation(view.journal_path, view.operation_id) == view
+    )
+    root = view.operations[0]
+    assert root['name'] == 'bindingmt.select_water_probe_site'
+    assert root['outputs']['decision']['status'] == 'abstained'
+    assert 'coordinates' not in json.dumps(root['outputs'])

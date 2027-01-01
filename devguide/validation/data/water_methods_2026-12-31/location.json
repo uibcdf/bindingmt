@@ -1,0 +1,35 @@
+{
+  "oxygen_count": 67,
+  "probe_to_ligand_angstrom": 11.58132691016016,
+  "nearest": {
+    "index": 2843,
+    "chain": "H",
+    "group": "533",
+    "distance_angstrom": 0.33600297617729724,
+    "nearest_ligand_angstrom": 11.377426818046334
+  },
+  "shell": [
+    {
+      "index": 2811,
+      "chain": "H",
+      "group": "501",
+      "distance_angstrom": 19.647473857979808,
+      "nearest_ligand_angstrom": 3.626248061012932
+    },
+    {
+      "index": 2866,
+      "chain": "H",
+      "group": "556",
+      "distance_angstrom": 15.546939280771628,
+      "nearest_ligand_angstrom": 2.7674011274117856
+    },
+    {
+      "index": 2875,
+      "chain": "H",
+      "group": "565",
+      "distance_angstrom": 14.7909799878169,
+      "nearest_ligand_angstrom": 2.991570323425468
+    }
+  ],
+  "within_1_5_angstrom": 1
+}
