@@ -51,6 +51,49 @@ Here the chosen pose is `pose_1` from seed 101 with support from all
 three searches. When the decision is `abstained`, leave the predicted
 arm unavailable. Keep the dry result.
 
+## Choose a region from the receptor
+
+If the probe box covers more than the pocket of interest, describe the
+region before evaluating ligand poses or reference waters. The [paired
+study](../../devguide/validation/data/pocket_water_2027-01-01/README.md)
+used two named protein atoms on the exact dry PDBQT submitted to Vina.
+These are known pocket anchors. Adapt the selection and padding to a
+site you can justify from your own receptor.
+
+```python
+def pocket_region(dry_receptor_path):
+    return bmt.BoxRegion.from_selection(
+        dry_receptor_path,
+        selection=(
+            "chain_id=='A' and "
+            "((group_name=='TYR' and group_id=='134' and atom_name=='O') or "
+            "(group_name=='ARG' and group_id=='141' and atom_name=='NE'))"
+        ),
+        padding="3.5 angstrom",
+        name="7U2Z receptor anchors",
+    )
+
+def select_in_pocket(probe_results, region):
+    return bmt.select_water_probe_site(
+        probe_results, min_seeds=2, selection_region=region
+    )
+```
+
+For saved searches apply the region after grouping. Keep each center
+and oxygen in the original frame and count only seeds with interior
+members. Sites on the region boundary are ineligible. Alternatively,
+dock the probe with this `BoxRegion` as its search domain, then apply
+the same region in the selector. The two procedures can return
+different sites. Keep both decisions when measuring the effect of
+changing the sampling domain.
+
+For the paired ligand test, keep the original ligand box on both arms.
+When probe sampling used the smaller box, pass
+`probe_options=dict(probe_results=probe_results, selection_region=region)`
+to `compare_water_recovery`. The comparator checks the region against
+the actual submitted probe box and requires containment in the ligand
+box. If a recurrent site is absent, use an unavailable predicted arm.
+
 ## Build the fixed receptor for a new search
 
 Prepare a neutral HOH template with two bonded, indexed hydrogens and

@@ -20,7 +20,7 @@ supersedes: []
 
 ## What
 
-**Seven decisions offer native capture.** The classifier, oxygen
+**Eight decisions offer native capture.** Probe grouping joins the classifier, oxygen
 evaluation, individual geometry screen, combined water-site comparison,
 probe selection, paired recovery and core motion now have their own
 operation records. The current BindingMT
@@ -49,6 +49,18 @@ in explicitly named scalar fields. Retain the earlier omission as evidence.
 An empty reference yields null comparison counts. Keep all reference
 metadata, coordinates, axes and individual site observations outside the
 parent summary.
+
+## Probe grouping on 1 January 2027
+
+[BindingMT #127](https://git.uibcdf.org/MolI/bindingmt/issues/127)
+adds the `water_probe_grouping` Recorda profile. Grouping preserves
+the native report and uses MolSysMT distances, single linkage
+and centers. The record keeps per-search pose counts, total
+groups and a report digest. The [7U2Z replay](../validation/data/pocket_water_2027-01-01/README.md#reopen-and-verify)
+reopens the selection and its separate grouping child. Tests
+cover an abstaining parent and retention of the caller's
+session. Review the record boundary again when clustering,
+sampling or the provider changes.
 
 ## Additional screens and choices on 31 December 2026
 
@@ -144,8 +156,8 @@ passed all 4,822 tests. The native decision review remains open.
 
 On changes to a public decision family, provider or recording capability,
 update the relevant row and repeat the applicable procedure. BindingMT
-should next review the grouping decision in `summarize_water_probes`
-and record its links to selection under the optional provider rules. Test single execution,
+should next consider the first new scientific decision in the
+paired-water workflow and review its independent provenance. Test single execution,
 ordinary and explicit calls, a borrowed session, disabled detail,
 exclusion, rejection and bounded output. Reopen the native parent by ID,
 verify its method, inputs, policy and result against child IDs and check

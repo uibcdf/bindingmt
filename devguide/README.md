@@ -2,6 +2,9 @@
 
 For 0.6.0, follow the [current development plan](ROADMAP.md#current-operational-plan)
 using the local editable suite in `MolI_dev@3.14`.
+[Restrict water selection to a receptor region](../examples/binding_cases/water_recovery.md#choose-a-region-from-the-receptor).
+The [two region controls](validation/data/pocket_water_2027-01-01/README.md) preserve
+the original Vina experiments and measure their coverage.
 [Compare paired water interventions](../examples/binding_cases/water_recovery.md)
 or [reopen the evidence](validation/data/water_methods_2026-12-31/README.md). In 7U2Z the
 probe recovered a distant deposited oxygen. Only the observed H/556

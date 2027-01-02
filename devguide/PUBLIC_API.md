@@ -619,7 +619,7 @@ leaves all original decisions and coordinates intact. It cannot
 establish hydrogen bonds, occupancy, affinity or site recovery.
 
 `summarize_water_probes(probe_results, *, overlap_cutoff='0.5 angstrom',
-site_cutoff='1.6 angstrom')` groups all oxygen positions from at least
+site_cutoff='1.6 angstrom', return_recorda=False)` groups all oxygen positions from at least
 two original Vina 1.2.7 results with different positive seeds. Prepare
 one neutral water as the only moving partner. Use ordinary Vina scoring,
 capture inputs and keep receptor, probe, state IDs, box, CPU count and
@@ -636,6 +636,9 @@ in Å. Each zero-based site index identifies the corresponding center.
 box precision. All sites remain available. Each member is a seed and
 pose ID. [The measurements](validation/data/water_probes_2026-12-28/README.md)
 show why counting distinct seeds cannot establish occupancy.
+Set `return_recorda=True` to reopen a grouping decision with the per-search
+counts, clustering limits and report digest. A recorded selection retains
+the grouping as a separate child operation.
 
 `select_water_probe_site` repeats the validated grouping. Require
 `min_seeds` distinct seeds (integer ≥ 2). Both the site center and
@@ -646,11 +649,22 @@ in O,H,H order. Abstention gives `selected=None` and keeps the site
 inventory. [Prepare an explicit rigid water](../examples/binding_cases/water_recovery.md)
 with topology and compatible residue IDs supplied through MolSysMT.
 
+Pass `selection_region=box` to restrict selection to a `BoxRegion` in
+the same frame and contained in the submitted probe box. The report
+preserves all original groups and records both the region and the
+eligible seeds per site. A site's center and its supporting oxygen
+positions must lie strictly inside that region. Only interior seed
+support enters the threshold and ordering. See the [receptor-defined
+region recipe](../examples/binding_cases/water_recovery.md#choose-a-region-from-the-receptor).
+
 `compare_water_recovery` accepts one case as a mapping of positive
 integer seeds to `dry` and `water` arms. Supply captured results, outcomes
 or `None`. Use `water_method='fixed'` for explicit waters or `'predicted'`
 for a single rigid probe pose. The latter replays `probe_options` and
 checks dry receptor identity, box and the actual submitted triple.
+For a narrower probe search, pass its exact box as `selection_region`
+inside `probe_options`. That box must fit within the ligand box.
+The paired ligand searches still share the same box.
 For `'hydrated'` supply native AD4 results from one reviewed inventory
 including W. The physical ligand bytes after W removal must match
 the dry ligand. Keep scoring, settings and preparation consistent.
@@ -766,8 +780,8 @@ Private implementation names and arbitrary provider attributes are outside it.
 | [compare_fixed_water_docking](../bindingmt/water_docking.py) | `compare_fixed_water_docking(result: DockingResult, other_result: DockingResult) -> dict` |
 | [validate_autodock4_maps](../bindingmt/engines/autodock4_maps.py) | `validate_autodock4_maps(map_prefix: str \| Path, *, receptor_pdbqt: str \| Path, ligand_types: list[str] \| tuple[str, ...], hydrated: bool=False, expected_sha256=None) -> dict` |
 | [compare_water_recovery](../bindingmt/water_recovery.py) | `compare_water_recovery(water_pairs, reference, *, water_method, pose_atom_indices, rmsd_cutoff, probe_options=None, return_recorda=False)` |
-| [select_water_probe_site](../bindingmt/water_probes.py) | `select_water_probe_site(probe_results, *, min_seeds=2, overlap_cutoff='0.5 angstrom', site_cutoff='1.6 angstrom', return_recorda=False)` |
-| [summarize_water_probes](../bindingmt/water_probes.py) | `summarize_water_probes(probe_results: list[DockingResult] \| tuple[DockingResult, ...], *, overlap_cutoff='0.5 angstrom', site_cutoff='1.6 angstrom') -> dict` |
+| [select_water_probe_site](../bindingmt/water_probes.py) | `select_water_probe_site(probe_results, *, min_seeds=2, overlap_cutoff='0.5 angstrom', site_cutoff='1.6 angstrom', selection_region=None, return_recorda=False)` |
+| [summarize_water_probes](../bindingmt/water_probes.py) | `summarize_water_probes(probe_results: list[DockingResult] \| tuple[DockingResult, ...], *, overlap_cutoff='0.5 angstrom', site_cutoff='1.6 angstrom', return_recorda=False) -> dict \| tuple` |
 | [summarize_redocking](../bindingmt/aggregation.py) | `summarize_redocking(evaluations: Mapping, *, failures: Mapping \| None=None) -> dict` |
 | [evaluate_redocking](../bindingmt/evaluation.py) | `evaluate_redocking(result: DockingResult, reference: Any, *, rmsd_cutoff: Any, top_n: tuple[int, ...]=(1, 5), selection: Any='all', reference_info: Mapping \| None=None, symmetry_options: Mapping \| None=None) -> dict[str, Any]` |
 | [dock_many](../bindingmt/batch.py) | `dock_many(problems, protocol=None, backend=None, on_error='raise')` |

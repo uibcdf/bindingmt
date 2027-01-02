@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.0",
+  "scope": "water_probe_selection",
+  "status": "selected",
+  "selected": {
+    "site_index": 2,
+    "n_seeds": 2,
+    "seed": 101,
+    "pose_id": "pose_3",
+    "rank": 3,
+    "pose_atom_indices": [
+      0,
+      1,
+      2
+    ],
+    "coordinates": {
+      "manifest": {
+        "format": "qrec/0.3",
+        "field": "bindingmt.water_probe.coordinates",
+        "unit": "angstrom",
+        "si": {
+          "factor": 1e-10,
+          "offset": 0.0,
+          "exponents": {
+            "m": 1
+          }
+        },
+        "dtype": "float64",
+        "shape": [
+          3,
+          3
+        ],
+        "blocks": [
+          9
+        ]
+      },
+      "values": [
+        [
+          -84.869,
+          -10.046,
+          43.871
+        ],
+        [
+          -84.955,
+          -10.573,
+          43.037
+        ],
+        [
+          -84.87700000000001,
+          -9.08,
+          43.65299999999999
+        ]
+      ],
+      "block_digests": [
+        "blake2b-128:d1c02b68a35b1a840597715ba83a77b6"
+      ],
+      "digest": "blake2b-128:ecc4c653061a8a64f8bf0329ed72e185"
+    }
+  },
+  "rule": "most_seeds_then_rank_seed_site",
+  "min_seeds": 2,
+  "summary_sha256": "a672d181e3f323893241ed4d2770df25a90837c10fb4bed58908fa00117474c5",
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "sites": [
+    {
+      "site_index": 0,
+      "n_seeds": 3,
+      "box_position": "inside",
+      "eligible_members": 0,
+      "region_position": "outside",
+      "in_region_seeds": []
+    },
+    {
+      "site_index": 1,
+      "n_seeds": 3,
+      "box_position": "inside",
+      "eligible_members": 0,
+      "region_position": "outside",
+      "in_region_seeds": []
+    },
+    {
+      "site_index": 2,
+      "n_seeds": 2,
+      "box_position": "inside",
+      "eligible_members": 2,
+      "region_position": "inside",
+      "in_region_seeds": [
+        101,
+        102
+      ]
+    },
+    {
+      "site_index": 3,
+      "n_seeds": 3,
+      "box_position": "inside",
+      "eligible_members": 0,
+      "region_position": "outside",
+      "in_region_seeds": []
+    },
+    {
+      "site_index": 4,
+      "n_seeds": 3,
+      "box_position": "inside",
+      "eligible_members": 0,
+      "region_position": "outside",
+      "in_region_seeds": []
+    },
+    {
+      "site_index": 5,
+      "n_seeds": 1,
+      "box_position": "inside",
+      "eligible_members": 0,
+      "region_position": "outside",
+      "in_region_seeds": []
+    }
+  ],
+  "conditions": {
+    "versions": {
+      "backend_version": "1.2.7",
+      "bindingmt_version": "0.5.0+33.g69d88cc5.dirty",
+      "molsysmt_version": "0.25.0+238.ga76597dd3"
+    },
+    "protocol": {
+      "schema_version": "1.0",
+      "protocol_type": "VinaProtocol",
+      "parameters": {
+        "exhaustiveness": 2,
+        "n_poses": 5,
+        "energy_range": {
+          "value": 3.0,
+          "unit": "kilocalorie / mole"
+        },
+        "scoring": "vina",
+        "cpu": 1,
+        "allow_provisional_preparation": false,
+        "capture_backend_inputs": true,
+        "active_torsion_bonds": [],
+        "collect_timings": false
+      }
+    },
+    "search_domain": {
+      "schema_version": "1.0",
+      "type": "BoxRegion",
+      "name": null,
+      "center": {
+        "value": [
+          -8.139700000000001,
+          -0.48755,
+          3.3085999999999998
+        ],
+        "unit": "nanometer"
+      },
+      "lengths": {
+        "value": [
+          2.0356,
+          2.4993,
+          2.6144
+        ],
+        "unit": "nanometer"
+      }
+    },
+    "backend_box": {
+      "center": [
+        -81.397,
+        -4.8755,
+        33.086
+      ],
+      "size": [
+        20.356,
+        24.993,
+        26.144
+      ],
+      "unit": "angstrom",
+      "rounding_decimals": 6
+    },
+    "resolved_calls": {
+      "compute_vina_maps": {
+        "center": [
+          -81.397,
+          -4.8755,
+          33.086
+        ],
+        "box_size": [
+          20.356,
+          24.993,
+          26.144
+        ],
+        "spacing": 0.375,
+        "force_even_voxels": false
+      },
+      "dock": {
+        "exhaustiveness": 2,
+        "n_poses": 5,
+        "min_rmsd": 1.0,
+        "max_evals": 0
+      },
+      "energies": {
+        "n_poses": 5,
+        "energy_range": 3.0
+      }
+    },
+    "no_refine": false,
+    "box_even_elements": true,
+    "weights": [
+      -0.035579,
+      -0.005156,
+      0.840245,
+      -0.035069,
+      -0.587439,
+      50.0,
+      0.05846
+    ],
+    "preparation_assessment": {
+      "receptor": "unassessed",
+      "partner": "unassessed"
+    },
+    "partner_sha256": "f4c99e0855527d2f5b55ce8fd606c1bef204aa6292eb29343936f3ce613124ae",
+    "partner_state_id": "water-probe",
+    "receptor_state_id": "dry",
+    "receptor_sha256": "dae134f15c922b4d247d37dfc52c436a356dbd60258e12e42592991748833efe"
+  },
+  "cutoffs": {
+    "manifest": {
+      "format": "qrec/0.3",
+      "field": "bindingmt.water_probe.cutoffs",
+      "unit": "angstrom",
+      "si": {
+        "factor": 1e-10,
+        "offset": 0.0,
+        "exponents": {
+          "m": 1
+        }
+      },
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "blocks": [
+        2
+      ]
+    },
+    "values": [
+      0.5,
+      1.6
+    ],
+    "block_digests": [
+      "blake2b-128:872058f3a306152719a96410a3f3033b"
+    ],
+    "digest": "blake2b-128:9ea73f6c9aeba1aac49b4aecf5bb9d91"
+  },
+  "selection_region": {
+    "schema_version": "1.0",
+    "type": "BoxRegion",
+    "name": "7U2Z receptor anchors",
+    "center": {
+      "value": [
+        -8.279399999999999,
+        -0.27205,
+        3.8845
+      ],
+      "unit": "nanometer"
+    },
+    "lengths": {
+      "value": [
+        0.8896000000000004,
+        1.6743,
+        1.4151999999999998
+      ],
+      "unit": "nanometer"
+    },
+    "derivation": {
+      "schema": "bindingmt.box_derivation@1",
+      "method": "selection_bounds",
+      "source": {
+        "form": "file:pdbqt",
+        "n_atoms": 3408,
+        "fingerprint": {
+          "kind": "file",
+          "sha256": "dae134f15c922b4d247d37dfc52c436a356dbd60258e12e42592991748833efe"
+        }
+      },
+      "selection": "chain_id=='A' and ((group_name=='TYR' and group_id=='134' and atom_name=='O') or (group_name=='ARG' and group_id=='141' and atom_name=='NE'))",
+      "atom_indices": [
+        794,
+        859
+      ],
+      "structure_indices": 0,
+      "structure_position": 0,
+      "selection_chemical_state": "reference",
+      "structure_chemical_state": null,
+      "padding": {
+        "value": 0.35,
+        "unit": "nm"
+      },
+      "box": {
+        "center": [
+          -8.279399999999999,
+          -0.27205,
+          3.8845
+        ],
+        "lengths": [
+          0.8896000000000004,
+          1.6743,
+          1.4151999999999998
+        ],
+        "unit": "nm"
+      }
+    }
+  },
+  "selection_box": {
+    "center": [
+      -82.794,
+      -2.7205,
+      38.845
+    ],
+    "size": [
+      8.896,
+      16.743,
+      14.152
+    ],
+    "unit": "angstrom",
+    "rounding_decimals": 6
+  }
+}

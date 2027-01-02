@@ -19,7 +19,7 @@ from bindingmt.core.results import DockingPose, DockingResult
 from bindingmt.engines._vina_ad4 import _angstrom
 from bindingmt.evaluation import _coordinates_record, _digest, evaluate_redocking
 from bindingmt.water_docking import _arm, _changes, _native_protocol
-from bindingmt.water_probes import select_water_probe_site
+from bindingmt.water_probes import _contains_box, select_water_probe_site
 from bindingmt.water_sites import _checked_inputs
 
 
@@ -79,7 +79,13 @@ def _probe_selection(method, options):
         not options
         or 'probe_results' not in options
         or set(options)
-        - {'probe_results', 'min_seeds', 'overlap_cutoff', 'site_cutoff'}
+        - {
+            'probe_results',
+            'min_seeds',
+            'overlap_cutoff',
+            'site_cutoff',
+            'selection_region',
+        }
     ):
         raise ArgumentError(
             arg_name='probe_options',
@@ -93,11 +99,17 @@ def _fixed(result, wet, selection):
     _check(bool(view.sites) == wet, 'Compare a dry receptor to explicit fixed waters.')
     if selection is not None:
         conditions = selection['conditions']
+        probe_box = conditions['backend_box']
+        ligand_box = settings['backend_box']
+        compatible = _same(ligand_box, probe_box) or (
+            _same(selection.get('selection_box'), probe_box)
+            and _contains_box(ligand_box, probe_box)
+        )
         _check(
             settings['protocol']['parameters']['scoring'] == 'vina'
-            and _same(settings['backend_box'], conditions['backend_box'])
+            and compatible
             and _same(settings['versions'], conditions['versions']),
-            'Use the probe box and producer versions with ordinary Vina.',
+            'Use matching Vina producer versions and the same box or an explicit probe region inside the ligand box.',
         )
         if wet:
             selected = selection['selected']
@@ -397,7 +409,9 @@ def compare_water_recovery(
     For 'fixed', use the same modeled source and explicitly chosen waters.
     For 'predicted', supply probe_options with probe_results and any thresholds
     for select_water_probe_site. The single submitted water must reproduce
-    that selection on the dry receptor. For 'hydrated', use AD4 dry and W
+    that selection on the dry receptor. Use the same search box for both
+    partners, or supply selection_region equal to the submitted probe box
+    and contained within the ligand box. For 'hydrated', use AD4 dry and W
     searches from the same complete external inventory, with identical
     physical ligand PDBQT. No cross-method energy comparison is performed.
 

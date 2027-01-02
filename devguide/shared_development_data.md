@@ -16,6 +16,7 @@ Paths below start at `local_data/`.
 
 | Data | Relative path |
 | --- | --- |
+| [Receptor-defined water regions](validation/data/pocket_water_2027-01-01/README.md#reopen-and-verify) include six probe captures, three 7U2Z ligand captures, region declarations, replays and test traces. BindingMT retains the 51 files through the next water protocol or provider review. | `pocket-water-20270101/SHA256SUMS` (`9c69f6c4661dc70b3498d5dbe0cfa309bb29a302f92d0a068427638771f3b15a`) |
 | [Paired water controls](validation/data/water_methods_2026-12-31/README.md#local-replay) include 12 captures, the chosen site, validated reports and execution records. BindingMT retains the 63 files through the next independent water protocol or provider change. | `water-methods-20261231/SHA256SUMS` (`a50c46f40e8ad9794ee43077d89e90120a28f0e85f362d41874c661189820a49`) |
 | [RMSD exchange](validation/data/panel_outcomes_2026-12-31/README.md#receipt-and-replay) contains only `outcomes.json` with ranks, IDs, statuses and RMSDs. Retain with the search export and original maps through the next panel or custody review. | `blind-outcomes-20261231/SHA256SUMS` (`74e619dae3907240be0216db8e22a1402c2b7ab1036874a5d2b01cf2445b2c77`) |
 | [Dry Vina handoff](validation/data/independent_panel_2026-12-31/README.md#blind-handoff) has only the search file and checksum for PharmacophoreMT. Retain with the reconciled RMSD exchange. | `blind-searches-20261231/SHA256SUMS` (`5f09db19ba9d7d4971613d7f994c4a85ca7f8351fb458866eba544cf84899a85`) |

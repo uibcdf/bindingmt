@@ -12,8 +12,11 @@ now includes nine real searches. The receiver committed its choices.
 [Both ledger checks](validation/data/panel_outcomes_2026-12-31/README.md#receipt-and-replay)
 reproduced the handoff. Retain producer custody of the original inputs.
 [Repeat the matched water study](validation/data/water_methods_2026-12-31/README.md#local-replay)
-with its own control archive and `replay.py`. The next experiment
-needs a prospective definition of the region for probe selection. [The overlap screen](validation/data/independent_panel_2026-12-31/README.md#historical-overlap-check)
+with its own control archive and `replay.py`.
+The [receptor region replay](validation/data/pocket_water_2027-01-01/README.md#reopen-and-verify)
+uses `study.py` and the new shared archive. Keep the 7U2Z
+H/556 control outside the tested region in the record. The next
+registration needs a pocket definition with measured coverage. [The overlap screen](validation/data/independent_panel_2026-12-31/README.md#historical-overlap-check)
 requires only the pinned source structures. The same checkpoint
 includes the paired isobutyl repeat and three Recorda evaluation receipts.
 

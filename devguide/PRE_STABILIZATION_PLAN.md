@@ -56,9 +56,12 @@ has nine returns and nine unavailable slots. [The committed comparison](validati
 reproduced all decisions and found no later-only recovery. Pocket and
 series independence remain uncertain. [The separate water comparison](validation/data/water_methods_2026-12-31/README.md)
 checks explicit H/556, a repeated probe site and two AD4 controls.
-Freeze the pocket region independently of recovery before another
-probe selection study. The screen, selector and recovery comparison
-now have optional native Recorda capture.
+[The region study](validation/data/pocket_water_2027-01-01/README.md) defines two cases
+from written receptor atoms. The narrower 7U2Z region missed
+the H/556 positive control, and 1IEP recovered one oxygen.
+The follow-up needs broader receptor-defined coverage and
+ligand recovery on a second target. The grouping, selector,
+screen and recovery comparison offer native Recorda capture.
 Preserve the
 paired start alongside the original convergence failure.
 The [source repeat](validation/data/docking_followup_2026-12-31/README.md#source-qualification)

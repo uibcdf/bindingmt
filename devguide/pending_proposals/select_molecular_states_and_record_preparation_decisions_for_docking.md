@@ -17,6 +17,18 @@ supersedes: []
 **Reported:** 2026-09-22, from the MolSysMT–BindingMT Vina preparation and conversion review.
 **Status:** Partial; BindingMT Core MVP work.
 
+## Receptor regions on 1 January 2027
+
+[BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2)
+registered region definitions for two receptors before sampling.
+The [results](../validation/data/pocket_water_2027-01-01/README.md) document both
+filtering the old 7U2Z runs and new searches in a smaller box.
+Both selected the same oxygen. H/556 lay outside the region,
+and the new fixed-water treatment recovered zero ligands.
+In 1IEP, the probe matched a deposited oxygen within 0.406 Å.
+The next registration needs broader receptor-defined pocket
+coverage and a second matched ligand comparison.
+
 ## Single-water controls on 31 December 2026
 
 [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2)

@@ -1,0 +1,22 @@
+{
+  "status": "measured",
+  "reference_oxygens": 67,
+  "nearest": {
+    "atom_index": 2849,
+    "chain": "H",
+    "group": "539",
+    "distance_angstrom": 10.998178440087244
+  },
+  "within_1_5_angstrom": 0,
+  "observed_oxygen_region_counts": {
+    "outside": 66,
+    "inside": 1
+  },
+  "positive_control": {
+    "atom_index": 2866,
+    "group": "H/556",
+    "region_position": "outside",
+    "predicted_distance_angstrom": 13.132970646430307
+  },
+  "ligand_distance_angstrom": 7.254619355968998
+}

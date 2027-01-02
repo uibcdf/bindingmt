@@ -324,3 +324,50 @@ def test_record_selected_probe(searches, monkeypatch, tmp_path):
     assert root['name'] == 'bindingmt.select_water_probe_site'
     assert root['outputs']['decision']['status'] == 'abstained'
     assert 'coordinates' not in json.dumps(root['outputs'])
+    grouped = [
+        op for op in view.operations if op['name'] == 'bindingmt.summarize_water_probes'
+    ]
+    assert len(grouped) == 1
+    assert grouped[0]['parent_id'] == root['id']
+    assert grouped[0]['outputs']['decision']['return_counts'] == [
+        len(result) for result in searches[:2]
+    ]
+
+
+def test_restricted_region_counts_only_interior_seed_support(searches, monkeypatch):
+    from bindingmt import water_probes
+
+    results = [reopen(run) for run in searches[:2]]
+    summary = bmt.summarize_water_probes(results, site_cutoff='24 angstrom')
+    (site,) = summary['sites']
+    assert site['n_seeds'] == 2
+    # Isolate the selection decision from clustering. The second seed
+    # touches the region face while increasing the full cluster count.
+    summary['centers'] = water_probes._lengths(
+        puw.quantity([[0, 0, 0]], 'angstrom'), 'centers'
+    )
+    for run, x in zip(results, [0.1, 1], strict=True):
+        for pose in run:
+            pose.coordinates[:] = puw.quantity([[x, 0, 0]] * 3, 'angstrom')
+    monkeypatch.setattr(water_probes, '_summarize', lambda *a: summary)
+    with puw.context(standard_units=['pm', 'fs']):
+        box = bmt.BoxRegion(
+            puw.quantity([0, 0, 0], 'pm'), puw.quantity([200] * 3, 'pm')
+        )
+        report = bmt.select_water_probe_site(results, selection_region=box)
+    assert report['status'] == 'abstained'
+    assert report['sites'][0]['in_region_seeds'] == [11]
+    assert report['sites'][0]['eligible_members'] == 0
+    assert bmt.select_water_probe_site(results)['status'] == 'selected'
+    box = bmt.BoxRegion(puw.quantity([0, 0, 0], 'nm'), puw.quantity([0.3] * 3, 'nm'))
+    recovered = bmt.select_water_probe_site(results, selection_region=box)
+    assert recovered['sites'][0]['in_region_seeds'] == [11, 12]
+    assert recovered['selected']['n_seeds'] == 2
+
+
+def test_region_must_fit_validated_probe_box(searches):
+    center = puw.quantity([0, 0, 0], 'angstrom')
+    outside = bmt.BoxRegion(center, puw.quantity([11, 8, 8], 'angstrom'))
+    for region in (outside, outside.to_dict()):
+        with pytest.raises(ArgumentError, match='selection_region'):
+            bmt.select_water_probe_site(searches[:2], selection_region=region)

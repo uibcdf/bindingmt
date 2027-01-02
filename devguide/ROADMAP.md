@@ -711,9 +711,14 @@ before disclosing any future outcomes.
 now selects one rigid probe pose and checks paired first and best
 recovery against the same physical ligand. On 7U2Z a recurring probe
 found H/533 away from L7C. H/556 recovered the ligand three times.
-BindingMT should next register a pocket restriction independent of the
-native ligand pose and repeat the control on additional admitted targets.
-Keep the original rule and any abstentions visible. Seven decisions
+[Receptor-defined regions](validation/data/pocket_water_2027-01-01/README.md)
+now have a repeatable selector and validation on 7U2Z and 1IEP.
+The 7U2Z region excluded the H/556 positive control and none of
+the three predicted-water searches recovered L7C. In 1IEP the
+probe identified a deposited oxygen 7.942 Å from STI. BindingMT
+should freeze broader pocket coverage and repeat paired recovery
+on an additional target. Keep the original controls and
+abstentions visible. Eight decisions
 offer optional Recorda views under
 [BindingMT #127](https://git.uibcdf.org/MolI/bindingmt/issues/127).
 [Compare methods](validation/water_docking.md#comparing-the-approaches)

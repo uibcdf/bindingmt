@@ -15,7 +15,8 @@ from bindingmt._private.smonitor import ArgumentError, signal
 from bindingmt.comparison import _same
 from bindingmt.core.audit import audit_result
 from bindingmt.core.results import DockingResult
-from bindingmt.engines.vina import VINA_BOX_DECIMALS
+from bindingmt.core.search_domain import BoxRegion
+from bindingmt.engines.vina import VINA_BOX_DECIMALS, _vina_box
 from bindingmt.evaluation import _digest
 from bindingmt.preparation.charges import _values_digest
 from bindingmt.water_docking import _vina_conditions
@@ -175,6 +176,21 @@ def _box_position(point, box):
     return 'inside' if closest > 0 else 'outside'
 
 
+def _submitted_region(region):
+    center, size = _vina_box(region)
+    return dict(
+        center=center, size=size, unit='angstrom', rounding_decimals=VINA_BOX_DECIMALS
+    )
+
+
+def _contains_box(outer, inner):
+    """Check containment at Vina's recorded submission precision."""
+    margin = (np.asarray(outer['size']) - inner['size']) / 2 - np.abs(
+        np.asarray(outer['center']) - inner['center']
+    )
+    return bool(np.all(np.round(margin, VINA_BOX_DECIMALS) >= 0))
+
+
 @signal(tags=['api', 'docking', 'analysis'])
 @arg_digest(config='bindingmt._argdigest')
 def summarize_water_probes(
@@ -182,7 +198,8 @@ def summarize_water_probes(
     *,
     overlap_cutoff='0.5 angstrom',
     site_cutoff='1.6 angstrom',
-) -> dict:
+    return_recorda: bool = False,
+) -> dict | tuple:
     """Group oxygen positions from repeated single-water Vina searches.
 
     Supply at least two captured, unreranked Vina 1.2.7 results with distinct
@@ -203,7 +220,34 @@ def summarize_water_probes(
     rounded to six decimals in angstroms. All positions are retained.
     Ordering follows increasing seed and backend rank. Recurrence alone
     cannot establish occupancy. Inconsistent evidence raises ArgumentError.
+    With return_recorda=True, also return a record of the grouped population.
     """
+    return record_decision(
+        'summarize_water_probes',
+        'water_probe_grouping',
+        return_recorda,
+        lambda: _summarize(probe_results, overlap_cutoff, site_cutoff),
+        lambda report: dict(
+            searches=len(report['seeds']),
+            return_counts=report['poses_per_search'],
+            overlap_clusters=report['n_overlap_clusters'],
+            sites=len(report['sites']),
+            report_sha256=_digest(report),
+        ),
+        inputs=lambda: dict(searches=len(probe_results)),
+        parameters=dict(
+            provider='molsysmt.structure',
+            method='two_pass_single_linkage',
+            pbc=False,
+            overlap_cutoff_angstrom=float(
+                puw.get_value(overlap_cutoff, to_unit='angstrom')
+            ),
+            site_cutoff_angstrom=float(puw.get_value(site_cutoff, to_unit='angstrom')),
+        ),
+    )
+
+
+def _summarize(probe_results, overlap_cutoff, site_cutoff):
     cutoffs = [
         float(puw.get_value(q, to_unit='angstrom'))
         for q in (overlap_cutoff, site_cutoff)
@@ -277,6 +321,7 @@ def select_water_probe_site(
     min_seeds: int = 2,
     overlap_cutoff='0.5 angstrom',
     site_cutoff='1.6 angstrom',
+    selection_region: BoxRegion | None = None,
     return_recorda: bool = False,
 ) -> dict | tuple:
     """Select one complete rigid probe pose for a fixed-water control.
@@ -288,6 +333,12 @@ def select_water_probe_site(
     The returned angstrom quantity record follows O,H,H order, retaining H
     order from the pose. No coordinates are averaged to create a molecule.
 
+    With selection_region, require a BoxRegion within the original search
+    box in the same receptor frame. Group the full population as before,
+    then require the site center and member oxygen strictly inside the
+    selection region. Only in-region members contribute distinct seed
+    support. Record the region declaration and eligible seeds per site.
+
     A null selection means abstention. This recurrence rule establishes
     neither occupancy nor hydrogen orientation accuracy. The caller supplies
     matching water chemistry and a shared frame for receptor preparation.
@@ -297,7 +348,9 @@ def select_water_probe_site(
         'select_water_probe_site',
         'water_probe_selection',
         return_recorda,
-        lambda: _select(probe_results, min_seeds, overlap_cutoff, site_cutoff),
+        lambda: _select(
+            probe_results, min_seeds, overlap_cutoff, site_cutoff, selection_region
+        ),
         lambda report: dict(
             status=report['status'],
             sites=len(report['sites']),
@@ -307,6 +360,7 @@ def select_water_probe_site(
         inputs=lambda: dict(searches=len(probe_results)),
         parameters=dict(
             min_seeds=min_seeds,
+            region_restricted=selection_region is not None,
             overlap_cutoff_angstrom=float(
                 puw.get_value(overlap_cutoff, to_unit='angstrom')
             ),
@@ -315,11 +369,25 @@ def select_water_probe_site(
     )
 
 
-def _select(results, minimum, overlap, cutoff):
+def _select(results, minimum, overlap, cutoff, region):
     summary = summarize_water_probes(
         results, overlap_cutoff=overlap, site_cutoff=cutoff
     )
     conditions = summary['conditions']
+    submitted = conditions['backend_box']
+    region_box = _submitted_region(region) if region is not None else submitted
+    if not _contains_box(submitted, region_box):
+        raise ArgumentError(
+            arg_name='selection_region',
+            reason='The selection region must be contained within the submitted probe box.',
+        )
+    box_centers = (
+        QuantityRecord.from_dict(summary['centers']).to_quantity(
+            field='bindingmt.water_probe.centers', unit='angstrom'
+        )
+        if region is not None
+        else None
+    )
     members = {}
     for result in results:
         seed = result.provenance['seed']
@@ -332,24 +400,34 @@ def _select(results, minimum, overlap, cutoff):
     candidates = []
     for site in summary['sites']:
         index = site['site_index']
-        support = site['n_seeds']
-        count = 0
-        if site['box_position'] == 'inside' and support >= minimum:
+        position = (
+            _box_position(box_centers[index], region_box)
+            if box_centers is not None
+            else site['box_position']
+        )
+        eligible = []
+        if position == 'inside' and site['box_position'] == 'inside':
             for member in site['members']:
                 seed = member['seed']
                 pose, rows = members[seed, member['pose_id']]
                 oxygen = pose.coordinates[rows[0]]
-                if _box_position(oxygen, conditions['backend_box']) == 'inside':
-                    count += 1
-                    candidates.append((-support, pose.rank, seed, index))
-        sites.append(
-            dict(
-                site_index=index,
-                n_seeds=support,
-                box_position=site['box_position'],
-                eligible_members=count,
-            )
+                if _box_position(oxygen, region_box) == 'inside':
+                    eligible.append((pose.rank, seed))
+        seeds = sorted({seed for _, seed in eligible})
+        # Preserve the original support rule for unrestricted saved analyses.
+        support = len(seeds) if region is not None else site['n_seeds']
+        passes = support >= minimum
+        if passes:
+            candidates.extend((-support, rank, seed, index) for rank, seed in eligible)
+        row = dict(
+            site_index=index,
+            n_seeds=site['n_seeds'],
+            box_position=site['box_position'],
+            eligible_members=len(eligible) if passes else 0,
         )
+        if region is not None:
+            row.update(region_position=position, in_region_seeds=seeds)
+        sites.append(row)
     selected = None
     if candidates:
         negative, rank, seed, index = min(candidates)
@@ -363,6 +441,9 @@ def _select(results, minimum, overlap, cutoff):
             pose_atom_indices=rows,
             coordinates=_lengths(pose.coordinates[rows, :], 'coordinates'),
         )
+    restriction = {}
+    if region is not None:
+        restriction = dict(selection_region=region.to_dict(), selection_box=region_box)
     return json_copy(
         dict(
             schema_version='1.0',
@@ -376,6 +457,7 @@ def _select(results, minimum, overlap, cutoff):
             sites=sites,
             conditions=conditions,
             cutoffs=summary['cutoffs'],
+            **restriction,
         ),
         'probe_results',
     )

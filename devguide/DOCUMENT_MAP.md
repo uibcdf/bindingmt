@@ -44,6 +44,8 @@ evaluation replay, [start here](validation/data/independent_panel_2026-12-31/REA
 [Inspect the frozen choices and reconciliation](validation/data/panel_outcomes_2026-12-31/README.md).
 [Compare first and best recovery](../examples/binding_cases/water_recovery.md)
 using the [matched water evidence](validation/data/water_methods_2026-12-31/README.md).
+[Inspect the receptor region controls](validation/data/pocket_water_2027-01-01/README.md) for
+7U2Z and 1IEP, including selection-only and resampled probes.
 The [worked studies](validation/data/docking_workflows_2026-12-31/README.md) also cover cap assignment, the Jupyter
 camera, crossed probe settings, the S1 panel and mode sensitivity.
 The [1UW6 reference map](validation/data/nct_2026-12-28/README.md#which-atoms-count)

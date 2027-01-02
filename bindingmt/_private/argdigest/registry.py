@@ -306,6 +306,14 @@ def digest_water_method(water_method, caller=None):
     return water_method
 
 
+def digest_selection_region(selection_region, caller=None):
+    from bindingmt.core.search_domain import BoxRegion
+
+    if selection_region is not None and not isinstance(selection_region, BoxRegion):
+        raise _invalid('selection_region', caller, 'Use a BoxRegion or None.')
+    return selection_region
+
+
 def digest_probe_results(probe_results, caller=None):
     from bindingmt.core.results import DockingResult
 
@@ -994,6 +1002,7 @@ ARGUMENT_DIGESTERS = {
     'water_pairs': _mapping('water_pairs'),
     'water_method': digest_water_method,
     'probe_options': _optional_mapping('probe_options'),
+    'selection_region': digest_selection_region,
     'reference': _required_provider_input('reference'),
     'reference_info': digest_reference_info,
     'rmsd_cutoff': digest_rmsd_cutoff,

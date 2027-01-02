@@ -1,0 +1,24 @@
+{
+  "selector": {
+    "status": "selected",
+    "sites": 8,
+    "eligible_sites": 4,
+    "report_sha256": "fdf824295958dfa928a19a67f7cf9bac8a77977cfb18c2f20e3f9f6c5968e06b"
+  },
+  "grouping": {
+    "searches": 3,
+    "return_counts": [
+      5,
+      5,
+      5
+    ],
+    "overlap_clusters": 8,
+    "sites": 8,
+    "report_sha256": "1e16f944218be66eb7506e94666b251d5577226dbff333d5f9e4391b4c811a73"
+  },
+  "implementation": {
+    "package": "bindingmt",
+    "version": "0.5.0+33.g69d88cc5.dirty"
+  },
+  "children": 4
+}
