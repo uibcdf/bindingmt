@@ -155,8 +155,11 @@ resources. See [the data locations and verification steps](devguide/shared_devel
 
 Use `MolI_dev@3.14` for routine source development. When a task needs
 isolation, put its environment, caches and intermediate outputs in
-task-owned scratch. Regenerable caches and disposable files can stay in
-checkout-local scratch when sharing them serves no development purpose.
+task-owned scratch. On Ixtlilton, keep untracked development material,
+including persistent caches and isolated environments, under
+`/fast_data_2/MolI/bindingmt/`. Use owner-controlled directories.
+Keep compatibility links only where the active environment or
+historical borrowers require the original path.
 Review them at closeout, including after failure.
 Remove disposable resources after their last use and record the owner
 and next review for anything retained. Follow the

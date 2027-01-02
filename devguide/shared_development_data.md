@@ -16,6 +16,7 @@ Paths below start at `local_data/`.
 
 | Data | Relative path |
 | --- | --- |
+| [Private clone custody](checkpoints/2027-01-01_clone_custody.md) preserves the historical task tree, migration archive, editable metadata and recoverable stash bundle. BindingMT reviews it at the next environment or borrower change. | `clone-custody-20270101/SHA256SUMS` (`148e5649b9507c7a44a0d81b60b0c067ef6dcdd279d45d8a692277f842db9fd3`) |
 | [Paused water transfer](checkpoints/2027-01-01_water_transfer.md#evidence-and-custody) includes the broader 7U2Z box, native 1IEP inputs, preparation logs and parked drafts. BindingMT retains the 21 files through the next transfer run or provider review. | `water-transfer-checkpoint-20270101/SHA256SUMS` (`60628742b82714aaca8c2a3fe0d8a4827e771abe167e83582ac87b495b6138dc`) |
 | [Receptor-defined water regions](validation/data/pocket_water_2027-01-01/README.md#reopen-and-verify) include six probe captures, three 7U2Z ligand captures, region declarations, replays and test traces. BindingMT retains the 51 files through the next water protocol or provider review. | `pocket-water-20270101/SHA256SUMS` (`9c69f6c4661dc70b3498d5dbe0cfa309bb29a302f92d0a068427638771f3b15a`) |
 | [Paired water controls](validation/data/water_methods_2026-12-31/README.md#local-replay) include 12 captures, the chosen site, validated reports and execution records. BindingMT retains the 63 files through the next independent water protocol or provider change. | `water-methods-20261231/SHA256SUMS` (`a50c46f40e8ad9794ee43077d89e90120a28f0e85f362d41874c661189820a49`) |

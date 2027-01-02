@@ -1,5 +1,9 @@
 # New-machine development handoff
 
+Read the [clone custody checkpoint](checkpoints/2027-01-01_clone_custody.md)
+for the location of the historical archive, the editable metadata
+and the recoverable water-transfer draft.
+
 The [water transfer checkpoint](checkpoints/2027-01-01_water_transfer.md)
 pauses before new probe or ligand searches. Verify the shared archive,
 resume the 1IEP SDF and ordered heavy-atom map, then complete its region

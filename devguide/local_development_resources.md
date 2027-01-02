@@ -12,7 +12,7 @@ and the [Ixtlilton working-space profile](https://git.uibcdf.org/MolI/MolI-Infra
 | --- | --- |
 | Source, documentation, test code, recipes and declared Git fixtures | In the checkout for a commit on `main` or a named working branch in private Forgejo. |
 | Reusable inputs and outputs managed outside Git for development, tests or benchmarks | In `/fast_data_2/MolI/bindingmt/local_data/` with a verifiable manifest. [Shared data guide](shared_development_data.md). |
-| Regenerable caches, isolated environments and working copies for a task | In task-owned scratch. Checkout-local scratch is suitable when there is no reason to share the files. |
+| Regenerable caches, isolated environments and working copies for a task | In task-owned scratch under `/fast_data_2/MolI/bindingmt/` on Ixtlilton. Use an owner-controlled directory for private material. |
 
 When a tool mutates a shared input, use a working copy in task scratch.
 For a handoff, record the location and checksum of the retained input or
@@ -20,11 +20,16 @@ artifact. Use the [retired-checkout checkpoint](checkpoints/2026-11-20_retired_c
 for the recovered human payload and the historical Git clients in Liliana's
 recovery checkout. The recorded Git commits can be recovered from Forgejo.
 
+The [clone custody checkpoint](checkpoints/2027-01-01_clone_custody.md)
+records the relocation and the compatibility links still required by
+the editable installation and historical clients.
+
 ## During the task
 
 - Give disposable resources a dedicated, named scratch directory. Use
   `/tmp` for small jobs when it has capacity. Use disk-backed `/fast_data`
-  scratch for large builds, environments and qualification runs.
+  scratch under `/fast_data_2/MolI/bindingmt/` for large builds,
+  environments and qualification runs.
 - Route task-specific temporary files, tool caches, isolated environments
   and build outputs into that directory. For example, set `TMPDIR`,
   Pytest's `--basetemp` and `cache_dir` option, or npm's cache directory
