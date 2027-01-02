@@ -1,5 +1,11 @@
 # Core and Extended delivery before stabilization
 
+The [1 January checkpoint](checkpoints/2027-01-01_water_transfer.md) pauses before the
+next search group. The 7U2Z wider region is registered and the 1IEP dry
+receptor has passed its preparation checks. The outstanding preparation
+step is the 1IEP ligand conversion and map. Current source qualification
+for the parked evaluator is pending.
+
 Continue [scientific work](ROADMAP.md#current-operational-plan) with local
 editable installations. The maintainer deferred installation qualification
 while the suite is in development.

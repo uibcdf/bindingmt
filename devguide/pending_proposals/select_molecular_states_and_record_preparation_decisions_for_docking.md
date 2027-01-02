@@ -17,6 +17,15 @@ supersedes: []
 **Reported:** 2026-09-22, from the MolSysMT–BindingMT Vina preparation and conversion review.
 **Status:** Partial; BindingMT Core MVP work.
 
+## Pause before the transfer searches on 1 January 2027
+
+The [checkpoint](../checkpoints/2027-01-01_water_transfer.md) preserves the broader
+7U2Z region, native 1IEP receptor and complete registered search policy.
+The first 1IEP registration attempt stopped at the SDF property
+storage decision. BindingMT owns the explicit structural conversion
+and ligand atom-map review before resuming. The parked evaluator
+and driver remain drafts. No new search outcome belongs to this checkpoint.
+
 ## Receptor regions on 1 January 2027
 
 [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2)

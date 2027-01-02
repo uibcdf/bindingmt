@@ -1,5 +1,9 @@
 # Water in small-molecule docking
 
+The [transfer checkpoint](../checkpoints/2027-01-01_water_transfer.md) records
+the broader 7U2Z region and the native 1IEP preparation. The new
+ligand outcomes remain pending at that checkpoint.
+
 [Choose and test one water](../../examples/binding_cases/water_recovery.md)
 with `select_water_probe_site` and `compare_water_recovery`.
 [Matched measurements](data/water_methods_2026-12-31/README.md)

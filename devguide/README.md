@@ -1,5 +1,9 @@
 # BindingMT Development Guide
 
+The [1 January pause checkpoint](checkpoints/2027-01-01_water_transfer.md)
+records the last completed docking controls, the registered water transfer
+protocol and the exact 1IEP ligand-preparation step to resume.
+
 For 0.6.0, follow the [current development plan](ROADMAP.md#current-operational-plan)
 using the local editable suite in `MolI_dev@3.14`.
 [Restrict water selection to a receptor region](../examples/binding_cases/water_recovery.md#choose-a-region-from-the-receptor).

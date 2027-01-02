@@ -631,6 +631,12 @@ The roadmap defines direction and gates, not dates.
 
 ## Current operational plan
 
+Resume the [water transfer checkpoint](checkpoints/2027-01-01_water_transfer.md)
+under [BindingMT #2](https://git.uibcdf.org/MolI/bindingmt/issues/2).
+The next work starts with the pinned 1IEP ligand input, its property
+storage decision and its ordered heavy-atom map. Complete both region
+receipts before launching the registered probe searches.
+
 For 0.6.0 development, use the local editable checkouts in
 `MolI_dev@3.14` while the suite evolves. Investigate a dependency when
 it affects the workflow being studied. Keep the original source revisions

@@ -1,5 +1,9 @@
 # Document Map
 
+For current docking work, start with the [water transfer checkpoint](checkpoints/2027-01-01_water_transfer.md).
+It maps the pilot evidence, partial registration, parked source,
+data manifest and next validation steps.
+
 Use the [current plan](ROADMAP.md#current-operational-plan) for work in the
 local development environment. The [scientific follow-ups](checkpoints/2026-12-26_candidate_review.md#what-to-resume)
 link each open question to its saved results.

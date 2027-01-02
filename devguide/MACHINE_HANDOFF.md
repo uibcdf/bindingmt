@@ -1,5 +1,10 @@
 # New-machine development handoff
 
+The [water transfer checkpoint](checkpoints/2027-01-01_water_transfer.md)
+pauses before new probe or ligand searches. Verify the shared archive,
+resume the 1IEP SDF and ordered heavy-atom map, then complete its region
+receipt. The widened 7U2Z region and the native 1IEP receptor are retained.
+
 For the [follow-up](validation/data/docking_followup_2026-12-31/README.md)
 use verified PyUnitWizard 0.29.8 and ensure a child Python in isolated
 mode can import the same Vina, units and source as its parent. Check
