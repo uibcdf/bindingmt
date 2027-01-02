@@ -1,5 +1,10 @@
 # BindingMT Development Guide
 
+The untracked material relocated from this clone is stored in
+`/fast_data_2/MolI/bindingmt/local_data/clone-custody-20270101/`.
+The [clone custody checkpoint](checkpoints/2027-01-01_clone_custody.md)
+lists the archived material, compatibility links and verification steps.
+
 The [1 January pause checkpoint](checkpoints/2027-01-01_water_transfer.md)
 records the last completed docking controls, the registered water transfer
 protocol and the exact 1IEP ligand-preparation step to resume.
